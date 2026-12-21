@@ -26,6 +26,7 @@ Each entry in the `questions` array must have:
 
 - `topic` is free-form. It controls the topic dropdown in Practice mode — group similar questions under the same tag.
 - `id` should be unique. Convention: `m-alg-001` (math/algebra/sequence) or `rw-gr-001` (R&W/grammar/sequence).
+- **Never name a choice by a bare letter in `explanation`.** The app shuffles choices, so "B is correct" would point at the wrong answer. Write `[[B]]` instead (the letter as it appears in this file); the app replaces it with the letter the student sees. `python3 scripts/check_questions.py` enforces this.
 - The math reference graphics (`x²`, `π`, etc.) are written as plain Unicode characters.
 
 ## Adding a batch

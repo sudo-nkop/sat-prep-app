@@ -216,7 +216,17 @@ function shuffleChoices(q) {
   const newChoices = {};
   letters.forEach((l, i) => { newChoices[l] = vals[i]; });
   const newAnswer = letters.find(l => newChoices[l] === correctText);
-  return { ...q, choices: newChoices, answer: newAnswer };
+  // Map each original letter to its post-shuffle letter so explanations that
+  // cite choices as [[A]], [[B]]… still point at the right answer.
+  const letterMap = {};
+  letters.forEach(orig => { letterMap[orig] = letters.find(l => newChoices[l] === q.choices[orig]); });
+  return { ...q, choices: newChoices, answer: newAnswer, letterMap };
+}
+
+// Explanations cite answer choices as [[A]]…[[D]] (the letter in questions.json).
+// Swap each one for the letter the student actually sees.
+function explanationText(q) {
+  return (q.explanation || '').replace(/\[\[([A-D])\]\]/g, (_, l) => (q.letterMap && q.letterMap[l]) || l);
 }
 
 function pickQuestions({ section, topic, difficulties, count }) {
@@ -623,7 +633,7 @@ function showExplanation() {
   result.textContent = correct ? 'Correct' : (ans ? 'Incorrect' : 'Skipped');
   result.className = 'explanation-result ' + (correct ? 'correct' : 'incorrect');
   const explText = document.getElementById('q-explanation-text');
-  explText.innerHTML = escapeHtml(q.explanation || '').replace(/\n/g, '<br>');
+  explText.innerHTML = escapeHtml(explanationText(q)).replace(/\n/g, '<br>');
   renderMath(explText);
 }
 
@@ -969,7 +979,7 @@ function showResults(timeUp) {
       <div class="review-item ${cls}">
         <div class="review-q">${i + 1}. ${escapeHtml(q.prompt)}</div>
         <div class="review-meta"><strong>${status}</strong> · Correct: ${correctDisplay}</div>
-        <div class="review-expl">${escapeHtml(q.explanation || '')}</div>
+        <div class="review-expl">${escapeHtml(explanationText(q))}</div>
       </div>
     `;
   }).join('');
@@ -1049,7 +1059,7 @@ function runSearch() {
   const words = query.split(/\s+/).filter(Boolean);
   _searchResults = allQuestions.filter(q => {
     if (_searchSection !== 'all' && q.section !== _searchSection) return false;
-    const hay = [q.prompt, q.topic, q.explanation || '', q.answer || '', ...(q.choices ? Object.values(q.choices) : [])].join(' ').toLowerCase();
+    const hay = [q.prompt, q.topic, explanationText(q), q.answer || '', ...(q.choices ? Object.values(q.choices) : [])].join(' ').toLowerCase();
     return words.every(w => hay.includes(w));
   });
 

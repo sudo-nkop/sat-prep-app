@@ -16,3 +16,8 @@ Changes only go live after a PR is merged into `main` — pushing to a feature b
 - CSS custom properties for theming (light/dark + custom accent color)
 - Progressive Web App (PWA) with service worker (`www/sw.js`)
 - `localStorage` for persisting settings, stats, and history
+
+## Question bank rules
+- Answer choices are shuffled at runtime. In an `explanation`, cite a choice as `[[A]]`…`[[D]]` (its letter in `questions.json`), never as a bare letter; `explanationText()` in `app.js` maps it to the displayed letter.
+- Run `python3 scripts/check_questions.py` after editing `questions.json` (CI runs it too).
+- Bump `CACHE` in `www/sw.js` when shipping changes to `app.js`, `styles.css` or `questions.json`.
