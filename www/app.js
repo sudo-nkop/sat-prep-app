@@ -113,7 +113,11 @@ function recordElapsed() {
   const s = currentSession;
   if (!s || !s.times) return;
   const now = Date.now();
-  s.times[s.idx] = (s.times[s.idx] || 0) + (now - (s._qStart || now));
+  // After an answer is submitted in practice/endless, time spent reading the
+  // explanation is not answer time, so stop the per-question clock.
+  if (!(s.mode !== 'test' && s._reviewed && s._reviewed[s.idx])) {
+    s.times[s.idx] = (s.times[s.idx] || 0) + (now - (s._qStart || now));
+  }
   s._qStart = now;
 }
 function fmtDuration(ms) {
@@ -849,6 +853,7 @@ function submitAnswer() {
     alert('Pick an answer first (or use Flag to skip).');
     return;
   }
+  recordElapsed();
   s._reviewed = s._reviewed || {};
   s._reviewed[s.idx] = true;
   const q = s.questions[s.idx];
