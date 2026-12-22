@@ -1,12 +1,22 @@
 // Service worker — offline cache for the app shell.
-const CACHE = 'sat-app-v23';
+const CACHE = 'sat-app-v24';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
+  './config.js',
   './data/questions.json',
+  './data/skills.json',
+  './js/insights.js',
+  './js/fulltest.js',
+  './js/plan.js',
+  './js/account.js',
+  './css/insights.css',
+  './css/fulltest.css',
+  './css/plan.css',
+  './css/product.css',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './vendor/katex/katex.min.css',
@@ -40,6 +50,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
+  if (url.pathname.includes('/api/')) return; // sync/report API is always live
   e.respondWith(
     caches.match(e.request).then(cached => {
       const network = fetch(e.request).then(res => {

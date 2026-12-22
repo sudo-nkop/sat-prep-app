@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
+<!-- v2 feature styles (one file per feature) -->
+<link rel="stylesheet" href="css/insights.css">
+<link rel="stylesheet" href="css/fulltest.css">
+<link rel="stylesheet" href="css/plan.css">
+<link rel="stylesheet" href="css/product.css">
 </head>
 <body>
 
@@ -45,6 +50,10 @@
         <div class="stat"><span id="stat-accuracy">—</span><small>accuracy</small></div>
       </div>
     </div>
+
+    <!-- v2 mount points: countdown plan (js/plan.js) and weak topics (js/insights.js) -->
+    <div id="home-plan-card"></div>
+    <div id="home-insights-card"></div>
 
     <!-- Five tiles side by side -->
     <div class="menu-grid">
@@ -240,6 +249,7 @@
           <span class="mark-label">Mark for Review</span>
         </button>
       </div>
+      <div class="q-passage" id="q-passage" hidden></div>
       <div class="q-prompt" id="q-prompt"></div>
       <div class="choices" id="q-choices"></div>
       <div class="explanation" id="q-explanation" hidden>
@@ -389,10 +399,16 @@
       <div class="result-pct" id="result-pct">0%</div>
       <div class="result-bar-track"><div class="result-bar-fill" id="result-bar"></div></div>
     </div>
+    <!-- v2: estimated score range for full tests (js/fulltest.js) -->
+    <div id="results-estimate"></div>
     <div class="result-detail" id="result-time" hidden></div>
     <div class="result-breakdown" id="result-breakdown"></div>
+    <!-- v2: weak topics from this session (js/insights.js) -->
+    <div id="results-insights"></div>
 
     <h3>Review</h3>
+    <!-- v2: review filters / mistakes-only toggle (js/fulltest.js) -->
+    <div id="results-review-tools"></div>
     <div class="review-list" id="review-list"></div>
 
     <div class="results-export-row">
@@ -534,6 +550,19 @@ Explain: Why B is correct.</pre>
     <button class="btn danger" id="reset-app">Reset all data</button>
   </section>
 
+  <!-- ===== v2 feature screens (each owned by one js/ module) ===== -->
+  <!-- js/insights.js -->
+  <section class="screen" id="screen-insights" hidden></section>
+  <!-- js/fulltest.js -->
+  <section class="screen" id="screen-test-review" hidden></section>
+  <!-- js/plan.js -->
+  <section class="screen" id="screen-onboarding" hidden></section>
+  <section class="screen" id="screen-plan" hidden></section>
+  <!-- js/account.js -->
+  <section class="screen" id="screen-account" hidden></section>
+  <section class="screen" id="screen-about" hidden></section>
+  <div id="report-overlay" hidden></div>
+
   <!-- SEARCH OVERLAY -->
   <div id="search-overlay" hidden>
     <div class="search-header">
@@ -561,6 +590,12 @@ Explain: Why B is correct.</pre>
 
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
+<!-- v2 feature modules: loaded after app.js, use its globals + on()/emit() hooks -->
+<script src="js/insights.js"></script>
+<script src="js/fulltest.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/account.js"></script>
 </body>
 </html>

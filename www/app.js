@@ -24,6 +24,33 @@ let fullSatState = null;
 let timerHandle = null;
 let deferredInstallPrompt = null;
 
+let skillTaxonomy = { domains: {}, skills: {} };
+let questionById = new Map();
+
+// ---------- v2 extension hooks ----------
+// Feature modules in js/*.js subscribe with on(event, fn). Events:
+//   'questions:loaded'  ()                       bank + taxonomy ready
+//   'screen:shown'      (screenId)               after go() switches screens
+//   'home:refresh'      ()                       home screen re-rendered
+//   'session:finished'  ({ session, record, rows }) a practice/test/endless session was saved
+//   'results:shown'     ({ session })            results screen populated
+//   'question:rendered' ({ session, question })  a quiz question was drawn
+const _hooks = {};
+function on(evt, fn) { (_hooks[evt] = _hooks[evt] || []).push(fn); }
+function emit(evt, payload) {
+  (_hooks[evt] || []).forEach(fn => { try { fn(payload); } catch (e) { console.error('[hook ' + evt + ']', e); } });
+}
+// Human-readable skill / domain names from data/skills.json (falls back to the slug).
+function skillName(topic) {
+  const sk = skillTaxonomy.skills[topic];
+  return sk ? sk.name : String(topic || '').replace(/-/g, ' ');
+}
+function domainName(domain) {
+  const d = skillTaxonomy.domains[domain];
+  return d ? d.name : String(domain || '').replace(/-/g, ' ');
+}
+function sectionName(section) { return section === 'math' ? 'Math' : 'Reading & Writing'; }
+
 // ---------- storage helpers ----------
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -42,20 +69,42 @@ function computeScoreboard() {
   const accuracy = answered ? Math.round((correct / answered) * 100) : null;
   return { answered, correct, accuracy };
 }
-function getQuestionLog() { return load(KEY.questionLog, []); }
+// Question log v2: one compact object per answered question. Question text is
+// NOT stored (it is looked up from the bank on export) so long passages don't
+// blow the localStorage quota.
+//   { sid, t, mode, id, section, topic, difficulty, given, result, sec, total }
+//   result is 'Correct' | 'Incorrect' | 'Skipped'
+function getQuestionLog() {
+  const raw = load(KEY.questionLog, []);
+  if (raw.length && Array.isArray(raw[0])) {
+    // migrate v1 array rows
+    const migrated = raw.map(r => ({ sid: r[0], t: Date.parse(r[1]) || r[0], mode: r[2], id: r[3], section: r[4],
+      topic: r[5], difficulty: r[6], given: r[13], result: r[14], sec: r[15], total: r[16] }));
+    save(KEY.questionLog, migrated);
+    return migrated;
+  }
+  return raw;
+}
 function appendQuestionLog(sessionId, when, mode, questions, answers, times, sessionTotalMs) {
   const log = getQuestionLog();
   const totalSec = Math.round((sessionTotalMs ?? (times || []).reduce((a, b) => a + b, 0)) / 1000);
-  questions.forEach((q, i) => {
-    const ans = answers[i] || '';
-    const timeSec = Math.round(((times && times[i]) || 0) / 1000);
-    log.push([sessionId, when, mode, q.id, q.section, q.topic, q.difficulty,
-      q.prompt, q.choices?.A || '', q.choices?.B || '', q.choices?.C || '', q.choices?.D || '',
-      q.answer, ans, !ans ? 'Skipped' : isCorrectAnswer(q, ans) ? 'Correct' : 'Incorrect',
-      timeSec, totalSec]);
+  const t = Date.parse(when) || sessionId;
+  const rows = questions.map((q, i) => {
+    const ans = answers[i] == null ? '' : String(answers[i]);
+    // Store the ORIGINAL letter (pre-shuffle) so the row is meaningful later.
+    let given = ans;
+    if (ans && q.letterMap) {
+      const orig = Object.keys(q.letterMap).find(k => q.letterMap[k] === ans);
+      if (orig) given = orig;
+    }
+    return { sid: sessionId, t, mode, id: q.id, section: q.section, topic: q.topic, difficulty: q.difficulty,
+      given, result: !ans ? 'Skipped' : isCorrectAnswer(q, ans) ? 'Correct' : 'Incorrect',
+      sec: Math.round(((times && times[i]) || 0) / 1000), total: totalSec };
   });
-  // keep newest 5000 rows to stay within localStorage limits
-  save(KEY.questionLog, log.length > 5000 ? log.slice(log.length - 5000) : log);
+  log.push(...rows);
+  // keep newest 20000 rows to stay within localStorage limits
+  save(KEY.questionLog, log.length > 20000 ? log.slice(log.length - 20000) : log);
+  return rows;
 }
 
 // Rolls elapsed time on the currently displayed question into s.times,
@@ -88,6 +137,24 @@ function addMasteredIds(ids) {
 // ---------- navigation ----------
 const screens = ['home', 'practice-setup', 'test-setup', 'endless-setup', 'quiz', 'results', 'cheatsheets', 'history', 'settings', 'import', 'module-break', 'pre-review'];
 const screenStack = ['screen-home'];
+const SCREEN_TITLES = {
+  'screen-home': 'SAT Practice',
+  'screen-practice-setup': 'Practice',
+  'screen-test-setup': 'Timed Test',
+  'screen-endless-setup': 'Endless Mode',
+  'screen-results': 'Results',
+  'screen-cheatsheets': 'Cheatsheets',
+  'screen-history': 'History',
+  'screen-settings': 'Settings',
+  'screen-import': 'Import Questions',
+  'screen-module-break': 'Module Complete',
+  'screen-pre-review': 'Review Answers',
+};
+// Feature modules call registerScreen('insights', 'Your Weak Spots') for <section id="screen-insights">.
+function registerScreen(name, title) {
+  if (!screens.includes(name)) screens.push(name);
+  if (title) SCREEN_TITLES['screen-' + name] = title;
+}
 
 function go(id, push = true) {
   screens.forEach(s => {
@@ -96,23 +163,11 @@ function go(id, push = true) {
   });
   if (push) screenStack.push(id);
   document.getElementById('back-btn').hidden = screenStack.length <= 1;
-  const titles = {
-    'screen-home': 'SAT Practice',
-    'screen-practice-setup': 'Practice',
-    'screen-test-setup': 'Timed Test',
-    'screen-quiz': currentSession?.mode === 'test' ? 'Test' : currentSession?.mode === 'endless' ? 'Endless' : 'Practice',
-    'screen-endless-setup': 'Endless Mode',
-    'screen-results': 'Results',
-    'screen-cheatsheets': 'Cheatsheets',
-    'screen-history': 'History',
-    'screen-settings': 'Settings',
-    'screen-import': 'Import Questions',
-    'screen-module-break': 'Module Complete',
-    'screen-pre-review': 'Review Answers',
-  };
-  document.getElementById('page-title').textContent = titles[id] || 'SAT Practice';
+  const quizTitle = currentSession?.mode === 'test' ? 'Test' : currentSession?.mode === 'endless' ? 'Endless' : 'Practice';
+  document.getElementById('page-title').textContent = id === 'screen-quiz' ? quizTitle : (SCREEN_TITLES[id] || 'SAT Practice');
   if (id === 'screen-home') refreshHome();
   window.scrollTo(0, 0);
+  emit('screen:shown', id);
 }
 function back() {
   if (screenStack.length > 1) {
@@ -129,16 +184,22 @@ function back() {
 
 // ---------- data load ----------
 async function loadQuestions() {
-  const res = await fetch('data/questions.json?v=22', { cache: 'no-cache' });
+  try {
+    const tr = await fetch('data/skills.json', { cache: 'no-cache' });
+    if (tr.ok) skillTaxonomy = await tr.json();
+  } catch {}
+  const res = await fetch('data/questions.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('Failed to load questions');
   const data = await res.json();
   const imported = load(KEY.imported, []);
   const deletedIds = new Set(load(KEY.deleted, []));
   allQuestions = [...data.questions, ...imported].filter(q => !deletedIds.has(q.id));
+  questionById = new Map(allQuestions.map(q => [q.id, q]));
   populateTopicFilter();
   populateEndlessTopicFilter();
   const hint = document.getElementById('search-results');
   if (hint) hint.innerHTML = `<p class="search-hint muted small">Search across ${allQuestions.length} questions by keyword, topic, or phrase.</p>`;
+  emit('questions:loaded');
 }
 
 function getSelectedDifficulties() {
@@ -175,7 +236,7 @@ function populateTopicFilter() {
       if (sec === 'all' || q.section === sec) topics.add(q.topic);
     });
     sel.innerHTML = '<option value="all">All topics</option>' +
-      [...topics].sort().map(t => `<option value="${t}">${t.replace('-', ' ')}</option>`).join('');
+      [...topics].sort((a, b) => skillName(a).localeCompare(skillName(b))).map(t => `<option value="${escapeHtml(t)}">${escapeHtml(skillName(t))}</option>`).join('');
     updateUnseenLabel();
   }
   sectionSel.addEventListener('change', refresh);
@@ -200,8 +261,20 @@ function isCorrectAnswer(q, given) {
   const b = String(q.answer).trim();
   if (a === b) return true;
   if (!isFreeResponse(q)) return false;
-  const na = Number(a), nb = Number(b);
-  return a !== '' && !Number.isNaN(na) && !Number.isNaN(nb) && na === nb;
+  if (a === '') return false;
+  const na = parseNumeric(a);
+  if (Number.isNaN(na)) return false;
+  return [b, ...(q.accept || [])].some(t => {
+    const nt = parseNumeric(String(t).trim());
+    return !Number.isNaN(nt) && Math.abs(na - nt) < 1e-9;
+  });
+}
+// "3/4", "-1.5", ".75" -> number (NaN if not numeric)
+function parseNumeric(str) {
+  const t = String(str).replace(/\s+/g, '');
+  const m = t.match(/^(-?\d+(?:\.\d+)?|-?\.\d+)\/(\d+(?:\.\d+)?)$/);
+  if (m) return Number(m[2]) === 0 ? NaN : Number(m[1]) / Number(m[2]);
+  return t === '' ? NaN : Number(t);
 }
 
 function shuffleChoices(q) {
@@ -227,6 +300,57 @@ function shuffleChoices(q) {
 // Swap each one for the letter the student actually sees.
 function explanationText(q) {
   return (q.explanation || '').replace(/\[\[([A-D])\]\]/g, (_, l) => (q.letterMap && q.letterMap[l]) || l);
+}
+
+// Why-wrong rationales are keyed by ORIGINAL letter; return them keyed by displayed letter.
+function displayedRationales(q) {
+  const out = {};
+  Object.entries(q.rationales || {}).forEach(([orig, text]) => {
+    const shown = (q.letterMap && q.letterMap[orig]) || orig;
+    out[shown] = String(text).replace(/\[\[([A-D])\]\]/g, (_, l) => (q.letterMap && q.letterMap[l]) || l);
+  });
+  return out;
+}
+// Full explanation HTML: why the answer is right + why each wrong choice is wrong.
+function explanationHtml(q) {
+  let html = `<div class="expl-main">${renderRichText(explanationText(q))}</div>`;
+  const rats = displayedRationales(q);
+  const letters = ['A', 'B', 'C', 'D'].filter(l => rats[l] && l !== q.answer);
+  if (letters.length) {
+    html += '<ul class="expl-rationales">' + letters.map(l =>
+      `<li><span class="expl-letter">${l}</span><span>${renderRichText(rats[l])}</span></li>`).join('') + '</ul>';
+  }
+  return html;
+}
+// Passage/prompt text -> HTML. Supports newlines, "| a | b |" pipe tables,
+// "• " bullet lines and "Text 1"/"Text 2" headings. Input is escaped first.
+function renderRichText(text) {
+  const lines = String(text || '').split('\n');
+  let out = '', table = [], bullets = [];
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => escapeHtml(c.trim())));
+    out += '<table class="passage-table"><thead><tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c))).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') +
+      '</tbody></table>';
+    table = [];
+  };
+  const flushBullets = () => {
+    if (!bullets.length) return;
+    out += '<ul class="passage-notes">' + bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('') + '</ul>';
+    bullets = [];
+  };
+  lines.forEach((line, i) => {
+    const t = line.trim();
+    if (/^\|.*\|$/.test(t)) { flushBullets(); table.push(t); return; }
+    flushTable();
+    if (/^[•\-\*]\s+/.test(t) && !/^-\s*\d/.test(t)) { bullets.push(t.replace(/^[•\-\*]\s+/, '')); return; }
+    flushBullets();
+    if (/^Text [12]$/.test(t)) { out += `<div class="passage-text-label">${t}</div>`; return; }
+    out += escapeHtml(line) + (i < lines.length - 1 ? '<br>' : '');
+  });
+  flushTable(); flushBullets();
+  return out.replace(/(<br>){3,}/g, '<br><br>');
 }
 
 function pickQuestions({ section, topic, difficulties, count }) {
@@ -478,8 +602,14 @@ function renderQuiz() {
   }
   const bar = document.getElementById('quiz-progress-bar');
   if (bar) bar.style.width = s.mode === 'endless' ? '100%' : `${((s.idx + 1) / s.questions.length) * 100}%`;
+  const passageEl = document.getElementById('q-passage');
+  if (passageEl) {
+    passageEl.hidden = !q.passage;
+    passageEl.innerHTML = q.passage ? renderRichText(q.passage) : '';
+    if (q.passage) renderMath(passageEl);
+  }
   const promptEl = document.getElementById('q-prompt');
-  promptEl.innerHTML = escapeHtml(q.prompt).replace(/\n/g, '<br>');
+  promptEl.innerHTML = renderRichText(q.prompt);
   renderMath(promptEl);
   const choices = document.getElementById('q-choices');
   choices.innerHTML = '';
@@ -612,6 +742,7 @@ function renderQuiz() {
   }
 
   updateNavigator();
+  emit('question:rendered', { session: s, question: q });
 }
 
 function showExplanation() {
@@ -633,7 +764,7 @@ function showExplanation() {
   result.textContent = correct ? 'Correct' : (ans ? 'Incorrect' : 'Skipped');
   result.className = 'explanation-result ' + (correct ? 'correct' : 'incorrect');
   const explText = document.getElementById('q-explanation-text');
-  explText.innerHTML = escapeHtml(explanationText(q)).replace(/\n/g, '<br>');
+  explText.innerHTML = explanationHtml(q);
   renderMath(explText);
 }
 
@@ -875,9 +1006,10 @@ function showFullSatResults() {
   hist.unshift({ when: sessionTs, mode: 'test', kind: 'full', score: totalCorrect, total: totalQ, durationMs: totalMs });
   save(KEY.history, hist.slice(0, 50));
   if (fullSatState.questionData) {
-    appendQuestionLog(sessionTs, new Date(sessionTs).toISOString(), 'Test_full',
+    const rows = appendQuestionLog(sessionTs, new Date(sessionTs).toISOString(), 'Test_full',
       fullSatState.questionData.questions, fullSatState.questionData.answers,
       fullSatState.questionData.times, totalMs);
+    emit('session:finished', { session: { mode: 'test', kind: 'full', ...fullSatState.questionData }, record: hist[0], rows });
   }
   fullSatState = null;
   go('screen-results');
@@ -919,7 +1051,8 @@ function finishQuiz(timeUp = false) {
   hist.unshift({ when: sessionTs, mode: s.mode, kind: s.kind || null, score: correct, total: s.questions.length, durationMs: s.durationMs });
   save(KEY.history, hist.slice(0, 50));
   const modeLabel = s.mode === 'test' ? `Test_${s.kind || 'mixed'}` : s.mode === 'endless' ? 'Endless' : 'Practice';
-  appendQuestionLog(sessionTs, new Date(sessionTs).toISOString(), modeLabel, s.questions, s.answers, s.times, s.durationMs);
+  const rows = appendQuestionLog(sessionTs, new Date(sessionTs).toISOString(), modeLabel, s.questions, s.answers, s.times, s.durationMs);
+  emit('session:finished', { session: s, record: hist[0], rows });
   showResults(timeUp);
 }
 
@@ -977,14 +1110,16 @@ function showResults(timeUp) {
     const correctDisplay = isFreeResponse(q) ? escapeHtml(String(correctChoice)) : `${correctChoice} (${escapeHtml(q.choices[correctChoice] || '')})`;
     return `
       <div class="review-item ${cls}">
-        <div class="review-q">${i + 1}. ${escapeHtml(q.prompt)}</div>
-        <div class="review-meta"><strong>${status}</strong> · Correct: ${correctDisplay}</div>
-        <div class="review-expl">${escapeHtml(explanationText(q))}</div>
+        ${q.passage ? `<details class="review-passage"><summary>Show passage</summary>${renderRichText(q.passage)}</details>` : ''}
+        <div class="review-q">${i + 1}. ${renderRichText(q.prompt)}</div>
+        <div class="review-meta"><span class="review-skill">${escapeHtml(skillName(q.topic))}</span> · <strong>${status}</strong> · Correct: ${correctDisplay}</div>
+        <div class="review-expl">${explanationHtml(q)}</div>
       </div>
     `;
   }).join('');
   renderMath(review);
   go('screen-results');
+  emit('results:shown', { session: s });
 }
 
 function showPreSubmitReview() {
@@ -1127,7 +1262,7 @@ function exportSessionCSV() {
       const result = !ans ? 'Skipped' : isCorrectAnswer(q, ans) ? 'Correct' : 'Incorrect';
       const timeSec = Math.round(((s.times && s.times[i]) || 0) / 1000);
       return [i + 1, q.section, q.topic, q.difficulty,
-        q.prompt.replace(/"/g, '""'), q.answer, ans, result, timeSec];
+        String(q.prompt || '').replace(/"/g, '""'), q.answer, ans, result, timeSec];
     }),
     [],
     ['Overall Time (seconds)', Math.round(totalMs / 1000)],
@@ -1144,14 +1279,19 @@ function exportSessionCSV() {
 function exportHistoryCSV() {
   const log = getQuestionLog();
   if (log.length === 0) {
-    alert('No question data to export yet. Complete a session first — future sessions will be logged with full question details.');
+    alert('No question data to export yet. Complete a session first.');
     return;
   }
-  const header = ['Session_ID', 'DateTime', 'Mode', 'Question_ID', 'Section', 'Topic', 'Difficulty',
+  const header = ['Session_ID', 'DateTime', 'Mode', 'Question_ID', 'Section', 'Skill', 'Difficulty',
     'Prompt', 'Choice_A', 'Choice_B', 'Choice_C', 'Choice_D', 'Correct_Answer', 'Your_Answer', 'Result',
     'Time_Seconds', 'Session_Total_Time_Seconds'];
-  const rows = [header, ...log];
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const rows = [header, ...log.map(r => {
+    const q = questionById.get(r.id) || {};
+    return [r.sid, new Date(r.t).toISOString(), r.mode, r.id, r.section, skillName(r.topic), r.difficulty,
+      q.prompt || '', q.choices?.A || '', q.choices?.B || '', q.choices?.C || '', q.choices?.D || '',
+      q.answer ?? '', r.given, r.result, r.sec, r.total];
+  })];
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement('a'), { href: url, download: 'sat-full-history.csv' });
@@ -1207,13 +1347,14 @@ function refreshHome() {
     banner.hidden = true;
   }
   save(KEY.lastOpen, Date.now());
+  emit('home:refresh');
 }
 
 // ---------- history ----------
 function renderHistory() {
   const masteredIds = getMasteredIds();
   const total = allQuestions.length;
-  const masteredCount = [...masteredIds].filter(id => allQuestions.some(q => q.id === id)).length;
+  const masteredCount = [...masteredIds].filter(id => questionById.has(id)).length;
   const remaining = total - masteredCount;
   const seenInfo = document.getElementById('seen-count-info');
   if (seenInfo) {
@@ -1265,17 +1406,17 @@ function deleteHistorySession(when) {
   save(KEY.history, newHist);
 
   const log = getQuestionLog();
-  const removedRows = log.filter(row => row[0] === when);
+  const removedRows = log.filter(row => row.sid === when);
   if (removedRows.length) {
-    const remainingLog = log.filter(row => row[0] !== when);
+    const remainingLog = log.filter(row => row.sid !== when);
     save(KEY.questionLog, remainingLog);
 
     const seen = getSeenIds();
     const mastered = getMasteredIds();
-    const touchedIds = new Set(removedRows.map(row => row[3]));
+    const touchedIds = new Set(removedRows.map(row => row.id));
     touchedIds.forEach(id => {
-      const stillLogged = remainingLog.some(row => row[3] === id);
-      const stillCorrect = remainingLog.some(row => row[3] === id && row[14] === 'Correct');
+      const stillLogged = remainingLog.some(row => row.id === id);
+      const stillCorrect = remainingLog.some(row => row.id === id && row.result === 'Correct');
       if (!stillLogged) seen.delete(id);
       if (!stillCorrect) mastered.delete(id);
     });
