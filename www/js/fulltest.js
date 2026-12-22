@@ -381,7 +381,7 @@ function ftEstimateHtml(est, opts = {}) {
       <small>Module 1: ${e.p1}% of weighted points → <b>${FT_ROUTE[e.route]}</b> Module 2</small></div>`;
   };
   return `<div class="ft-estimate${opts.compact ? ' compact' : ''}">
-    <div class="ft-est-label">Estimated score range <span>— based on this practice test; not an official SAT score.</span></div>
+    <div class="ft-est-label">Estimated score range <span>Based on this practice test. Not an official SAT score.</span></div>
     <div class="ft-est-total">${est.total ? `${est.total.low}–${est.total.high}` : '—'}</div>
     ${est.total ? '<div class="ft-est-scale">out of 400–1600</div>' : '<div class="ft-est-scale">Finish all four modules to get a total range.</div>'}
     <div class="ft-est-sections">${sec('rw')}${sec('math')}</div>
