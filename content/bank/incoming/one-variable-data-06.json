@@ -1,0 +1,489 @@
+{
+ "questions": [
+  {
+   "id": "b-one-variable-data-0151",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A new phone app received ratings from 1 to 5 stars. The table shows how many users gave each rating, where $k$ is a positive integer.\n\n| Rating (stars) | Number of users |\n| 1 | 2 |\n| 2 | 3 |\n| 3 | $k$ |\n| 4 | 10 |\n| 5 | 5 |\n\nIf the mean rating is 3.5 stars, what is the value of $k$?",
+   "answer": "6",
+   "explanation": "There are $20 + k$ ratings. Their sum is $1(2) + 2(3) + 3k + 4(10) + 5(5) = 73 + 3k$. Setting the mean equal to 3.5 gives $\\frac{73 + 3k}{20 + k} = 3.5$, so $73 + 3k = 70 + 3.5k$, which gives $0.5k = 3$ and $k = 6$. Check: $\\frac{91}{26} = 3.5$."
+  },
+  {
+   "id": "b-one-variable-data-0152",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A librarian asked the members of a book club how many novels they finished last month. The results are shown in the table, where $k$ is a positive integer.\n\n| Novels finished | Number of members |\n| 0 | 3 |\n| 1 | 5 |\n| 2 | $k$ |\n| 3 | 4 |\n| 4 | 2 |\n\nIf the median number of novels finished is 2, what is the least possible value of $k$?",
+   "choices": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "C",
+   "explanation": "Eight members finished 0 or 1 novel, so the median is 2 only if the middle position(s) come after position 8. With $k = 2$, there are 16 members, and the median is the mean of the 8th and 9th values, $\\frac{1 + 2}{2} = 1.5$. With $k = 3$, there are 17 members, and the median is the 9th value, which is 2. So the least possible value of $k$ is 3.",
+   "rationales": {
+    "A": "With $k = 1$ there are 15 members, and the median is the 8th value, which is still in the group that finished 1 novel.",
+    "B": "With $k = 2$ there are 16 members, and the median averages the 8th value (1) and the 9th value (2), giving 1.5, not 2.",
+    "D": "This value works, but it is not the least: $k = 3$ already makes the 9th of 17 values, the median, equal to 2."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The scores of 21 students on a statistics exam have the following five-number summary: minimum 52, first quartile 64, median 75, third quartile 83, and maximum 98. Which of the following must be true?",
+   "choices": {
+    "A": "The interquartile range of the scores is 46.",
+    "B": "At least half of the students scored from 64 to 83, inclusive.",
+    "C": "The mean score is 75.",
+    "D": "More students scored from 75 to 98 than from 52 to 75."
+   },
+   "answer": "B",
+   "explanation": "The first and third quartiles mark off the middle half of the data. With 21 scores in order, the first quartile 64 is at most the 6th score and the third quartile 83 is at least the 16th score, so the 6th through 16th scores, 11 of the 21, lie from 64 to 83 inclusive. That is more than half. None of the other statements can be confirmed from the summary.",
+   "rationales": {
+    "A": "This is the range, $98 - 52 = 46$; the interquartile range is the difference between the quartiles, $83 - 64 = 19$.",
+    "C": "The five-number summary gives the median, not the mean; the mean depends on the exact scores and could be above or below 75.",
+    "D": "A wider span of scores does not mean more students; the median splits the students into two equal-sized halves regardless of the spans."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0154",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of 5 different positive integers. The median of the data set is 12, and the mean is 10. What is the greatest possible value of the largest integer in the data set?",
+   "answer": "22",
+   "explanation": "The sum of the 5 integers is $5 \\times 10 = 50$. In order, they are $a < b < 12 < d < e$. To make $e$ as large as possible, make the others as small as possible: $a = 1$, $b = 2$, and $d = 13$. Then $e = 50 - (1 + 2 + 12 + 13) = 22$. These values are different positive integers with median 12 and mean 10, so 22 is the greatest possible value."
+  },
+  {
+   "id": "b-one-variable-data-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The five-number summary of the delivery times, in minutes, for 100 orders from a restaurant is: minimum 10, first quartile 25, median 40, third quartile 55, and maximum 120. The restaurant calls a delivery time unusually long if it is greater than the third quartile plus 1.5 times the interquartile range. Delivery times greater than which value are unusually long?",
+   "choices": {
+    "A": "45",
+    "B": "85",
+    "C": "100",
+    "D": "220"
+   },
+   "answer": "C",
+   "explanation": "The interquartile range is $55 - 25 = 30$. One and a half times that is $1.5 \\times 30 = 45$. Adding this to the third quartile gives $55 + 45 = 100$. So delivery times greater than 100 minutes are unusually long; the maximum of 120 minutes is one of them.",
+   "rationales": {
+    "A": "This is only 1.5 times the interquartile range, $1.5 \\times 30$; it still needs to be added to the third quartile.",
+    "B": "This adds 1.5 times the interquartile range to the median, 40, instead of to the third quartile, 55.",
+    "D": "This uses 1.5 times the range, $1.5 \\times 110$, instead of 1.5 times the interquartile range."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0156",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 5 numbers 3, 7, 9, 14, and $x$, where $x$ is positive. The mean of the data set is equal to its median. What is the sum of all possible values of $x$?",
+   "answer": "22.25",
+   "explanation": "The mean is $\\frac{33 + x}{5}$. The median depends on where $x$ falls. If $x \\le 7$, the median is 7, so $33 + x = 35$ and $x = 2$, which works. If $7 < x < 9$, the median is $x$, so $33 + x = 5x$ and $x = 8.25$, which works. If $x \\ge 9$, the median is 9, so $33 + x = 45$ and $x = 12$, which works. The sum of the possible values is $2 + 8.25 + 12 = 22.25$.",
+   "accept": [
+    "89/4"
+   ]
+  },
+  {
+   "id": "b-one-variable-data-0157",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An ecologist counted the number of frogs at 6 ponds. The counts were 15, 4, 22, $x$, 9, and 20. If the median of the 6 counts is 13, what is the value of $x$?",
+   "choices": {
+    "A": "11",
+    "B": "12",
+    "C": "13",
+    "D": "17"
+   },
+   "answer": "A",
+   "explanation": "Ordered without $x$, the counts are 4, 9, 15, 20, 22. The median of 6 values is the mean of the 3rd and 4th values. If $x \\le 9$, the middle values are 9 and 15, giving 12. If $x \\ge 15$, the middle values are 15 and something at least 15, giving at least 15. So $9 < x < 15$, the middle values are $x$ and 15, and $\\frac{x + 15}{2} = 13$ gives $x = 11$.",
+   "rationales": {
+    "B": "This is the median when $x \\le 9$, namely $\\frac{9 + 15}{2}$, not the value of $x$; with $x = 12$ the median would be 13.5.",
+    "C": "This assumes $x$ itself must be the median, but with 6 values the median is the mean of the two middle values, not one of the values.",
+    "D": "This pairs $x$ with 9 instead of 15, solving $\\frac{9 + x}{2} = 13$; but if $x = 17$, the middle values are 15 and 17, giving 16."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0158",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the values 10, 20, 30, 40, and 50. Which of the following changes would result in the data set with the smallest standard deviation?",
+   "choices": {
+    "A": "Removing 10",
+    "B": "Adding the value 30",
+    "C": "Adding 5 to each value",
+    "D": "Replacing 50 with 30"
+   },
+   "answer": "D",
+   "explanation": "Compare the population standard deviations. The original is $\\sqrt{200} \\approx 14.1$. Removing 10 gives 20, 30, 40, 50 with standard deviation $\\sqrt{125} \\approx 11.2$. Adding 30 gives a standard deviation of $\\sqrt{1{,}000/6} \\approx 12.9$. Replacing 50 with 30 gives 10, 20, 30, 40, 30, with mean 26 and standard deviation $\\sqrt{104} \\approx 10.2$, the smallest. Adding 5 to each value leaves it at 14.1. (Sample standard deviations give the same order.)",
+   "rationales": {
+    "A": "Removing one extreme value does reduce the spread, but the remaining values 20 through 50 are still evenly spread over a range of 30.",
+    "B": "Adding a value at the mean reduces the standard deviation somewhat, but the extreme values 10 and 50 both remain in the data.",
+    "C": "Adding the same amount to every value shifts the data without changing the distances between values, so the standard deviation does not change at all."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two groups of 8 students each recorded how many hours they volunteered last month.\n\nGroup 1: 2, 2, 2, 2, 8, 8, 8, 8\nGroup 2: 2, 3, 4, 5, 5, 6, 7, 8\n\nWhich of the following statements about the standard deviations of the two data sets is true?",
+   "choices": {
+    "A": "The standard deviation of group 1 is greater, because all of its values are as far from the mean as possible.",
+    "B": "The standard deviations are equal, because the two data sets have the same range.",
+    "C": "The standard deviations are equal, because the two data sets have the same mean.",
+    "D": "The standard deviation of group 2 is greater, because it has more different values."
+   },
+   "answer": "A",
+   "explanation": "Both data sets have mean 5 and range 6. In group 1, every value is 3 away from the mean. In group 2, the values are 3, 2, 1, 0, 0, 1, 2, and 3 away from the mean, so most are closer to the center. Because standard deviation measures typical distance from the mean, group 1 has the greater standard deviation (3 versus about 1.9).",
+   "rationales": {
+    "B": "Equal ranges only mean the extremes match; standard deviation depends on where all the values lie, not just the smallest and largest.",
+    "C": "Both means are 5, but a shared mean says nothing about how far the values are spread around it.",
+    "D": "Having more distinct values does not mean more spread; group 2's values cluster near 5 while group 1's sit at the extremes."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0160",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The weights of 20 packages of coffee beans produced by a machine have a mean of 50 grams and a standard deviation of 8 grams. Two more packages are weighed and added to the data set. Which pair of weights, in grams, would increase the standard deviation of the data set?",
+   "choices": {
+    "A": "50 and 50",
+    "B": "35 and 65",
+    "C": "46 and 54",
+    "D": "42 and 58"
+   },
+   "answer": "B",
+   "explanation": "Each pair keeps the mean at 50, because the two weights are equally far above and below 50. The standard deviation measures typical distance from the mean, which is 8 grams here. Values closer than 8 grams to the mean pull it down, values exactly 8 grams away leave it unchanged, and values farther than 8 grams raise it. Only 35 and 65, each 15 grams from the mean, increase it: the sum of squared distances grows from $19 \\times 64 = 1{,}216$ to $1{,}216 + 450 = 1{,}666$, and $\\frac{1{,}666}{21} > 64$.",
+   "rationales": {
+    "A": "Adding two values exactly at the mean adds no distance from the mean, so the spread is diluted and the standard deviation decreases.",
+    "C": "These values are each only 4 grams from the mean, closer than the typical distance of 8 grams, so they decrease the standard deviation.",
+    "D": "These values are each exactly 8 grams from the mean, the same as the standard deviation, so they leave the standard deviation unchanged."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0161",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two researchers each surveyed a random sample of adults in the same city about whether they used the public library in the past year. Researcher Park surveyed 400 adults; 38% said yes, with a margin of error of 4.8 percentage points. Researcher Lund surveyed 1,600 adults; 41% said yes, with a margin of error of 2.4 percentage points. Which of the following is the most appropriate conclusion?",
+   "choices": {
+    "A": "Lund's survey shows that exactly 41% of adults in the city used the library.",
+    "B": "Because the two estimates differ, at least one of the samples must not have been random.",
+    "C": "Park's margin of error is larger because Park's sample percentage is lower than Lund's.",
+    "D": "Lund's estimate is more precise, most likely because Lund's sample was larger."
+   },
+   "answer": "D",
+   "explanation": "Park's interval is 33.2% to 42.8%, and Lund's is 38.6% to 43.4%. The intervals overlap, so the results are consistent with each other. Lund's margin of error is half of Park's, meaning Lund's estimate is more precise; with similar sample percentages, the main reason is that larger random samples produce smaller margins of error.",
+   "rationales": {
+    "A": "A sample estimate always comes with uncertainty; the margin of error gives a range of plausible values, not an exact value.",
+    "B": "Two random samples from the same population usually give somewhat different results by chance, and these intervals overlap.",
+    "C": "The difference between 38% and 41% has little effect; the margin of error shrinks mainly because the sample size is four times as large."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0162",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A forest contains 18,000 pine trees. Foresters examined a random sample of 250 of these trees and found that 15% of them had a fungal infection. The margin of error for this estimate is 4 percentage points. Based on these results, what is the greatest plausible number of infected pine trees in the forest?",
+   "answer": "3420",
+   "explanation": "The plausible values for the percentage of infected trees are $15\\% \\pm 4\\%$, or 11% to 19%. The greatest plausible percentage is 19%, which corresponds to $0.19 \\times 18{,}000 = 3{,}420$ trees."
+  },
+  {
+   "id": "b-one-variable-data-0163",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A city planner selected a random sample of 300 adults who work in the city and found that their mean one-way commute time was 27.5 minutes, with a margin of error of 3.2 minutes. Which of the following statements is best supported by these results?",
+   "choices": {
+    "A": "It is plausible that the mean commute time of all adults who work in the city is between 24.3 and 30.7 minutes.",
+    "B": "Most adults who work in the city have a commute time between 24.3 and 30.7 minutes.",
+    "C": "The mean commute time of all adults who work in the city is exactly 27.5 minutes.",
+    "D": "It is plausible that the mean commute time of adults in neighboring cities is between 24.3 and 30.7 minutes."
+   },
+   "answer": "A",
+   "explanation": "The interval is $27.5 \\pm 3.2$, or 24.3 to 30.7 minutes. Because the sample was random, this interval gives plausible values for the mean commute time of the whole population sampled, which is adults who work in the city. It is a statement about the population mean, not about individual commutes and not about other places.",
+   "rationales": {
+    "B": "The margin of error describes uncertainty about the population mean, not the range of individual commute times, which can vary much more.",
+    "C": "This ignores the margin of error; 27.5 minutes is only an estimate of the population mean based on a sample.",
+    "D": "The sample was drawn only from people who work in this city, so it supports no conclusion about other cities."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0164",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The mean of the 4 numbers $x$, $3x$, $x + 8$, and $2x + 1$ is 11. What is the median of the 4 numbers?",
+   "answer": "12",
+   "explanation": "The sum is $x + 3x + (x + 8) + (2x + 1) = 7x + 9$. Since the mean is 11, $7x + 9 = 44$, so $x = 5$. The numbers are 5, 15, 13, and 11, which in order are 5, 11, 13, 15. The median is the mean of the two middle values: $\\frac{11 + 13}{2} = 12$."
+  },
+  {
+   "id": "b-one-variable-data-0165",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the 5 values $3k - 4$, $k + 6$, $12$, $2k$, and $k + 1$. If the mean of the data set is 10, what is the median?",
+   "choices": {
+    "A": "5",
+    "B": "10",
+    "C": "11",
+    "D": "12"
+   },
+   "answer": "C",
+   "explanation": "The sum of the values is $(3k - 4) + (k + 6) + 12 + 2k + (k + 1) = 7k + 15$. Since the mean is 10, $7k + 15 = 50$, so $k = 5$. The values are 11, 11, 12, 10, and 6. In order they are 6, 10, 11, 11, 12, so the median is 11.",
+   "rationales": {
+    "A": "This is the value of $k$, not a value in the data set; the median comes from the five values after substituting $k = 5$.",
+    "B": "This is the mean of the data set, which was given; the median is a different measure and here is larger than the mean.",
+    "D": "This takes the middle value of the list as written, but the values must be put in order before choosing the middle one."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0166",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A survey asked the households on a street how many bicycles they own. The results are shown in the table, where $n$ is a positive integer.\n\n| Bicycles owned | Number of households |\n| 0 | $4n$ |\n| 1 | $3n$ |\n| 2 | $2n$ |\n| 5 | $n$ |\n\nWhich of the following is true for every positive integer value of $n$?",
+   "choices": {
+    "A": "The mean is 2 and the median is 1.5.",
+    "B": "The mean is 1.2 and the median is 1.",
+    "C": "The mean is 1.2 and the median is 1.5.",
+    "D": "The mean depends on the value of $n$, so it cannot be determined."
+   },
+   "answer": "B",
+   "explanation": "There are $4n + 3n + 2n + n = 10n$ households, owning $0(4n) + 1(3n) + 2(2n) + 5(n) = 12n$ bicycles, so the mean is $\\frac{12n}{10n} = 1.2$. The median is the mean of the $5n$th and $(5n + 1)$th values in order. Positions 1 through $4n$ are 0 and positions $4n + 1$ through $7n$ are 1, so both middle values are 1, and the median is 1.",
+   "rationales": {
+    "A": "These are the mean and median of the four listed values 0, 1, 2, and 5, ignoring how many households own each number.",
+    "C": "The mean is right, but the median ignores the frequencies; with $10n$ households, the middle positions fall among households owning 1.",
+    "D": "Every frequency is a multiple of $n$, so $n$ cancels when the total is divided by the number of households."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set of 12 values has a minimum of 2, a first quartile of 5, a median of 8, a third quartile of 11, and a maximum of 20. Each value in the data set is multiplied by 3, and then 4 is subtracted from each result. What is the interquartile range of the new data set?",
+   "choices": {
+    "A": "6",
+    "B": "14",
+    "C": "18",
+    "D": "54"
+   },
+   "answer": "C",
+   "explanation": "The new quartiles are $3(5) - 4 = 11$ and $3(11) - 4 = 29$, so the new interquartile range is $29 - 11 = 18$. Equivalently, multiplying by 3 triples the original interquartile range of $11 - 5 = 6$, and subtracting 4 shifts both quartiles equally, leaving the difference at 18.",
+   "rationales": {
+    "A": "This is the interquartile range of the original data, ignoring that tripling every value triples the distance between the quartiles.",
+    "B": "This triples the interquartile range but then also subtracts 4, though subtracting from every value does not change any distance between values.",
+    "D": "This triples the range, $20 - 2 = 18$, instead of the interquartile range, which uses the quartiles rather than the extremes."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0168",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A gym recorded how many days each member visited during one week. The results are shown in the table, where $k$ is a whole number.\n\n| Days visited | Number of members |\n| 1 | 7 |\n| 2 | 4 |\n| 3 | $k$ |\n| 4 | 6 |\n| 5 | 3 |\n\nThe mean number of days visited is 2.75. What is the median number of days visited?",
+   "answer": "3",
+   "explanation": "First find $k$. There are $20 + k$ members, and the total number of visits is $7 + 8 + 3k + 24 + 15 = 54 + 3k$. So $\\frac{54 + 3k}{20 + k} = 2.75$, which gives $54 + 3k = 55 + 2.75k$, so $0.25k = 1$ and $k = 4$. With 24 members, the median is the mean of the 12th and 13th values. The running totals are 7, 11, 15, so positions 12 through 15 are 3, and the median is 3."
+  },
+  {
+   "id": "b-one-variable-data-0169",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Data set $W$ consists of the integers 1 through 9. Data set $X$ is formed by multiplying each value in $W$ by 2. Data set $Y$ is formed by adding 10 to each value in $W$. Data set $Z$ is formed by removing the value 5 from $W$. Which of the following correctly orders the standard deviations of the four data sets?",
+   "choices": {
+    "A": "$W < Y < Z < X$",
+    "B": "$W = Y < Z < X$",
+    "C": "$Z < W = Y < X$",
+    "D": "$W = Y = Z < X$"
+   },
+   "answer": "B",
+   "explanation": "Adding 10 to every value shifts the data without changing spread, so $W$ and $Y$ have equal standard deviations. Doubling every value doubles the standard deviation, so $X$ has twice that of $W$. Removing 5, which equals the mean, keeps the mean at 5 and the sum of squared distances at 60 but divides by a smaller count, so $Z$ is slightly larger than $W$: population values are about 2.58 for $W$ and 2.74 for $Z$, and about 5.16 for $X$. The order is $W = Y < Z < X$.",
+   "rationales": {
+    "A": "This treats adding 10 as increasing the spread, but shifting every value by the same amount leaves the standard deviation unchanged.",
+    "C": "Removing a value usually seems to shrink the spread, but 5 is the mean, so removing it leaves only values farther from the center.",
+    "D": "This assumes removing the middle value has no effect, but it raises the typical distance from the mean, so it increases the standard deviation."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0170",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A university has 9,000 students. In a random sample of 120 of these students, 45 said they own a bicycle, and 18 of those 45 students said they ride their bicycle to campus every day. Based on the sample, about how many students at the university ride a bicycle to campus every day?",
+   "choices": {
+    "A": "1,350",
+    "B": "2,160",
+    "C": "3,375",
+    "D": "3,600"
+   },
+   "answer": "A",
+   "explanation": "In the sample, 18 of the 120 students ride a bicycle to campus every day, a proportion of $\\frac{18}{120} = 0.15$. Applying this to the university gives $0.15 \\times 9{,}000 = 1{,}350$ students. Equivalently, about $\\frac{45}{120} \\times 9{,}000 = 3{,}375$ students own a bicycle, and $\\frac{18}{45} = 40\\%$ of them ride daily: $0.4 \\times 3{,}375 = 1{,}350$.",
+   "rationales": {
+    "B": "This divides 18 by 75, the number of students in the sample without a bicycle, instead of by the full sample of 120.",
+    "C": "This estimates the number of students who own a bicycle, $\\frac{45}{120} \\times 9{,}000$, not the number who ride it to campus daily.",
+    "D": "This applies the rate among bicycle owners, $\\frac{18}{45}$, to all 9,000 students, including those who do not own a bicycle."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0171",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 6 numbers 4, 6, 6, 9, 12, and $x$. The data set has exactly one mode, and the mean of the data set is equal to its mode. What is the value of $x$?",
+   "answer": "-1",
+   "explanation": "If $x$ equals 4, 9, or 12, that number ties with 6 and there are two modes, which is not allowed. Otherwise the only mode is 6. If $x = 6$, the mean is $\\frac{43}{6}$, not 6. So the mean must be 6 with $x$ different from 4, 6, 9, and 12: $\\frac{37 + x}{6} = 6$ gives $37 + x = 36$, so $x = -1$, which is allowed. Check: the numbers $-1, 4, 6, 6, 9, 12$ sum to 36, and their mean is 6."
+  },
+  {
+   "id": "b-one-variable-data-0172",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The five-number summary of the ages, in years, of 11 cars in a parking lot is: minimum 3, first quartile 6, median 9, third quartile 14, and maximum 25. Two more cars, with ages 1 year and 30 years, are added to the data. Which of the following must be true about the 13 ages?",
+   "choices": {
+    "A": "The median is still 9, and the range is still 22.",
+    "B": "The median is greater than 9, because 30 is farther from 9 than 1 is.",
+    "C": "The median cannot be determined without knowing all 11 original ages.",
+    "D": "The median is still 9, and the range is 29."
+   },
+   "answer": "D",
+   "explanation": "Originally, 9 was the 6th of 11 ages in order. The age 1 is less than every original age and 30 is greater than every original age, so in the new list of 13 ages, 9 moves to the 7th position, which is the middle. The median is still 9. The new minimum is 1 and the new maximum is 30, so the range is $30 - 1 = 29$.",
+   "rationales": {
+    "A": "The median is right, but the new minimum is 1 and the new maximum is 30, so the range grows from 22 to 29.",
+    "B": "The median depends only on position in order, not on distance; one new value below and one above leave the middle position unchanged.",
+    "C": "The exact ages are not needed: adding one value below all the others and one above all the others keeps the same middle value."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0173",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two classes each recorded the scores of their 15 students on the same quiz. The median score in the first class was 40, and the median score in the second class was 50. The 30 scores are combined into one data set. Which of the following must be true about the median of the combined data set?",
+   "choices": {
+    "A": "It is at least 40 and at most 50.",
+    "B": "It is exactly 45.",
+    "C": "It could be less than 40 if the second class has many low scores.",
+    "D": "Nothing can be concluded about it without the individual scores."
+   },
+   "answer": "A",
+   "explanation": "In the first class, the 8th score is 40, so at most 7 scores are less than 40. In the second class, at most 7 scores are less than 50, so certainly at most 7 are less than 40. Combined, at most 14 scores are below 40, so the 15th and 16th scores are at least 40. By the same reasoning, at most 14 scores are above 50, so the 15th and 16th scores are at most 50. The combined median is from 40 to 50.",
+   "rationales": {
+    "B": "The combined median need not be the average of the two medians; depending on the other scores, it can be any value from 40 to 50.",
+    "C": "At most 7 scores from each class lie below that class's median, so at most 14 combined scores are below 40, keeping the 15th score at 40 or more.",
+    "D": "Even without the individual scores, the two medians limit how many scores can fall below 40 or above 50, which bounds the combined median."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0174",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A survey asked 20 households how many cars they own. The results are shown in the table.\n\n| Cars owned | Number of households |\n| 0 | 2 |\n| 1 | 9 |\n| 2 | 6 |\n| 3 or more | 3 |\n\nWhich of the following could be the mean number of cars owned by the 20 households?",
+   "choices": {
+    "A": "1",
+    "B": "1.05",
+    "C": "1.45",
+    "D": "1.6"
+   },
+   "answer": "D",
+   "explanation": "The mean is smallest when the 3 households in the last row each own exactly 3 cars. Then the total is $0(2) + 1(9) + 2(6) + 3(3) = 30$ cars, and the mean is $\\frac{30}{20} = 1.5$. Since those households could own more than 3 cars, the mean can be any value of at least 1.5 that the totals allow. Of the choices, only 1.6 (a total of 32 cars) is possible.",
+   "rationales": {
+    "A": "This is the median number of cars, the mean of the 10th and 11th values, not a possible mean of the data.",
+    "B": "This counts the households in the last row as owning 0 cars, but each of them owns at least 3 cars.",
+    "C": "This is below the least possible mean, 1.5, which occurs when each household in the last row owns exactly 3 cars."
+   }
+  }
+ ]
+}

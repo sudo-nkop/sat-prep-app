@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybreak UI draft A: Sunrise</title>
+<style>
+/* tokens:start */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #f1f3f8;
+  --card: #ffffff;
+  --card-hover: #f7f8fc;
+  --border: rgba(20, 26, 58, 0.10);
+  --border-strong: rgba(20, 26, 58, 0.22);
+  --text: #2a3157;
+  --text-strong: #141a3a;
+  --muted: #565d80;
+  --accent: #b9412a;            /* ember coral: buttons, selected answer, links */
+  --accent-dark: #8e2d1b;
+  --good: #1b6e45;
+  --bad: #b3263a;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(20, 26, 58, 0.05), 0 12px 32px -14px rgba(20, 26, 58, 0.24);
+  --sans: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  /* new */
+  --serif: "Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Georgia, serif;
+  --bg-2: #e4e7f0;              /* inset wells, chips, letter discs */
+  --on-accent: #ffffff;
+  --ember-soft: #f8e3dd;        /* meter track: lighter step of the accent ramp */
+  --horizon: #f2a33a;           /* amber: decoration and chart fill only, never text on light */
+  --good-soft: #e1f1e8;
+  --bad-soft: #fae4e7;
+  --night: #141a3a;             /* the Test-Date Pass card, dark in both modes */
+  --dawn-sky: linear-gradient(176deg, #141a3a 0%, #26346c 46%, #7d4570 80%, #a3455c 100%);
+  --on-sky: #ffffff;
+  --sun-btn: #ffcf7a;           /* button sitting on the sky */
+  --on-sun-btn: #2a1606;
+  --focus: 0 0 0 3px #ffffff, 0 0 0 5px #b9412a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-rise: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e1330;
+  --card: #182046;
+  --card-hover: #1f2853;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text: #d9def1;
+  --text-strong: #ffffff;
+  --muted: #a3aacb;
+  --accent: #ff9374;
+  --accent-dark: #ffbca8;
+  --good: #6fd6a3;
+  --bad: #ff8b98;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --bg-2: #232c5a;
+  --on-accent: #141a3a;
+  --ember-soft: #3a2f52;
+  --horizon: #ffc163;
+  --good-soft: rgba(111, 214, 163, 0.14);
+  --bad-soft: rgba(255, 139, 152, 0.14);
+  --night: #080b20;
+  --dawn-sky: linear-gradient(176deg, #080b20 0%, #1d2858 48%, #63385f 82%, #87394f 100%);
+  --focus: 0 0 0 3px #0e1330, 0 0 0 5px #ff9374;
+  color-scheme: dark;
+}
+/* tokens:end */
+
+/* ---------- presentation sheet (not part of the app) ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #d6d9e4; font-family: var(--sans); color: #141a3a; -webkit-font-smoothing: antialiased; }
+.sheet-head { display: flex; align-items: flex-end; gap: 32px; padding: 52px 60px 20px; }
+.sheet-head h1 { font: 600 46px/1.05 var(--serif); margin: 0; letter-spacing: -0.015em; }
+.sheet-head p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 64ch; color: #3a4166; }
+.mark-lockup { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 600 20px var(--serif); }
+.toggle { margin-left: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #141a3a; background: transparent; font: 600 15px var(--sans); color: #141a3a; cursor: pointer; }
+.row { display: flex; gap: 40px; padding: 16px 60px 40px; align-items: flex-start; }
+.cap { font: 500 15px/1.3 var(--sans); color: #3a4166; margin: 0 0 14px 4px; }
+.bottom { display: flex; gap: 48px; padding: 8px 60px 72px; align-items: flex-start; }
+.side { display: flex; gap: 22px; }
+.side .phone-wrap { zoom: 0.62; }
+.side .cap { font-size: 24px; }
+
+/* phone frame */
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); color: var(--text); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 11px #10142e, 0 34px 70px -24px rgba(16, 20, 46, 0.6); font-family: var(--sans); display: flex; flex-direction: column; }
+.status { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 32px 0 38px; font: 600 15px var(--sans); color: var(--text-strong); }
+.status .batt { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; opacity: .8; }
+.status .batt::after { content: ""; position: absolute; inset: 1.5px 7px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+.homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text-strong); opacity: .3; }
+.scr { flex: 1; min-height: 0; overflow: hidden; padding: 6px 20px 30px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- app components ---------- */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+button:focus-visible { outline: none; box-shadow: var(--focus); }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.s { width: 16px; height: 16px; }
+h2, h3 { margin: 0; color: var(--text-strong); text-wrap: balance; }
+p { text-wrap: pretty; }
+.btn { min-height: 48px; padding: 0 22px; border-radius: var(--radius-pill); border: 0; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.quiet { background: var(--bg-2); color: var(--text-strong); }
+.btn.sun { background: var(--sun-btn); color: var(--on-sun-btn); padding: 0 6px 0 22px; justify-content: space-between; }
+.btn.sun .knob { width: 36px; height: 36px; border-radius: 50%; background: rgba(42, 22, 6, 0.10); display: grid; place-items: center; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .btn.sun:hover .knob { transform: translateX(2px); } .choice:hover { background: var(--card-hover); } }
+.btn.block { width: 100%; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--text-strong); display: grid; place-items: center; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.num { font-family: var(--sans); font-weight: 600; letter-spacing: -0.01em; }
+
+/* home */
+.greet { display: flex; align-items: center; justify-content: space-between; }
+.greet h2 { font: 600 27px/1.15 var(--serif); }
+.greet small { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-2); color: var(--text-strong); display: grid; place-items: center; font-weight: 600; border: 0; }
+.bezel { padding: 6px; border-radius: 30px; background: var(--card); box-shadow: var(--shadow); }
+.dawn { background: var(--dawn-sky); color: var(--on-sky); border-radius: 24px; padding: 20px 18px 16px; position: relative; overflow: hidden; }
+.dawn .horizon { position: absolute; left: 0; right: 0; top: 150px; height: 1px; background: rgba(255, 255, 255, 0.35); }
+/* the sun sits higher the closer the test is: day 33 of 56 = 59% risen */
+.dawn .sun { position: absolute; right: 26px; top: 150px; width: 84px; height: 84px; border-radius: 50%; transform: translateY(calc(-59% + 0px));
+  background: radial-gradient(circle, #fff4d8 0 34%, #ffd38a 35% 56%, rgba(255, 196, 110, 0) 72%); clip-path: inset(0 0 41% 0); }
+.dawn > :not(.sun):not(.horizon) { position: relative; }
+.dawn h3 { color: var(--on-sky); font: 600 34px/1.06 var(--serif); letter-spacing: -0.01em; }
+.dawn .date { font-size: 15px; margin-top: 8px; }
+.dawn .set { margin: 50px 0 14px; font-size: 15px; line-height: 1.45; }
+.dawn .set b { font-weight: 600; }
+.weak h3 { font: 600 21px/1.28 var(--serif); margin: 0 0 6px; }
+.weak .meta { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.meter { height: 8px; border-radius: 4px; background: var(--ember-soft); margin-bottom: 14px; position: relative; }
+.meter i { position: absolute; inset: 0 40% 0 0; background: var(--accent); border-radius: 4px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); }
+.stat .label { font-size: 13.5px; color: var(--muted); }
+.stat .value { font-size: 24px; color: var(--text-strong); display: block; margin-top: 2px; }
+.stat .delta { font-size: 13px; color: var(--good); font-weight: 600; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode { min-height: 66px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--text-strong);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: transform 160ms var(--ease-out); }
+.mode:active { transform: scale(0.97); }
+.mode svg { color: var(--accent); }
+.mode.wide { grid-column: span 2; }
+.mode.wide small { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+/* question */
+.qbar { display: flex; align-items: center; gap: 4px; margin: -4px -8px 0; }
+.qbar .ctx { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; color: var(--muted); }
+.qbar .ctx b { display: block; color: var(--text-strong); font-size: 15px; font-weight: 600; }
+.timer { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--bg-2); border: 0; font-weight: 600; font-size: 15px; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.prog { height: 4px; border-radius: 2px; background: var(--ember-soft); position: relative; }
+.prog i { position: absolute; inset: 0 74% 0 0; border-radius: 2px; background: var(--accent); }
+.passage { font: 400 17.5px/1.64 var(--serif); color: var(--text-strong); background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin: 0; }
+.blank { display: inline-block; width: 64px; border-bottom: 2px solid var(--accent); transform: translateY(-4px); }
+.stem { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--text-strong); display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.mark { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--border-strong); background: transparent; color: var(--text-strong); font-weight: 600; font-size: 14px; margin-top: -10px; }
+.mark[aria-pressed="true"] { border-color: var(--horizon); background: color-mix(in srgb, var(--horizon) 18%, transparent); }
+.choices { display: grid; gap: 8px; }
+.choice { min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 8px 16px 8px 8px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--border); font-weight: 500; font-size: 16.5px; line-height: 1.35; color: var(--text-strong); text-align: left; width: 100%;
+  transition: transform 120ms var(--ease-out), border-color 120ms var(--ease-out), background-color 120ms var(--ease-out); }
+.choice:active { transform: scale(0.985); }
+.choice .l { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-weight: 600; font-size: 15px; flex: none; transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out); }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.choice[aria-pressed="true"] .l { background: var(--accent); color: var(--on-accent); }
+.qnav { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+.qnav .mid { flex: 1; min-height: 48px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 15px; color: var(--text-strong); }
+.qnav .back { background: var(--card); border: 1px solid var(--border); }
+.dots { display: flex; gap: 3px; justify-content: center; }
+.dots i { width: 9px; height: 9px; border-radius: 3px; background: var(--border-strong); }
+.dots i.a { background: var(--text); }
+.dots i.m { background: var(--horizon); }
+.dots i.c { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--card); }
+
+/* explanation */
+.verdict { border-radius: var(--radius); padding: 16px 18px; background: var(--bad-soft); }
+.verdict .tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--bad); margin-bottom: 6px; }
+.verdict h3 { font: 600 24px/1.15 var(--serif); }
+.verdict p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--text); }
+.res { display: grid; gap: 6px; }
+.rc { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 14px 4px 8px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--border); font-weight: 500; font-size: 15.5px; color: var(--text-strong); }
+.rc .l { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-weight: 600; font-size: 14px; flex: none; }
+.rc.ok { border-color: var(--good); background: var(--good-soft); }
+.rc.ok .l { background: var(--good); color: var(--card); }
+.rc.no { border-color: var(--bad); }
+.rc.no .l { background: var(--bad); color: var(--card); }
+.rc em { margin-left: auto; font-weight: 600; font-size: 13px; font-style: normal; display: inline-flex; gap: 4px; align-items: center; }
+.rc.ok em { color: var(--good); } .rc.no em { color: var(--bad); }
+.expl h3 { font: 600 18px var(--serif); margin-bottom: 6px; }
+.expl p { margin: 0; font-size: 15px; line-height: 1.55; }
+.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.why li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.45; }
+.why b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.why strong { font-weight: 600; color: var(--text-strong); }
+.linkish { background: none; border: 0; min-height: 44px; color: var(--accent); font-weight: 600; font-size: 15px; padding: 0; }
+
+/* results */
+.est { background: var(--dawn-sky); color: var(--on-sky); border-radius: 24px; padding: 20px 20px 18px; }
+.est .label { font-size: 15px; }
+.est .big { font-size: 52px; line-height: 1; margin: 8px 0 6px; font-weight: 600; letter-spacing: -0.02em; }
+.est .note { font-size: 14px; line-height: 1.4; max-width: 30ch; }
+.bullet { position: relative; height: 12px; margin: 22px 0 6px; }
+.bullet .track { position: absolute; inset: 3px 0; border-radius: 3px; background: rgba(255, 255, 255, 0.28); }
+.bullet .band { position: absolute; left: 65%; width: 6.7%; top: 0; bottom: 0; border-radius: 4px; background: var(--sun-btn); transform-origin: left center; }
+.bullet .prev { position: absolute; left: 59.2%; top: -4px; bottom: -4px; width: 2px; background: #ffffff; border-radius: 1px; }
+.scale-l { display: flex; justify-content: space-between; font-size: 13px; }
+.scale-l span:nth-child(2) { margin-left: 18%; }
+.secs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sec { background: var(--card); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 12px 14px; }
+.sec .label { font-size: 14px; color: var(--muted); }
+.sec .value { display: block; font-size: 23px; color: var(--text-strong); margin: 2px 0 6px; }
+.route { font-size: 13px; line-height: 1.35; color: var(--text); }
+.route b { font-weight: 600; color: var(--text-strong); }
+.sub-h { font: 600 19px var(--serif); color: var(--text-strong); margin: 4px 0 -4px; }
+.weaklist { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 16px; }
+.wl { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.wl:last-child { border-bottom: 0; }
+.wl .n { font-size: 15px; font-weight: 600; color: var(--text-strong); }
+.wl .m { grid-column: 1; display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wl .m .meter { flex: 1; margin: 0; height: 6px; }
+.wl .btn { grid-row: 1 / span 2; grid-column: 2; min-height: 44px; padding: 0 16px; font-size: 14px; }
+
+/* pricing */
+.ph h2 { font: 600 29px/1.12 var(--serif); }
+.ph p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plan { border-radius: var(--radius); padding: 16px 14px 14px; background: var(--card); border: 1.5px solid var(--border); }
+.plan.pass { border: 0; background: var(--night); color: #ffffff; position: relative; overflow: hidden; }
+.plan.pass::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #a3455c, #f2a33a); }
+.plan h3 { font-weight: 600; font-size: 16px; color: inherit; }
+.plan .price { font-size: 32px; font-weight: 600; margin: 8px 0 4px; letter-spacing: -0.02em; }
+.plan .per { font-size: 13px; line-height: 1.35; }
+.plan:not(.pass) .per { color: var(--muted); }
+.feat { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2px 16px; }
+.fr { display: grid; grid-template-columns: 1fr 52px 44px; align-items: center; min-height: 42px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text-strong); }
+.fr:last-child { border-bottom: 0; }
+.fr.h { font-size: 13px; color: var(--muted); min-height: 36px; }
+.fr > span { text-align: center; color: var(--muted); font-size: 13px; }
+.fr .y { color: var(--good); display: grid; place-items: center; }
+.fr .yp { color: var(--accent); display: grid; place-items: center; }
+.fine { font-size: 13.5px; color: var(--muted); text-align: center; margin: -2px 0 0; line-height: 1.4; }
+
+/* worst case: long passage */
+.passage.long { max-height: 300px; overflow: hidden; position: relative; font-size: 16.5px; line-height: 1.6; }
+.passage.long::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(transparent, var(--card)); }
+.more { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; color: var(--muted); margin-top: -8px; }
+.choice.two { font-size: 15px; align-items: center; }
+
+/* desktop */
+.desk { width: 1280px; height: 800px; border-radius: 16px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(16, 20, 46, .2), 0 34px 70px -28px rgba(16, 20, 46, .55); display: flex; flex-direction: column; font-family: var(--sans); }
+.d-top { height: 72px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 28px; background: var(--card); border-bottom: 1px solid var(--border); }
+.d-top .brand { font: 600 20px var(--serif); color: var(--text-strong); display: flex; align-items: center; gap: 10px; }
+.d-top .ctx { margin-left: 18px; font-size: 15px; color: var(--muted); }
+.d-top .ctx b { color: var(--text-strong); font-weight: 600; }
+.d-top .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.d-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.d-left { padding: 48px 56px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; }
+.d-right { padding: 48px 56px; display: flex; flex-direction: column; gap: 16px; }
+.math { font: 400 26px/1.5 var(--serif); color: var(--text-strong); margin: 0; }
+.math i, .m i { font-style: italic; }
+.hint { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: auto; }
+.d-foot { height: 80px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 28px; background: var(--card); border-top: 1px solid var(--border); }
+.d-foot .dots i { width: 14px; height: 14px; border-radius: 4px; }
+.choice .m { font-family: var(--serif); font-size: 20px; font-weight: 400; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .72em; line-height: 1.1; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+
+/* motion: one authored moment (the score rises), the rest is press feedback */
+@media (prefers-reduced-motion: no-preference) {
+  .est .bullet .band { animation: rise-band 900ms var(--ease-rise) 200ms both; }
+  .dawn .sun { animation: sunrise 1200ms var(--ease-rise) both; }
+}
+@keyframes rise-band { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes sunrise { from { transform: translateY(0); } to { transform: translateY(-59%); } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4.5M5.5 4.5h11l-2.2 4 2.2 4h-11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4M9.5 2.5h5"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8.5 8.5a4.5 4.5 0 1 0 0 7c2-1.5 5-5.5 7-7a4.5 4.5 0 1 1 0 7c-2-1.5-5-5.5-7-7z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <!-- Daybreak mark, Sunrise: a D whose bowl is a sun on the horizon -->
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M6 24V8h7a10 10 0 0 1 10 10v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 24a6 6 0 0 1 12 0z" fill="#f2a33a"/><path d="M3 24.5h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="sheet" id="sheet" data-theme="light">
+<header class="sheet-head">
+  <div>
+    <div class="mark-lockup"><svg width="32" height="32" aria-hidden="true"><use href="#mark"/></svg>Daybreak</div>
+    <h1>A. Sunrise</h1>
+    <p>Dawn colours over a deep indigo night. A book serif sets headings and passages; numbers stay in the sans. Each screen gets one sky gradient, and on Home the sun climbs a little higher every day until the test.</p>
+  </div>
+  <button class="toggle" id="toggle" type="button">Show dark mode</button>
+</header>
+
+<div class="row" id="phones">
+  <!-- 1 HOME -->
+  <div class="phone-wrap" data-key="home">
+    <p class="cap">1. Home</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="greet">
+          <div><h2>Morning, Maya</h2><small>Day 33 of your 56-day plan</small></div>
+          <button class="avatar" aria-label="Account">M</button>
+        </div>
+        <div class="bezel">
+          <section class="dawn" aria-label="Countdown">
+            <div class="horizon"></div><div class="sun" aria-hidden="true"></div>
+            <h3>23 days to<br>your SAT</h3>
+            <div class="date">Saturday, March 14</div>
+            <p class="set">Today's set: <b>24 questions</b>, about 30 min</p>
+            <button class="btn sun block">Start today's set<span class="knob"><svg class="i s"><use href="#i-right"/></svg></span></button>
+          </section>
+        </div>
+        <section class="card weak">
+          <h3>You miss 60% of Transitions questions.</h3>
+          <p class="meta">15 of your last 25 answers were wrong.</p>
+          <div class="meter" role="img" aria-label="60% missed"><i></i></div>
+          <button class="btn primary block">Practice these 10</button>
+        </section>
+        <div class="stats">
+          <div class="stat"><span class="label">Streak</span><span class="value num">6 days</span></div>
+          <div class="stat"><span class="label">Correct this week</span><span class="value num">72%</span><span class="delta">+5 pts on last week</span></div>
+        </div>
+        <div class="modes">
+          <button class="mode"><svg class="i"><use href="#i-pencil"/></svg>Practice</button>
+          <button class="mode wide"><svg class="i"><use href="#i-timer"/></svg><span>Full Practice Test<br><small>98 questions, adaptive</small></span></button>
+          <button class="mode"><svg class="i"><use href="#i-loop"/></svg>Endless</button>
+          <button class="mode"><svg class="i"><use href="#i-sheet"/></svg>Cheatsheets</button>
+          <button class="mode"><svg class="i"><use href="#i-hist"/></svg>History</button>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 2 QUESTION -->
+  <div class="phone-wrap" data-key="question">
+    <p class="cap">2. Question, Reading and Writing</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qbar">
+          <button class="icon-btn" aria-label="Leave the module"><svg class="i"><use href="#i-x"/></svg></button>
+          <div class="ctx"><b>Reading and Writing</b>Module 1</div>
+          <button class="timer" aria-label="Time left 24 minutes 18 seconds. Tap to hide"><svg class="i s"><use href="#i-clock"/></svg>24:18</button>
+        </div>
+        <div class="prog" role="img" aria-label="7 of 27 questions"><i></i></div>
+        <p class="passage">The Japanese art of kintsugi repairs broken pottery with lacquer mixed with powdered gold. Rather than hiding the cracks, the repair highlights them as shining seams. <span class="blank" aria-label="blank"></span> a mended bowl is often considered more beautiful, and more valuable, than it was before it broke.</p>
+        <div class="stem"><span>Which choice completes the text with the most logical transition?</span>
+          <button class="mark" aria-pressed="false"><svg class="i s"><use href="#i-flag"/></svg>Mark</button></div>
+        <div class="choices">
+          <button class="choice" aria-pressed="false"><span class="l">A</span>By comparison,</button>
+          <button class="choice" aria-pressed="true"><span class="l">B</span>Consequently,</button>
+          <button class="choice" aria-pressed="false"><span class="l">C</span>Alternatively,</button>
+          <button class="choice" aria-pressed="false"><span class="l">D</span>Nonetheless,</button>
+        </div>
+        <div class="qnav">
+          <button class="icon-btn back" aria-label="Previous question"><svg class="i"><use href="#i-left"/></svg></button>
+          <button class="mid" aria-label="Question 7 of 27. Open the question list">Question 7 of 27<svg class="i s"><use href="#i-up"/></svg></button>
+          <button class="btn primary">Next</button>
+        </div>
+        <div class="dots" role="img" aria-label="6 answered, question 4 marked for review, now on question 7">
+          <i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 3 EXPLANATION -->
+  <div class="phone-wrap" data-key="explain">
+    <p class="cap">3. Answer explanation</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr" style="gap:12px">
+        <div class="verdict" role="status">
+          <div class="tag"><svg class="i s"><use href="#i-x"/></svg>Incorrect</div>
+          <h3>The answer is B, Consequently.</h3>
+          <p>You picked D. This one goes into your next Transitions drill.</p>
+        </div>
+        <div class="res">
+          <div class="rc"><span class="l">A</span>By comparison,</div>
+          <div class="rc ok"><span class="l">B</span>Consequently,<em><svg class="i s"><use href="#i-check"/></svg>Correct</em></div>
+          <div class="rc"><span class="l">C</span>Alternatively,</div>
+          <div class="rc no"><span class="l">D</span>Nonetheless,<em>Your answer</em></div>
+        </div>
+        <div class="card expl">
+          <h3>Why B works</h3>
+          <p>The text explains that kintsugi makes cracks into shining gold seams. The last sentence states the outcome: the mended bowl is valued more highly. “Consequently” signals that this outcome results from the repair method.</p>
+        </div>
+        <div class="card expl" style="padding:16px 18px">
+          <h3>Why the others are wrong</h3>
+          <ul class="why">
+            <li><b>A</b><span><strong>By comparison</strong> sets up a contrast between two things, but the sentence keeps describing the same bowl.</span></li>
+            <li><b>C</b><span><strong>Alternatively</strong> introduces another option, but the sentence describes a result.</span></li>
+            <li><b>D</b><span><strong>Nonetheless</strong> suggests the bowl's value is surprising, but it follows directly from the golden repair.</span></li>
+          </ul>
+        </div>
+        <button class="btn primary block" style="margin-top:auto">Next question</button>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 4 RESULTS -->
+  <div class="phone-wrap" data-key="results">
+    <p class="cap">4. Full-test results</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr" style="gap:12px">
+        <section class="est">
+          <div class="label">Estimated score range</div>
+          <div class="big">1180-1260</div>
+          <div class="note">An estimate from this practice test, not an official SAT score.</div>
+          <div class="bullet" role="img" aria-label="Range 1180 to 1260 on a 400 to 1600 scale. Last test: 1110"><div class="track"></div><div class="prev"></div><div class="band"></div></div>
+          <div class="scale-l"><span>400</span><span>Last test 1110</span><span>1600</span></div>
+        </section>
+        <div class="secs">
+          <div class="sec"><span class="label">Reading and Writing</span><span class="value num">600-640</span><span class="route">71% on Module 1, so you got the <b>harder</b> Module 2</span></div>
+          <div class="sec"><span class="label">Math</span><span class="value num">580-620</span><span class="route">54% on Module 1, so you got the <b>easier</b> Module 2</span></div>
+        </div>
+        <h3 class="sub-h">Where the points went</h3>
+        <div class="weaklist">
+          <div class="wl"><span class="n">Transitions</span><span class="m"><span class="meter" style="--w:67%"><i style="inset:0 33% 0 0"></i></span>4 of 6 missed</span><button class="btn quiet">Drill 10</button></div>
+          <div class="wl"><span class="n">Nonlinear functions</span><span class="m"><span class="meter"><i style="inset:0 40% 0 0"></i></span>3 of 5 missed</span><button class="btn quiet">Drill 10</button></div>
+          <div class="wl"><span class="n">Boundaries</span><span class="m"><span class="meter"><i style="inset:0 57% 0 0"></i></span>3 of 7 missed</span><button class="btn quiet">Drill 10</button></div>
+        </div>
+        <button class="btn primary block">Review 19 mistakes</button>
+        <p class="fine">79 of 98 correct</p>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 5 PRICING -->
+  <div class="phone-wrap" data-key="pricing">
+    <p class="cap">5. What you get</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr" style="gap:12px">
+        <div class="ph"><h2>Practice free. Add the pass for the run-up to test day.</h2><p>Pay once. It ends the day after your SAT, so there's nothing to cancel.</p></div>
+        <div class="plans">
+          <div class="plan"><h3>Free</h3><div class="price num">$0</div><div class="per">Daily practice for as long as you like</div></div>
+          <div class="plan pass"><h3>Test-Date Pass</h3><div class="price num">$19</div><div class="per">Example price. One payment per test date</div></div>
+        </div>
+        <div class="feat" role="table" aria-label="What each plan includes">
+          <div class="fr h" role="row"><span role="columnheader" style="text-align:left">Included</span><span role="columnheader">Free</span><span role="columnheader">Pass</span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Practice and Endless</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Why each wrong answer is wrong</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Cheatsheets and history</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Weak-skill drills</span><span>3 a week</span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Adaptive full practice tests</span><span>No</span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Estimated score range</span><span>No</span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Countdown study plan</span><span>No</span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+          <div class="fr" role="row"><span role="cell" style="text-align:left;color:inherit;font-size:inherit">Sync across devices</span><span>No</span><span class="yp"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></div>
+        </div>
+        <button class="btn primary block">Get the Test-Date Pass</button>
+        <p class="fine">Already paid? Restore it in Account.</p>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <p class="cap">6. Question on a laptop, Math</p>
+    <div class="desk">
+      <div class="d-top">
+        <div class="brand"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Daybreak</div>
+        <div class="ctx"><b>Math</b>, Module 2, question 12 of 22</div>
+        <div class="tools">
+          <button class="timer" aria-label="Time left 18 minutes 42 seconds. Click to hide"><svg class="i s"><use href="#i-clock"/></svg>18:42</button>
+          <button class="btn quiet"><svg class="i"><use href="#i-calc"/></svg>Calculator</button>
+          <button class="btn quiet"><svg class="i"><use href="#i-book"/></svg>Formulas</button>
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-left">
+          <p class="math">Which system of equations has no solution?</p>
+          <div class="hint"><svg class="i"><use href="#i-bulb"/></svg><span>Two lines never meet when they have the same slope and different <i>y</i>-intercepts. The slope of <span class="m"><i>x</i> + 2<i>y</i> = 4</span> is <span class="frac"><span>−1</span><span>2</span></span>.</span></div>
+        </div>
+        <div class="d-right">
+          <div class="stem"><span style="font-size:17px">Choose one answer.</span><button class="mark" style="margin-top:0" aria-pressed="false"><svg class="i s"><use href="#i-flag"/></svg>Mark for review</button></div>
+          <div class="choices">
+            <button class="choice" aria-pressed="false"><span class="l">A</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 8</span></button>
+            <button class="choice" aria-pressed="true"><span class="l">B</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 6</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">C</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 4<i>x</i> + 2<i>y</i> = 4</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">D</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> − 4<i>y</i> = 8</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="d-foot">
+        <button class="btn quiet"><svg class="i"><use href="#i-left"/></svg>Back</button>
+        <div class="dots" style="flex:1;gap:6px" role="img" aria-label="11 answered, question 5 marked, now on question 12">
+          <i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <button class="btn primary">Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <!-- the other-mode copies of Home and Question are cloned here by the script -->
+    <div class="phone-wrap" data-key="worst">
+      <p class="cap">Worst case: a long passage with two-line answers</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="batt"></span></div>
+        <div class="scr" style="gap:12px">
+          <div class="qbar">
+            <button class="icon-btn" aria-label="Leave the module"><svg class="i"><use href="#i-x"/></svg></button>
+            <div class="ctx"><b>Reading and Writing</b>Module 2</div>
+            <button class="timer"><svg class="i s"><use href="#i-clock"/></svg>11:02</button>
+          </div>
+          <div class="prog"><i style="inset:0 41% 0 0"></i></div>
+          <p class="passage long">The following text is adapted from an original novel set in the early twentieth century.<br><br>The Harlow family had lived in the house on Elm Street for three generations, and every room seemed to hold a story. There was the scratch on the dining table where Grandfather had dropped a carving knife one Christmas, the faded square on the parlor wall where a portrait had hung until the fire of 1902, and the narrow closet beneath the stairs where Aunt Rose had hidden, as a girl, during thunderstorms. To Eleanor, walking through the empty rooms on her last day, the house felt less like a building than a book.</p>
+          <div class="more"><svg class="i s"><use href="#i-down"/></svg>Scroll the passage for 3 more lines</div>
+          <div class="stem"><span>Which choice best states the main purpose of the text?</span></div>
+          <div class="choices">
+            <button class="choice two" aria-pressed="false"><span class="l">A</span>To convey how a house holds a family's memories for a character who is leaving it</button>
+            <button class="choice two" aria-pressed="false"><span class="l">B</span>To contrast Eleanor's feelings about the house with those of her aunt</button>
+            <button class="choice two" aria-pressed="false"><span class="l">C</span>To describe the architectural style of a house in detail</button>
+          </div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const side = document.getElementById('side');
+  const other = t => (t === 'light' ? 'dark' : 'light');
+  const copies = ['question', 'home'].map(k => {
+    const c = document.querySelector(`#phones [data-key="${k}"]`).cloneNode(true);
+    c.dataset.copy = '1';
+    side.prepend(c);
+    return c;
+  });
+  function apply(t) {
+    sheet.dataset.theme = t;
+    copies.forEach(c => {
+      c.dataset.theme = other(t);
+      const n = c.dataset.key === 'home' ? 'Home' : 'Question';
+      c.querySelector('.cap').textContent = `${n} in ${other(t)} mode`;
+    });
+    document.getElementById('toggle').textContent = `Show ${other(t)} mode`;
+  }
+  document.getElementById('toggle').addEventListener('click', () => apply(other(sheet.dataset.theme)));
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('.choice');
+    if (ch) ch.parentElement.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b === ch)));
+    const mk = e.target.closest('.mark');
+    if (mk) mk.setAttribute('aria-pressed', String(mk.getAttribute('aria-pressed') !== 'true'));
+  });
+  apply(new URLSearchParams(location.search).get('theme') || 'light');
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# Bank checker log
+
+- nonlinear-functions-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- transitions-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- circles-01.json: 24 in, 24 passed, 0 fixed, 0 rejected; fixes: none; note: d1 set leans entirely on area/circumference, later batches should cover circle equations, arcs, sectors, radians
+- lines-angles-triangles-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- possessives-plurals-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- agreement-01.json: 24 in, 22 passed, 2 fixed, 0 rejected; fixes: 0002 rationale corrected; 0024 Mendel date range corrected (experiments ran 1856-1863)
+- area-volume-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- equivalent-expressions-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evaluating-claims-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evidence-quantitative-01.json: 23 in, 21 passed, 2 fixed, 0 rejected; fixes: renamed fictional researchers that matched real public figures (Priya Natarajan, Dev Patel)
+- evidence-textual-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-equations-one-var-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- nonlinear-functions-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- percentages-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- text-structure-purpose-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- verb-forms-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- words-in-context-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- words-in-context-03.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- agreement-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- area-volume-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- boundaries-03.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- circles-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- cross-text-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- equivalent-expressions-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- boundaries-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- boundaries-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- boundaries-04.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- central-ideas-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- central-ideas-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- cross-text-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evaluating-claims-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evidence-quantitative-02.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: renamed real-name collision
+- evidence-quantitative-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- evidence-textual-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- inferences-01.json: 22 in, 21 passed, 1 fixed, 0 rejected; fixes: renamed real-name collision
+- inferences-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-equations-one-var-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-equations-two-var-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-equations-two-var-02.json: 23 in, 22 passed, 0 fixed, 1 rejected; reasons: near-duplicate of core c-linear-equations-two-var-002 ×1; fixes: 1 near-dup of core
+- linear-functions-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-inequalities-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-inequalities-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-inequalities-03.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: stray backslashes before quotes removed
+- linear-inequalities-04.json: 23 in, 20 passed, 3 fixed, 0 rejected; fixes: stray backslashes before quotes removed
+- linear-systems-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-systems-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- modifiers-01.json: 24 in, 23 passed, 1 fixed, 0 rejected; fixes: real Lake Suigetsu varve project no longer credited to an invented lead scientist
+- modifiers-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- modifiers-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- modifiers-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- nonlinear-equations-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-03.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-04.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-functions-03.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- nonlinear-functions-04.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- one-variable-data-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- one-variable-data-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- one-variable-data-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- one-variable-data-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- possessives-plurals-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- possessives-plurals-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- probability-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- agreement-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- agreement-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- area-volume-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- area-volume-04.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: 0113 distractor D rationale was wrong (2*pi*r*h = 80pi, not 160pi); replaced D
+- boundaries-05.json: 20 in, 19 passed, 1 fixed, 0 rejected; fixes: 0129 credited real Simard-style mycorrhizal mapping to invented 'Lena Marsh'; de-personalized
+- central-ideas-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- central-ideas-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- circles-03.json: 24 in, 23 passed, 0 fixed, 1 rejected; reasons: near-duplicate of verified b-area-volume-0076 (same sprinkler sector, radius 15, 120 degrees; only units/format differ) ×1; fixes: 0066 same sprinkler problem (r=15, 120 deg) as verified b-area-volume-0076
+- circles-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- circles-05.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- circles-06.json: 24 in, 23 passed, 0 fixed, 1 rejected; reasons: near-duplicate of verified b-area-volume-0069 (circular pool radius 10 with surrounding walkway ring; only walkway width changed) ×1; fixes: 0165 circular pool + uniform walkway ring, same math as verified b-area-volume-0069 with numbers changed
+- cross-text-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- cross-text-04.json: 23 in, 21 passed, 2 fixed, 0 rejected; fixes: 0102 choice C and 0103 choice D were swapped/garbled (each key held text from another item); restored
+- agreement-05.json: 23 in, 22 passed, 1 fixed, 0 rejected
+- area-volume-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- area-volume-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- boundaries-06.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- central-ideas-05.json: 22 in, 21 passed, 1 fixed, 0 rejected — 0123 real Roman-concrete hot-mixing finding credited to invented researcher; de-personalized
+- central-ideas-06.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- agreement-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- cross-text-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-05.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- equivalent-expressions-06.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- evaluating-claims-03.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evaluating-claims-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evaluating-claims-05.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evaluating-claims-06.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evidence-quantitative-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- evidence-quantitative-05.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-quantitative-06.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-textual-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-textual-04.json: 22 in, 21 passed, 1 fixed, 0 rejected; fixes: 0111 choice D repeated 'warmly'
+- inferences-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- audit fixes (bad_ids.json bank items) + blank-substitution sweep: 22 verified items edited in 6 files; relabeled 14 (3->1 ×14); fixed 7; moved to rejected 1 (near-duplicate ×1); audit/bad_ids.json bank items + blank-substitution sweep
+- audit relabel correction: 14 verified items edited in 3 files; relabeled 13 (1->2 ×13); fixed 0; moved to rejected 0; correction: audit parenthetical is the target rating

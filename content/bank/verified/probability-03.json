@@ -1,0 +1,515 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0061",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A factory makes brackets on two machines. In one day, machine $X$ made 160 brackets, 12 of which were defective, and machine $Y$ made 240 brackets, 18 of which were defective. If one of the defective brackets made that day is selected at random, what is the probability that it was made by machine $X$?",
+   "choices": {
+    "A": "$\\frac{3}{40}$",
+    "B": "$\\frac{3}{100}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{3}{5}$"
+   },
+   "answer": "C",
+   "explanation": "The bracket is selected only from the defective ones. There are $12+18=30$ defective brackets, and 12 of them were made by machine $X$. So the probability is $\\frac{12}{30}=\\frac{2}{5}$. The machine totals of 160 and 240 are not the denominator here, because the condition is being defective.",
+   "rationales": {
+    "A": "This is $\\frac{12}{160}$, the probability that a bracket from machine $X$ is defective. It swaps the condition: the selection is made from the defective brackets, not from machine $X$'s brackets.",
+    "B": "This is $\\frac{12}{400}$, which divides by all 400 brackets made that day instead of by the 30 defective brackets the selection is restricted to.",
+    "D": "This is $\\frac{18}{30}$, the probability that the defective bracket came from machine $Y$, not from machine $X$ as the question asks."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Travel mode | On time | Late | Total |\n| Bus | 78 | 42 | 120 |\n| Train | 93 | 12 | 105 |\n| Bicycle | 69 | 6 | 75 |\n| Total | 240 | 60 | 300 |",
+   "prompt": "A city surveyed 300 commuters about how they traveled to work on a certain morning and whether they arrived on time. The results are shown in the table. If one of the commuters who arrived late is selected at random, what is the probability that the commuter traveled by bus?",
+   "choices": {
+    "A": "$\\frac{7}{10}$",
+    "B": "$\\frac{7}{20}$",
+    "C": "$\\frac{7}{50}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "A",
+   "explanation": "The condition \"one of the commuters who arrived late\" limits the selection to the Late column, which has a total of 60 commuters. Of those 60, 42 traveled by bus. Therefore the probability is $\\frac{42}{60}=\\frac{7}{10}$.",
+   "rationales": {
+    "B": "This is $\\frac{42}{120}$, the probability that a bus commuter arrived late. It reverses the condition by dividing by the bus total instead of the late total.",
+    "C": "This is $\\frac{42}{300}$, the probability that a randomly chosen commuter from all 300 was both late and a bus rider, ignoring the condition.",
+    "D": "This is $\\frac{60}{300}$, the probability that a commuter arrived late at all; it never uses the bus row of the table."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A box contains 12 fuses, and 3 of the fuses are defective. An inspector selects 2 fuses from the box at random, one after the other, without replacement. What is the probability that both selected fuses are defective?",
+   "choices": {
+    "A": "$\\frac{1}{16}$",
+    "B": "$\\frac{3}{44}$",
+    "C": "$\\frac{19}{44}$",
+    "D": "$\\frac{1}{22}$"
+   },
+   "answer": "D",
+   "explanation": "The first fuse is defective with probability $\\frac{3}{12}$. If it is defective, 11 fuses remain and 2 of them are defective, so the second is defective with probability $\\frac{2}{11}$. Multiplying gives $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}=\\frac{1}{22}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{3}{12}\\right)^2$, which treats the draws as if the first fuse were put back. Without replacement, the second draw has only 2 defective fuses among 11.",
+    "B": "This is $\\frac{3}{12}\\cdot\\frac{3}{11}$, which lowers the total to 11 but forgets that one defective fuse has already been removed.",
+    "C": "This adds $\\frac{3}{12}$ and $\\frac{2}{11}$; for two events that must both happen, the probabilities are multiplied, not added."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0064",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A shuttle company has 10 drivers: 6 work the day shift and 4 work the night shift. Two different drivers will be selected at random to attend a safety training. What is the probability that both selected drivers work the night shift?",
+   "type": "free-response",
+   "answer": "2/15",
+   "accept": [
+    ".1333",
+    "0.133"
+   ],
+   "explanation": "Choosing two different drivers is selecting without replacement. The first driver works nights with probability $\\frac{4}{10}$. Then 9 drivers remain, 3 of whom work nights, so the second works nights with probability $\\frac{3}{9}$. The probability is $\\frac{4}{10}\\cdot\\frac{3}{9}=\\frac{12}{90}=\\frac{2}{15}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a small survey, 8 residents answered a question about a proposed bus route: 5 answered yes and 3 answered no. Two of these 8 residents will be selected at random, without replacement, for a follow-up interview. What is the probability that one selected resident answered yes and the other answered no?",
+   "choices": {
+    "A": "$\\frac{15}{56}$",
+    "B": "$\\frac{15}{28}$",
+    "C": "$\\frac{15}{32}$",
+    "D": "$\\frac{15}{64}$"
+   },
+   "answer": "B",
+   "explanation": "The pair can occur in two orders. Yes then no: $\\frac{5}{8}\\cdot\\frac{3}{7}=\\frac{15}{56}$. No then yes: $\\frac{3}{8}\\cdot\\frac{5}{7}=\\frac{15}{56}$. Adding the two orders gives $\\frac{30}{56}=\\frac{15}{28}$.",
+   "rationales": {
+    "A": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, which counts only the order yes-then-no and misses the equally likely order no-then-yes.",
+    "C": "This is $2\\cdot\\frac{5}{8}\\cdot\\frac{3}{8}$, which counts both orders but treats the selection as with replacement, keeping 8 in the second denominator.",
+    "D": "This is $\\frac{5}{8}\\cdot\\frac{3}{8}$, which both ignores the second order and wrongly keeps the total at 8 for the second selection."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A crate contains only plastic fittings and metal fittings, and there are 12 more plastic fittings than metal fittings. If one fitting is selected from the crate at random, the probability that it is metal is $\\frac{2}{5}$. How many fittings are in the crate?",
+   "choices": {
+    "A": "$24$",
+    "B": "$36$",
+    "C": "$60$",
+    "D": "$30$"
+   },
+   "answer": "C",
+   "explanation": "Let $m$ be the number of metal fittings, so there are $m+12$ plastic fittings and $2m+12$ fittings in all. Then $\\frac{m}{2m+12}=\\frac{2}{5}$, so $5m=4m+24$ and $m=24$. The crate holds $2(24)+12=60$ fittings.",
+   "rationales": {
+    "A": "This is the number of metal fittings, $m=24$, found from $\\frac{m}{2m+12}=\\frac{2}{5}$; the question asks for the total in the crate.",
+    "B": "This is the number of plastic fittings, $24+12$. It leaves out the 24 metal fittings that are also in the crate.",
+    "D": "This comes from $12\\div\\frac{2}{5}$, which wrongly treats the difference of 12 fittings as the number of metal fittings."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A transit agency has 60 buses, and the probability that a randomly selected bus in its fleet is electric is $0.15$. The agency then adds new electric buses to the fleet and keeps all of its current buses. After the additions, the probability that a randomly selected bus is electric is $0.25$. How many electric buses did the agency add?",
+   "type": "free-response",
+   "answer": "8",
+   "explanation": "At first the fleet has $0.15(60)=9$ electric buses. If $x$ electric buses are added, there are $9+x$ electric buses out of $60+x$ buses, so $\\frac{9+x}{60+x}=\\frac{1}{4}$. Then $36+4x=60+x$, so $3x=24$ and $x=8$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A car rental lot has 21 sedans and 6 vans. Some of the sedans are rented out, and no vans leave the lot. After that, the probability that a randomly selected vehicle on the lot is a van is $\\frac{2}{5}$. How many sedans were rented out?",
+   "choices": {
+    "A": "$12$",
+    "B": "$6$",
+    "C": "$9$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Let $x$ sedans be rented out. Then $27-x$ vehicles remain, 6 of which are vans, so $\\frac{6}{27-x}=\\frac{2}{5}$. Cross-multiplying gives $30=54-2x$, so $x=12$. Check: 9 sedans and 6 vans remain, and $\\frac{6}{15}=\\frac{2}{5}$.",
+   "rationales": {
+    "B": "This comes from $\\frac{6}{21-x}=\\frac{2}{5}$, which uses only the sedans as the total, as if the ratio of vans to sedans had to be $2:5$.",
+    "C": "This is the number of sedans that remain on the lot, $21-12$, not the number that were rented out.",
+    "D": "This is the number of vehicles left on the lot, from $6\\div\\frac{2}{5}=15$; the sedans rented out are $27-15$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0069",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A 24-kilometer stretch of rail line runs from kilometer marker 0 to kilometer marker 24, and a station is located at kilometer marker 2. A track inspector will check one point selected at random along this stretch. What is the probability that the point is within 3 kilometers of the station?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{8}$",
+    "C": "$\\frac{19}{24}$",
+    "D": "$\\frac{5}{24}$"
+   },
+   "answer": "D",
+   "explanation": "Points within 3 kilometers of marker 2 run from marker $-1$ to marker 5, but the track starts at marker 0, so the qualifying part is from 0 to 5, a length of 5 kilometers. The probability is $\\frac{5}{24}$.",
+   "rationales": {
+    "A": "This is $\\frac{6}{24}$, which uses an interval of 3 kilometers on each side of the station but ignores that the track ends at marker 0, only 2 kilometers away.",
+    "B": "This is $\\frac{3}{24}$, which counts only the 3 kilometers on one side of the station instead of both sides.",
+    "C": "This is $\\frac{19}{24}$, the probability that the point is more than 3 kilometers from the station, the complement of the requested event."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0070",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A rectangular warehouse floor measures 30 meters by 20 meters. A walkway 1 meter wide runs along the inside of all four walls, and the rest of the floor is storage space. A small drone lands at a point selected at random on the floor. What is the probability that it lands on the walkway?",
+   "type": "free-response",
+   "answer": "4/25",
+   "accept": [
+    ".16",
+    "0.16"
+   ],
+   "explanation": "The floor's area is $30\\cdot20=600$ square meters. The storage space inside the walkway measures $(30-2)$ by $(20-2)$, or $28\\cdot18=504$ square meters. The walkway is $600-504=96$ square meters, so the probability is $\\frac{96}{600}=\\frac{4}{25}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A circular plaza in front of a train station has a radius of 10 meters. A circular fountain with a radius of 4 meters sits at the center of the plaza. If a leaf lands at a point selected at random in the plaza, what is the probability that it does NOT land in the fountain?",
+   "choices": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{21}{25}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The plaza's area is $\\pi(10)^2=100\\pi$, and the fountain's area is $\\pi(4)^2=16\\pi$. The probability of landing in the fountain is $\\frac{16\\pi}{100\\pi}=\\frac{4}{25}$, so the probability of not landing in it is $1-\\frac{4}{25}=\\frac{21}{25}$.",
+   "rationales": {
+    "A": "This is $\\frac{16}{100}$, the probability that the leaf does land in the fountain; the question asks for the complement.",
+    "C": "This is $1-\\frac{4}{10}$, which compares the radii instead of the areas. Area grows with the square of the radius.",
+    "D": "This is $\\frac{4}{10}$, a ratio of radii that also gives the fountain rather than the region outside it."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0072",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a survey of 200 commuters, 120 said they ride the bus during a typical week, 70 said they ride the train, and 30 said they ride both. If one of these commuters is selected at random, what is the probability that the commuter rides the bus or the train during a typical week?",
+   "choices": {
+    "A": "$\\frac{19}{20}$",
+    "B": "$\\frac{3}{20}$",
+    "C": "$\\frac{4}{5}$",
+    "D": "$\\frac{13}{20}$"
+   },
+   "answer": "C",
+   "explanation": "The 30 commuters who ride both are included in the 120 bus riders and in the 70 train riders, so they must be subtracted once: $120+70-30=160$ commuters ride at least one. The probability is $\\frac{160}{200}=\\frac{4}{5}$.",
+   "rationales": {
+    "A": "This is $\\frac{120+70}{200}$, which counts the 30 commuters who ride both twice by not subtracting the overlap.",
+    "B": "This is $\\frac{30}{200}$, the probability of riding both the bus and the train, not the bus or the train.",
+    "D": "This is $\\frac{120+70-60}{200}$, which subtracts the overlap twice and so leaves out the commuters who ride both."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0073",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An integer is selected at random from the integers 1 through 60, inclusive. What is the probability that the integer is a multiple of 4 or a multiple of 6?",
+   "type": "free-response",
+   "answer": "1/3",
+   "accept": [
+    ".3333",
+    "0.333"
+   ],
+   "explanation": "There are $60\\div4=15$ multiples of 4 and $60\\div6=10$ multiples of 6. Numbers that are multiples of both are multiples of 12, and there are $60\\div12=5$ of them, counted twice. So $15+10-5=20$ integers qualify, and the probability is $\\frac{20}{60}=\\frac{1}{3}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0074",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "At a furniture factory, $8\\%$ of the tables made have a paint flaw, $5\\%$ have a dent, and $2\\%$ have both a paint flaw and a dent. If one table is selected at random, what is the probability that it has neither a paint flaw nor a dent?",
+   "choices": {
+    "A": "$0.89$",
+    "B": "$0.87$",
+    "C": "$0.11$",
+    "D": "$0.85$"
+   },
+   "answer": "A",
+   "explanation": "The probability of at least one flaw is $0.08+0.05-0.02=0.11$, because the $2\\%$ with both flaws are counted in each of the first two percents. The probability of neither flaw is the complement: $1-0.11=0.89$.",
+   "rationales": {
+    "B": "This is $1-(0.08+0.05)$, which counts the tables with both flaws twice and so subtracts too much from 1.",
+    "C": "This is $0.08+0.05-0.02$, the probability that a table has at least one of the flaws, not neither.",
+    "D": "This subtracts the $2\\%$ overlap from $0.87$ instead of adding it back, so the overlap is removed three times."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0075",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A town surveyed 250 residents about a plan to add bike lanes. Of the residents surveyed, 100 commute by bike, 140 support the plan, and 84 both commute by bike and support the plan. If one of the residents who support the plan is selected at random, what is the probability that the resident commutes by bike?",
+   "choices": {
+    "A": "$\\frac{21}{25}$",
+    "B": "$\\frac{42}{125}$",
+    "C": "$\\frac{14}{25}$",
+    "D": "$\\frac{3}{5}$"
+   },
+   "answer": "D",
+   "explanation": "The selection is made only from the 140 residents who support the plan. Of these, 84 commute by bike. So the probability is $\\frac{84}{140}=\\frac{3}{5}$. The 100 bike commuters would be the denominator only if the selection were made from bike commuters.",
+   "rationales": {
+    "A": "This is $\\frac{84}{100}$, the probability that a bike commuter supports the plan. It swaps the condition by dividing by bike commuters instead of supporters.",
+    "B": "This is $\\frac{84}{250}$, which divides by every resident surveyed instead of only by the 140 residents who support the plan.",
+    "C": "This is $\\frac{140}{250}$, the probability that a resident supports the plan; it does not use bike commuting at all."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Shift | Passed | Failed | Total |\n| Day | 285 | 15 | 300 |\n| Evening | 232 | 18 | 250 |\n| Night | 132 | 18 | 150 |\n| Total | 649 | 51 | 700 |",
+   "prompt": "A factory tested 700 circuit boards made during three shifts. The table shows the results. If one of the boards made during the night shift is selected at random, what is the probability that it failed the test?",
+   "type": "free-response",
+   "answer": "3/25",
+   "accept": [
+    ".12",
+    "0.12"
+   ],
+   "explanation": "Restricting the selection to boards made during the night shift means using the Night row, whose total is 150. Of those boards, 18 failed. The probability is $\\frac{18}{150}=\\frac{3}{25}=0.12$. The column total of 51 failed boards is not used because the condition is the shift.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0077",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A lab has 10 batteries, and 2 of them are defective. A technician selects 3 of the batteries at random, without replacement. What is the probability that none of the 3 selected batteries is defective?",
+   "choices": {
+    "A": "$\\frac{64}{125}$",
+    "B": "$\\frac{7}{15}$",
+    "C": "$\\frac{8}{15}$",
+    "D": "$\\frac{42}{125}$"
+   },
+   "answer": "B",
+   "explanation": "There are 8 good batteries. The probability that all three selections are good is $\\frac{8}{10}\\cdot\\frac{7}{9}\\cdot\\frac{6}{8}$, since each selection removes one good battery and one battery overall. The product is $\\frac{336}{720}=\\frac{7}{15}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{8}{10}\\right)^3$, which treats each selection as if the battery were replaced, so the numbers never change.",
+    "C": "This is $1-\\frac{7}{15}$, the probability that at least one selected battery is defective, which is the complement of the event asked about.",
+    "D": "This is $\\frac{8}{10}\\cdot\\frac{7}{10}\\cdot\\frac{6}{10}$, which lowers the count of good batteries each time but forgets to lower the total."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "On Monday, 80 flights departed from a regional airport. Of these flights, 15 had a weather advisory at departure time, and 20 departed late. Exactly 6 of the flights with a weather advisory departed late. If one of the flights that departed late is selected at random, what is the probability that it had a weather advisory?",
+   "type": "free-response",
+   "answer": "3/10",
+   "accept": [
+    ".3",
+    "0.3"
+   ],
+   "explanation": "The selection is made from the 20 flights that departed late. Of those, 6 had a weather advisory. The probability is $\\frac{6}{20}=\\frac{3}{10}$. Dividing by 15 would answer the reverse question, the probability that a flight with an advisory departed late.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0079",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A bin contains 15 valves, and 5 of them are defective. Two valves are selected at random, one after the other, without replacement. Given that the first valve selected is defective, what is the probability that the second valve selected is also defective?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{4}{15}$",
+    "C": "$\\frac{2}{7}$",
+    "D": "$\\frac{2}{21}$"
+   },
+   "answer": "C",
+   "explanation": "Once the first valve is known to be defective and is not replaced, 14 valves remain and 4 of them are defective. The probability that the second valve is defective is therefore $\\frac{4}{14}=\\frac{2}{7}$. No multiplication is needed because the first result is given.",
+   "rationales": {
+    "A": "This is $\\frac{5}{15}$, which ignores that the first defective valve was removed, so both the defective count and the total should drop by 1.",
+    "B": "This is $\\frac{4}{15}$, which removes the first valve from the defective count but forgets to remove it from the total.",
+    "D": "This is $\\frac{5}{15}\\cdot\\frac{4}{14}$, the probability that both valves are defective; the first valve is already known to be defective."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0080",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Buses arrive at a certain stop exactly every 12 minutes. A rider arrives at the stop at a random time and does not know the schedule. What is the probability that the rider waits 3 minutes or less for the next bus?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "A",
+   "explanation": "The rider's arrival is equally likely to fall anywhere in a 12-minute gap between buses. The wait is 3 minutes or less only when the rider arrives in the last 3 minutes of the gap. So the probability is $\\frac{3}{12}=\\frac{1}{4}$.",
+   "rationales": {
+    "B": "This is $\\frac{9}{12}$, the probability of waiting more than 3 minutes, which is the complement of the event asked about.",
+    "C": "This is $\\frac{3}{9}$, the ratio of favorable time to unfavorable time; that is odds, not a probability.",
+    "D": "This is $\\frac{3}{15}$, which wrongly adds the 3 minutes to the 12-minute cycle to form the denominator."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0081",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Grade | Robotics | Drama | Chess | Total |\n| Sophomore | 14 | 20 | 6 | 40 |\n| Junior | 18 | 12 | 10 | 40 |\n| Senior | 8 | 16 | 16 | 40 |\n| Total | 40 | 48 | 32 | 120 |",
+   "prompt": "A school surveyed 120 students who each belong to exactly one of three clubs. The table shows the results by grade. If one of these students is selected at random, what is the probability that the student is a junior or belongs to the robotics club?",
+   "choices": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{3}{20}$",
+    "C": "$\\frac{11}{30}$",
+    "D": "$\\frac{31}{60}$"
+   },
+   "answer": "D",
+   "explanation": "There are 40 juniors and 40 robotics members, but the 18 juniors in robotics are in both groups. The number of students who are juniors or in robotics is $40+40-18=62$, so the probability is $\\frac{62}{120}=\\frac{31}{60}$.",
+   "rationales": {
+    "A": "This is $\\frac{40+40}{120}$, which counts the 18 juniors in the robotics club twice, once in each total.",
+    "B": "This is $\\frac{18}{120}$, the probability that the student is a junior and in robotics, not a junior or in robotics.",
+    "C": "This is $\\frac{40+40-36}{120}$, which subtracts the 18 juniors in robotics twice and so leaves them out entirely."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0082",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A factory has two production lines. Line 1 makes $60\\%$ of the factory's light bulbs, and $2\\%$ of its bulbs are defective. Line 2 makes the other $40\\%$, and $5\\%$ of its bulbs are defective. If one bulb made at the factory is selected at random, what is the probability that it is defective?",
+   "choices": {
+    "A": "$0.035$",
+    "B": "$0.032$",
+    "C": "$0.07$",
+    "D": "$0.02$"
+   },
+   "answer": "B",
+   "explanation": "A defective bulb comes from Line 1 or Line 2. From Line 1: $0.60(0.02)=0.012$. From Line 2: $0.40(0.05)=0.020$. These cases do not overlap, so the probability is $0.012+0.020=0.032$.",
+   "rationales": {
+    "A": "This is the simple average of $2\\%$ and $5\\%$, which ignores that Line 1 makes more of the bulbs than Line 2.",
+    "C": "This adds the two defect rates, $0.02+0.05$, without weighting each by the share of bulbs its line makes.",
+    "D": "This is $0.40(0.05)$, the probability that a bulb is from Line 2 and defective; it leaves out the defective bulbs from Line 1."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A dispatcher has 9 vans: 5 are white and 4 are gray. The dispatcher will select one van at random for the morning route and then a different van at random for the afternoon route. What is the probability that the morning van is gray and the afternoon van is white?",
+   "type": "free-response",
+   "answer": "5/18",
+   "accept": [
+    ".2777",
+    ".2778",
+    "0.277",
+    "0.278"
+   ],
+   "explanation": "The morning van is gray with probability $\\frac{4}{9}$. After a gray van is taken, 8 vans remain and all 5 white vans are still available, so the afternoon van is white with probability $\\frac{5}{8}$. The probability is $\\frac{4}{9}\\cdot\\frac{5}{8}=\\frac{20}{72}=\\frac{5}{18}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0084",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A point is selected at random on a number line from 0 to 20, inclusive. What is the probability that the point is closer to 0 than it is to 15?",
+   "choices": {
+    "A": "$\\frac{3}{4}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{3}{8}$",
+    "D": "$\\frac{5}{8}$"
+   },
+   "answer": "C",
+   "explanation": "A point is equally far from 0 and 15 at the midpoint, 7.5. Points to the left of 7.5 are closer to 0, and points to the right are closer to 15. The favorable length is 7.5 out of 20, so the probability is $\\frac{7.5}{20}=\\frac{3}{8}$.",
+   "rationales": {
+    "A": "This is $\\frac{15}{20}$, the probability that the point lies between 0 and 15; points from 7.5 to 15 are closer to 15 than to 0.",
+    "B": "This assumes the point is equally likely to be closer to either number, but the region past 15 also counts as closer to 15.",
+    "D": "This is $\\frac{12.5}{20}$, the probability that the point is closer to 15, the complement of the event asked about."
+   },
+   "source": "original"
+  }
+ ]
+}

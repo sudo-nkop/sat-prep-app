@@ -1,0 +1,541 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Format | Mystery | Science fiction | Biography | Total |\n| Print | 34 | 22 | 18 | 74 |\n| E-book | 16 | 28 | 12 | 56 |\n| Total | 50 | 50 | 30 | 130 |",
+   "prompt": "The table shows the 130 books in a library's new-arrivals collection, classified by genre and format. If one of these books is selected at random, what is the probability that it is a mystery e-book?",
+   "choices": {
+    "A": "$\\frac{2}{7}$",
+    "B": "$\\frac{8}{25}$",
+    "C": "$\\frac{5}{13}$",
+    "D": "$\\frac{8}{65}$"
+   },
+   "answer": "D",
+   "explanation": "A mystery e-book must be both a mystery and an e-book, so it is in the single cell where the mystery column meets the e-book row: 16 books. Out of all 130 books, the probability is $\\frac{16}{130}=\\frac{8}{65}$.",
+   "rationales": {
+    "A": "This is $\\frac{16}{56}$, which divides by the e-book total, so it gives the probability of a mystery given that the book is an e-book.",
+    "B": "This is $\\frac{16}{50}$, which divides by the mystery total, so it gives the probability of an e-book given that the book is a mystery.",
+    "C": "This is $\\frac{50}{130}$, the probability of selecting any mystery, which ignores the requirement that it be an e-book."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Seed type | Sprouted | Did not sprout | Total |\n| Tomato | 45 | 15 | 60 |\n| Pepper | 28 | 12 | 40 |\n| Total | 73 | 27 | 100 |",
+   "prompt": "A gardener planted 100 seeds and recorded whether each seed sprouted, as shown in the table. If one of the tomato seeds is selected at random, what is the probability that it sprouted?",
+   "choices": {
+    "A": "$\\frac{9}{20}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "$\\frac{45}{73}$",
+    "D": "$\\frac{73}{100}$"
+   },
+   "answer": "B",
+   "explanation": "Only the tomato seeds are considered, so use the tomato row: 60 tomato seeds, of which 45 sprouted. The probability is $\\frac{45}{60}=\\frac{3}{4}$.",
+   "rationales": {
+    "A": "This is $\\frac{45}{100}$, which divides by all 100 seeds instead of by the 60 tomato seeds the selection is limited to.",
+    "C": "This is $\\frac{45}{73}$, the probability that a sprouted seed is a tomato seed, which swaps the condition and the event.",
+    "D": "This is $\\frac{73}{100}$, the fraction of all seeds that sprouted, which includes pepper seeds and ignores the tomato condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a sports camp, a coach flips a fair coin and rolls a fair six-sided number cube, with faces numbered 1 through 6, to choose a drill. What is the probability that the coin lands heads up and the number cube shows a 6?",
+   "choices": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{7}{12}$",
+    "C": "$\\frac{1}{12}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "answer": "C",
+   "explanation": "The coin and the cube do not affect each other, so the events are independent and their probabilities multiply: $\\frac{1}{2}\\times\\frac{1}{6}=\\frac{1}{12}$. Listing the 12 equally likely coin-cube pairs confirms only one is heads with 6.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{2}$ and $\\frac{1}{6}$; adding does not find the chance that both independent events happen.",
+    "B": "This is the probability of heads OR a 6, $\\frac{1}{2}+\\frac{1}{6}-\\frac{1}{12}$, but the question requires both events.",
+    "D": "This is the probability of rolling a 6 alone; it ignores the requirement that the coin also land heads up."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A fruit basket contains 4 apples and 6 oranges. Mateo selects a fruit at random, puts it back, and then selects a fruit at random again. What is the probability that both selected fruits are apples?",
+   "choices": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{2}{15}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{4}{5}$"
+   },
+   "answer": "A",
+   "explanation": "Because the first fruit is put back, the basket has 4 apples out of 10 fruits for both selections, and the selections are independent. The probability is $\\frac{4}{10}\\times\\frac{4}{10}=\\frac{16}{100}=\\frac{4}{25}$.",
+   "rationales": {
+    "B": "This is $\\frac{4}{10}\\times\\frac{3}{9}$, which treats the first fruit as not being returned, but Mateo puts it back.",
+    "C": "This is the probability for only one selection; the second apple must also be selected.",
+    "D": "This adds $\\frac{4}{10}+\\frac{4}{10}$ instead of multiplying the probabilities of the two independent selections."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A basketball player scored the following numbers of points in 8 games: 12, 18, 9, 21, 15, 10, 24, 11. If one of these games is selected at random, what is the probability that the player scored more points in that game than the mean number of points for the 8 games?",
+   "type": "free-response",
+   "answer": "3/8",
+   "accept": [
+    ".375",
+    "0.375"
+   ],
+   "explanation": "The total is $12+18+9+21+15+10+24+11=120$, so the mean is $\\frac{120}{8}=15$ points. The games with more than 15 points are 18, 21, and 24, which is 3 of the 8 games, so the probability is $\\frac{3}{8}=0.375$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0036",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A library display has 40 books: 12 are poetry, 9 are drama, and the rest are novels. Each book belongs to exactly one of these categories. If a book is selected from the display at random, what is the probability that it is poetry or drama?",
+   "choices": {
+    "A": "$\\frac{3}{10}$",
+    "B": "$\\frac{27}{400}$",
+    "C": "$\\frac{19}{40}$",
+    "D": "$\\frac{21}{40}$"
+   },
+   "answer": "D",
+   "explanation": "No book is both poetry and drama, so the favorable books can be added: $12+9=21$. With 40 books in the display, the probability is $\\frac{21}{40}$, which also equals $\\frac{12}{40}+\\frac{9}{40}$.",
+   "rationales": {
+    "A": "This is $\\frac{12}{40}$, the probability of poetry alone, which leaves out the 9 drama books.",
+    "B": "This multiplies $\\frac{12}{40}$ by $\\frac{9}{40}$, but 'or' for categories that do not overlap calls for adding.",
+    "C": "This is $\\frac{19}{40}$, the probability of selecting a novel, which is the complement of poetry or drama."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A seed packet contains 12 seeds, and 3 of them are sunflower seeds. How many sunflower seeds must be added to the packet so that the probability of selecting a sunflower seed at random is $\\frac{1}{2}$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$9$",
+    "C": "$12$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "Let $x$ be the number of sunflower seeds added. Then there are $3+x$ sunflower seeds out of $12+x$ seeds, so $\\frac{3+x}{12+x}=\\frac{1}{2}$. Cross-multiplying gives $6+2x=12+x$, so $x=6$. Check: $\\frac{9}{18}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This tries to reach 6 sunflower seeds out of the original 12, forgetting that adding seeds also increases the total.",
+    "B": "This is the final number of sunflower seeds needed, 9, not the number of seeds that must be added to the 3 already there.",
+    "C": "This solves $\\frac{x}{12+x}=\\frac{1}{2}$, ignoring the 3 sunflower seeds that are already in the packet."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0038",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Sport | Sophomores | Juniors | Seniors | Total |\n| Soccer | 10 | 8 | 7 | 25 |\n| Swimming | 6 | 9 | 5 | 20 |\n| Track | 9 | 11 | 15 | 35 |\n| Total | 25 | 28 | 27 | 80 |",
+   "prompt": "The table shows the sport and class year of each of the 80 student athletes at a school, where each athlete plays exactly one of the sports shown. If one of these athletes is selected at random, what is the probability that the athlete is a junior who swims?",
+   "type": "free-response",
+   "answer": "9/80",
+   "accept": [
+    ".1125"
+   ],
+   "explanation": "A junior who swims is counted in the cell where the swimming row meets the juniors column, which is 9 athletes. The selection is from all 80 athletes, so the probability is $\\frac{9}{80}=0.1125$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0039",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a farmers market, 80 shoppers were surveyed. Of the 30 shoppers who bought honey, 12 also bought bread. If a shopper is selected at random from those who bought honey, what is the probability that the shopper also bought bread?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{3}{20}$",
+    "C": "$\\frac{3}{8}$",
+    "D": "$\\frac{3}{5}$"
+   },
+   "answer": "A",
+   "explanation": "The selection is made only from the 30 honey buyers, so 30 is the denominator. Of these, 12 bought bread, so the probability is $\\frac{12}{30}=\\frac{2}{5}$. The other 50 shoppers do not matter here.",
+   "rationales": {
+    "B": "This is $\\frac{12}{80}$, which divides by all 80 shoppers even though the shopper is chosen only from the honey buyers.",
+    "C": "This is $\\frac{30}{80}$, the probability that a surveyed shopper bought honey, which does not involve bread at all.",
+    "D": "This is $\\frac{18}{30}$, the probability that a honey buyer did NOT buy bread, the complement of the event."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0040",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "In a garden-themed board game, a player spins two spinners. The first spinner has 4 equal sections, and exactly 1 of them is red. The second spinner has 5 equal sections, and exactly 2 of them are red. What is the probability that both spinners land on red?",
+   "type": "free-response",
+   "answer": "1/10",
+   "accept": [
+    ".1",
+    "0.1",
+    "2/20"
+   ],
+   "explanation": "The spinners do not affect each other, so the events are independent. The probability that the first lands on red is $\\frac{1}{4}$ and the second is $\\frac{2}{5}$, so both happen with probability $\\frac{1}{4}\\times\\frac{2}{5}=\\frac{2}{20}=\\frac{1}{10}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0041",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Books borrowed | Number of members |\n| 0 | 6 |\n| 1 | 14 |\n| 2 | 10 |\n| 3 | 7 |\n| 4 | 3 |",
+   "prompt": "The table shows the number of books borrowed last month by each of the 40 members of a library book club. If one of these members is selected at random, what is the probability that the member borrowed fewer books than the mean number of books borrowed by the 40 members?",
+   "choices": {
+    "A": "$\\frac{3}{20}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "B",
+   "explanation": "The total borrowed is $0(6)+1(14)+2(10)+3(7)+4(3)=67$ books, so the mean is $\\frac{67}{40}=1.675$. Members who borrowed fewer than 1.675 books borrowed 0 or 1 book: $6+14=20$ members, so the probability is $\\frac{20}{40}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This counts only members who borrowed 0 books, which happens if the mean is rounded down to 1 before comparing.",
+    "C": "This counts table rows: 2 of the 5 values (0 and 1) are below the mean, but each row has a different number of members.",
+    "D": "This counts members who borrowed 2 or fewer books, which happens if the mean is rounded up to 2 and included."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a bakery, the probability that a randomly selected muffin is blueberry is $0.35$, and the probability that it is banana is $0.25$. Each muffin has exactly one flavor. What is the probability that a randomly selected muffin is blueberry or banana?",
+   "choices": {
+    "A": "$0.0875$",
+    "B": "$0.40$",
+    "C": "$0.60$",
+    "D": "$0.10$"
+   },
+   "answer": "C",
+   "explanation": "A muffin cannot be both blueberry and banana, so the two events are mutually exclusive and their probabilities add: $0.35+0.25=0.60$.",
+   "rationales": {
+    "A": "This multiplies $0.35$ by $0.25$, which would be the chance that two separate muffins have these flavors, not one muffin.",
+    "B": "This is $1-0.60$, the probability that the muffin is neither blueberry nor banana, which is the complement.",
+    "D": "This subtracts $0.25$ from $0.35$; the difference between the probabilities does not answer an 'or' question."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0043",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A library cart holds only mystery books and 15 other books. If a book is selected from the cart at random, the probability that it is a mystery book is $\\frac{1}{4}$. How many mystery books are on the cart?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Let $m$ be the number of mystery books. The cart has $m+15$ books, so $\\frac{m}{m+15}=\\frac{1}{4}$. Cross-multiplying gives $4m=m+15$, so $3m=15$ and $m=5$. Check: $\\frac{5}{20}=\\frac{1}{4}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Main course | Ordered dessert | No dessert | Total |\n| Fish | 12 | 18 | 30 |\n| Pasta | 20 | 15 | 35 |\n| Chicken | 8 | 27 | 35 |\n| Total | 40 | 60 | 100 |",
+   "prompt": "The table summarizes the orders of 100 diners at a restaurant. If a diner is selected at random from those who ordered dessert, what is the probability that the diner ordered pasta?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{4}{7}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{7}{20}$"
+   },
+   "answer": "C",
+   "explanation": "The selection is limited to the dessert column, which has $12+20+8=40$ diners. Of those, 20 ordered pasta, so the probability is $\\frac{20}{40}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $\\frac{20}{100}$, which divides by all 100 diners instead of only the 40 who ordered dessert.",
+    "B": "This is $\\frac{20}{35}$, the probability that a pasta diner ordered dessert, which reverses the condition and the event.",
+    "D": "This is $\\frac{35}{100}$, the fraction of all diners who ordered pasta, which ignores the dessert condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0045",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A basketball player makes each free throw with probability $0.8$, and the results of different free throws are independent. What is the probability that the player makes two free throws in a row?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$1.6$",
+    "C": "$0.8$",
+    "D": "$0.64$"
+   },
+   "answer": "D",
+   "explanation": "Because the free throws are independent, the probability that both are made is the product of the individual probabilities: $0.8\\times 0.8=0.64$.",
+   "rationales": {
+    "A": "This is $0.8\\times 0.2$, the probability of making the first free throw and then missing the second.",
+    "B": "This adds $0.8+0.8$; a probability can never be greater than 1, and both events happening calls for multiplying.",
+    "C": "This is the probability of making a single free throw; it ignores that the second one must also be made."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A gardener recorded the number of tomatoes picked each day for 12 days: 4, 7, 6, 9, 5, 6, 8, 3, 6, 10, 2, 7. If one of these days is selected at random, what is the probability that at least 6 tomatoes were picked that day?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{5}{12}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{1}{4}$"
+   },
+   "answer": "C",
+   "explanation": "'At least 6' means 6 or more. The days with 6 or more tomatoes are 7, 6, 9, 6, 8, 6, 10, and 7, which is 8 of the 12 days. The probability is $\\frac{8}{12}=\\frac{2}{3}$.",
+   "rationales": {
+    "A": "This is $\\frac{4}{12}$, the probability of fewer than 6 tomatoes, the complement of the event asked about.",
+    "B": "This counts only days with more than 6 tomatoes (5 days) and leaves out the 3 days with exactly 6.",
+    "D": "This counts only the 3 days with exactly 6 tomatoes and ignores the days with more than 6."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0047",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "An integer is selected at random from the integers 1 through 30, inclusive. What is the probability that the integer is a multiple of 7 or a multiple of 10?",
+   "choices": {
+    "A": "$\\frac{17}{70}$",
+    "B": "$\\frac{7}{30}$",
+    "C": "$\\frac{2}{15}$",
+    "D": "$\\frac{1}{70}$"
+   },
+   "answer": "B",
+   "explanation": "The multiples of 7 are 7, 14, 21, and 28, and the multiples of 10 are 10, 20, and 30. No integer from 1 to 30 is in both lists, so there are $4+3=7$ favorable integers and the probability is $\\frac{7}{30}$.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{7}$ and $\\frac{1}{10}$ as if exactly those fractions of 1 to 30 were multiples, but the real counts are 4 and 3.",
+    "C": "This is $\\frac{4}{30}$, which counts only the multiples of 7 and leaves out 10, 20, and 30.",
+    "D": "This multiplies $\\frac{1}{7}$ by $\\frac{1}{10}$, which estimates being a multiple of both, not of either one."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0048",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each seed of a certain lettuce variety germinates with probability $0.9$, independently of other seeds. If two of these seeds are planted, what is the probability that neither seed germinates?",
+   "type": "free-response",
+   "answer": "0.01",
+   "accept": [
+    ".01",
+    "1/100"
+   ],
+   "explanation": "Each seed fails to germinate with probability $1-0.9=0.1$. The seeds are independent, so the probability that both fail is $0.1\\times 0.1=0.01$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0049",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A bowl contains 6 lemons and 10 limes. How many limes must be added to the bowl so that the probability of selecting a lemon at random is $\\frac{1}{4}$?",
+   "choices": {
+    "A": "$14$",
+    "B": "$8$",
+    "C": "$18$",
+    "D": "$24$"
+   },
+   "answer": "B",
+   "explanation": "Let $x$ be the number of limes added. The bowl then has 6 lemons out of $16+x$ pieces of fruit, so $\\frac{6}{16+x}=\\frac{1}{4}$. This gives $16+x=24$, so $x=8$. Check: $\\frac{6}{24}=\\frac{1}{4}$.",
+   "rationales": {
+    "A": "This makes the lemon-to-lime ratio 1 to 4 (24 limes), which is odds; a probability of $\\frac{1}{4}$ compares lemons with all the fruit.",
+    "C": "This is the final number of limes in the bowl, 18, not the number of limes that must be added to the original 10.",
+    "D": "This is the final total number of fruits, 24, rather than the number of limes that must be added."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Goals scored | Number of games |\n| 0 | 3 |\n| 1 | 6 |\n| 2 | 5 |\n| 3 | 4 |\n| 4 | 2 |",
+   "prompt": "The table shows the number of goals a soccer team scored in each of its 20 games last season. If one of these games is selected at random, what is the probability that the team scored fewer than 2 goals in that game?",
+   "type": "free-response",
+   "answer": "9/20",
+   "accept": [
+    ".45",
+    "0.45"
+   ],
+   "explanation": "Fewer than 2 goals means 0 or 1 goal. The team scored 0 goals in 3 games and 1 goal in 6 games, which is 9 games. The table accounts for 20 games, so the probability is $\\frac{9}{20}=0.45$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0051",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Location | Carrots | Beans | Lettuce | Total |\n| North bed | 6 | 4 | 10 | 20 |\n| South bed | 8 | 9 | 3 | 20 |\n| Total | 14 | 13 | 13 | 40 |",
+   "prompt": "A community garden has 40 plots, and each plot grows exactly one crop. The table shows the crop and location of each plot. If one of the 40 plots is selected at random, what is the probability that it grows carrots or beans?",
+   "choices": {
+    "A": "$\\frac{27}{40}$",
+    "B": "$\\frac{91}{800}$",
+    "C": "$\\frac{13}{40}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "A",
+   "explanation": "No plot grows both crops, so add the column totals: $14$ carrot plots and $13$ bean plots make $27$ plots. With 40 plots in all, the probability is $\\frac{27}{40}$.",
+   "rationales": {
+    "B": "This multiplies $\\frac{14}{40}$ by $\\frac{13}{40}$; one plot cannot grow both crops, so 'or' here calls for adding.",
+    "C": "This is $\\frac{13}{40}$, the probability that the plot grows lettuce, the complement of carrots or beans.",
+    "D": "This uses only the north bed, $\\frac{6+4}{20}$, even though the plot is selected from all 40 plots."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0052",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each day, a library's website features one book chosen at random from the same list of 10 books, 4 of which are mysteries. The choice on one day does not affect the choice on any other day. What is the probability that a mystery is featured on Monday and a book that is not a mystery is featured on Tuesday?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$0.24$",
+    "C": "$0.36$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "The probability of a mystery on Monday is $\\frac{4}{10}=0.4$, and the probability of a non-mystery on Tuesday is $\\frac{6}{10}=0.6$. The days are independent, so multiply: $0.4\\times 0.6=0.24$.",
+   "rationales": {
+    "A": "This is $0.4\\times 0.4$, the probability that a mystery is featured on both days, not a mystery and then a non-mystery.",
+    "C": "This is $0.6\\times 0.6$, the probability that a non-mystery is featured on both days.",
+    "D": "This adds $0.4$ and $0.6$; adding gives 1 because the events on a single day are complements, not the chance of both days' events."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0053",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A book club has 60 members. Of these members, 25 prefer fiction, and 10 of those 25 members do most of their reading on e-readers. If one member of the club is selected at random, what is the probability that the member prefers fiction and does most of their reading on an e-reader?",
+   "choices": {
+    "A": "$\\frac{7}{12}$",
+    "B": "$\\frac{2}{5}$",
+    "C": "$\\frac{5}{12}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "answer": "D",
+   "explanation": "The members who fit both descriptions are the 10 fiction fans who read mostly on e-readers. The member is chosen from all 60 members, so the probability is $\\frac{10}{60}=\\frac{1}{6}$.",
+   "rationales": {
+    "A": "This adds 25 and 10 to get 35, but the 10 e-reader users are already part of the 25 fiction fans.",
+    "B": "This is $\\frac{10}{25}$, which divides by the fiction fans only; that is the probability of e-reader use given a preference for fiction.",
+    "C": "This is $\\frac{25}{60}$, the probability that a member prefers fiction, ignoring the e-reader requirement."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0054",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A box contains 30 granola bars, and the probability of selecting a chocolate granola bar at random from the box is $0.4$. Then 6 more chocolate granola bars are added to the box. What is the probability of now selecting a chocolate granola bar at random from the box?",
+   "type": "free-response",
+   "answer": "1/2",
+   "accept": [
+    ".5",
+    "0.5",
+    "18/36"
+   ],
+   "explanation": "At first there are $0.4\\times 30=12$ chocolate bars. After 6 are added, there are $12+6=18$ chocolate bars out of $30+6=36$ bars. The new probability is $\\frac{18}{36}=\\frac{1}{2}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0055",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A spinner used in a sports trivia game has 5 equal sections numbered 1 through 5. The spinner is spun twice. What is the probability that the first spin lands on 5 and the second spin lands on an even number?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{25}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The first spin lands on 5 with probability $\\frac{1}{5}$. The even numbers are 2 and 4, so the second spin lands on an even number with probability $\\frac{2}{5}$. The spins are independent: $\\frac{1}{5}\\times\\frac{2}{5}=\\frac{2}{25}$.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{5}$ and $\\frac{2}{5}$ instead of multiplying the probabilities of the two independent spins.",
+    "C": "This assumes half the sections are even, but only 2 of the 5 numbers (2 and 4) are even.",
+    "D": "This is only the probability that the second spin is even; it ignores the requirement on the first spin."
+   },
+   "source": "original"
+  }
+ ]
+}
