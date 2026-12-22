@@ -1,0 +1,972 @@
+#!/usr/bin/env python3
+"""Daybreak server: serves www/ and a small JSON API for accounts, progress
+sync and question error reports.
+
+Standard library only (runs on the /usr/bin/python3 that ships with the macOS
+Xcode command-line tools, Python 3.9+). One SQLite file holds everything.
+
+    python3 server/app.py                      # serve on 127.0.0.1:8765
+    python3 server/app.py --port 8800 --host 0.0.0.0
+    python3 server/app.py reports [--all] [--json]
+    python3 server/app.py resolve <report-id>
+    python3 server/app.py reset-password <email>
+    python3 server/app.py backup <dest.sqlite3>
+    python3 server/app.py export <file.json>   /   import <file.json> [--replace]
+
+Configuration comes from flags or environment variables (flags win):
+
+    HOST, PORT, DB_PATH, STATIC_DIR, ALLOWED_ORIGINS, ADMIN_TOKEN,
+    TRUST_PROXY, TOKEN_TTL_DAYS, MAX_PROGRESS_BYTES,
+    RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, DAYBREAK_ENV_FILE
+
+See server/README.md for what each one does.
+"""
+
+import argparse
+import base64
+import getpass
+import hashlib
+import hmac
+import http.server
+import json
+import mimetypes
+import os
+import re
+import secrets
+import sqlite3
+import sys
+import threading
+import time
+import urllib.parse
+from collections import defaultdict, deque
+
+APP_NAME = 'Daybreak'
+VERSION = '2.0.0'
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+# 100,000 is the most Cloudflare Workers' Web Crypto PBKDF2 allows; using it here keeps
+# password hashes portable between this server and the Workers + D1 backend.
+# Verification always uses the count stored in the hash string.
+PBKDF2_ITERATIONS = 100_000
+MIN_PASSWORD = 8
+MAX_PASSWORD = 256
+MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
+REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
+EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
+EXCLUDED_SYNC_PREFIX = 'sat-app:sync-'      # client-side sync bookkeeping
+EMAIL_RE = re.compile(r'^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,63}$')
+
+EXTRA_TYPES = {
+    '.webmanifest': 'application/manifest+json',
+    '.json': 'application/json',
+    '.js': 'text/javascript',
+    '.mjs': 'text/javascript',
+    '.css': 'text/css',
+    '.svg': 'image/svg+xml',
+    '.woff2': 'font/woff2',
+    '.woff': 'font/woff',
+    '.ttf': 'font/ttf',
+    '.png': 'image/png',
+    '.ico': 'image/x-icon',
+    '.webp': 'image/webp',
+    '.md': 'text/markdown; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
+    '.html': 'text/html; charset=utf-8',
+}
+NO_CACHE = ('/', '/index.html', '/landing.html', '/sw.js', '/config.js', '/manifest.json')
+
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob:",
+    "connect-src 'self' https:",
+    "frame-src https://www.desmos.com",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+])
+
+
+# ---------------------------------------------------------------- config
+
+def parse_rate(spec, default):
+    """'10/300' -> (10, 300): at most 10 events per 300 seconds."""
+    try:
+        n, per = spec if isinstance(spec, (tuple, list)) else str(spec).split('/')
+        n, per = int(n), int(per)
+        if n > 0 and per > 0:
+            return n, per
+    except (ValueError, AttributeError):
+        pass
+    return default
+
+
+def load_env_file(path):
+    """KEY=VALUE lines; '#' comments; existing environment variables win."""
+    if not path or not os.path.isfile(path):
+        return
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            k, v = line.split('=', 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+
+
+class Config:
+    def __init__(self, **kw):
+        env = os.environ.get
+        self.host = kw.get('host') or env('HOST', '127.0.0.1')
+        self.port = int(kw.get('port') if kw.get('port') is not None else env('PORT', '8765'))
+        self.db_path = os.path.expanduser(kw.get('db_path') or env('DB_PATH', os.path.join(HERE, 'data', 'daybreak.sqlite3')))
+        self.static_dir = os.path.abspath(os.path.expanduser(kw.get('static_dir') or env('STATIC_DIR', os.path.join(REPO, 'www'))))
+        origins = kw.get('allowed_origins')
+        if origins is None:
+            origins = env('ALLOWED_ORIGINS', '')
+        if isinstance(origins, str):
+            origins = [o.strip().rstrip('/') for o in origins.split(',') if o.strip()]
+        self.allowed_origins = set(origins)
+        self.admin_token = kw.get('admin_token', env('ADMIN_TOKEN', '')) or ''
+        tp = kw.get('trust_proxy')
+        self.trust_proxy = (str(env('TRUST_PROXY', '0')).lower() in ('1', 'true', 'yes')) if tp is None else bool(tp)
+        self.token_ttl = int(float(kw.get('token_ttl_days') or env('TOKEN_TTL_DAYS', '90')) * 86400)
+        self.max_progress = int(kw.get('max_progress_bytes') or env('MAX_PROGRESS_BYTES', '1900000'))
+        self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
+        self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
+        self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
+        self.iterations = PBKDF2_ITERATIONS   # fixed: see PBKDF2_ITERATIONS
+
+
+# ---------------------------------------------------------------- storage
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+  id            INTEGER PRIMARY KEY,
+  email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  created_at    INTEGER NOT NULL,
+  last_login_at INTEGER,
+  entitlements  TEXT NOT NULL DEFAULT '{}'   -- JSON; Stripe webhooks will write here
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash   TEXT PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at   INTEGER NOT NULL,
+  expires_at   INTEGER NOT NULL,
+  last_used_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS progress (
+  user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  data       TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,             -- ms since epoch
+  size       INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reports (
+  id          INTEGER PRIMARY KEY,
+  client_id   TEXT UNIQUE,                 -- lets offline clients retry without duplicates
+  created_at  INTEGER NOT NULL,
+  question_id TEXT,
+  skill       TEXT,
+  section     TEXT,
+  reason      TEXT NOT NULL,
+  message     TEXT NOT NULL DEFAULT '',
+  email       TEXT,
+  user_id     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  app_version TEXT,
+  user_agent  TEXT,
+  status      TEXT NOT NULL DEFAULT 'open'
+);
+CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
+"""
+
+DEFAULT_ENTITLEMENTS = {'plan': 'free', 'earlyAccess': True, 'pass': None}
+
+
+class Store:
+    def __init__(self, path):
+        self.path = path
+        d = os.path.dirname(os.path.abspath(path))
+        os.makedirs(d, exist_ok=True)
+        with self.connect() as db:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.executescript(SCHEMA)
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+
+    def connect(self):
+        db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        db.row_factory = sqlite3.Row
+        db.execute('PRAGMA foreign_keys=ON')
+        db.execute('PRAGMA busy_timeout=10000')
+        return _Closing(db)
+
+
+class _Closing:
+    """Context manager that closes the connection (sqlite3's own only commits)."""
+    def __init__(self, db):
+        self.db = db
+
+    def __enter__(self):
+        return self.db
+
+    def __exit__(self, *exc):
+        self.db.close()
+
+
+def now_ms():
+    return int(time.time() * 1000)
+
+
+def hash_password(password, iterations=PBKDF2_ITERATIONS, salt=None):
+    salt = salt or secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, iterations)
+    return 'pbkdf2_sha256$%d$%s$%s' % (iterations, base64.b64encode(salt).decode(), base64.b64encode(dk).decode())
+
+
+def verify_password(password, stored):
+    try:
+        algo, iters, salt_b64, hash_b64 = stored.split('$')
+        if algo != 'pbkdf2_sha256':
+            return False
+        dk = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), base64.b64decode(salt_b64), int(iters))
+        return hmac.compare_digest(dk, base64.b64decode(hash_b64))
+    except (ValueError, TypeError):
+        return False
+
+
+_DUMMY_HASH = None
+
+
+def dummy_hash(iterations):
+    """Used when an email isn't registered so login takes the same time either way."""
+    global _DUMMY_HASH
+    if _DUMMY_HASH is None:
+        _DUMMY_HASH = hash_password(secrets.token_hex(16), iterations)
+    return _DUMMY_HASH
+
+
+def token_digest(token):
+    return hashlib.sha256(token.encode('ascii', 'ignore')).hexdigest()
+
+
+# ---------------------------------------------------------------- rate limit
+
+class RateLimiter:
+    def __init__(self):
+        self.events = defaultdict(deque)
+        self.lock = threading.Lock()
+
+    def hit(self, key, limit):
+        """Record an event; return seconds to wait if over the limit, else 0."""
+        n, per = limit
+        t = time.monotonic()
+        with self.lock:
+            q = self.events[key]
+            while q and q[0] <= t - per:
+                q.popleft()
+            if len(q) >= n:
+                return max(1, int(q[0] + per - t) + 1)
+            q.append(t)
+            if len(self.events) > 50_000:   # crude memory cap
+                for k in [k for k, v in self.events.items() if not v][:10_000]:
+                    del self.events[k]
+            return 0
+
+
+# ---------------------------------------------------------------- HTTP
+
+class ApiError(Exception):
+    def __init__(self, status, message, code=None, headers=None):
+        super().__init__(message)
+        self.status = status
+        self.message = message
+        self.code = code or {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found',
+                             409: 'conflict', 411: 'length_required', 413: 'too_large',
+                             429: 'rate_limited'}.get(status, 'error')
+        self.headers = headers or {}
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    server_version = 'Daybreak/' + VERSION
+    sys_version = ''
+    protocol_version = 'HTTP/1.1'
+    timeout = 30            # seconds of socket inactivity before the connection is dropped
+
+    extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map, **EXTRA_TYPES)
+
+    # The static directory is passed in by Server's BoundHandler subclass.
+
+    # ---------- plumbing
+    @property
+    def cfg(self):
+        return self.server.cfg
+
+    def log_message(self, fmt, *args):
+        sys.stderr.write('%s %s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), self.client_ip(), fmt % args))
+
+    def client_ip(self):
+        headers = getattr(self, 'headers', None)
+        if self.cfg.trust_proxy and headers is not None:
+            cf = headers.get('CF-Connecting-IP', '')    # set by Cloudflare Tunnel
+            if cf:
+                return cf.strip()[:64]
+            fwd = headers.get('X-Forwarded-For', '')     # tailscale serve / funnel
+            if fwd:
+                return fwd.split(',')[-1].strip()[:64]
+        return self.client_address[0]
+
+    def cors_origin(self):
+        headers = getattr(self, 'headers', None)
+        origin = ((headers.get('Origin') if headers is not None else '') or '').rstrip('/')
+        if origin and (origin in self.cfg.allowed_origins or '*' in self.cfg.allowed_origins):
+            return origin
+        return None
+
+    def end_headers(self):
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+        self.send_header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
+        self.send_header('Content-Security-Policy', CSP)
+        headers = getattr(self, 'headers', None)
+        if headers is not None and headers.get('X-Forwarded-Proto') == 'https':
+            self.send_header('Strict-Transport-Security', 'max-age=31536000')
+        if getattr(self, 'path', '').startswith('/api/'):
+            self.send_header('Cache-Control', 'no-store')
+            origin = self.cors_origin()
+            if origin:
+                self.send_header('Access-Control-Allow-Origin', origin)
+                self.send_header('Vary', 'Origin')
+        super().end_headers()
+
+    def send_json(self, status, obj, headers=None):
+        body = json.dumps(obj, separators=(',', ':')).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
+
+    def read_json(self, limit=MAX_JSON_BYTES):
+        if self.headers.get('Transfer-Encoding'):
+            raise ApiError(411, 'Send a Content-Length body, not chunked.')
+        try:
+            length = int(self.headers.get('Content-Length') or 0)
+        except ValueError:
+            raise ApiError(400, 'Bad Content-Length.')
+        if length > limit:
+            self.close_connection = True   # don't read a huge body we're rejecting
+            raise ApiError(413, 'Request body is too large (limit %d bytes).' % limit)
+        raw = self.rfile.read(length) if length > 0 else b''
+        self._body_read = True
+        if not raw:
+            return {}
+        try:
+            data = json.loads(raw.decode('utf-8'))
+        except (ValueError, UnicodeDecodeError):
+            raise ApiError(400, 'Body must be JSON.')
+        if not isinstance(data, dict):
+            raise ApiError(400, 'Body must be a JSON object.')
+        return data
+
+    def rate(self, bucket, key, limit):
+        wait = self.server.limiter.hit(bucket + ':' + key, limit)
+        if wait:
+            raise ApiError(429, 'Too many attempts. Try again in %d seconds.' % wait,
+                           headers={'Retry-After': str(wait)})
+
+    def bearer(self):
+        auth = self.headers.get('Authorization') or ''
+        if auth.lower().startswith('bearer '):
+            return auth[7:].strip()
+        return ''
+
+    def current_user(self, db, required=True):
+        token = self.bearer()
+        if token:
+            row = db.execute(
+                'SELECT u.*, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id '
+                'WHERE s.token_hash = ? AND s.expires_at > ?', (token_digest(token), int(time.time()))).fetchone()
+            if row:
+                db.execute('UPDATE sessions SET last_used_at = ? WHERE token_hash = ?', (int(time.time()), row['token_hash']))
+                return row
+        if required:
+            raise ApiError(401, 'Log in again to continue.')
+        return None
+
+    # ---------- dispatch
+    def do_OPTIONS(self):
+        if self.path.startswith('/api/'):
+            self.send_response(204)
+            if self.cors_origin():
+                self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+                self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+                self.send_header('Access-Control-Max-Age', '600')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+        else:
+            self.send_error(405)
+
+    def do_GET(self):
+        if self.path.startswith('/api/'):
+            return self.api('GET')
+        return self.static(head=False)
+
+    def do_HEAD(self):
+        if self.path.startswith('/api/'):
+            return self.api('GET')
+        return self.static(head=True)
+
+    def do_POST(self):
+        return self.api('POST') if self.path.startswith('/api/') else self.send_error(405)
+
+    def do_PUT(self):
+        return self.api('PUT') if self.path.startswith('/api/') else self.send_error(405)
+
+    def do_DELETE(self):
+        return self.api('DELETE') if self.path.startswith('/api/') else self.send_error(405)
+
+    def api(self, method):
+        path = urllib.parse.urlsplit(self.path).path.rstrip('/')
+        route = ROUTES.get((method, path))
+        self._cache = None
+        self._body_read = False
+        keep = self.close_connection
+        if self.headers.get('Content-Length', '0') not in ('', '0'):
+            # If a route answers without reading the body (an error, a rate limit),
+            # the leftover bytes would corrupt the next keep-alive request.
+            self.close_connection = True
+        try:
+            if route is None:
+                if any(p == path for (_, p) in ROUTES):
+                    raise ApiError(405, 'Method not allowed.', code='method_not_allowed')
+                raise ApiError(404, 'No such endpoint.')
+            with self.server.store.connect() as db:
+                status, obj = route(self, db)
+            self.send_json(status, obj)
+        except ApiError as e:
+            self.send_json(e.status, {'error': e.message, 'code': e.code}, e.headers)
+        except Exception as e:  # pragma: no cover - logged, generic message to client
+            self.log_error('API error on %s %s: %r', method, path, e)
+            self.send_json(500, {'error': 'Server error.', 'code': 'server_error'})
+        if self._body_read:
+            self.close_connection = keep
+
+    # ---------- static
+    def static(self, head):
+        path = urllib.parse.urlsplit(self.path).path
+        if path in NO_CACHE or path.endswith('.html'):
+            self._cache = 'no-cache'
+        elif '/vendor/' in path or '/icons/' in path:
+            self._cache = 'public, max-age=604800'
+        else:
+            self._cache = 'no-cache'
+        # never serve dotfiles (e.g. .DS_Store, .git)
+        if any(part.startswith('.') for part in path.split('/') if part):
+            return self.send_error(404)
+        if head:
+            return super().do_HEAD()
+        return super().do_GET()
+
+    def send_response(self, code, message=None):
+        super().send_response(code, message)
+        cache = getattr(self, '_cache', None)
+        if cache and not getattr(self, 'path', '/api/').startswith('/api/'):
+            self.send_header('Cache-Control', cache)
+
+    def list_directory(self, path):
+        self.send_error(404)
+        return None
+
+
+# ---------------------------------------------------------------- routes
+
+def user_json(row):
+    try:
+        ent = json.loads(row['entitlements'] or '{}')
+    except ValueError:
+        ent = {}
+    return {'email': row['email'], 'createdAt': row['created_at'] * 1000, 'entitlements': {**DEFAULT_ENTITLEMENTS, **ent}}
+
+
+def issue_token(h, db, user_id):
+    token = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip('=')
+    t = int(time.time())
+    db.execute('INSERT INTO sessions (token_hash, user_id, created_at, expires_at, last_used_at) VALUES (?,?,?,?,?)',
+               (token_digest(token), user_id, t, t + h.cfg.token_ttl, t))
+    db.execute('DELETE FROM sessions WHERE expires_at <= ?', (t,))
+    return token
+
+
+def clean_email(data):
+    email = str(data.get('email') or '').strip().lower()
+    if len(email) > 254 or not EMAIL_RE.match(email):
+        raise ApiError(400, 'Enter a valid email address.', code='bad_email')
+    return email
+
+
+def clean_password(data):
+    pw = data.get('password')
+    if not isinstance(pw, str) or len(pw) < MIN_PASSWORD:
+        raise ApiError(400, 'Use a password of at least %d characters.' % MIN_PASSWORD, code='weak_password')
+    if len(pw) > MAX_PASSWORD:
+        raise ApiError(400, 'That password is too long.', code='bad_password')
+    return pw
+
+
+def r_health(h, db):
+    return 200, {'ok': True, 'name': APP_NAME, 'version': VERSION, 'time': now_ms()}
+
+
+def r_signup(h, db):
+    h.rate('signup', h.client_ip(), h.cfg.rate_signup)
+    data = h.read_json()
+    email, pw = clean_email(data), clean_password(data)
+    pw_hash = hash_password(pw, h.cfg.iterations)
+    try:
+        cur = db.execute('INSERT INTO users (email, password_hash, created_at, entitlements) VALUES (?,?,?,?)',
+                         (email, pw_hash, int(time.time()), json.dumps(DEFAULT_ENTITLEMENTS)))
+    except sqlite3.IntegrityError:
+        raise ApiError(409, 'An account with that email already exists. Log in instead.', code='email_taken')
+    token = issue_token(h, db, cur.lastrowid)
+    row = db.execute('SELECT * FROM users WHERE id = ?', (cur.lastrowid,)).fetchone()
+    return 201, {'token': token, 'user': user_json(row)}
+
+
+def r_login(h, db):
+    data = h.read_json()
+    email = str(data.get('email') or '').strip().lower()
+    h.rate('login-ip', h.client_ip(), h.cfg.rate_login)
+    h.rate('login-email', email, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
+    pw = data.get('password') if isinstance(data.get('password'), str) else ''
+    row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
+    ok = verify_password(pw[:MAX_PASSWORD], row['password_hash'] if row else dummy_hash(h.cfg.iterations))
+    if not row or not ok:
+        raise ApiError(401, 'That email and password don\'t match an account.', code='bad_credentials')
+    db.execute('UPDATE users SET last_login_at = ? WHERE id = ?', (int(time.time()), row['id']))
+    return 200, {'token': issue_token(h, db, row['id']), 'user': user_json(row)}
+
+
+def r_logout(h, db):
+    token = h.bearer()
+    if token:
+        db.execute('DELETE FROM sessions WHERE token_hash = ?', (token_digest(token),))
+    return 200, {'ok': True}
+
+
+def r_account(h, db):
+    user = h.current_user(db)
+    prog = db.execute('SELECT updated_at, size FROM progress WHERE user_id = ?', (user['id'],)).fetchone()
+    out = user_json(user)
+    out['progress'] = {'updatedAt': prog['updated_at'], 'size': prog['size']} if prog else None
+    return 200, {'user': out}
+
+
+def r_get_progress(h, db):
+    user = h.current_user(db)
+    row = db.execute('SELECT data, updated_at FROM progress WHERE user_id = ?', (user['id'],)).fetchone()
+    if not row:
+        return 200, {'data': None, 'updatedAt': 0}
+    return 200, {'data': json.loads(row['data']), 'updatedAt': row['updated_at']}
+
+
+def r_put_progress(h, db):
+    user = h.current_user(db)
+    body = h.read_json(limit=h.cfg.max_progress)
+    data = body.get('data')
+    if not isinstance(data, dict):
+        raise ApiError(400, '"data" must be an object.')
+    keys = data.get('keys')
+    if keys is not None:
+        if not isinstance(keys, dict):
+            raise ApiError(400, '"data.keys" must be an object.')
+        for k, v in keys.items():
+            if not k.startswith('sat-app:') or k in EXCLUDED_SYNC_KEYS or k.startswith(EXCLUDED_SYNC_PREFIX):
+                raise ApiError(400, 'Key %r is not synced.' % k[:80])
+            if not isinstance(v, str):
+                raise ApiError(400, 'Values in "data.keys" must be strings (raw localStorage values).')
+    blob = json.dumps(data, separators=(',', ':'))
+    base = body.get('baseUpdatedAt')
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        row = db.execute('SELECT updated_at FROM progress WHERE user_id = ?', (user['id'],)).fetchone()
+        current = row['updated_at'] if row else 0
+        if base is not None and int(base or 0) != current:
+            raise ApiError(409, 'Progress changed on another device; sync again.', code='stale')
+        updated = max(now_ms(), current + 1)
+        db.execute('INSERT INTO progress (user_id, data, updated_at, size) VALUES (?,?,?,?) '
+                   'ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at, size = excluded.size',
+                   (user['id'], blob, updated, len(blob)))
+        db.execute('COMMIT')
+    except BaseException:
+        db.execute('ROLLBACK')
+        raise
+    return 200, {'ok': True, 'updatedAt': updated, 'size': len(blob)}
+
+
+def r_delete_account(h, db):
+    user = h.current_user(db)
+    data = h.read_json()
+    if not verify_password(str(data.get('password') or '')[:MAX_PASSWORD], user['password_hash']):
+        raise ApiError(403, 'Password is incorrect.', code='bad_credentials')
+    db.execute('DELETE FROM users WHERE id = ?', (user['id'],))   # cascades to sessions + progress
+    return 200, {'ok': True}
+
+
+def _text(v, n):
+    return str(v)[:n] if v not in (None, '') else None
+
+
+def r_report(h, db):
+    h.rate('report', h.client_ip(), h.cfg.rate_report)
+    data = h.read_json()
+    reason = str(data.get('reason') or '')
+    if reason not in REPORT_REASONS:
+        raise ApiError(400, 'Pick a reason.', code='bad_reason')
+    message = str(data.get('message') or '').strip()[:4000]
+    email = str(data.get('email') or '').strip().lower()
+    if email and not EMAIL_RE.match(email):
+        raise ApiError(400, 'That email address doesn\'t look right. Leave it blank if you prefer.', code='bad_email')
+    if reason == 'other' and not message and not data.get('questionId'):
+        raise ApiError(400, 'Tell us what went wrong.', code='empty')
+    user = h.current_user(db, required=False)
+    client_id = _text(data.get('clientId'), 64)
+    cur = db.execute(
+        'INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, email, '
+        'user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+        (client_id, int(time.time()), _text(data.get('questionId'), 80), _text(data.get('skill'), 80),
+         _text(data.get('section'), 20), reason, message, email or None, user['id'] if user else None,
+         _text(data.get('appVersion'), 20), _text(h.headers.get('User-Agent'), 300)))
+    if cur.rowcount == 0 and client_id:
+        row = db.execute('SELECT id FROM reports WHERE client_id = ?', (client_id,)).fetchone()
+        return 200, {'ok': True, 'id': row['id'], 'duplicate': True}
+    return 201, {'ok': True, 'id': cur.lastrowid}
+
+
+def report_rows(db, status='open', limit=200):
+    q = 'SELECT r.*, u.email AS account_email FROM reports r LEFT JOIN users u ON u.id = r.user_id'
+    args = []
+    if status != 'all':
+        q += ' WHERE r.status = ?'
+        args.append(status)
+    q += ' ORDER BY r.created_at DESC, r.id DESC LIMIT ?'
+    args.append(limit)
+    out = []
+    for r in db.execute(q, args):
+        out.append({'id': r['id'], 'createdAt': r['created_at'] * 1000, 'questionId': r['question_id'],
+                    'skill': r['skill'], 'section': r['section'], 'reason': r['reason'], 'message': r['message'],
+                    'email': r['email'] or r['account_email'], 'appVersion': r['app_version'],
+                    'userAgent': r['user_agent'], 'status': r['status']})
+    return out
+
+
+def r_admin_reports(h, db):
+    token = h.bearer()
+    if not h.cfg.admin_token:
+        raise ApiError(404, 'Admin API is off. Set ADMIN_TOKEN to enable it.')
+    if not token or not hmac.compare_digest(token.encode(), h.cfg.admin_token.encode()):
+        h.rate('admin', h.client_ip(), (20, 300))
+        raise ApiError(401, 'Bad admin token.')
+    qs = urllib.parse.parse_qs(urllib.parse.urlsplit(h.path).query)
+    status = (qs.get('status') or ['open'])[0]
+    try:
+        limit = max(1, min(1000, int((qs.get('limit') or ['200'])[0])))
+    except ValueError:
+        limit = 200
+    rows = report_rows(db, status, limit)
+    return 200, {'reports': rows, 'count': len(rows)}
+
+
+ROUTES = {
+    ('GET', '/api/health'): r_health,
+    ('POST', '/api/signup'): r_signup,
+    ('POST', '/api/login'): r_login,
+    ('POST', '/api/logout'): r_logout,
+    ('GET', '/api/account'): r_account,
+    ('DELETE', '/api/account'): r_delete_account,
+    ('GET', '/api/progress'): r_get_progress,
+    ('PUT', '/api/progress'): r_put_progress,
+    ('POST', '/api/report'): r_report,
+    ('GET', '/api/admin/reports'): r_admin_reports,
+}
+
+
+# ---------------------------------------------------------------- server
+
+class Server(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.store = Store(cfg.db_path)
+        self.limiter = RateLimiter()
+        static_dir = cfg.static_dir
+
+        class BoundHandler(Handler):
+            def __init__(self, *a, **kw):
+                http.server.SimpleHTTPRequestHandler.__init__(self, *a, directory=static_dir, **kw)
+
+        super().__init__((cfg.host, cfg.port), BoundHandler)
+
+
+def make_server(cfg=None, **kw):
+    for ext, t in EXTRA_TYPES.items():
+        mimetypes.add_type(t.split(';')[0], ext)
+    return Server(cfg or Config(**kw))
+
+
+# ---------------------------------------------------------------- CLI
+
+def cmd_serve(cfg):
+    if not os.path.isfile(os.path.join(cfg.static_dir, 'index.html')):
+        sys.exit('No index.html in %s (set STATIC_DIR or --static).' % cfg.static_dir)
+    srv = make_server(cfg)
+    host, port = srv.server_address[:2]
+    print('%s %s serving %s on http://%s:%d/' % (APP_NAME, VERSION, cfg.static_dir, host, port), flush=True)
+    print('  database: %s' % cfg.db_path, flush=True)
+    print('  allowed origins: %s' % (', '.join(sorted(cfg.allowed_origins)) or '(same origin only)'), flush=True)
+    print('  admin API: %s' % ('on' if cfg.admin_token else 'off (set ADMIN_TOKEN)'), flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+
+
+def cmd_reports(cfg, args):
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        rows = report_rows(db, 'all' if args.all else 'open', args.limit)
+    if args.json:
+        print(json.dumps(rows, indent=2))
+        return
+    if not rows:
+        print('No %sreports.' % ('' if args.all else 'open '))
+        return
+    for r in rows:
+        when = time.strftime('%Y-%m-%d %H:%M', time.localtime(r['createdAt'] / 1000))
+        print('#%-5d %s  [%s] %-12s %s%s' % (r['id'], when, r['status'], r['reason'],
+                                              r['questionId'] or '(no question)',
+                                              ('  <' + r['email'] + '>') if r['email'] else ''))
+        if r['skill'] or r['section']:
+            print('       %s / %s' % (r['section'] or '-', r['skill'] or '-'))
+        if r['message']:
+            for line in r['message'].splitlines():
+                print('       ' + line)
+    print('\n%d report(s). Mark one done with: python3 server/app.py resolve <id>' % len(rows))
+
+
+def cmd_resolve(cfg, args):
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        cur = db.execute('UPDATE reports SET status = ? WHERE id = ?', ('open' if args.reopen else 'resolved', args.id))
+    if not cur.rowcount:
+        sys.exit('No report #%d.' % args.id)
+    print('Report #%d %s.' % (args.id, 'reopened' if args.reopen else 'resolved'))
+
+
+def cmd_reset_password(cfg, args):
+    store = Store(cfg.db_path)
+    email = args.email.strip().lower()
+    with store.connect() as db:
+        row = db.execute('SELECT id FROM users WHERE email = ?', (email,)).fetchone()
+        if not row:
+            sys.exit('No account for %s.' % email)
+        if args.password_stdin:
+            pw = sys.stdin.readline().rstrip('\n')
+        else:
+            pw = getpass.getpass('New password for %s: ' % email)
+            if pw != getpass.getpass('Repeat: '):
+                sys.exit('Passwords did not match.')
+        if len(pw) < MIN_PASSWORD:
+            sys.exit('Use at least %d characters.' % MIN_PASSWORD)
+        db.execute('UPDATE users SET password_hash = ? WHERE id = ?', (hash_password(pw, cfg.iterations), row['id']))
+        db.execute('DELETE FROM sessions WHERE user_id = ?', (row['id'],))
+    print('Password for %s changed; all their devices are logged out.' % email)
+
+
+def cmd_backup(cfg, args):
+    store = Store(cfg.db_path)
+    dest = os.path.expanduser(args.dest)
+    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
+    src = sqlite3.connect(store.path)
+    out = sqlite3.connect(dest)
+    try:
+        src.backup(out)     # consistent online copy, safe while the server runs
+    finally:
+        out.close()
+        src.close()
+    os.chmod(dest, 0o600)
+    print('Backed up %s -> %s' % (store.path, dest))
+
+
+EXPORT_FORMAT = 'daybreak-export'
+
+
+def _ent(raw):
+    try:
+        return json.loads(raw or '{}')
+    except ValueError:
+        return {}
+
+
+def export_data(db):
+    """Everything except login sessions, in the format documented in server/API.md."""
+    users = [{'id': r['id'], 'email': r['email'], 'password_hash': r['password_hash'],
+              'created_at': r['created_at'], 'last_login_at': r['last_login_at'],
+              'entitlements': _ent(r['entitlements'])}
+             for r in db.execute('SELECT * FROM users ORDER BY id')]
+    progress = [{'user_id': r['user_id'], 'data': json.loads(r['data']), 'updated_at': r['updated_at']}
+                for r in db.execute('SELECT * FROM progress ORDER BY user_id')]
+    reports = [{k: r[k] for k in ('id', 'client_id', 'created_at', 'question_id', 'skill', 'section', 'reason',
+                                  'message', 'email', 'user_id', 'app_version', 'user_agent', 'status')}
+               for r in db.execute('SELECT * FROM reports ORDER BY id')]
+    return {'format': EXPORT_FORMAT, 'version': 1, 'exported_at': now_ms(),
+            'users': users, 'progress': progress, 'reports': reports}
+
+
+def import_data(db, dump, replace=False):
+    """Load an export. Users are matched by email (ids are remapped); existing users
+    and their progress are kept unless replace=True wipes the database first."""
+    if dump.get('format') != EXPORT_FORMAT or dump.get('version') != 1:
+        raise ValueError('Not a daybreak-export version 1 file.')
+    counts = {'users': 0, 'users_skipped': 0, 'progress': 0, 'reports': 0}
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        if replace:
+            for t in ('sessions', 'progress', 'reports', 'users'):
+                db.execute('DELETE FROM ' + t)
+        idmap = {}
+        for u in dump.get('users', []):
+            email = str(u['email']).strip().lower()
+            if not str(u.get('password_hash', '')).startswith('pbkdf2_sha256$'):
+                raise ValueError('User %s has an unsupported password hash.' % email)
+            row = db.execute('SELECT id FROM users WHERE email = ?', (email,)).fetchone()
+            if row:
+                idmap[u['id']] = None          # keep the existing account untouched
+                counts['users_skipped'] += 1
+                continue
+            cur = db.execute('INSERT INTO users (email, password_hash, created_at, last_login_at, entitlements) '
+                             'VALUES (?,?,?,?,?)', (email, u['password_hash'], int(u.get('created_at') or time.time()),
+                                                    u.get('last_login_at'), json.dumps(u.get('entitlements') or {})))
+            idmap[u['id']] = cur.lastrowid
+            counts['users'] += 1
+        for p in dump.get('progress', []):
+            uid = idmap.get(p['user_id'])
+            if not uid:
+                continue
+            blob = json.dumps(p['data'], separators=(',', ':'))
+            db.execute('INSERT OR REPLACE INTO progress (user_id, data, updated_at, size) VALUES (?,?,?,?)',
+                       (uid, blob, int(p['updated_at']), len(blob)))
+            counts['progress'] += 1
+        for r in dump.get('reports', []):
+            cur = db.execute(
+                'INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, '
+                'email, user_id, app_version, user_agent, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                (r.get('client_id'), int(r['created_at']), r.get('question_id'), r.get('skill'), r.get('section'),
+                 r['reason'], r.get('message') or '', r.get('email'), idmap.get(r.get('user_id')),
+                 r.get('app_version'), r.get('user_agent'), r.get('status') or 'open'))
+            counts['reports'] += cur.rowcount
+        db.execute('COMMIT')
+    except BaseException:
+        db.execute('ROLLBACK')
+        raise
+    return counts
+
+
+def cmd_export(cfg, args):
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        dump = export_data(db)
+    out = os.path.expanduser(args.file)
+    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # contains password hashes
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        json.dump(dump, fh, indent=1)
+    print('Exported %d users, %d progress blobs, %d reports -> %s'
+          % (len(dump['users']), len(dump['progress']), len(dump['reports']), out))
+
+
+def cmd_import(cfg, args):
+    with open(os.path.expanduser(args.file), encoding='utf-8') as fh:
+        dump = json.load(fh)
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        try:
+            c = import_data(db, dump, replace=args.replace)
+        except ValueError as e:
+            sys.exit(str(e))
+    print('Imported %(users)d users (%(users_skipped)d already existed, kept), %(progress)d progress blobs, '
+          '%(reports)d reports.' % c)
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    p = argparse.ArgumentParser(prog='app.py', description='Daybreak server and admin CLI.')
+    p.add_argument('--host', help='bind address (env HOST, default 127.0.0.1)')
+    p.add_argument('--port', type=int, help='port (env PORT, default 8765)')
+    p.add_argument('--db', dest='db_path', help='SQLite file (env DB_PATH)')
+    p.add_argument('--static', dest='static_dir', help='directory to serve (env STATIC_DIR, default ../www)')
+    p.add_argument('--allowed-origins', help='comma-separated CORS origins (env ALLOWED_ORIGINS)')
+    p.add_argument('--env-file', help='KEY=VALUE file loaded before reading env (env DAYBREAK_ENV_FILE)')
+    sub = p.add_subparsers(dest='cmd')
+    sub.add_parser('serve', help='run the web server (default)')
+    rp = sub.add_parser('reports', help='list error reports')
+    rp.add_argument('--all', action='store_true', help='include resolved reports')
+    rp.add_argument('--limit', type=int, default=200)
+    rp.add_argument('--json', action='store_true')
+    rs = sub.add_parser('resolve', help='mark a report resolved')
+    rs.add_argument('id', type=int)
+    rs.add_argument('--reopen', action='store_true')
+    pw = sub.add_parser('reset-password', help='set a new password for an account')
+    pw.add_argument('email')
+    pw.add_argument('--password-stdin', action='store_true', help='read the new password from stdin')
+    bk = sub.add_parser('backup', help='write a consistent copy of the database')
+    bk.add_argument('dest')
+    ex = sub.add_parser('export', help='dump users, progress and reports to JSON (see API.md)')
+    ex.add_argument('file')
+    im = sub.add_parser('import', help='load a JSON export (users matched by email)')
+    im.add_argument('file')
+    im.add_argument('--replace', action='store_true', help='wipe this database first')
+    args = p.parse_args(argv)
+
+    load_env_file(args.env_file or os.environ.get('DAYBREAK_ENV_FILE'))
+    cfg = Config(host=args.host, port=args.port, db_path=args.db_path, static_dir=args.static_dir,
+                 allowed_origins=args.allowed_origins)
+    cmd = args.cmd or 'serve'
+    if cmd == 'serve':
+        cmd_serve(cfg)
+    elif cmd == 'reports':
+        cmd_reports(cfg, args)
+    elif cmd == 'resolve':
+        cmd_resolve(cfg, args)
+    elif cmd == 'reset-password':
+        cmd_reset_password(cfg, args)
+    elif cmd == 'backup':
+        cmd_backup(cfg, args)
+    elif cmd == 'export':
+        cmd_export(cfg, args)
+    elif cmd == 'import':
+        cmd_import(cfg, args)
+
+
+if __name__ == '__main__':
+    main()

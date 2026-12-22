@@ -1,0 +1,502 @@
+{
+ "questions": [
+  {
+   "id": "b-one-variable-data-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 6 numbers 3, 8, 11, 16, $x$, and $y$, where $x < y$. The mean of the data set is 11, and the median of the data set is 10. What is the value of $y$?",
+   "answer": "19",
+   "explanation": "The sum of the 6 numbers is $6(11) = 66$, so $x + y = 66 - 38 = 28$. Because $x < y$, $x < 14 < y$. With 6 numbers, the median is the mean of the 3rd and 4th numbers in order, so those two numbers must add to 20. If $x \\le 8$, the 3rd and 4th numbers are 8 and 11, whose mean is 9.5, not 10. If $11 \\le x < 14$, the 3rd and 4th numbers are 11 and $x$, which add to at least 22, too large. So $8 < x < 11$, and the 3rd and 4th numbers are $x$ and 11: $x + 11 = 20$ gives $x = 9$. Then $y = 28 - 9 = 19$. Check: 3, 8, 9, 11, 16, 19 has sum 66 and median 10."
+  },
+  {
+   "id": "b-one-variable-data-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A list of 7 positive integers has a mean of 10 and a median of 9. The list has exactly one mode, which is 12. What is the least possible range of the list?",
+   "choices": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "10"
+   },
+   "answer": "B",
+   "explanation": "The sum is $7(10) = 70$. In order the list is $a \\le b \\le c \\le 9 \\le e \\le f \\le g$, and since 12 is the mode and is greater than the median, 12 fills at least two of $e$, $f$, $g$. The range is $g - a$ with $g \\ge 12$; a range of 3 or less would force $a = b = c = 9$, making 9 appear four times and become the mode. A range of 4 with $a = 9$ (and $g = 13$) fails the same way, so a range of 4 needs $a = 8$ and $g = 12$. Then $e = f = g = 12$, and $a + b + c = 70 - 9 - 36 = 25$ with each of $a$, $b$, $c$ equal to 8 or 9. Taking 8, 8, 9 works: the list 8, 8, 9, 9, 12, 12, 12 has sum 70, median 9, and the single mode 12 (three times). So the least range is $12 - 8 = 4$.",
+   "rationales": {
+    "A": "This is $12 - 9$, which treats the median as the smallest value; the values below the median must be smaller and pull the range above 3.",
+    "C": "This comes from 8, 8, 8, 9, 12, 12, 13, which has the right sum and median but makes 8 (three times) the mode instead of 12.",
+    "D": "This assumes 12 appears exactly twice, as in 6, 7, 8, 9, 12, 12, 16; letting 12 appear three times allows a much smaller range."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A museum asked visitors how many times they had visited in the past year. The results are shown in the table, where $a$ and $b$ are positive integers.\n\n| Number of visits | Number of visitors |\n| 0 | $a$ |\n| 1 | 5 |\n| 2 | 4 |\n| 3 | $b$ |\n| 4 | 5 |\n\nThe median number of visits is 2.5, and the mean number of visits is 2.1. How many visitors reported exactly 3 visits?",
+   "choices": {
+    "A": "6",
+    "B": "10",
+    "C": "15",
+    "D": "30"
+   },
+   "answer": "B",
+   "explanation": "There are $a + b + 14$ visitors. A median of 2.5 means the two middle values are 2 and 3, so exactly half of the visitors reported 2 or fewer visits: $a + 9 = \\frac{a + b + 14}{2}$, which gives $b = a + 4$. The total number of visits is $5 + 8 + 3b + 20 = 33 + 3b$, so $\\frac{33 + 3b}{a + b + 14} = 2.1$. Substituting $b = a + 4$: $45 + 3a = 2.1(2a + 18) = 4.2a + 37.8$, so $1.2a = 7.2$ and $a = 6$. Then $b = 10$. Check: 30 visitors, the 15th value is 2 and the 16th is 3, and the mean is $\\frac{63}{30} = 2.1$.",
+   "rationales": {
+    "A": "This is the value of $a$, the number of visitors who reported 0 visits, not the number who reported 3.",
+    "C": "This is half of the 30 visitors, the position of the lower middle value, rather than the frequency of 3 visits.",
+    "D": "This is the total number of visitors, $a + b + 14$, rather than the number who reported exactly 3 visits."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 10 different numbers. The least number in the data set is replaced by a number equal to the median of the original data set. Which of the following must be true about the new data set compared with the original data set?\n\nI. The mean is greater.\nII. The median is the same.\nIII. The range is smaller.",
+   "choices": {
+    "A": "I only",
+    "B": "I and II only",
+    "C": "I and III only",
+    "D": "I, II, and III"
+   },
+   "answer": "C",
+   "explanation": "Write the original numbers in order as $x_1 < x_2 < \\dots < x_{10}$, with median $m = \\frac{x_5 + x_6}{2}$, so $x_5 < m < x_6$. Statement I: $x_1$ is replaced by the larger number $m$, so the sum and the mean increase. Statement II: the new list in order is $x_2, x_3, x_4, x_5, m, x_6, \\dots, x_{10}$, so the 5th and 6th values are now $m$ and $x_6$, and the new median is $\\frac{m + x_6}{2}$, which is greater than $m$. So II is false. Statement III: the least value is now $x_2$ (since $x_2 < m$), and the greatest is still $x_{10}$, so the range drops from $x_{10} - x_1$ to $x_{10} - x_2$. Only I and III must be true.",
+   "rationales": {
+    "A": "This misses that the least value becomes $x_2$, which is greater than $x_1$, so the range must shrink.",
+    "B": "This assumes the median cannot move when the new value equals the old median; the middle pair becomes $m$ and $x_6$, so the median rises.",
+    "D": "Statement II fails: the new middle pair is $m$ and $x_6$, so the new median is above the original median."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "Each value $v$ in a data set was transformed into $50 - 3v$. The transformed data set has a minimum of 2, a first quartile of 11, a median of 20, a third quartile of 26, and a maximum of 35. What is the third quartile of the original data set?",
+   "choices": {
+    "A": "5",
+    "B": "8",
+    "C": "13",
+    "D": "17"
+   },
+   "answer": "C",
+   "explanation": "Solving $w = 50 - 3v$ for $v$ gives $v = \\frac{50 - w}{3}$. Because multiplying by $-3$ reverses the order of the values, the largest original values become the smallest transformed values. So the original third quartile corresponds to the transformed first quartile, 11: $v = \\frac{50 - 11}{3} = 13$. (Similarly the original first quartile is $\\frac{50 - 26}{3} = 8$, and the original maximum is $\\frac{50 - 2}{3} = 16$.)",
+   "rationales": {
+    "A": "This is the original interquartile range, $\\frac{26 - 11}{3} = 5$, not the original third quartile.",
+    "B": "This undoes the transformation on the transformed third quartile, 26, without noticing that the order reverses; 8 is the original first quartile.",
+    "D": "This applies the rule $50 - 3v$ to 11 again instead of reversing it; the inverse is $v = \\frac{50 - w}{3}$."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "An orchard grows two varieties of apples. In a sample, the apples of variety $P$ have a mean mass of 160 grams and the apples of variety $Q$ have a mean mass of 190 grams. If 6 more variety $P$ apples, each with a mass of 160 grams, were added to the sample, the mean mass of all the apples would be 175 grams. If instead 6 more variety $Q$ apples, each with a mass of 190 grams, were added to the original sample, the mean mass of all the apples would be 181 grams. How many apples are in the original sample?",
+   "answer": "24",
+   "explanation": "Let $p$ and $q$ be the numbers of variety $P$ and variety $Q$ apples. Adding six 160-gram apples: $160p + 190q + 960 = 175(p + q + 6)$, which simplifies to $15q - 15p = 90$, so $q - p = 6$. Adding six 190-gram apples instead: $160p + 190q + 1140 = 181(p + q + 6)$, which simplifies to $9q - 21p = -54$, or $7p - 3q = 18$. Substituting $q = p + 6$: $7p - 3p - 18 = 18$, so $p = 9$ and $q = 15$. The original sample has $9 + 15 = 24$ apples."
+  },
+  {
+   "id": "b-one-variable-data-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A chemistry course has two lab sections with 36 students in total. As first listed, the students in section 1 had a mean score of 82 on a lab exam, and the students in section 2 had a mean score of 85. Section 1 was listed with fewer students than section 2. It was then discovered that one student who scored 60 had been listed in section 1 but belongs in section 2. After the student was moved, the two sections had the same mean score. How many students were in section 1 as first listed?",
+   "answer": "12",
+   "explanation": "Moving a student does not change the overall total, so if the two sections end with equal means, each mean equals the overall mean $M$. Let $n$ be the original size of section 1. Then $M = \\frac{82n + 85(36 - n)}{36} = \\frac{3060 - 3n}{36}$, and section 1 after the move has mean $\\frac{82n - 60}{n - 1}$. Setting these equal: $36(82n - 60) = (n - 1)(3060 - 3n)$, so $2952n - 2160 = 3063n - 3n^2 - 3060$, which gives $3n^2 - 111n + 900 = 0$, or $n^2 - 37n + 300 = 0$. So $n = 12$ or $n = 25$. Section 1 had fewer students than section 2, so $n = 12$ (section 2 had 24). Check: $\\frac{984 - 60}{11} = 84$ and $\\frac{2040 + 60}{25} = 84$."
+  },
+  {
+   "id": "b-one-variable-data-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "Visitors to a gallery rated an exhibit on a scale of 1 to 5. The table shows the results, where $k$ is a positive integer.\n\n| Rating | Number of visitors |\n| 1 | 6 |\n| 2 | 7 |\n| 3 | $k$ |\n| 4 | 10 |\n| 5 | 9 |\n\nThe median rating is 3, and the data set has exactly one mode, which is 4. How many different values of $k$ are possible?",
+   "answer": "3",
+   "explanation": "For 4 to be the only mode, its frequency 10 must exceed every other frequency, so $k \\le 9$. There are $32 + k$ ratings; 13 of them are 1 or 2, and $13 + k$ are 3 or less. If $k$ is odd, the median is the single middle rating in position $\\frac{33 + k}{2}$, which must be at most $13 + k$: this gives $k \\ge 7$. If $k$ is even, the median averages positions $\\frac{32 + k}{2}$ and $\\frac{34 + k}{2}$; both must be 3, so $\\frac{34 + k}{2} \\le 13 + k$, which gives $k \\ge 8$. (For $k = 6$, the middle ratings are a 3 and a 4, so the median would be 3.5.) So $k$ can be 7, 8, or 9: 3 values."
+  },
+  {
+   "id": "b-one-variable-data-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A data set consists of the 8 numbers 4, 6, 9, 13, 16, 22, 25, and $x$. The interquartile range of the data set is 12.5. (Use this method: the first quartile is the median of the 4 smallest numbers, and the third quartile is the median of the 4 largest numbers.) Which of the following could be the value of $x$?",
+   "choices": {
+    "A": "6.5",
+    "B": "15",
+    "C": "18",
+    "D": "20"
+   },
+   "answer": "C",
+   "explanation": "With 8 numbers in order, the lower half is the 4 smallest and the upper half is the 4 largest, so the first quartile is the mean of the 2nd and 3rd numbers and the third quartile is the mean of the 6th and 7th. For $x = 18$, the ordered list is 4, 6, 9, 13, 16, 18, 22, 25, so $Q_1 = \\frac{6 + 9}{2} = 7.5$ and $Q_3 = \\frac{18 + 22}{2} = 20$. The interquartile range is $20 - 7.5 = 12.5$, as required.",
+   "rationales": {
+    "A": "This keeps the third quartile at 19, finds that the first quartile must then be 6.5, and sets $x$ equal to it; but with $x = 6.5$, $Q_1 = \\frac{6 + 6.5}{2} = 6.25$ and the interquartile range is 12.75.",
+    "B": "Any $x$ between 9 and 16 leaves both quartiles at $\\frac{6+9}{2} = 7.5$ and $\\frac{16+22}{2} = 19$, so $x = 15$ gives an interquartile range of 11.5, not 12.5.",
+    "D": "This finds that the third quartile must be 20 and sets $x$ equal to it; but with $x = 20$, $Q_3 = \\frac{20 + 22}{2} = 21$ and the interquartile range is 13.5."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of 13 numbers. When the greatest number is removed, the mean of the remaining numbers is 2.5 less than the mean of the original 13 numbers. When instead the least number is removed, the mean of the remaining numbers is 1.5 greater than the mean of the original 13 numbers. What is the range of the original data set?",
+   "answer": "48",
+   "explanation": "Let the original mean be $m$, so the sum is $13m$. Removing the greatest number $G$: $\\frac{13m - G}{12} = m - 2.5$, so $13m - G = 12m - 30$ and $G = m + 30$. Removing the least number $L$: $\\frac{13m - L}{12} = m + 1.5$, so $13m - L = 12m + 18$ and $L = m - 18$. The range is $G - L = (m + 30) - (m - 18) = 48$."
+  },
+  {
+   "id": "b-one-variable-data-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 9 different numbers with a mean of 20, a median of 18, and a standard deviation of 4. Each number $v$ in the data set is replaced by $3v - 5$. Then a 10th number, equal to the mean of the 9 new numbers, is added to the data set. Which of the following is true about the final data set of 10 numbers?",
+   "choices": {
+    "A": "The standard deviation is 12.",
+    "B": "The median is 49.",
+    "C": "The standard deviation is less than 12, and the median is greater than 49.",
+    "D": "The mean is 55, and the standard deviation is 7."
+   },
+   "answer": "C",
+   "explanation": "Replacing each $v$ with $3v - 5$ makes the mean $3(20) - 5 = 55$ and the median $3(18) - 5 = 49$, and it multiplies the standard deviation by 3, giving 12 (subtracting 5 does not change spread). Adding the value 55, which equals the mean, keeps the mean at 55 but adds a value with distance 0 from the mean, so the typical distance from the mean shrinks and the standard deviation drops below 12. For the median: the 9 transformed numbers are different, so in order the 5th is 49 and the 6th is greater than 49. The added 55 is also greater than 49, so in the list of 10 the 5th number is still 49 and the 6th is greater than 49 (the smaller of 55 and the old 6th number). The new median, the mean of the 5th and 6th numbers, is therefore greater than 49.",
+   "rationales": {
+    "A": "This is the standard deviation after the transformation alone; adding a value equal to the mean lowers the standard deviation below 12.",
+    "B": "This is the median of the 9 transformed numbers; with 10 numbers the median averages 49 with a larger number, since 55 is above 49.",
+    "D": "The mean is 55, but the standard deviation is not changed by subtracting 5; it is multiplied by 3 to 12 and then decreases slightly, so it is not 7."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the 6 numbers 6, 9, 13, 18, 22, and $x$. The mean of the data set is 2 greater than the median. What is the value of $x$?",
+   "choices": {
+    "A": "$8.5$",
+    "B": "$10$",
+    "C": "$13$",
+    "D": "$37$"
+   },
+   "answer": "D",
+   "explanation": "The mean is $\\frac{68 + x}{6}$, and the median depends on where $x$ falls. If $x \\le 9$, the median is $\\frac{9 + 13}{2} = 11$, so the mean is 13 and $x = 10$, which contradicts $x \\le 9$. If $9 \\le x \\le 18$, $x$ and 13 are the middle pair, so the median is $\\frac{x + 13}{2}$ and $\\frac{68 + x}{6} = \\frac{x + 13}{2} + 2$, giving $68 + x = 3x + 51$ and $x = 8.5$, which is not between 9 and 18. If $x \\ge 18$, the median is $\\frac{13 + 18}{2} = 15.5$, so the mean is 17.5 and $68 + x = 105$, giving $x = 37$, which is consistent. So $x = 37$.",
+   "rationales": {
+    "A": "This solves the equation for the case where $x$ is one of the two middle values but never checks that 8.5 is actually in the middle; with $x = 8.5$ the median is 11 and the mean is 12.75.",
+    "B": "This assumes the median stays at 11 but forgets to check the case: $x = 10$ moves into the middle and makes the median 11.5 while the mean is 13.",
+    "C": "This reverses the condition, making the median 2 greater than the mean; with $x = 13$ the median is 13 and the mean is 13.5."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 9 different numbers. The mean of the data set is 20, and the median is 18. The numbers 18 and 22 are added to the data set, making 11 numbers. Which of the following must be true about the new data set compared with the original data set?\n\nI. The mean is the same.\nII. The median is the same.\nIII. The range is the same.",
+   "choices": {
+    "A": "I, II, and III",
+    "B": "II and III only",
+    "C": "I and II only",
+    "D": "I only"
+   },
+   "answer": "A",
+   "explanation": "I: the added numbers sum to 40 and have mean 20, so the new mean is $\\frac{180 + 40}{11} = 20$. II: in the original data, 4 numbers are less than 18 and 4 are greater. After adding 18 and 22, there are 4 numbers less than 18, two 18s, and 5 numbers greater than 18, so the 6th of the 11 numbers is 18 and the median is still 18. III: the 4 numbers below the median are each less than 18, so they sum to less than 72, and the 4 numbers above the median sum to more than $180 - 18 - 72 = 90$. So the greatest number is more than $\\frac{90}{4} = 22.5$, which means 22 is not a new maximum; and 18 is not a new minimum because the least number is below 18. The range is unchanged. All three must be true.",
+   "rationales": {
+    "B": "The two added numbers have the same mean as the data set, 20, so the mean is unchanged; this choice wrongly leaves out statement I.",
+    "C": "This assumes 22 might become the new maximum, but the four numbers above the median must sum to more than 90, so the maximum is greater than 22.5.",
+    "D": "This misses that adding one value equal to the median and one value above it leaves 18 as the 6th of the 11 numbers, so the median is unchanged."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Data set $P$ has a mean of 20 and a range of 20. Data set $Q$ has a mean of 50 and a range of 30. The two data sets are combined into one data set. Which of the following could be the range of the combined data set?",
+   "choices": {
+    "A": "20",
+    "B": "25",
+    "C": "30",
+    "D": "32"
+   },
+   "answer": "D",
+   "explanation": "The values in $P$ are not all equal, so its least value is below its mean: $P_{\\min} < 20$. Likewise $Q_{\\max} > 50$, so $Q_{\\min} = Q_{\\max} - 30 > 20$. The combined least value is at most $P_{\\min} < 20$, and the combined greatest value is at least $Q_{\\max} = Q_{\\min} + 30$, so the combined range is at least $Q_{\\min} + 30 - P_{\\min}$, which is greater than $20 + 30 - 20 = 30$. A range of 32 is possible: $P$ = nineteen 19s and one 39 (mean 20, range 20) and $Q$ = one 21 and twenty-nine 51s (mean 50, range 30) combine to a range of $51 - 19 = 32$.",
+   "rationales": {
+    "A": "This uses the range of data set $P$ alone; combining with $Q$ adds values far above 39, so the range must grow.",
+    "B": "This averages the two ranges, but the range of a combined data set can never be less than the range of either part.",
+    "C": "For the range to be exactly 30, all of $P$ would have to fit inside $Q$'s span, which needs $P_{\\min} \\ge Q_{\\min} > 20$, impossible when $P$'s mean is 20."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 6 numbers 4, 9, 9, 15, $x$, and $y$, where $x < y$. The mean of the data set is 10, and the range of the data set is 16. What is the value of $y$?",
+   "answer": "39/2",
+   "explanation": "The sum is $6(10) = 60$, so $x + y = 60 - 37 = 23$, and since $x < y$, $y > 11.5$. If $x \\ge 4$ and $y \\le 15$, the range is $15 - 4 = 11$, not 16. If $x \\ge 4$ and $y > 15$, the range is $y - 4 = 16$, so $y = 20$ and $x = 3$, which contradicts $x \\ge 4$. If $x < 4$, then $y = 23 - x > 19$, so the range is $y - x = 23 - 2x = 16$, giving $x = 3.5$ and $y = 19.5$, which is consistent. So $y = 19.5$. Check: 3.5, 4, 9, 9, 15, 19.5 has sum 60 and range 16.",
+   "accept": [
+    "19.5"
+   ]
+  },
+  {
+   "id": "b-one-variable-data-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A data set of 11 values has a mean of 40 and a standard deviation of 20. The values 25 and 55 are both in the data set, and both are removed. Which of the following best describes the data set of the 9 remaining values compared with the original data set?",
+   "choices": {
+    "A": "The mean is unchanged, and the standard deviation is larger.",
+    "B": "The mean is unchanged, and the standard deviation is smaller.",
+    "C": "The mean is unchanged, and the standard deviation is the same.",
+    "D": "The mean is smaller, and the standard deviation is smaller."
+   },
+   "answer": "A",
+   "explanation": "The removed values 25 and 55 have a mean of 40, the same as the data set, so the remaining sum is $440 - 80 = 360$ and the mean is still $\\frac{360}{9} = 40$. Each removed value is 15 from the mean, which is less than the typical distance of 20. Removing values that are closer to the mean than typical leaves values that are, on average, farther from the mean, so the standard deviation increases. Numerically, the sum of squared deviations drops from $11(20^2) = 4400$ to $4400 - 2(15^2) = 3950$, and $\\frac{3950}{9} \\approx 439 > 400$.",
+   "rationales": {
+    "B": "This assumes removing the values on either side of the mean always reduces spread; it would only if they were farther from the mean than the standard deviation of 20.",
+    "C": "The mean stays the same, but removing values only 15 from the mean changes the spread of what remains, so the standard deviation does change.",
+    "D": "Removing two values lowers the sum, but 25 and 55 average exactly 40, so the mean of the remaining values is still 40."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "At a company, 60 percent of the employees work in the north office and the rest work in the south office. The mean salary of the north office employees is 10 percent less than the mean salary of all the company's employees. The mean salary of the south office employees is approximately what percent greater than the mean salary of the north office employees?",
+   "choices": {
+    "A": "15%",
+    "B": "18.5%",
+    "C": "25%",
+    "D": "27.8%"
+   },
+   "answer": "D",
+   "explanation": "Let the overall mean salary be 100 units. The north office mean is 90. The overall mean is a weighted mean: $0.6(90) + 0.4s = 100$, so $0.4s = 46$ and the south office mean is $s = 115$. Compared with the north office mean, $\\frac{115 - 90}{90} = \\frac{25}{90} \\approx 0.278$, so the south office mean is about 27.8% greater.",
+   "rationales": {
+    "A": "This compares the south office mean with the overall mean, $\\frac{115 - 100}{100}$, instead of with the north office mean.",
+    "B": "This swaps the weights, using $0.4(90) + 0.6s = 100$, which treats the north office as the smaller group.",
+    "C": "This is the difference of 25 units between the means, but a percent increase must be divided by the north office mean of 90."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 5 numbers 5, 8, 12, 15, and $x$, where $x$ is an integer. For how many values of $x$ is the mean of the data set greater than the median of the data set and less than 12?",
+   "answer": "9",
+   "explanation": "The mean is $\\frac{40 + x}{5}$, and the mean is less than 12 when $x < 20$. The median depends on $x$. If $x \\le 8$, the median is 8, and the mean exceeds 8 when $40 + x > 40$, so $1 \\le x \\le 8$: 8 values. If $8 < x < 12$, the median is $x$, and $\\frac{40 + x}{5} > x$ gives $x < 10$, so $x = 9$: 1 value. If $x \\ge 12$, the median is 12, so the mean would need to be greater than 12, which contradicts the mean being less than 12. So $x$ can be any integer from 1 to 9: 9 values."
+  },
+  {
+   "id": "b-one-variable-data-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "Consider the following three data sets.\n\nData set $X$: 2, 4, 6, 8, 10\nData set $Y$: 0, 5, 5, 5, 5, 5, 5, 10\nData set $Z$: 3, 3, 3, 9, 9, 9\n\nWhich of the following correctly orders the standard deviations of the three data sets from least to greatest?",
+   "choices": {
+    "A": "$Y$, $X$, $Z$",
+    "B": "$Z$, $X$, $Y$",
+    "C": "$X$, $Y$, $Z$",
+    "D": "$Y$, $Z$, $X$"
+   },
+   "answer": "A",
+   "explanation": "Compare the distances from the mean. Data set $X$ has mean 6, and its distances are 4, 2, 0, 2, 4. Data set $Y$ has mean 5, and 6 of its 8 values are exactly at the mean, with only two values 5 away. Data set $Z$ has mean 6, and every value is exactly 3 away. So the standard deviation of $Z$ is 3. For $X$, the mean squared distance is $\\frac{16 + 4 + 0 + 4 + 16}{5} = 8$, so its standard deviation is $\\sqrt{8} < 3$. For $Y$, it is $\\frac{25 + 25}{8} = 6.25$, so its standard deviation is 2.5. The order from least to greatest is $Y$, $X$, $Z$, even though the ranges (10, 8, 6) are in the opposite order.",
+   "rationales": {
+    "B": "This orders the data sets by range, but range uses only the two extreme values; most of $Y$'s values sit at its mean, while every value of $Z$ is 3 from its mean.",
+    "C": "This places $Y$ in the middle because of its extreme values 0 and 10, ignoring that six of its eight values are exactly at the mean.",
+    "D": "This correctly puts $Y$ first but ranks $Z$ below $X$; every value of $Z$ is 3 from the mean, while most values of $X$ are closer than 3."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "Each value $v$ in a data set is transformed into $av + b$, where $a$ and $b$ are constants. The original data set has a mean of 12, a standard deviation of 3, and a median of 10. The transformed data set has a mean of 2 and a standard deviation of 9, and the greatest value of the transformed data set came from the least value of the original data set. What is the median of the transformed data set?",
+   "answer": "8",
+   "explanation": "Multiplying every value by $a$ multiplies the standard deviation by $|a|$, so $3|a| = 9$ and $a = 3$ or $a = -3$. Because the greatest transformed value came from the least original value, the transformation reverses the order, so $a$ is negative: $a = -3$. The mean transforms the same way as each value: $-3(12) + b = 2$, so $b = 38$. The median also transforms directly: $-3(10) + 38 = 8$."
+  },
+  {
+   "id": "b-one-variable-data-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the $n$ positive multiples of 3 from 3 to $3n$, inclusive, together with the number 28. The mean of the data set is 14. What is the value of $n$?",
+   "choices": {
+    "A": "7",
+    "B": "$\\frac{4}{3}$",
+    "C": "8",
+    "D": "21"
+   },
+   "answer": "A",
+   "explanation": "The multiples $3, 6, \\dots, 3n$ have sum $3(1 + 2 + \\dots + n) = \\frac{3n(n + 1)}{2}$, and the data set has $n + 1$ numbers. So $\\frac{\\frac{3n(n + 1)}{2} + 28}{n + 1} = 14$. Multiplying by $2(n + 1)$: $3n^2 + 3n + 56 = 28n + 28$, so $3n^2 - 25n + 28 = 0$, which factors as $(3n - 4)(n - 7) = 0$. So $n = \\frac{4}{3}$ or $n = 7$. Because $n$ counts the multiples of 3 in the data set, it must be a positive integer, so $n = 7$. Check: $3 + 6 + \\dots + 21 = 84$, and $\\frac{84 + 28}{8} = 14$.",
+   "rationales": {
+    "B": "This is the other solution of $3n^2 - 25n + 28 = 0$, but $n$ counts how many multiples of 3 are in the data set, so it must be a whole number.",
+    "C": "This is the total number of values in the data set, $n + 1$, including the number 28, rather than $n$.",
+    "D": "This is the largest multiple of 3 in the data set, $3n$, rather than the number of multiples $n$."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Six judges each gave a performance an integer score from 1 to 10, inclusive. The mean of the six scores was 8. Which of the following could be the median of the six scores?",
+   "choices": {
+    "A": "5.5",
+    "B": "6",
+    "C": "6.5",
+    "D": "7"
+   },
+   "answer": "D",
+   "explanation": "Write the scores in order as $s_1 \\le s_2 \\le \\dots \\le s_6$; their sum is 48 and the median is $\\frac{s_3 + s_4}{2}$. Since $s_1, s_2 \\le s_3$ and $s_5, s_6 \\le 10$, the sum is at most $3s_3 + s_4 + 20$, so $3s_3 + s_4 \\ge 28$. A median of 7 works: 7, 7, 7, 7, 10, 10 has sum 48 and median 7. For a median of 6.5 or less, $s_3 + s_4 \\le 13$ with $s_3 \\le s_4$, which makes $3s_3 + s_4 = 2s_3 + (s_3 + s_4)$ at most $2(6) + 13 = 25$, less than 28. So only 7 is possible.",
+   "rationales": {
+    "A": "A median of 5.5 needs $s_3 + s_4 = 11$, so $s_3 \\le 5$ and the sum is at most $5 + 5 + 5 + 6 + 10 + 10 = 41$, short of 48.",
+    "B": "A median of 6 needs $s_3 + s_4 = 12$; the largest possible sum is then $6 + 6 + 6 + 6 + 10 + 10 = 44$, short of 48.",
+    "C": "A median of 6.5 needs $s_3 + s_4 = 13$; the largest possible sum is then $6 + 6 + 6 + 7 + 10 + 10 = 45$, short of 48."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Each of 12 students earned a score from 0 to 100, inclusive, on an exam, and the mean of the 12 scores was 80. What is the greatest possible number of students who scored less than 50?",
+   "choices": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "5"
+   },
+   "answer": "C",
+   "explanation": "The 12 scores sum to $12(80) = 960$. If $k$ students scored less than 50 and the other $12 - k$ scored at most 100, the sum is less than $50k + 100(12 - k) = 1{,}200 - 50k$. This must exceed 960 (or equal it when $k = 0$), so $50k < 240$ and $k < 4.8$. So $k \\le 4$. Four is possible: four scores of 49 and eight scores of 100 sum to 996, and lowering a few of the 100s brings the sum to exactly 960 (for example, four 49s, five 100s, and three scores of 88). The greatest possible number is 4.",
+   "rationales": {
+    "A": "This assumes the low scores are 0, giving $100(12 - k) \\ge 960$ and $k \\le 2.4$; scores just under 50 let more students fall below 50.",
+    "B": "This treats each low score as about 25, the middle of 0 to 50, giving $k \\le 3.2$; the greatest number comes from scores just under 50.",
+    "D": "This rounds $k < 4.8$ up to 5; with 5 scores below 50, the total is less than $250 + 700 = 950$, short of 960."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 9 positive integers. The median of the data set is 10, and the mean of the data set is 10. Which of the following could be the range of the data set?",
+   "choices": {
+    "A": "1",
+    "B": "45",
+    "C": "46",
+    "D": "81"
+   },
+   "answer": "B",
+   "explanation": "The sum is $9(10) = 90$. In order, the 5th integer is 10. For the largest range, make the greatest integer as large as possible: the four smallest integers are at least 1 each, and the 6th, 7th, and 8th are at least 10 each, so the greatest integer is at most $90 - 4 - 10 - 30 = 46$, and the range is at most $46 - 1 = 45$. The data set 1, 1, 1, 1, 10, 10, 10, 10, 46 has median 10, mean 10, and range 45. (A range of 1 is impossible: all values would be 9 and 10 or 10 and 11, and a mean of exactly 10 would then force every value to be 10.)",
+   "rationales": {
+    "A": "A range of 1 means the values are all 9s and 10s or all 10s and 11s; either way, a mean of 10 forces every value to be 10 and the range to be 0.",
+    "C": "This is the greatest possible value of the largest integer, 46; the range subtracts the least integer, 1, giving at most 45.",
+    "D": "This ignores the median, letting eight integers equal 1 so that the largest is 82; but the 6th, 7th, and 8th integers must be at least 10."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 15 different numbers, and its median is 30. One of the numbers was recorded as 42 but should have been 24. After the correction, the 15 numbers are still all different. Which of the following could be the median of the corrected data set?",
+   "choices": {
+    "A": "21",
+    "B": "27",
+    "C": "30",
+    "D": "31"
+   },
+   "answer": "B",
+   "explanation": "Originally 7 numbers are less than 30, the median is 30, and 7 numbers are greater than 30, including 42. After the correction, 24 joins the numbers below 30, so 8 numbers are less than 30. The new median is the 8th number in order, which is the greatest of those 8 numbers: either 24 or the largest original number below 30, whichever is greater. So the new median is at least 24 and less than 30. For example, if the largest original number below 30 was 27, the new median is 27.",
+   "rationales": {
+    "A": "This subtracts half the change, $\\frac{42 - 24}{2} = 9$, from the median; but 24 itself is one of the 8 lowest numbers, so the median cannot fall below 24.",
+    "C": "This assumes the median is unaffected because the changed number is not the median, but 42 moved from above the median to below it.",
+    "D": "This shifts the median to the next number above it, but the correction moves a value downward, so the median must decrease."
+   }
+  }
+ ]
+}

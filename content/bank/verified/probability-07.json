@@ -1,0 +1,518 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Plot type | Seedlings present | No seedlings | Total |\n| Burned |  |  | 80 |\n| Unburned |  |  | 120 |\n| Total |  |  | 200 |",
+   "type": "free-response",
+   "prompt": "After a wildfire season, an ecologist surveyed 200 forest plots and recorded whether each plot had burned and whether fireweed seedlings were present. Some entries in the table are missing. The probability that a randomly selected burned plot has seedlings is $0.25$ greater than the probability that a randomly selected unburned plot has seedlings. Also, exactly half of the plots with seedlings are burned plots. If one of the plots with no seedlings is selected at random, what is the probability that it is a burned plot?",
+   "answer": "1/4",
+   "accept": [
+    ".25",
+    "0.25"
+   ],
+   "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.25$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.25$, so $a=b=60$. Then $80-60=20$ burned plots and $120-60=60$ unburned plots have no seedlings, so 80 plots have no seedlings. The probability is $\\frac{20}{80}=\\frac{1}{4}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Time of visit | Bought pastry | Did not buy pastry |\n| Morning | $k$ | 30 |\n| Evening | 24 | $k+16$ |",
+   "prompt": "A café recorded whether each customer on one day bought a pastry, as shown in the table, where $k$ is a positive integer. For these customers, the proportion of morning customers who bought a pastry is equal to the proportion of evening customers who bought a pastry. If one of the customers who bought a pastry is selected at random, what is the probability that the customer was a morning customer?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{5}{11}$",
+    "D": "$\\frac{6}{11}$"
+   },
+   "answer": "C",
+   "explanation": "Morning customers number $k+30$ and evening customers number $24+k+16=k+40$. Setting the proportions equal: $\\frac{k}{k+30}=\\frac{24}{k+40}$, so $k^2+40k=24k+720$, or $k^2+16k-720=0$, which factors as $(k+36)(k-20)=0$. Since $k$ is positive, $k=20$. Then 20 morning customers and 24 evening customers bought a pastry, so the probability is $\\frac{20}{44}=\\frac{5}{11}$.",
+   "rationales": {
+    "A": "This is the proportion of morning customers who bought a pastry, $\\frac{20}{50}$, which conditions on time of day instead of on buying a pastry.",
+    "B": "This assumes the two pastry counts are equal ($k=24$) instead of the two proportions, so it never solves the quadratic for $k$.",
+    "D": "This is $\\frac{24}{44}$, the probability that a pastry buyer was an evening customer, which is the other group."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Patron | Attended an event | Did not attend |\n| Has a library card | 12 | $k$ |\n| No library card | $2k-10$ | 25 |",
+   "prompt": "A library surveyed its patrons about whether each one has a library card and whether each one attended a library event last month. The results are shown in the table, where $k$ is an integer and every entry in the table is positive. The probability that a randomly selected patron who attended an event has a library card is greater than the probability that a randomly selected patron with a library card attended an event. Which of the following could be the value of $k$?",
+   "choices": {
+    "A": "8",
+    "B": "5",
+    "C": "10",
+    "D": "14"
+   },
+   "answer": "A",
+   "explanation": "The first probability is $\\frac{12}{12+(2k-10)}=\\frac{12}{2k+2}$ and the second is $\\frac{12}{12+k}$. Both fractions have numerator 12, so the first is greater exactly when its denominator is smaller: $2k+2<12+k$, which gives $k<10$. Also, $2k-10>0$, so $k>5$. Thus $k$ is 6, 7, 8, or 9, and of the choices only 8 works.",
+   "rationales": {
+    "B": "This value makes the entry $2k-10$ equal to 0, but every entry in the table must be positive.",
+    "C": "This value makes the two probabilities equal, $\\frac{12}{22}$ each, so the first is not greater than the second.",
+    "D": "This value reverses the inequality: it makes the card-holder total larger than the attendee total, so the first probability is smaller."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A box contains $n$ green tea bags and 6 black tea bags, and there are more green tea bags than black tea bags. Two tea bags are selected from the box at random, one after the other, without replacement. If the probability that the two tea bags are the same type of tea is $\\frac{1}{2}$, what is the value of $n$?",
+   "answer": "10",
+   "explanation": "The box holds $n+6$ bags. The probability that both are green is $\\frac{n(n-1)}{(n+6)(n+5)}$ and the probability that both are black is $\\frac{6\\cdot5}{(n+6)(n+5)}$. So $\\frac{n^2-n+30}{(n+6)(n+5)}=\\frac{1}{2}$, giving $2n^2-2n+60=n^2+11n+30$, or $n^2-13n+30=0$. This factors as $(n-3)(n-10)=0$, so $n=3$ or $n=10$. Both work in the equation, but there are more green bags than black bags, so $n>6$ and $n=10$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "An archery target consists of a center circle with radius $r$ inches and a ring around it, so that the whole target is a circle with radius $r+3$ inches and the same center. An arrow hits the target at a random point, with every point of the target equally likely. If the probability that the arrow hits the ring, and not the center circle, is $\\frac{7}{16}$, what is the value of $r$?",
+   "answer": "9",
+   "explanation": "The probability of hitting the center circle is $1-\\frac{7}{16}=\\frac{9}{16}$, and it equals the ratio of areas $\\frac{\\pi r^2}{\\pi(r+3)^2}=\\left(\\frac{r}{r+3}\\right)^2$. Since both radii are positive, $\\frac{r}{r+3}=\\frac{3}{4}$, so $4r=3r+9$ and $r=9$. Check: the ring has area $\\pi(144-81)=63\\pi$, and $\\frac{63\\pi}{144\\pi}=\\frac{7}{16}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A streaming service surveyed 250 subscribers, each of whom has either a monthly plan or an annual plan, about whether they renewed their subscription. If an annual-plan subscriber is selected at random, the probability that the subscriber renewed is $0.75$. If a subscriber who renewed is selected at random, the probability that the subscriber has an annual plan is $0.6$. Exactly 70 monthly-plan subscribers did not renew. If a subscriber who did not renew is selected at random, what is the probability that the subscriber has an annual plan?",
+   "answer": "3/10",
+   "accept": [
+    ".3",
+    "0.3"
+   ],
+   "explanation": "Let $A$ be the number of annual-plan subscribers. Then $0.75A$ of them renewed, and since these are $60\\%$ of all who renewed, the number who renewed is $\\frac{0.75A}{0.6}=1.25A$. So $1.25A-0.75A=0.5A$ monthly-plan subscribers renewed, and the monthly plan has $0.5A+70$ subscribers. The total gives $A+0.5A+70=250$, so $A=120$. Annual subscribers who did not renew: $0.25(120)=30$. Subscribers who did not renew: $30+70=100$. The probability is $\\frac{30}{100}=\\frac{3}{10}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Grade | Plays brass | Does not play brass |\n| Tenth | 6 | 14 |\n| Eleventh | 19 | 11 |",
+   "prompt": "The table shows the members of a school band by grade and by whether they play a brass instrument. Then $n$ new members join the band: $n$ tenth graders who play brass and $n$ eleventh graders who do not play brass. Afterward, the proportion of tenth graders who play brass is equal to the proportion of eleventh graders who play brass. After the new members join, if a band member who plays brass is selected at random, what is the probability that the member is a tenth grader?",
+   "choices": {
+    "A": "$\\frac{6}{25}$",
+    "B": "$\\frac{14}{33}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{19}{33}$"
+   },
+   "answer": "B",
+   "explanation": "After the change there are $20+n$ tenth graders, $6+n$ of whom play brass, and $30+n$ eleventh graders, 19 of whom play brass. Setting $\\frac{6+n}{20+n}=\\frac{19}{30+n}$ gives $(6+n)(30+n)=19(20+n)$, so $n^2+36n+180=380+19n$, or $n^2+17n-200=0$. This factors as $(n+25)(n-8)=0$, and since $n$ is positive, $n=8$. Brass players are then $14$ tenth graders and $19$ eleventh graders, so the probability is $\\frac{14}{33}$.",
+   "rationales": {
+    "A": "This is $\\frac{6}{25}$, the share of brass players who were tenth graders before any new members joined.",
+    "C": "This is the proportion of tenth graders who play brass after the change, which conditions on grade instead of on brass.",
+    "D": "This is the probability that a brass player is an eleventh grader, which is the other grade."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "For a delivery company's fleet of vans, the probability that a randomly selected van is electric is $0.4$, and every other van is gas powered. The company then sells exactly half of its gas-powered vans and buys 30 new electric vans. Afterward, the probability that a randomly selected van in the fleet is electric is $0.6$. How many vans were in the fleet before these changes?",
+   "answer": "600",
+   "explanation": "Let $N$ be the original number of vans: $0.4N$ electric and $0.6N$ gas powered. Afterward there are $0.4N+30$ electric vans and $0.3N$ gas-powered vans. So $\\frac{0.4N+30}{0.7N+30}=0.6$, which gives $0.4N+30=0.42N+18$, so $0.02N=12$ and $N=600$. Check: $\\frac{270}{270+180}=0.6$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a population of a certain plant species, the proportion of plants that carry a particular gene variant is $p$, where $0<p<1$. Of the plants that carry the variant, $\\frac{1}{2}$ have red leaves, and of the plants that do not carry it, $\\frac{1}{4}$ have red leaves. If a plant with red leaves is selected at random from this population, which expression gives the probability that it carries the variant?",
+   "choices": {
+    "A": "$\\frac{p}{2}$",
+    "B": "$\\frac{p+1}{4}$",
+    "C": "$\\frac{2p}{3}$",
+    "D": "$\\frac{2p}{p+1}$"
+   },
+   "answer": "D",
+   "explanation": "The proportion of plants with the variant and red leaves is $\\frac{p}{2}$. The proportion with red leaves overall is $\\frac{p}{2}+\\frac{1-p}{4}=\\frac{2p+1-p}{4}=\\frac{p+1}{4}$. The conditional probability is $\\frac{p/2}{(p+1)/4}=\\frac{4p}{2(p+1)}=\\frac{2p}{p+1}$. For example, with $p=\\frac{1}{3}$ this gives $\\frac{1}{2}$, matching $\\frac{1/6}{1/3}$.",
+   "rationales": {
+    "A": "This is the proportion of all plants that carry the variant and have red leaves; it was never divided by the proportion with red leaves.",
+    "B": "This is the proportion of all plants that have red leaves, which is the denominator of the conditional probability, not the answer.",
+    "C": "This divides $\\frac{p}{2}$ by $\\frac{1}{2}+\\frac{1}{4}$, adding the two rates without weighting them by $p$ and $1-p$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A jar of craft beads contains only red, blue, and green beads, and it holds fewer than 200 beads. If one bead is selected from the jar at random, the probability that it is red is $\\frac{2}{7}$ and the probability that it is blue is $0.35$. How many green beads are in the jar?",
+   "answer": "51",
+   "explanation": "Let $N$ be the number of beads. The red count $\\frac{2}{7}N$ must be a whole number, so $N$ is a multiple of 7, and the blue count $0.35N=\\frac{7}{20}N$ must be a whole number, so $N$ is a multiple of 20. Thus $N$ is a multiple of 140, and the only such number less than 200 is 140. Red: $40$, blue: $49$, green: $140-40-49=51$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a driving course, section 1 has 60 students and section 2 has $y$ students. In section 1, $75\\%$ of the students passed the final test, and in section 2, exactly $50\\%$ of the students passed. For the two sections combined, at least $60\\%$ of the students passed, and if one of the students who passed is selected at random, the probability that the student is from section 2 is greater than $\\frac{1}{3}$. Which of the following could be the value of $y$?",
+   "choices": {
+    "A": "72",
+    "B": "40",
+    "C": "75",
+    "D": "96"
+   },
+   "answer": "A",
+   "explanation": "Section 1 has $0.75(60)=45$ students who passed and section 2 has $0.5y$. The combined condition $\\frac{45+0.5y}{60+y}\\ge0.6$ gives $45+0.5y\\ge36+0.6y$, so $y\\le90$. The second condition $\\frac{0.5y}{45+0.5y}>\\frac{1}{3}$ gives $1.5y>45+0.5y$, so $y>45$. Also $0.5y$ must be a whole number, so $y$ is even. Of the choices, only 72 is even and between 45 and 90.",
+   "rationales": {
+    "B": "With 40 students, section 2 has only 20 of the 65 students who passed, less than one-third of them.",
+    "C": "This value fits both inequalities, but exactly half of 75 students is 37.5, which cannot be a number of students.",
+    "D": "With 96 students, only 93 of 156 students passed, about $59.6\\%$, which is below the required $60\\%$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Group | Improved | Not improved |\n| Group 1 | $a$ | $b$ |\n| Group 2 | $c$ | $d$ |",
+   "prompt": "In a study, each participant was assigned to group 1 or group 2 and was classified as improved or not improved. The table shows the counts, where $a$, $b$, $c$, and $d$ are positive integers. The probability that a randomly selected group 1 participant improved is greater than the probability that a randomly selected group 2 participant improved. Which of the following must be true?",
+   "choices": {
+    "A": "$a>c$",
+    "B": "$a>b$",
+    "C": "$a+c>b+d$",
+    "D": "$ad>bc$"
+   },
+   "answer": "D",
+   "explanation": "The condition is $\\frac{a}{a+b}>\\frac{c}{c+d}$. Because all denominators are positive, multiplying both sides by $(a+b)(c+d)$ gives $a(c+d)>c(a+b)$, so $ac+ad>ac+bc$, which simplifies to $ad>bc$. This must hold in every case. The other inequalities fail for $a=1$, $b=1$, $c=1$, $d=9$, which still satisfies the condition.",
+   "rationales": {
+    "A": "Not necessarily: with $a=1$, $b=1$, $c=1$, $d=9$, group 1's rate $\\frac{1}{2}$ beats group 2's $\\frac{1}{10}$, yet $a=c$.",
+    "B": "Not necessarily: group 1 can have a higher rate with only half improving, as in $a=b=1$ against $c=1$, $d=9$.",
+    "C": "Not necessarily: more participants overall may fail to improve; with $a=b=c=1$ and $d=9$, only 2 of 12 improved."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A hiking club has $j$ junior members and $s$ senior members. Of the junior members, $\\frac{1}{3}$ serve on the club's planning committee, and of the senior members, $\\frac{1}{4}$ serve on it. If a club member who does NOT serve on the committee is selected at random, which expression gives the probability that the member is a junior member?",
+   "choices": {
+    "A": "$\\frac{4j}{4j+3s}$",
+    "B": "$\\frac{2j}{3(j+s)}$",
+    "C": "$\\frac{8j}{8j+9s}$",
+    "D": "$\\frac{2j}{2j+3s}$"
+   },
+   "answer": "C",
+   "explanation": "Junior members not on the committee: $\\frac{2}{3}j$. Senior members not on the committee: $\\frac{3}{4}s$. The probability is $\\frac{\\frac{2}{3}j}{\\frac{2}{3}j+\\frac{3}{4}s}$. Multiplying the numerator and denominator by 12 gives $\\frac{8j}{8j+9s}$. For example, with $j=30$ and $s=40$, it gives $\\frac{20}{50}$, matching 20 juniors among the 50 members off the committee.",
+   "rationales": {
+    "A": "This is the probability that a committee member is a junior, using $\\frac{1}{3}$ and $\\frac{1}{4}$ instead of their complements.",
+    "B": "This is the probability that a member is a junior who is not on the committee; it divides by all members.",
+    "D": "This uses only the numerators of $\\frac{2}{3}j$ and $\\frac{3}{4}s$, dropping the different denominators 3 and 4."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a study of a treatment, patients were divided into a younger group and an older group, and in each group some patients received the treatment and some did not. In the younger group, $90\\%$ of treated patients and $80\\%$ of untreated patients recovered. In the older group, $50\\%$ of treated patients and $40\\%$ of untreated patients recovered. The numbers of patients in the four categories are not given. Which of the following must be true for all the patients in the study?",
+   "choices": {
+    "A": "A greater percent of treated patients than of untreated patients recovered.",
+    "B": "Between $50\\%$ and $90\\%$ of treated patients recovered.",
+    "C": "Exactly $70\\%$ of the treated patients recovered.",
+    "D": "More than half of the patients who recovered were treated."
+   },
+   "answer": "B",
+   "explanation": "The overall recovery rate for treated patients is a weighted average of $90\\%$ and $50\\%$, weighted by how many treated patients are in each age group, so it must lie between $50\\%$ and $90\\%$. The other statements can fail. For example, with 10 treated and 100 untreated younger patients and 100 treated and 10 untreated older patients, treated patients recover at $\\frac{9+50}{110}\\approx54\\%$, untreated at $\\frac{80+4}{110}\\approx76\\%$, and only 59 of the 143 who recovered were treated.",
+   "rationales": {
+    "A": "Not necessarily: if most treated patients are older and most untreated ones younger, the treated group's overall rate can be lower.",
+    "C": "This averages $90\\%$ and $50\\%$ as if the two age groups had equal numbers of treated patients, which is not given.",
+    "D": "Not necessarily: if there are many more untreated patients than treated ones, most of those who recovered were untreated."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An online store found that $60\\%$ of visitors who used the search bar made a purchase and $20\\%$ of visitors who did not use the search bar made a purchase. Exactly half of the visitors who made a purchase had used the search bar. If a visitor who did NOT make a purchase is selected at random, what is the probability that the visitor used the search bar?",
+   "choices": {
+    "A": "$\\frac{1}{7}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "A",
+   "explanation": "Let $a$ be the proportion of visitors who used the search bar. Purchases by search-bar users and by others are $0.6a$ and $0.2(1-a)$, and these are equal, so $0.6a=0.2-0.2a$ and $a=0.25$. Visitors who used the search bar and did not purchase: $0.4(0.25)=0.1$. Others who did not purchase: $0.8(0.75)=0.6$. The probability is $\\frac{0.1}{0.1+0.6}=\\frac{1}{7}$.",
+   "rationales": {
+    "B": "This is the proportion of all visitors who used the search bar, which ignores the condition that the visitor made no purchase.",
+    "C": "This assumes half of all visitors used the search bar, confusing visitors who purchased with all visitors.",
+    "D": "This is the probability that a search-bar user made no purchase, which reverses the event and the condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Genre | E-book | Print | Total |\n| Fiction | 36 |  |  |\n| Nonfiction |  | 54 |  |\n| Total |  |  | 150 |",
+   "prompt": "The table shows the 150 books in a school library's new collection, classified by genre and format. Some entries are missing. For these books, the probability that a randomly selected fiction book is an e-book is equal to the probability that a randomly selected e-book is fiction. If one of the print books is selected at random, what is the probability that it is nonfiction?",
+   "choices": {
+    "A": "$\\frac{9}{25}$",
+    "B": "$\\frac{6}{11}$",
+    "C": "$\\frac{5}{14}$",
+    "D": "$\\frac{9}{14}$"
+   },
+   "answer": "D",
+   "explanation": "The two probabilities are $\\frac{36}{\\text{fiction total}}$ and $\\frac{36}{\\text{e-book total}}$, so they are equal only if the fiction total equals the e-book total. If $x$ is the number of fiction print books and $y$ the number of nonfiction e-books, then $36+x=36+y$, so $x=y$. The total is $36+x+y+54=150$, so $2x=60$ and $x=y=30$. Print books: $30+54=84$, of which 54 are nonfiction, so the probability is $\\frac{54}{84}=\\frac{9}{14}$.",
+   "rationales": {
+    "A": "This is $\\frac{54}{150}$, the probability that any book is a nonfiction print book; it divides by all books.",
+    "B": "This is $\\frac{36}{66}$, the conditional probability given in the condition, not the one the question asks for.",
+    "C": "This is $\\frac{30}{84}$, the probability that a print book is fiction, which is the complement of the answer."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Customer | Used coupon | Did not use coupon |\n| Loyalty member | $k$ | 12 |\n| Not a member | 18 | $k+6$ |",
+   "prompt": "A bookstore recorded whether each customer on one day was a loyalty member and whether the customer used a coupon, as shown in the table, where $k$ is a positive integer. For these customers, the probability that a randomly selected customer is a loyalty member is equal to the probability that a randomly selected customer who used a coupon is a loyalty member. If a customer who did NOT use a coupon is selected at random, what is the probability that the customer is a loyalty member?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{3}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Members number $k+12$, customers number $2k+36$, and coupon users number $k+18$. The condition is $\\frac{k+12}{2k+36}=\\frac{k}{k+18}$, so $(k+12)(k+18)=k(2k+36)$, which gives $k^2+30k+216=2k^2+36k$, or $k^2+6k-216=0$. This factors as $(k+18)(k-12)=0$, and since $k$ is positive, $k=12$. Customers without a coupon: $12+18=30$, of whom 12 are members, so the probability is $\\frac{12}{30}=\\frac{2}{5}$.",
+   "rationales": {
+    "A": "This is $\\frac{12}{60}$, the probability that any customer is a member who did not use a coupon, which divides by all customers.",
+    "B": "This is the probability that a member used a coupon, which conditions on membership instead of on not using a coupon.",
+    "D": "This is the probability that a customer who did not use a coupon is not a member, the complement of the answer."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A school has fewer than 100 students in its senior class. Of these seniors, $30\\%$ are in the robotics club. If a senior in the robotics club is selected at random, the probability that the senior is also in the chess club is $\\frac{5}{9}$. If a senior in the chess club is selected at random, the probability that the senior is also in the robotics club is $\\frac{2}{7}$. How many seniors are in neither club?",
+   "answer": "17",
+   "explanation": "Let $N$ be the number of seniors. Robotics: $0.3N=\\frac{3N}{10}$. Both clubs: $\\frac{5}{9}\\cdot\\frac{3N}{10}=\\frac{N}{6}$. Chess: $\\frac{N/6}{2/7}=\\frac{7N}{12}$. Each count must be a whole number, so $N$ is a multiple of 10, 6, and 12, that is, of 60. Since $N<100$, $N=60$: robotics 18, both 10, chess 35. At least one club: $18+35-10=43$, so $60-43=17$ seniors are in neither club.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Plants | Flowered | Did not flower |\n| Fertilized | $k$ | 12 |\n| Not fertilized | 8 | $k-4$ |",
+   "type": "free-response",
+   "prompt": "A gardener grew plants with and without fertilizer and recorded whether each plant flowered, as shown in the table, where $k$ is an integer greater than 4. What is the least value of $k$ for which the probability that a randomly selected fertilized plant flowered is greater than the probability that a randomly selected unfertilized plant flowered?",
+   "answer": "13",
+   "explanation": "The fertilized plants number $k+12$, so the first probability is $\\frac{k}{k+12}$. The unfertilized plants number $8+(k-4)=k+4$, so the second is $\\frac{8}{k+4}$. Since the denominators are positive, $\\frac{k}{k+12}>\\frac{8}{k+4}$ means $k(k+4)>8(k+12)$, or $k^2-4k-96>0$, which factors as $(k-12)(k+8)>0$. With $k>4$, this holds when $k>12$. At $k=12$ the probabilities are equal ($\\frac{1}{2}$ each), so the least value is 13.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a bakery, $12\\%$ of customers order a custom cake. Each customer orders either online or in person. The probability that a customer who orders online orders a custom cake is 3 times the probability that a customer who orders in person orders a custom cake. Exactly half of the customers who order a custom cake order online. What is the probability that a customer who orders online orders a custom cake?",
+   "choices": {
+    "A": "$0.06$",
+    "B": "$0.24$",
+    "C": "$0.08$",
+    "D": "$0.18$"
+   },
+   "answer": "B",
+   "explanation": "Let $b$ be the proportion of customers who order online and $t$ the custom-cake rate for in-person customers, so the online rate is $3t$. Equal halves of cake orders give $3t\\cdot b=t(1-b)$, so $3b=1-b$ and $b=\\frac{1}{4}$. Then the overall rate is $3t\\cdot\\frac{1}{4}+t\\cdot\\frac{3}{4}=1.5t=0.12$, so $t=0.08$ and the online rate is $3t=0.24$.",
+   "rationales": {
+    "A": "This is the proportion of all customers who order online and order a custom cake, not the rate among online customers.",
+    "C": "This is the probability for customers who order in person, the smaller of the two rates.",
+    "D": "This assumes half of all customers order online, which confuses custom-cake customers with all customers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Number of pets | Number of households |\n| 0 | 10 |\n| 1 | $x$ |\n| 2 | $y$ |\n| 3 | 6 |",
+   "prompt": "A survey asked each household in a neighborhood how many pets it owns. The frequency table shows the results, where $x$ and $y$ are positive integers. The mean number of pets for all the households surveyed is $1.32$, and exactly half of the households that own at least one pet own exactly 1 pet. If one of the surveyed households is selected at random, what is the probability that it owns at least 2 pets?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{1}{5}$",
+    "C": "$\\frac{7}{25}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "A",
+   "explanation": "Half of the pet-owning households own 1 pet, so $x=y+6$. The mean gives $\\frac{x+2y+18}{10+x+y+6}=1.32$. Substituting $x=y+6$: $\\frac{3y+24}{2y+22}=1.32$, so $3y+24=2.64y+29.04$, $0.36y=5.04$, and $y=14$, $x=20$. There are $10+20+14+6=50$ households, and $14+6=20$ own at least 2 pets, so the probability is $\\frac{20}{50}=\\frac{2}{5}$.",
+   "rationales": {
+    "B": "This is $\\frac{10}{50}$, the probability that a household owns no pets, not at least 2.",
+    "C": "This is $\\frac{14}{50}$, which counts only the households with exactly 2 pets and leaves out those with 3.",
+    "D": "This is the given probability among households with at least one pet; it does not use all households as the denominator."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a survey of 200 residents of a town, 120 residents have a library card and 140 residents own a bicycle. Which of the following could be the probability that a randomly selected resident who owns a bicycle has a library card?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{2}{5}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{13}{14}$"
+   },
+   "answer": "C",
+   "explanation": "Let $m$ be the number of residents with both. Then $m\\le120$. Also, card holders without bicycles number $120-m$, and they are among the $200-140=60$ residents without bicycles, so $120-m\\le60$ and $m\\ge60$. The probability is $\\frac{m}{140}$, which is between $\\frac{60}{140}=\\frac{3}{7}$ and $\\frac{120}{140}=\\frac{6}{7}$. Of the choices, only $\\frac{1}{2}$ (with $m=70$) is in this range.",
+   "rationales": {
+    "A": "This needs 35 bicycle owners with cards, leaving 85 card holders without bicycles, but only 60 residents lack a bicycle.",
+    "B": "This needs 56 bicycle owners with cards, leaving 64 card holders without bicycles, but only 60 residents lack a bicycle.",
+    "D": "This needs 130 bicycle owners with library cards, which is more than the 120 residents who have a card at all."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Respondent | Uses train | Does not use train |\n| Uses bus | $a$ | $b$ |\n| Does not use bus | $c$ | $d$ |",
+   "prompt": "The table shows the results of a survey, where $a$, $b$, $c$, and $d$ are positive integers. The probability that a randomly selected respondent who uses the bus also uses the train is equal to the probability that a randomly selected respondent who uses the train also uses the bus. If a respondent who does not use the train is selected at random, the probability that the respondent does not use the bus is $\\frac{2}{3}$. Which of the following must be true?",
+   "choices": {
+    "A": "$a=d$",
+    "B": "$b=2d$",
+    "C": "$a=2b$",
+    "D": "$d=2c$"
+   },
+   "answer": "D",
+   "explanation": "The bus total is $a+b$ and the train total is $a+c$. The two probabilities are $\\frac{a}{a+b}$ and $\\frac{a}{a+c}$, which are equal only if $b=c$. Respondents who do not use the train number $b+d$, so $\\frac{d}{b+d}=\\frac{2}{3}$, which gives $3d=2b+2d$, or $d=2b$. Since $b=c$, $d=2c$. (For example, $a=1$, $b=c=3$, $d=6$ satisfies both conditions, while $a\\ne d$ and $a\\ne2b$.)",
+   "rationales": {
+    "A": "Nothing links the respondents who use both with those who use neither; the conditions can hold with $a\\ne d$.",
+    "B": "This inverts the second ratio: the respondents who use neither are twice the bus-only respondents, not half.",
+    "C": "The conditions say nothing about how $a$ compares with $b$, so this can be false."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Member | Takes sculpture | Does not take sculpture |\n| Takes painting | 6 | 24 |\n| Does not take painting | 12 | 18 |",
+   "prompt": "The table shows the 60 members of an art club by whether they take a painting class and whether they take a sculpture class. Then $n$ new members join the club, and each of them takes both classes. Afterward, the probability that a randomly selected member who takes sculpture also takes painting is $\\frac{1}{6}$ greater than the probability that a randomly selected member who takes painting also takes sculpture. The club allows at most 75 members. After the new members join, if a member who takes sculpture is selected at random, what is the probability that the member also takes painting?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{2}{11}$"
+   },
+   "answer": "A",
+   "explanation": "After $n$ members join, $6+n$ members take both classes, $18+n$ take sculpture, and $30+n$ take painting. The condition is $\\frac{6+n}{18+n}-\\frac{6+n}{30+n}=\\frac{1}{6}$. Combining the fractions gives $\\frac{12(6+n)}{(18+n)(30+n)}=\\frac{1}{6}$, so $72(6+n)=(18+n)(30+n)$, or $n^2-24n+108=0$, which factors as $(n-6)(n-18)=0$. The club would have $60+n$ members, and $60+18=78>75$, so $n=6$. Then the probability is $\\frac{12}{24}=\\frac{1}{2}$.",
+   "rationales": {
+    "B": "This is the probability that a painting student takes sculpture after the change, $\\frac{12}{36}$; it is also the value before anyone joined.",
+    "C": "This uses the root $n=18$, which satisfies the equation but would give the club 78 members, more than the limit of 75.",
+    "D": "This is $\\frac{12}{66}$, the probability that any member takes both classes, which divides by all members instead of sculpture students."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a survey, $35\\%$ of the juniors and $44\\%$ of the seniors who responded said they plan to attend the school's spring concert. Exactly 20 more seniors than juniors responded. What is the least possible total number of juniors and seniors who responded?",
+   "choices": {
+    "A": "100",
+    "B": "180",
+    "C": "140",
+    "D": "220"
+   },
+   "answer": "B",
+   "explanation": "Let $J$ be the number of juniors, so there are $J+20$ seniors. The count $0.35J=\\frac{7J}{20}$ must be whole, so $J$ is a multiple of 20. The count $0.44(J+20)=\\frac{11(J+20)}{25}$ must be whole, so $J+20$ is a multiple of 25. Testing multiples of 20: $J+20$ is 40, 60, 80, 100 for $J=20,40,60,80$, and the first multiple of 25 is 100. So $J=80$, there are 100 seniors, and the least total is $80+100=180$.",
+   "rationales": {
+    "A": "This total means 40 juniors and 60 seniors, but $44\\%$ of 60 is 26.4, which is not a whole number of students.",
+    "C": "This total means 60 juniors and 80 seniors, but $44\\%$ of 80 is 35.2, which is not a whole number of students.",
+    "D": "This total means 100 juniors and 120 seniors, but $44\\%$ of 120 is 52.8, so it fails, and a smaller total works anyway."
+   },
+   "source": "original"
+  }
+ ]
+}

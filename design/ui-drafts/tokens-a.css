@@ -1,0 +1,68 @@
+/* Daybreak UI draft A: Sunrise. Tokens copied from a-sunrise.html.
+   The first group keeps the names www/styles.css already uses; the rest are new.
+   Light is the default; [data-theme="dark"] overrides. */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #f1f3f8;
+  --card: #ffffff;
+  --card-hover: #f7f8fc;
+  --border: rgba(20, 26, 58, 0.10);
+  --border-strong: rgba(20, 26, 58, 0.22);
+  --text: #2a3157;
+  --text-strong: #141a3a;
+  --muted: #565d80;
+  --accent: #b9412a;            /* ember coral: buttons, selected answer, links */
+  --accent-dark: #8e2d1b;
+  --good: #1b6e45;
+  --bad: #b3263a;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(20, 26, 58, 0.05), 0 12px 32px -14px rgba(20, 26, 58, 0.24);
+  --sans: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  /* new */
+  --serif: "Iowan Old Style", Charter, "Bitstream Charter", "Palatino Linotype", Georgia, serif;
+  --bg-2: #e4e7f0;              /* inset wells, chips, letter discs */
+  --on-accent: #ffffff;
+  --ember-soft: #f8e3dd;        /* meter track: lighter step of the accent ramp */
+  --horizon: #f2a33a;           /* amber: decoration and chart fill only, never text on light */
+  --good-soft: #e1f1e8;
+  --bad-soft: #fae4e7;
+  --night: #141a3a;             /* the Test-Date Pass card, dark in both modes */
+  --dawn-sky: linear-gradient(176deg, #141a3a 0%, #26346c 46%, #7d4570 80%, #a3455c 100%);
+  --on-sky: #ffffff;
+  --sun-btn: #ffcf7a;           /* button sitting on the sky */
+  --on-sun-btn: #2a1606;
+  --focus: 0 0 0 3px #ffffff, 0 0 0 5px #b9412a;
+  --data: #b9412a;              /* meter fill, checked with the dataviz validator */
+  --data-band: #e57f2e;         /* score band on the night card, both modes */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-rise: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e1330;
+  --card: #182046;
+  --card-hover: #1f2853;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text: #d9def1;
+  --text-strong: #ffffff;
+  --muted: #a3aacb;
+  --accent: #ff9374;
+  --accent-dark: #ffbca8;
+  --good: #6fd6a3;
+  --bad: #ff8b98;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --bg-2: #232c5a;
+  --on-accent: #141a3a;
+  --ember-soft: #3a2f52;
+  --horizon: #ffc163;
+  --good-soft: rgba(111, 214, 163, 0.14);
+  --bad-soft: rgba(255, 139, 152, 0.14);
+  --night: #080b20;
+  --dawn-sky: linear-gradient(176deg, #080b20 0%, #1d2858 48%, #63385f 82%, #87394f 100%);
+  --focus: 0 0 0 3px #0e1330, 0 0 0 5px #ff9374;
+  --data: #e57f2e;
+  color-scheme: dark;
+}

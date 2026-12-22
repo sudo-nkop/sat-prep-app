@@ -1,0 +1,505 @@
+{
+ "questions": [
+  {
+   "id": "b-area-volume-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, a rectangle has vertices $(0, 0)$, $(8, 0)$, $(8, 6)$, and $(0, 6)$. The line $y = mx$, where $m$ is a positive constant, divides the rectangle into two regions, and the area of one region is $3$ times the area of the other. What is the sum of all possible values of $m$?",
+   "choices": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{15}{8}$",
+    "C": "$\\frac{13}{8}$",
+    "D": "$\\frac{3}{2}$"
+   },
+   "answer": "B",
+   "explanation": "The rectangle's area is $48$, so the smaller region has area $12$ and the larger has area $36$. The line passes through the corner $(0,0)$, so the smaller region is a triangle, and its shape depends on where the line leaves the rectangle. The line hits the corner $(8,6)$ when $m=\\frac{3}{4}$. If $m\\le\\frac{3}{4}$, the line leaves through the right side at $(8,8m)$, and the triangle with vertices $(0,0)$, $(8,0)$, $(8,8m)$ has area $\\frac{1}{2}(8)(8m)=32m$; setting $32m=12$ gives $m=\\frac{3}{8}$, which is less than $\\frac{3}{4}$. If $m\\ge\\frac{3}{4}$, the line leaves through the top at $\\left(\\frac{6}{m},6\\right)$, and the triangle with vertices $(0,0)$, $(0,6)$, $\\left(\\frac{6}{m},6\\right)$ has area $\\frac{18}{m}$; setting $\\frac{18}{m}=12$ gives $m=\\frac{3}{2}$, which is greater than $\\frac{3}{4}$. Both cases work, so the sum is $\\frac{3}{8}+\\frac{3}{2}=\\frac{15}{8}$.",
+   "rationales": {
+    "A": "This is only the value from the case where the line exits through the right side; the line can also exit through the top.",
+    "C": "This makes the smaller region one-third of the rectangle (area $16$) instead of one-fourth, giving $\\frac{1}{2}$ and $\\frac{9}{8}$.",
+    "D": "This is only the value from the case where the line exits through the top; the right-side case also works."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A storage tank consists of a right circular cylinder with a hemisphere of the same radius attached to its top. The tank stands on level ground, and its total height, from the ground to the top of the hemisphere, is $12$ meters. The exterior surface of the tank, not including the circular bottom that rests on the ground, has an area of $72\\pi$ square meters. The volume of the tank is $k\\pi$ cubic meters. What is the value of $k$?",
+   "answer": "99",
+   "explanation": "Let the radius be $r$. The hemisphere is $r$ meters tall, so the cylinder's height is $12-r$. The exposed surface is the cylinder's curved side, $2\\pi r(12-r)$, plus the curved surface of the hemisphere, which is half of a sphere's surface area: $\\frac{1}{2}(4\\pi r^2)=2\\pi r^2$. The top of the cylinder is covered by the hemisphere and the bottom is on the ground, so neither counts. The total is $24\\pi r-2\\pi r^2+2\\pi r^2=24\\pi r$, so $24\\pi r=72\\pi$ and $r=3$. The cylinder's height is $9$. Volume: cylinder $\\pi(3^2)(9)=81\\pi$, hemisphere $\\frac{1}{2}\\cdot\\frac{4}{3}\\pi(3^3)=18\\pi$, for a total of $99\\pi$. So $k=99$.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A solid is made by attaching a right square pyramid to the top of a cube with edges $6$ centimeters long, so that the base of the pyramid exactly covers the top face of the cube. The total exterior surface area of the solid is $240$ square centimeters. What is the volume of the solid, in cubic centimeters?",
+   "choices": {
+    "A": "$276$",
+    "B": "$360$",
+    "C": "$264$",
+    "D": "$216+12\\sqrt{7}$"
+   },
+   "answer": "C",
+   "explanation": "The cube's top face is covered by the pyramid, so the exterior consists of $5$ cube faces, $5(36)=180$, plus the pyramid's four triangular faces. Those faces total $240-180=60$, so each has area $15$. Each triangle has base $6$, so its height (the slant height) is $\\frac{2(15)}{6}=5$. The slant height runs from the apex to the midpoint of a base edge, which is $3$ from the center of the base, so the pyramid's height is $\\sqrt{5^2-3^2}=4$. The pyramid's volume is $\\frac{1}{3}(36)(4)=48$, and the cube's is $216$, so the solid's volume is $264$ cubic centimeters.",
+   "rationales": {
+    "A": "This uses the slant height, $5$, as the pyramid's height instead of finding the vertical height $4$.",
+    "B": "This finds the height $4$ correctly but computes the pyramid's volume as $36\\cdot4$, leaving out the factor $\\frac{1}{3}$.",
+    "D": "This measures from the apex to a corner of the base, using half the diagonal $3\\sqrt{2}$ instead of $3$, which gives a height of $\\sqrt{7}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A swimming pool is $40$ feet long and $15$ feet wide, with vertical walls. Its bottom slopes uniformly along the length of the pool, from a depth of $2$ feet at the shallow end to a depth of $10$ feet at the deep end, and is level across the width. The pool is partly filled, and the water is $6$ feet deep at the deep end. What is the volume of the water in the pool, in cubic feet?",
+   "answer": "1350",
+   "explanation": "Along the length, the bottom drops $10-2=8$ feet over $40$ feet, or $0.2$ foot per foot. The water's surface is $10-6=4$ feet below the top of the pool. Measured from the deep end, the bottom is $10-0.2d$ feet below the top at distance $d$, and the water ends where this equals $4$: $d=30$ feet. Because $30<40$, the water does not reach the shallow end, so its side view is a right triangle with legs $30$ feet (along the surface) and $6$ feet (the deep-end depth), not a trapezoid. That triangle has area $\\frac{1}{2}(30)(6)=90$ square feet, and the water extends across the $15$-foot width, so its volume is $90\\cdot15=1{,}350$ cubic feet.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A right circular cylinder is placed inside a sphere with a radius of $5$ inches so that the circle at each end of the cylinder lies on the sphere. The area of the cylinder's curved lateral surface (not including its circular ends) is $48\\pi$ square inches, and the height of the cylinder is greater than its diameter. What is the volume of the cylinder, in cubic inches?",
+   "choices": {
+    "A": "$72\\pi$",
+    "B": "$48\\pi$",
+    "C": "$96\\pi$",
+    "D": "$36\\pi$"
+   },
+   "answer": "A",
+   "explanation": "Let the cylinder have radius $r$ and height $h=2u$. The sphere's center is the cylinder's center, and a point on an end circle is $r$ from the axis and $u$ from the center along the axis, so $r^2+u^2=25$. The lateral area is $2\\pi r(2u)=48\\pi$, so $ru=12$. Then $(r+u)^2=25+24=49$ and $(r-u)^2=25-24=1$, so $\\{r,u\\}=\\{3,4\\}$. If $r=4$ and $u=3$, then $h=6$ is less than the diameter $8$, which is not allowed. So $r=3$, $u=4$, $h=8$ (greater than the diameter $6$). The volume is $\\pi(3^2)(8)=72\\pi$ cubic inches.",
+   "rationales": {
+    "B": "This comes from $r=4$ with a height of $3$, mixing the wrong case with the half-height mistake.",
+    "C": "This is the other case, $r=4$ and $h=6$, in which the height is less than the diameter, so it violates the given condition.",
+    "D": "This uses $r=3$ but takes the height to be $4$, which is only the distance from the center of the sphere to one end of the cylinder."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A rectangular sheet of paper is $6$ inches wide and $8$ inches long. The sheet is folded once along a straight crease so that one corner lands exactly on the opposite corner. After the fold, what is the area, in square inches, of the region where the paper is two layers thick?",
+   "choices": {
+    "A": "$\\frac{75}{4}$",
+    "B": "$24$",
+    "C": "$\\frac{75}{2}$",
+    "D": "$\\frac{21}{4}$"
+   },
+   "answer": "A",
+   "explanation": "Place the sheet with corners $(0,0)$, $(8,0)$, $(8,6)$, and $(0,6)$, and fold $(0,0)$ onto $(8,6)$. Every point on the crease is the same distance from these two corners, so the crease meets the bottom edge at a point $(x,0)$ with $x^2=(8-x)^2+6^2$. This gives $x^2=64-16x+x^2+36$, so $16x=100$ and $x=\\frac{25}{4}$. By symmetry, the crease meets the top edge at $\\left(8-\\frac{25}{4},6\\right)=\\left(\\frac{7}{4},6\\right)$. The folded flap lands so that the doubled region is the triangle with vertices $\\left(\\frac{25}{4},0\\right)$, $(8,6)$, and $\\left(\\frac{7}{4},6\\right)$. Its base along the top edge is $8-\\frac{7}{4}=\\frac{25}{4}$ and its height is $6$, so its area is $\\frac{1}{2}\\cdot\\frac{25}{4}\\cdot6=\\frac{75}{4}$ square inches.",
+   "rationales": {
+    "B": "This assumes the doubled region is half of the sheet, but the parts of the flap near the far corners hang over single-layer areas.",
+    "C": "This multiplies the base $\\frac{25}{4}$ by the height $6$ without the factor $\\frac{1}{2}$ for a triangle's area.",
+    "D": "This uses the shorter segment $8-\\frac{25}{4}=\\frac{7}{4}$ as the base, which belongs to a single-layer corner triangle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A triangle has sides of lengths $10$, $17$, and $21$. What is the length of the altitude drawn to the side of length $17$?",
+   "choices": {
+    "A": "$\\frac{84}{17}$",
+    "B": "$8$",
+    "C": "$\\frac{168}{17}$",
+    "D": "$15$"
+   },
+   "answer": "C",
+   "explanation": "First find the area using the altitude $h$ to the side of length $21$. Its foot splits that side into pieces $x$ and $21-x$, with $x$ next to the side of length $10$. Then $h^2=10^2-x^2=17^2-(21-x)^2$, so $100-x^2=289-441+42x-x^2$, giving $42x=252$ and $x=6$. So $h=\\sqrt{100-36}=8$, and the area is $\\frac{1}{2}(21)(8)=84$. The same area with base $17$ gives $\\frac{1}{2}(17)h'=84$, so $h'=\\frac{168}{17}$.",
+   "rationales": {
+    "A": "This leaves out the factor of $2$ when solving $\\frac{1}{2}(17)h'=84$, dividing the area by $17$.",
+    "B": "This is the altitude to the side of length $21$, not to the side of length $17$.",
+    "D": "This is the longer segment of the side of length $21$ cut off by the altitude, $\\sqrt{17^2-8^2}$, not an altitude."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A right triangle has legs of lengths $15$ and $20$. The triangle is rotated completely around the line containing its hypotenuse, forming a solid. The volume of the solid is $k\\pi$. What is the value of $k$?",
+   "answer": "1200",
+   "explanation": "The hypotenuse is $\\sqrt{15^2+20^2}=25$. Rotating about the hypotenuse makes two cones joined at a common circular base. The radius of that base is the distance from the right-angle vertex to the hypotenuse, which is the altitude to the hypotenuse. Computing the triangle's area two ways, $\\frac{1}{2}(15)(20)=\\frac{1}{2}(25)h$, gives $h=12$. The two cones have heights $a$ and $b$ that are the two pieces of the hypotenuse, so $a+b=25$. The total volume is $\\frac{1}{3}\\pi(12^2)a+\\frac{1}{3}\\pi(12^2)b=\\frac{1}{3}\\pi(144)(25)=1{,}200\\pi$. So $k=1{,}200$.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A right prism has bases that are regular hexagons with sides of length $s$ and a height of $h$. The total area of the prism's six rectangular faces is equal to the total area of its two hexagonal bases, and the volume of the prism is $486$ cubic units. What is the value of $h$?",
+   "choices": {
+    "A": "$\\frac{3\\sqrt{3}}{2}$",
+    "B": "$6$",
+    "C": "$6\\sqrt{3}$",
+    "D": "$3\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "A regular hexagon with side $s$ is made of six equilateral triangles, so its area is $6\\cdot\\frac{\\sqrt{3}}{4}s^2=\\frac{3\\sqrt{3}}{2}s^2$. The six rectangular faces have total area $6sh$, and the two bases have total area $3\\sqrt{3}s^2$. Setting $6sh=3\\sqrt{3}s^2$ gives $h=\\frac{\\sqrt{3}}{2}s$. Then the volume is $\\frac{3\\sqrt{3}}{2}s^2\\cdot\\frac{\\sqrt{3}}{2}s=\\frac{9}{4}s^3=486$, so $s^3=216$ and $s=6$. Therefore $h=\\frac{\\sqrt{3}}{2}(6)=3\\sqrt{3}$.",
+   "rationales": {
+    "A": "This relates the height to the side using the area of only one hexagonal base, which halves the correct height.",
+    "B": "This is the side length $s$ of the hexagon, not the height of the prism that the question asks for.",
+    "C": "This doubles the hexagon's area, giving $h=\\sqrt{3}s$ instead of $h=\\frac{\\sqrt{3}}{2}s$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A closed rectangular box has a bottom face that is $12$ inches long and $5$ inches wide, and the box is $10$ inches tall. A flat cut is made with a plane that contains one of the $5$-inch edges of the bottom face and makes a $30^\\circ$ angle with the bottom face, rising toward the opposite end of the box. What is the volume, in cubic inches, of the part of the box below the cut?",
+   "choices": {
+    "A": "$180$",
+    "B": "$180\\sqrt{3}$",
+    "C": "$360\\sqrt{3}$",
+    "D": "$120\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "Look at the box from the side, where it is a $12$-by-$10$ rectangle and the cut is a line starting at a bottom corner at $30^\\circ$. After running the full $12$-inch length, the plane has risen $12\\tan30^\\circ=12\\cdot\\frac{\\sqrt{3}}{3}=4\\sqrt{3}\\approx6.93$ inches. That is less than the $10$-inch height, so the cut leaves through the opposite end face, not the top. The part below the cut is a triangular prism whose side view is a right triangle with legs $12$ and $4\\sqrt{3}$, with area $\\frac{1}{2}(12)(4\\sqrt{3})=24\\sqrt{3}$, extended across the $5$-inch width. Its volume is $24\\sqrt{3}\\cdot5=120\\sqrt{3}$ cubic inches.",
+   "rationales": {
+    "A": "This finds the rise as $12\\sin30^\\circ=6$, treating $12$ as the length along the cut instead of the horizontal length.",
+    "B": "This finds the rise as $12\\cos30^\\circ=6\\sqrt{3}$, using the wrong trigonometric ratio for the vertical leg.",
+    "C": "This uses $\\tan60^\\circ$, giving a rise of $12\\sqrt{3}$, which would even be taller than the box."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Tank $P$ is a rectangular prism with a base $30$ centimeters by $20$ centimeters. A solid block with a base $10$ centimeters by $20$ centimeters and a height of $12$ centimeters sits on the bottom of tank $P$. Tank $Q$ is a rectangular prism with a base $25$ centimeters by $20$ centimeters. Both tanks are $40$ centimeters tall and start empty, and water is poured into both at the same constant rate, in cubic centimeters per second. Other than at the start, at what depth, in centimeters, is the water in the two tanks equally deep?",
+   "answer": "24",
+   "explanation": "Let $V$ be the volume poured into each tank. While the water in tank $P$ is no deeper than the block, it covers only $600-200=400$ square centimeters, so its depth is $\\frac{V}{400}$; tank $Q$'s depth is always $\\frac{V}{500}$. During that phase, tank $P$ is always deeper. Tank $P$ reaches the top of the block at $V=400(12)=4{,}800$. After that, the water in tank $P$ covers the full $600$ square centimeters, so its depth is $12+\\frac{V-4{,}800}{600}=\\frac{V+2{,}400}{600}$. Setting $\\frac{V+2{,}400}{600}=\\frac{V}{500}$ gives $5V+12{,}000=6V$, so $V=12{,}000$, and both depths are $\\frac{12{,}000}{500}=24$ centimeters, which is less than $40$, so neither tank has overflowed.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A cylindrical tank with a radius of $10$ feet and a length of $12$ feet lies on its side, so that its circular ends are vertical. The tank holds water to a depth of $5$ feet. What is the volume of the water, in cubic feet?",
+   "choices": {
+    "A": "$300\\pi$",
+    "B": "$400\\pi-300\\sqrt{3}$",
+    "C": "$200\\pi-300\\sqrt{3}$",
+    "D": "$800\\pi+300\\sqrt{3}$"
+   },
+   "answer": "B",
+   "explanation": "Look at one circular end. The center is $10$ feet above the bottom, so the water's surface is a chord $10-5=5$ feet below the center. Each end of that chord is $10$ feet from the center, so the angle between the vertical radius and the radius to an end of the chord has cosine $\\frac{5}{10}$, which makes it $60^\\circ$. The chord therefore cuts off a $120^\\circ$ arc. The water's cross section is the $120^\\circ$ sector minus the triangle formed by the two radii and the chord. The sector has area $\\frac{120}{360}\\pi(10^2)=\\frac{100\\pi}{3}$. The chord has length $2\\sqrt{10^2-5^2}=10\\sqrt{3}$, so the triangle has area $\\frac{1}{2}(10\\sqrt{3})(5)=25\\sqrt{3}$. The cross section is $\\frac{100\\pi}{3}-25\\sqrt{3}$ square feet, and multiplying by the length $12$ gives $400\\pi-300\\sqrt{3}$ cubic feet.",
+   "rationales": {
+    "A": "This assumes that filling a quarter of the diameter fills a quarter of the tank, but the circle is narrow near the bottom.",
+    "C": "This uses a $60^\\circ$ sector, the angle on only one side of the vertical radius, instead of the full $120^\\circ$.",
+    "D": "This is the volume of the empty part of the tank above the water, not the water itself."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "From a solid cube with edges $6$ centimeters long, each of the eight corners is cut off by a plane that passes through the midpoints of the three edges that meet at that corner. What is the total surface area, in square centimeters, of the solid that remains?",
+   "choices": {
+    "A": "$108+18\\sqrt{3}$",
+    "B": "$216+36\\sqrt{3}$",
+    "C": "$108+36\\sqrt{3}$",
+    "D": "$108+72\\sqrt{3}$"
+   },
+   "answer": "C",
+   "explanation": "Each cut removes a small corner piece and creates a new triangular face. Its three sides join midpoints of edges on adjacent faces, so each side is the hypotenuse of a right triangle with legs $3$ and $3$: $3\\sqrt{2}$. The new face is an equilateral triangle with area $\\frac{\\sqrt{3}}{4}(3\\sqrt{2})^2=\\frac{9\\sqrt{3}}{2}$, and the eight of them total $36\\sqrt{3}$. Each original face loses a right triangle with legs $3$ (area $\\frac{9}{2}$) at each of its four corners, leaving $36-18=18$; this is the square joining the four midpoints. Six such squares give $108$. The total surface area is $108+36\\sqrt{3}$ square centimeters.",
+   "rationales": {
+    "A": "This uses $3$ as the side of each new triangular face, but the side joins two midpoints on a face and is $3\\sqrt{2}$.",
+    "B": "This adds the new triangles but does not remove the corner triangles that the cuts take away from the original faces.",
+    "D": "This uses $\\frac{\\sqrt{3}}{2}s^2$ for the area of an equilateral triangle, which is twice the correct value $\\frac{\\sqrt{3}}{4}s^2$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A solid wooden cube with edges $15$ centimeters long is painted on all six faces. It is then cut into identical smaller cubes, with no wood lost. The total surface area of all the smaller cubes combined is $5$ times the surface area of the original cube. How many of the smaller cubes have paint on exactly one face?",
+   "answer": "54",
+   "explanation": "Suppose each edge is cut into $n$ equal parts, making $n^3$ small cubes with edge $\\frac{15}{n}$. Their combined surface area is $n^3\\cdot6\\left(\\frac{15}{n}\\right)^2=n\\cdot6(15^2)$, which is $n$ times the original surface area. So $n=5$, and each small cube has edge $3$ centimeters. A small cube has paint on exactly one face when it is on a face of the large cube but not along an edge; each face has a $(n-2)\\times(n-2)=3\\times3$ block of such cubes. With $6$ faces, there are $6\\cdot9=54$ such cubes.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $y = x^2 - 6x + k$, where $k$ is a constant, crosses the $x$-axis at two points. The two $x$-intercepts and the vertex of the graph are the vertices of a triangle with an area of $27$. What is the value of $k$?",
+   "choices": {
+    "A": "$0$",
+    "B": "$6$",
+    "C": "$-18$",
+    "D": "$18$"
+   },
+   "answer": "A",
+   "explanation": "The vertex is at $x=3$, where $y=9-18+k=k-9$. Let $u=9-k$, so the vertex is $(3,-u)$ and $u>0$ because the graph crosses the $x$-axis twice. Solving $x^2-6x+k=0$ gives $x=3\\pm\\sqrt{9-k}=3\\pm\\sqrt{u}$, so the base of the triangle (between the intercepts) is $2\\sqrt{u}$ and its height (the vertex's distance from the axis) is $u$. The area is $\\frac{1}{2}(2\\sqrt{u})(u)=u\\sqrt{u}=27$, so $u^{3/2}=27$ and $u=27^{2/3}=9$. Then $9-k=9$ and $k=0$. Check: $y=x^2-6x$ has intercepts $0$ and $6$ and vertex $(3,-9)$, and $\\frac{1}{2}(6)(9)=27$.",
+   "rationales": {
+    "B": "This solves $u^{3/2}=27$ by taking a cube root, $u=3$, instead of raising $27$ to the $\\frac{2}{3}$ power.",
+    "C": "This drops the square root factor and sets the height $u$ equal to $27$, so $9-k=27$.",
+    "D": "This takes the vertex's $y$-coordinate to be $9-k$, a sign error; with $k=18$ the graph has no $x$-intercepts."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A water trough is $12$ feet long. Its cross section is an isosceles trapezoid that is $2$ feet wide at the bottom, $8$ feet wide at the top, and $4$ feet deep. If the trough is filled with water to a depth of $2$ feet, what is the volume of the water, in cubic feet?",
+   "choices": {
+    "A": "$84$",
+    "B": "$120$",
+    "C": "$156$",
+    "D": "$48$"
+   },
+   "answer": "A",
+   "explanation": "The width grows from $2$ feet to $8$ feet over a depth of $4$ feet, so it increases by $\\frac{6}{4}=1.5$ feet for each foot of depth. At a water depth of $2$ feet, the water's surface is $2+1.5(2)=5$ feet wide. The water's cross section is a trapezoid with parallel sides $2$ and $5$ and height $2$, so its area is $\\frac{2+5}{2}\\cdot2=7$ square feet. The volume is $7\\cdot12=84$ cubic feet.",
+   "rationales": {
+    "B": "This assumes half the depth holds half the volume, taking half of the full trough's $240$ cubic feet; the trough is narrower near the bottom.",
+    "C": "This is the volume of the upper half of the trough, between widths $5$ and $8$, which is the part that is still empty.",
+    "D": "This treats the water as a rectangular box $2$ feet wide, ignoring that the sides slope outward as the depth increases."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, a line with a negative slope passes through the point $(2, 3)$. The line and the positive $x$- and $y$-axes form a triangle with an area of $12$. What is the slope of the line?",
+   "answer": "-3/2",
+   "explanation": "Let the slope be $m<0$. The line is $y-3=m(x-2)$. Its $y$-intercept is $3-2m$, and setting $y=0$ gives the $x$-intercept $2-\\frac{3}{m}$; both are positive because $m<0$. The area is $\\frac{1}{2}\\left(2-\\frac{3}{m}\\right)(3-2m)=12$, so $(2-\\frac{3}{m})(3-2m)=24$. Expanding gives $6-4m-\\frac{9}{m}+6=24$, so $-4m-\\frac{9}{m}=12$. Multiplying by $m$ gives $-4m^2-9=12m$, or $4m^2+12m+9=0$, which is $(2m+3)^2=0$. The only solution is $m=-\\frac{3}{2}$. Check: the intercepts are $4$ and $6$, and $\\frac{1}{2}(4)(6)=12$.",
+   "accept": [
+    "-1.5"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A wire $40$ centimeters long is cut into two pieces. One piece is bent into a square, and the other piece is bent into a rectangle whose length is twice its width. The two shapes have a combined area of $48$ square centimeters, and the piece bent into the square is shorter than the other piece. What is the length, in centimeters, of the piece bent into the square?",
+   "choices": {
+    "A": "$4$",
+    "B": "$\\frac{368}{17}$",
+    "C": "$24$",
+    "D": "$16$"
+   },
+   "answer": "D",
+   "explanation": "Let the square's piece be $a$ centimeters, so its side is $\\frac{a}{4}$ and its area is $\\frac{a^2}{16}$. The other piece, $40-a$, is the rectangle's perimeter; with width $w$ and length $2w$, $6w=40-a$, so the rectangle's area is $2w^2=\\frac{(40-a)^2}{18}$. Then $\\frac{a^2}{16}+\\frac{(40-a)^2}{18}=48$. Multiplying by $144$ gives $9a^2+8(40-a)^2=6{,}912$, or $17a^2-640a+5{,}888=0$, so $(a-16)(17a-368)=0$. The roots are $16$ and $\\frac{368}{17}\\approx21.6$. The square's piece must be shorter than the other piece, that is, less than $20$, so $a=16$.",
+   "rationales": {
+    "A": "This is the side length of the square, $\\frac{16}{4}$, rather than the length of wire used to make it.",
+    "B": "This root satisfies the area equation, but then the square's piece is longer than the rectangle's piece, contradicting the given condition.",
+    "C": "This is the length of the piece bent into the rectangle, not the piece bent into the square."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A wheelchair ramp is a solid right triangular prism. It rests on level ground on a rectangular face, has a vertical rectangular back face, and has a sloping rectangular top face. The ramp is $8$ feet wide, measured along the ground perpendicular to the direction of the slope. The sloping face makes an angle of $\\theta$ with the ground, where $\\tan\\theta=\\frac{5}{12}$. The total surface area of all five faces of the ramp is $720$ square feet. What is the volume of the ramp, in cubic feet?",
+   "answer": "960",
+   "explanation": "In the side view the ramp is a right triangle with $\\tan\\theta=\\frac{5}{12}$, so its horizontal leg, vertical leg, and slope are $12k$, $5k$, and $13k$ feet for some $k>0$ (since $5^2+12^2=13^2$). The three rectangular faces are each $8$ feet wide, so their total area is $8(12k+5k+13k)=240k$. The two triangular ends each have area $\\frac{1}{2}(12k)(5k)=30k^2$, totaling $60k^2$. Then $60k^2+240k=720$, so $k^2+4k-12=0$, or $(k+6)(k-2)=0$. Since $k>0$, $k=2$: the legs are $24$ and $10$ feet. The volume is $\\frac{1}{2}(24)(10)\\cdot8=960$ cubic feet.",
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "Right triangle $PQR$ has a right angle at $R$, with $PR = 6$ inches and $QR = 8$ inches. The triangle is rotated completely around the line that passes through $Q$ and is parallel to side $PR$. What is the volume, in cubic inches, of the solid that is formed?",
+   "choices": {
+    "A": "$128\\pi$",
+    "B": "$256\\pi$",
+    "C": "$384\\pi$",
+    "D": "$96\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The axis passes through $Q$ and is parallel to $PR$, so side $QR$ is perpendicular to it and $R$ and $P$ are both $8$ inches from it. Side $PR$ sweeps out the curved side of a cylinder with radius $8$ and height $6$, and the hypotenuse $PQ$, which runs from the axis at $Q$ out to $P$, sweeps out a cone with its tip at $Q$, radius $8$, and height $6$. The solid is the cylinder with that cone removed. The cylinder's volume is $\\pi(8^2)(6)=384\\pi$, and the cone's is $\\frac{1}{3}\\pi(8^2)(6)=128\\pi$, so the solid's volume is $384\\pi-128\\pi=256\\pi$ cubic inches.",
+   "rationales": {
+    "A": "This is the volume of the cone that is hollowed out, which is the region the triangle does not sweep through.",
+    "C": "This is the volume of the whole cylinder; it does not remove the cone-shaped hollow around the axis.",
+    "D": "This rotates the triangle around side $QR$, giving a cone of radius $6$ and height $8$, which uses the wrong axis."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A gardener uses exactly $60$ meters of fencing to enclose a rectangular garden and to divide it into two smaller rectangles with one straight fence inside the garden. The dividing fence is parallel to two of the garden's sides, and the other two sides each have length $L$ meters. The area of the garden is $144$ square meters. What is the greatest possible value of $L$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$24$",
+    "C": "$18$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "Let $W$ be the length of the sides parallel to the dividing fence; the dividing fence also has length $W$. The fencing gives $2L+3W=60$, so $W=\\frac{60-2L}{3}$. The area gives $L\\cdot\\frac{60-2L}{3}=144$, so $60L-2L^2=432$, or $L^2-30L+216=0$. This factors as $(L-12)(L-18)=0$. If $L=12$, then $W=12$; if $L=18$, then $W=8$. Both use $60$ meters and enclose $144$ square meters, so the greatest possible value of $L$ is $18$.",
+   "rationales": {
+    "A": "This is the smaller root of the quadratic; it works, but the question asks for the greatest possible value.",
+    "B": "This ignores the dividing fence and solves $2L+2W=60$ with $LW=144$, which gives $L=24$.",
+    "D": "This is the value of $W$ when $L=18$, the length of the sides parallel to the dividing fence."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A right pyramid has a square base. Each of its four lateral edges, from the apex to a corner of the base, is $1$ centimeter longer than each side of the base, and the sum of the lengths of all $8$ edges of the pyramid is $68$ centimeters. What is the volume of the pyramid, in cubic centimeters?",
+   "answer": "448/3",
+   "explanation": "Let each base side be $s$, so each lateral edge is $s+1$. Then $4s+4(s+1)=68$, so $8s=64$ and $s=8$; each lateral edge is $9$. The apex is directly above the center of the base, which is half a diagonal from each corner. The base diagonal is $8\\sqrt{2}$, so half of it is $4\\sqrt{2}$. The height $h$ satisfies $h^2+(4\\sqrt{2})^2=9^2$, so $h^2=81-32=49$ and $h=7$. The volume is $\\frac{1}{3}(8^2)(7)=\\frac{448}{3}$ cubic centimeters.",
+   "accept": [
+    "149.3"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A rectangle that is $3$ centimeters by $5$ centimeters is rotated completely around a line that lies in the same plane as the rectangle, is parallel to its $5$-centimeter sides, and lies outside the rectangle. The resulting solid has a volume of $105\\pi$ cubic centimeters. What is the total surface area, in square centimeters, of the solid?",
+   "choices": {
+    "A": "$70\\pi$",
+    "B": "$92\\pi$",
+    "C": "$112\\pi$",
+    "D": "$120\\pi$"
+   },
+   "answer": "C",
+   "explanation": "Let $d$ be the distance from the line to the nearer $5$-centimeter side. The solid is a thick-walled tube $5$ centimeters tall with inner radius $d$ and outer radius $d+3$, so its volume is $5\\pi\\left[(d+3)^2-d^2\\right]=5\\pi(6d+9)$. Setting this equal to $105\\pi$ gives $6d+9=21$, so $d=2$; the radii are $2$ and $5$. The surface has four parts: the outer curved surface, $2\\pi(5)(5)=50\\pi$; the inner curved surface, $2\\pi(2)(5)=20\\pi$; and two ring-shaped ends, each $\\pi(5^2-2^2)=21\\pi$. The total is $50\\pi+20\\pi+42\\pi=112\\pi$ square centimeters.",
+   "rationales": {
+    "A": "This includes only the two curved surfaces and leaves out the two ring-shaped ends of the tube.",
+    "B": "This leaves out the inner curved surface around the hollow, which is part of the solid's surface.",
+    "D": "This counts each end as a full circle of radius $5$ instead of a ring with the hollow of radius $2$ removed."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A rectangular tank with a base $50$ centimeters long and $40$ centimeters wide is $30$ centimeters tall and holds water to a depth of $16$ centimeters. A solid metal cube is placed flat on the bottom of the tank. After the cube is placed, the surface of the water is exactly level with the top face of the cube, and no water spills out. What is the length, in centimeters, of each edge of the cube?",
+   "choices": {
+    "A": "$16$",
+    "B": "$20$",
+    "C": "$24$",
+    "D": "$-10+10\\sqrt{17}$"
+   },
+   "answer": "B",
+   "explanation": "Let the cube's edge be $s$. The water and the cube together fill the tank up to height $s$, so the water's volume plus the cube's volume equals $2{,}000s$, the volume of the tank up to height $s$: $2{,}000(16)+s^3=2{,}000s$, or $s^3-2{,}000s+32{,}000=0$. Testing $s=20$: $8{,}000-40{,}000+32{,}000=0$, so $20$ works. Factoring gives $(s-20)(s^2+20s-1{,}600)=0$; the other positive root is $-10+10\\sqrt{17}\\approx31.2$, which is taller than the $30$-centimeter tank, so it is impossible. Check: the water now fills $2{,}000(20)-8{,}000=32{,}000$ cubic centimeters, the original amount. The edge is $20$ centimeters.",
+   "rationales": {
+    "A": "This is the original depth of the water; a $16$-centimeter cube would raise the water above its top, to about $18.05$ centimeters.",
+    "C": "This cube is too tall: the water would rise only to about $22.5$ centimeters, below the cube's top face.",
+    "D": "This is the other positive root of the cubic, about $31.2$, but a cube that tall would not fit below the rim of the $30$-centimeter tank."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-area-volume-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A closed rectangular box is $40$ centimeters long, $30$ centimeters wide, and $20$ centimeters tall, and it rests on its $40$-by-$30$ face. Inside the box, a solid metal cube with edges $10$ centimeters long sits on the bottom, and water fills the box to a depth of $8$ centimeters. The box is then turned so that it rests on a $30$-by-$20$ face, with the cube again flat on the bottom and no water lost. What is the new depth of the water, in centimeters?",
+   "choices": {
+    "A": "$16$",
+    "B": "$\\frac{44}{3}$",
+    "C": "$\\frac{43}{3}$",
+    "D": "$\\frac{49}{3}$"
+   },
+   "answer": "D",
+   "explanation": "At first the water is only $8$ centimeters deep, so it covers just the bottom $8$ centimeters of the cube. The water's volume is $40(30)(8)-10(10)(8)=9{,}600-800=8{,}800$ cubic centimeters. After the box is turned, the base is $30$ by $20$, an area of $600$ square centimeters. If the new depth $d$ is at least $10$, the cube is fully under water and takes up $1{,}000$ cubic centimeters, so $600d-1{,}000=8{,}800$ and $d=\\frac{9{,}800}{600}=\\frac{49}{3}\\approx16.3$. This is at least $10$, as assumed, and is less than the new height of $40$, so the new depth is $\\frac{49}{3}$ centimeters.",
+   "rationales": {
+    "A": "This ignores the cube completely, dividing $9{,}600$ by $600$, but the cube displaces different amounts of water before and after.",
+    "B": "This removes the cube's partial volume at the start but forgets that the fully submerged cube still takes up space after the turn.",
+    "C": "This subtracts the whole cube's volume at the start, though only its bottom $8$ centimeters were under water then."
+   },
+   "source": "original"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ on:
     paths:
       - 'www/data/questions.json'
       - 'scripts/check_questions.py'
+      - 'www/data/skills.json'
   push:
     branches: [main]
     paths:
@@ -16,3 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_questions.py
+      - name: Server tests
+        if: hashFiles('server/test_app.py') != ''
+        run: python3 -m unittest discover -s server -v

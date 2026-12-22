@@ -1,0 +1,516 @@
+{
+ "questions": [
+  {
+   "id": "b-right-triangles-trig-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, point $P$ lies on the unit circle centered at the origin, at an angle of $\\theta$ radians measured counterclockwise from the positive $x$-axis, where $\\frac{\\pi}{4}<\\theta<\\frac{\\pi}{2}$. Points $Q$ and $R$ lie on the unit circle at angles of $\\pi-\\theta$ and $\\pi+\\theta$ radians, respectively. The area of triangle $PQR$ is $\\frac{120}{169}$. What is the value of $\\tan\\theta$?",
+   "answer": "12/5",
+   "explanation": "Write $P=(\\cos\\theta,\\sin\\theta)$. The angle $\\pi-\\theta$ reflects $P$ across the $y$-axis, so $Q=(-\\cos\\theta,\\sin\\theta)$, and $\\pi+\\theta$ reflects $P$ through the origin, so $R=(-\\cos\\theta,-\\sin\\theta)$. Segment $\\overline{PQ}$ is horizontal with length $2\\cos\\theta$ and $\\overline{QR}$ is vertical with length $2\\sin\\theta$, so the triangle has a right angle at $Q$ and area $\\frac{1}{2}(2\\cos\\theta)(2\\sin\\theta)=2\\sin\\theta\\cos\\theta$. Thus $\\sin\\theta\\cos\\theta=\\frac{60}{169}$. With $\\sin^2\\theta+\\cos^2\\theta=1$: $(\\sin\\theta+\\cos\\theta)^2=1+\\frac{120}{169}=\\frac{289}{169}$ and $(\\sin\\theta-\\cos\\theta)^2=1-\\frac{120}{169}=\\frac{49}{169}$. Because $\\theta>\\frac{\\pi}{4}$, $\\sin\\theta>\\cos\\theta$, so $\\sin\\theta+\\cos\\theta=\\frac{17}{13}$ and $\\sin\\theta-\\cos\\theta=\\frac{7}{13}$. Then $\\sin\\theta=\\frac{12}{13}$, $\\cos\\theta=\\frac{5}{13}$, and $\\tan\\theta=\\frac{12}{5}$.",
+   "accept": [
+    "2.4"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In parallelogram $JKLM$, $JK=8$ and $KL=5$, and diagonal $\\overline{JL}$ is perpendicular to side $\\overline{KL}$. What is the length of diagonal $\\overline{KM}$?",
+   "choices": {
+    "A": "$\\sqrt{39}$",
+    "B": "$\\sqrt{139}$",
+    "C": "$\\sqrt{89}$",
+    "D": "$13$"
+   },
+   "answer": "B",
+   "explanation": "Triangle $JLK$ has a right angle at $L$ and hypotenuse $JK=8$, so $JL=\\sqrt{8^2-5^2}=\\sqrt{39}$. Place $K=(0,0)$ and $L=(5,0)$; then $J=(5,\\sqrt{39})$, directly above $L$. In a parallelogram, $M=J+(L-K)=(10,\\sqrt{39})$, since side $\\overline{JM}$ is parallel and equal to $\\overline{KL}$. So $\\overline{KM}$ is the hypotenuse of a right triangle with horizontal leg $10$ and vertical leg $\\sqrt{39}$: $KM=\\sqrt{100+39}=\\sqrt{139}$.",
+   "rationales": {
+    "A": "This is the length of the other diagonal, $\\overline{JL}$, found from right triangle $JLK$; the question asks for diagonal $\\overline{KM}$.",
+    "C": "This adds $8^2$ and $5^2$ as if the parallelogram were a rectangle, but the right angle is between $\\overline{JL}$ and $\\overline{KL}$, not at a corner.",
+    "D": "This adds the side lengths $8$ and $5$, as if $\\overline{KM}$ were made of two sides laid end to end in a straight line."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A rhombus has sides of length $10$ and an area of $96$. If $\\theta$ is the measure of one of the rhombus's acute interior angles, what is the value of $\\tan\\theta$?",
+   "answer": "24/7",
+   "explanation": "A rhombus is a parallelogram, so its area is base times height. With base $10$, the height is $\\frac{96}{10}=9.6$. The height is the leg opposite $\\theta$ in a right triangle whose hypotenuse is a side of length $10$, so $\\sin\\theta=\\frac{9.6}{10}=\\frac{24}{25}$. Because $\\theta$ is acute, $\\cos\\theta=\\sqrt{1-\\left(\\frac{24}{25}\\right)^2}=\\sqrt{\\frac{49}{625}}=\\frac{7}{25}$. Therefore $\\tan\\theta=\\frac{24/25}{7/25}=\\frac{24}{7}$.",
+   "accept": [
+    "3.428",
+    "3.429"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "Two buildings stand on level ground on opposite sides of a straight street. The shorter building is $15$ meters tall. From the base of the shorter building, the angle of elevation to the top of the taller building is $60^\\circ$. From the top of the shorter building, the angle of elevation to the top of the taller building is $30^\\circ$. What is the height, in meters, of the taller building?",
+   "choices": {
+    "A": "$30$",
+    "B": "$15+5\\sqrt{3}$",
+    "C": "$\\frac{45}{2}$",
+    "D": "$\\frac{15\\sqrt{3}}{2}$"
+   },
+   "answer": "C",
+   "explanation": "Let the street width be $w$ and the taller building's height be $H$. From the base of the shorter building, $\\tan 60^\\circ=\\frac{H}{w}$, so $H=w\\sqrt{3}$. From the top, the taller building rises $H-15$ above eye level, so $\\tan 30^\\circ=\\frac{H-15}{w}$, giving $H-15=\\frac{w}{\\sqrt{3}}$. Subtracting, $15=w\\sqrt{3}-\\frac{w}{\\sqrt{3}}=\\frac{2w}{\\sqrt{3}}$, so $w=\\frac{15\\sqrt{3}}{2}$. Then $H=w\\sqrt{3}=\\frac{45}{2}=22.5$ meters.",
+   "rationales": {
+    "A": "This guesses that the part above the shorter building's top is also $15$ meters; the $30^\\circ$ angle makes that part $\\frac{w}{\\sqrt{3}}=7.5$ meters.",
+    "B": "This assumes the street is $15$ meters wide, as wide as the shorter building is tall, instead of solving for the width from both angles.",
+    "D": "This is the width of the street, the horizontal leg shared by the two right triangles, not the height of the taller building."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "Square $PQRS$ has sides of length $1$. Equilateral triangle $QRT$ is drawn outside the square, sharing side $\\overline{QR}$ with it. What is the value of $\\tan(\\angle TPQ)$?",
+   "choices": {
+    "A": "$2+\\sqrt{3}$",
+    "B": "$\\frac{\\sqrt{3}}{3}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$2-\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "Place $P=(0,0)$, $Q=(1,0)$, $R=(1,1)$, $S=(0,1)$. The third vertex $T$ of the equilateral triangle on $\\overline{QR}$ is level with the midpoint of $\\overline{QR}$, at height $\\frac{1}{2}$, and sits $\\frac{\\sqrt{3}}{2}$ (the triangle's height) to the right of $\\overline{QR}$: $T=\\left(1+\\frac{\\sqrt{3}}{2},\\frac{1}{2}\\right)$. Then $\\tan(\\angle TPQ)=\\frac{1/2}{1+\\sqrt{3}/2}=\\frac{1}{2+\\sqrt{3}}=\\frac{2-\\sqrt{3}}{(2+\\sqrt{3})(2-\\sqrt{3})}=2-\\sqrt{3}$. (Equivalently, $PQ=QT$ and angle $PQT=150^\\circ$, so angle $TPQ=15^\\circ$.)",
+   "rationales": {
+    "A": "This puts point $T$ inside the square, with a horizontal distance of $1-\\frac{\\sqrt{3}}{2}$ from $P$; the triangle is drawn outside, so that distance is $1+\\frac{\\sqrt{3}}{2}$.",
+    "B": "This assumes angle $TPQ$ is $30^\\circ$, but triangle $PQT$ is isosceles with a $150^\\circ$ angle at $Q$, so angle $TPQ$ is $15^\\circ$.",
+    "C": "This divides the height of $T$ above line $PQ$ by the side length $1$, ignoring the extra $\\frac{\\sqrt{3}}{2}$ that $T$ sits beyond side $\\overline{QR}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In triangle $JKL$, the measure of angle $J$ is $60^\\circ$, $JK=8$, and $KL=7$. What is the sum of all possible values of $JL$?",
+   "answer": "8",
+   "explanation": "Drop the altitude from $K$ to line $JL$, meeting it at $M$. In right triangle $JKM$ with hypotenuse $8$ and a $60^\\circ$ angle at $J$, $JM=8\\cos 60^\\circ=4$ and $KM=8\\sin 60^\\circ=4\\sqrt{3}$. In right triangle $KML$, $ML=\\sqrt{7^2-(4\\sqrt{3})^2}=\\sqrt{49-48}=1$. Point $L$ can lie on either side of $M$ along the ray from $J$: beyond $M$, giving $JL=4+1=5$, or between $J$ and $M$, giving $JL=4-1=3$. Both triangles have a $60^\\circ$ angle at $J$, so both are possible, and the sum is $5+3=8$.",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, triangle $JKL$ has vertices $J(-2,1)$, $K(2,3)$, and $L(-1,9)$. What is the value of $\\tan(\\angle KJL)$?",
+   "choices": {
+    "A": "$\\frac{3}{2}$",
+    "B": "$\\frac{2}{3}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{3\\sqrt{13}}{13}$"
+   },
+   "answer": "A",
+   "explanation": "The slope of $\\overline{JK}$ is $\\frac{3-1}{2-(-2)}=\\frac{1}{2}$ and the slope of $\\overline{KL}$ is $\\frac{9-3}{-1-2}=-2$. The product of the slopes is $-1$, so the triangle has a right angle at $K$. For angle $KJL$, the opposite leg is $KL=\\sqrt{3^2+6^2}=3\\sqrt{5}$ and the adjacent leg is $JK=\\sqrt{4^2+2^2}=2\\sqrt{5}$. Thus $\\tan(\\angle KJL)=\\frac{3\\sqrt{5}}{2\\sqrt{5}}=\\frac{3}{2}$.",
+   "rationales": {
+    "B": "This is the tangent of angle $JLK$, the other acute angle, found by putting the leg $JK$ over the leg $KL$ instead of the reverse.",
+    "C": "This is the slope of $\\overline{JK}$, the tangent of that side's angle with the horizontal, not the angle between sides $\\overline{JK}$ and $\\overline{JL}$.",
+    "D": "This is $\\frac{KL}{JL}$, the sine of angle $KJL$, which uses the hypotenuse instead of the adjacent leg $\\overline{JK}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A square sheet of paper $JKLM$ has sides of length $12$ inches. The sheet is folded along a straight crease so that corner $K$ lands exactly on the midpoint $N$ of side $\\overline{JM}$, where $\\overline{JM}$ is a side adjacent to $\\overline{JK}$. The crease meets side $\\overline{JK}$ at point $P$. What is the length, in inches, of $\\overline{JP}$?",
+   "answer": "9/2",
+   "explanation": "Folding carries $K$ onto $N$, so every point on the crease is the same distance from $K$ and from $N$; in particular $PK=PN$. Let $JP=x$, so $PK=12-x$. Since $N$ is the midpoint of $\\overline{JM}$, $JN=6$, and angle $J$ is a right angle, so in right triangle $PJN$, $PN^2=x^2+36$. Setting $PN=PK$: $x^2+36=(12-x)^2=144-24x+x^2$, so $24x=108$ and $x=\\frac{9}{2}$. (Check: $PK=7.5$ and $\\sqrt{4.5^2+6^2}=7.5$.)",
+   "accept": [
+    "4.5"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A person who is $1.5$ meters tall stands on level ground $4$ meters from the base of a vertical lamppost with a light at its top. The light casts the person's shadow straight away from the lamppost, and the angle of elevation from the tip of the shadow to the light has a tangent of $0.5$. The person then walks directly away from the lamppost until standing $10$ meters from its base. What is the tangent of the angle of elevation from the tip of the new shadow to the light?",
+   "answer": "1/5",
+   "explanation": "The tip of the shadow, the top of the person's head, and the light are on one line. At first, $\\frac{1.5}{s}=0.5$, so the shadow is $s=3$ meters and its tip is $4+3=7$ meters from the base. The light's height is then $0.5\\cdot7=3.5$ meters. At $10$ meters, let the new shadow be $t$ meters. The line from the tip through the head to the light gives $\\frac{1.5}{t}=\\frac{3.5}{t+10}$, so $1.5t+15=3.5t$ and $t=7.5$. The new tangent is $\\frac{1.5}{7.5}=\\frac{1}{5}$ (check: $\\frac{3.5}{17.5}=\\frac{1}{5}$).",
+   "accept": [
+    ".2",
+    "0.2"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In right triangle $JKL$, angle $L$ is the right angle, $JL=12$, and $KL=5$. Point $M$ lies on $\\overline{JL}$ so that $\\tan(\\angle MKL)=\\frac{2}{5}$. What is the distance from point $M$ to $\\overline{JK}$?",
+   "answer": "50/13",
+   "explanation": "In right triangle $MLK$, $\\tan(\\angle MKL)=\\frac{ML}{KL}$, so $ML=5\\cdot\\frac{2}{5}=2$ and $JM=12-2=10$. The hypotenuse of triangle $JKL$ is $JK=\\sqrt{12^2+5^2}=13$, so $\\sin J=\\frac{5}{13}$. The perpendicular from $M$ to $\\overline{JK}$ forms a right triangle with hypotenuse $JM=10$ and angle $J$, so the distance is $10\\sin J=10\\cdot\\frac{5}{13}=\\frac{50}{13}$.",
+   "accept": [
+    "3.846"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "Two straight cables are attached at the same point on a vertical tower and anchored to level ground on opposite sides of the tower, with both anchors and the base of the tower on one straight line. The cables are $25$ meters and $17$ meters long, and the anchors are $28$ meters apart. What is the sine of the angle that the longer cable makes with the ground?",
+   "choices": {
+    "A": "$\\frac{15}{17}$",
+    "B": "$\\frac{3}{5}$",
+    "C": "$\\frac{4}{5}$",
+    "D": "$\\frac{\\sqrt{429}}{25}$"
+   },
+   "answer": "B",
+   "explanation": "Let the attachment point be $h$ meters high, and let the anchors be $x$ and $28-x$ meters from the base. Then $x^2+h^2=25^2$ and $(28-x)^2+h^2=17^2$. Subtracting, $x^2-(28-x)^2=625-289=336$, so $56x-784=336$ and $x=20$. Then $h=\\sqrt{625-400}=15$ (and $8^2+15^2=289$ checks for the shorter cable). The longer cable's angle with the ground has opposite side $15$ and hypotenuse $25$, so its sine is $\\frac{15}{25}=\\frac{3}{5}$.",
+   "rationales": {
+    "A": "This is the sine of the angle the shorter cable makes with the ground, since $15$ is opposite that angle in the triangle with hypotenuse $17$.",
+    "C": "This is the cosine of the longer cable's angle, the ground distance $20$ over the cable length $25$, instead of the height over the cable length.",
+    "D": "This places the tower halfway between the anchors, $14$ meters from each, but cables of different lengths reach the same point only if the anchors are at unequal distances."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In right triangle $JKL$, angle $L$ is the right angle and $\\sin J=0.6$. One of the legs of the triangle has length $6$. What is the sum of all possible perimeters of triangle $JKL$?",
+   "choices": {
+    "A": "$24$",
+    "B": "$18$",
+    "C": "$42$",
+    "D": "$\\frac{282}{5}$"
+   },
+   "answer": "C",
+   "explanation": "From $\\sin J=0.6=\\frac{3}{5}$, the sides opposite angle $J$, next to angle $J$, and the hypotenuse are in the ratio $3:4:5$. If the leg opposite $J$ is $6$, the sides are $6$, $8$, $10$, with perimeter $24$. If the leg next to $J$ is $6$, the scale factor is $\\frac{6}{4}=1.5$, so the sides are $4.5$, $6$, $7.5$, with perimeter $18$. Both are valid, so the sum is $24+18=42$.",
+   "rationales": {
+    "A": "This assumes the leg of length $6$ is opposite angle $J$; it could also be the leg next to angle $J$, which gives a second triangle.",
+    "B": "This assumes the leg of length $6$ is next to angle $J$ and misses the case in which it is the leg opposite angle $J$.",
+    "D": "This adds a third triangle with hypotenuse $6$, but the hypotenuse is not a leg, so only the two leg cases count."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A vertical tower stands on level ground. From point $P$, due south of the tower's base, the angle of elevation to the top of the tower is $45^\\circ$. An observer walks $100$ meters due east from $P$ to point $Q$, where the angle of elevation to the top of the tower is $30^\\circ$. What is the height of the tower, in meters?",
+   "choices": {
+    "A": "$50+50\\sqrt{3}$",
+    "B": "$50$",
+    "C": "$\\frac{100\\sqrt{3}}{3}$",
+    "D": "$50\\sqrt{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let the height be $h$ and the base be $B$. From $P$, $\\tan 45^\\circ=\\frac{h}{PB}$, so $PB=h$. From $Q$, $\\tan 30^\\circ=\\frac{h}{QB}$, so $QB=h\\sqrt{3}$. Since $B$ is due north of $P$ and $Q$ is due east of $P$, angle $BPQ$ is a right angle, so $QB^2=PB^2+PQ^2$: $3h^2=h^2+100^2$. Then $2h^2=10{,}000$, $h^2=5{,}000$, and $h=50\\sqrt{2}\\approx70.7$ meters.",
+   "rationales": {
+    "A": "This treats $Q$ as lying on the line through $P$ and the base, so that $h\\sqrt{3}-h=100$; walking due east makes a right angle with the line to the base.",
+    "B": "This uses the $100$-meter walk as the hypotenuse of a right triangle with legs $h$ and $h\\sqrt{3}$; the hypotenuse is the distance from $Q$ to the base.",
+    "C": "This sets the distance from $Q$ to the base equal to the $100$-meter walk, ignoring that $P$ is itself $h$ meters from the base."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "An isosceles triangle has two sides of length $13$ and a third side of length $10$. What is the sine of the angle between the two sides of length $13$?",
+   "choices": {
+    "A": "$\\frac{120}{169}$",
+    "B": "$\\frac{5}{13}$",
+    "C": "$\\frac{12}{13}$",
+    "D": "$\\frac{10}{13}$"
+   },
+   "answer": "A",
+   "explanation": "The altitude to the side of length $10$ bisects it, so it is $\\sqrt{13^2-5^2}=12$, and the triangle's area is $\\frac{1}{2}(10)(12)=60$. Now use a side of length $13$ as the base: the height to it from the opposite vertex is $13\\sin\\theta$, where $\\theta$ is the angle between the equal sides, so the area is also $\\frac{1}{2}(13)(13\\sin\\theta)$. Setting $\\frac{169}{2}\\sin\\theta=60$ gives $\\sin\\theta=\\frac{120}{169}$.",
+   "rationales": {
+    "B": "This is the sine of half the angle, from one of the right triangles made by the altitude, not the sine of the full angle between the equal sides.",
+    "C": "This is the sine of a base angle, which is the angle at the side of length $10$, not the angle between the two sides of length $13$.",
+    "D": "This divides the base by a side length as if the angle were in a right triangle with opposite side $10$; the triangle has no right angle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A small lamp is $3$ meters above a large horizontal mirror on the floor, and a sensor is $5$ meters above the mirror. The point on the floor directly below the lamp is $6$ meters from the point on the floor directly below the sensor. A ray of light travels in a straight line from the lamp to the mirror and then reflects in a straight line to the sensor, making equal angles with the mirror before and after the reflection. What is the total distance, in meters, that the ray travels?",
+   "choices": {
+    "A": "$2\\sqrt{10}$",
+    "B": "$10$",
+    "C": "$3\\sqrt{2}+\\sqrt{34}$",
+    "D": "$14$"
+   },
+   "answer": "B",
+   "explanation": "Because the angles with the mirror are equal, the two right triangles (lamp, foot of lamp, hit point) and (sensor, foot of sensor, hit point) are similar, with legs in the ratio $3:5$. If the hit point is $x$ meters from the foot of the lamp, then $\\frac{3}{x}=\\frac{5}{6-x}$, so $x=\\frac{9}{4}$ and $6-x=\\frac{15}{4}$. The two path pieces are $\\sqrt{3^2+\\left(\\frac{9}{4}\\right)^2}=\\frac{15}{4}$ and $\\sqrt{5^2+\\left(\\frac{15}{4}\\right)^2}=\\frac{25}{4}$, for a total of $\\frac{40}{4}=10$. (Reflecting the sensor below the floor gives the same result directly: $\\sqrt{6^2+(3+5)^2}=10$.)",
+   "rationales": {
+    "A": "This is the straight-line distance from the lamp to the sensor, $\\sqrt{6^2+2^2}$, which skips the trip down to the mirror and back up.",
+    "C": "This has the ray hit the mirror halfway between the two points, but equal angles require the hit point to divide the $6$ meters in the ratio $3:5$.",
+    "D": "This adds the two heights and the horizontal distance, $3+5+6$, as if the ray traveled along the legs of the right triangles instead of their hypotenuses."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A ladder leans against a vertical wall with its foot on level ground, and the tangent of the angle the ladder makes with the ground is $\\frac{4}{3}$. The top of the ladder then slides $4$ feet down the wall while the foot slides $4$ feet farther from the wall, with the top still touching the wall. What is the length of the ladder, in feet?",
+   "answer": "20",
+   "explanation": "Since $\\tan\\theta=\\frac{4}{3}$, the height of the top and the distance of the foot are in the ratio $4:3$; write them as $4k$ and $3k$, so the ladder has length $5k$. After the slide, the top is at $4k-4$ and the foot at $3k+4$, and the ladder length is unchanged: $(4k-4)^2+(3k+4)^2=(5k)^2$. Expanding, $16k^2-32k+16+9k^2+24k+16=25k^2$, so $-8k+32=0$ and $k=4$. The ladder is $5k=20$ feet long (it moves from $16$ and $12$ feet to $12$ and $16$ feet).",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A ship leaves a port and sails due east at a constant speed of $20$ kilometers per hour. Two hours later, a second ship leaves the same port and sails due north at a constant speed of $25$ kilometers per hour. How many hours after the first ship leaves the port will the two ships be $65$ kilometers apart?",
+   "answer": "3",
+   "explanation": "Let $t$ be the number of hours after the first ship leaves, with $t\\ge2$. The first ship is $20t$ km east of the port and the second is $25(t-2)$ km north. East and north are perpendicular, so $(20t)^2+(25(t-2))^2=65^2$. Expanding gives $400t^2+625t^2-2500t+2500=4225$, or $1025t^2-2500t-1725=0$. Dividing by $25$: $41t^2-100t-69=0$, which factors as $(t-3)(41t+23)=0$. The root $t=-\\frac{23}{41}$ is not possible, so $t=3$. (Check: $60^2+25^2=4225=65^2$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In right triangle $JKL$, angle $L$ is the right angle and $JK=10$. If $\\tan J+\\tan K=\\frac{25}{12}$, what is the area of triangle $JKL$?",
+   "choices": {
+    "A": "$48$",
+    "B": "$\\frac{12}{5}$",
+    "C": "$24$",
+    "D": "$25$"
+   },
+   "answer": "C",
+   "explanation": "Let the legs be $a=KL$ (opposite $J$) and $b=JL$ (opposite $K$). Then $\\tan J+\\tan K=\\frac{a}{b}+\\frac{b}{a}=\\frac{a^2+b^2}{ab}$. By the Pythagorean theorem, $a^2+b^2=JK^2=100$, so $\\frac{100}{ab}=\\frac{25}{12}$ and $ab=48$. The area is $\\frac{1}{2}ab=24$. (The legs are $6$ and $8$: $\\frac{6}{8}+\\frac{8}{6}=\\frac{25}{12}$.)",
+   "rationales": {
+    "A": "This is the product of the legs, $JL\\cdot KL$; the area of a right triangle is half the product of its legs.",
+    "B": "This writes $\\tan J+\\tan K$ as $\\frac{JK}{JL\\cdot KL}$ instead of $\\frac{JK^2}{JL\\cdot KL}$, using $10$ in place of $100$.",
+    "D": "This assumes an isosceles right triangle with legs $5\\sqrt{2}$, but then both tangents would be $1$ and their sum would be $2$, not $\\frac{25}{12}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "A straight hillside rises at a constant angle of $30^\\circ$ above the horizontal. A vertical pole $10$ meters tall stands on the hillside. A straight cable runs from the top of the pole to an anchor on the hillside $10$ meters down the slope from the base of the pole, measured along the hillside. What is the length of the cable, in meters?",
+   "choices": {
+    "A": "$10\\sqrt{2}$",
+    "B": "$10$",
+    "C": "$5\\sqrt{7}$",
+    "D": "$10\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "The $10$ meters along the slope is the hypotenuse of a right triangle with a $30^\\circ$ angle, so the anchor is $10\\cos 30^\\circ=5\\sqrt{3}$ meters horizontally from the base and $10\\sin 30^\\circ=5$ meters lower than the base. The top of the pole is $10$ meters above the base, so it is $10+5=15$ meters above the anchor. The cable is the hypotenuse of a right triangle with legs $5\\sqrt{3}$ and $15$: $\\sqrt{75+225}=\\sqrt{300}=10\\sqrt{3}$.",
+   "rationales": {
+    "A": "This treats the pole as perpendicular to the hillside, but a vertical pole makes a $120^\\circ$ angle with the downhill direction of the slope, not $90^\\circ$.",
+    "B": "This places the anchor up the slope, where it is $5$ meters higher than the base, instead of down the slope, where it is $5$ meters lower.",
+    "C": "This uses the horizontal distance $5\\sqrt{3}$ but forgets that the anchor is $5$ meters below the base, so the vertical leg is $15$, not $10$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A triangular garden has two sides of lengths $10$ meters and $16$ meters, and its area is $64$ square meters. Which of the following could be the length, in meters, of the garden's third side?",
+   "choices": {
+    "A": "$2\\sqrt{41}$",
+    "B": "$2\\sqrt{89}$",
+    "C": "$10$",
+    "D": "$2\\sqrt{39}$"
+   },
+   "answer": "A",
+   "explanation": "Let $\\theta$ be the angle between the given sides. The height to the $16$-meter side from the far end of the $10$-meter side is $10\\sin\\theta$, so $\\frac{1}{2}(16)(10\\sin\\theta)=64$ gives $\\sin\\theta=0.8$. Then the height is $8$ and the foot of that height lies $\\sqrt{10^2-8^2}=6$ meters from the shared vertex. If $\\theta$ is acute, the foot is on the $16$-meter side, $16-6=10$ meters from its other end, and the third side is $\\sqrt{8^2+10^2}=\\sqrt{164}=2\\sqrt{41}$. (If $\\theta$ is obtuse, the third side is $\\sqrt{8^2+22^2}=2\\sqrt{137}$, which is not a choice.)",
+   "rationales": {
+    "B": "This assumes the two given sides meet at a right angle, but then the area would be $\\frac{1}{2}(10)(16)=80$, not $64$.",
+    "C": "This takes the height to the $16$-meter side as $6$ and the adjacent piece as $8$, swapping the sine and cosine of the angle between the given sides.",
+    "D": "This treats the $16$-meter side as a hypotenuse with the $10$-meter side as a leg, but that triangle's area would be $10\\sqrt{39}$, not $64$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A pendulum is made of a small weight at the end of a rigid rod of length $L$ centimeters that swings about a fixed pivot. When the rod makes a $30^\\circ$ angle with the vertical, the weight is $10$ centimeters higher than it is when the rod hangs straight down. What is the value of $L$?",
+   "choices": {
+    "A": "$40+20\\sqrt{3}$",
+    "B": "$20$",
+    "C": "$40-20\\sqrt{3}$",
+    "D": "$\\frac{20\\sqrt{3}}{3}$"
+   },
+   "answer": "A",
+   "explanation": "When the rod hangs straight down, the weight is $L$ below the pivot. At $30^\\circ$ from vertical, the rod is the hypotenuse of a right triangle whose vertical leg is $L\\cos 30^\\circ=\\frac{\\sqrt{3}}{2}L$, so the weight is that far below the pivot. The rise is $L-\\frac{\\sqrt{3}}{2}L=10$, so $L=\\frac{10}{1-\\frac{\\sqrt{3}}{2}}=\\frac{20}{2-\\sqrt{3}}=\\frac{20(2+\\sqrt{3})}{(2-\\sqrt{3})(2+\\sqrt{3})}=40+20\\sqrt{3}$.",
+   "rationales": {
+    "B": "This uses $\\sin 30^\\circ=\\frac{1}{2}$ for the vertical drop, but the angle is measured from the vertical, so the vertical leg is $L\\cos 30^\\circ$.",
+    "C": "This multiplies $20$ by $2-\\sqrt{3}$ instead of by the conjugate $2+\\sqrt{3}$; the result is less than $10$, too short for a $10$-centimeter rise.",
+    "D": "This sets the vertical leg $L\\cos 30^\\circ$ equal to the $10$-centimeter rise instead of subtracting it from $L$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the origin $O$ and has slope $\\frac{4}{3}$. Point $K$ lies on $\\ell$ in the first quadrant with $OK=15$. The line through $K$ perpendicular to $\\ell$ meets the $x$-axis at point $L$. What is the area of triangle $OKL$?",
+   "choices": {
+    "A": "$54$",
+    "B": "$150$",
+    "C": "$\\frac{375}{2}$",
+    "D": "$300$"
+   },
+   "answer": "B",
+   "explanation": "A slope of $\\frac{4}{3}$ means $\\ell$ makes an angle $\\theta$ with the $x$-axis where $\\tan\\theta=\\frac{4}{3}$, so $\\cos\\theta=\\frac{3}{5}$ and $\\sin\\theta=\\frac{4}{5}$, and $K=(15\\cdot\\frac{3}{5},15\\cdot\\frac{4}{5})=(9,12)$. Triangle $OKL$ has a right angle at $K$ and angle $\\theta$ at $O$, so $OL=\\frac{OK}{\\cos\\theta}=\\frac{15}{3/5}=25$ and $KL=\\sqrt{25^2-15^2}=20$. (Check: the perpendicular through $K$ has slope $-\\frac{3}{4}$ and meets $y=0$ at $x=9+16=25$.) The area is $\\frac{1}{2}(15)(20)=150$.",
+   "rationales": {
+    "A": "This is the area of the triangle formed by $O$, $K$, and the point $(9,0)$ directly below $K$; point $L$ lies farther out, at $(25,0)$.",
+    "C": "This takes half of $OL\\cdot OK$, but $\\overline{OK}$ is not perpendicular to $\\overline{OL}$; the right angle of the triangle is at $K$.",
+    "D": "This multiplies the legs $OK=15$ and $KL=20$ but leaves out the factor of $\\frac{1}{2}$ in the area of a right triangle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "A straight ramp is $25$ feet long, measured along its surface, and runs from a point on level ground up to the edge of a horizontal platform. The platform is then raised $3$ feet higher, and the old ramp is replaced by a $26$-foot ramp that starts at the same point on the ground and reaches the edge of the raised platform. What is the sine of the angle the new ramp makes with the ground?",
+   "choices": {
+    "A": "$\\frac{7}{25}$",
+    "B": "$\\frac{12}{13}$",
+    "C": "$\\frac{5}{13}$",
+    "D": "$\\frac{5}{12}$"
+   },
+   "answer": "C",
+   "explanation": "Let the original platform height be $h$ and the horizontal distance from the starting point to the platform edge be $d$; $d$ is the same for both ramps. Then $h^2+d^2=25^2$ and $(h+3)^2+d^2=26^2$. Subtracting, $6h+9=676-625=51$, so $h=7$ and $d=\\sqrt{625-49}=24$. The new ramp rises $7+3=10$ feet along a $26$-foot length, so the sine of its angle is $\\frac{10}{26}=\\frac{5}{13}$.",
+   "rationales": {
+    "A": "This is the sine of the angle of the original ramp, which rises $7$ feet over $25$ feet, not of the new $26$-foot ramp.",
+    "B": "This is the cosine of the new ramp's angle, the horizontal distance $24$ over $26$, rather than the rise over the ramp length.",
+    "D": "This is the tangent of the new ramp's angle, the rise $10$ divided by the horizontal run $24$, not divided by the ramp length."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A rectangular crate has a cross section that is $4$ feet by $3$ feet. The crate is tipped so that it rests on one edge on level ground, with a $4$-foot side making a $30^\\circ$ angle with the ground and the rest of the crate above the ground. How high above the ground, in feet, is the crate's highest point?",
+   "choices": {
+    "A": "$2\\sqrt{3}+\\frac{3}{2}$",
+    "B": "$5$",
+    "C": "$\\frac{7}{2}$",
+    "D": "$2+\\frac{3\\sqrt{3}}{2}$"
+   },
+   "answer": "D",
+   "explanation": "From the edge on the ground, the $4$-foot side rises at $30^\\circ$, so its far corner is $4\\sin 30^\\circ=2$ feet high. The adjacent $3$-foot side is perpendicular to it, so it makes a $90^\\circ-30^\\circ=60^\\circ$ angle with the horizontal and rises another $3\\sin 60^\\circ=\\frac{3\\sqrt{3}}{2}$ feet. The highest corner is the one at the end of both sides: $2+\\frac{3\\sqrt{3}}{2}\\approx4.6$ feet above the ground.",
+   "rationales": {
+    "A": "This swaps sine and cosine, using $4\\cos 30^\\circ$ and $3\\sin 30^\\circ$ for the vertical rises instead of $4\\sin 30^\\circ$ and $3\\cos 30^\\circ$.",
+    "B": "This takes the highest point's height to be the length of the diagonal, which would be true only if the diagonal stood straight up.",
+    "C": "This uses $\\sin 30^\\circ$ for both sides, but the $3$-foot side makes a $60^\\circ$ angle with the horizontal, since it is perpendicular to the $4$-foot side."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "A vertical pole stands on level ground between points $P$ and $Q$, which are $34$ meters apart and lie on a straight line through the base of the pole. The tangent of the angle of elevation from $P$ to the top of the pole is $\\frac{3}{4}$, and the tangent of the angle of elevation from $Q$ to the top of the pole is $\\frac{2}{3}$. What is the distance, in meters, from the top of the pole to point $Q$?",
+   "choices": {
+    "A": "$20$",
+    "B": "$6\\sqrt{13}$",
+    "C": "$30$",
+    "D": "$12$"
+   },
+   "answer": "B",
+   "explanation": "Let the pole have height $h$. From $P$, $\\tan=\\frac{h}{PB}=\\frac{3}{4}$, so $PB=\\frac{4h}{3}$; from $Q$, $QB=\\frac{3h}{2}$, where $B$ is the base. Because the pole is between $P$ and $Q$, $PB+QB=34$: $\\frac{4h}{3}+\\frac{3h}{2}=\\frac{17h}{6}=34$, so $h=12$. Then $QB=18$, and the distance from the top to $Q$ is $\\sqrt{12^2+18^2}=\\sqrt{468}=6\\sqrt{13}$.",
+   "rationales": {
+    "A": "This is the distance from the top of the pole to $P$, which is $16$ meters from the base, not to $Q$, which is $18$ meters from the base.",
+    "C": "This multiplies the height by each tangent to get ground distances, so $h=24$; ground distance is the height divided by the tangent.",
+    "D": "This is the height of the pole, which is only the vertical leg of the right triangle whose hypotenuse runs from the top to $Q$."
+   },
+   "source": "original"
+  }
+ ]
+}

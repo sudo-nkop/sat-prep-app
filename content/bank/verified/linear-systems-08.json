@@ -1,0 +1,471 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-systems-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "$3x - 2y = 4$\n$x + y = 8$\n$kx + y = 11$\n\nIn the $xy$-plane, the graphs of the three given equations, where $k$ is a constant, are lines. For some values of $k$, the three lines do not form a triangle. What is the sum of all such values of $k$?",
+   "explanation": "Three lines fail to form a triangle when two of them are parallel or when all three pass through one point. The first two lines meet where $3x - 2(8 - x) = 4$, so $5x = 20$, giving $(4, 4)$. The third line passes through $(4, 4)$ when $4k + 4 = 11$, so $k = \\frac{7}{4}$. The third line has slope $-k$; it is parallel to $3x - 2y = 4$ (slope $\\frac{3}{2}$) when $k = -\\frac{3}{2}$ and parallel to $x + y = 8$ (slope $-1$) when $k = 1$, and in both cases the lines are distinct. The sum is $\\frac{7}{4} - \\frac{3}{2} + 1 = \\frac{5}{4}$.",
+   "source": "original",
+   "choices": {
+    "A": "$\\frac{5}{4}$",
+    "B": "$\\frac{7}{4}$",
+    "C": "$\\frac{1}{4}$",
+    "D": "$-\\frac{1}{2}$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This is only the value of $k$ that makes the third line pass through $(4, 4)$, where the first two lines meet; it ignores the two values that make the third line parallel to one of the others.",
+    "C": "This counts the concurrent case and the line parallel to $3x - 2y = 4$ but misses $k = 1$, which makes the third line parallel to $x + y = 8$.",
+    "D": "This adds only the two values that create parallel lines and forgets that three lines through one common point also fail to form a triangle."
+   }
+  },
+  {
+   "id": "b-linear-systems-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In a market model, the price $p$, in dollars, that buyers are willing to pay for each of $q$ units of a product is $p = 80 - 2q$, and the price at which sellers are willing to supply $q$ units is $p = 20 + 3q$. The equilibrium is where these two prices are equal. A tax of $\\$10$ per unit is then imposed on sellers, so for every quantity $q$, the price sellers require increases by $\\$10$, while the buyers' equation is unchanged. By how many dollars does the equilibrium price paid by buyers increase?",
+   "explanation": "Before the tax, $80 - 2q = 20 + 3q$ gives $5q = 60$, so $q = 12$ and $p = 80 - 24 = 56$. With the tax, the sellers' equation becomes $p = 30 + 3q$. Setting $80 - 2q = 30 + 3q$ gives $5q = 50$, so $q = 10$ and buyers pay $p = 80 - 20 = 60$. The buyers' price increases by $60 - 56 = 4$ dollars; the other 6 dollars of the tax come out of what sellers keep.",
+   "source": "original",
+   "choices": {
+    "A": "$10$",
+    "B": "$6$",
+    "C": "$4$",
+    "D": "$2$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This assumes the whole tax is passed on to buyers, but the equilibrium quantity falls, so the buyers' price rises by less than the tax.",
+    "B": "This is the decrease in what sellers keep per unit, $56 - (60 - 10) = 6$, not the increase in the price buyers pay.",
+    "D": "This is the decrease in the equilibrium quantity, from 12 units to 10 units, rather than the change in price."
+   }
+  },
+  {
+   "id": "b-linear-systems-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "$ax + 2y = 14$\n$3x + by = 27$\n\nSam and Mia were each given the system above with the same specific values of the constants $a$ and $b$. Sam copied the value of $a$ incorrectly but copied everything else correctly, and he correctly solved his system to get $(-6, 9)$. Mia copied the value of $b$ incorrectly but copied everything else correctly, and she correctly solved her system to get $(5, 2)$. If $(x, y)$ is the solution to the original system, what is the value of $x - y$?",
+   "explanation": "Sam's error was in the first equation, so his point satisfies the correct second equation: $3(-6) + 9b = 27$, giving $b = 5$. Mia's error was in the second equation, so her point satisfies the correct first equation: $5a + 2(2) = 14$, giving $a = 2$. The original system is $2x + 2y = 14$ and $3x + 5y = 27$. From the first, $x = 7 - y$; then $21 - 3y + 5y = 27$, so $y = 3$ and $x = 4$. Thus $x - y = 1$.",
+   "source": "original",
+   "choices": {
+    "A": "$7$",
+    "B": "$1$",
+    "C": "$3$",
+    "D": "$-15$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the value of $x + y$ for the original solution $(4, 3)$; the question asks for the difference $x - y$.",
+    "C": "This is $x - y$ for Mia's point $(5, 2)$, which solves her miscopied system, not the original one.",
+    "D": "This is $x - y$ for Sam's point $(-6, 9)$, which satisfies only the equation he copied correctly."
+   }
+  },
+  {
+   "id": "b-linear-systems-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = ax + b$ and $y = bx + a$, where $a$ and $b$ are constants and $a \\neq b$, intersect at the point $(p, 12)$. The graph of $y = ax + b$ also passes through the point $(3, 20)$. What is the value of $b$?",
+   "explanation": "Setting $ax + b = bx + a$ gives $(a - b)x = a - b$. Because $a \\neq b$, $x = 1$, so $p = 1$ and the common $y$-value is $a + b$. Thus $a + b = 12$. The point $(3, 20)$ on the first line gives $3a + b = 20$. Subtracting, $2a = 8$, so $a = 4$ and $b = 8$.",
+   "source": "original",
+   "choices": {
+    "A": "$4$",
+    "B": "$1$",
+    "C": "$12$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This is the value of $a$; it is also the value of $b$ obtained by putting $(3, 20)$ on the wrong line, $y = bx + a$, which gives $3b + a = 20$.",
+    "B": "This is $p$, the $x$-coordinate of the intersection point, found from $(a - b)x = a - b$; it is a step toward $b$, not $b$ itself.",
+    "C": "This is the $y$-coordinate of the intersection point, which equals $a + b$, not $b$ alone."
+   }
+  },
+  {
+   "id": "b-linear-systems-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "$kx + y = 8$\n$x - y = 2$\n\nIn the given system of equations, $k$ is a constant. For how many integer values of $k$ does the system have a solution $(x, y)$ in which $x$ is an integer?",
+   "explanation": "From the second equation, $y = x - 2$. Substituting into the first gives $kx + x - 2 = 8$, so $(k + 1)x = 10$. If $k = -1$, this reads $0 = 10$ and there is no solution. Otherwise $x = \\frac{10}{k + 1}$, which is an integer exactly when $k + 1$ divides 10: $k + 1 \\in \\{1, 2, 5, 10, -1, -2, -5, -10\\}$. That gives $k = 0, 1, 4, 9, -2, -3, -6, -11$, which is 8 values (the negative divisors are easy to forget).",
+   "source": "original",
+   "type": "free-response",
+   "answer": "8"
+  },
+  {
+   "id": "b-linear-systems-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "The reading $R$, in kilograms, on a miscalibrated scale is a linear function of the true mass of the object on it. When box $P$ alone is on the scale, it reads 21.4 kilograms. When box $Q$ alone is on the scale, it reads 31.8 kilograms. When both boxes are on the scale together, it reads 52.6 kilograms. What does the scale read, in kilograms, when nothing is on it?",
+   "explanation": "Write $R = aM + b$, where $M$ is the true mass and $b$ is the reading with nothing on the scale. With true masses $p$ and $q$: $ap + b = 21.4$, $aq + b = 31.8$, and $a(p + q) + b = 52.6$. Adding the first two equations gives $a(p + q) + 2b = 53.2$. Subtracting the third equation gives $b = 53.2 - 52.6 = 0.6$. Although $a$, $p$, and $q$ cannot be found individually, the empty-scale reading is 0.6 kilogram.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "0.6",
+   "accept": [
+    ".6",
+    "3/5"
+   ]
+  },
+  {
+   "id": "b-linear-systems-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "A group of friends plans to split a restaurant bill equally. If 2 more friends joined and the same bill were split equally among everyone, each person would pay $\\$3$ less. If instead 1 friend left and the bill were split equally among the rest, each person would pay $\\$3$ more. What is the total amount of the bill?",
+   "explanation": "Let $n$ be the number of friends and $p$ each person's share, so the bill is $np$. The first condition gives $(n + 2)(p - 3) = np$; expanding, $np - 3n + 2p - 6 = np$, so $2p - 3n = 6$. The second gives $(n - 1)(p + 3) = np$, so $3n - p - 3 = 0$, or $3n - p = 3$. Adding the two linear equations gives $p = 9$, and then $n = 4$. The bill is $4 \\times 9 = 36$ dollars (check: $6 \\times 6 = 36$ and $3 \\times 12 = 36$).",
+   "source": "original",
+   "choices": {
+    "A": "$\\$9$",
+    "B": "$\\$36$",
+    "C": "$\\$12$",
+    "D": "$\\$6$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the share each friend pays in the original plan, not the total amount of the bill.",
+    "C": "This is the share each person would pay if 1 friend left, a neighbouring quantity, not the total bill.",
+    "D": "This is the share each person would pay if 2 more friends joined, not the total amount of the bill."
+   }
+  },
+  {
+   "id": "b-linear-systems-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, the graphs of $y = ax + 5$ and $y = 3ax - 7$, where $a$ is a nonzero constant, intersect at the point $(p, q)$. What is the value of $q$?",
+   "explanation": "At the intersection, $ap + 5 = 3ap - 7$, so $2ap = 12$ and $ap = 6$. Neither $a$ nor $p$ can be found separately, but they are not needed: $q = ap + 5 = 6 + 5 = 11$. (Check with the second equation: $3(6) - 7 = 11$.) This holds for every nonzero value of $a$.",
+   "source": "original",
+   "choices": {
+    "A": "$11$",
+    "B": "$6$",
+    "C": "$-1$",
+    "D": "It cannot be determined from the given information."
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This is the value of the product $ap$, found from $2ap = 12$, which still has to be substituted into $q = ap + 5$.",
+    "C": "This substitutes $ap = 6$ into the second equation but drops the factor 3, computing $ap - 7$ instead of $3ap - 7$.",
+    "D": "Although $a$ and $p$ cannot be found separately, their product is fixed at 6, so $q = ap + 5$ has a single value."
+   }
+  },
+  {
+   "id": "b-linear-systems-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "$(k + 1)x - y = 6$\n$x + ky = 9$\n\nIn the given system of equations, $k$ is a constant. The solution $(x, y)$ of the system satisfies $x = 2y$. What is the value of $k$?",
+   "explanation": "Substitute $x = 2y$ into both equations. The first becomes $2(k + 1)y - y = 6$, or $(2k + 1)y = 6$. The second becomes $2y + ky = 9$, or $(k + 2)y = 9$. Dividing the equations (note $y \\neq 0$, since otherwise $0 = 6$): $\\frac{2k + 1}{k + 2} = \\frac{6}{9} = \\frac{2}{3}$, so $6k + 3 = 2k + 4$ and $k = \\frac{1}{4}$. Then $y = \\frac{9}{9/4} = 4$ and $x = 8$; check: $\\frac{5}{4}(8) - 4 = 6$ and $8 + \\frac{1}{4}(4) = 9$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "1/4",
+   "accept": [
+    ".25",
+    "0.25"
+   ]
+  },
+  {
+   "id": "b-linear-systems-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "A flight leaves city $P$ at 9:00 a.m. local time and lands in city $Q$ at 11:00 a.m. local time on the same day. The return flight leaves city $Q$ at 1:00 p.m. local time and lands in city $P$ at 7:00 p.m. local time on the same day. Because of wind, the return flight takes exactly 1 hour longer than the outbound flight. How many minutes does the outbound flight take?",
+   "explanation": "Let $f$ be the outbound flight time in hours and $d$ the number of hours that city $Q$'s clocks are ahead of city $P$'s. Outbound: $9 + f + d = 11$, so $f + d = 2$. Return: leaving at 13:00 $Q$ time is $13 - d$ in $P$ time, and the flight lasts $f + 1$ hours, so $13 - d + f + 1 = 19$, giving $f - d = 5$. Adding, $2f = 7$, so $f = 3.5$ hours $= 210$ minutes (and $d = -1.5$: city $Q$ is 1.5 hours behind city $P$).",
+   "source": "original",
+   "choices": {
+    "A": "$90$",
+    "B": "$270$",
+    "C": "$120$",
+    "D": "$210$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This is the time difference between the two cities, 1.5 hours, which is the other unknown in the system, not the length of the flight.",
+    "B": "This is the length of the return flight, 4.5 hours; the outbound flight is 1 hour shorter.",
+    "C": "This takes the 2-hour difference between the local clock times as the flight time, ignoring the time difference between the cities."
+   }
+  },
+  {
+   "id": "b-linear-systems-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "A ferry charges $\\$12$ for each car and $\\$30$ for each truck. On one crossing, the ferry carried only cars and trucks and collected $\\$1{,}020$ in fares. If 10 of the cars on that crossing had been trucks instead, the total fare collected from trucks would have equaled the total fare collected from cars. How many trucks did the ferry carry on that crossing?",
+   "explanation": "Let $c$ and $t$ be the numbers of cars and trucks. The fares give $12c + 30t = 1{,}020$. If 10 cars had been trucks, there would be $c - 10$ cars and $t + 10$ trucks, and the two fare totals would be equal: $30(t + 10) = 12(c - 10)$, which simplifies to $12c - 30t = 420$. Adding this to the first equation gives $24c = 1{,}440$, so $c = 60$. Then $30t = 1{,}020 - 720 = 300$, so $t = 10$. Check: in the hypothetical, $30(20) = 600 = 12(50)$.",
+   "source": "original",
+   "choices": {
+    "A": "$24$",
+    "B": "$20$",
+    "C": "$10$",
+    "D": "$60$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This reverses the hypothetical, turning 10 trucks into cars, which gives $30(t - 10) = 12(c + 10)$ instead of $30(t + 10) = 12(c - 10)$.",
+    "B": "This is the number of trucks in the hypothetical crossing, after 10 cars are replaced by trucks, not the actual number of trucks.",
+    "D": "This is the number of cars on the crossing; the question asks for the number of trucks."
+   }
+  },
+  {
+   "id": "b-linear-systems-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = kx + 3$ and $y = 2x - 5$, where $k$ is a constant, intersect at a point in quadrant IV (where $x > 0$ and $y < 0$). Which of the following describes all possible values of $k$?",
+   "explanation": "Setting $kx + 3 = 2x - 5$ gives $(2 - k)x = 8$, so $x = \\frac{8}{2 - k}$ (for $k \\neq 2$). For $x > 0$ we need $2 - k > 0$, so $k < 2$. Then $y = 2x - 5 = \\frac{16}{2 - k} - 5 = \\frac{6 + 5k}{2 - k}$. With a positive denominator, $y < 0$ requires $6 + 5k < 0$, so $k < -\\frac{6}{5}$. Both conditions hold exactly when $k < -\\frac{6}{5}$. For example, $k = -2$ gives the point $(2, -1)$.",
+   "source": "original",
+   "choices": {
+    "A": "$k < 2$",
+    "B": "$-\\frac{6}{5} < k < 2$",
+    "C": "$k > 2$",
+    "D": "$k < -\\frac{6}{5}$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This guarantees only that the intersection has a positive $x$-coordinate, $x = \\frac{8}{2 - k}$; it ignores the requirement that $y$ be negative.",
+    "B": "This describes the values for which both coordinates are positive, which puts the intersection in quadrant I, not quadrant IV.",
+    "C": "For these values $2 - k$ is negative, so $x = \\frac{8}{2 - k}$ is negative and the intersection lies to the left of the $y$-axis."
+   }
+  },
+  {
+   "id": "b-linear-systems-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "An up escalator moves at a constant speed, and a fixed number of its steps are visible at any moment, from bottom to top. Lena walks up the moving escalator at a rate of 1 step per second and steps on 20 steps before reaching the top. Her brother walks up the same moving escalator at a rate of 2 steps per second and steps on 30 steps before reaching the top. How many steps of the escalator are visible?",
+   "explanation": "Let $N$ be the number of visible steps and $e$ the escalator's speed in steps per second. Lena takes 20 steps at 1 step per second, so she rides for 20 seconds, during which the escalator carries her $20e$ steps: $N = 20 + 20e$. Her brother takes 30 steps at 2 steps per second, so he rides for 15 seconds: $N = 30 + 15e$. Setting these equal, $20 + 20e = 30 + 15e$, so $e = 2$ and $N = 20 + 40 = 60$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "60"
+  },
+  {
+   "id": "b-linear-systems-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = (k - 1)x + 6$ and $y = 2x + k$, where $k$ is a constant, intersect at a point on the $x$-axis. Which of the following gives all possible values of $k$?",
+   "explanation": "A point on the $x$-axis has $y = 0$, so both lines must have the same $x$-intercept. The first line's $x$-intercept is $-\\frac{6}{k - 1}$ and the second's is $-\\frac{k}{2}$. Setting them equal gives $\\frac{6}{k - 1} = \\frac{k}{2}$, so $k(k - 1) = 12$, or $k^2 - k - 12 = 0$, which factors as $(k - 4)(k + 3) = 0$. Thus $k = 4$ or $k = -3$. Both work: $y = 3x + 6$ and $y = 2x + 4$ meet at $(-2, 0)$, and $y = -4x + 6$ and $y = 2x - 3$ meet at $(1.5, 0)$.",
+   "source": "original",
+   "choices": {
+    "A": "$4$ only",
+    "B": "$-3$ and $4$",
+    "C": "$3$ and $-4$",
+    "D": "$6$ only"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This keeps only the positive solution of $k^2 - k - 12 = 0$, but $k = -3$ also works: the lines $y = -4x + 6$ and $y = 2x - 3$ meet at $(1.5, 0)$.",
+    "C": "This makes a sign error when factoring $k^2 - k - 12$, which equals $(k - 4)(k + 3)$, not $(k + 4)(k - 3)$.",
+    "D": "This sets the $y$-intercepts equal, which would make the lines meet on the $y$-axis, not on the $x$-axis."
+   }
+  },
+  {
+   "id": "b-linear-systems-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = kx + 4$ and $y = 4x + k$, where $k$ is a constant, intersect at exactly one point, and that point is a distance of $\\sqrt{65}$ from the origin. Which of the following gives all possible values of $k$?",
+   "explanation": "Setting $kx + 4 = 4x + k$ gives $(k - 4)x = k - 4$. If $k \\neq 4$, then $x = 1$ and $y = k + 4$, so the intersection point is $(1, k + 4)$ no matter what $k$ is. Its distance from the origin is $\\sqrt{1 + (k + 4)^2} = \\sqrt{65}$, so $(k + 4)^2 = 64$ and $k = 4$ or $k = -12$. But $k = 4$ makes both equations $y = 4x + 4$, the same line, which has infinitely many points in common, not exactly one. So $k = -12$ only; check: $y = -12x + 4$ and $y = 4x - 12$ meet at $(1, -8)$, and $1 + 64 = 65$.",
+   "source": "original",
+   "choices": {
+    "A": "$-12$ and $4$",
+    "B": "$4$ only",
+    "C": "$-12$ only",
+    "D": "$-8$ and $8$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "Both values solve $(k + 4)^2 = 64$, but when $k = 4$ the two equations are the same line, so the graphs do not intersect at exactly one point.",
+    "B": "When $k = 4$ both equations become $y = 4x + 4$, a single line, so there is no unique intersection point; this keeps the only value that must be rejected.",
+    "D": "This takes the $y$-coordinate of the intersection to be $k$ instead of $k + 4$, solving $1 + k^2 = 65$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the lines $y = x$, $y = -x + 8$, and $y = k$, where $k$ is a constant, form a triangle with an area of 9 square units. What is the sum of all possible values of $k$?",
+   "explanation": "The lines $y = x$ and $y = -x + 8$ meet at $(4, 4)$. The horizontal line $y = k$ meets them at $(k, k)$ and $(8 - k, k)$, so the triangle has a horizontal side of length $|8 - 2k| = 2|4 - k|$ and a height of $|4 - k|$, the vertical distance from $(4, 4)$ to the line $y = k$. Its area is $\\frac{1}{2} \\cdot 2|4 - k| \\cdot |4 - k| = (4 - k)^2 = 9$, so $4 - k = \\pm 3$ and $k = 1$ or $k = 7$. The line $y = k$ can lie below or above the vertex $(4, 4)$, so both values work, and their sum is $1 + 7 = 8$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "8"
+  },
+  {
+   "id": "b-linear-systems-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "A local train and an express train run on the same route. The local train makes 12 stops and the express train makes 4 stops, and every stop by either train lasts the same number of minutes. While moving, the express train's average speed is $25\\%$ greater than the local train's. The local train's trip takes 180 minutes, including stops, and the express train's trip takes 116 minutes, including stops. How many minutes does each stop last?",
+   "explanation": "Let $T$ be the local train's moving time and $s$ the length of each stop, both in minutes. Then $T + 12s = 180$. The express train covers the same distance at $1.25$ times the speed, so its moving time is $\\frac{T}{1.25} = 0.8T$, and $0.8T + 4s = 116$. Multiplying the second equation by 3 gives $2.4T + 12s = 348$; subtracting the first equation gives $1.4T = 168$, so $T = 120$. Then $12s = 60$, so $s = 5$. (Ignoring the speed difference and dividing the 64-minute gap by the 8 fewer stops would give 8 minutes, which is wrong.)",
+   "source": "original",
+   "type": "free-response",
+   "answer": "5"
+  },
+  {
+   "id": "b-linear-systems-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, two sides of a parallelogram lie on the lines $2x - y = 1$ and $x + y = 8$. The vertex of the parallelogram opposite the intersection point of these two lines is $(8, 9)$. One other vertex of the parallelogram lies on the line $2x - y = 1$. What is the $y$-coordinate of that vertex?",
+   "explanation": "The two lines meet at $(3, 5)$: adding them gives $3x = 9$, so $x = 3$ and $y = 5$. The vertex on $2x - y = 1$ (other than $(3, 5)$) is where that line meets the side through $(8, 9)$ parallel to $x + y = 8$, which is $x + y = 17$. Solving $2x - y = 1$ and $x + y = 17$: $3x = 18$, so $x = 6$ and $y = 11$. (The fourth vertex is $(5, 3)$, on $x + y = 8$; check: the diagonals' midpoints, of $(3, 5)$ and $(8, 9)$ and of $(6, 11)$ and $(5, 3)$, are both $(5.5, 7)$.)",
+   "source": "original",
+   "type": "free-response",
+   "answer": "11"
+  },
+  {
+   "id": "b-linear-systems-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, a triangle is bounded by the $x$-axis, the $y$-axis, and the line $x + 2y = 8$. The line $y = mx$, where $m$ is a positive constant, divides the triangle into two regions. The region between the line $y = mx$ and the $x$-axis has an area of 12 square units. What is the value of $m$?",
+   "explanation": "The triangle has vertices $(0, 0)$, $(8, 0)$, and $(0, 4)$, so its area is $\\frac{1}{2}(8)(4) = 16$. The line $y = mx$ meets the side $x + 2y = 8$ at a point $(x_0, y_0)$. The region next to the $x$-axis is the triangle with vertices $(0, 0)$, $(8, 0)$, and $(x_0, y_0)$, whose base is 8 and height is $y_0$, so $4y_0 = 12$ and $y_0 = 3$. Then $x_0 + 6 = 8$ gives $x_0 = 2$, and $m = \\frac{y_0}{x_0} = \\frac{3}{2}$.",
+   "source": "original",
+   "choices": {
+    "A": "$\\frac{3}{2}$",
+    "B": "$\\frac{1}{6}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{2}{3}$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This gives an area of 12 to the region between the line and the $y$-axis instead of the region between the line and the $x$-axis.",
+    "C": "This draws the line through the midpoint $(4, 2)$ of the slanted side, which splits the triangle into two regions of 8 square units each.",
+    "D": "This finds the correct point $(2, 3)$ but computes the slope as $\\frac{x}{y}$ instead of $\\frac{y}{x}$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "$ax + by = c$\n$2x - 3y = 6$\n\nIn the given system of equations, $a$, $b$, and $c$ are nonzero constants. If the system has no solution, which of the following must be true?",
+   "explanation": "A system of two linear equations has no solution when the lines are parallel and distinct, so the coefficients of $x$ and $y$ must be proportional: $a = 2t$ and $b = -3t$ for some nonzero $t$ (with $c \\neq 6t$). Then $ab = -6t^2$, which is negative for every nonzero $t$, so $ab < 0$ must be true. Whether $a > b$ depends on the sign of $t$, and $c$ only has to differ from $6t = 3a$, so $c = 6$ is allowed when $t \\neq 1$.",
+   "source": "original",
+   "choices": {
+    "A": "$ab < 0$",
+    "B": "$ab > 0$",
+    "C": "$a > b$",
+    "D": "$c \\neq 6$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This misses the sign of the $y$-coefficient: parallel lines need $a = 2t$ and $b = -3t$ for the same $t$, so $a$ and $b$ always have opposite signs.",
+    "C": "This holds only when $t > 0$ in $a = 2t$, $b = -3t$; for $t = -1$ the line $-2x + 3y = c$ is still parallel, and then $a < b$.",
+    "D": "The constant must avoid $3a$, not 6; for example, $4x - 6y = 6$ is parallel to and distinct from $2x - 3y = 6$, so $c = 6$ is possible."
+   }
+  },
+  {
+   "id": "b-linear-systems-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "An orchard has 280 trees, each of which is an apple tree or a pear tree. Of the apple trees, $30\\%$ are certified organic, and of the pear trees, $60\\%$ are certified organic. Pear trees make up $25\\%$ of the certified organic trees. How many of the orchard's trees are certified organic?",
+   "explanation": "Let $a$ and $p$ be the numbers of apple and pear trees, so $a + p = 280$. The organic trees number $0.3a + 0.6p$, and the organic pear trees, $0.6p$, are $25\\%$ of them: $0.6p = 0.25(0.3a + 0.6p)$. This gives $0.6p = 0.075a + 0.15p$, so $0.45p = 0.075a$, or $a = 6p$. Then $7p = 280$, so $p = 40$ and $a = 240$. The number of organic trees is $0.3(240) + 0.6(40) = 72 + 24 = 96$ (check: $\\frac{24}{96} = 25\\%$).",
+   "source": "original",
+   "choices": {
+    "A": "$70$",
+    "B": "$96$",
+    "C": "$72$",
+    "D": "$24$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This takes $25\\%$ of all 280 trees, but the $25\\%$ describes the share of pear trees among the organic trees only.",
+    "C": "This is only the number of organic apple trees, $30\\%$ of 240; the 24 organic pear trees must be added.",
+    "D": "This is only the number of organic pear trees, $60\\%$ of 40, which is the $25\\%$ share, not the whole organic group."
+   }
+  },
+  {
+   "id": "b-linear-systems-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "A shipment of 120 identical items is packed in 30 boxes, each of which is small or large. Every small box holds $s$ items, every large box holds 3 more items than a small box, and every box is full. Which expression gives the number of large boxes in the shipment?",
+   "explanation": "Let $S$ and $L$ be the numbers of small and large boxes, so $S + L = 30$ and $sS + (s + 3)L = 120$. Rewrite the second equation as $s(S + L) + 3L = 120$. Since $S + L = 30$, this becomes $30s + 3L = 120$, so $3L = 120 - 30s$ and $L = 40 - 10s$. For example, if $s = 2$, there are 20 large boxes holding 5 items and 10 small boxes holding 2 items: $100 + 20 = 120$.",
+   "source": "original",
+   "choices": {
+    "A": "$40 - 30s$",
+    "B": "$10s - 40$",
+    "C": "$\\frac{120 - 30s}{s + 3}$",
+    "D": "$40 - 10s$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This divides only 120 by 3 after reaching $30s + 3L = 120$, forgetting to divide $30s$ by 3 as well.",
+    "B": "This makes a sign error when isolating $L$ in $30s + 3L = 120$, which would give a negative count for small values of $s$.",
+    "C": "This divides by the capacity of a large box, $s + 3$, instead of by the 3 extra items each large box holds."
+   }
+  },
+  {
+   "id": "b-linear-systems-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the points $(1, p)$, $(4, q)$, and $(7, 2p + q)$ lie on the same line, where $p$ and $q$ are constants and $q - p = 8$. What is the $y$-coordinate of the $y$-intercept of the line?",
+   "explanation": "The $x$-coordinates 1, 4, and 7 are equally spaced, so on a line the $y$-coordinates must be equally spaced too: $q - p = (2p + q) - q$, so $q - p = 2p$ and $q = 3p$. With $q - p = 8$, $2p = 8$, so $p = 4$ and $q = 12$; the points are $(1, 4)$, $(4, 12)$, and $(7, 20)$. The slope is $\\frac{12 - 4}{3} = \\frac{8}{3}$, so the $y$-intercept is $4 - \\frac{8}{3} = \\frac{4}{3}$.",
+   "source": "original",
+   "choices": {
+    "A": "$\\frac{8}{3}$",
+    "B": "$\\frac{4}{3}$",
+    "C": "$\\frac{20}{3}$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the slope of the line, $\\frac{12 - 4}{4 - 1}$, not the $y$-coordinate of its $y$-intercept.",
+    "C": "This adds the slope to $p$, which moves from $x = 1$ to $x = 2$; reaching $x = 0$ requires subtracting the slope.",
+    "D": "This is the value of $p$, the $y$-coordinate at $x = 1$, not at $x = 0$."
+   }
+  }
+ ]
+}

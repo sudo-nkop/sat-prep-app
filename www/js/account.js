@@ -1,0 +1,940 @@
+// v2 feature module: product (see docs/V2_ARCHITECTURE.md)
+//   - #screen-about   "What you get" page
+//   - #screen-account sign up / log in / sync / log out / delete
+//   - #report-overlay in-app error reports, queued offline
+//   - progress sync: every synced `sat-app:*` key, merged (never blindly overwritten)
+'use strict';
+
+(function () {
+  const CFG = window.APP_CONFIG || {};
+  const APP_NAME = CFG.appName || 'Daybreak';
+  const VERSION = CFG.version || '2.0.0';
+  const TRADEMARK = 'SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.';
+
+  // Keys this module owns. Added to KEY so "Reset all data" clears them too
+  // (that also logs out; the copy on the server is kept).
+  const AK = {
+    auth: 'sat-app:auth',                 // {token, email, entitlements}; never synced
+    reportQueue: 'sat-app:report-queue',  // unsent reports; never synced
+    syncMeta: 'sat-app:sync-meta',        // {lastSyncedAt, serverUpdatedAt, dirty}
+    syncStamps: 'sat-app:sync-stamps',    // {key: last local write, ms}; tombstones for removed keys
+    syncBase: 'sat-app:sync-base',        // ids present after the last sync, for three-way merges
+  };
+  if (typeof KEY === 'object') Object.assign(KEY, AK);
+
+  const isSyncedKey = k => typeof k === 'string' && k.startsWith('sat-app:') &&
+    k !== AK.auth && k !== AK.reportQueue && !k.startsWith('sat-app:sync-');
+
+  const REASONS = [
+    ['wrong-answer', 'Wrong answer key'],
+    ['typo', 'Typo'],
+    ['unclear', 'Unclear question'],
+    ['explanation', 'Explanation is wrong'],
+    ['other', 'Something else'],
+  ];
+
+  // ---------------------------------------------------------------- storage
+
+  const rawSet = Storage.prototype.setItem;
+  const rawRemove = Storage.prototype.removeItem;
+  const rawGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const readJSON = (k, fb) => { try { const v = JSON.parse(rawGet(k)); return v ?? fb; } catch { return fb; } };
+  const writeJSON = (k, v) => { try { rawSet.call(localStorage, k, JSON.stringify(v)); return true; } catch { return false; } };
+
+  let stamps = readJSON(AK.syncStamps, {});
+  let meta = readJSON(AK.syncMeta, {});
+  let applying = false;     // true while sync writes merged data (those writes aren't local edits)
+  let writesDuringSync = 0;
+
+  function touch(k) {
+    if (applying) return;
+    stamps[k] = Date.now();
+    writeJSON(AK.syncStamps, stamps);
+    writesDuringSync++;
+    if (!meta.dirty) { meta.dirty = true; writeJSON(AK.syncMeta, meta); }
+  }
+  // Record when each synced key was last written on this device, so settings and
+  // the plan can be merged last-write-wins per key.
+  Storage.prototype.setItem = function (k, v) {
+    rawSet.call(this, k, v);
+    if (this === window.localStorage && isSyncedKey(k)) touch(k);
+  };
+  Storage.prototype.removeItem = function (k) {
+    rawRemove.call(this, k);
+    if (this === window.localStorage && isSyncedKey(k)) touch(k);
+  };
+  // Data written before this module existed counts as very old.
+  try {
+    let changed = false;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (isSyncedKey(k) && !stamps[k]) { stamps[k] = 1; changed = true; }
+    }
+    if (changed) writeJSON(AK.syncStamps, stamps);
+  } catch {}
+
+  const getAuth = () => readJSON(AK.auth, null);
+  const signedIn = () => !!(getAuth() || {}).token;
+
+  // ---------------------------------------------------------------- merge
+  // Pure: merge(local, remote, base) -> { data, base }.
+  //   local/remote: { keys: {k: rawString}, stamps: {k: ms} }
+  //   base: { k: [group ids present after the last sync] }  (absent on a new device)
+  // Union keys are merged item by item; an item present at the last sync but now
+  // missing on one side was deleted there, so it stays deleted. Everything else is
+  // last-write-wins per key using the stamps.
+
+  const parse = (raw, fb) => { try { const v = JSON.parse(raw); return v ?? fb; } catch { return fb; } };
+  const whenMs = w => (typeof w === 'number' ? w : Date.parse(w) || 0);
+  const v1Row = r => (Array.isArray(r)
+    ? { sid: r[0], t: Date.parse(r[1]) || r[0], mode: r[2], id: r[3], section: r[4], topic: r[5], difficulty: r[6],
+        given: r[13], result: r[14], sec: r[15], total: r[16] }
+    : r);
+
+  const UNION = {
+    'sat-app:history': {
+      id: h => String(h.when), group: h => String(h.when),
+      finish: arr => arr.sort((a, b) => whenMs(b.when) - whenMs(a.when)).slice(0, 50),
+    },
+    'sat-app:question-log': {
+      prep: arr => arr.map(v1Row),
+      id: r => r.sid + '|' + r.id, group: r => String(r.sid),
+      finish: arr => {
+        arr.sort((a, b) => (a.t - b.t) || (a.sid - b.sid));
+        return arr.length > 20000 ? arr.slice(arr.length - 20000) : arr;
+      },
+    },
+    'sat-app:full-tests': {
+      id: t => String(t.id), group: t => String(t.id),
+      finish: arr => arr.sort((a, b) => whenMs(b.when) - whenMs(a.when)).slice(0, 10),
+    },
+    'sat-app:seen': { id: String, group: String },
+    'sat-app:mastered': { id: String, group: String },
+    'sat-app:deleted': { id: String, group: String },
+    'sat-app:imported': { id: q => String(q.id), group: q => String(q.id) },
+  };
+  const MAX_KEYS = new Set(['sat-app:lastOpen']);
+
+  function mergeUnion(spec, localRaw, remoteRaw, baseGroups) {
+    const prep = spec.prep || (a => a);
+    const L = prep([].concat(parse(localRaw, []) || [])).filter(x => x != null);
+    const R = prep([].concat(parse(remoteRaw, []) || [])).filter(x => x != null);
+    const lg = new Set(L.map(spec.group)), rg = new Set(R.map(spec.group));
+    const gone = new Set();
+    (baseGroups || []).forEach(g => { if (!lg.has(g) || !rg.has(g)) gone.add(g); });
+    const out = new Map();
+    for (const it of R.concat(L)) {           // local wins for the same id
+      if (!gone.has(spec.group(it))) out.set(spec.id(it), it);
+    }
+    let arr = [...out.values()];
+    if (spec.finish) arr = spec.finish(arr);
+    return arr;
+  }
+
+  function mergeProgress(local, remote, base) {
+    local = local || { keys: {}, stamps: {} };
+    remote = remote || { keys: {}, stamps: {} };
+    const lk = local.keys || {}, rk = remote.keys || {};
+    const ls = local.stamps || {}, rs = remote.stamps || {};
+    const keys = {}, outStamps = {}, newBase = {};
+    const all = new Set([...Object.keys(lk), ...Object.keys(rk), ...Object.keys(ls), ...Object.keys(rs)]);
+    for (const k of all) {
+      if (!isSyncedKey(k)) continue;
+      const lt = ls[k] || 0, rt = rs[k] || 0;
+      const lHas = k in lk, rHas = k in rk;
+      outStamps[k] = Math.max(lt, rt);
+      if (UNION[k]) {
+        if (!lHas && !rHas) continue;
+        const arr = mergeUnion(UNION[k], lHas ? lk[k] : '[]', rHas ? rk[k] : '[]', base && base[k]);
+        keys[k] = JSON.stringify(arr);
+        newBase[k] = [...new Set(arr.map(UNION[k].group))];
+      } else if (MAX_KEYS.has(k)) {
+        if (lHas || rHas) keys[k] = JSON.stringify(Math.max(Number(parse(lk[k], 0)) || 0, Number(parse(rk[k], 0)) || 0));
+      } else {
+        // last write wins; a tie goes to the account copy. Exception: skipping the
+        // plan onboarding on a new device must not wipe a plan made on another one.
+        let useLocal = lt > rt || (lt === rt && !rHas);
+        if (k === 'sat-app:plan' && lHas && rHas) {
+          const lSkip = !!(parse(lk[k], {}) || {}).skipped, rSkip = !!(parse(rk[k], {}) || {}).skipped;
+          if (lSkip !== rSkip) useLocal = rSkip;
+        }
+        if (useLocal ? lHas : rHas) keys[k] = useLocal ? lk[k] : rk[k];
+      }
+    }
+    return { data: { v: 1, keys, stamps: outStamps }, base: newBase };
+  }
+
+  function collectLocal() {
+    const keys = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (isSyncedKey(k)) keys[k] = localStorage.getItem(k);
+    }
+    return { v: 1, keys, stamps: { ...stamps } };
+  }
+
+  // Writes merged values without stamping them as local edits. Returns changed keys.
+  function applyMerged(data, localKeys) {
+    const changed = [];
+    applying = true;
+    try {
+      for (const [k, v] of Object.entries(data.keys)) {
+        if (localKeys[k] !== v) {
+          try { rawSet.call(localStorage, k, v); changed.push(k); } catch (e) { console.warn('[sync] could not store', k, e); }
+        }
+      }
+      for (const k of Object.keys(localKeys)) {
+        if (!(k in data.keys)) { rawRemove.call(localStorage, k); changed.push(k); }
+      }
+      stamps = { ...data.stamps };
+      writeJSON(AK.syncStamps, stamps);
+    } finally {
+      applying = false;
+    }
+    return changed;
+  }
+
+  // ---------------------------------------------------------------- API
+
+  let apiState = 'unknown';        // 'up' | 'down' | 'unknown'
+  let apiCheckedAt = 0;
+
+  function apiUrl(path) {
+    const base = String(CFG.apiBase || '').trim().replace(/\/+$/, '');
+    return base ? base + path : path.replace(/^\//, '');   // relative: works under a sub-path too
+  }
+
+  async function api(method, path, body, opts = {}) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), opts.timeout || 12000) : null;
+    const headers = {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const auth = getAuth();
+    if (opts.auth !== false && auth && auth.token) headers.Authorization = 'Bearer ' + auth.token;
+    try {
+      const res = await fetch(apiUrl(path), {
+        method, headers, cache: 'no-store', signal: ctrl ? ctrl.signal : undefined,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const ct = res.headers.get('content-type') || '';
+      const data = ct.includes('application/json') ? await res.json().catch(() => null) : null;
+      // A static host answers /api/* with an HTML page: that's "no server", not an API error.
+      const noServer = !data;
+      if (noServer) { apiState = 'down'; apiCheckedAt = Date.now(); }
+      else { apiState = 'up'; apiCheckedAt = Date.now(); }
+      if (res.status === 401 && opts.auth !== false && auth && auth.token && !noServer) expireSession();
+      return { ok: res.ok && !noServer, status: res.status, data, noServer };
+    } catch (e) {
+      apiState = 'down';
+      apiCheckedAt = Date.now();
+      return { ok: false, status: 0, data: null, offline: true };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function checkApi(force) {
+    if (!force && apiState !== 'unknown' && Date.now() - apiCheckedAt < 60000) return apiState;
+    const r = await api('GET', '/api/health', undefined, { auth: false, timeout: 6000 });
+    apiState = r.ok && r.data && r.data.ok ? 'up' : 'down';
+    return apiState;
+  }
+
+  let notice = '';   // one-off message shown on the account screen
+  function expireSession() {
+    const a = getAuth();
+    try { rawRemove.call(localStorage, AK.auth); } catch {}
+    notice = 'You were logged out' + (a && a.email ? ' of ' + a.email : '') + '. Log in again to keep syncing.';
+    lastEmail = a && a.email || lastEmail;
+    renderAccountIfVisible();
+  }
+
+  // ---------------------------------------------------------------- sync
+
+  let syncing = null;
+  let lastSyncError = '';
+
+  function syncNow(reason) {
+    if (!signedIn()) return Promise.resolve({ ok: false, error: 'signed-out' });
+    if (syncing) return syncing;
+    syncing = doSync(reason).finally(() => { syncing = null; renderAccountIfVisible(); updateBadges(); });
+    renderAccountIfVisible();
+    return syncing;
+  }
+
+  // ---- upload packing: both backends cap a progress upload at 1.9 MB (D1 can't
+  // store a value over 2 MB), so the blob is gzipped and, if it's still too big,
+  // the oldest question-log sessions are left out of the *uploaded* copy only.
+  const UPLOAD_LIMIT = 1800000;
+  const LOG_KEY = 'sat-app:question-log';
+  const canGzip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+  const byteLen = str => (typeof TextEncoder === 'function' ? new TextEncoder().encode(str).length : str.length * 3);
+
+  async function gzipB64(str) {
+    const stream = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
+    const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  async function gunzipB64(b64) {
+    const bin = atob(b64);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text();
+  }
+
+  // Server copy -> { keys, stamps }. Accepts the gzip envelope and plain JSON.
+  async function unpackRemote(d) {
+    if (!d) return { keys: {}, stamps: {} };
+    if (d.encoding === 'gzip+base64') {
+      if (!canGzip) throw new Error('old-browser');
+      return JSON.parse(await gunzipB64(d.gz));
+    }
+    if (d.encoding) throw new Error('unknown-encoding');
+    return d;
+  }
+
+  // { keys, stamps } -> { payload, base }. `base` matches what was uploaded, so
+  // sessions trimmed from the upload aren't later read as deletions.
+  async function packForUpload(data, base) {
+    let d = data, b = base;
+    for (let round = 0; round < 10; round++) {
+      const json = JSON.stringify(d);
+      const payload = canGzip ? { v: 1, encoding: 'gzip+base64', gz: await gzipB64(json), rawBytes: byteLen(json) } : d;
+      const size = canGzip ? payload.gz.length + 120 : byteLen(json);
+      if (size <= UPLOAD_LIMIT) return { payload, base: b, trimmed: d !== data };
+      const rows = parse(d.keys && d.keys[LOG_KEY], []);
+      if (!Array.isArray(rows) || !rows.length) return { payload, base: b, trimmed: d !== data };   // server answers 413
+      const drop = Math.max(Math.ceil(rows.length / 8), rows.length - Math.floor(rows.length * (UPLOAD_LIMIT / size) * 0.9));
+      const gone = new Set(rows.slice(0, drop).map(r => String(r.sid)));   // oldest first; whole sessions
+      const kept = rows.filter(r => !gone.has(String(r.sid)));
+      d = { ...d, keys: { ...d.keys, [LOG_KEY]: JSON.stringify(kept) } };
+      b = { ...b, [LOG_KEY]: [...new Set(kept.map(r => String(r.sid)))] };
+    }
+    return { payload: d, base: b, trimmed: true };
+  }
+
+  async function doSync() {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const got = await api('GET', '/api/progress');
+      if (!got.ok) return fail(got);
+      let remote;
+      try { remote = await unpackRemote(got.data.data); } catch (e) {
+        lastSyncError = e.message === 'old-browser'
+          ? 'This browser is too old to read your synced progress. Update it, or use another browser, then sync again.'
+          : 'Your synced progress couldn\'t be read. Your progress on this device is safe.';
+        return { ok: false, error: lastSyncError };
+      }
+      // No awaits from here to applyMerged: the merge sees the latest local state.
+      writesDuringSync = 0;
+      const local = collectLocal();
+      const merged = mergeProgress(local, remote, readJSON(AK.syncBase, null));
+      const changed = applyMerged(merged.data, local.keys);
+      if (changed.length) refreshAfterSync(changed);
+      const packed = await packForUpload(merged.data, merged.base);
+      const put = await api('PUT', '/api/progress', { data: packed.payload, baseUpdatedAt: got.data.updatedAt || 0 }, { timeout: 30000 });
+      if (put.status === 409) continue;           // another device synced in between: merge again
+      if (!put.ok) return fail(put);
+      writeJSON(AK.syncBase, packed.base);
+      meta = { lastSyncedAt: Date.now(), serverUpdatedAt: put.data.updatedAt, dirty: writesDuringSync > 0 };
+      writeJSON(AK.syncMeta, meta);
+      lastSyncError = '';
+      return { ok: true, changed };
+    }
+    lastSyncError = 'Another device kept syncing at the same moment. Tap Sync now again.';
+    return { ok: false, error: lastSyncError };
+  }
+
+  function fail(r) {
+    if (r.status === 401) lastSyncError = '';
+    else if (r.offline || r.noServer) lastSyncError = 'The server can\'t be reached, so nothing synced. Your progress is safe on this device and syncs next time.';
+    else if (r.status === 413) lastSyncError = 'Your progress is bigger than the server accepts. Clear old sessions in History, then sync again.';
+    else lastSyncError = (r.data && r.data.error) || 'Sync failed with server error ' + r.status + '. Try again in a minute.';
+    return { ok: false, error: lastSyncError };
+  }
+
+  function refreshAfterSync(changed) {
+    try {
+      if (changed.includes('sat-app:settings') && typeof applySettings === 'function') applySettings();
+      const visible = typeof screenStack !== 'undefined' ? screenStack[screenStack.length - 1] : '';
+      if (visible === 'screen-home' && typeof refreshHome === 'function') refreshHome();
+      if (visible === 'screen-history' && typeof renderHistory === 'function') renderHistory();
+      if (typeof emit === 'function') emit('sync:applied', { changed });
+    } catch (e) { console.error('[sync] refresh', e); }
+  }
+
+  let syncTimer = null;
+  function scheduleSync(delay) {
+    if (!signedIn()) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => syncNow('auto'), delay);
+  }
+
+  // ---------------------------------------------------------------- reports
+
+  const randomId = () => {
+    const a = new Uint8Array(12);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+    return [...a].map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  async function postReport(report) {
+    const r = await api('POST', '/api/report', report, { timeout: 10000 });
+    if (r.ok) return { sent: true };
+    if (r.status >= 400 && r.status < 500 && r.status !== 429 && !r.noServer) {
+      return { sent: false, rejected: true, error: (r.data && r.data.error) || 'The server rejected the report.' };
+    }
+    return { sent: false };
+  }
+
+  function queueReport(report) {
+    const q = readJSON(AK.reportQueue, []);
+    if (!q.some(x => x.clientId === report.clientId)) q.push(report);
+    writeJSON(AK.reportQueue, q.slice(-50));
+  }
+
+  let flushing = false;
+  async function flushReportQueue() {
+    if (flushing) return;
+    const q = readJSON(AK.reportQueue, []);
+    if (!q.length) return;
+    flushing = true;
+    try {
+      const left = [];
+      for (let i = 0; i < q.length; i++) {
+        const res = await postReport(q[i]);
+        if (!res.sent && !res.rejected) { left.push(...q.slice(i)); break; }   // still offline: stop
+      }
+      writeJSON(AK.reportQueue, left);
+    } finally {
+      flushing = false;
+      updateBadges();
+    }
+  }
+
+  let reportCtx = null;
+  let reportReturnFocus = null;
+  function openReportSheet(question) {
+    const q = question && question.id ? question : null;
+    reportCtx = q ? { questionId: q.id, skill: q.topic || '', section: q.section || '', difficulty: q.difficulty || null } : null;
+    reportReturnFocus = document.activeElement;
+    const auth = getAuth();
+    const el = document.getElementById('report-overlay');
+    const where = q
+      ? [q.topic ? esc(skillLabel(q.topic)) : '', q.section ? esc(sectionLabel(q.section)) : ''].filter(Boolean).join(', ')
+      : '';
+    const ctxLine = q
+      ? `<p class="db-report-ctx">Question <strong translate="no">${esc(q.id)}</strong>${where ? ' in ' + where : ''}. Its ID is sent with your report.</p>`
+      : '<p class="db-report-ctx">Tell us what went wrong with a question or with the app.</p>';
+    const reasons = q ? REASONS : REASONS.concat([['app-bug', 'The app isn\'t working']]);
+    el.innerHTML = `
+      <div class="db-sheet" role="dialog" aria-modal="true" aria-labelledby="db-report-title">
+        <form class="db-report-form" novalidate>
+          <div class="db-sheet-head">
+            <h2 id="db-report-title">Report a problem</h2>
+            <button type="button" class="db-sheet-close" data-report-close aria-label="Close report">✕</button>
+          </div>
+          ${ctxLine}
+          <fieldset class="db-reasons">
+            <legend>What's wrong?</legend>
+            ${reasons.map(([v, label], i) => `
+              <label class="db-reason"><input type="radio" name="reason" value="${v}" ${(!q && v === 'other') || (q && i === 0) ? 'checked' : ''}><span>${label}</span></label>`).join('')}
+          </fieldset>
+          <label class="field"><span>Details${q ? ' (optional)' : ''}</span>
+            <textarea name="message" rows="4" maxlength="2000" autocomplete="off" aria-describedby="db-report-msg-err"
+              placeholder="${q ? 'Example: the key says B, but C is right because…' : 'What happened, and what did you expect…'}"></textarea>
+            <span class="db-field-error" id="db-report-msg-err" hidden></span>
+          </label>
+          <label class="field"><span>Your email (optional, if you want a reply)</span>
+            <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" maxlength="254"
+              aria-describedby="db-report-email-err" placeholder="name@example.com…" value="${esc(auth && auth.email || '')}">
+            <span class="db-field-error" id="db-report-email-err" hidden></span>
+          </label>
+          <p class="db-form-error" role="alert" hidden></p>
+          <div class="db-sheet-actions">
+            <button type="button" class="btn" data-report-close>Cancel</button>
+            <button type="submit" class="btn primary">Send report</button>
+          </div>
+        </form>
+      </div>`;
+    el.hidden = false;
+    document.body.classList.add('db-sheet-open');
+    const form = el.querySelector('form');
+    el.querySelectorAll('[data-report-close]').forEach(b => { b.onclick = closeReportSheet; });
+    el.onclick = e => { if (e.target === el) closeReportSheet(); };
+    form.onsubmit = e => { e.preventDefault(); submitReport(form); };
+    const first = form.querySelector('input[name=reason]:checked');
+    if (first) first.focus();
+  }
+
+  function closeReportSheet() {
+    const el = document.getElementById('report-overlay');
+    el.hidden = true;
+    el.innerHTML = '';
+    document.body.classList.remove('db-sheet-open');
+    if (reportReturnFocus && document.contains(reportReturnFocus)) reportReturnFocus.focus();
+    reportReturnFocus = null;
+  }
+
+  // Show an error under its own field and move focus there.
+  function fieldError(form, name, msg) {
+    const input = form.elements[name];
+    const slot = input && input.parentElement.querySelector('.db-field-error');
+    if (!slot) return;
+    slot.textContent = msg || '';
+    slot.hidden = !msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) input.focus();
+  }
+
+  async function submitReport(form) {
+    const err = form.querySelector('.db-form-error');
+    const reason = (form.querySelector('input[name=reason]:checked') || {}).value;
+    const message = form.message.value.trim();
+    const email = form.email.value.trim();
+    err.hidden = true;
+    fieldError(form, 'message', '');
+    fieldError(form, 'email', '');
+    if (!reportCtx && !message) return fieldError(form, 'message', 'Describe the problem so we can find it.');
+    if (email && !EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com, or leave it blank.');
+    const report = {
+      ...(reportCtx || {}), reason, message, email,
+      clientId: randomId(), appVersion: VERSION, createdAt: new Date().toISOString(),
+    };
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    const res = await postReport(report);
+    if (res.rejected) {
+      btn.disabled = false;
+      btn.textContent = 'Send report';
+      err.textContent = res.error;
+      err.hidden = false;
+      return;
+    }
+    if (!res.sent) queueReport(report);
+    showReportThanks(res.sent);
+    updateBadges();
+  }
+
+  function showReportThanks(sent) {
+    const el = document.getElementById('report-overlay');
+    const offline = navigator.onLine === false;
+    el.innerHTML = `
+      <div class="db-sheet db-sheet-thanks" role="dialog" aria-modal="true" aria-labelledby="db-thanks-title" aria-describedby="db-thanks-body">
+        <div class="db-thanks-mark" aria-hidden="true">✓</div>
+        <h2 id="db-thanks-title">Thanks, we got it.</h2>
+        <p class="muted" id="db-thanks-body">${sent
+          ? 'Your report is in. Confirmed mistakes are fixed in the next update.'
+          : offline
+            ? 'You\'re offline, so the report is saved on this device. It sends by itself when you reconnect.'
+            : 'The server can\'t be reached right now, so the report is saved on this device. It sends by itself once the server is back.'}</p>
+        <button type="button" class="btn primary big" data-report-close>Done</button>
+      </div>`;
+    el.querySelector('[data-report-close]').onclick = closeReportSheet;
+    el.querySelector('[data-report-close]').focus();
+  }
+
+  // ---------------------------------------------------------------- account screen
+
+  const EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  let accountMode = 'signup';
+  let lastEmail = '';
+  let busy = false;
+
+  function renderAccountIfVisible() {
+    const el = document.getElementById('screen-account');
+    if (el && !el.hidden) renderAccount();
+  }
+
+  function fmtAgo(ms) {
+    if (!ms) return 'never';
+    const s = Math.round((Date.now() - ms) / 1000);
+    if (s < 45) return 'just now';
+    const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }) : null;
+    if (rtf && s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
+    if (rtf && s < 86400) return rtf.format(-Math.round(s / 3600), 'hour');
+    return 'on ' + new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(ms);
+  }
+
+  function syncHeadline() {
+    if (syncing) return 'Syncing…';
+    if (!meta.lastSyncedAt) return 'Not synced yet';
+    return 'Synced ' + fmtAgo(meta.lastSyncedAt);
+  }
+
+  function renderAccount() {
+    const el = document.getElementById('screen-account');
+    if (!el) return;
+    const auth = getAuth();
+    const queued = readJSON(AK.reportQueue, []).length;
+    const noticeHtml = notice ? `<p class="db-notice" role="status">${esc(notice)}</p>` : '';
+    const offline = navigator.onLine === false;
+    const serverDown = `
+      <div class="db-card db-offline-card">
+        <h3>${offline ? 'You\'re offline' : 'Sync needs the ' + esc(APP_NAME) + ' server'}</h3>
+        <p class="muted">${offline
+          ? 'Your progress is saved on this device and syncs when you reconnect. Practice and tests work as usual.'
+          : 'This copy of ' + esc(APP_NAME) + ' can\'t reach its sync server, so your progress stays on this device for now. Practice, tests and everything else work as usual.'}</p>
+        <button class="btn" data-acct="retry">Check again</button>
+      </div>`;
+
+    if (auth && auth.token) {
+      const ent = auth.entitlements || {};
+      el.innerHTML = `
+        <h2>Account</h2>
+        ${noticeHtml}
+        <div class="db-card db-sync-card">
+          <p class="db-label">Signed in as</p>
+          <p class="db-email" translate="no">${esc(auth.email)}</p>
+          <p class="muted small">${ent.pass ? 'Test-Date Pass' : 'Free plan'}${ent.earlyAccess ? ', early access: every feature is unlocked.' : ''}</p>
+        </div>
+        <div class="db-card db-sync-card">
+          <div class="db-sync-row">
+            <p class="db-sync-status ${syncing ? 'is-busy' : ''}" id="db-sync-status" role="status" aria-live="polite">${syncHeadline()}</p>
+            <button class="btn primary" data-acct="sync" ${syncing ? 'disabled' : ''}>Sync now</button>
+          </div>
+          ${lastSyncError ? `<p class="db-form-error" role="alert">${esc(lastSyncError)}</p>` : ''}
+          ${meta.dirty && !syncing && !lastSyncError ? '<p class="muted small">This device has changes that haven\'t synced yet.</p>' : ''}
+          <p class="muted small">Your history, answers, plan and settings sync after each session and when you open the app. If you practice on two devices, both sets of work are kept.</p>
+          ${queued ? `<p class="muted small">${queued} error ${queued > 1 ? 'reports are' : 'report is'} waiting to send.</p>` : ''}
+        </div>
+        ${apiState === 'down' ? serverDown : ''}
+        <div class="db-acct-actions">
+          <button class="btn" data-acct="logout">Log out</button>
+        </div>
+        <details class="db-danger">
+          <summary>Delete account</summary>
+          <form class="db-delete-form" novalidate>
+            <p class="muted small">This deletes your account and the progress saved on the server. Progress on this device stays until you reset it in Settings.</p>
+            <label class="field"><span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" required aria-describedby="db-del-err">
+              <span class="db-field-error" id="db-del-err" hidden></span>
+            </label>
+            <button type="submit" class="btn danger">Delete account</button>
+          </form>
+        </details>`;
+    } else if (apiState === 'down') {
+      el.innerHTML = `<h2>Account</h2>${noticeHtml}${serverDown}
+        <p class="muted small">When the server is reachable, an account keeps a copy of your progress, so a new phone or a cleared browser doesn't lose it.</p>`;
+    } else {
+      const signup = accountMode === 'signup';
+      el.innerHTML = `
+        <h2>${signup ? 'Create your account' : 'Log in'}</h2>
+        ${noticeHtml}
+        <p class="muted">${signup
+          ? 'Save your progress to an account so a new phone or a cleared browser doesn\'t lose it. It\'s free during early access, and you won\'t be asked for a card.'
+          : 'Log in to bring back your saved progress. Anything you did here while logged out is kept and combined with it.'}</p>
+        <div class="db-tabs" role="group" aria-label="Account options">
+          <button type="button" class="db-tab ${signup ? 'active' : ''}" aria-pressed="${signup}" data-acct="mode-signup">Create account</button>
+          <button type="button" class="db-tab ${signup ? '' : 'active'}" aria-pressed="${!signup}" data-acct="mode-login">Log in</button>
+        </div>
+        <form class="db-card db-auth-form" novalidate>
+          <label class="field"><span>Email</span>
+            <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required
+              aria-describedby="db-auth-email-err" placeholder="name@example.com…" value="${esc(lastEmail)}">
+            <span class="db-field-error" id="db-auth-email-err" hidden></span>
+          </label>
+          <label class="field"><span>Password${signup ? ' (at least 8 characters)' : ''}</span>
+            <input name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" minlength="8" required
+              aria-describedby="db-auth-pw-err">
+            <span class="db-field-error" id="db-auth-pw-err" hidden></span>
+          </label>
+          <p class="db-form-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary big" ${busy ? 'disabled' : ''}>${busy ? (signup ? 'Creating account…' : 'Logging in…') : signup ? 'Create account' : 'Log in'}</button>
+          ${signup ? '<p class="muted small db-fineprint">We store your email, a salted hash of your password and your practice progress. Nothing else.</p>' : ''}
+        </form>
+        <p class="muted small">Forgot your password? Send a report from Settings with your email address and we'll reset it.</p>`;
+    }
+    wireAccount(el);
+  }
+
+  function wireAccount(el) {
+    el.querySelectorAll('[data-acct]').forEach(b => {
+      b.onclick = async () => {
+        const a = b.dataset.acct;
+        if (a === 'mode-signup' || a === 'mode-login') { accountMode = a.slice(5); notice = ''; renderAccount(); return; }
+        if (a === 'retry') {
+          b.disabled = true;
+          b.textContent = 'Checking…';
+          await checkApi(true);
+          renderAccount();
+          if (apiState === 'up') { flushReportQueue(); scheduleSync(0); }
+          return;
+        }
+        if (a === 'sync') { notice = ''; await syncNow('manual'); return; }
+        if (a === 'logout') return logout();
+      };
+    });
+    const authForm = el.querySelector('.db-auth-form');
+    if (authForm) authForm.onsubmit = e => { e.preventDefault(); submitAuth(authForm); };
+    const delForm = el.querySelector('.db-delete-form');
+    if (delForm) delForm.onsubmit = e => { e.preventDefault(); deleteAccount(delForm); };
+  }
+
+  async function submitAuth(form) {
+    const err = form.querySelector('.db-form-error');
+    const email = form.email.value.trim();
+    const password = form.password.value;
+    const signup = accountMode === 'signup';
+    lastEmail = email;
+    err.hidden = true;
+    fieldError(form, 'email', '');
+    fieldError(form, 'password', '');
+    if (!EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com.');
+    if (signup && password.length < 8) return fieldError(form, 'password', 'Use at least 8 characters.');
+    if (!password) return fieldError(form, 'password', 'Enter your password.');
+    busy = true;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = signup ? 'Creating account…' : 'Logging in…';
+    const r = await api('POST', signup ? '/api/signup' : '/api/login', { email, password }, { auth: false });
+    busy = false;
+    if (!r.ok) {
+      if (r.offline || r.noServer) { renderAccount(); return; }
+      if (r.data && r.data.code === 'email_taken') {
+        accountMode = 'login';
+        notice = 'There\'s already an account for ' + email + '. Log in instead.';
+        renderAccount();
+        const pw = document.querySelector('#screen-account input[name=password]');
+        if (pw) pw.focus();
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = signup ? 'Create account' : 'Log in';
+      const msg = (r.data && r.data.error) || 'Something went wrong on the server (error ' + r.status + '). Try again in a minute.';
+      if (r.data && r.data.code === 'bad_email') return fieldError(form, 'email', msg);
+      if (r.data && /password/.test(r.data.code || '')) return fieldError(form, 'password', msg);
+      err.textContent = msg;
+      err.hidden = false;
+      return;
+    }
+    writeJSON(AK.auth, { token: r.data.token, email: r.data.user.email, entitlements: r.data.user.entitlements, since: Date.now() });
+    notice = signup ? 'Account created. Saving this device\'s progress to it…' : 'Logged in. Bringing in your saved progress…';
+    renderAccount();
+    updateBadges();
+    const res = await syncNow('login');
+    if (res.ok) notice = signup ? 'Account created, and this device\'s progress is saved to it.' : 'Logged in. Your progress is up to date.';
+    renderAccountIfVisible();
+  }
+
+  async function logout() {
+    if (!confirm('Log out? Your progress stays on this device.')) return;
+    if (meta.dirty) await syncNow('logout');
+    await api('POST', '/api/logout', {});
+    const a = getAuth();
+    lastEmail = a && a.email || lastEmail;
+    try { rawRemove.call(localStorage, AK.auth); rawRemove.call(localStorage, AK.syncBase); } catch {}
+    meta = { ...meta, lastSyncedAt: 0 };
+    writeJSON(AK.syncMeta, meta);
+    notice = 'Logged out. Your progress is still on this device.';
+    accountMode = 'login';
+    renderAccount();
+    updateBadges();
+  }
+
+  async function deleteAccount(form) {
+    fieldError(form, 'password', '');
+    if (!form.password.value) return fieldError(form, 'password', 'Enter your password to confirm.');
+    if (!confirm('Delete your account and the progress saved on the server? This can\'t be undone.')) return;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Deleting…';
+    const r = await api('DELETE', '/api/account', { password: form.password.value });
+    if (!r.ok) {
+      btn.disabled = false;
+      btn.textContent = 'Delete account';
+      const msg = r.status === 403 ? 'That password is incorrect.' : (r.data && r.data.error) || 'The server can\'t be reached. Try again when you\'re online.';
+      return fieldError(form, 'password', msg);
+    }
+    try { rawRemove.call(localStorage, AK.auth); rawRemove.call(localStorage, AK.syncBase); } catch {}
+    notice = 'Your account is deleted. Progress on this device is still here.';
+    accountMode = 'signup';
+    renderAccount();
+    updateBadges();
+  }
+
+  // ---------------------------------------------------------------- about page
+
+  const INCLUDED = [
+    ['questions', 'Original questions', '<span data-db-bank>About 5,000</span> questions written for the Digital SAT, across every Reading and Writing and Math skill at three difficulty levels. Each wrong answer choice has its own explanation of the mistake that leads to it.'],
+    ['test', 'Adaptive practice tests', 'Four timed modules in the real order. How you do on the first module of a section sets the difficulty of the second, as on the real test, and you finish with an estimated score range.'],
+    ['target', 'Weak-topic reports', 'Daybreak sorts every answer by skill and shows which skills cost you the most points. From there you can start a short drill on those skills.'],
+    ['calendar', 'A countdown plan', 'Enter your test date and how many days a week you can study. Each day gets a set of questions sized to the time you have left.'],
+    ['cloud', 'Progress saved to your account', 'Your history, answers and plan are copied to your account, so a new phone or a cleared browser doesn\'t erase them. Practice on two devices and both sets of work are kept.'],
+    ['offline', 'Works offline', 'After the first visit the whole question bank is stored on your device. You can practice with no signal, and it syncs once you\'re back online.'],
+  ];
+  // The planned split once early access ends. Edit freely; nothing enforces it yet.
+  const PLAN_ROWS = [
+    ['Practice questions with explanations', '25 a day', 'Unlimited, the whole bank'],
+    ['Timed Reading and Writing and Math sections', 'Included', 'Included'],
+    ['Full-length adaptive tests with a score range', '1', 'Unlimited'],
+    ['Weak-topic report', 'Your 3 weakest skills', 'Every skill, with drills'],
+    ['Countdown plan to your test date', null, 'Included'],
+    ['Progress saved to your account', 'Included', 'Included'],
+    ['Offline use and cheatsheets', 'Included', 'Included'],
+  ];
+  const FAQ = [
+    ['Are these real SAT questions?', 'No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. ' + APP_NAME + ' isn\'t made by College Board and isn\'t connected to it.'],
+    ['How accurate is the estimated score?', 'It\'s a rough range. It\'s based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.'],
+    ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. If you sit the test again later, you\'d buy a pass for the new date.'],
+    ['What does it cost right now?', 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'],
+    ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.'],
+    ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress and any error reports you send. You can delete your account and that data from the Account page.'],
+    ['I found a mistake in a question.', 'Tap ⚑ Report on the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
+  ];
+  const ICONS = {
+    questions: '<path d="M4 5h16v12H8l-4 4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/>',
+    test: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/>',
+    cloud: '<path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/><path d="M12 15v-4m0 0-2 2m2-2 2 2"/>',
+    offline: '<path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/>',
+  };
+  const icon = name => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+  function renderAbout() {
+    const el = document.getElementById('screen-about');
+    if (!el) return;
+    const price = CFG.passPrice ? esc(CFG.passPrice) : 'Price to be announced';
+    const cell = v => (v == null ? '<td class="db-no">Not included</td>' : `<td>${esc(v)}</td>`);
+    el.innerHTML = `
+      <div class="db-about">
+        <header class="db-horizon">
+          <img class="db-about-logo" src="icons/icon.svg" alt="" width="52" height="52">
+          <h2>${esc(CFG.tagline || 'SAT prep, one day at a time')}.</h2>
+          <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
+          <div class="db-cta-row">
+            <button class="btn primary" data-about="account">${signedIn() ? 'Open your account' : 'Create free account'}</button>
+            <span class="muted">Free during early access. You won't be asked for a card.</span>
+          </div>
+        </header>
+
+        <section class="db-section" aria-labelledby="db-included">
+          <h3 id="db-included">What's included</h3>
+          <ul class="db-features">
+            ${INCLUDED.map(([ic, t, d]) => `<li class="db-feature"><span class="db-feature-icon">${icon(ic)}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="db-section" aria-labelledby="db-plans">
+          <h3 id="db-plans">Free and Test-Date Pass</h3>
+          <p class="muted">Right now everything is free. When paid plans start, this is the planned split.</p>
+          <div class="db-plans-wrap">
+            <table class="db-plans">
+              <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col">Free<small>$0</small></th>
+                <th scope="col" class="db-plan-pass">Test-Date Pass<small>${price}</small></th></tr></thead>
+              <tbody>${PLAN_ROWS.map(([f, a, b]) => `<tr><th scope="row">${esc(f)}</th>${cell(a)}${cell(b).replace('<td', '<td class="db-plan-pass"').replace('class="db-plan-pass" class="db-no"', 'class="db-plan-pass db-no"')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew.</p>
+        </section>
+
+        <section class="db-section" aria-labelledby="db-faq">
+          <h3 id="db-faq">Questions</h3>
+          <div class="db-faq">
+            ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+            ${CFG.supportEmail ? `<details><summary>How do I contact you?</summary><p>Email <a href="mailto:${esc(CFG.supportEmail)}">${esc(CFG.supportEmail)}</a>.</p></details>` : ''}
+          </div>
+        </section>
+
+        <p class="db-trademark">${TRADEMARK}</p>
+      </div>`;
+    el.querySelector('[data-about="account"]').onclick = () => go('screen-account');
+    updateBankCount();
+  }
+
+  function updateBankCount() {
+    const n = typeof allQuestions !== 'undefined' ? allQuestions.filter(q => !String(q.id || '').startsWith('imported-')).length : 0;
+    if (!n) return;
+    const text = n >= 1000 ? 'About ' + (Math.round(n / 100) * 100).toLocaleString() : n.toLocaleString();
+    document.querySelectorAll('[data-db-bank]').forEach(s => { s.textContent = text; });
+  }
+
+  // ---------------------------------------------------------------- shell bits
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  const skillLabel = t => (typeof skillName === 'function' ? skillName(t) : t);
+  const sectionLabel = s => (typeof sectionName === 'function' ? sectionName(s) : s);
+
+  function updateBadges() {
+    const auth = getAuth();
+    const btn = document.getElementById('account-btn');
+    if (btn) {
+      btn.classList.toggle('db-signed-in', !!(auth && auth.token));
+      btn.title = auth && auth.token ? 'Account: ' + auth.email : 'Account';
+    }
+    const status = document.getElementById('settings-account-status');
+    if (status) {
+      status.textContent = auth && auth.token
+        ? `Signed in as ${auth.email}. ${meta.lastSyncedAt ? 'Synced ' + fmtAgo(meta.lastSyncedAt) : 'Not synced yet'}.`
+        : 'Not signed in. Your progress is saved on this device only.';
+    }
+  }
+
+  if (typeof registerScreen === 'function') {
+    registerScreen('account', 'Account');
+    registerScreen('about', 'What you get');
+  }
+
+  if (typeof on === 'function') {
+    on('screen:shown', id => {
+      if (id === 'screen-account') {
+        renderAccount();
+        checkApi().then(renderAccountIfVisible);
+      } else {
+        if (id === 'screen-about') renderAbout();
+        notice = '';
+      }
+      if (id === 'screen-settings') updateBadges();
+    });
+    on('session:finished', () => scheduleSync(1500));
+    on('questions:loaded', updateBankCount);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const acct = document.getElementById('account-btn');
+    if (acct) acct.onclick = () => go('screen-account');
+    const rep = document.getElementById('settings-report-btn');
+    if (rep) rep.onclick = () => openReportSheet(null);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('report-overlay').hidden) closeReportSheet();
+    });
+    renderAbout();
+    updateBadges();
+    // Deep links from landing.html: index.html#account, #about
+    const hash = location.hash.replace('#', '');
+    if (hash === 'account' || hash === 'about') {
+      setTimeout(() => { go('screen-' + hash); history.replaceState(null, '', location.pathname + location.search); }, 0);
+    }
+    // On open: send queued reports, then sync if signed in.
+    setTimeout(async () => {
+      if (readJSON(AK.reportQueue, []).length || signedIn()) {
+        await checkApi(true);
+        if (apiState === 'up') { flushReportQueue(); if (signedIn()) syncNow('open'); }
+      }
+    }, 1200);
+  });
+
+  window.addEventListener('online', () => {
+    apiState = 'unknown';
+    flushReportQueue();
+    if (meta.dirty) scheduleSync(500);
+  });
+  window.addEventListener('offline', () => { apiState = 'down'; renderAccountIfVisible(); });
+  // Catch changes made while the app sat open (e.g. many questions in endless mode).
+  setInterval(() => {
+    if (document.hidden) return;
+    if (readJSON(AK.reportQueue, []).length) flushReportQueue();
+    if (meta.dirty && signedIn()) syncNow('interval');
+  }, 5 * 60 * 1000);
+
+  // Public surface for app.js (quiz ⚑ Report) and other modules / tests.
+  window.openReportSheet = openReportSheet;
+  window.Daybreak = { packForUpload, unpackRemote, syncNow, mergeProgress, flushReportQueue, checkApi, openReportSheet, apiUrl, TRADEMARK };
+})();

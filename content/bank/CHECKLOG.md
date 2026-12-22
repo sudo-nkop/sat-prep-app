@@ -1,0 +1,276 @@
+# Bank checker log
+
+- nonlinear-functions-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- transitions-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- circles-01.json: 24 in, 24 passed, 0 fixed, 0 rejected; fixes: none; note: d1 set leans entirely on area/circumference, later batches should cover circle equations, arcs, sectors, radians
+- lines-angles-triangles-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- possessives-plurals-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- agreement-01.json: 24 in, 22 passed, 2 fixed, 0 rejected; fixes: 0002 rationale corrected; 0024 Mendel date range corrected (experiments ran 1856-1863)
+- area-volume-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- equivalent-expressions-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evaluating-claims-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evidence-quantitative-01.json: 23 in, 21 passed, 2 fixed, 0 rejected; fixes: renamed fictional researchers that matched real public figures (Priya Natarajan, Dev Patel)
+- evidence-textual-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-equations-one-var-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- nonlinear-functions-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- percentages-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- text-structure-purpose-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- verb-forms-01.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- words-in-context-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- words-in-context-03.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- agreement-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- area-volume-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- boundaries-03.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- circles-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- cross-text-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- equivalent-expressions-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- boundaries-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- boundaries-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- boundaries-04.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- central-ideas-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- central-ideas-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- cross-text-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evaluating-claims-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evidence-quantitative-02.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: renamed real-name collision
+- evidence-quantitative-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- evidence-textual-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- inferences-01.json: 22 in, 21 passed, 1 fixed, 0 rejected; fixes: renamed real-name collision
+- inferences-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-equations-one-var-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-equations-two-var-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-equations-two-var-02.json: 23 in, 22 passed, 0 fixed, 1 rejected; reasons: near-duplicate of core c-linear-equations-two-var-002 ×1; fixes: 1 near-dup of core
+- linear-functions-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-functions-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- linear-inequalities-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-inequalities-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-inequalities-03.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: stray backslashes before quotes removed
+- linear-inequalities-04.json: 23 in, 20 passed, 3 fixed, 0 rejected; fixes: stray backslashes before quotes removed
+- linear-systems-01.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- linear-systems-02.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- modifiers-01.json: 24 in, 23 passed, 1 fixed, 0 rejected; fixes: real Lake Suigetsu varve project no longer credited to an invented lead scientist
+- modifiers-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- modifiers-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- modifiers-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- nonlinear-equations-01.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-03.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-equations-04.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- nonlinear-functions-03.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- nonlinear-functions-04.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- one-variable-data-01.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- one-variable-data-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- one-variable-data-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- one-variable-data-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-02.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- percentages-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- possessives-plurals-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- possessives-plurals-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-02.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- probability-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- probability-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- agreement-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- agreement-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- area-volume-03.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- area-volume-04.json: 23 in, 22 passed, 1 fixed, 0 rejected; fixes: 0113 distractor D rationale was wrong (2*pi*r*h = 80pi, not 160pi); replaced D
+- boundaries-05.json: 20 in, 19 passed, 1 fixed, 0 rejected; fixes: 0129 credited real Simard-style mycorrhizal mapping to invented 'Lena Marsh'; de-personalized
+- central-ideas-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- central-ideas-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- circles-03.json: 24 in, 23 passed, 0 fixed, 1 rejected; reasons: near-duplicate of verified b-area-volume-0076 (same sprinkler sector, radius 15, 120 degrees; only units/format differ) ×1; fixes: 0066 same sprinkler problem (r=15, 120 deg) as verified b-area-volume-0076
+- circles-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- circles-05.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- circles-06.json: 24 in, 23 passed, 0 fixed, 1 rejected; reasons: near-duplicate of verified b-area-volume-0069 (circular pool radius 10 with surrounding walkway ring; only walkway width changed) ×1; fixes: 0165 circular pool + uniform walkway ring, same math as verified b-area-volume-0069 with numbers changed
+- cross-text-03.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- cross-text-04.json: 23 in, 21 passed, 2 fixed, 0 rejected; fixes: 0102 choice C and 0103 choice D were swapped/garbled (each key held text from another item); restored
+- agreement-05.json: 23 in, 22 passed, 1 fixed, 0 rejected
+- area-volume-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- area-volume-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- boundaries-06.json: 20 in, 20 passed, 0 fixed, 0 rejected
+- central-ideas-05.json: 22 in, 21 passed, 1 fixed, 0 rejected — 0123 real Roman-concrete hot-mixing finding credited to invented researcher; de-personalized
+- central-ideas-06.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- agreement-06.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- cross-text-05.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- equivalent-expressions-05.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- equivalent-expressions-06.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- evaluating-claims-03.json: 25 in, 25 passed, 0 fixed, 0 rejected
+- evaluating-claims-04.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evaluating-claims-05.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evaluating-claims-06.json: 24 in, 24 passed, 0 fixed, 0 rejected
+- evidence-quantitative-04.json: 23 in, 23 passed, 0 fixed, 0 rejected
+- evidence-quantitative-05.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-quantitative-06.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-textual-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- evidence-textual-04.json: 22 in, 21 passed, 1 fixed, 0 rejected; fixes: 0111 choice D repeated 'warmly'
+- inferences-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- audit fixes (bad_ids.json bank items) + blank-substitution sweep: 22 verified items edited in 6 files; relabeled 14 (3->1 ×14); fixed 7; moved to rejected 1 (near-duplicate ×1); audit/bad_ids.json bank items + blank-substitution sweep
+- audit relabel correction: 14 verified items edited in 3 files; relabeled 13 (1->2 ×13); fixed 0; moved to rejected 0; correction: audit parenthetical is the target rating
+- inferences-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- retroactive d3 re-rate, math: 89 verified items edited in 10 files; relabeled 89 (3->1 ×4, 3->2 ×85); fixed 0; moved to rejected 0; retroactive d3 re-rate, math (audit rubric)
+- retroactive d3 re-rate, R&W + de-personalize endowment-effect study: 37 verified items edited in 6 files; relabeled 36 (3->2 ×36); fixed 1; moved to rejected 0; retroactive d3 re-rate, R&W
+- core near-duplicate sweep (choice-set + number/text overlap vs content/core and app): 8 verified items edited in 7 files; relabeled 0; fixed 0; moved to rejected 8 (near-duplicate ×8); core near-duplicate sweep
+- cross-text-06.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- evidence-textual-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- inferences-05.json: 22 in, 20 passed, 2 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- inferences-06.json: 22 in, 17 passed, 5 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- linear-equations-one-var-03.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- linear-equations-one-var-04.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- linear-equations-one-var-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- linear-equations-one-var-06.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- linear-equations-two-var-03.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 8 (2->1 ×8)
+- linear-equations-two-var-04.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 7 (2->1 ×7)
+- linear-equations-two-var-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- linear-equations-two-var-06.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- linear-functions-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- linear-functions-06.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- linear-inequalities-05.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- linear-inequalities-06.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 13 (3->1 ×1, 3->2 ×12)
+- linear-systems-03.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 5 (2->1 ×5)
+- linear-systems-04.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- linear-systems-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- linear-systems-06.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 13 (3->1 ×2, 3->2 ×11)
+- modifiers-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- modifiers-06.json: 24 in, 22 passed, 2 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- nonlinear-equations-05.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 1 (3->2 ×1)
+- nonlinear-equations-06.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- nonlinear-functions-05.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- nonlinear-functions-06.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- one-variable-data-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 15 (3->2 ×15)
+- one-variable-data-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- percentages-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 18 (3->2 ×18)
+- percentages-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 18 (3->2 ×18)
+- possessives-plurals-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 5 (2->1 ×5)
+- possessives-plurals-05.json: 24 in, 8 passed, 16 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- possessives-plurals-06.json: 24 in, 21 passed, 3 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- probability-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- probability-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 18 (3->2 ×18)
+- ratios-rates-units-01.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (1->2 ×3)
+- ratios-rates-units-02.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 6 (1->2 ×6)
+- ratios-rates-units-03.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- ratios-rates-units-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- ratios-rates-units-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- ratios-rates-units-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- rhetorical-synthesis-01.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- rhetorical-synthesis-02.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- rhetorical-synthesis-03.json: 21 in, 19 passed, 2 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- rhetorical-synthesis-04.json: 21 in, 21 passed, 0 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- rhetorical-synthesis-05.json: 21 in, 21 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- rhetorical-synthesis-06.json: 21 in, 21 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- right-triangles-trig-01.json: 24 in, 23 passed, 0 fixed, 1 rejected; reasons: core near-duplicate ×1; relabeled 4 (1->2 ×4)
+- right-triangles-trig-02.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 4 (1->2 ×4)
+- right-triangles-trig-03.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- right-triangles-trig-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 2 (2->1 ×2)
+- right-triangles-trig-05.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- right-triangles-trig-06.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 18 (3->1 ×1, 3->2 ×17)
+- sample-statistics-01.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 5 (1->2 ×5)
+- sample-statistics-02.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (1->2 ×7)
+- sample-statistics-03.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- sample-statistics-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- sample-statistics-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- sample-statistics-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- sample-statistics-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- agreement-07.json: 25 in, 23 passed, 2 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- equivalent-expressions-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- evaluating-claims-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- text-structure-purpose-02.json: 22 in, 19 passed, 3 fixed, 0 rejected; relabeled 1 (1->2 ×1)
+- text-structure-purpose-03.json: 22 in, 20 passed, 2 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- text-structure-purpose-04.json: 22 in, 19 passed, 3 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- text-structure-purpose-05.json: 21 in, 18 passed, 3 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- text-structure-purpose-06.json: 21 in, 18 passed, 3 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- ratios-rates-units-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- transitions-02.json: 21 in, 21 passed, 0 fixed, 0 rejected
+- transitions-03.json: 21 in, 20 passed, 1 fixed, 0 rejected
+- transitions-04.json: 21 in, 20 passed, 1 fixed, 0 rejected
+- transitions-05.json: 21 in, 20 passed, 1 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- transitions-06.json: 21 in, 20 passed, 1 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- two-variable-data-01.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 2 (1->2 ×2)
+- two-variable-data-02.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 6 (1->2 ×6)
+- two-variable-data-03.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 5 (2->1 ×5)
+- two-variable-data-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (2->1 ×3)
+- two-variable-data-05.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- two-variable-data-06.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 11 (3->1 ×1, 3->2 ×10)
+- linear-systems-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- evidence-quantitative-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- evidence-textual-07.json: 25 in, 12 passed, 13 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- inferences-07.json: 25 in, 20 passed, 5 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- verb-forms-02.json: 24 in, 22 passed, 2 fixed, 0 rejected; relabeled 3 (1->2 ×3)
+- verb-forms-03.json: 24 in, 22 passed, 2 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- verb-forms-04.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- verb-forms-05.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- verb-forms-06.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 15 (3->2 ×15)
+- verb-forms-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 15 (3->2 ×15)
+- words-in-context-02.json: 21 in, 21 passed, 0 fixed, 0 rejected; relabeled 2 (1->2 ×2)
+- words-in-context-04.json: 21 in, 20 passed, 1 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- words-in-context-05.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- words-in-context-06.json: 20 in, 18 passed, 2 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- area-volume-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- linear-equations-two-var-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- lines-angles-triangles-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- percentages-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- possessives-plurals-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- modifiers-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- cross-text-07.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- linear-inequalities-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- text-structure-purpose-07.json: 25 in, 22 passed, 3 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- linear-functions-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 16 (3->2 ×16)
+- nonlinear-functions-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- rhetorical-synthesis-07.json: 25 in, 22 passed, 3 fixed, 0 rejected; relabeled 12 (3->2 ×12)
+- right-triangles-trig-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- circles-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- transitions-07.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- two-variable-data-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 15 (3->2 ×15)
+- linear-equations-one-var-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 20 (3->2 ×20)
+- words-in-context-07.json: 25 in, 22 passed, 3 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- one-variable-data-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- nonlinear-equations-07.json: 25 in, 24 passed, 0 fixed, 1 rejected; reasons: near-duplicate of core c-equivalent-expressions-022 ×1; relabeled 10 (3->2 ×10)
+- boundaries-07.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- probability-07.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- central-ideas-07.json: 25 in, 17 passed, 8 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- literary-intro sweep: 47 verified items edited in 14 files; relabeled 0; fixed 47; moved to rejected 0; invented author/title attributions in literary intros replaced with the spec form "from an original ... written in the style of ..."
+- literary-intro sweep (evidence-textual about-novel items): 12 verified items edited in 4 files; relabeled 0; fixed 12; moved to rejected 0; evidence-textual "about <invented author>'s <year> novel" intros relabelled as original works in a period style
+- probability-08.json: 25 in, 23 passed, 1 fixed, 1 rejected; reasons: near-duplicate of b-probability-0184 (verified in probability-07) ×1; relabeled 12 (3->2 ×12)
+- transitions-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- verb-forms-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- circles-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- possessives-plurals-08.json: 25 in, 22 passed, 3 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- evidence-textual-08.json: 25 in, 14 passed, 11 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- right-triangles-trig-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- two-variable-data-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- percentages-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- ratios-rates-units-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- linear-equations-one-var-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
+- text-structure-purpose-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- area-volume-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- sample-statistics-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- one-variable-data-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- verb-forms-09.json: 30 in, 28 passed, 2 fixed, 0 rejected; relabeled 18 (3->2 ×18)
+- percentages-09.json: 30 in, 30 passed, 0 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- ratios-rates-units-09.json: 30 in, 30 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)
+- literary-intro sweep (part 3: '<title> is a <year> novel by <author>'): 12 verified items edited in 3 files; relabeled 0; fixed 12; moved to rejected 0; remaining "<Title> is a <year> novel by <invented author>" intros changed to "is an original ... written in the style of ..."
+- literary-intro sweep (part 4: conventions + straight-quote poem intros): 14 verified items edited in 11 files; relabeled 0; fixed 14; moved to rejected 0; invented author/year attributions in conventions and evidence-textual intros (incl. straight-quote poem form) replaced with "an original ... written in the style of ..."
+- probability-09.json: 21 in, 21 passed, 0 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- linear-equations-one-var-09.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- linear-equations-two-var-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- nonlinear-functions-08.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- linear-inequalities-08.json: 30 in, 30 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- two-variable-data-09.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- evaluating-claims-08.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- modifiers-08.json: 30 in, 29 passed, 1 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- agreement-08.json: 21 in, 20 passed, 1 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- words-in-context-08.json: 29 in, 25 passed, 4 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- transitions-09.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- circles-09.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- right-triangles-trig-09.json: 24 in, 24 passed, 0 fixed, 0 rejected; relabeled 2 (3->2 ×2)
+- linear-systems-08.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- possessives-plurals-09.json: 20 in, 17 passed, 3 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- rhetorical-synthesis-08.json: 25 in, 20 passed, 5 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- linear-functions-08.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 2 (3->2 ×2)

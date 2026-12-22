@@ -1,0 +1,53 @@
+/* Daybreak UI draft C: Focus Mono. Tokens copied from c-focus-mono.html.
+   The first group keeps the names www/styles.css already uses; the rest are new.
+   Light is the default; [data-theme="dark"] overrides. */
+/* Passages and headings use KaTeX_Main, which the app already ships in www/vendor/katex/fonts. */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #f4f5f6;
+  --card: #ffffff;
+  --card-hover: #ebedef;
+  --border: rgba(16, 18, 20, 0.12);
+  --border-strong: rgba(16, 18, 20, 0.34);
+  --text: #2a2d31;
+  --text-strong: #101214;
+  --muted: #5b6168;
+  --accent: #ffd84a;            /* highlighter yellow: a fill, never text on light */
+  --accent-dark: #e8bd12;
+  --good: #1f6b41;
+  --bad: #b0281c;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 999px;
+  --shadow: none;
+  --sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  /* new */
+  --serif: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;   /* vendored with KaTeX; also sets math */
+  --on-accent: #101214;
+  --accent-ink: #6b5200;        /* accent when it has to be text */
+  --rule: rgba(16, 18, 20, 0.14);
+  --focus: 0 0 0 2px #f4f5f6, 0 0 0 4px #101214;
+  --accent-edge: #101214;       /* yellow is 1.3:1 on light grey, so every yellow mark gets an ink edge */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #101214;
+  --card: #17191c;
+  --card-hover: #1f2226;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --text: #c9cdd3;
+  --text-strong: #f5f6f7;
+  --muted: #8f959d;
+  --accent: #ffd84a;
+  --accent-dark: #ffe68f;
+  --good: #8fd8aa;
+  --bad: #ff9d92;
+  --on-accent: #101214;
+  --accent-ink: #ffd84a;
+  --rule: rgba(255, 255, 255, 0.12);
+  --focus: 0 0 0 2px #101214, 0 0 0 4px #ffd84a;
+  --accent-edge: transparent;
+  color-scheme: dark;
+}

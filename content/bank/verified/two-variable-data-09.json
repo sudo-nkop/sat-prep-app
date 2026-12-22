@@ -1,0 +1,502 @@
+{
+ "questions": [
+  {
+   "id": "b-two-variable-data-0241",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A sports scientist used a line of best fit $y = mx + 12$, where $m$ is a constant, to model the distance $y$, in meters, that a cyclist covered $x$ seconds after a timer started. The data points $(4, 30)$ and $(10, 55)$ both have positive residuals, and the data point $(6, 34)$ has a negative residual. Which of the following could be the value of $m$?",
+   "choices": {
+    "A": "3.5",
+    "B": "4.0",
+    "C": "4.4",
+    "D": "4.6"
+   },
+   "answer": "B",
+   "explanation": "A residual is actual minus predicted. Positive at $(4, 30)$: $30 > 4m + 12$, so $m < 4.5$. Positive at $(10, 55)$: $55 > 10m + 12$, so $m < 4.3$. Negative at $(6, 34)$: $34 < 6m + 12$, so $m > \\frac{22}{6} \\approx 3.67$. So $3.67 < m < 4.3$, and of the choices only $4.0$ works.",
+   "rationales": {
+    "A": "With $m = 3.5$, the line predicts 33 at $x = 6$, so the residual there is $34 - 33 = 1$, which is positive, not negative.",
+    "C": "This value satisfies the condition at $(4, 30)$, but at $(10, 55)$ the line predicts 56, giving a negative residual of $-1$.",
+    "D": "With $m = 4.6$, the predictions 30.4 at $x = 4$ and 58 at $x = 10$ exceed the actual values, so both of those residuals are negative."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0242",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A sports analyst modeled the points $y$ scored by a basketball player in each of 8 games in terms of the player's minutes played $x$ with the line $y = 1.5x + 20$. For these 8 games, the sum of the residuals is 12. The analyst then replaced the line with $y = 1.5x + 20 + k$, where $k$ is the constant that makes the sum of the residuals for the 8 games equal to 0. In one of the games, the player played 10 minutes and scored 30 points. What is the residual for this game using the new line?",
+   "answer": "-6.5",
+   "accept": [
+    "-6.5",
+    "-13/2"
+   ],
+   "explanation": "A residual is actual minus predicted. Raising the line by $k$ lowers each of the 8 residuals by $k$, so the sum of residuals becomes $12 - 8k$. Setting $12 - 8k = 0$ gives $k = 1.5$. For the game with $x = 10$, the new line predicts $1.5(10) + 20 + 1.5 = 36.5$ points, so the residual is $30 - 36.5 = -6.5$. (With the original line the residual was $30 - 35 = -5$.)"
+  },
+  {
+   "id": "b-two-variable-data-0243",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An astronomy club modeled its membership $t$ months after it was founded with the equation $P = 2{,}000(1.331)^{t/18}$. Which of the following equivalent equations displays, as a constant or coefficient, the predicted membership 6 months after the club was founded?",
+   "choices": {
+    "A": "$P = 2{,}200(1.1)^{(t - 6)/6}$",
+    "B": "$P = 2{,}200(1.1)^{t/6}$",
+    "C": "$P = 2{,}000(1.1)^{(t - 6)/6}$",
+    "D": "$P = 2{,}662(1.1)^{(t - 6)/6}$"
+   },
+   "answer": "A",
+   "explanation": "Since $1.1^3 = 1.331$, $(1.331)^{t/18} = (1.1)^{t/6}$, so the membership grows by $10\\%$ every 6 months and the prediction at $t = 6$ is $2{,}000(1.1) = 2{,}200$. Then $P = 2{,}200(1.1)^{(t - 6)/6}$ equals $2{,}200(1.1)^{-1}(1.1)^{t/6} = 2{,}000(1.1)^{t/6}$, the original model, and at $t = 6$ the exponent is 0, so the coefficient 2,200 is the 6-month value.",
+   "rationales": {
+    "B": "This uses the 6-month value as the coefficient but drops the shift; at $t = 0$ it gives 2,200 instead of 2,000, so it is not equivalent.",
+    "C": "This shifts the exponent but keeps 2,000 as the coefficient, so it predicts 2,000 at $t = 6$ instead of 2,200; it is not equivalent.",
+    "D": "The coefficient 2,662 is $2{,}000(1.331)$, the prediction 18 months after founding, so this form gives the wrong value at $t = 6$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A market analyst modeled the price $y$, in dollars, of a used smartphone model $x$ months after its release with the equation $y = a(r)^x + c$, where $a$, $r$, and $c$ are positive constants and $r < 1$. The model fits three observations exactly: $\\$480$ at $x = 0$, $\\$330$ at $x = 6$, and $\\$240$ at $x = 12$. As $x$ increases, the predicted price gets closer and closer to what value, in dollars?",
+   "answer": "105",
+   "explanation": "Let $s = r^6$, the factor for each 6 months. Then $a + c = 480$, $as + c = 330$, and $as^2 + c = 240$. Subtracting gives $a(s - 1) = -150$ and $as(s - 1) = -90$; dividing, $s = \\frac{90}{150} = 0.6$. So $a(0.6 - 1) = -150$ gives $a = 375$ and $c = 480 - 375 = 105$. Since $r < 1$, the term $375(r)^x$ shrinks toward 0, so the predicted price approaches $c = 105$ dollars."
+  },
+  {
+   "id": "b-two-variable-data-0245",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A hydrologist tested wells in two regions and classified each well's water as having high or normal mineral content. The table shows the results, where $x$ is a positive integer.\n\n| Region | High | Normal |\n| North | $x$ | 72 |\n| South | 30 | 120 |\n\nThe proportion of high-mineral wells that are in the north region is equal to the proportion of all tested wells that are in the north region. What is the value of $x$?",
+   "answer": "18",
+   "explanation": "There are $x + 30$ high-mineral wells, $x$ of them in the north, and $x + 72 + 150 = x + 222$ wells in all, $x + 72$ of them in the north. So $\\frac{x}{x + 30} = \\frac{x + 72}{x + 222}$. Cross-multiplying gives $x^2 + 222x = x^2 + 102x + 2{,}160$, so $120x = 2{,}160$ and $x = 18$. Check: $\\frac{18}{48} = 0.375$ and $\\frac{90}{240} = 0.375$. (Equivalently, the proportion of north wells that are high, $\\frac{18}{90} = 0.2$, matches the south, $\\frac{30}{150} = 0.2$.)"
+  },
+  {
+   "id": "b-two-variable-data-0246",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A language-learning app models the percent of new vocabulary words $R$ that a learner still remembers $d$ days after a study session with the equation $R = 70(0.8)^d + 25$. Which statement is the best interpretation of $0.8$ in this context?",
+   "choices": {
+    "A": "Each day, the predicted percent of words remembered decreases by $20\\%$.",
+    "B": "The model predicts that the learner remembers $80\\%$ of the words 1 day after the session.",
+    "C": "Each day, the amount by which the predicted percent exceeds 25 decreases by $20\\%$.",
+    "D": "Each day, the predicted percent of words remembered decreases by 0.8 percentage point."
+   },
+   "answer": "C",
+   "explanation": "Only the term $70(0.8)^d$ is multiplied by $0.8$ each day; the 25 stays fixed. That term is $R - 25$, the amount by which the predicted percent exceeds 25, so each day that amount is $80\\%$ of the previous day's amount, a $20\\%$ decrease. The whole percent does not decrease by $20\\%$: $R$ goes from 95 at $d = 0$ to 81 at $d = 1$ and 69.8 at $d = 2$, and $\\frac{69.8}{81} \\neq 0.8$.",
+   "rationales": {
+    "A": "This ignores the constant 25: the whole percent $R$ is not multiplied by 0.8 each day (95 to 81 is not a $20\\%$ drop); only the part above 25 is.",
+    "B": "At $d = 1$ the model gives $70(0.8) + 25 = 81$, not 80, so 0.8 is not the proportion remembered after 1 day.",
+    "D": "This reads 0.8 as an amount subtracted each day, but 0.8 is a growth factor that multiplies part of the model, so the decrease is not constant."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The least-squares line of best fit for a data set is $y = 3x + 4$. A new data set is formed by replacing each data point $(x, y)$ with the point $(2x - 1, 0.5y + 3)$. Which equation is the least-squares line of best fit for the new data set, where $X$ and $Y$ are the new coordinates?",
+   "choices": {
+    "A": "$Y = 1.5X + 5$",
+    "B": "$Y = 3X + 3.5$",
+    "C": "$Y = 0.75X + 5$",
+    "D": "$Y = 0.75X + 5.75$"
+   },
+   "answer": "D",
+   "explanation": "Shifting and scaling the coordinates transforms the least-squares line in the same way. Since $Y = 0.5y + 3$ and $y = 3x + 4$, the new line satisfies $Y = 0.5(3x + 4) + 3 = 1.5x + 5$. Now write $x$ in terms of $X$: $X = 2x - 1$ gives $x = \\frac{X + 1}{2}$. So $Y = 1.5 \\cdot \\frac{X + 1}{2} + 5 = 0.75X + 0.75 + 5 = 0.75X + 5.75$.",
+   "rationales": {
+    "A": "This transforms only the $y$-values and leaves the line in terms of the old $x$, ignoring that each $x$ was replaced by $2x - 1$.",
+    "B": "This substitutes $X$ for $x$ in the wrong direction, writing $x = 2X - 1$, when actually $X = 2x - 1$, so $x = \\frac{X + 1}{2}$.",
+    "C": "This accounts for doubling the $x$-values but ignores the $-1$ shift, which adds $0.75$ to the intercept."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0248",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An environmental scientist modeled the concentration $y$, in parts per billion, of a pollutant in a lake $x$ months after a cleanup began with the equation $y = 40(b)^{x/k} + 15$, where $b$ and $k$ are nonzero constants, $b > 0$, and $b \\ne 1$. According to the model, the predicted concentration decreases as $x$ increases and gets closer and closer to 15 parts per billion. Which of the following must be true?",
+   "choices": {
+    "A": "$0 < b < 1$",
+    "B": "If $b > 1$, then $k < 0$.",
+    "C": "$k > 0$",
+    "D": "$b > 1$ and $k < 0$"
+   },
+   "answer": "B",
+   "explanation": "Write $b^{x/k} = \\left(b^{1/k}\\right)^x$. The term $40\\left(b^{1/k}\\right)^x$ shrinks toward 0, so the predictions decrease toward 15, exactly when $0 < b^{1/k} < 1$. That happens when $0 < b < 1$ and $k > 0$, or when $b > 1$ and $k < 0$ (for example, $b = 2$, $k = -3$ gives a factor of $2^{-1/3} \\approx 0.79$). So $b$ alone and $k$ alone can each go either way, but if $b > 1$, $k$ must be negative.",
+   "rationales": {
+    "A": "This need not be true: $b = 2$ with $k = -3$ gives $b^{1/k} \\approx 0.79$, so the predictions still decrease toward 15.",
+    "C": "This need not be true: a negative $k$ with $b > 1$ also makes $b^{1/k}$ less than 1, so the model still decreases.",
+    "D": "This describes one combination that works, but $0 < b < 1$ with $k > 0$ also works, so this does not have to be true."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0249",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A shop owner used the line of best fit $y = 3.5x + b$, where $b$ is a constant, to model weekly revenue $y$, in hundreds of dollars, in week $x$ of the year. The residual for week 2 is 4, and the residual for week 8 is $-2$. What is the average rate of change of the actual weekly revenue, in hundreds of dollars per week, from week 2 to week 8?",
+   "choices": {
+    "A": "2.5",
+    "B": "3.17",
+    "C": "3.5",
+    "D": "4.5"
+   },
+   "answer": "A",
+   "explanation": "Actual value = predicted + residual. Week 2 actual: $(7 + b) + 4 = 11 + b$. Week 8 actual: $(28 + b) - 2 = 26 + b$. The average rate of change is $\\frac{(26 + b) - (11 + b)}{8 - 2} = \\frac{15}{6} = 2.5$ hundred dollars per week. In general it equals the slope plus the change in residuals divided by the change in $x$: $3.5 + \\frac{-2 - 4}{6} = 2.5$.",
+   "rationales": {
+    "B": "This uses the difference of the residuals' sizes, $4 - 2 = 2$, instead of the signed change $-2 - 4 = -6$, giving $3.5 - \\frac{2}{6}$.",
+    "C": "This is the slope of the line, the rate for predicted revenue; the actual values differ from the line by different residuals, so their rate differs.",
+    "D": "This treats residuals as predicted minus actual, so the actual values become $3 + b$ and $30 + b$ and the rate becomes $3.5 + 1$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set has 8 points. For the line $y = 2x + 3$, the sum of the residuals of the 8 points is 12. For the line $y = 2.5x + 3$, the sum of the residuals of the same 8 points is $-8$. What is the mean of the $y$-values of the 8 points?",
+   "choices": {
+    "A": "$14.5$",
+    "B": "$6.5$",
+    "C": "$11.5$",
+    "D": "$5$"
+   },
+   "answer": "A",
+   "explanation": "For a line $y = mx + b$, the sum of the residuals is $\\sum y - m\\sum x - 8b$. Subtracting the two given sums: $(\\sum y - 2\\sum x - 24) - (\\sum y - 2.5\\sum x - 24) = 12 - (-8)$, so $0.5\\sum x = 20$ and $\\sum x = 40$. Then $\\sum y - 2(40) - 24 = 12$ gives $\\sum y = 116$, and the mean $y$-value is $\\frac{116}{8} = 14.5$.",
+   "rationales": {
+    "B": "This adds the two residual sums, $12 + (-8) = 4$, instead of subtracting them, giving $\\sum x = 8$ and $\\sum y = 52$.",
+    "C": "This leaves out the intercept, which contributes $3$ to each of the 8 predictions, so $\\sum y$ comes out 24 too small (92 instead of 116).",
+    "D": "This is the mean of the $x$-values, $\\frac{40}{8}$; the question asks for the mean of the $y$-values, which needs one more step."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0251",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A student fit the line $y = 2x + 1$ to five data points with $x$-values 1, 2, 3, 4, and 5. The residuals of the points, in order of increasing $x$, are 2, $-1$, $-2$, $-1$, and 2. The five data points lie exactly on the graph of a quadratic function. According to that quadratic function, what is the value of $y$ when $x = 7$?",
+   "choices": {
+    "A": "$1$",
+    "B": "$29$",
+    "C": "$15$",
+    "D": "$23$"
+   },
+   "answer": "B",
+   "explanation": "Actual value = predicted + residual, so the data points are $(1, 5)$, $(2, 4)$, $(3, 5)$, $(4, 8)$, and $(5, 13)$. The residuals equal $(x - 3)^2 - 2$, so the data fit $y = 2x + 1 + (x - 3)^2 - 2 = x^2 - 4x + 8$ (check: $1 - 4 + 8 = 5$, $25 - 20 + 8 = 13$). At $x = 7$: $49 - 28 + 8 = 29$.",
+   "rationales": {
+    "A": "This subtracts the residuals from the line's predictions, treating a residual as predicted minus actual, which gives $15 - 14 = 1$.",
+    "C": "This is the line's prediction at $x = 7$; the residual pattern shows the data curve away from the line, so the quadratic's value is 14 greater.",
+    "D": "This extends the residuals as if they kept rising by 3 (2, 5, 8) instead of following the quadratic pattern, whose residual at $x = 7$ is 14."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0252",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A chemist measured the concentration $y$, in moles per liter, of a reactant $x$ minutes after a reaction began. The chemist found that the reciprocal of the concentration, $\\frac{1}{y}$, is modeled well by the line $\\frac{1}{y} = 0.04x + 0.1$. According to the model, how many minutes after the reaction began is the concentration one-fourth of the concentration at $x = 5$?",
+   "answer": "27.5",
+   "explanation": "At $x = 5$, $\\frac{1}{y} = 0.2 + 0.1 = 0.3$, so $y = \\frac{10}{3}$. One-fourth of that concentration is $\\frac{5}{6}$, whose reciprocal is $1.2$. Solve $0.04x + 0.1 = 1.2$: $0.04x = 1.1$, so $x = 27.5$ minutes. (Dividing the concentration by 4 multiplies $\\frac{1}{y}$ by 4.)",
+   "accept": [
+    "55/2"
+   ]
+  },
+  {
+   "id": "b-two-variable-data-0253",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The least-squares line of best fit for the four data points $(1, 5)$, $(2, 5)$, $(3, 9)$, and $(4, 9)$ is $y = 1.6x + 3$. A fifth data point, $(10, k)$, is added, and the least-squares line of best fit for all five points is also $y = 1.6x + 3$. A least-squares line always passes through the point whose coordinates are the mean of the $x$-values and the mean of the $y$-values. What is the value of $k$?",
+   "answer": "19",
+   "explanation": "For the five points, the mean $x$-value is $\\frac{1 + 2 + 3 + 4 + 10}{5} = 4$ and the mean $y$-value is $\\frac{28 + k}{5}$. The line $y = 1.6x + 3$ must pass through this mean point, so $\\frac{28 + k}{5} = 1.6(4) + 3 = 9.4$, giving $28 + k = 47$ and $k = 19$. Check: $(10, 19)$ lies on the line, so its residual is 0 and the four original residuals, which sum to 0, are unchanged."
+  },
+  {
+   "id": "b-two-variable-data-0254",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two models predict the same quantity $y$ for $x > 0$: $y = mx + 10$, where $m$ is a constant, and $y = -x^2 + 8x + 1$. For what value of $m$ do the two models give the same predicted value for exactly one positive value of $x$?",
+   "choices": {
+    "A": "$14$",
+    "B": "$5$",
+    "C": "$11$",
+    "D": "$2$"
+   },
+   "answer": "D",
+   "explanation": "Setting the models equal gives $-x^2 + 8x + 1 = mx + 10$, or $x^2 - (8 - m)x + 9 = 0$. The product of the roots is 9, which is positive, so the two roots always have the same sign: there is exactly one positive solution only when there is a double root that is positive. A double root needs discriminant $(8 - m)^2 - 36 = 0$, so $m = 2$ or $m = 14$. The double root is $x = \\frac{8 - m}{2}$: for $m = 2$ it is 3, and for $m = 14$ it is $-3$. So $m = 2$.",
+   "rationales": {
+    "A": "This value gives a double root at $x = -3$, which is not positive, so the models never agree for $x > 0$.",
+    "B": "This drops the 4 from the discriminant, solving $(8 - m)^2 = 9$; with $m = 5$ the discriminant is $9 - 36 < 0$, so the models never agree.",
+    "C": "This drops the 4 from the discriminant and takes the other root of $(8 - m)^2 = 9$, which fails for that reason and also gives no positive solution."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0255",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A survey asked 300 students, each a junior or a senior, to choose either an art elective or a music elective; every student chose exactly one. Of the 300 students, $40\\%$ are seniors. Of the seniors, $60\\%$ chose art. Seniors make up $36\\%$ of the students who chose art. How many juniors chose music?",
+   "answer": "52",
+   "explanation": "There are $0.4(300) = 120$ seniors and 180 juniors. Seniors choosing art: $0.6(120) = 72$. These 72 are $36\\%$ of the art group, so $\\frac{72}{0.36} = 200$ students chose art, and $200 - 72 = 128$ of them are juniors. Juniors choosing music: $180 - 128 = 52$."
+  },
+  {
+   "id": "b-two-variable-data-0256",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A model has the form $y = a(b)^x$, where $a > 0$ and $b > 1$. The average rate of change of $y$ from $x = 0$ to $x = 4$ is 3 times the average rate of change of $y$ from $x = 0$ to $x = 2$. According to the model, by what factor does the predicted value of $y$ multiply every 2 units of $x$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$5$",
+    "C": "$6$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "The two average rates are $\\frac{a(b^4 - 1)}{4}$ and $\\frac{a(b^2 - 1)}{2}$. Setting the first equal to 3 times the second and dividing by $a(b^2 - 1)$, using $b^4 - 1 = (b^2 - 1)(b^2 + 1)$: $\\frac{b^2 + 1}{4} = \\frac{3}{2}$, so $b^2 + 1 = 6$ and $b^2 = 5$. Over every 2 units, $y$ is multiplied by $b^2 = 5$.",
+   "rationales": {
+    "A": "This compares the total changes instead of the average rates, $a(b^4 - 1) = 3a(b^2 - 1)$, forgetting to divide by the interval lengths 4 and 2.",
+    "C": "This stops at $b^2 + 1 = 6$ and reports 6, forgetting to subtract 1 to get $b^2$.",
+    "D": "This assumes the factor equals the ratio of the rates, but the rates compare changes over intervals of different lengths, which leads to $b^2 = 5$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0257",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A utility surveyed 250 urban households and 150 rural households about whether they use a smart thermostat. The percent of urban households that use one is 12 percentage points greater than the percent of rural households that use one, and it is also $30\\%$ greater than the percent of rural households that use one. What percent of all 400 surveyed households use a smart thermostat?",
+   "answer": "47.5",
+   "explanation": "Let $r$ be the rural percent. Then the urban percent is $r + 12$ and also $1.3r$, so $0.3r = 12$, $r = 40$, and the urban percent is 52. Users: $0.52(250) = 130$ urban and $0.40(150) = 60$ rural, for 190 of 400 households, or $47.5\\%$. (The answer is not the simple average of 52 and 40, because the groups differ in size.)",
+   "accept": [
+    "95/2"
+   ]
+  },
+  {
+   "id": "b-two-variable-data-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A game developer modeled the total number of downloads $T$, in thousands, of a new game in the first $n$ weeks after its release with $T = 2n^2 + 10n$. According to the model, what is the first week in which the number of downloads during that week alone is greater than 50 thousand?",
+   "choices": {
+    "A": "Week 4",
+    "B": "Week 11",
+    "C": "Week 10",
+    "D": "Week 21"
+   },
+   "answer": "B",
+   "explanation": "Downloads during week $n$ equal $T(n) - T(n - 1) = 2n^2 + 10n - [2(n - 1)^2 + 10(n - 1)] = 4n + 8$. Solve $4n + 8 > 50$: $n > 10.5$, so the first such week is week 11. Check: $T(10) - T(9) = 300 - 252 = 48$ thousand, but $T(11) - T(10) = 352 - 300 = 52$ thousand.",
+   "rationales": {
+    "A": "This finds when the total number of downloads first exceeds 50 thousand ($T(4) = 72$), not the downloads during a single week.",
+    "C": "This uses $T(n + 1) - T(n) = 4n + 12$, which is the downloads during week $n + 1$, so it is off by one week; week 10 has only 48 thousand.",
+    "D": "This finds when the average weekly downloads $\\frac{T}{n} = 2n + 10$ first exceed 50, not the downloads during one week."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0259",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A physicist recorded the activity $y$, in counts per second, of a radioactive sample $x$ hours after a measurement series began. The table shows three of the measurements, where $p$ and $q$ are constants.\n\n| $x$ | 1 | 2 | 3 |\n| $y$ | 48 | $p$ | $q$ |\n\nThe activity at $x = 2$ is 9 counts per second greater than the activity at $x = 3$. The data fit the model $y = a(b)^x$ exactly, where $a$ and $b$ are constants and $0.5 < b < 1$. What is the value of $a$?",
+   "choices": {
+    "A": "$36$",
+    "B": "$57$",
+    "C": "$64$",
+    "D": "$192$"
+   },
+   "answer": "C",
+   "explanation": "Because the data are exactly exponential, $\\frac{p}{48} = \\frac{q}{p}$, so $p^2 = 48q$. The condition gives $q = p - 9$, so $p^2 = 48p - 432$, or $p^2 - 48p + 432 = 0$, which factors as $(p - 36)(p - 12) = 0$. If $p = 12$, then $b = \\frac{12}{48} = 0.25$, which is not between 0.5 and 1. So $p = 36$, $q = 27$, and $b = \\frac{36}{48} = 0.75$. Then $a = \\frac{y(1)}{b} = \\frac{48}{0.75} = 64$. (Check: $64(0.75)^2 = 36$ and $64(0.75)^3 = 27$, and $36 - 27 = 9$.)",
+   "rationales": {
+    "A": "This is $p$, the activity at $x = 2$, not the value of $a$, which is the predicted activity at $x = 0$, one step before $x = 1$.",
+    "B": "This treats the decrease of 9 as a constant decrease per hour, as in a linear model, so $a = 48 + 9$; an exponential model changes by a constant factor instead.",
+    "D": "This comes from the other root, $p = 12$, which gives $b = 0.25$ and $a = 48 \\div 0.25 = 192$; that value of $b$ violates the condition $0.5 < b < 1$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0260",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A student fit the model $y = mx + 3$, where $m$ is a constant, to the three data points $(2, 8)$, $(4, 12)$, and $(6, 19)$. For each of the three data points, the absolute value of the residual is at most 1. What is the value of $m$?",
+   "answer": "2.5",
+   "explanation": "The residual of a point is its actual $y$-value minus the predicted value $mx + 3$. The residuals are $8 - (2m + 3) = 5 - 2m$, $12 - (4m + 3) = 9 - 4m$, and $19 - (6m + 3) = 16 - 6m$. The condition $|5 - 2m| \\le 1$ gives $2 \\le m \\le 3$; $|9 - 4m| \\le 1$ gives $2 \\le m \\le 2.5$; and $|16 - 6m| \\le 1$ gives $2.5 \\le m \\le \\frac{17}{6}$. The only value in all three intervals is $m = 2.5$. (Check: the residuals are then 0, $-1$, and 1.)",
+   "accept": [
+    "5/2"
+   ]
+  },
+  {
+   "id": "b-two-variable-data-0261",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A biologist measured the area $y$, in square millimeters, of a bacterial colony $x$ hours after an experiment began. The table shows four measurements.\n\n| $x$ | 1 | 3 | 4 | 6 |\n| $y$ | 32 | 72 | 96 | 243 |\n\nExactly one of the four $y$-values was recorded incorrectly. The other three $y$-values fit the model $y = a(b)^x$ exactly, where $a$ and $b$ are positive constants. According to the model, what is the correct $y$-value for the measurement that was recorded incorrectly?",
+   "answer": "108",
+   "explanation": "Test which three values can be exactly exponential. Without $x = 1$: from $x = 3$ to $x = 4$ the factor is $\\frac{96}{72} = \\frac{4}{3}$, so from $x = 4$ to $x = 6$ it would be $\\frac{16}{9}$, but $\\frac{243}{96} \\ne \\frac{16}{9}$. Without $x = 6$: $b^2 = \\frac{72}{32} = 2.25$ gives $b = 1.5$, but $\\frac{96}{72} \\ne 1.5$. Without $x = 3$: $b^3 = \\frac{96}{32} = 3$ and $b^2 = \\frac{243}{96}$, which are not consistent. Without $x = 4$: $b^2 = \\frac{72}{32} = 2.25$, so $b = 1.5$, and $b^3 = \\frac{243}{72} = 3.375 = 1.5^3$, which is consistent. So the value at $x = 4$ is the incorrect one, and the model gives $72(1.5) = 108$."
+  },
+  {
+   "id": "b-two-variable-data-0262",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A linear model predicts the number of subscribers, in thousands, to a streaming service $x$ months after it launched. According to the model, there are 90 thousand subscribers 10 months after launch, and each month the predicted number of subscribers increases by an amount equal to $5\\%$ of the predicted number at launch. For what value of $x$ is the predicted increase from month $x$ to month $x + 1$ equal to $2.5\\%$ of the predicted number of subscribers at month $x$?",
+   "choices": {
+    "A": "$10$",
+    "B": "$19$",
+    "C": "$20$",
+    "D": "$30$"
+   },
+   "answer": "C",
+   "explanation": "Let the model be $y = mx + b$, where $b$ is the predicted number at launch. The monthly increase is $m = 0.05b$, and $b + 10m = 90$, so $b + 0.5b = 90$, giving $b = 60$ and $m = 3$. The increase from month $x$ to month $x + 1$ is always 3, so we need $3 = 0.025(60 + 3x)$. Then $60 + 3x = 120$, so $x = 20$. The constant increase is a shrinking percent of a growing total, so it falls from $5\\%$ at launch to $2.5\\%$ when the predicted number has doubled to 120.",
+   "rationales": {
+    "A": "This guesses that halving the percent takes as long as the 10 months given in the prompt; the percent halves only when the predicted total doubles from 60 to 120.",
+    "B": "This sets 3 equal to $2.5\\%$ of the predicted number at month $x + 1$, the end of the month, instead of at month $x$ as the question states.",
+    "D": "This takes the monthly increase as $5\\%$ of the 10-month value, 90, giving $m = 4.5$ and $b = 45$; the increase is $5\\%$ of the value at launch."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0263",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A botanist recorded whether plants of two varieties flowered during a season. The table shows the results, where $x$ is a positive integer.\n\n| Variety | Flowered | Did not flower |\n| Variety 1 | $x$ | 60 |\n| Variety 2 | 40 | 100 |\n\nThe proportion of variety 1 plants that flowered minus the proportion of variety 2 plants that flowered is equal to the proportion of flowering plants that are variety 1 minus the proportion of non-flowering plants that are variety 1. Both of these differences are positive. What is the value of $x$?",
+   "choices": {
+    "A": "$100$",
+    "B": "$24$",
+    "C": "$80$",
+    "D": "$150$"
+   },
+   "answer": "A",
+   "explanation": "The first difference is $\\frac{x}{x + 60} - \\frac{40}{140}$ and the second is $\\frac{x}{x + 40} - \\frac{60}{160}$. Over a common denominator, each has numerator $100x - 2{,}400$: the first equals $\\frac{100x - 2{,}400}{140(x + 60)}$ and the second equals $\\frac{100x - 2{,}400}{160(x + 40)}$. Since the differences are positive, $100x - 2{,}400 \\ne 0$, so the denominators must be equal: $140(x + 60) = 160(x + 40)$, which gives $140x + 8{,}400 = 160x + 6{,}400$ and $x = 100$. (Check: $\\frac{100}{160} - \\frac{40}{140} = \\frac{19}{56}$ and $\\frac{100}{140} - \\frac{60}{160} = \\frac{19}{56}$.)",
+   "rationales": {
+    "B": "This makes both differences equal to 0, meaning flowering is not associated with variety; the differences are then equal but not positive, which the prompt requires.",
+    "C": "This makes the two varieties the same size (140 plants each), assuming the differences match when the row totals match; equality actually requires the product of the row totals to equal the product of the column totals.",
+    "D": "This sets the proportion of variety 1 plants that flowered equal to the proportion of variety 2 plants that did not flower, $\\frac{100}{140}$, which is not the stated condition."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0264",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An agronomist modeled the yield $y$ of a crop, in bushels, from a field given $x$ tons of fertilizer with the equation $y = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants and $a < 0$. According to the model, the predicted yield with 4 tons of fertilizer is exactly the average of the predicted yields with 2 tons and with 8 tons. According to the model, how many tons of fertilizer give the maximum predicted yield?",
+   "choices": {
+    "A": "$5$",
+    "B": "$9$",
+    "C": "$6$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "The condition is $16a + 4b + c = \\frac{(4a + 2b + c) + (64a + 8b + c)}{2} = 34a + 5b + c$. Subtracting $c$ and rearranging gives $-18a = b$. Because $a < 0$, the maximum is at $x = -\\frac{b}{2a} = -\\frac{-18a}{2a} = 9$. (Check with $a = -1$, $b = 18$, $c = 0$: the predictions at 2, 4, and 8 tons are 32, 56, and 80, and $\\frac{32 + 80}{2} = 56$.)",
+   "rationales": {
+    "A": "This is the midpoint of 2 and 8, which would be the vertex only if the predictions at 2 and 8 tons were equal; the condition is about their average instead.",
+    "C": "This assumes the predicted yields at 4 and 8 tons are equal and puts the vertex halfway between them, but nothing in the condition makes those two predictions equal.",
+    "D": "This assumes the predicted yields at 2 and 4 tons are equal and puts the vertex halfway between them, but nothing in the condition makes those two predictions equal."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0265",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two analysts modeled the same data set. One used the line $y = 2x + 10$ and the other used the line $y = 3x - 4$. Every data point lies within 3 units vertically of both lines; that is, the absolute value of each point's residual is at most 3 for each model. What is the greatest possible $x$-value of a data point in the set?",
+   "choices": {
+    "A": "$8$",
+    "B": "$14$",
+    "C": "$17$",
+    "D": "$20$"
+   },
+   "answer": "D",
+   "explanation": "A point $(x, y)$ satisfies both conditions only if some $y$ is within 3 of both $2x + 10$ and $3x - 4$, which happens exactly when the two predictions differ by at most $3 + 3 = 6$: $|(3x - 4) - (2x + 10)| \\le 6$, or $|x - 14| \\le 6$. So $8 \\le x \\le 20$, and the greatest possible $x$-value is 20. At $x = 20$ the predictions are 50 and 56, and $y = 53$ is within 3 of both.",
+   "rationales": {
+    "A": "This is the least possible $x$-value, the other endpoint of $8 \\le x \\le 20$; the question asks for the greatest possible value.",
+    "B": "This is where the two lines cross and their predictions are equal; points can lie farther along because each line allows a band of 3 units.",
+    "C": "This requires the two predictions to differ by at most 3, using one band only; a point can be 3 above one line and 3 below the other, so the gap can be 6."
+   }
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "questions": [
+  {
+   "id": "b-sample-statistics-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "An astronomy survey classified galaxies in two regions of the sky. Region 1 contains 12,000 cataloged galaxies, and Region 2 contains 20,000 cataloged galaxies. From a random sample of galaxies in Region 1, the survey estimated that 40% of the galaxies in Region 1 are spiral galaxies, with a margin of error of 5 percentage points. From a separate random sample of galaxies in Region 2, it estimated that 38% of the galaxies in Region 2 are spiral galaxies, with a margin of error of 4 percentage points. Which of the following statements is best supported by these estimates?",
+   "choices": {
+    "A": "It is plausible that Region 1 has a greater percent of spiral galaxies than Region 2, and implausible that it has a smaller percent, because 40% exceeds 38%.",
+    "B": "It is plausible that either region contains more spiral galaxies than the other, because the intervals of plausible percents overlap.",
+    "C": "It is plausible that the two regions have equal percents of spiral galaxies, and implausible that they differ, because the intervals overlap.",
+    "D": "It is plausible that Region 2 contains more spiral galaxies than Region 1, and implausible that it contains fewer."
+   },
+   "answer": "D",
+   "explanation": "Convert each interval of plausible percents to an interval of plausible counts. Region 1: 35% to 45% of 12,000 is $4{,}200$ to $5{,}400$ spiral galaxies. Region 2: 34% to 42% of 20,000 is $6{,}800$ to $8{,}400$ spiral galaxies. Every plausible count for Region 2 exceeds every plausible count for Region 1, so it is plausible that Region 2 has more spiral galaxies and implausible that it has fewer, even though the percent intervals overlap.",
+   "rationales": {
+    "A": "The percent intervals 35% to 45% and 34% to 42% overlap, so a smaller percent for Region 1 is also plausible; 40% versus 38% is not convincing.",
+    "B": "Overlap of the percent intervals does not settle the question about counts; converting gives 4,200 to 5,400 versus 6,800 to 8,400, which do not overlap.",
+    "C": "Overlapping intervals make equal percents plausible but do not make different percents implausible; overlap is never proof of equality."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Marine biologists measured the shell lengths of a random sample of 60 juvenile green sea turtles in a lagoon. The 60 shell lengths added to 2,916 centimeters, and the margin of error for the mean shell length of all juvenile green sea turtles in the lagoon was 1.2 centimeters. A survey of the same lagoon 15 years earlier had found a mean shell length of 491 millimeters. Which of the following statements is best supported? (1 centimeter = 10 millimeters)",
+   "choices": {
+    "A": "It is plausible that the current mean shell length is the same as the mean found in the earlier survey.",
+    "B": "It is plausible that the current mean shell length is more than 1 centimeter greater than the earlier survey's mean.",
+    "C": "It is plausible that the current mean shell length is more than 2 centimeters less than the earlier survey's mean.",
+    "D": "It is implausible that the current mean shell length equals the earlier survey's mean, because 48.6 is less than 49.1."
+   },
+   "answer": "A",
+   "explanation": "The sample mean is $\\frac{2{,}916}{60}=48.6$ cm, so plausible values for the current mean are $48.6\\pm1.2$, or 47.4 to 49.8 cm. The earlier mean, 491 mm, is 49.1 cm, which lies inside this interval, so it is plausible that the mean has not changed. A mean more than 1 cm above 49.1 (over 50.1) or more than 2 cm below it (under 47.1) lies outside the interval.",
+   "rationales": {
+    "B": "A mean more than 1 cm above 49.1 cm would exceed 50.1 cm, which is beyond the greatest plausible value, 49.8 cm.",
+    "C": "A mean more than 2 cm below 49.1 cm would be under 47.1 cm, which is below the least plausible value, 47.4 cm.",
+    "D": "This compares only the sample mean with 49.1 cm and ignores the margin of error; 49.1 cm lies inside the interval 47.4 to 49.8 cm."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A software quality team ran a full test suite on a random sample of 200 of the nightly builds of a program and recorded whether each build failed at least one test. The margin of error for the estimated percent of all nightly builds that fail at least one test was 6 percentage points. The team will test additional randomly selected builds and combine them with the original 200 to reduce the margin of error to 3 percentage points. Assume the margin of error is inversely proportional to the square root of the sample size. How many additional builds must the team test?",
+   "answer": "600",
+   "explanation": "Since the margin of error is proportional to $\\frac{1}{\\sqrt{n}}$, cutting it in half requires $\\sqrt{n}$ to double, so $n$ must be multiplied by $2^2=4$. The combined sample must contain $4\\times200=800$ builds. The team already tested 200, so it must test $800-200=600$ additional builds. (Doubling the sample to 400 would only divide the margin of error by $\\sqrt{2}$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "An observatory's catalog lists 46,000 asteroids. Astronomers randomly selected some of the asteroids in the catalog and checked whether each has a measured rotation period. Based on the sample, the plausible values for the percent of all cataloged asteroids that have a measured rotation period are from 23% to 31%. The astronomers want to report the number of cataloged asteroids that do NOT have a measured rotation period as an estimate plus or minus a margin of error, both in asteroids. Which of the following gives this estimate and margin of error?",
+   "choices": {
+    "A": "$12{,}420$ asteroids, with a margin of error of $1{,}840$ asteroids",
+    "B": "$33{,}580$ asteroids, with a margin of error of $1{,}840$ asteroids",
+    "C": "$33{,}580$ asteroids, with a margin of error of $3{,}680$ asteroids",
+    "D": "$35{,}420$ asteroids, with a margin of error of $1{,}840$ asteroids"
+   },
+   "answer": "B",
+   "explanation": "If 23% to 31% have a measured period, then $100-31=69\\%$ to $100-23=77\\%$ do not. The estimate is the midpoint, 73%, and the margin of error is half the width, 4 percentage points. In asteroids: $0.73\\times46{,}000=33{,}580$ and $0.04\\times46{,}000=1{,}840$. Check: $33{,}580\\pm1{,}840$ gives $31{,}740$ to $35{,}420$, which is 69% to 77% of 46,000.",
+   "rationales": {
+    "A": "This is the estimate for asteroids that do have a measured rotation period (27% of 46,000), not for those that do not.",
+    "C": "This uses the full width of the interval, 8 percentage points, as the margin of error instead of half of it.",
+    "D": "This uses $100-23=77\\%$, an endpoint of the complementary interval, as the estimate instead of its midpoint, 73%."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Based on a random sample of trees, a forester reported that between 1,890 and 2,610 of the 9,000 trees in a state forest are plausibly infested with a leaf-mining insect. Later, a complete tree census showed that the forest actually contains 12,000 trees, not 9,000. The sample was still a valid random sample of the forest's trees, so the interval of plausible percents is unchanged. Using the corrected number of trees, what is the greatest plausible number of infested trees in the forest?",
+   "answer": "3480",
+   "explanation": "First convert the reported counts back to percents: $\\frac{1{,}890}{9{,}000}=0.21$ and $\\frac{2{,}610}{9{,}000}=0.29$, so the plausible percents are 21% to 29% (an estimate of 25% with a margin of error of 4 percentage points). Applying the upper percent to the corrected total gives $0.29\\times12{,}000=3{,}480$ trees. Simply keeping 2,610 would ignore the larger forest.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "In March, a natural history museum had 31,000 visitors, 7,500 of whom entered on a Saturday. The museum randomly selected 300 of the visitors who entered on a Saturday in March and asked how many hours each planned to stay. The mean for the selected visitors was 2.6 hours, with a margin of error of 0.3 hour. Which of the following statements is best supported by these results?",
+   "choices": {
+    "A": "The total number of hours that all 31,000 visitors to the museum in March planned to stay is plausibly between 71,300 and 89,900.",
+    "B": "Each visitor who entered the museum on a Saturday in March planned to stay between 2.3 and 2.9 hours.",
+    "C": "The total number of hours that the Saturday visitors in March planned to stay is plausibly between 17,250 and 21,750.",
+    "D": "Visitors who entered on a Saturday in March planned longer stays than visitors who entered on weekdays in March."
+   },
+   "answer": "C",
+   "explanation": "The sample was drawn only from Saturday visitors in March, so the results apply to the 7,500 people in that group. The plausible mean is $2.6\\pm0.3$, or 2.3 to 2.9 hours, so the plausible total is $2.3\\times7{,}500=17{,}250$ to $2.9\\times7{,}500=21{,}750$ hours.",
+   "rationales": {
+    "A": "This scales the result to all 31,000 March visitors, but weekday visitors were never sampled and may plan different stays.",
+    "B": "The interval 2.3 to 2.9 hours describes the mean, not every individual visitor, whose planned stays can vary far more.",
+    "D": "No weekday visitors were sampled, so the data cannot support any comparison between Saturday and weekday visitors."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A coral reef has three zones. A complete census last year found that the lagoon zone covers 1,000 square meters with an average of 1.2 coral colonies per square meter, the crest zone covers 3,000 square meters with an average of 1.5 colonies per square meter, and the slope zone covers 2,000 square meters with an average of 0.9 colony per square meter. A monitoring team will select a stratified random sample of 180 colonies in which each zone's share of the sample equals that zone's share of all the reef's colonies. How many colonies should the team select from the crest zone?",
+   "choices": {
+    "A": "60",
+    "B": "75",
+    "C": "90",
+    "D": "108"
+   },
+   "answer": "D",
+   "explanation": "The number of colonies in each zone is its area times its density: lagoon $1{,}000\\times1.2=1{,}200$, crest $3{,}000\\times1.5=4{,}500$, and slope $2{,}000\\times0.9=1{,}800$, for $7{,}500$ colonies in all. The crest zone holds $\\frac{4{,}500}{7{,}500}=60\\%$ of the colonies, so it should supply $0.60\\times180=108$ of the sampled colonies.",
+   "rationales": {
+    "A": "This splits the sample equally among the three zones, but the goal is to match each zone's share of the colonies, and the zones differ in size.",
+    "B": "This allocates by the crest zone's share of the densities ($\\frac{1.5}{3.6}$), ignoring that the zones cover different areas.",
+    "C": "This allocates by the crest zone's share of the reef's area ($\\frac{3{,}000}{6{,}000}$), ignoring that colony density differs among the zones."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A publisher sold 90,000 copies of a new novel: 60,000 hardcover copies and 30,000 paperback copies. A postage-paid reply card asking the reader to rate the novel was placed in every hardcover copy, but no cards were placed in paperback copies. Of the cards, 1,200 were returned, and 81% of them rated the novel 4 or 5 stars. The publisher then claimed that about 81% of all purchasers rated the novel 4 or 5 stars. This claim has two separate problems: some purchasers had no chance to be included, and some purchasers who could have been included chose not to respond. How many purchasers are affected by each problem?",
+   "choices": {
+    "A": "No chance to be included: 58,800; chose not to respond: 30,000",
+    "B": "No chance to be included: 30,000; chose not to respond: 58,800",
+    "C": "No chance to be included: 30,000; chose not to respond: 88,800",
+    "D": "No chance to be included: 0; chose not to respond: 88,800"
+   },
+   "answer": "B",
+   "explanation": "The 30,000 paperback purchasers never received a card, so they had no chance to be included; that is a coverage problem, not a choice they made. The 60,000 hardcover purchasers all received a card, and $60{,}000-1{,}200=58{,}800$ of them chose not to return it, which is the voluntary-response problem. Both problems mean the 1,200 respondents may not represent all 90,000 purchasers.",
+   "rationales": {
+    "A": "This swaps the two problems: the paperback buyers were never offered a card, while the 58,800 hardcover buyers were offered one and declined.",
+    "C": "This counts the paperback buyers twice: 88,800 includes the 30,000 who never received a card, and they could not choose to respond.",
+    "D": "This treats every purchaser who did not respond as a nonrespondent, missing that paperback buyers were never given a card at all."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A ferry makes 8 crossings every day, and the first crossing of each day, at 5:30 a.m., typically carries the fewest passengers. To estimate the mean number of passengers per crossing last month, an analyst listed all 240 of last month's crossings in order by day and time, chose a random starting number from 1 to 8, and then selected every 8th crossing on the list. The starting number chosen was 1. How is the estimate from these 30 crossings most likely to compare with the true mean, and why?",
+   "choices": {
+    "A": "It is likely to be too low, because each of the selected crossings is a 5:30 a.m. crossing.",
+    "B": "It is likely to be accurate, because a systematic sample with a random start is as good as a simple random sample.",
+    "C": "It is likely to be too low, because a sample of 30 crossings is too small to represent all 240 crossings.",
+    "D": "It is likely to be too high, because the selected crossings are spread evenly over all the days of the month."
+   },
+   "answer": "A",
+   "explanation": "Each day contributes exactly 8 consecutive crossings to the list, so selecting every 8th crossing starting with crossing 1 picks crossing 1, 9, 17, …, which is always the first crossing of a day. All 30 selected crossings are 5:30 a.m. crossings, the least crowded ones, so the sample mean likely understates the mean for all crossings.",
+   "rationales": {
+    "B": "A random start does not help when the sampling interval matches the 8-crossing daily cycle; every selected crossing falls at the same time of day.",
+    "C": "The direction is right but the reason is wrong: the bias comes from which crossings were chosen, and a larger sample with the same pattern would still be biased.",
+    "D": "Spreading the sample across days does not offset the bias, because every selected crossing is the day's least crowded one."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Food scientists recruited 80 volunteers from the students at a culinary school. The scientists randomly assigned 40 of the volunteers to taste a bread made with 30% less sodium and the other 40 to taste the standard bread, and each volunteer rated the bread's flavor. The mean rating for the reduced-sodium bread was significantly lower than the mean rating for the standard bread. Which of the following conclusions is best supported?",
+   "choices": {
+    "A": "Reducing the sodium causes lower flavor ratings for consumers in general, because the two breads were randomly assigned to the volunteers who tasted them.",
+    "B": "Reducing the sodium causes lower flavor ratings among people similar to the volunteers, but the result cannot be extended to consumers in general.",
+    "C": "No cause-and-effect conclusion can be drawn, because the volunteers were not a random sample from any larger population.",
+    "D": "Among all consumers, reduced-sodium bread is associated with lower flavor ratings, but a cause cannot be determined."
+   },
+   "answer": "B",
+   "explanation": "Random assignment of the two breads makes the groups comparable, so the difference in ratings can be attributed to the sodium reduction. However, the participants were volunteers from one culinary school, not a random sample of consumers, so the causal conclusion applies only to people like these volunteers.",
+   "rationales": {
+    "A": "Random assignment justifies the causal claim, but generalizing to all consumers requires random selection, which this study did not use.",
+    "C": "Random selection governs generalization, not causation; random assignment alone supports a causal conclusion for the participants.",
+    "D": "This gets both parts backward: the design supports causation, but it does not support any claim about all consumers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "An observatory randomly selected 200 nights from its records of the past 10 years and found that 28% of the selected nights were too cloudy for observing. The margin of error for the percent of all nights in the past 10 years that were too cloudy is 4 percentage points. Which of the following is a plausible value for the ratio of the number of nights in the past 10 years that were NOT too cloudy for observing to the number that were too cloudy?",
+   "choices": {
+    "A": "0.4",
+    "B": "2.0",
+    "C": "2.5",
+    "D": "3.5"
+   },
+   "answer": "C",
+   "explanation": "The plausible percents of cloudy nights are $28\\pm4$, or 24% to 32%, so the plausible percents of clear nights are 68% to 76%. The ratio of clear to cloudy nights is least when 32% are cloudy, $\\frac{68}{32}=2.125$, and greatest when 24% are cloudy, $\\frac{76}{24}\\approx3.17$. Of the choices, only 2.5 is between 2.125 and 3.17.",
+   "rationales": {
+    "A": "This is close to the ratio of cloudy nights to clear nights ($\\frac{28}{72}\\approx0.39$), which inverts the ratio asked for.",
+    "B": "A ratio of 2.0 would require about 33.3% of nights to be cloudy, which is above the greatest plausible percent, 32%.",
+    "D": "A ratio of 3.5 would require only about 22% of nights to be cloudy, which is below the least plausible percent, 24%."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Two studies examined a summer reading program for fourth graders in a school district. In Study 1, researchers randomly selected 200 of the district's 4,000 fourth graders and recorded whether each student's family had chosen to enroll the student in the program; enrolled students had higher fall reading scores. In Study 2, researchers took 200 fourth graders whose parents volunteered them for a study and randomly assigned half to the program; students assigned to the program had higher fall reading scores. Which statement correctly describes the conclusions supported by the two studies?",
+   "choices": {
+    "A": "Study 1 shows that the program causes higher scores for the district's fourth graders; Study 2 shows only an association, limited to the volunteers.",
+    "B": "Both studies show that the program causes higher scores for all of the district's fourth graders, because each of the two studies used some form of randomization.",
+    "C": "Study 1 supports an association for the district's fourth graders but not causation; Study 2 supports causation, but only for students like the volunteers.",
+    "D": "Neither study supports any conclusion beyond its own 200 students, because neither used both random selection and random assignment."
+   },
+   "answer": "C",
+   "explanation": "Study 1 used random selection but not random assignment: its association extends to all 4,000 fourth graders, but families who enroll children may differ in other ways, so no causal claim is justified. Study 2 used random assignment but volunteers: it supports a causal claim, limited to students similar to the volunteers.",
+   "rationales": {
+    "A": "This swaps the roles of the two kinds of randomization: random selection supports generalization, and random assignment supports causation.",
+    "B": "A causal claim about the whole district would require both random selection from the district and random assignment in the same study.",
+    "D": "Each study supports one kind of conclusion: Study 1 generalizes its association, and Study 2 supports causation for similar students."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Wildlife cameras in a nature reserve recorded 24,000 images last year. In a random sample of 400 of the images, 140 showed at least one animal. Then, from a separate random sample of 200 of the images that showed at least one animal, 48 showed a red fox. Based on these samples, what is the best estimate of the number of the 24,000 images that show a red fox?",
+   "answer": "2016",
+   "explanation": "The first sample estimates that $\\frac{140}{400}=35\\%$ of the images show an animal, or $0.35\\times24{,}000=8{,}400$ images. The second sample estimates that $\\frac{48}{200}=24\\%$ of those images show a red fox. So the estimate is $0.24\\times8{,}400=2{,}016$ images. Applying 24% to all 24,000 images (5,760) would wrongly treat images with no animal as part of the second sample's population.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A library system has three branches. The Central branch has 18,000 cardholders, the Riverside branch has 9,000, and the Hillcrest branch has 3,000; no one holds cards at more than one branch. The system surveyed a random sample of 200 Central cardholders, 100 Riverside cardholders, and 100 Hillcrest cardholders. The percents who use the library's digital services were 20% at Central, 40% at Riverside, and 70% at Hillcrest. Based on these samples, what is the best estimate of the percent of all the system's cardholders who use its digital services?",
+   "choices": {
+    "A": "31%",
+    "B": "37.5%",
+    "C": "43.3%",
+    "D": "56%"
+   },
+   "answer": "A",
+   "explanation": "Each branch's percent must be weighted by that branch's number of cardholders, not by its sample size. Estimated users: $0.20\\times18{,}000=3{,}600$, $0.40\\times9{,}000=3{,}600$, and $0.70\\times3{,}000=2{,}100$, for a total of $9{,}300$ of the $30{,}000$ cardholders. That is $\\frac{9{,}300}{30{,}000}=31\\%$.",
+   "rationales": {
+    "B": "This pools the 400 survey responses ($\\frac{40+40+70}{400}$), which weights each branch by its sample size rather than by its number of cardholders.",
+    "C": "This is the unweighted average of 20%, 40%, and 70%, which treats the three branches as if they had equal numbers of cardholders.",
+    "D": "This mismatches the weights, pairing the largest branch with the 70% rate and the smallest with the 20% rate."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Last year, a public aquarium had 15,000 visitors, each of whom was either an adult or a child. From a random sample of adult visitors, the aquarium estimated that 40% of its adult visitors bought a souvenir guidebook. From a separate random sample of child visitors, it estimated that 15% of its child visitors bought a souvenir guidebook. Combining these estimates, weighted by the number of visitors in each group, the aquarium estimated that 25% of all 15,000 visitors bought a souvenir guidebook. Based on these estimates, how many of last year's visitors were adults?",
+   "answer": "6000",
+   "explanation": "Let $a$ be the number of adult visitors, so $15{,}000-a$ were children. The weighted estimate gives $0.40a+0.15(15{,}000-a)=0.25(15{,}000)$, or $0.40a+2{,}250-0.15a=3{,}750$. Then $0.25a=1{,}500$, so $a=6{,}000$ adults. (An equal-weight average of 40% and 15% would be 27.5%, not 25%, which shows the groups are not equal in size.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Divers counted the sea urchins in a random sample of square quadrats, each with an area of 4 square meters, on a reef flat with an area of 2.4 hectares. Based on the sample mean and its margin of error, they reported that the reef flat plausibly has between 54,000 and 78,000 sea urchins. What was the sample mean number of sea urchins per quadrat? (1 hectare = 10,000 square meters)",
+   "answer": "11",
+   "explanation": "The estimate is the midpoint of the interval, $\\frac{54{,}000+78{,}000}{2}=66{,}000$ urchins. The reef flat's area is $2.4\\times10{,}000=24{,}000$ square meters, so the mean is $\\frac{66{,}000}{24{,}000}=2.75$ urchins per square meter. Each quadrat covers 4 square meters, so the sample mean was $2.75\\times4=11$ urchins per quadrat.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A bakery baked 12,000 loaves of bread, each weighing 800 grams. A food scientist randomly selected 50 of the loaves and measured their sodium content. The mean for the sample was 340 milligrams of sodium per 100 grams of bread, with a margin of error of 15 milligrams per 100 grams. Based on these results, what is the greatest plausible total amount of sodium, in kilograms, in all 12,000 loaves? (1 kilogram = 1,000 grams, and 1 gram = 1,000 milligrams)",
+   "choices": {
+    "A": "4.26",
+    "B": "32.64",
+    "C": "34.08",
+    "D": "34,080"
+   },
+   "answer": "C",
+   "explanation": "The greatest plausible mean is $340+15=355$ mg per 100 g. Each 800-gram loaf contains 8 portions of 100 g, so it has $8\\times355=2{,}840$ mg. For 12,000 loaves, that is $2{,}840\\times12{,}000=34{,}080{,}000$ mg. Dividing by $1{,}000$ gives $34{,}080$ g, and dividing by $1{,}000$ again gives $34.08$ kg.",
+   "rationales": {
+    "A": "This treats 355 mg as the sodium in a whole loaf, forgetting that each 800-gram loaf contains eight 100-gram portions.",
+    "B": "This uses the sample mean of 340 mg per 100 g, which gives the point estimate rather than the greatest plausible total.",
+    "D": "This converts milligrams to grams but stops there; 34,080 is the total in grams, not kilograms."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A fish hatchery raises 1,000 trout in 40 tanks, with exactly 25 trout in each tank. To check the trout for a parasite, a biologist used a random number generator to select 4 of the 40 tanks and then examined all 25 trout in each selected tank, for a total of 100 trout. Which of the following statements about this sample is accurate?",
+   "choices": {
+    "A": "It is a simple random sample of 100 trout, because each trout had the same chance, 1 in 10, of being examined.",
+    "B": "It is not a simple random sample of 100 trout, because trout in larger tanks were more likely to be examined than others.",
+    "C": "It is not a simple random sample of 100 trout, because some groups of 100 trout, such as 10 trout from each of 10 tanks, could never be selected.",
+    "D": "It is a simple random sample of 100 trout, because the tanks were chosen with a random number generator rather than by the biologist."
+   },
+   "answer": "C",
+   "explanation": "Each trout's tank had a $\\frac{4}{40}=\\frac{1}{10}$ chance of being chosen, so every trout had the same chance of being examined. However, a simple random sample requires every possible group of 100 trout to be equally likely, and this method can only produce groups made of 4 whole tanks; a group with trout from 10 different tanks is impossible. So it is a cluster sample, not a simple random sample.",
+   "rationales": {
+    "A": "Equal chances for each trout are necessary but not sufficient; in a simple random sample every set of 100 trout must be equally likely, which fails here.",
+    "B": "All 40 tanks hold exactly 25 trout, so no trout was more likely to be examined than another; this reason is false.",
+    "D": "Choosing the tanks at random makes this a random cluster sample, but it still cannot produce most groups of 100 trout."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "To estimate the number of green crabs in a salt marsh, biologists caught 120 crabs, marked each one, and released them. A week later, they caught 80 crabs from the marsh, 15 of which were marked. Assume the marked crabs mixed evenly with the others and no crabs entered or left the marsh. Based on these results, what is the best estimate of the number of unmarked crabs in the marsh?",
+   "choices": {
+    "A": "65",
+    "B": "520",
+    "C": "640",
+    "D": "760"
+   },
+   "answer": "B",
+   "explanation": "The proportion of marked crabs in the second catch, $\\frac{15}{80}$, estimates the proportion in the whole marsh: $\\frac{15}{80}=\\frac{120}{N}$, so $N=\\frac{120\\times80}{15}=640$ crabs in total. The 120 marked crabs are part of that total, so the estimated number of unmarked crabs is $640-120=520$.",
+   "rationales": {
+    "A": "This is the number of unmarked crabs in the second catch of 80, not an estimate for the whole marsh.",
+    "C": "This is the estimate of all crabs in the marsh, which still includes the 120 marked crabs.",
+    "D": "This adds the 120 marked crabs to the total estimate, as if they were not already counted in it."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A library mailed a survey to a random sample of 500 cardholders. Some cardholders did not return the survey. Of the surveys returned, 18 left the question about extended hours blank, and these were excluded. The library reported that 72% of the remaining returned surveys favored extended hours and that 324 cardholders in the sample favored extended hours. How many of the 500 cardholders did not return the survey?",
+   "answer": "32",
+   "explanation": "The 324 cardholders who favored extended hours are 72% of the surveys that answered the question, so $\\frac{324}{0.72}=450$ surveys answered it. Adding the 18 returned surveys that left it blank gives $450+18=468$ returned surveys. So $500-468=32$ cardholders did not return the survey.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A growers' association surveyed a random sample of 600 of its member orchards about whether they use hail netting. The owners of 240 of the sampled orchards did not respond, and the association reported that 65% of the orchards whose owners responded use hail netting. Without making any assumption about the nonrespondents, which of the following gives all possible values for the percent of the 600 sampled orchards that use hail netting?",
+   "choices": {
+    "A": "Exactly 65%",
+    "B": "From 39% to 100%",
+    "C": "From 39% to 65%",
+    "D": "From 39% to 79%"
+   },
+   "answer": "D",
+   "explanation": "There were $600-240=360$ respondents, and $0.65\\times360=234$ of them use netting. If none of the 240 nonrespondents use netting, the percent is $\\frac{234}{600}=39\\%$. If all of them do, it is $\\frac{234+240}{600}=\\frac{474}{600}=79\\%$. Any value from 39% to 79% is possible.",
+   "rationales": {
+    "A": "This assumes the nonrespondents use netting at exactly the same rate as respondents, which is the assumption the question rules out.",
+    "B": "This ignores the respondents who said they do not use netting, $360-234=126$ orchards, so 100% is impossible.",
+    "C": "This assumes the nonrespondents can only lower the percent; if many of them use netting, the percent of the 600 can exceed 65%."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A forest is divided into three zones: Zone 1 has 4,000 trees, Zone 2 has 2,500 trees, and Zone 3 has 1,500 trees. Using a separate random sample from each zone, a forester estimated that 15% of the trees in Zone 1 and 32% of the trees in Zone 2 show signs of drought stress. The forester's combined estimate, weighted by the number of trees in each zone, is that 22% of all the trees in the forest show signs of drought stress. What is the forester's estimate of the percent of trees in Zone 3 that show signs of drought stress? (Disregard the percent sign when entering your answer.)",
+   "answer": "24",
+   "explanation": "The forest has $4{,}000+2{,}500+1{,}500=8{,}000$ trees, and 22% of them is $1{,}760$ trees. Zones 1 and 2 account for $0.15\\times4{,}000=600$ and $0.32\\times2{,}500=800$, or $1{,}400$ trees. So Zone 3 accounts for $1{,}760-1{,}400=360$ trees, which is $\\frac{360}{1{,}500}=24\\%$ of Zone 3. (Solving $\\frac{15+32+x}{3}=22$ would wrongly ignore the zone sizes.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A coastal town has 4,000 households. A researcher randomly selected 250 of the households and interviewed every resident of each selected household. The selected households had a total of 640 residents, and 96 of those residents hold a saltwater fishing license. Based on this sample, which of the following is the best estimate of the number of residents of the town who hold a saltwater fishing license?",
+   "choices": {
+    "A": "600",
+    "B": "1,536",
+    "C": "3,932",
+    "D": "10,240"
+   },
+   "answer": "B",
+   "explanation": "The sample averages $\\frac{96}{250}=0.384$ license holders per household, so the town's 4,000 households have about $0.384\\times4{,}000=1{,}536$. Equivalently, the town has about $\\frac{640}{250}\\times4{,}000=10{,}240$ residents, and $\\frac{96}{640}=15\\%$ of them is $1{,}536$.",
+   "rationales": {
+    "A": "This applies the per-resident rate, 15%, to the 4,000 households, as if each household had only one resident.",
+    "C": "This applies the per-household rate, 0.384, to the estimated 10,240 residents, scaling up by household size twice.",
+    "D": "This is the estimated number of residents in the town, not the number who hold a fishing license."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A ferry operator has 52,000 registered riders, 39,000 of whom hold a monthly pass. The operator randomly selected 500 riders from its list of monthly-pass holders and asked whether they would use a new reserved-seating option; every selected rider responded. Of those surveyed, 46% said they would use the option, with a margin of error of 4 percentage points. Which of the following statements is best supported by the survey?",
+   "choices": {
+    "A": "It is plausible that between 21,840 and 26,000 of the operator's 52,000 registered riders would use the option.",
+    "B": "It is plausible that between 16,380 and 19,500 of the operator's monthly-pass holders would use the option.",
+    "C": "It is plausible that between 16,380 and 19,500 of all 52,000 registered riders would use the option, since everyone responded.",
+    "D": "It is plausible that between 210 and 250 of the operator's monthly-pass holders would use the option."
+   },
+   "answer": "B",
+   "explanation": "The sample was drawn only from the 39,000 monthly-pass holders, so the results generalize to that group, not to all 52,000 riders. The plausible percents are $46\\pm4$, or 42% to 50%, which is $0.42\\times39{,}000=16{,}380$ to $0.50\\times39{,}000=19{,}500$ monthly-pass holders.",
+   "rationales": {
+    "A": "This scales the interval to all 52,000 riders, but the 13,000 riders without a monthly pass had no chance of being selected.",
+    "C": "A full response rate removes nonresponse bias, but it cannot extend the results to riders outside the sampling list.",
+    "D": "This applies 42% to 50% to the 500 riders sampled rather than to the 39,000 monthly-pass holders the sample represents."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Two inspectors each selected a separate random sample of apples from the same day's harvest at an orchard to estimate the percent of that day's apples with surface blemishes; both margins of error are at the same confidence level. Inspector 1 examined 300 apples and found that 40% had blemishes, with a margin of error of 5.7 percentage points. Inspector 2 examined 500 apples and found that 48% had blemishes, with a margin of error of 4.5 percentage points. If the two samples are combined into a single random sample of 800 apples, which of the following best describes the resulting estimate and its margin of error at the same confidence level?",
+   "choices": {
+    "A": "An estimate of 44%, with a margin of error between 4.5 and 5.7 percentage points",
+    "B": "An estimate of 44%, with a margin of error less than 4.5 percentage points",
+    "C": "An estimate of 45%, with a margin of error between 4.5 and 5.7 percentage points",
+    "D": "An estimate of 45%, with a margin of error less than 4.5 percentage points"
+   },
+   "answer": "D",
+   "explanation": "Because both samples come from the same population, they can be pooled. The combined sample has $0.40\\times300=120$ plus $0.48\\times500=240$, or 360, blemished apples out of 800, so the estimate is $\\frac{360}{800}=45\\%$. A larger random sample gives a smaller margin of error, so the margin of error for 800 apples is less than 4.5 percentage points, the margin for the larger of the two samples.",
+   "rationales": {
+    "A": "Averaging 40% and 48% equally ignores that Inspector 2 examined more apples, and the pooled margin of error is smaller than both originals.",
+    "B": "The margin of error is right, but 44% averages the two percents equally instead of weighting by the sample sizes of 300 and 500.",
+    "C": "The estimate is right, but pooling to 800 apples makes the sample larger than either original, so its margin of error is smaller than 4.5."
+   },
+   "source": "original"
+  }
+ ]
+}

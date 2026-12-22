@@ -1,0 +1,401 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-functions-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, line $\\ell$ has a negative slope and passes through the point $(3, 4)$. Line $\\ell$ and the two coordinate axes form a triangle with an area of 27 square units. If the $x$-intercept of line $\\ell$ is greater than 5, what is the slope of line $\\ell$?",
+   "explanation": "Let the slope be $-t$ with $t > 0$. The line $y - 4 = -t(x - 3)$ has $x$-intercept $3 + \\frac{4}{t}$ and $y$-intercept $4 + 3t$. The area condition is $\\frac{1}{2}\\left(3 + \\frac{4}{t}\\right)(4 + 3t) = 27$, so $12 + 9t + \\frac{16}{t} + 12 = 54$, which gives $9t + \\frac{16}{t} = 30$, or $9t^2 - 30t + 16 = 0$. This factors as $(3t - 2)(3t - 8) = 0$, so $t = \\frac{2}{3}$ or $t = \\frac{8}{3}$. The $x$-intercepts are $3 + 6 = 9$ and $3 + 1.5 = 4.5$. Only $t = \\frac{2}{3}$ gives an $x$-intercept greater than 5, so the slope is $-\\frac{2}{3}$.",
+   "source": "original",
+   "choices": {
+    "A": "$-\\frac{8}{3}$",
+    "B": "$-\\frac{2}{3}$",
+    "C": "$6$",
+    "D": "$-\\frac{3}{2}$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the other solution of the area equation; that line's $x$-intercept is $4.5$, which is not greater than 5.",
+    "C": "This is the $y$-intercept of the correct line, $4 + 3\\left(\\frac{2}{3}\\right) = 6$, not its slope.",
+    "D": "This divides the $x$-intercept 9 by the $y$-intercept 6, which is run over rise rather than rise over run."
+   }
+  },
+  {
+   "id": "b-linear-functions-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the point $(2, 3)$, and its $x$-intercept and $y$-intercept are both positive integers. How many different lines $\\ell$ are possible?",
+   "explanation": "If the intercepts are $(a, 0)$ and $(0, b)$, the line is $\\frac{x}{a} + \\frac{y}{b} = 1$, and passing through $(2, 3)$ gives $\\frac{2}{a} + \\frac{3}{b} = 1$. Multiplying by $ab$: $2b + 3a = ab$, so $ab - 3a - 2b + 6 = 6$, which factors as $(a - 2)(b - 3) = 6$. Since $\\frac{2}{a} < 1$ and $\\frac{3}{b} < 1$, both factors are positive, so $(a - 2, b - 3)$ is $(1, 6)$, $(2, 3)$, $(3, 2)$, or $(6, 1)$. That gives intercept pairs $(3, 9)$, $(4, 6)$, $(5, 5)$, and $(8, 4)$: 4 lines.",
+   "source": "original",
+   "answer": "B",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$8$",
+    "D": "$5$"
+   },
+   "rationales": {
+    "A": "This counts unordered factor pairs of 6, but $(a - 2, b - 3) = (1, 6)$ and $(6, 1)$ give different lines.",
+    "C": "This also counts negative factor pairs such as $(-1, -6)$, which give an intercept that is zero or negative.",
+    "D": "This adds the line through the origin, $y = \\frac{3}{2}x$, whose intercepts are 0, which is not a positive integer."
+   }
+  },
+  {
+   "id": "b-linear-functions-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the line $y = mx + m^2$, where $m$ is a nonzero constant, passes through the point $(-5, 14)$. If the $x$-intercept of the line is positive, what is the $y$-coordinate of the $y$-intercept of the line?",
+   "explanation": "Substituting $(-5, 14)$ gives $14 = -5m + m^2$, so $m^2 - 5m - 14 = 0$ and $(m - 7)(m + 2) = 0$; thus $m = 7$ or $m = -2$. The $x$-intercept satisfies $0 = mx + m^2$, so $x = -m$. For this to be positive, $m < 0$, so $m = -2$. The $y$-intercept is $m^2 = 4$, giving the point $(0, 4)$.",
+   "source": "original",
+   "choices": {
+    "A": "$4$",
+    "B": "$49$",
+    "C": "$-2$",
+    "D": "$24$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This uses $m = 7$, the other solution of $m^2 - 5m - 14 = 0$, whose line has $x$-intercept $-7$, which is negative.",
+    "C": "This is the slope $m$ of the correct line, not the $y$-coordinate of its $y$-intercept, which is $m^2$.",
+    "D": "This writes the line through $(-5, 14)$ as $y - 14 = m(x - 5)$, a sign error that gives $14 - 5m = 24$ instead of $m^2 = 4$."
+   }
+  },
+  {
+   "id": "b-linear-functions-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The linear functions $f$ and $g$ satisfy $f(x) + g(2x) = 7x + 4$ and $f(2x) - g(x) = 4x - 2$ for all values of $x$. In the $xy$-plane, the graphs of $y = f(x)$ and $y = g(x)$ intersect at the point $(a, b)$. What is the value of $b$?",
+   "explanation": "Write $f(x) = px + q$ and $g(x) = rx + s$. Then $f(x) + g(2x) = (p + 2r)x + (q + s)$ and $f(2x) - g(x) = (2p - r)x + (q - s)$. Matching coefficients: $p + 2r = 7$ and $2p - r = 4$, so $p = 3$ and $r = 2$; $q + s = 4$ and $q - s = -2$, so $q = 1$ and $s = 3$. Thus $f(x) = 3x + 1$ and $g(x) = 2x + 3$. They meet where $3x + 1 = 2x + 3$, so $x = 2$ and $b = 3(2) + 1 = 7$.",
+   "source": "original",
+   "answer": "C",
+   "choices": {
+    "A": "$6$",
+    "B": "$\\frac{26}{3}$",
+    "C": "$7$",
+    "D": "$2$"
+   },
+   "rationales": {
+    "A": "This treats $g(2x)$ as $2g(x)$, doubling the constant term of $g$, which gives $g(x) = 2x + 2$ and the wrong intersection.",
+    "B": "This treats $f(2x)$ as $2f(x)$, doubling the constant term of $f$ in the second identity, so the constants come out wrong.",
+    "D": "This is the $x$-coordinate $a$ of the intersection point, not the $y$-coordinate $b$ the question asks for."
+   }
+  },
+  {
+   "id": "b-linear-functions-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $y = (k - 3)x + k + 1$, where $k$ is an integer, is a line. For how many integer values of $k$ does the line contain no points in the third quadrant (where $x < 0$ and $y < 0$)?",
+   "explanation": "If the slope $k - 3$ is positive, $y$ becomes negative for large negative $x$, so the line enters the third quadrant; thus $k \\le 3$. For $k \\le 3$, when $x < 0$ the value $(k - 3)x$ is nonnegative, so $y \\ge k + 1$; the line avoids the third quadrant exactly when $y$ is not negative just to the left of the $y$-axis, which requires the $y$-intercept $k + 1 \\ge 0$, so $k \\ge -1$. The integers are $k = -1, 0, 1, 2, 3$ (for $k = 3$ the line is $y = 4$, and for $k = -1$ it is $y = -4x$ through the origin): 5 values.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "5"
+  },
+  {
+   "id": "b-linear-functions-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $(k + 1)x + (2k - 1)y = 5k + 2$ is a line for each value of the constant $k$. All of these lines pass through the same point $(a, b)$. What is the value of $a$?",
+   "explanation": "Group the terms that contain $k$: $k(x + 2y - 5) + (x - y - 2) = 0$. For this to hold for every value of $k$, both groups must be zero: $x + 2y = 5$ and $x - y = 2$. Subtracting the second equation from the first gives $3y = 3$, so $y = 1$ and $x = 3$. Every line in the family passes through $(3, 1)$, so $a = 3$. (Check with $k = 0$: $3 - 1 = 2$; with $k = 1$: $2(3) + 1 = 7$.)",
+   "source": "original",
+   "answer": "B",
+   "choices": {
+    "A": "$1$",
+    "B": "$3$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$4$"
+   },
+   "rationales": {
+    "A": "This is the $y$-coordinate $b$ of the common point $(3, 1)$, not its $x$-coordinate $a$.",
+    "C": "This moves the constant 2 with the wrong sign when grouping, using $x - y = -2$ instead of $x - y = 2$.",
+    "D": "This is $a + b$ for the common point $(3, 1)$, not the value of $a$ alone."
+   }
+  },
+  {
+   "id": "b-linear-functions-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the lines $y = kx + 2$ and $y = \\left(k - \\frac{5}{2}\\right)x + 7$, where $k$ is a constant, are perpendicular. What is the greatest possible $y$-coordinate of the point where the two lines intersect?",
+   "explanation": "Perpendicular lines have slopes whose product is $-1$: $k\\left(k - \\frac{5}{2}\\right) = -1$, so $2k^2 - 5k + 2 = 0$, which factors as $(2k - 1)(k - 2) = 0$. Thus $k = \\frac{1}{2}$ or $k = 2$. The lines meet where $kx + 2 = \\left(k - \\frac{5}{2}\\right)x + 7$, which simplifies to $\\frac{5}{2}x = 5$, so $x = 2$ for either value of $k$. The $y$-coordinate is $2k + 2$, which is 3 for $k = \\frac{1}{2}$ and 6 for $k = 2$. The greatest possible value is 6.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "6"
+  },
+  {
+   "id": "b-linear-functions-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x) = ax + 3$ and $g(x) = 2x + a$, where $a$ is a constant. The inequality $f(x) > g(x)$ is true for exactly those values of $x$ with $x < 4$. What is the value of $a$?",
+   "explanation": "The inequality $ax + 3 > 2x + a$ is equivalent to $(a - 2)x > a - 3$. Its solutions are of the form $x < 4$, so dividing by $a - 2$ must reverse the inequality: $a - 2 < 0$ and $x < \\frac{a - 3}{a - 2}$. Setting $\\frac{a - 3}{a - 2} = 4$ gives $a - 3 = 4a - 8$, so $3a = 5$ and $a = \\frac{5}{3}$. Check: $a - 2 = -\\frac{1}{3} < 0$, and $-\\frac{1}{3}x > -\\frac{4}{3}$ gives $x < 4$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "5/3",
+   "accept": [
+    "1.666",
+    "1.667"
+   ]
+  },
+  {
+   "id": "b-linear-functions-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The linear function $f$ is decreasing, and $f(2) = 8$. In the $xy$-plane, the graph of $y = f(x) + kx$, where $k$ is a constant, is a horizontal line, and the graph of $y = f(x + k)$ passes through the origin. What is the value of $k$?",
+   "explanation": "Write $f(x) = mx + b$. The graph of $f(x) + kx = (m + k)x + b$ is horizontal, so $k = -m$. Then $f(x + k) = f(x - m) = m(x - m) + b$; passing through the origin means $-m^2 + b = 0$, so $b = m^2$. From $f(2) = 8$: $2m + m^2 = 8$, so $(m + 4)(m - 2) = 0$. Because $f$ is decreasing, $m = -4$ (and $b = 16$). Therefore $k = -m = 4$.",
+   "source": "original",
+   "choices": {
+    "A": "$4$",
+    "B": "$-2$",
+    "C": "$-4$",
+    "D": "$16$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This comes from the other solution, slope 2, but then $f$ would be increasing, which contradicts the given condition.",
+    "C": "This is the slope of $f$; for $f(x) + kx$ to be horizontal, $k$ must be the opposite of the slope.",
+    "D": "This is the $y$-intercept of the graph of $f$, not the value of $k$."
+   }
+  },
+  {
+   "id": "b-linear-functions-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is a linear function whose graph is not a horizontal line. In the $xy$-plane, what is the slope of the line that passes through the points $(f(1), f(2))$ and $(f(3), f(5))$?",
+   "explanation": "Write $f(x) = mx + b$ with $m \\ne 0$. The slope through the two points is $\\frac{f(5) - f(2)}{f(3) - f(1)}$. For a linear function, the change in output equals $m$ times the change in input, so $f(5) - f(2) = 3m$ and $f(3) - f(1) = 2m$. The slope is $\\frac{3m}{2m} = \\frac{3}{2}$, regardless of the values of $m$ and $b$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "3/2",
+   "accept": [
+    "1.5"
+   ]
+  },
+  {
+   "id": "b-linear-functions-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "A climbing gym charges an annual membership fee plus a fixed charge for each visit, so a member's total cost for a year is a linear function of the number of visits. A member who visits 10 times in a year pays an average of $\\$12$ per visit, and a member who visits 20 times in a year pays an average of $\\$8$ per visit. What is the average cost per visit for a member who visits 25 times in a year?",
+   "explanation": "Convert the averages to totals: 10 visits cost $10(12) = \\$120$ and 20 visits cost $20(8) = \\$160$. The total cost is linear, so the charge per visit is $\\frac{160 - 120}{20 - 10} = \\$4$, and the fee is $120 - 10(4) = \\$80$. For 25 visits the total is $80 + 25(4) = \\$180$, so the average is $\\frac{180}{25} = \\$7.20$ per visit.",
+   "source": "original",
+   "choices": {
+    "A": "$\\$6.00$",
+    "B": "$\\$4.00$",
+    "C": "$\\$7.20$",
+    "D": "$\\$3.20$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This extends the average cost as if it were linear, dropping $\\$0.40$ per visit, but only the total cost is linear.",
+    "B": "This is the charge per visit, the slope of the total-cost function, without the share of the membership fee.",
+    "D": "This spreads only the $\\$80$ membership fee over 25 visits and leaves out the $\\$4$ charge for each visit."
+   }
+  },
+  {
+   "id": "b-linear-functions-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "A bathroom scale is miscalibrated: its reading, in pounds, is a linear function of the true weight on it. When a 100-pound test weight is placed on the scale, it reads 106 pounds. Two friends weigh themselves separately, and the sum of their two readings is 2 pounds more than the reading when they stand on the scale together. One friend's separate reading was 158 pounds. What is that friend's true weight, in pounds?",
+   "explanation": "Let the reading be $R(w) = mw + b$. For true weights $u$ and $v$, $R(u) + R(v) - R(u + v) = b$, so $b = 2$. From $R(100) = 106$: $100m + 2 = 106$, so $m = 1.04$. The friend's reading gives $1.04w + 2 = 158$, so $1.04w = 156$ and $w = 150$ pounds.",
+   "source": "original",
+   "choices": {
+    "A": "$152$",
+    "B": "$156$",
+    "C": "$147.2$",
+    "D": "$150$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This subtracts the 6-pound error found at 100 pounds, but the scale's error grows with the weight, so it is not 6 pounds at 158.",
+    "B": "This removes the 2-pound constant term but forgets to divide by the scale factor 1.04.",
+    "C": "This finds the scale factor as $\\frac{106}{100} = 1.06$, ignoring the 2-pound constant term when using the test weight."
+   }
+  },
+  {
+   "id": "b-linear-functions-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "For the linear function $f$, the graph of $y = f(x - 3) + 6$ in the $xy$-plane is the same line as the graph of $y = f(x)$. The graphs of $y = f(x)$ and $y = 3f(x) - 8$ intersect at a point whose $x$-coordinate is 5. What is the $x$-coordinate of the $x$-intercept of the graph of $y = f(x)$?",
+   "explanation": "Write $f(x) = mx + b$. Then $f(x - 3) + 6 = mx - 3m + b + 6$, which equals $mx + b$ for all $x$ only if $-3m + 6 = 0$, so $m = 2$. At the intersection with $x = 5$, $f(5) = 3f(5) - 8$, so $f(5) = 4$. Then $2(5) + b = 4$ gives $b = -6$, so $f(x) = 2x - 6$. Its $x$-intercept is where $2x - 6 = 0$, at $x = 3$.",
+   "source": "original",
+   "answer": "C",
+   "choices": {
+    "A": "$7$",
+    "B": "$-3$",
+    "C": "$3$",
+    "D": "$-6$"
+   },
+   "rationales": {
+    "A": "This takes the slope as $-2$, a sign error in solving $-3m + 6 = 0$, so the line through $(5, 4)$ is wrong.",
+    "B": "This takes the slope as $\\frac{3}{6} = \\frac{1}{2}$, putting the horizontal shift over the vertical shift.",
+    "D": "This is the $y$-intercept of $f(x) = 2x - 6$, not the $x$-coordinate of its $x$-intercept."
+   }
+  },
+  {
+   "id": "b-linear-functions-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The linear function $f$ is defined for $-2 \\le x \\le 4$, and the set of its output values is $1 \\le f(x) \\le 13$. If $f(0) > 7$, what is the value of $f(3)$?",
+   "explanation": "A linear function on an interval takes its smallest and largest outputs at the endpoints, so either $f(-2) = 1$ and $f(4) = 13$ (increasing) or $f(-2) = 13$ and $f(4) = 1$ (decreasing). In both cases the slope has size $\\frac{12}{6} = 2$. If $f$ were increasing, $f(0) = 1 + 2(2) = 5$, which is not greater than 7. So $f$ is decreasing with slope $-2$: $f(0) = 13 - 4 = 9$, and $f(3) = 13 - 2(5) = 3$.",
+   "source": "original",
+   "choices": {
+    "A": "$11$",
+    "B": "$9$",
+    "C": "$7$",
+    "D": "$3$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This assumes $f$ is increasing, with $f(-2) = 1$ and $f(4) = 13$; then $f(0) = 5$, which violates $f(0) > 7$.",
+    "B": "This is $f(0)$ for the correct function, the value used to decide that $f$ is decreasing, not $f(3)$.",
+    "C": "This is $f(1)$, the middle of the output range, which corresponds to the middle of the domain, not to $x = 3$."
+   }
+  },
+  {
+   "id": "b-linear-functions-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "For the linear function $f$, $f(x + 1) - f(x - 1) = 4$ for all values of $x$, and $f(3) \\cdot f(-1) = -15$. What is the sum of all possible values of $f(5)$?",
+   "explanation": "Increasing the input by 2 increases the output by 4, so the slope of $f$ is 2. Let $u = f(-1)$; then $f(3) = u + 2(4) = u + 8$. The condition gives $u(u + 8) = -15$, so $u^2 + 8u + 15 = 0$ and $(u + 3)(u + 5) = 0$; $u = -3$ or $u = -5$. Then $f(5) = u + 2(6) = u + 12$, which is 9 or 7. (The functions are $f(x) = 2x - 1$ and $f(x) = 2x - 3$.) The sum of the possible values is $9 + 7 = 16$.",
+   "source": "original",
+   "answer": "B",
+   "choices": {
+    "A": "$32$",
+    "B": "$16$",
+    "C": "$8$",
+    "D": "$63$"
+   },
+   "rationales": {
+    "A": "This takes the slope to be 4, but the difference of 4 is over an input change of 2, so the slope is 2.",
+    "C": "This adds the possible values of $f(3)$, 5 and 3, instead of the possible values of $f(5)$.",
+    "D": "This multiplies the two possible values of $f(5)$, 9 and 7, instead of adding them."
+   }
+  },
+  {
+   "id": "b-linear-functions-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The linear functions $f$ and $g$ are not constant. In the $xy$-plane, the graph of $y = f(x)$ has an $x$-intercept at $(2, 0)$, the graph of $y = g(x)$ has an $x$-intercept at $(6, 0)$, and the graph of $y = f(x) + g(x)$ has an $x$-intercept at $(3, 0)$. What is the $x$-coordinate of the $x$-intercept of the graph of $y = f(x) - g(x)$?",
+   "explanation": "Write $f(x) = p(x - 2)$ and $g(x) = q(x - 6)$ with $p, q \\ne 0$. Since $f(3) + g(3) = 0$, $p - 3q = 0$, so $p = 3q$. Then $f(x) - g(x) = 3q(x - 2) - q(x - 6) = q(3x - 6 - x + 6) = 2qx$. This is zero only at $x = 0$, so the $x$-intercept of $y = f(x) - g(x)$ is $(0, 0)$.",
+   "source": "original",
+   "choices": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$0$",
+    "D": "$-3$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This comes from reversing the relationship between the slopes, using $q = 3p$ instead of $p = 3q$ from $p(1) + q(-3) = 0$.",
+    "B": "This takes the midpoint of 2 and 6, which would be correct only if $f$ and $g$ had slopes of equal size.",
+    "D": "This assumes that subtracting $g$ instead of adding it reflects the intercept at 3 to $-3$; the intercept depends on both slopes."
+   }
+  },
+  {
+   "id": "b-linear-functions-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The table shows two values of $x$ and the corresponding values of $f(x)$ and $g(x)$ for the linear functions $f$ and $g$, where $c$ is a constant.\n\n| $x$ | $f(x)$ | $g(x)$ |\n| $1$ | $5$ | $c$ |\n| $3$ | $11$ | $2c - 1$ |\n\nIn the $xy$-plane, the graphs of $y = f(x)$ and $y = g(x)$ intersect at a point on the $x$-axis. What is the value of $c$?",
+   "explanation": "The slope of $f$ is $\\frac{11 - 5}{3 - 1} = 3$, so $f(x) = 3x + 2$, and its graph meets the $x$-axis at $x = -\\frac{2}{3}$. The intersection point is on the $x$-axis, so it must be $\\left(-\\frac{2}{3}, 0\\right)$, and $g\\left(-\\frac{2}{3}\\right) = 0$. The slope of $g$ is $\\frac{(2c - 1) - c}{2} = \\frac{c - 1}{2}$, so $g(x) = c + \\frac{c - 1}{2}(x - 1)$. Then $c + \\frac{c - 1}{2}\\left(-\\frac{5}{3}\\right) = 0$, so $6c - 5c + 5 = 0$ and $c = -5$. Check: $g(1) = -5$ and $g(3) = -11$ give $g(x) = -3x - 2$, which is also 0 at $x = -\\frac{2}{3}$.",
+   "source": "original",
+   "choices": {
+    "A": "$3$",
+    "B": "$-\\frac{1}{5}$",
+    "C": "$\\frac{5}{2}$",
+    "D": "$-5$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This makes the graphs intersect on the $y$-axis, where $f(0) = g(0) = 2$, instead of on the $x$-axis.",
+    "B": "This uses $\\frac{2}{3}$ as the $x$-intercept of $f$, a sign error in solving $3x + 2 = 0$.",
+    "C": "This uses $c - 1$ as the slope of $g$, forgetting to divide the rise $(2c - 1) - c$ by the run of 2 between $x = 1$ and $x = 3$."
+   }
+  },
+  {
+   "id": "b-linear-functions-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, a line with a negative slope passes through the points $(1, 3)$ and $(t, 9)$, where $t$ is a constant. The slope of the line is $t - 2$. What is the $y$-coordinate of the $y$-intercept of the line?",
+   "explanation": "The slope through the two points is $\\frac{9 - 3}{t - 1} = \\frac{6}{t - 1}$. Setting this equal to $t - 2$ gives $(t - 1)(t - 2) = 6$, so $t^2 - 3t - 4 = 0$ and $(t - 4)(t + 1) = 0$. If $t = 4$, the slope is 2, which is positive; so $t = -1$ and the slope is $-3$. The line through $(1, 3)$ with slope $-3$ is $y = -3(x - 1) + 3 = -3x + 6$, so the $y$-intercept is $(0, 6)$. (Check: $(-1, 9)$ is on this line.)",
+   "source": "original",
+   "type": "free-response",
+   "answer": "6"
+  },
+  {
+   "id": "b-linear-functions-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the lines $y = kx + 6$ and $y = 2x + k$, where $k$ is a constant, intersect at a point that lies on the line $y = x$. What is the sum of all possible values of $k$?",
+   "explanation": "A point on $y = x$ has the form $(p, p)$. On the line $y = 2x + k$: $p = 2p + k$, so $p = -k$. On the line $y = kx + 6$: $p = kp + 6$, so $-k = -k^2 + 6$, which gives $k^2 - k - 6 = 0$ and $(k - 3)(k + 2) = 0$. Both values work: for $k = 3$ the lines $y = 3x + 6$ and $y = 2x + 3$ meet at $(-3, -3)$, and for $k = -2$ the lines $y = -2x + 6$ and $y = 2x - 2$ meet at $(2, 2)$. The sum is $3 + (-2) = 1$.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "1"
+  },
+  {
+   "id": "b-linear-functions-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "Two candles are lit at the same time, and each burns down at its own constant rate. Candle $P$ is initially 30 centimeters tall and burns 2 centimeters per hour; candle $Q$ is initially 20 centimeters tall. The ratio of candle $P$'s height to candle $Q$'s height 2 hours after they are lit is the same as this ratio 4 hours after they are lit. How many hours after it is lit does candle $Q$ burn out?",
+   "explanation": "Let $Q$ burn $r$ centimeters per hour. The condition gives $\\frac{30 - 2(2)}{20 - 2r} = \\frac{30 - 2(4)}{20 - 4r}$, so $26(20 - 4r) = 22(20 - 2r)$, which gives $520 - 104r = 440 - 44r$, so $60r = 80$ and $r = \\frac{4}{3}$. Candle $Q$ burns out after $\\frac{20}{4/3} = 15$ hours. (This makes sense: the heights $30 - 2t$ and $20 - \\frac{4}{3}t$ are always in the ratio $3 : 2$, so both candles burn out at the same moment, $t = 15$.)",
+   "source": "original",
+   "type": "free-response",
+   "answer": "15"
+  }
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0241",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A town surveyed 400 residents about whether they use the town's bike-share program. Each resident surveyed was in one of three age groups: under 30, 30 to 59, or 60 and older. Exactly 100 of the residents surveyed were 30 to 59. Of the residents under 30, $80\\%$ use the program; of those 30 to 59, $50\\%$ use it; and of those 60 and older, $20\\%$ use it. In all, 200 of the residents surveyed use the program. If a surveyed resident who does not use the program is selected at random, what is the probability that the resident is 60 or older?",
+   "choices": {
+    "A": "$\\frac{4}{5}$",
+    "B": "$\\frac{3}{5}$",
+    "C": "$\\frac{3}{8}$",
+    "D": "$\\frac{3}{10}$"
+   },
+   "answer": "B",
+   "explanation": "Let $u$ be the number under 30, so $300-u$ are 60 or older. Users number $0.8u+0.5(100)+0.2(300-u)=200$, so $0.6u+110=200$ and $u=150$; then 150 residents are 60 or older. Nonusers: under 30, $0.2(150)=30$; 30 to 59, $50$; 60 and older, $0.8(150)=120$. That is $30+50+120=200$ nonusers, so $P(\\text{60 or older}\\mid\\text{nonuser})=\\frac{120}{200}=\\frac35$.",
+   "rationales": {
+    "A": "This is the probability that a resident 60 or older does not use the program, the reverse of the conditional probability asked for.",
+    "C": "This is the share of all surveyed residents who are 60 or older, 150 of 400, which ignores the condition that the resident does not use the program.",
+    "D": "This divides the 120 nonusers who are 60 or older by all 400 residents, giving a joint probability instead of dividing by the 200 nonusers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0242",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A straight hiking trail is 12 kilometers long. A water station is located 3 kilometers from the start of the trail, and a ranger hut is located 10 kilometers from the start. A hiker stops at a point chosen at random along the trail. What is the probability that the hiker's distance from the water station is more than twice the hiker's distance from the ranger hut?",
+   "choices": {
+    "A": "$\\frac{7}{36}$",
+    "B": "$\\frac{1}{6}$",
+    "C": "$\\frac{11}{24}$",
+    "D": "$\\frac{13}{36}$"
+   },
+   "answer": "D",
+   "explanation": "Let $x$ be the stopping point's distance from the start, so $x$ is uniform on $[0,12]$ and the condition is $|x-3|>2|x-10|$. If $x\\ge10$: $x-3>2(x-10)$ gives $x<17$, so all of $10\\le x\\le12$ works. If $3\\le x<10$: $x-3>2(10-x)$ gives $3x>23$, so $\\frac{23}{3}<x<10$. If $x<3$: $3-x>20-2x$ gives $x>17$, impossible. The favorable set is $\\frac{23}{3}<x\\le12$, of length $12-\\frac{23}{3}=\\frac{13}{3}$, so the probability is $\\frac{13/3}{12}=\\frac{13}{36}$.",
+   "rationales": {
+    "A": "This solves only the case between the station and the hut, $\\frac{23}{3}<x<10$, and forgets the stretch past the hut, $10\\le x\\le12$, which also qualifies.",
+    "B": "This keeps only the stretch past the hut, $10\\le x\\le 12$, and misses the points just before the hut where the condition also holds.",
+    "C": "This is the probability that the hiker is closer to the hut than to the station; it drops the factor of 2 in the condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0243",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Buses leave a certain stop every 15 minutes, at 7:00, 7:15, 7:30, 7:45, 8:00, and so on. A commuter arrives at the stop at a random time between 7:00 and 7:50, with all times equally likely, and boards the next bus that leaves. What is the probability that the commuter waits more than 6 minutes?",
+   "answer": "16/25",
+   "accept": [
+    ".64",
+    "0.64"
+   ],
+   "explanation": "Measure arrival time $t$ in minutes after 7:00, so $t$ is uniform on $[0,50]$. The wait is more than 6 minutes when the arrival is in the first 9 minutes after a departure: $0<t<9$, $15<t<24$, and $30<t<39$, each of length 9. After 7:45, the next bus leaves at 8:00, so every arrival in $45<t\\le50$ waits at least 10 minutes; that adds length 5. The favorable length is $9+9+9+5=32$, so the probability is $\\frac{32}{50}=\\frac{16}{25}$. Using $\\frac{9}{15}$ would wrongly assume the arrival window is made of whole 15-minute cycles.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A café buys all of its muffins from two bakeries. South Bakery supplies 1.5 times as many of the café's muffins as North Bakery does. Of the muffins from North Bakery, $2\\%$ are underbaked, and of all the café's muffins, $3.2\\%$ are underbaked. If one of the café's underbaked muffins is selected at random, what is the probability that it came from South Bakery?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{3}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{1}{25}$"
+   },
+   "answer": "C",
+   "explanation": "If North supplies $2k$ muffins, South supplies $3k$, so North's share is $\\frac25$ and South's is $\\frac35$. Let $r$ be South's underbaked rate. Then $\\frac25(0.02)+\\frac35 r=0.032$, so $0.008+0.6r=0.032$ and $r=0.04$. The underbaked muffins from South make up $\\frac35(0.04)=0.024$ of all muffins, out of $0.032$ underbaked in all. So $P(\\text{South}\\mid\\text{underbaked})=\\frac{0.024}{0.032}=\\frac34$.",
+   "rationales": {
+    "A": "This is South Bakery's share of all muffins; it ignores that South's muffins are underbaked at a higher rate.",
+    "B": "This compares the two underbaking rates, $\\frac{4}{4+2}$, as if both bakeries supplied the same number of muffins.",
+    "D": "This is the probability that a South Bakery muffin is underbaked, the reverse conditional of the one asked for."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0245",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A bin contains 12 light bulbs: 5 are LED bulbs and 7 are halogen bulbs. Without looking, a worker removes 2 bulbs from the bin at random and sets them aside. A second worker then selects 1 bulb at random from the 10 bulbs remaining in the bin. What is the probability that the bulb the second worker selects is an LED bulb?",
+   "choices": {
+    "A": "$\\frac{3}{10}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{5}{12}$"
+   },
+   "answer": "D",
+   "explanation": "Weight each possibility for the 2 removed bulbs. There are $\\binom{12}{2}=66$ equally likely pairs: both LED in $\\binom52=10$, one of each in $5\\cdot7=35$, both halogen in $\\binom72=21$. The chance that the next bulb is LED is then $\\frac{10}{66}\\cdot\\frac{3}{10}+\\frac{35}{66}\\cdot\\frac{4}{10}+\\frac{21}{66}\\cdot\\frac{5}{10}=\\frac{30+140+105}{660}=\\frac{275}{660}=\\frac{5}{12}$. This matches the original proportion $\\frac{5}{12}$: since nobody sees the removed bulbs, by symmetry every bulb is equally likely to be the one selected.",
+   "rationales": {
+    "A": "This assumes both removed bulbs were LED bulbs, but the removed bulbs are unknown and every case must be weighted by its probability.",
+    "B": "This assumes both removed bulbs were halogen, leaving 5 LED bulbs out of 10, which is only one of the possible cases.",
+    "C": "This assumes exactly one LED bulb was removed, leaving 4 of 10; that case is not certain, so it cannot be used alone."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0246",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A music club has 120 members. For a member selected at random, the probability that the member plays chess, given that the member plays piano, is $\\frac{1}{3}$, and the probability that the member plays piano, given that the member plays chess, is $\\frac{1}{4}$. Exactly 30 members play neither chess nor piano. How many members play both chess and piano?",
+   "answer": "15",
+   "explanation": "Let $b$ be the number who play both. Since $\\frac{b}{\\text{piano}}=\\frac13$, the number who play piano is $3b$. Since $\\frac{b}{\\text{chess}}=\\frac14$, the number who play chess is $4b$. Members who play at least one of the two number $120-30=90$, and by inclusion and exclusion that count is $3b+4b-b=6b$. So $6b=90$ and $b=15$. Check: 45 play piano, 60 play chess, and $\\frac{15}{45}=\\frac13$, $\\frac{15}{60}=\\frac14$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "passage": "| Number of siblings | Number of students |\n| 0 | 5 |\n| 1 | 8 |\n| 2 | $k$ |\n| 3 | 6 |\n| 4 | 3 |",
+   "prompt": "The frequency table shows the number of siblings of each student in a club, where $k$ is a positive integer. The median number of siblings for these students is 2. If one student from the club is selected at random, what is the least possible value of the probability that the student has exactly 2 siblings?",
+   "answer": "5/27",
+   "accept": [
+    ".1851",
+    ".1852",
+    "0.185"
+   ],
+   "explanation": "There are $22+k$ students, and 13 of them have 0 or 1 sibling. For the median to be 2, the middle value or values must be 2. If $k=4$, there are 26 students and the 13th and 14th values are 1 and 2, so the median is $1.5$, not 2; smaller $k$ gives a median of 1 or $1.5$. If $k=5$, there are 27 students and the 14th value is 2, so the median is 2. The probability $\\frac{k}{22+k}$ increases with $k$, so its least value is $\\frac{5}{27}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0248",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Commute mode | Satisfied | Not satisfied | Total |\n| Car |  |  | 120 |\n| Transit |  |  | 120 |\n| Bike |  |  | 60 |\n| Total |  |  | 300 |",
+   "prompt": "A city surveyed 300 commuters about whether they are satisfied with their commute. Some entries in the table are missing. For a commuter selected at random, the probability that a transit commuter is satisfied is $\\frac{3}{4}$, and the probability that a bike commuter is satisfied is $\\frac{2}{3}$. Also, exactly $\\frac{1}{3}$ of the satisfied commuters travel by car. If a commuter who is not satisfied is selected at random, what is the probability that the commuter travels by transit?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{2}{7}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{3}{13}$"
+   },
+   "answer": "B",
+   "explanation": "Satisfied transit commuters: $\\frac34(120)=90$; satisfied bike commuters: $\\frac23(60)=40$. Let $c$ be the satisfied car commuters. Since $\\frac13$ of satisfied commuters travel by car, $c=\\frac13(c+90+40)$, so $3c=c+130$ and $c=65$. Satisfied commuters total $65+90+40=195$, so $300-195=105$ are not satisfied, and $120-90=30$ of them travel by transit. The probability is $\\frac{30}{105}=\\frac27$.",
+   "rationales": {
+    "A": "This is the probability that a transit commuter is not satisfied, the reverse of the conditional probability asked for.",
+    "C": "This divides the 30 unsatisfied transit commuters by all 300 commuters instead of by the 105 unsatisfied commuters.",
+    "D": "This reads the last condition as one-third of car commuters being satisfied, giving 40 instead of 65 satisfied car commuters."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0249",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| | High yield | Not high yield | Total |\n| Fertilized |  |  |  |\n| Not fertilized |  |  |  |\n| Total |  |  | 200 |",
+   "prompt": "An agronomist recorded whether each of 200 test plots was fertilized and whether it produced a high yield. Some entries in the table are missing. For a plot selected at random, the probability that a fertilized plot has a high yield is $\\frac{3}{4}$, the probability that a high-yield plot is fertilized is $\\frac{3}{5}$, and the probability that an unfertilized plot has a high yield is $\\frac{1}{3}$. If a plot that did not have a high yield is selected at random, what is the probability that it was fertilized?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Let $f$ be the number of fertilized plots. Fertilized high-yield plots number $\\frac34f$, and since they are $\\frac35$ of all high-yield plots, there are $\\frac34f\\div\\frac35=\\frac54f$ high-yield plots. So unfertilized high-yield plots number $\\frac54f-\\frac34f=\\frac12f$, which must equal $\\frac13(200-f)$. Then $\\frac32f=200-f$, so $f=80$. There are 100 high-yield plots and 100 others; fertilized plots without a high yield number $80-60=20$. The probability is $\\frac{20}{100}=\\frac15$.",
+   "rationales": {
+    "A": "This is the probability that a fertilized plot did not have a high yield, which reverses the event and the condition.",
+    "B": "This divides the 20 fertilized plots without a high yield by all 200 plots instead of by the 100 plots without a high yield.",
+    "D": "This is the proportion of all plots that were fertilized, 80 of 200, which ignores the given condition about yield."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A box contains some cards, and some of the cards are red. If two cards are selected at random with replacement (the first card is returned to the box before the second is selected), the probability that both cards are red is $\\frac{1}{9}$. If two cards are selected at random without replacement, the probability that both cards are red is $\\frac{1}{12}$. How many cards are in the box?",
+   "answer": "9",
+   "explanation": "Let $n$ be the number of cards and $r$ the number of red cards. With replacement, $\\left(\\frac{r}{n}\\right)^2=\\frac19$, so $r=\\frac{n}{3}$. Without replacement, $\\frac{r(r-1)}{n(n-1)}=\\frac1{12}$. Substituting, $\\frac{\\frac n3\\left(\\frac n3-1\\right)}{n(n-1)}=\\frac{n-3}{9(n-1)}=\\frac1{12}$, so $12(n-3)=9(n-1)$, $3n=27$, and $n=9$. Check: 3 red cards out of 9 give $\\frac19$ and $\\frac{3\\cdot2}{9\\cdot8}=\\frac1{12}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0251",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Each of 240 students at a school chose exactly one lunch option: pasta, salad, or soup. If a student who did not choose soup is selected at random, the probability that the student chose pasta is $\\frac{2}{5}$. If a student who did not choose pasta is selected at random, the probability that the student chose soup is $\\frac{1}{2}$. How many students chose pasta?",
+   "answer": "60",
+   "explanation": "Let $a$, $b$, and $c$ be the numbers who chose pasta, salad, and soup. Students who did not choose soup number $a+b$, so $\\frac{a}{a+b}=\\frac25$, which gives $5a=2a+2b$ and $b=\\frac32a$. Students who did not choose pasta number $b+c$, so $\\frac{c}{b+c}=\\frac12$ and $c=b=\\frac32a$. Then $a+\\frac32a+\\frac32a=4a=240$, so $a=60$ (with 90 salad and 90 soup).",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0252",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A point $(x, y)$ is selected at random from the rectangular region defined by $0\\le x\\le 8$ and $0\\le y\\le 4$. Given that the point satisfies $y\\le x$, what is the probability that it also satisfies $x+2y\\le 6$?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{3}{16}$",
+    "C": "$\\frac{9}{32}$",
+    "D": "$\\frac{2}{3}$"
+   },
+   "answer": "A",
+   "explanation": "The rectangle has area 32. The part where $y>x$ is the triangle with vertices $(0,0)$, $(0,4)$, $(4,4)$, of area 8, so the region $y\\le x$ has area $32-8=24$. Within it, $x+2y\\le6$ cuts out the triangle bounded by $y=0$, $y=x$, and $x+2y=6$. The lines $y=x$ and $x+2y=6$ meet at $(2,2)$, and $x+2y=6$ meets $y=0$ at $(6,0)$, so the triangle has vertices $(0,0)$, $(2,2)$, $(6,0)$ and area $\\frac12\\cdot6\\cdot2=6$. The conditional probability is $\\frac{6}{24}=\\frac14$.",
+   "rationales": {
+    "B": "This divides the favorable triangle's area, 6, by the whole rectangle's area, 32, giving the joint probability rather than the conditional one.",
+    "C": "This is the probability that $x+2y\\le6$ for any point in the rectangle; it ignores the given condition $y\\le x$.",
+    "D": "This is the probability that $y\\le x$ given $x+2y\\le6$, so it reverses the condition and the event."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0253",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A point $(x, y)$ is selected at random from the square region in the $xy$-plane defined by $0\\le x\\le 6$ and $0\\le y\\le 6$. Given that the point is at most 6 units from the origin, what is the probability that $x+y>6$?",
+   "choices": {
+    "A": "$\\frac{\\pi}{4}-\\frac{1}{2}$",
+    "B": "$1-\\frac{2}{\\pi}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{2}{\\pi}$"
+   },
+   "answer": "B",
+   "explanation": "The points of the square within 6 units of the origin form a quarter disk of radius 6, with area $\\frac14\\pi(6)^2=9\\pi$. The points of the square with $x+y\\le6$ form the triangle with vertices $(0,0)$, $(6,0)$, $(0,6)$, of area 18, and this triangle lies inside the quarter disk. So the part of the quarter disk with $x+y>6$ has area $9\\pi-18$, and the conditional probability is $\\frac{9\\pi-18}{9\\pi}=1-\\frac{2}{\\pi}$, about $0.36$.",
+   "rationales": {
+    "A": "This divides the favorable area, $9\\pi-18$, by the square's area of 36 instead of by the quarter-disk's area, so it ignores the given condition.",
+    "C": "This is the probability that $x+y>6$ for a point anywhere in the square, ignoring the condition that it is within 6 units of the origin.",
+    "D": "This is the conditional probability that $x+y\\le6$, the triangle's share of the quarter disk, which is the complement of the event asked about."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0254",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a survey, each respondent was asked whether they own a car and whether they own a bike. For a respondent selected at random, the probability that a car owner also owns a bike is $\\frac{3}{8}$, and the probability that a bike owner also owns a car is $\\frac{1}{2}$. Which of the following could be the number of respondents who own a car?",
+   "choices": {
+    "A": "$12$",
+    "B": "$20$",
+    "C": "$24$",
+    "D": "$30$"
+   },
+   "answer": "C",
+   "explanation": "Let $c$ be the number of car owners. Respondents who own both number $\\frac38c$, so $c$ must be a multiple of 8. Since half of bike owners own a car, bike owners number $2\\cdot\\frac38c=\\frac34c$, which is a whole number whenever $c$ is a multiple of 8. Of the choices, only 24 is a multiple of 8: then 9 own both and 18 own a bike, and $\\frac{9}{24}=\\frac38$, $\\frac{9}{18}=\\frac12$.",
+   "rationales": {
+    "A": "With 12 car owners, $\\frac38$ of them would be $4.5$ respondents owning both, which is not a whole number of people.",
+    "B": "With 20 car owners, the number owning both would be $\\frac38(20)=7.5$, which is impossible for a count of respondents.",
+    "D": "With 30 car owners, the number owning both would be $11.25$ and bike owners $22.5$, neither a whole number."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0255",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "On any morning, the probability that the Route 1 bus is late is $0.3$, and whether the Route 1 bus is late is independent of whether the Route 2 bus is late. The probability that exactly one of the two buses is late on a given morning is $0.46$. On a morning when at least one of the two buses is late, what is the probability that the Route 1 bus is late?",
+   "choices": {
+    "A": "$\\frac{15}{29}$",
+    "B": "$\\frac{3}{10}$",
+    "C": "$\\frac{3}{7}$",
+    "D": "$\\frac{9}{29}$"
+   },
+   "answer": "A",
+   "explanation": "Let $q$ be the probability that the Route 2 bus is late. Exactly one late: $0.3(1-q)+0.7q=0.46$, so $0.3+0.4q=0.46$ and $q=0.4$. Then $P(\\text{both})=0.3(0.4)=0.12$ and $P(\\text{at least one})=0.3+0.4-0.12=0.58$. Since Route 1 being late is contained in at least one being late, $P(\\text{Route 1}\\mid\\text{at least one})=\\frac{0.3}{0.58}=\\frac{15}{29}$.",
+   "rationales": {
+    "B": "This is the unconditional probability that the Route 1 bus is late and ignores the information that at least one bus is late.",
+    "C": "This uses $0.3+0.4=0.7$ for the probability that at least one bus is late, forgetting to subtract the $0.12$ chance that both are late.",
+    "D": "This is the probability that only the Route 1 bus is late, $\\frac{0.18}{0.58}$, which leaves out mornings when both buses are late."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0256",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A print shop has two machines that jam independently of each other. On a given day, the probability that the first machine jams is $p$, and the probability that the second machine jams is $p+0.2$. The probability that exactly one of the two machines jams on a given day is $0.5$, and the probability that both machines jam on a given day is less than $0.3$. What is the probability that at least one machine jams on a given day?",
+   "choices": {
+    "A": "$0.65$",
+    "B": "$0.85$",
+    "C": "$0.80$",
+    "D": "$0.15$"
+   },
+   "answer": "A",
+   "explanation": "Exactly one jams with probability $p(1-(p+0.2))+(p+0.2)(1-p)=p(0.8-p)+(p+0.2)(1-p)=-2p^2+1.6p+0.2$. Setting this equal to $0.5$ gives $2p^2-1.6p+0.3=0$, so $p=\\frac{1.6\\pm\\sqrt{2.56-2.4}}{4}=\\frac{1.6\\pm0.4}{4}$, which is $0.5$ or $0.3$. If $p=0.5$, both jam with probability $0.5(0.7)=0.35$, which is not less than $0.3$; if $p=0.3$, both jam with probability $0.3(0.5)=0.15$. So $p=0.3$, and $P(\\text{at least one})=1-(0.7)(0.5)=0.65$.",
+   "rationales": {
+    "B": "This uses $p=0.5$, the other root of the equation, for which the probability that both machines jam is $0.35$, not less than $0.3$.",
+    "C": "This adds $p$ and $p+0.2$ with $p=0.3$ but does not subtract the probability that both machines jam.",
+    "D": "This is the probability that both machines jam with $p=0.3$, not the probability that at least one does."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0257",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Condition | Positive | Negative | Total |\n| Has condition | 80 | 20 | 100 |\n| Does not have condition | 90 | 810 | 900 |\n| Total | 170 | 830 | 1,000 |",
+   "prompt": "A clinic gave a screening test to 1,000 people. The table summarizes the results by whether each person actually has a certain condition. Every person who tested positive then took a second test. The second test was positive for 70 of these people, and it was negative for exactly $\\frac{1}{4}$ of the people with the condition who took it. A person is classified as positive only if both tests are positive. If one of the 1,000 people who was not classified as positive is selected at random, what is the probability that the person has the condition?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{4}{93}$",
+    "C": "$\\frac{2}{83}$",
+    "D": "$\\frac{1}{25}$"
+   },
+   "answer": "B",
+   "explanation": "Of the 80 people with the condition who tested positive on the first test, $\\frac14$ were negative on the second, so $\\frac34(80)=60$ were positive on both tests. The second test was positive for 70 people, so $70-60=10$ people without the condition were also positive on both. That means 70 people were classified as positive and $1{,}000-70=930$ were not. People with the condition who were not classified as positive: the 20 who were negative on the first test plus the $80-60=20$ who were negative on the second, a total of 40. The probability is $\\frac{40}{930}=\\frac{4}{93}$.",
+   "rationales": {
+    "A": "This is $\\frac{40}{100}$, the probability that a person with the condition was not classified as positive, which reverses the condition and the event asked about.",
+    "C": "This is $\\frac{20}{830}$, which counts only people who were negative on the first test and leaves out the 100 people who were negative on the second test.",
+    "D": "This is $\\frac{40}{1{,}000}$, a joint probability over all 1,000 people instead of a probability among the 930 people who were not classified as positive."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Box 1 contains 10 batteries, 2 of which are dead. Box 2 contains 3 dead batteries and some number of working batteries. If all the batteries from both boxes are combined and one battery is selected at random, the probability that it is dead is $\\frac{1}{8}$. If instead one of the two boxes is chosen at random, with each box equally likely, and then one battery is selected at random from that box, what is the probability that the battery is dead?",
+   "answer": "3/20",
+   "explanation": "Let $n$ be the number of batteries in box 2. The combined bin has $10+n$ batteries, $2+3=5$ of them dead, so $\\frac{5}{10+n}=\\frac18$, giving $n=30$. Choosing a box first: the probability of a dead battery is $\\frac12\\cdot\\frac{2}{10}+\\frac12\\cdot\\frac{3}{30}=\\frac{1}{10}+\\frac{1}{20}=\\frac{3}{20}$. This is larger than $\\frac18$ because choosing a box first gives each battery in the smaller box 1 a greater chance of being picked.",
+   "accept": [
+    ".15",
+    "0.15"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0259",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Grade | Drama | Band | Neither |\n| Tenth | 12 | $x$ | 15 |\n| Eleventh | 9 | 14 | 25 |\n| Twelfth | $y$ | 8 | 22 |",
+   "prompt": "The table shows the numbers of tenth-, eleventh-, and twelfth-grade students in an arts program who are in the drama group, the band, or neither, where $x$ and $y$ are positive integers. No student is in both the drama group and the band. If a twelfth grader in the program is selected at random, the probability that the student is in the band is $\\frac{1}{5}$. Also, the probability that a randomly selected tenth grader in the program is in the drama group is equal to the probability that a randomly selected member of the drama group is a tenth grader. If a member of the band is selected at random, what is the probability that the student is a tenth grader?",
+   "choices": {
+    "A": "$\\frac{4}{31}$",
+    "B": "$\\frac{2}{13}$",
+    "C": "$\\frac{4}{119}$",
+    "D": "$\\frac{26}{119}$"
+   },
+   "answer": "B",
+   "explanation": "Twelfth graders total $y+8+22=y+30$, so $\\frac{8}{y+30}=\\frac15$ gives $y=10$. The two equal probabilities have the same numerator, 12 (tenth graders in drama), so their denominators must be equal: the number of tenth graders equals the number of drama members. Tenth graders total $12+x+15=27+x$, and drama members total $12+9+10=31$, so $x=4$. Band members total $4+14+8=26$, and 4 of them are tenth graders, so the probability is $\\frac{4}{26}=\\frac{2}{13}$.",
+   "rationales": {
+    "A": "This is $\\frac{4}{31}$, the probability that a tenth grader is in the band, which reverses the conditional probability asked for.",
+    "C": "This is $\\frac{4}{119}$, the probability that a student in the whole program is a tenth grader in the band, a joint probability rather than one among band members.",
+    "D": "This is $\\frac{26}{119}$, the probability that a randomly selected student is in the band, which does not answer the question about tenth graders."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0260",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Number of people in household | Number of households |\n| 1 | 6 |\n| 2 | 12 |\n| 3 | 10 |\n| 4 | 8 |\n| 5 | 4 |",
+   "type": "free-response",
+   "prompt": "The frequency table shows the number of people living in each of 40 households on a certain street. One of the people living in these households who does not live alone will be selected at random. What is the probability that the selected person lives in a household of 4 or more people?",
+   "answer": "26/53",
+   "explanation": "The selection is of a person, not a household, so each household counts once for each person in it. People in households of 2 or more: $2(12)+3(10)+4(8)+5(4)=24+30+32+20=106$. People in households of 4 or more: $32+20=52$. The probability is $\\frac{52}{106}=\\frac{26}{53}$. (Counting households instead would give $\\frac{12}{34}$, which is not the probability for a randomly selected person.)",
+   "accept": [
+    ".4905",
+    ".4906",
+    "0.490",
+    "0.491"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0261",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A company used the following method to survey its employees about a sensitive question. Each employee privately rolled a fair six-sided number cube. If the cube showed 1 or 2, the employee answered \"yes\" no matter what; otherwise, the employee answered the question truthfully. The number cube results are independent of the employees' true answers. Of the responses, $46\\%$ were \"yes.\" Based on this method, what is the best estimate of the percent of employees whose truthful answer is \"yes\"? (Disregard the % sign when entering your answer. For example, if your answer is $25\\%$, enter 25.)",
+   "answer": "19",
+   "explanation": "Let $p$ be the proportion of employees whose truthful answer is yes. A response is yes if the cube shows 1 or 2 (probability $\\frac13$), or if it shows 3 through 6 (probability $\\frac23$) and the truthful answer is yes. So $\\frac13+\\frac23p=0.46$. Then $\\frac23p=0.46-\\frac13=\\frac{19}{150}$, and $p=\\frac{19}{150}\\cdot\\frac32=0.19$, which is $19\\%$.",
+   "source": "original"
+  }
+ ]
+}
