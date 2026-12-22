@@ -1,0 +1,21 @@
+{
+  "name": "daybreak-workers",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Daybreak API on Cloudflare Workers + D1 (drop-in alternative to server/app.py)",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "dev": "wrangler dev --local",
+    "test": "vitest run && node scripts/crosscheck-python.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "db:init:local": "wrangler d1 execute daybreak --local --file schema.sql",
+    "db:init:remote": "wrangler d1 execute daybreak --remote --file schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.176.2"
+  }
+}
