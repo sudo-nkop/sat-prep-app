@@ -1,5 +1,5 @@
 // Service worker — offline cache for the app shell.
-const CACHE = 'sat-app-v35';
+const CACHE = 'sat-app-v36';
 const ASSETS = [
   './',
   './index.html',
@@ -37,7 +37,8 @@ const ASSETS = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null))))
+      // cache: 'reload' skips the browser's HTTP cache, which could still hold the previous deploy
+      .then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, { cache: 'reload' })).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
