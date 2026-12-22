@@ -1,0 +1,499 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-inequalities-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "How many ordered pairs $(x, y)$ of positive integers satisfy both $3x + 5y \\le 40$ and $y \\ge x$?",
+   "answer": "19",
+   "explanation": "Count by values of $x$. Because $y \\ge x$ and $3x + 5y \\le 40$, we need $x \\le y \\le \\frac{40 - 3x}{5}$. For $x = 1$: $1 \\le y \\le 7.4$, so 7 pairs. For $x = 2$: $2 \\le y \\le 6.8$, so 5 pairs. For $x = 3$: $3 \\le y \\le 6.2$, so 4 pairs. For $x = 4$: $4 \\le y \\le 5.6$, so 2 pairs. For $x = 5$: $5 \\le y \\le 5$, so 1 pair. For $x = 6$: $6 \\le y \\le 4.4$, which is impossible. The total is $7 + 5 + 4 + 2 + 1 = 19$.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "If $1 \\le p \\le 4$ and $1 \\le q - p \\le 3$, which of the following describes all possible values of $2p - q$?",
+   "choices": {
+    "A": "$-5 \\le 2p - q \\le 6$",
+    "B": "$2 \\le 2p - q \\le 7$",
+    "C": "$-2 \\le 2p - q \\le 3$",
+    "D": "$0 \\le 2p - q \\le 1$"
+   },
+   "answer": "C",
+   "explanation": "Write $2p - q$ in terms of the two quantities that have known bounds: $2p - q = p - (q - p)$. The value is largest when $p$ is as large as possible and $q - p$ is as small as possible: $4 - 1 = 3$. It is smallest when $p$ is smallest and $q - p$ is largest: $1 - 3 = -2$. Since $p$ and $q - p$ can be chosen independently (for example $p = 4$, $q = 5$ gives 3 and $p = 1$, $q = 4$ gives $-2$), every value in between occurs. So $-2 \\le 2p - q \\le 3$.",
+   "rationales": {
+    "A": "This finds the range of $q$ ($2 \\le q \\le 7$) and then pairs it with $p$ as if $p$ and $q$ were independent; they are not, since $q$ depends on $p$.",
+    "B": "This computes $p + (q - p)$, which is just $q$, instead of $p - (q - p)$; the sign of the second term was dropped.",
+    "D": "This subtracts minimum from minimum and maximum from maximum; to get extremes of a difference, pair the largest $p$ with the smallest $q - p$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the solution region of a system of two linear inequalities is bounded by two lines. One is a dashed line through $(-2, 5)$ and $(4, -1)$, and the origin is not in the solution region of that inequality. The other is a solid line through $(0, 6)$ and $(3, 0)$, and the origin is in the solution region of that inequality. The point $(k, 2k)$ lies in the solution region of the system. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$1 < k \\le \\frac{3}{2}$",
+    "B": "$1 \\le k < \\frac{3}{2}$",
+    "C": "$k > 1$",
+    "D": "$k < 1$"
+   },
+   "answer": "A",
+   "explanation": "The first line has slope $\\frac{-1 - 5}{4 - (-2)} = -1$ and equation $y = -x + 3$. The origin gives $0 < 3$, so it lies below the line; since the origin is excluded and the line is dashed, the inequality is $y > -x + 3$. The second line has slope $-2$ and equation $y = -2x + 6$, or $2x + y = 6$; the origin satisfies $0 \\le 6$ and the line is solid, so the inequality is $2x + y \\le 6$. Substituting $(k, 2k)$: $2k > -k + 3$ gives $k > 1$, and $2k + 2k \\le 6$ gives $k \\le \\frac{3}{2}$. So $1 < k \\le \\frac{3}{2}$.",
+   "rationales": {
+    "B": "This swaps which endpoint is included; the dashed line gives the strict bound $k > 1$, and the solid line gives the inclusive bound $k \\le \\frac{3}{2}$.",
+    "C": "This uses only the dashed boundary and ignores the second inequality $2x + y \\le 6$, which caps $k$ at $\\frac{3}{2}$.",
+    "D": "This shades the side of the dashed line that contains the origin, giving $y < -x + 3$, even though the origin is stated to be outside that region."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In a class, exactly 11 students chose art as their elective, and this was at least $40\\%$ but no more than $45\\%$ of the students in the class. Exactly 7 students in the same class chose music, and this was at least $26\\%$ but no more than $30\\%$ of the students in the class. What is the greatest possible number of students in the class?",
+   "answer": "26",
+   "explanation": "Let $n$ be the number of students. Art gives $0.40n \\le 11 \\le 0.45n$: from $0.40n \\le 11$, $n \\le 27.5$, and from $11 \\le 0.45n$, $n \\ge 24.\\overline{4}$. Music gives $0.26n \\le 7 \\le 0.30n$: from $0.26n \\le 7$, $n \\le 26.92\\ldots$, and from $7 \\le 0.30n$, $n \\ge 23.\\overline{3}$. A larger class makes each percentage smaller, so the upper limits on $n$ come from the lower percentage bounds. Both conditions hold for whole numbers $25 \\le n \\le 26$, so the greatest possible class size is 26. Check: $\\frac{11}{26} \\approx 42.3\\%$ and $\\frac{7}{26} \\approx 26.9\\%$, while 27 students would make music only $25.9\\%$.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, $k$ is a constant, and the solution region of the system of inequalities $y > 2x + k$ and $y < -x + 4$ contains at least one point in Quadrant I, where $x > 0$ and $y > 0$. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$-8 < k < 4$",
+    "B": "$k \\le 4$",
+    "C": "$k < -8$",
+    "D": "$k < 4$"
+   },
+   "answer": "D",
+   "explanation": "The region lies above the line $y = 2x + k$ and below the line $y = -x + 4$, so for a given $x$ it contains points exactly when $2x + k < -x + 4$, that is, when $x < \\frac{4 - k}{3}$. A point in Quadrant I needs $x > 0$, so we need $\\frac{4 - k}{3} > 0$, or $k < 4$. Conversely, if $k < 4$, take a small positive $x$ with $x < \\frac{4 - k}{3}$; then $-x + 4$ is close to 4, so some $y$ with $\\max(0, 2x + k) < y < -x + 4$ exists, and that point is in Quadrant I. So the condition is $k < 4$. The vertex of the region does not have to lie in Quadrant I: for $k = -10$, the point $(1, 1)$ works.",
+   "rationales": {
+    "A": "This requires the intersection point $\\left(\\frac{4 - k}{3}, \\frac{8 + k}{3}\\right)$ itself to be in Quadrant I; the region can reach Quadrant I even when the vertex has a negative $y$-coordinate.",
+    "B": "At $k = 4$ the lines meet at $(0, 4)$ and the region lies entirely in $x < 0$, so the inclusive endpoint is wrong.",
+    "C": "This reverses the condition on the vertex's $y$-coordinate; values such as $k = 0$, which give the Quadrant I point $(1, 2.5)$, are left out."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A payment service charges a seller $2.9\\%$ of each transaction's total plus $\\$0.30$ per transaction. A seller sells candles at a single price per candle, and every transaction includes at least 5 candles. The seller wants the service's charge to be no more than $4\\%$ of the transaction's total for every such transaction. If the price per candle is a whole number of dollars, what is the least price per candle, in dollars, that meets this goal?",
+   "answer": "6",
+   "explanation": "For $n$ candles at $p$ dollars each, the total is $np$ and the goal is $0.029np + 0.30 \\le 0.04np$, or $0.011np \\ge 0.30$. For a fixed price the left side grows with $n$, so the hardest case is the smallest allowed transaction, $n = 5$; if the goal holds there, it holds for every larger $n$. With $n = 5$: $0.055p \\ge 0.30$, so $p \\ge 5.45\\ldots$, and the least whole-dollar price is $\\$6$. Check: at $\\$5$, a 5-candle transaction totals $\\$25$ and the charge is $\\$1.025$, more than $4\\%$ of $\\$25$ ($\\$1.00$); at $\\$6$, it totals $\\$30$ and the charge is $\\$1.17$, less than $\\$1.20$.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the system of inequalities $3x - 2y \\ge 6$ and $kx - 4y \\le c$, $k$ and $c$ are constants. If the system has no solution, which of the following could be the ordered pair $(k, c)$?",
+   "choices": {
+    "A": "$(6, 12)$",
+    "B": "$(6, 10)$",
+    "C": "$(3, 6)$",
+    "D": "$(6, 14)$"
+   },
+   "answer": "B",
+   "explanation": "Boundary lines that cross always leave points satisfying both inequalities, so the lines must be parallel: $kx - 4y$ must be a multiple of $3x - 2y$, which requires $k = 6$. Multiplying the first inequality by 2 gives $6x - 4y \\ge 12$. The second is $6x - 4y \\le c$. No point satisfies both exactly when $c < 12$. Of the choices, only $(6, 10)$ has $k = 6$ and $c < 12$: no value of $6x - 4y$ can be both at least 12 and at most 10.",
+   "rationales": {
+    "A": "With $c = 12$, every point on the line $6x - 4y = 12$ satisfies both inclusive inequalities, so the system has infinitely many solutions.",
+    "C": "This matches the $x$-coefficient 3 instead of scaling it with the $y$-coefficient; $3x - 4y = 6$ is not parallel to $3x - 2y = 6$, so the lines cross.",
+    "D": "With $c = 14$, the values $12 \\le 6x - 4y \\le 14$ form a strip of solutions; the inequality on $c$ was reversed."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, the graph of the inequality $ax + by \\le c$, where $a$, $b$, and $c$ are nonzero constants, has a boundary line with a negative slope and a positive $y$-intercept. The origin is not in the solution region of the inequality. Which of the following must be true?",
+   "choices": {
+    "A": "$a > 0$, $b > 0$, and $c > 0$",
+    "B": "$a > 0$, $b > 0$, and $c < 0$",
+    "C": "$a < 0$, $b < 0$, and $c < 0$",
+    "D": "$a < 0$, $b > 0$, and $c < 0$"
+   },
+   "answer": "C",
+   "explanation": "Substituting the origin gives $0 \\le c$. The origin is not a solution, so this is false and $c < 0$. The boundary $ax + by = c$ has $y$-intercept $\\frac{c}{b}$, which is positive; since $c < 0$, $b$ must be negative. The slope is $-\\frac{a}{b}$, which is negative, so $\\frac{a}{b} > 0$ and $a$ has the same sign as $b$: $a < 0$. Therefore $a < 0$, $b < 0$, and $c < 0$.",
+   "rationales": {
+    "A": "If $c > 0$, then the origin satisfies $0 \\le c$ and would be in the solution region, contradicting the given information.",
+    "B": "This gets $c < 0$ but keeps $b$ positive, which would make the $y$-intercept $\\frac{c}{b}$ negative instead of positive.",
+    "D": "With $a$ and $b$ of opposite signs, the slope $-\\frac{a}{b}$ would be positive, not negative as the problem states."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the inequality $-2 \\le \\frac{x - p}{q} \\le 2$, $p$ and $q$ are constants and $q < 0$. The solution set of the inequality is $1 \\le x \\le 13$. What is the value of $p + q$?",
+   "answer": "4",
+   "explanation": "Multiply all three parts by $q$. Because $q$ is negative, both inequality signs reverse: $-2q \\ge x - p \\ge 2q$. Add $p$: $p + 2q \\le x \\le p - 2q$ (note $2q$ is the smaller value since $q < 0$). Matching with $1 \\le x \\le 13$ gives $p + 2q = 1$ and $p - 2q = 13$. Adding the equations gives $2p = 14$, so $p = 7$, and then $2q = -6$, so $q = -3$. Therefore $p + q = 7 + (-3) = 4$.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the system of inequalities $2x + k > 3$ and $5 - x \\ge 1$, $k$ is a constant. If exactly 3 integers $x$ satisfy both inequalities, which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$-1 < k \\le 1$",
+    "B": "$-1 \\le k < 1$",
+    "C": "$5 \\le k < 7$",
+    "D": "$-3 < k \\le -1$"
+   },
+   "answer": "A",
+   "explanation": "The second inequality gives $x \\le 4$. The first gives $x > \\frac{3 - k}{2}$. The integer solutions are the integers greater than $\\frac{3 - k}{2}$ and at most 4; for exactly three of them they must be 2, 3, and 4. That requires 2 to be included and 1 to be excluded: $1 \\le \\frac{3 - k}{2} < 2$. Multiply by 2: $2 \\le 3 - k < 4$. Subtract 3: $-1 \\le -k < 1$. Multiply by $-1$ and reverse: $-1 < k \\le 1$. Check: $k = 1$ gives $x > 1$ (integers 2, 3, 4), while $k = -1$ gives $x > 2$ (only 3 and 4).",
+   "rationales": {
+    "B": "This forgets to reverse the signs when multiplying by $-1$ at the last step; at $k = -1$ only 3 and 4 satisfy the system.",
+    "C": "This solves $2x + k > 3$ as $x > \\frac{k - 3}{2}$, a sign error on $k$ when isolating $x$.",
+    "D": "This solves $5 - x \\ge 1$ as $x \\le 5$, so it looks for the integers 3, 4, and 5 instead of 2, 3, and 4."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A coach spent exactly $\\$120$ on soccer balls that cost $\\$9$ each and cones that cost $\\$4$ each. The coach bought at least 1 soccer ball for every 3 cones. What is the greatest number of cones the coach could have bought?",
+   "answer": "12",
+   "explanation": "Let $s$ be the number of balls and $c$ the number of cones, so $9s + 4c = 120$ and $3s \\ge c$. Since $4c$ and 120 are multiples of 4, $9s$ must be a multiple of 4, so $s$ is a multiple of 4: $s = 0, 4, 8,$ or $12$, giving $c = 30, 21, 12,$ or $3$. The condition $3s \\ge c$ fails for $(0, 30)$ and $(4, 21)$ but holds for $(8, 12)$ and $(12, 3)$. The greatest number of cones is 12. (Solving without the whole-number requirement, $3s = c$ gives $c = \\frac{120}{7} \\approx 17.1$, but no whole-number purchase near that value costs exactly $\\$120$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the inequality $a(x - 3) > b(x - 3)$, $a$ and $b$ are constants, and $x = 5$ is a solution to this inequality. Which of the following is the solution set of the inequality $b(x + 1) \\ge a(x + 1)$?",
+   "choices": {
+    "A": "$x \\ge -1$",
+    "B": "$x \\le -1$",
+    "C": "$x < -1$",
+    "D": "$x > 3$"
+   },
+   "answer": "B",
+   "explanation": "Rewrite the first inequality as $(a - b)(x - 3) > 0$. Since $x = 5$ is a solution, $2(a - b) > 0$, so $a - b > 0$, that is, $b - a < 0$. The second inequality is $(b - a)(x + 1) \\ge 0$. Dividing by the negative number $b - a$ reverses the sign: $x + 1 \\le 0$, so $x \\le -1$.",
+   "rationales": {
+    "A": "This divides by $b - a$ without reversing the sign; since $a > b$, the factor $b - a$ is negative, so the sign must flip.",
+    "C": "At $x = -1$ both sides equal 0 and $0 \\ge 0$ is true, so $-1$ belongs in the solution set of this inclusive inequality.",
+    "D": "This is the solution set of the first inequality, $x > 3$; the second inequality has the factor $x + 1$ and the opposite order of $a$ and $b$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the system of inequalities $4x - k > 3$ and $3x + k < 20$, $k$ is a positive integer. For how many values of $k$ does the system have at least one solution $x$ that is an integer?",
+   "answer": "8",
+   "explanation": "The system says $x > \\frac{3 + k}{4}$ and $x < \\frac{20 - k}{3}$. If $k \\le 8$, then $x = 3$ works: $12 - k > 3$ because $k < 9$, and $9 + k < 20$ because $k < 11$. If $k \\ge 9$, then $x > \\frac{3 + k}{4} \\ge 3$, so an integer solution would need $x \\ge 4$, but then $3x + k \\ge 12 + 9 = 21$, which is not less than 20. So exactly $k = 1, 2, \\ldots, 8$ work: 8 values. (For $k = 9$ and $k = 10$ the system still has non-integer solutions, for example $x = 3.3$ when $k = 10$, which is why counting real solutions gives the wrong total of 10.)",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the inequality $y \\ge 2x + c$, $c$ is a constant. The graph of the inequality in the $xy$-plane contains every point of the line $y = 2x + 1$ but no point of the line $y = 2x - 3$. How many integer values of $c$ are possible?",
+   "choices": {
+    "A": "4",
+    "B": "3",
+    "C": "5",
+    "D": "Infinitely many"
+   },
+   "answer": "A",
+   "explanation": "Every point of $y = 2x + 1$ satisfies $y \\ge 2x + c$ exactly when $2x + 1 \\ge 2x + c$, that is, $c \\le 1$; equality is allowed because the inequality is inclusive. No point of $y = 2x - 3$ satisfies it exactly when $2x - 3 < 2x + c$ for every $x$, that is, $c > -3$; if $c = -3$, the whole line $y = 2x - 3$ is on the boundary and included. So $-3 < c \\le 1$, and the integers are $-2, -1, 0, 1$: 4 values.",
+   "rationales": {
+    "B": "This excludes $c = 1$; with $c = 1$ the line $y = 2x + 1$ is the boundary itself, and the inclusive symbol keeps it in the graph.",
+    "C": "This includes $c = -3$, but then every point of $y = 2x - 3$ lies on the included boundary, violating the condition.",
+    "D": "This uses only the first condition, $c \\le 1$, and forgets that the line $y = 2x - 3$ must stay outside the graph, which requires $c > -3$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A teacher buys pens in packs of 6 and pencils in packs of 10. The teacher wants at least 100 items in total, and the number of pencils must be at least the number of pens but no more than 10 greater than the number of pens. What is the least total number of packs the teacher can buy?",
+   "answer": "15",
+   "explanation": "Let $p$ be packs of pens and $q$ packs of pencils, so there are $6p$ pens and $10q$ pencils. The conditions are $6p + 10q \\ge 100$ and $6p \\le 10q \\le 6p + 10$. Because the pencils are at least half of at least 100 items, $10q \\ge 50$, so $q \\ge 5$. If $q = 5$: the pens must number from 40 to 50, and the total needs at least 50 pens, so there would be exactly 50 pens, which is not a multiple of 6; impossible. If $q = 6$: the pens must number from 50 to 60, so $6p = 54$ or 60, and the total is at least 114 items; the smaller choice gives $9 + 6 = 15$ packs. If $q = 7$: there are at least 60 pens, so $p \\ge 10$ and the total is at least 17 packs. If $q \\ge 8$: there are at least $10q - 10 \\ge 70$ pens, so $p \\ge 12$ and the total is at least 20 packs. So the least total is 15.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the system of inequalities $y \\ge \\frac{1}{2}x + 1$, $y \\ge -2x + 11$, and $y \\le k$, $k$ is a constant. If the system has exactly one solution $(x, y)$, what is the value of $k$?",
+   "choices": {
+    "A": "1",
+    "B": "4",
+    "C": "3",
+    "D": "11"
+   },
+   "answer": "C",
+   "explanation": "The first two inequalities describe the points on or above both lines, a region shaped like a V opening upward. The two lines meet where $\\frac{1}{2}x + 1 = -2x + 11$, so $\\frac{5}{2}x = 10$, $x = 4$, and $y = 3$. To the left of $x = 4$ the line $y = -2x + 11$ is higher, and to the right the line $y = \\frac{1}{2}x + 1$ is higher, so the lowest point of the region is the vertex $(4, 3)$. The condition $y \\le k$ leaves exactly one point only when $k = 3$; for $k < 3$ there are no solutions, and for $k > 3$ there are infinitely many.",
+   "rationales": {
+    "A": "This is the $y$-intercept of $y = \\frac{1}{2}x + 1$, but at $x = 0$ the region requires $y \\ge 11$, so $(0, 1)$ is not in it.",
+    "B": "This is the $x$-coordinate of the vertex $(4, 3)$; the value of $k$ must match the vertex's $y$-coordinate.",
+    "D": "This is the larger $y$-intercept; with $k = 11$ the system has infinitely many solutions, including $(4, 3)$ and $(4, 5)$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the inequality $-4 \\le 3x - k \\le 10$, $k$ is a constant. Every value of $x$ with $2 \\le x \\le 5$ satisfies the inequality, but $x = 6$ does not. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$5 \\le k \\le 10$",
+    "B": "$5 \\le k < 8$",
+    "C": "$8 < k \\le 10$",
+    "D": "$-4 \\le k < 8$"
+   },
+   "answer": "B",
+   "explanation": "On $2 \\le x \\le 5$, the expression $3x - k$ increases from $6 - k$ to $15 - k$. All of these values lie between $-4$ and 10 exactly when $15 - k \\le 10$ and $6 - k \\ge -4$, so $5 \\le k \\le 10$. At $x = 6$ the value is $18 - k$. For $x = 6$ to fail, either $18 - k > 10$, giving $k < 8$, or $18 - k < -4$, giving $k > 22$, which contradicts $k \\le 10$. Combining, $5 \\le k < 8$.",
+   "rationales": {
+    "A": "This uses only the condition on $2 \\le x \\le 5$ and ignores that $x = 6$ must fail, which rules out $8 \\le k \\le 10$.",
+    "C": "This reverses the condition at $x = 6$; for $k$ between 8 and 10, $18 - k$ is between 8 and 10, so $x = 6$ would be a solution.",
+    "D": "This lower bound comes from requiring the inequality for at least one $x$ in the interval instead of every $x$; $k = 0$ fails at $x = 5$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "For a linear function $h$, $h(0) \\ge 3$, $h(4) \\le -5$, and $h(-2) \\le 15$. Which of the following describes all possible values of the slope $m$ of the graph of $y = h(x)$?",
+   "choices": {
+    "A": "$m \\le -2$",
+    "B": "$-3 \\le m \\le -2$",
+    "C": "$-6 < m < -2$",
+    "D": "$-6 \\le m \\le -2$"
+   },
+   "answer": "D",
+   "explanation": "Write $h(4) = h(0) + 4m$ and $h(-2) = h(0) - 2m$. From $h(0) + 4m \\le -5$ and $h(0) \\ge 3$: $4m \\le -5 - h(0) \\le -8$, so $m \\le -2$. From $h(0) - 2m \\le 15$: $2m \\ge h(0) - 15 \\ge -12$, so $m \\ge -6$. Every slope in $-6 \\le m \\le -2$ works with $h(0) = 3$: then $h(4) = 3 + 4m \\le -5$ and $h(-2) = 3 - 2m \\le 15$. The endpoints are reachable (for example $m = -2$ gives $h(4) = -5$ exactly), so $-6 \\le m \\le -2$.",
+   "rationales": {
+    "A": "This uses only $h(0) \\ge 3$ and $h(4) \\le -5$ and ignores the condition $h(-2) \\le 15$, which forbids slopes steeper than $-6$.",
+    "B": "This treats the distance from $x = -2$ to $x = 0$ as 4 instead of 2, so it divides $-12$ by 4 and gets $m \\ge -3$.",
+    "C": "All three conditions are inclusive, so the boundary slopes are possible; $m = -2$ with $h(0) = 3$ gives $h(4) = -5$ exactly."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "At a banquet, if 6 guests sit at each table, at least 4 guests are left without a seat. If 8 guests sit at each table instead, at least 9 seats are left empty. There are no more than 60 guests. How many different numbers of guests are possible?",
+   "choices": {
+    "A": "2",
+    "B": "15",
+    "C": "6",
+    "D": "9"
+   },
+   "answer": "D",
+   "explanation": "Let $t$ be the number of tables and $g$ the number of guests. The conditions are $g \\ge 6t + 4$ and $8t \\ge g + 9$, so $6t + 4 \\le g \\le 8t - 9$. This requires $2t \\ge 13$, so $t \\ge 7$ since $t$ is a whole number. For $t = 7$: $46 \\le g \\le 47$ (2 values). For $t = 8$: $52 \\le g \\le 55$ (4 values). For $t = 9$: $58 \\le g \\le 63$, and with $g \\le 60$ this gives 58, 59, 60 (3 values). For $t \\ge 10$, $g \\ge 64$, too many. The values do not overlap, so there are $2 + 4 + 3 = 9$ possible numbers of guests.",
+   "rationales": {
+    "A": "This counts only the 7-table case; 8 or 9 tables also work and give more possible numbers of guests.",
+    "B": "This counts every whole number from 46 to 60, but values such as 48 to 51 and 56 to 57 fit no whole number of tables.",
+    "C": "This counts the 7- and 8-table cases but leaves out 9 tables, which allow 58, 59, and 60 guests."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A caterer prepares $x$ trays of sandwiches and $y$ trays of salads, where $x$ and $y$ are whole numbers. Each sandwich tray takes 6 half-hour units of kitchen time and each salad tray takes 4, with at most 49 units available, and at most 10 trays fit in the refrigerator. Each sandwich tray earns a profit of $\\$30$ and each salad tray earns $\\$20$. What is the greatest possible total profit, in dollars?",
+   "answer": "240",
+   "explanation": "The constraints are $6x + 4y \\le 49$ and $x + y \\le 10$, and the profit is $30x + 20y = 5(6x + 4y)$. So the profit is at most $5 \\cdot 49 = 245$, and this bound is reached along the whole edge $6x + 4y = 49$ (between its corners), so the two corners tie. But $6x + 4y$ is even for whole numbers, so $6x + 4y \\le 48$ and the profit is at most $5 \\cdot 48 = 240$. This is reachable, for example with $x = 4$, $y = 6$ ($24 + 24 = 48$ units, 10 trays) or $x = 8$, $y = 0$. Rounding the corner $(4.5, 5.5)$ to $(5, 5)$ would need 50 units, which is too many. The greatest profit is $\\$240$.",
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the inequality $2(3 - x) + ax \\ge b$, $a$ and $b$ are constants. If every nonnegative value of $x$ is a solution to the inequality, which of the following describes all possible values of $a$ and $b$?",
+   "choices": {
+    "A": "$a \\ge 0$ and $b \\le 6$",
+    "B": "$a \\ge 2$ and $b \\ge 6$",
+    "C": "$a \\ge 2$ and $b \\le 6$",
+    "D": "$a > 2$ and $b < 6$"
+   },
+   "answer": "C",
+   "explanation": "Rewrite the left side as $(a - 2)x + 6$. At $x = 0$ the inequality says $6 \\ge b$, so $b \\le 6$ is required. If $a - 2 < 0$, the left side decreases without limit as $x$ grows, so large values of $x$ would fail; thus $a - 2 \\ge 0$, or $a \\ge 2$. Conversely, if $a \\ge 2$ and $b \\le 6$, then for every $x \\ge 0$, $(a - 2)x + 6 \\ge 6 \\ge b$. So the condition is exactly $a \\ge 2$ and $b \\le 6$.",
+   "rationales": {
+    "A": "This forgets the $-2x$ from distributing $2(3 - x)$; with $a = 1$, for example, $6 - x \\ge b$ fails for large $x$.",
+    "B": "This reverses the condition at $x = 0$; the inequality there reads $6 \\ge b$, so $b$ cannot exceed 6.",
+    "D": "These strict signs exclude valid pairs; with $a = 2$ and $b = 6$ the inequality becomes $6 \\ge 6$, true for every $x$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "In the inequality $3(x - a) \\le 5x + 7$, $a$ is a constant. If $x = -4$ is NOT a solution to the inequality but $x = -1$ is a solution, which of the following describes all possible values of $a$?",
+   "choices": {
+    "A": "$-\\frac{5}{3} \\le a < \\frac{1}{3}$",
+    "B": "$-5 \\le a < 1$",
+    "C": "$a < \\frac{1}{3}$",
+    "D": "$-\\frac{5}{3} \\le a \\le \\frac{1}{3}$"
+   },
+   "answer": "A",
+   "explanation": "Expand: $3x - 3a \\le 5x + 7$, so $-2x \\le 7 + 3a$. Dividing by $-2$ reverses the sign: $x \\ge -\\frac{7 + 3a}{2}$. For $x = -4$ to fail, $-4 < -\\frac{7 + 3a}{2}$, so $8 > 7 + 3a$ and $a < \\frac{1}{3}$. For $x = -1$ to work, $-1 \\ge -\\frac{7 + 3a}{2}$, so $2 \\le 7 + 3a$ and $a \\ge -\\frac{5}{3}$. Together, $-\\frac{5}{3} \\le a < \\frac{1}{3}$. (Check $a = \\frac{1}{3}$: the solution set is $x \\ge -4$, which includes $-4$, so that value is excluded.)",
+   "rationales": {
+    "B": "This distributes $3(x - a)$ as $3x - a$, which changes both bounds to $-5 \\le a < 1$.",
+    "C": "This uses only the condition that $x = -4$ is not a solution and ignores the requirement that $x = -1$ is a solution.",
+    "D": "At $a = \\frac{1}{3}$ the solution set is $x \\ge -4$, so $x = -4$ would be a solution; that endpoint must be excluded."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "Drone $P$ descends at a constant rate; 2 minutes after it starts descending it is at an altitude of 1,700 meters, and 7 minutes after it starts it is at 1,100 meters. At the same moment drone $P$ starts descending, drone $Q$ starts climbing from an altitude of 100 meters at a constant rate of 80 meters per minute. For how many minutes are both drones at altitudes between 500 meters and 1,400 meters, inclusive, at the same time?",
+   "choices": {
+    "A": "7.5",
+    "B": "11.25",
+    "C": "11.75",
+    "D": "7"
+   },
+   "answer": "D",
+   "explanation": "Drone $P$ loses $1{,}700 - 1{,}100 = 600$ meters in 5 minutes, or 120 meters per minute, so its altitude is $1{,}700 - 120(t - 2) = 1{,}940 - 120t$. Solving $500 \\le 1{,}940 - 120t \\le 1{,}400$ gives $4.5 \\le t \\le 12$. Drone $Q$'s altitude is $100 + 80t$, and $500 \\le 100 + 80t \\le 1{,}400$ gives $5 \\le t \\le 16.25$. Both conditions hold when $5 \\le t \\le 12$, which lasts $12 - 5 = 7$ minutes.",
+   "rationales": {
+    "A": "This is how long drone $P$ alone is in the range, from $t = 4.5$ to $t = 12$, ignoring drone $Q$.",
+    "B": "This is how long drone $Q$ alone is in the range, from $t = 5$ to $t = 16.25$, ignoring drone $P$.",
+    "C": "This measures from the earliest start to the latest end, $4.5$ to $16.25$, which is when at least one drone is in range, not both."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The integers $x$ and $y$ are nonnegative and satisfy both $x + 2y \\le 11$ and $3x + y \\le 15$. What is the greatest possible value of $3x + 2y$?",
+   "choices": {
+    "A": "15",
+    "B": "18",
+    "C": "19",
+    "D": "20"
+   },
+   "answer": "B",
+   "explanation": "Without the integer condition, the maximum of $3x + 2y$ is at the corner where $x + 2y = 11$ and $3x + y = 15$ meet: $x = 3.8$, $y = 3.6$, value $18.6$. So an integer point gives at most 18. Check whether 18 is reached: $(4, 3)$ satisfies $4 + 6 = 10 \\le 11$ and $12 + 3 = 15 \\le 15$, and $3(4) + 2(3) = 18$. Since 18 is achievable and 19 exceeds $18.6$, the greatest value is 18.",
+   "rationales": {
+    "A": "This rounds the corner $(3.8, 3.6)$ down to $(3, 3)$; the point $(4, 3)$ is also allowed and gives a larger value.",
+    "C": "This rounds the corner value $18.6$ up to 19, but no point of the region, integer or not, gives more than $18.6$.",
+    "D": "This rounds the corner to $(4, 4)$, which violates $x + 2y \\le 11$ because $4 + 8 = 12$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-linear-inequalities-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A truck carries crates of two types. Each type-$P$ crate weighs 35 kilograms and costs $\\$60$ to ship, and each type-$Q$ crate weighs 20 kilograms and costs $\\$25$ to ship. On a trip, the total weight can be at most 1,000 kilograms, the total shipping cost can be at most $\\$1{,}500$, and the number of type-$Q$ crates must be at least half the number of type-$P$ crates. What is the greatest number of type-$P$ crates the truck can carry on one trip?",
+   "choices": {
+    "A": "25",
+    "B": "22",
+    "C": "20",
+    "D": "21"
+   },
+   "answer": "C",
+   "explanation": "Let $p$ and $q$ be the numbers of crates. To fit as many type-$P$ crates as possible, use the fewest type-$Q$ crates allowed, $q \\ge \\frac{p}{2}$. The cost condition $60p + 25q \\le 1{,}500$ with $q \\ge \\frac{p}{2}$ requires $60p + 12.5p \\le 1{,}500$, so $p \\le 20.\\overline{6}$ and $p \\le 20$. The weight condition requires $35p + 10p \\le 1{,}000$, so $p \\le 22.\\overline{2}$, which is weaker. With $p = 20$ and $q = 10$: weight $700 + 200 = 900$ and cost $1{,}200 + 250 = 1{,}450$, both within limits. So the greatest number is 20.",
+   "rationales": {
+    "A": "This divides the budget by the type-$P$ cost alone ($1{,}500 \\div 60$), ignoring that type-$Q$ crates must also be paid for.",
+    "B": "This uses only the weight limit; 22 type-$P$ crates need at least 11 type-$Q$ crates, costing $\\$1{,}595$, over budget.",
+    "D": "This rounds $20.\\overline{6}$ up; 21 type-$P$ crates need at least 11 type-$Q$ crates, costing $\\$1{,}535$, over budget."
+   },
+   "source": "original"
+  }
+ ]
+}

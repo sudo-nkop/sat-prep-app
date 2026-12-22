@@ -1,0 +1,501 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a factory, each finished part is examined by two inspectors who work independently. For any part, the probability that inspector $X$ flags it is twice the probability that inspector $Y$ flags it. The probability that a part is flagged by at least one of the two inspectors is $0.72$. What is the probability that a randomly selected part is flagged by inspector $X$ but not by inspector $Y$?",
+   "choices": {
+    "A": "$0.48$",
+    "B": "$0.42$",
+    "C": "$0.60$",
+    "D": "$0.54$"
+   },
+   "answer": "B",
+   "explanation": "Let $p$ be the probability that $Y$ flags a part, so $X$ flags it with probability $2p$. By independence, $P(\\text{both})=2p\\cdot p=2p^2$, and $P(\\text{at least one})=2p+p-2p^2=3p-2p^2$. Setting $3p-2p^2=0.72$ gives $2p^2-3p+0.72=0$, so $p=\\frac{3\\pm\\sqrt{9-5.76}}{4}=\\frac{3\\pm1.8}{4}$, which is $1.2$ or $0.3$. A probability cannot exceed 1, so $p=0.3$ and $P(X)=0.6$. Then $P(X\\text{ and not }Y)=0.6(1-0.3)=0.42$.",
+   "rationales": {
+    "A": "This treats the two inspections as mutually exclusive, so $3p=0.72$ and $2p=0.48$, ignoring the overlap that independence creates.",
+    "C": "This is the full probability that inspector $X$ flags the part, which still includes the parts that $Y$ also flags.",
+    "D": "This is the probability that exactly one inspector flags the part, $0.72-0.18$, which also counts parts flagged only by $Y$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An integer is selected at random from the integers 1 through 300, inclusive. Given that the selected integer is divisible by 4 or by 6, what is the probability that it is divisible by exactly one of the numbers 4 and 6?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{3}{5}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "D",
+   "explanation": "There are $\\frac{300}{4}=75$ multiples of 4 and $\\frac{300}{6}=50$ multiples of 6. An integer divisible by both 4 and 6 is divisible by their least common multiple, 12, and there are $\\frac{300}{12}=25$ of those. So $75+50-25=100$ integers are divisible by 4 or 6 (the given condition). Of these, the ones divisible by exactly one number are $(75-25)+(50-25)=75$. The conditional probability is $\\frac{75}{100}=\\frac{3}{4}$.",
+   "rationales": {
+    "A": "This divides the 75 integers divisible by exactly one number by all 300 integers, ignoring the given condition.",
+    "B": "This uses $75+50=125$ as the number divisible by 4 or 6, counting the 25 multiples of 12 twice in the denominator.",
+    "C": "This counts only the 50 multiples of 4 that are not multiples of 6 and forgets the 25 multiples of 6 that are not multiples of 4."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A seed tin contains 10 sunflower seeds and 50 bean seeds. At the end of each week, a gardener adds 3 sunflower seeds to the tin and removes 2 bean seeds from it. After how many weeks will the probability that a seed selected at random from the tin is a sunflower seed first be greater than $0.4$?",
+   "answer": "6",
+   "explanation": "After $w$ weeks the tin holds $10+3w$ sunflower seeds and $50-2w$ bean seeds, so $60+w$ seeds in all. The condition is $\\frac{10+3w}{60+w}>0.4$, so $10+3w>24+0.4w$, which gives $2.6w>14$ and $w>5.38\\ldots$. The smallest whole number of weeks is 6. Check: after 5 weeks the probability is $\\frac{25}{65}\\approx0.385$, and after 6 weeks it is $\\frac{28}{66}\\approx0.424$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A fair six-sided number cube with faces numbered 1 through 6 is rolled to get a value $a$, and a fair spinner with four equal sections numbered 1 through 4 is spun to get a value $b$. What is the probability that the equation $x^2+ax+b=0$ has two distinct real solutions?",
+   "choices": {
+    "A": "$\\frac{13}{24}$",
+    "B": "$\\frac{5}{8}$",
+    "C": "$\\frac{3}{8}$",
+    "D": "$\\frac{19}{24}$"
+   },
+   "answer": "A",
+   "explanation": "The equation has two distinct real solutions exactly when its discriminant is positive: $a^2-4b>0$, or $a^2>4b$. There are $6\\cdot4=24$ equally likely pairs $(a,b)$. For $a=1$: $1>4b$ never. For $a=2$: $4>4b$ needs $b<1$, never. For $a=3$: $9>4b$ gives $b=1,2$ (2 pairs). For $a=4$: $16>4b$ gives $b=1,2,3$ (3 pairs). For $a=5$ and $a=6$, all 4 values of $b$ work (8 pairs). The total is $2+3+8=13$, so the probability is $\\frac{13}{24}$.",
+   "rationales": {
+    "B": "This uses $a^2\\ge4b$, which also counts the pairs $(2,1)$ and $(4,4)$ that give exactly one repeated solution.",
+    "C": "This is the probability that the discriminant is negative, meaning no real solutions, which is the opposite of the condition asked.",
+    "D": "This drops the factor of 4 in the discriminant and counts pairs with $a^2>b$, which overstates how many equations have real solutions."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An integer $x$ is selected at random from the integers 1 through 25, inclusive. What is the probability that the point $(x,\\,x^2-12x)$ lies below the line $y=2x-24$ in the $xy$-plane?",
+   "choices": {
+    "A": "$\\frac{11}{25}$",
+    "B": "$\\frac{9}{25}$",
+    "C": "$\\frac{14}{25}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The point lies below the line when $x^2-12x<2x-24$, or $x^2-14x+24<0$. Factoring gives $(x-2)(x-12)<0$, which holds when $2<x<12$. The integers that satisfy this are $3,4,\\ldots,11$, which is 9 integers. The probability is $\\frac{9}{25}$.",
+   "rationales": {
+    "A": "This uses $\\le$ and includes $x=2$ and $x=12$, where the point lies on the line rather than below it.",
+    "C": "This counts the integers outside the interval, $x=1$ and $x=13$ through $25$, where the point lies above the line.",
+    "D": "This finds the 10 integers from 2 through 11, which includes the root $x=2$ where the point is on the line."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Five speakers, including Eli and Dana, will give talks at a science fair, and the speaking order will be chosen at random, with all orders equally likely. Given that Eli speaks before Dana, what is the probability that Dana is the last of the five speakers?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "D",
+   "explanation": "By symmetry, Eli speaks before Dana in exactly half of the $5!=120$ orders, so the condition has probability $\\frac{1}{2}$. If Dana is last, Eli automatically speaks before Dana, so $P(\\text{Dana last and Eli before Dana})=P(\\text{Dana last})=\\frac{1}{5}$. Therefore the conditional probability is $\\frac{1/5}{1/2}=\\frac{2}{5}$.",
+   "rationales": {
+    "A": "This is the unconditional probability that Dana speaks last, which ignores the information that Eli speaks before Dana.",
+    "B": "This assumes the condition only removes the first position for Dana, leaving four equally likely positions, but the remaining positions are not equally likely.",
+    "C": "This multiplies $\\frac{1}{5}$ by $\\frac{1}{2}$ instead of dividing by the probability of the given condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A game uses two bags. Bag 1 contains 3 red chips and 5 white chips. Bag 2 contains $n$ red chips and 7 white chips. A player rolls a fair six-sided number cube: if it shows 1 or 2, the player draws one chip at random from bag 1; otherwise, the player draws one chip at random from bag 2. If the probability that the player draws a red chip is $\\frac{1}{2}$, what is the value of $n$?",
+   "answer": "9",
+   "explanation": "Bag 1 is used with probability $\\frac{2}{6}=\\frac{1}{3}$ and bag 2 with probability $\\frac{2}{3}$. Then $P(\\text{red})=\\frac{1}{3}\\cdot\\frac{3}{8}+\\frac{2}{3}\\cdot\\frac{n}{n+7}=\\frac{1}{2}$. Since $\\frac{1}{3}\\cdot\\frac{3}{8}=\\frac{1}{8}$, this gives $\\frac{2}{3}\\cdot\\frac{n}{n+7}=\\frac{3}{8}$, so $\\frac{n}{n+7}=\\frac{9}{16}$. Cross-multiplying, $16n=9n+63$, so $7n=63$ and $n=9$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "The frequency table shows the number of goals a soccer team scored in each of its matches last season, where $k$ is a positive integer. The mean number of goals per match was $1.75$. If one of the matches in which the team scored at least 1 goal is selected at random, what is the probability that the team scored more goals in that match than the median number of goals per match for the season?",
+   "choices": {
+    "A": "$\\frac{7}{24}$",
+    "B": "$\\frac{7}{18}$",
+    "C": "$\\frac{7}{9}$",
+    "D": "$\\frac{7}{32}$"
+   },
+   "answer": "B",
+   "explanation": "There are $6+k+7+4+3=k+20$ matches and $0+k+14+12+12=k+38$ goals. The mean gives $\\frac{k+38}{k+20}=1.75$, so $k+38=1.75k+35$, $0.75k=3$, and $k=4$. With 24 matches, the median is the mean of the 12th and 13th values in order. The first 6 values are 0, the next 4 are 1 (through the 10th), and the next 7 are 2 (11th through 17th), so the median is 2. Matches with at least 1 goal number $4+7+4+3=18$; of these, the ones with more than 2 goals number $4+3=7$. The probability is $\\frac{7}{18}$.",
+   "rationales": {
+    "A": "This divides the 7 matches above the median by all 24 matches, ignoring that the selection is only from matches with at least 1 goal.",
+    "C": "This counts matches with at least the median, including the 7 matches with exactly 2 goals, instead of strictly more than the median.",
+    "D": "This leaves the 6 scoreless matches out of the total when using the mean, giving $k=18$ and 32 matches with at least 1 goal."
+   },
+   "passage": "| Goals scored | Number of matches |\n| 0 | 6 |\n| 1 | $k$ |\n| 2 | 7 |\n| 3 | 4 |\n| 4 | 3 |",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A spinner lands on either red or white, and each spin is independent of the others. The probability that the spinner lands on red is less than the probability that it lands on white. When the spinner is spun twice, the probability that both spins land on the same color is $0.58$. What is the probability that three spins all land on white? (Express your answer as a decimal.)",
+   "answer": ".343",
+   "explanation": "Let $p$ be the probability of red, so white has probability $1-p$. Two spins match with probability $p^2+(1-p)^2=0.58$, so $2p^2-2p+1=0.58$, or $p^2-p+0.21=0$. This factors as $(p-0.3)(p-0.7)=0$. Red is less likely than white, so $p=0.3$ and white has probability $0.7$. Three white spins have probability $0.7^3=0.343$.",
+   "accept": [
+    "0.343"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A greenhouse study recorded whether each plant in a trial flowered and where it was grown, as shown in the table, where $x$ is a positive integer. If one plant from the trial is selected at random, the probability that it flowered is $\\frac{1}{3}$. If one of the plants that flowered is selected at random, what is the probability that it was grown outdoors?",
+   "choices": {
+    "A": "$\\frac{13}{36}$",
+    "B": "$\\frac{8}{21}$",
+    "C": "$\\frac{13}{21}$",
+    "D": "$\\frac{13}{63}$"
+   },
+   "answer": "C",
+   "explanation": "Plants that flowered: $x+(x+5)=2x+5$. All plants: $x+(2x+3)+(x+5)+(3x-1)=7x+7$. So $\\frac{2x+5}{7x+7}=\\frac{1}{3}$, giving $6x+15=7x+7$ and $x=8$. Then 8 indoor plants and $8+5=13$ outdoor plants flowered, 21 in all. The probability that a flowering plant was grown outdoors is $\\frac{13}{21}$.",
+   "rationales": {
+    "A": "This is $\\frac{13}{13+23}$, the probability that an outdoor plant flowered, which conditions on location instead of on flowering.",
+    "B": "This is the share of flowering plants that were grown indoors, $\\frac{8}{21}$, which answers for the wrong group.",
+    "D": "This divides the 13 outdoor flowering plants by all 63 plants, which is a joint probability rather than a conditional one."
+   },
+   "passage": "| Location | Flowered | Did not flower |\n| Indoors | $x$ | $2x+3$ |\n| Outdoors | $x+5$ | $3x-1$ |",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A city surveyed residents in three age groups about whether they use its transit app. The table shows the number of residents surveyed in each group and the percent of each group who use the app. If one of the surveyed app users who is not in the 18–29 group is selected at random, what is the probability that the user is in the 50 and older group?",
+   "choices": {
+    "A": "$\\frac{3}{7}$",
+    "B": "$\\frac{9}{34}$",
+    "C": "$\\frac{5}{8}$",
+    "D": "$\\frac{9}{50}$"
+   },
+   "answer": "A",
+   "explanation": "App users in each group: 18–29: $0.65(200)=130$; 30–49: $0.40(300)=120$; 50 and older: $0.18(500)=90$. App users not in the 18–29 group number $120+90=210$, and 90 of them are 50 or older. The probability is $\\frac{90}{210}=\\frac{3}{7}$.",
+   "rationales": {
+    "B": "This is $\\frac{90}{340}$, which divides by all 340 app users and fails to exclude the 130 users in the 18–29 group.",
+    "C": "This is $\\frac{500}{800}$, the share of surveyed residents outside the 18–29 group who are 50 or older, which ignores app use entirely.",
+    "D": "This is the percent of the 50 and older group who use the app, $18\\%$, which conditions on age instead of on being an app user."
+   },
+   "passage": "| Age group | Number surveyed | Percent who use the app |\n| 18–29 | 200 | $65\\%$ |\n| 30–49 | 300 | $40\\%$ |\n| 50 and older | 500 | $18\\%$ |",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A spinner lands on red, blue, or green. The probability of red is twice the probability of blue, and the probability of green is $0.2$ less than the sum of the probabilities of red and blue. The spinner is spun twice, and the spins are independent. Given that the two spins land on different colors, what is the probability that neither spin lands on blue?",
+   "choices": {
+    "A": "$\\frac{8}{25}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{16}{25}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let the probability of blue be $b$. Then red is $2b$ and green is $3b-0.2$, so $2b+b+3b-0.2=1$, giving $b=0.2$, red $=0.4$, and green $=0.4$. The probability that the spins match is $0.4^2+0.2^2+0.4^2=0.36$, so they differ with probability $0.64$. Different colors with no blue means one red and one green, in either order: $2(0.4)(0.4)=0.32$. The conditional probability is $\\frac{0.32}{0.64}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $0.32$, the unconditional probability of one red and one green spin, which is not divided by the probability of different colors.",
+    "B": "This treats the three possible color pairs as equally likely, but pairs involving blue are less likely because blue has probability $0.2$.",
+    "C": "This is $0.64$, the probability that the two spins land on different colors, which is the given condition, not the event asked about."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A dental clinic sent appointment reminder texts to exactly $50\\%$ of its patients scheduled for a certain week. Of the patients who received a text, $60\\%$ kept their appointment. Of the patients who kept their appointment, at least half had received a text. Which of the following could be the proportion of all patients scheduled that week who kept their appointment?",
+   "choices": {
+    "A": "$0.25$",
+    "B": "$0.55$",
+    "C": "$0.70$",
+    "D": "$0.85$"
+   },
+   "answer": "B",
+   "explanation": "Let $P$ be the proportion of all patients who kept their appointment. Patients who were texted and kept their appointment make up $0.5(0.6)=0.30$ of all patients, so $P\\ge0.30$. Because at least half of those who kept their appointment were texted, $0.30\\ge\\frac{1}{2}P$, so $P\\le0.60$. (This is stricter than the bound $P\\le0.30+0.50=0.80$ from the untexted patients.) Only $0.55$ satisfies $0.30\\le P\\le0.60$.",
+   "rationales": {
+    "A": "This is less than $0.30$, the proportion of all patients who were texted and kept their appointment, so it is impossible.",
+    "C": "This satisfies the bound $P\\le0.80$ but ignores the condition that at least half of the patients who kept their appointment were texted, which requires $P\\le0.60$.",
+    "D": "This exceeds even $0.80$, which would require more than all of the untexted patients to keep their appointments."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A pond contains 160 fish, and $25\\%$ of them are trout. Over the next year, the number of trout increases by $20\\%$ and the number of fish that are not trout decreases by $x\\%$. After that year, the probability that a fish selected at random from the pond is a trout is $0.32$. What is the value of $x$?",
+   "answer": "15",
+   "explanation": "Initially there are $0.25(160)=40$ trout and $120$ other fish. After the year there are $1.2(40)=48$ trout. Let $y$ be the new number of other fish; then $\\frac{48}{48+y}=0.32$, so $48=15.36+0.32y$ and $y=102$. The other fish decreased from 120 to 102, which is a decrease of $\\frac{18}{120}=0.15$, or $15\\%$, so $x=15$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A computer program selects an integer $N$ at random from the integers 1 through 50, inclusive. Then a fair six-sided number cube with faces numbered 1 through 6 is rolled. If this two-step experiment is repeated 900 times, how many of the 900 repetitions would be expected to have a roll that is a factor of $N$?",
+   "answer": "363",
+   "explanation": "Each roll value $d$ has probability $\\frac{1}{6}$. Given $d$, the probability that $d$ divides $N$ is the number of multiples of $d$ from 1 to 50, divided by 50: for $d=1,2,3,4,5,6$ these counts are $50,25,16,12,10,8$, which total $121$. So the probability for one repetition is $\\frac{1}{6}\\cdot\\frac{121}{50}=\\frac{121}{300}$, and the expected number of repetitions is $900\\cdot\\frac{121}{300}=363$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Two fair six-sided number cubes, each with faces numbered 1 through 6, are rolled, giving values $a$ and $b$. What is the probability that the point $(a,b)$ lies inside, but not on, the circle in the $xy$-plane with equation $x^2+y^2-6x-8y+16=0$?",
+   "choices": {
+    "A": "$\\frac{3}{4}$",
+    "B": "$\\frac{35}{36}$",
+    "C": "$\\frac{25}{36}$",
+    "D": "$1$"
+   },
+   "answer": "C",
+   "explanation": "Completing the square gives $(x-3)^2+(y-4)^2=-16+9+16=9$, a circle with center $(3,4)$ and radius 3. A point is strictly inside when $(a-3)^2+(b-4)^2<9$. Counting the 36 pairs by $a$: $a=1$ or $a=5$ ($(a-3)^2=4$) needs $(b-4)^2<5$, so $b=2,3,4,5,6$ (5 each, 10 total); $a=2$ or $a=4$ needs $(b-4)^2<8$, so $b=2,\\ldots,6$ (10 total); $a=3$ needs $(b-4)^2<9$, so $b=2,\\ldots,6$ (5); $a=6$ needs $(b-4)^2<0$ (none). Total $10+10+5=25$, so the probability is $\\frac{25}{36}$.",
+   "rationales": {
+    "A": "This also counts the two points on the circle, $(3,1)$ and $(6,4)$, using $\\le9$ instead of the strict inequality.",
+    "B": "This uses the constant 16 from the equation as the squared radius instead of completing the square to get $r^2=9$.",
+    "D": "This adds 16 to the right side instead of subtracting it, giving $r^2=41$, a circle so large that every point qualifies."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A culture contains cells of two strains, $A$ and $B$. Initially, $80\\%$ of the cells are strain $A$. Each hour, the number of strain $A$ cells increases by $50\\%$ and the number of strain $B$ cells doubles. After 3 hours, one cell is selected at random from the culture. What is the probability that it is a strain $B$ cell?",
+   "answer": "16/43",
+   "explanation": "Let the initial number of cells be $N$. After 3 hours, strain $A$ has $0.8N(1.5)^3=0.8N(3.375)=2.7N$ cells and strain $B$ has $0.2N(2)^3=1.6N$ cells. The probability of selecting strain $B$ is $\\frac{1.6N}{2.7N+1.6N}=\\frac{1.6}{4.3}=\\frac{16}{43}$.",
+   "accept": [
+    ".3720",
+    ".3721",
+    ".372",
+    "0.372"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Two different integers are selected at random from the integers 1 through 10, inclusive. Given that the product of the two integers is even, what is the probability that their sum is also even?",
+   "choices": {
+    "A": "$\\frac{2}{9}$",
+    "B": "$\\frac{4}{9}$",
+    "C": "$\\frac{2}{7}$",
+    "D": "$\\frac{1}{3}$"
+   },
+   "answer": "C",
+   "explanation": "There are $\\binom{10}{2}=45$ pairs. The product is odd only when both integers are odd: $\\binom{5}{2}=10$ pairs, so 35 pairs have an even product. The sum is even when both are odd or both are even; among pairs with an even product, the both-odd pairs are excluded, so only the $\\binom{5}{2}=10$ both-even pairs remain. The probability is $\\frac{10}{35}=\\frac{2}{7}$.",
+   "rationales": {
+    "A": "This is $\\frac{10}{45}$, the unconditional probability that both integers are even, which forgets to restrict to pairs with an even product.",
+    "B": "This is the unconditional probability that the sum is even, $\\frac{20}{45}$, which still includes the both-odd pairs ruled out by the condition.",
+    "D": "This allows the same integer to be selected twice, giving $\\frac{25}{75}$, but the problem requires two different integers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In a group of 300 people, 36 are left-handed and 75 have blue eyes. In this group, being left-handed and having blue eyes are independent: for a person selected at random, $P(\\text{left-handed and blue eyes})=P(\\text{left-handed})\\cdot P(\\text{blue eyes})$. If one of the people who is left-handed or has blue eyes is selected at random, what is the probability that the person is both left-handed and has blue eyes?",
+   "answer": "3/34",
+   "explanation": "By independence, $P(\\text{both})=\\frac{36}{300}\\cdot\\frac{75}{300}=0.12(0.25)=0.03$, so $0.03(300)=9$ people are both left-handed and blue-eyed. The number who are left-handed or blue-eyed is $36+75-9=102$. The probability is $\\frac{9}{102}=\\frac{3}{34}$.",
+   "accept": [
+    ".0882"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An integer is selected at random from the integers 1 through 400, inclusive. Given that the selected integer is a perfect square, what is the probability that it is divisible by 8?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{8}$"
+   },
+   "answer": "A",
+   "explanation": "The perfect squares from 1 to 400 are $k^2$ for $k=1,2,\\ldots,20$, so there are 20. If $k$ is odd, $k^2$ is odd. If $k=2m$, then $k^2=4m^2$, which is divisible by 8 exactly when $m^2$ is even, that is, when $m$ is even. So $k^2$ is divisible by 8 exactly when $k$ is a multiple of 4: $k=4,8,12,16,20$, which gives 5 squares. The probability is $\\frac{5}{20}=\\frac{1}{4}$.",
+   "rationales": {
+    "B": "This assumes $k$ itself must be divisible by 8, missing squares like $16=4^2$ and $144=12^2$ that are divisible by 8.",
+    "C": "This assumes every even square is divisible by 8, but squares like $4$ and $36$ are even and not divisible by 8.",
+    "D": "This is the probability that any integer from 1 to 400 is divisible by 8, which ignores the condition that the integer is a perfect square."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "For a certain tennis player, the probability that the first serve of a point lands in is $p$. If the first serve lands in, the player wins the point with probability $0.75$; otherwise, the player wins the point with probability $0.45$. The probability that the player wins a randomly selected point is $0.63$. Given that the player wins a point, what is the probability that the first serve landed in?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "$\\frac{9}{20}$",
+    "D": "$\\frac{5}{7}$"
+   },
+   "answer": "D",
+   "explanation": "The overall winning probability gives $0.75p+0.45(1-p)=0.63$, so $0.30p=0.18$ and $p=0.6$. The probability that the first serve lands in and the player wins is $0.75(0.6)=0.45$. Then $P(\\text{first serve in}\\mid\\text{win})=\\frac{0.45}{0.63}=\\frac{5}{7}$.",
+   "rationales": {
+    "A": "This is $p=0.6$, the unconditional probability that the first serve lands in, which ignores the information that the point was won.",
+    "B": "This is the probability of winning given that the first serve lands in, which reverses the condition and the event.",
+    "C": "This is $0.45$, the probability that the first serve lands in and the player wins, which still needs to be divided by $0.63$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A chess club has 50 members, and $40\\%$ of them are seniors. The club's membership then increases by $20\\%$, and $10\\%$ of the new members are seniors. No members leave. By what percent does the probability that a randomly selected member is a senior decrease?",
+   "choices": {
+    "A": "$12.5\\%$",
+    "B": "$5\\%$",
+    "C": "$16\\frac{2}{3}\\%$",
+    "D": "$20\\%$"
+   },
+   "answer": "A",
+   "explanation": "Initially there are $0.4(50)=20$ seniors, so the probability is $0.40$. The membership increases by $0.2(50)=10$ members, and $0.1(10)=1$ of them is a senior, so there are 21 seniors among 60 members, a probability of $\\frac{21}{60}=0.35$. The percent decrease is $\\frac{0.40-0.35}{0.40}=0.125$, or $12.5\\%$.",
+   "rationales": {
+    "B": "This is the decrease of $0.05$ in percentage points, not the percent decrease relative to the original probability of $0.40$.",
+    "C": "This leaves out the one new senior, using $\\frac{20}{60}$ as the new probability, which overstates the decrease.",
+    "D": "This assumes the probability falls by the same percent that membership grows, ignoring the new member who is a senior and the way the ratio changes."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A playlist has 20 songs, $r$ of which are by a certain band. A music app will choose 2 different songs from the playlist at random. The app's designers require that the probability that both chosen songs are by the band be less than $\\frac{1}{5}$. What is the greatest possible value of $r$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$8$",
+    "C": "$9$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "The probability that both songs are by the band is $\\frac{r}{20}\\cdot\\frac{r-1}{19}=\\frac{r(r-1)}{380}$. The requirement $\\frac{r(r-1)}{380}<\\frac{1}{5}$ means $r(r-1)<76$. Since $9\\cdot8=72<76$ and $10\\cdot9=90>76$, the greatest value is $r=9$. Check: $\\frac{72}{380}\\approx0.189<0.2$, while $\\frac{90}{380}\\approx0.237>0.2$.",
+   "rationales": {
+    "A": "This sets $\\frac{r}{20}=\\frac{1}{5}$, treating the probability of two songs like the probability of one song.",
+    "D": "This solves $r^2-r=76$ to get $r\\approx9.2$ and rounds up, but $r=10$ gives a probability of about $0.237$, which is too large.",
+    "B": "This allows the same song to be chosen twice, using $\\left(\\frac{r}{20}\\right)^2<\\frac{1}{5}$, but the app chooses 2 different songs."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An integer $k$ is selected at random from the integers $-5$ through $5$, inclusive. What is the probability that the system of equations $2x+ky=6$ and $kx+8y=12$ has no solution?",
+   "choices": {
+    "A": "$\\frac{2}{11}$",
+    "B": "$\\frac{1}{11}$",
+    "C": "$\\frac{9}{11}$",
+    "D": "$\\frac{10}{11}$"
+   },
+   "answer": "B",
+   "explanation": "There are 11 integers from $-5$ to $5$. The system fails to have exactly one solution when the coefficients of $x$ and $y$ are proportional, that is, when $2\\cdot8-k\\cdot k=0$, so $k^2=16$ and $k=4$ or $k=-4$. For $k=4$ the equations are $2x+4y=6$ and $4x+8y=12$; the second is twice the first, so there are infinitely many solutions. For $k=-4$ the equations are $2x-4y=6$ and $-4x+8y=12$; multiplying the first by $-2$ gives $-4x+8y=-12$, which contradicts $-4x+8y=12$, so there is no solution. Only $k=-4$ works, and the probability is $\\frac{1}{11}$.",
+   "rationales": {
+    "A": "This counts both $k=4$ and $k=-4$, but $k=4$ makes the equations equivalent, giving infinitely many solutions rather than none.",
+    "C": "This is the probability that the system has exactly one solution, which excludes both $k=4$ and $k=-4$.",
+    "D": "This is the probability that the system has at least one solution, the complement of the event asked about."
+   },
+   "source": "original"
+  }
+ ]
+}

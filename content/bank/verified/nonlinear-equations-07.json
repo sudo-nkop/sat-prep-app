@@ -1,0 +1,480 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $\\sqrt{8x + k} = x$, $k$ is an integer constant. For how many values of $k$ does the equation have exactly two distinct real solutions?",
+   "choices": {
+    "A": "$16$",
+    "B": "$17$",
+    "C": "$15$",
+    "D": "Infinitely many"
+   },
+   "answer": "A",
+   "explanation": "Squaring gives $8x + k = x^2$, or $x^2 - 8x - k = 0$. A root of this quadratic solves the original equation only if $x \\ge 0$, because $x$ equals a square root (then $8x + k = x^2 \\ge 0$ automatically). So the quadratic needs two distinct roots that are both nonnegative. Distinct roots: the discriminant $64 + 4k > 0$, so $k > -16$. Both roots nonnegative: their sum is $8 > 0$ and their product $-k \\ge 0$, so $k \\le 0$. The integers with $-16 < k \\le 0$ are $-15, -14, \\ldots, 0$, which is 16 values. (For $k = 0$ the solutions are $0$ and $8$, and both check.)",
+   "rationales": {
+    "B": "This includes $k = -16$, where the discriminant is zero and the equation has only the single solution $x = 4$.",
+    "D": "This uses only the discriminant condition $k > -16$ and forgets that a negative root of the quadratic is extraneous, which happens whenever $k > 0$.",
+    "C": "This excludes $k = 0$, but then the solutions are $x = 0$ and $x = 8$, and $\\sqrt{0} = 0$ is a valid solution."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the line $y = mx + 10$, where $m$ is a positive constant, intersects the circle $x^2 + y^2 = 20$ at exactly one point. What is the $x$-coordinate of that point?",
+   "answer": "-4",
+   "explanation": "Substitute $y = mx + 10$ into the circle: $x^2 + (mx + 10)^2 = 20$, so $(1 + m^2)x^2 + 20mx + 80 = 0$. Exactly one intersection point means the discriminant is zero: $(20m)^2 - 4(1 + m^2)(80) = 0$, so $400m^2 - 320 - 320m^2 = 0$, giving $80m^2 = 320$ and $m^2 = 4$. Since $m > 0$, $m = 2$. The equation becomes $5x^2 + 40x + 80 = 0$, or $5(x + 4)^2 = 0$, so $x = -4$. Check: the point $(-4, 2)$ satisfies $16 + 4 = 20$."
+  },
+  {
+   "id": "b-nonlinear-equations-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $|x^2 - 6x| = k$, $k$ is a constant. If the equation has exactly three distinct real solutions, what is the sum of these three solutions?",
+   "choices": {
+    "A": "$6$",
+    "B": "$9$",
+    "C": "$12$",
+    "D": "$3 + 3\\sqrt{2}$"
+   },
+   "answer": "B",
+   "explanation": "The equation means $x^2 - 6x = k$ or $x^2 - 6x = -k$. For $k > 0$, the equation $x^2 - 6x = k$ always has two solutions (discriminant $36 + 4k > 0$), and $x^2 - 6x + k = 0$ has two, one, or zero solutions. Its two solutions can never match the first pair, so three solutions total requires $x^2 - 6x + k = 0$ to have exactly one solution: $36 - 4k = 0$, so $k = 9$. Then $x^2 - 6x - 9 = 0$ gives $x = 3 \\pm 3\\sqrt{2}$ (sum 6), and $x^2 - 6x + 9 = 0$ gives $x = 3$. The sum of the three solutions is $6 + 3 = 9$.",
+   "rationales": {
+    "A": "This adds only the two solutions $3 \\pm 3\\sqrt{2}$ of $x^2 - 6x = 9$ and leaves out the third solution, $x = 3$.",
+    "C": "This counts the double root $x = 3$ twice, but the question asks for the sum of three distinct solutions.",
+    "D": "This is only the greatest of the three solutions, not the sum of all three."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $4^x - 6 \\cdot 2^x + c = 0$, $c$ is a constant. Which of the following describes all values of $c$ for which the equation has exactly one real solution?",
+   "choices": {
+    "A": "$c = 9$ only",
+    "B": "$c < 0$ or $c = 9$",
+    "C": "$c \\le 9$",
+    "D": "$c \\le 0$ or $c = 9$"
+   },
+   "answer": "D",
+   "explanation": "Let $u = 2^x$. Then $4^x = u^2$, and the equation becomes $u^2 - 6u + c = 0$. Every positive value of $u$ gives exactly one real $x$, and a value $u \\le 0$ gives none, because $2^x > 0$. So the equation has exactly one real solution exactly when $u^2 - 6u + c = 0$ has exactly one positive root. Case 1: a double root. Then $36 - 4c = 0$, so $c = 9$, and $u = 3$ is positive. Case 2: two distinct roots with exactly one of them positive. The roots add to 6, so at least one root is positive, and the other is not positive exactly when the product $c \\le 0$. (For $c = 0$ the roots are $u = 0$ and $u = 6$, and only $u = 6$ gives a solution.) For $0 < c < 9$ both roots are positive, which gives two solutions, and for $c > 9$ there are no real roots. So the condition is $c \\le 0$ or $c = 9$.",
+   "rationales": {
+    "A": "This assumes exactly one solution requires a zero discriminant. It misses that a nonpositive root $u$ is rejected because $2^x$ is always positive.",
+    "B": "This leaves out $c = 0$. There the roots are $u = 0$ and $u = 6$, and since $2^x = 0$ is impossible, only one solution remains.",
+    "C": "This is the condition for $u^2 - 6u + c = 0$ to have real roots. For $0 < c < 9$ both roots are positive, so the original equation has two solutions."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "The solutions to $2x^2 - 7x + 4 = 0$ are $r$ and $s$. Which of the following equations has solutions $r^2$ and $s^2$?",
+   "choices": {
+    "A": "$4x^2 - 33x + 16 = 0$",
+    "B": "$4x^2 - 49x + 16 = 0$",
+    "C": "$4x^2 + 33x + 16 = 0$",
+    "D": "$4x^2 - 65x + 16 = 0$"
+   },
+   "answer": "A",
+   "explanation": "From the equation, $r + s = \\frac{7}{2}$ and $rs = \\frac{4}{2} = 2$. Then $r^2 + s^2 = (r + s)^2 - 2rs = \\frac{49}{4} - 4 = \\frac{33}{4}$ and $r^2s^2 = (rs)^2 = 4$. A quadratic with these solutions is $x^2 - \\frac{33}{4}x + 4 = 0$; multiplying by 4 gives $4x^2 - 33x + 16 = 0$.",
+   "rationales": {
+    "B": "This treats $r^2 + s^2$ as $(r + s)^2 = \\frac{49}{4}$, forgetting to subtract $2rs$.",
+    "C": "This flips the sign of the middle coefficient: an equation $ax^2 + bx + c = 0$ has solution sum $-\\frac{b}{a}$, so this one's solutions add to $-\\frac{33}{4}$.",
+    "D": "This adds $2rs$ instead of subtracting it, using $r^2 + s^2 = \\frac{49}{4} + 4 = \\frac{65}{4}$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A rectangular garden is built against a long wall, so fencing is needed on only three sides. The gardener uses all 40 meters of fencing, and the garden's area is 150 square meters. The side parallel to the wall is longer than each of the other two sides. What is the length, in meters, of the side parallel to the wall?",
+   "answer": "30",
+   "explanation": "Let each of the two sides perpendicular to the wall be $x$ meters long. Then the side parallel to the wall is $40 - 2x$ meters, and the area condition is $x(40 - 2x) = 150$. This gives $2x^2 - 40x + 150 = 0$, or $x^2 - 20x + 75 = 0$, so $(x - 5)(x - 15) = 0$. If $x = 15$, the parallel side is $10$, which is shorter than the 15-meter sides, so this case breaks the stated condition. If $x = 5$, the parallel side is $40 - 10 = 30$, which is longer than 5. The side parallel to the wall is 30 meters long."
+  },
+  {
+   "id": "b-nonlinear-equations-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "What is the product of all the real solutions to the equation $x^2 + \\frac{12}{x - 2} = \\frac{5x + 2}{x - 2}$?",
+   "choices": {
+    "A": "$-10$",
+    "B": "$-5$",
+    "C": "$5$",
+    "D": "$10$"
+   },
+   "answer": "B",
+   "explanation": "Multiply both sides by $x - 2$, noting that $x \\neq 2$: $x^2(x - 2) + 12 = 5x + 2$, so $x^3 - 2x^2 - 5x + 10 = 0$. Factor by grouping: $x^2(x - 2) - 5(x - 2) = (x - 2)(x^2 - 5) = 0$. The candidates are $x = 2$, $x = \\sqrt{5}$, and $x = -\\sqrt{5}$. The value $x = 2$ makes the denominators zero, so it is rejected. The real solutions are $\\pm\\sqrt{5}$, and their product is $-5$.",
+   "rationales": {
+    "A": "This is the product of all three roots of the cubic, $2 \\cdot \\sqrt{5} \\cdot (-\\sqrt{5})$. It keeps $x = 2$, which makes the denominators zero.",
+    "C": "This uses the product of the roots of $x^2 - 5 = 0$ as $+5$, but the roots $\\sqrt{5}$ and $-\\sqrt{5}$ have product $-5$.",
+    "D": "This reads the cubic's constant term, 10, as the product of its roots and also keeps the excluded value $x = 2$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $(x^2 - 4x + k)(x - 1) = 0$, $k$ is a constant. The equation has exactly two distinct real solutions for exactly two values of $k$. What is the sum of these two values of $k$?",
+   "answer": "7",
+   "explanation": "The solutions are $x = 1$ together with the solutions of $x^2 - 4x + k = 0$. If the quadratic has two distinct roots, neither equal to 1, there are three solutions; if it has no real roots, only $x = 1$ remains. Exactly two distinct solutions happens in two ways. Case 1: the quadratic has a double root, $16 - 4k = 0$, so $k = 4$; the root is $x = 2$, and the solutions are $1$ and $2$. Case 2: the quadratic has 1 as a root, $1 - 4 + k = 0$, so $k = 3$; then $x^2 - 4x + 3 = (x - 1)(x - 3)$, and the solutions are $1$ and $3$. The sum is $4 + 3 = 7$."
+  },
+  {
+   "id": "b-nonlinear-equations-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "What is the sum of all the distinct real solutions to $|x^2 - 2x - 3| = x + 1$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$5$",
+    "D": "$6$"
+   },
+   "answer": "C",
+   "explanation": "The right side must be nonnegative, so $x \\ge -1$. Case 1: $x^2 - 2x - 3 = x + 1$ gives $x^2 - 3x - 4 = 0$, so $(x - 4)(x + 1) = 0$ and $x = 4$ or $x = -1$. Case 2: $-(x^2 - 2x - 3) = x + 1$ gives $x^2 - x - 2 = 0$, so $(x - 2)(x + 1) = 0$ and $x = 2$ or $x = -1$. All three values satisfy $x \\ge -1$ and check: $|5| = 5$, $|-3| = 3$, $|0| = 0$. The distinct solutions are $-1$, $2$, and $4$, with sum $5$.",
+   "rationales": {
+    "A": "This uses only the case $x^2 - 2x - 3 = x + 1$ (solutions $4$ and $-1$) and misses the solution $x = 2$ from the negative case.",
+    "B": "This counts $x = -1$ twice because it appears in both cases, but the question asks for distinct solutions.",
+    "D": "This rejects $x = -1$, but it makes both sides equal 0, so it is a valid solution."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $(x^2 - 5x + 4)\\sqrt{x - k} = 0$, $k$ is a constant. Which of the following describes all values of $k$ for which the equation has exactly two distinct real solutions?",
+   "choices": {
+    "A": "$1 < k < 4$",
+    "B": "$1 \\le k < 4$",
+    "C": "$1 \\le k \\le 4$",
+    "D": "$1 < k \\le 4$"
+   },
+   "answer": "B",
+   "explanation": "The equation requires $x \\ge k$ so that the square root is defined. A product is zero when a factor is zero. The factor $\\sqrt{x - k}$ is zero at $x = k$, which is always allowed. The factor $x^2 - 5x + 4 = (x - 1)(x - 4)$ is zero at $x = 1$ and $x = 4$, but each counts only if it is at least $k$. If $k < 1$, the solutions are $k$, 1, and 4: three. If $k = 1$, the solutions are 1 and 4: two, because $x = k$ and $x = 1$ are the same. If $1 < k < 4$, the solutions are $k$ and 4: two. If $k = 4$, only 4 remains, and if $k > 4$, only $k$ remains. So there are exactly two solutions when $1 \\le k < 4$.",
+   "rationales": {
+    "A": "This leaves out $k = 1$. There $x = k$ coincides with $x = 1$, so the solutions are 1 and 4: exactly two.",
+    "C": "This includes $k = 4$. There $x = k$ and $x = 4$ are the same number, and $x = 1$ is outside the domain, so there is only one solution.",
+    "D": "This has both endpoints reversed. At $k = 4$ there is only one solution, and at $k = 1$ there are exactly two."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the line $y = 2x + k$, where $k$ is a constant, intersects the parabola $y = x^2$ at two points. The midpoint of the segment joining these two points has a $y$-coordinate of 10. What is the value of $k$?",
+   "answer": "8",
+   "explanation": "The $x$-coordinates of the intersection points solve $x^2 = 2x + k$, or $x^2 - 2x - k = 0$, so they add to 2, and the midpoint's $x$-coordinate is $1$. Both points lie on the line, and the midpoint of two points on a line also lies on that line, so the midpoint's $y$-coordinate is $2(1) + k = 2 + k$. (Note that the midpoint is not on the parabola.) Setting $2 + k = 10$ gives $k = 8$. Check: $x^2 - 2x - 8 = 0$ gives $x = 4$ and $x = -2$, so the points are $(4, 16)$ and $(-2, 4)$, whose midpoint is $(1, 10)$."
+  },
+  {
+   "id": "b-nonlinear-equations-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $x^2 + bx + 2b = 0$, $b$ is an integer. For some values of $b$, the equation has at least one real solution and every real solution is an integer. What is the sum of all such values of $b$?",
+   "answer": "16",
+   "explanation": "Let the solutions be integers $r$ and $s$ (equal if there is a double root). Then $r + s = -b$ and $rs = 2b$, so $rs = -2(r + s)$, or $rs + 2r + 2s = 0$. Adding 4 to both sides gives $(r + 2)(s + 2) = 4$. The integer factor pairs of 4 are $1 \\cdot 4$, $2 \\cdot 2$, $(-1)(-4)$, and $(-2)(-2)$. These give $(r, s) = (-1, 2)$, $(0, 0)$, $(-3, -6)$, and $(-4, -4)$, and $b = -(r + s) = -1, 0, 9, 8$. Conversely, each of these values works. For example, $b = 0$ gives $x^2 = 0$, and $b = 8$ gives $(x + 4)^2 = 0$. (Equivalently, the discriminant $b^2 - 8b$ must be a perfect square, which happens only for these four integers.) The sum is $-1 + 0 + 9 + 8 = 16$."
+  },
+  {
+   "id": "b-nonlinear-equations-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $kx^2 + (k + 2)x + 2 = 0$, $k$ is a constant. Which of the following gives all values of $k$ for which the equation has exactly one real solution?",
+   "choices": {
+    "A": "$0$ and $2$",
+    "B": "$-2$ and $2$",
+    "C": "$0$ only",
+    "D": "$2$ only"
+   },
+   "answer": "A",
+   "explanation": "If $k = 0$, the equation is the linear equation $2x + 2 = 0$, which has exactly one solution, $x = -1$. If $k \\neq 0$, the equation is quadratic and factors as $(kx + 2)(x + 1) = 0$, with solutions $x = -1$ and $x = -\\frac{2}{k}$. These are the same exactly when $-\\frac{2}{k} = -1$, so $k = 2$. (Equivalently, the discriminant $(k + 2)^2 - 8k = (k - 2)^2$ is zero only for $k = 2$.) So the values are $0$ and $2$.",
+   "rationales": {
+    "B": "This solves $(k - 2)^2 = 0$ as if it were $k^2 = 4$; $k = -2$ gives $-2x^2 + 2 = 0$, which has two solutions.",
+    "C": "This finds the linear case but misses $k = 2$, where $2x^2 + 4x + 2 = 2(x + 1)^2 = 0$ has only one solution.",
+    "D": "This finds the double-root case from the discriminant but misses $k = 0$, where the equation becomes linear with one solution."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A store sells a phone case for $p$ dollars, where $p > 0$. At that price it expects to sell $200 - 5p$ cases per week. The store wants weekly revenue from the cases to be $\\$1{,}500$ and also wants to sell at least 100 cases per week. Based on this model, how many cases per week will the store sell at the price that meets both goals?",
+   "choices": {
+    "A": "$10$",
+    "B": "$30$",
+    "C": "$50$",
+    "D": "$150$"
+   },
+   "answer": "D",
+   "explanation": "Revenue is price times quantity: $p(200 - 5p) = 1{,}500$. This gives $5p^2 - 200p + 1{,}500 = 0$, or $p^2 - 40p + 300 = 0$, so $(p - 10)(p - 30) = 0$. At $p = 30$, the store sells $200 - 150 = 50$ cases, fewer than 100, so this price fails the second goal. At $p = 10$, it sells $200 - 50 = 150$ cases, which meets both goals: $10 \\cdot 150 = 1{,}500$. The store sells 150 cases per week.",
+   "rationales": {
+    "A": "This is the price, in dollars, that meets both goals, not the number of cases sold.",
+    "B": "This is the other price that gives $\\$1{,}500$ of revenue, and it is a price rather than a number of cases.",
+    "C": "This is the number of cases sold at $p = 30$. That price gives the right revenue but sells fewer than 100 cases."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $x^2 + y^2 = r^2$, where $r$ is a positive constant, and $y = x^2 - 4$ intersect at exactly three points. What is the value of $r$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$\\frac{\\sqrt{15}}{2}$",
+    "C": "$4$",
+    "D": "$16$"
+   },
+   "answer": "C",
+   "explanation": "Since $x^2 = y + 4$, substitute into the circle: $y + 4 + y^2 = r^2$, so $y^2 + y + 4 - r^2 = 0$. Each root with $y > -4$ gives two points ($x = \\pm\\sqrt{y + 4}$), a root $y = -4$ gives one point ($x = 0$), and a root $y < -4$ gives none. An odd number of points requires $y = -4$ to be a root: $16 - 4 + 4 - r^2 = 0$, so $r^2 = 16$ and $r = 4$. The other root is $-1 - (-4) = 3 > -4$, giving two more points, $(\\pm\\sqrt{7}, 3)$. Total: three points.",
+   "rationales": {
+    "A": "With $r = 2$, the equation $y^2 + y = 0$ gives $y = 0$ and $y = -1$, both greater than $-4$, so there are four intersection points.",
+    "B": "This sets the discriminant of $y^2 + y + 4 - r^2 = 0$ to zero, but the single value $y = -\\frac{1}{2}$ gives two points, not three.",
+    "D": "This is the value of $r^2$, not $r$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $x^2 - 2kx + k + 6 = 0$, $k$ is a constant. If the equation has two distinct positive real solutions, which of the following could be the value of $k$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$2$",
+    "C": "$3$",
+    "D": "$4$"
+   },
+   "answer": "D",
+   "explanation": "Two distinct real solutions require the discriminant to be positive: $4k^2 - 4(k + 6) > 0$, so $k^2 - k - 6 > 0$, or $(k - 3)(k + 2) > 0$, which means $k > 3$ or $k < -2$. Both solutions positive requires their sum $2k > 0$ and their product $k + 6 > 0$, so $k > 0$. Together, $k > 3$. Of the choices, only $k = 4$ works: $x^2 - 8x + 10 = 0$ has solutions $4 \\pm \\sqrt{6}$, both positive.",
+   "rationales": {
+    "A": "With $k = -3$ the discriminant is positive, but $x^2 + 6x + 3 = 0$ has a negative sum of solutions, so both solutions are negative.",
+    "B": "With $k = 2$, the equation $x^2 - 4x + 8 = 0$ has discriminant $16 - 32 < 0$, so it has no real solutions.",
+    "C": "With $k = 3$, the equation $x^2 - 6x + 9 = 0$ has the single solution 3, not two distinct solutions."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $\\frac{x^2 - 4}{x - 2} = kx + 1$, $k$ is a constant. Which of the following gives all values of $k$ for which the equation has no real solution?",
+   "choices": {
+    "A": "$1$ only",
+    "B": "$\\frac{1}{2}$ and $\\frac{3}{2}$",
+    "C": "$1$ and $\\frac{3}{2}$",
+    "D": "$\\frac{1}{2}$, $1$, and $\\frac{3}{2}$"
+   },
+   "answer": "C",
+   "explanation": "For $x \\neq 2$, the left side simplifies to $x + 2$, so the equation becomes $x + 2 = kx + 1$, or $(1 - k)x = -1$. If $k = 1$, this reads $0 = -1$: no solution. If $k \\neq 1$, the only candidate is $x = \\frac{1}{k - 1}$, which fails only if it equals the excluded value 2: $\\frac{1}{k - 1} = 2$ gives $k = \\frac{3}{2}$. (Check: for $k = \\frac{3}{2}$, $x + 2 = \\frac{3}{2}x + 1$ gives $x = 2$, which is not allowed.) So the equation has no solution exactly when $k = 1$ or $k = \\frac{3}{2}$.",
+   "rationales": {
+    "A": "This finds the case where the simplified linear equation is inconsistent but misses $k = \\frac{3}{2}$, where the only candidate is the excluded value $x = 2$.",
+    "B": "This includes $k = \\frac{1}{2}$, which leads to $x = -2$; but $x = -2$ is allowed (only $x = 2$ makes the denominator zero), and it also misses $k = 1$.",
+    "D": "This includes $k = \\frac{1}{2}$, but then $x = -2$ is a valid solution because the denominator $x - 2$ is not zero there."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The diagonal of a rectangle is 2 inches longer than the rectangle's length and 9 inches longer than its width. What is the area, in square inches, of the rectangle?",
+   "answer": "120",
+   "explanation": "Let the diagonal be $d$ inches. Then the length is $d - 2$ and the width is $d - 9$. By the Pythagorean theorem, $(d - 2)^2 + (d - 9)^2 = d^2$, so $2d^2 - 22d + 85 = d^2$, or $d^2 - 22d + 85 = 0$. This factors as $(d - 5)(d - 17) = 0$. If $d = 5$, the width would be $5 - 9 = -4$, which is impossible, so $d = 17$. The length is 15 and the width is 8, so the area is $15 \\cdot 8 = 120$ square inches."
+  },
+  {
+   "id": "b-nonlinear-equations-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equations $x^2 + ax + b = 0$ and $x^2 + bx + a = 0$, $a$ and $b$ are constants with $a \\neq b$. If the two equations have a common real solution, what is the value of $a + b$?",
+   "answer": "-1",
+   "explanation": "Let $t$ be the common solution. Then $t^2 + at + b = 0$ and $t^2 + bt + a = 0$. Subtracting gives $(a - b)t - (a - b) = 0$, or $(a - b)(t - 1) = 0$. Since $a \\neq b$, $t = 1$. Substituting $t = 1$ into the first equation gives $1 + a + b = 0$, so $a + b = -1$. (For example, $a = 2$, $b = -3$: $x^2 + 2x - 3 = 0$ and $x^2 - 3x + 2 = 0$ share the solution 1.)"
+  },
+  {
+   "id": "b-nonlinear-equations-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "What is the sum of all the distinct real solutions to $(x^2 - 4x)^2 + 7(x^2 - 4x) + 12 = 0$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$-7$",
+    "C": "$8$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "Let $u = x^2 - 4x$. Then $u^2 + 7u + 12 = 0$, so $(u + 3)(u + 4) = 0$ and $u = -3$ or $u = -4$. If $x^2 - 4x = -3$, then $x^2 - 4x + 3 = 0$, giving $x = 1$ or $x = 3$. If $x^2 - 4x = -4$, then $(x - 2)^2 = 0$, giving only $x = 2$. The distinct solutions are 1, 2, and 3, and their sum is 6.",
+   "rationales": {
+    "A": "This uses only the case $u = -3$ (solutions 1 and 3), or treats the two cases as having the same solutions. It misses the distinct solution $x = 2$ from $u = -4$.",
+    "B": "This is the sum of the two values of $u = x^2 - 4x$, not of the values of $x$.",
+    "C": "This adds the sum 4 from each quadratic. But $x^2 - 4x + 4 = 0$ has a double root, so 2 is counted twice."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "How many ordered pairs of positive integers $(x, y)$ satisfy the equation $x^2 - y^2 = 24$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$1$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "Factor: $(x - y)(x + y) = 24$. Because $x$ and $y$ are positive, $x + y > x - y > 0$. Also, $x - y$ and $x + y$ differ by $2y$, an even number, so they are both even or both odd. Their product, 24, is even, so both must be even. The factor pairs of 24 with the smaller factor first are $1 \\cdot 24$, $2 \\cdot 12$, $3 \\cdot 8$, and $4 \\cdot 6$. Only $2 \\cdot 12$ and $4 \\cdot 6$ have both factors even. These give $x = 7, y = 5$ and $x = 5, y = 1$. Check: $49 - 25 = 24$ and $25 - 1 = 24$. There are 2 ordered pairs.",
+   "rationales": {
+    "B": "This counts all four factor pairs of 24. Pairs such as $1 \\cdot 24$ give non-integer values, $x = 12.5$ and $y = 11.5$.",
+    "C": "This finds only one pair, such as $(5, 1)$, and misses $(7, 5)$ from the factor pair $2 \\cdot 12$.",
+    "D": "This counts the valid factor pairs with both orders and both signs, but $x$ and $y$ must be positive with $x + y > x - y$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $x^2 - 6x + k = 0$, $k$ is a constant. One solution of the equation is the square of the other solution. Which of the following gives all possible values of $k$?",
+   "choices": {
+    "A": "$8$ only",
+    "B": "$-27$ only",
+    "C": "$8$ and $-27$",
+    "D": "$-8$ and $27$"
+   },
+   "answer": "C",
+   "explanation": "Let the solutions be $s$ and $s^2$. Their sum is 6, so $s + s^2 = 6$, or $s^2 + s - 6 = 0$, which gives $(s + 3)(s - 2) = 0$. If $s = 2$, the solutions are 2 and 4, and $k = 2 \\cdot 4 = 8$. If $s = -3$, the solutions are $-3$ and 9, which also add to 6, and $k = -3 \\cdot 9 = -27$. Both cases are valid: $x^2 - 6x + 8 = 0$ has solutions 2 and 4, and $x^2 - 6x - 27 = 0$ has solutions 9 and $-3$. The possible values are 8 and $-27$.",
+   "rationales": {
+    "A": "This keeps only $s = 2$. The negative root $s = -3$ also works: $-3$ and $(-3)^2 = 9$ add to 6.",
+    "B": "This keeps only the negative case and misses that 2 and 4 also add to 6 with $4 = 2^2$.",
+    "D": "This uses the product of the solutions with the wrong sign. In $x^2 - 6x + k = 0$ the product of the solutions is $+k$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In the equation $\\frac{x}{x - 3} - \\frac{3}{x + 3} = \\frac{c}{x^2 - 9}$, $c$ is a constant. For which of the following values of $c$ does the equation have no solution?",
+   "choices": {
+    "A": "$9$",
+    "B": "$10$",
+    "C": "$18$",
+    "D": "$27$"
+   },
+   "answer": "C",
+   "explanation": "Multiply both sides by $x^2 - 9 = (x - 3)(x + 3)$, remembering that $x \\neq 3$ and $x \\neq -3$: $x(x + 3) - 3(x - 3) = c$, so $x^2 + 9 = c$ and $x^2 = c - 9$. For $c = 18$, $x^2 = 9$ gives $x = 3$ or $x = -3$, but both are excluded values, so the equation has no solution. For $c = 9$, $x = 0$ is a valid solution; for $c = 10$, $x = \\pm 1$; and for $c = 27$, $x = \\pm\\sqrt{18}$. Each of those values has at least one solution.",
+   "rationales": {
+    "A": "For $c = 9$, $x^2 = 0$ gives $x = 0$, which does not make any denominator zero, so the equation has a solution.",
+    "B": "For $c = 10$, $x^2 = 1$ gives $x = 1$ and $x = -1$, both valid, so the equation has two solutions.",
+    "D": "For $c = 27$, $x^2 = 18$ gives $x = \\pm\\sqrt{18}$, neither of which is $\\pm 3$, so both are valid solutions."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the equation $ax^2 + bx + c = 0$, $a$, $b$, and $c$ are constants, and the solutions are $2$ and $-5$. What is the sum of the solutions to the equation $a(2x - 1)^2 + b(2x - 1) + c = 0$?",
+   "answer": "-1/2",
+   "explanation": "The second equation is the first equation with $2x - 1$ in place of $x$. So it holds exactly when $2x - 1$ is a solution of the first equation: $2x - 1 = 2$ or $2x - 1 = -5$. These give $x = \\frac{3}{2}$ and $x = -2$. The sum is $\\frac{3}{2} - 2 = -\\frac{1}{2}$. (Expanding gives the same result. With $a = 1$, $b = 3$, $c = -10$, the equation is $4x^2 + 2x - 6 = 0$, whose solutions add to $-\\frac{2}{4}$.)",
+   "accept": [
+    "-.5",
+    "-0.5"
+   ]
+  }
+ ]
+}

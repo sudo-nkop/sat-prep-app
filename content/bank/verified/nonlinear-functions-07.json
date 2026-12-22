@@ -1,0 +1,505 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-functions-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The function $f$ is defined by $f(x)=a(b)^x+c$, where $a$, $b$, and $c$ are constants, $b>0$, and $b\\neq1$. If $f(0)=5$, $f(1)=11$, and $f(2)=29$, what is the value of $f(3)$?",
+   "answer": "83",
+   "explanation": "The constant $c$ cancels in differences of consecutive values. $f(1)-f(0)=ab-a=a(b-1)=6$ and $f(2)-f(1)=ab^2-ab=ab(b-1)=18$. Dividing the second difference by the first gives $b=3$. Then $a(3-1)=6$, so $a=3$, and $f(0)=a+c=5$ gives $c=2$. So $f(x)=3(3)^x+2$ and $f(3)=3(27)+2=83$. Check: $f(1)=11$, $f(2)=29$. Treating the values as a pure exponential (ratio $\\frac{11}{5}$) or as linear (adding $18$ again) does not match all three data points.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The price of a jacket was increased by $p\\%$. Later, the increased price was decreased by $2p\\%$. The final price was $88\\%$ of the original price. What is the value of $p$?",
+   "answer": "10",
+   "explanation": "Write the changes as multipliers on the original price $P$: $P\\left(1+\\frac{p}{100}\\right)\\left(1-\\frac{2p}{100}\\right)=0.88P$. Let $r=\\frac{p}{100}$. Then $(1+r)(1-2r)=0.88$, so $1-r-2r^2=0.88$, which gives $2r^2+r-0.12=0$. The quadratic formula gives $r=\\frac{-1\\pm\\sqrt{1+0.96}}{4}=\\frac{-1\\pm1.4}{4}$, so $r=0.1$ or $r=-0.6$. A negative $p$ would make the first change a decrease, not an increase, so $r=0.1$ and $p=10$. Check: $1.1\\times0.8=0.88$.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Substance $X$ has a half-life of $6$ days, and substance $Y$ has a half-life of $9$ days. A lab begins with a sample of substance $X$ whose mass is $4$ times the mass of a sample of substance $Y$. Both samples decay according to their half-lives. How many days after the start will the two samples have equal mass?",
+   "answer": "36",
+   "explanation": "Let the starting mass of $Y$ be $m$, so $X$ starts at $4m$. After $t$ days, $X$ has mass $4m\\left(\\frac{1}{2}\\right)^{t/6}$ and $Y$ has mass $m\\left(\\frac{1}{2}\\right)^{t/9}$. Setting them equal and dividing by $m$: $4\\cdot 2^{-t/6}=2^{-t/9}$, so $2^{2-t/6}=2^{-t/9}$. Equate exponents: $2-\\frac{t}{6}=-\\frac{t}{9}$, so $2=\\frac{t}{6}-\\frac{t}{9}=\\frac{t}{18}$, and $t=36$. Check: after $36$ days $X$ has gone through $6$ half-lives ($4m/64=m/16$) and $Y$ through $4$ half-lives ($m/16$).",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "Culture $P$ starts with $400$ cells, and its number of cells quadruples every $3$ hours. Culture $Q$ starts with $3{,}200$ cells, and its number of cells doubles every $2$ hours. How many hours after the start will culture $P$ have $4$ times as many cells as culture $Q$?",
+   "choices": {
+    "A": "$18$",
+    "B": "$30$",
+    "C": "$12$",
+    "D": "$5$"
+   },
+   "answer": "B",
+   "explanation": "After $t$ hours, $P$ has $400(4)^{t/3}=400(2)^{2t/3}$ cells and $Q$ has $3{,}200(2)^{t/2}$ cells. Setting $400(2)^{2t/3}=4\\cdot3{,}200(2)^{t/2}$ and dividing by $400$: $2^{2t/3}=32\\cdot2^{t/2}$, so $2^{2t/3-t/2}=2^5$. Since $\\frac{2t}{3}-\\frac{t}{2}=\\frac{t}{6}$, we get $\\frac{t}{6}=5$ and $t=30$. Check: after $30$ hours $P$ has $400\\cdot4^{10}$ and $Q$ has $3{,}200\\cdot2^{15}$; the ratio is $\\frac{2^{20}}{8\\cdot2^{15}}=4$.",
+   "rationales": {
+    "A": "This is when the two cultures are equal in size ($2^{t/6}=8$), not when $P$ is $4$ times $Q$.",
+    "C": "This drops the factor of $8$ between the starting sizes and solves $2^{t/6}=4$, as if both cultures began with the same number of cells.",
+    "D": "This is the value of the exponent $\\frac{t}{6}$, not of $t$; the final step of multiplying by $6$ was skipped."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "Each year, an investment fund first gains a fraction $r$ of its value and then charges a fee equal to a fraction $s$ of its new value, where $0<r<1$ and $0<s<1$. If this pattern is repeated every year, the value of the fund decreases over time. Which of the following must be true?",
+   "choices": {
+    "A": "$s>r$",
+    "B": "$s<r$",
+    "C": "$s>\\dfrac{r}{1-r}$",
+    "D": "$s>\\dfrac{r}{1+r}$"
+   },
+   "answer": "D",
+   "explanation": "After one year a value $V$ becomes $V(1+r)$ and then $V(1+r)(1-s)$, so the value after $t$ years is $V\\left[(1+r)(1-s)\\right]^t$. This decreases over time exactly when the yearly factor is less than $1$: $(1+r)(1-s)<1$. Dividing by $1+r>0$ gives $1-s<\\frac{1}{1+r}$, so $s>1-\\frac{1}{1+r}=\\frac{r}{1+r}$. This is the condition that must hold. The fee is taken from a larger amount than the original, so it can be slightly smaller than $r$ and still win: for example, $r=0.1$ and $s=0.095$ give $1.1\\times0.905=0.9955<1$.",
+   "rationales": {
+    "A": "This assumes a gain and a fee of equal size cancel, but the fee applies to the already increased value; $r=0.1$, $s=0.095$ gives a decreasing fund with $s<r$, so $s>r$ need not hold.",
+    "B": "Some decreasing funds have $s<r$, but others, such as $r=0.1$ and $s=0.5$, have $s>r$, so this is not forced.",
+    "C": "This swaps the roles of the gain and the fee, solving $(1-r)(1+s)>1$, which gives the larger threshold $\\frac{r}{1-r}$; $r=0.1$, $s=0.1$ decreases the fund even though $0.1<\\frac{0.1}{0.9}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=a(b)^x$, where $a$ and $b$ are positive constants. If $f(1)=m$ and $f(3)=n$, where $m$ and $n$ are positive, which expression is equal to $f(0)$?",
+   "choices": {
+    "A": "$\\dfrac{m\\sqrt{m}}{\\sqrt{n}}$",
+    "B": "$\\sqrt{mn}$",
+    "C": "$\\dfrac{m^2}{n}$",
+    "D": "$\\dfrac{n\\sqrt{n}}{\\sqrt{m}}$"
+   },
+   "answer": "A",
+   "explanation": "Divide: $\\frac{f(3)}{f(1)}=\\frac{ab^3}{ab}=b^2=\\frac{n}{m}$, so $b=\\sqrt{\\frac{n}{m}}$ (since $b>0$). Then $f(0)=a=\\frac{f(1)}{b}=m\\div\\sqrt{\\frac{n}{m}}=m\\sqrt{\\frac{m}{n}}=\\frac{m\\sqrt{m}}{\\sqrt{n}}$.",
+   "rationales": {
+    "B": "The expression $\\sqrt{mn}$ is the geometric mean of $f(1)$ and $f(3)$, which equals $f(2)$, the value midway between them, not $f(0)$.",
+    "C": "This uses $b=\\frac{n}{m}$, but $\\frac{n}{m}$ is the growth over two units of $x$, so it equals $b^2$, not $b$.",
+    "D": "This is $f(3)\\cdot b=f(4)$; it applies the growth factor in the forward direction instead of dividing back from $f(1)$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The amount of a medication in a patient's body decreases exponentially, losing $36\\%$ of its amount every $4$ hours. A patient takes one dose, and $6$ hours later takes a second dose of the same size. Immediately after the second dose, the amount of medication in the patient's body is what percent of one dose?",
+   "choices": {
+    "A": "$146\\%$",
+    "B": "$121.6\\%$",
+    "C": "$151.2\\%$",
+    "D": "$164\\%$"
+   },
+   "answer": "C",
+   "explanation": "Decreasing by $36\\%$ leaves $64\\%$, so the fraction of the first dose remaining after $t$ hours is $(0.64)^{t/4}$. Because $0.64=0.8^2$, this is $(0.8)^{t/2}$: $80\\%$ remains every $2$ hours. After $6$ hours, $(0.8)^3=0.512$ of the first dose remains. Adding the full second dose gives $1+0.512=1.512$, or $151.2\\%$ of one dose.",
+   "rationales": {
+    "A": "This splits the $36\\%$ loss proportionally, as $54\\%$ over $6$ hours, but exponential decay compounds; the remaining fraction is $(0.64)^{1.5}$, not $1-0.54$.",
+    "B": "This uses $36\\%$ as the fraction that remains instead of the fraction lost, computing $1+(0.36)^{1.5}$.",
+    "D": "This uses the amount left after only one $4$-hour period, $64\\%$, even though $6$ hours pass before the second dose."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=a(b)^x$, where $a$ and $b$ are positive constants. The function $g$ is defined by $g(x)=f(x-2)$. If $g(x)=0.64\\cdot f(x)$ for all values of $x$, which of the following statements about $f$ is true?",
+   "choices": {
+    "A": "$f(x)$ increases by $25\\%$ for every increase of $1$ in $x$.",
+    "B": "$f(x)$ decreases by $20\\%$ for every increase of $1$ in $x$.",
+    "C": "$f(x)$ decreases by $36\\%$ for every increase of $1$ in $x$.",
+    "D": "$f(x)$ increases by $20\\%$ for every increase of $1$ in $x$."
+   },
+   "answer": "A",
+   "explanation": "Write $g(x)=f(x-2)=ab^{x-2}=ab^x\\cdot b^{-2}=b^{-2}f(x)$. So $b^{-2}=0.64$, which means $b^2=\\frac{1}{0.64}=1.5625$ and $b=1.25$. The value of $f$ two units earlier is smaller, so $f$ is increasing, and its growth factor $1.25$ means an increase of $25\\%$ per unit of $x$.",
+   "rationales": {
+    "B": "This sets $b^2=0.64$, ignoring that $g$ looks back two units ($x-2$); a value two units in the past being $64\\%$ as large means $f$ is growing.",
+    "C": "This reads $0.64$ as a one-unit factor and treats the whole difference $1-0.64$ as the per-unit change.",
+    "D": "This correctly finds that $f$ grows but treats undoing a $20\\%$ decrease as a $20\\%$ increase; $\\frac{1}{0.8}=1.25$, not $1.2$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $h$ is defined by $h(x)=\\left(\\dfrac{1}{3}\\right)^{x^2-6x+k}$, where $k$ is a constant. The maximum value of $h(x)$ is $9$. What is the value of $k$?",
+   "choices": {
+    "A": "$11$",
+    "B": "$7$",
+    "C": "$-2$",
+    "D": "$9$"
+   },
+   "answer": "B",
+   "explanation": "Because the base $\\frac{1}{3}$ is less than $1$, $h(x)$ is largest when the exponent is smallest. The exponent is $x^2-6x+k=(x-3)^2+k-9$, whose minimum value is $k-9$ (at $x=3$). So the maximum of $h$ is $\\left(\\frac{1}{3}\\right)^{k-9}=9=\\left(\\frac{1}{3}\\right)^{-2}$. Then $k-9=-2$ and $k=7$.",
+   "rationales": {
+    "A": "This sets the smallest exponent equal to $2$, which gives $\\left(\\frac{1}{3}\\right)^2=\\frac{1}{9}$, the reciprocal of the stated maximum.",
+    "C": "This is the minimum value of the exponent, $k-9$, not the value of $k$ itself.",
+    "D": "This sets $k$ equal to the maximum value $9$, but the maximum of $h$ is $\\left(\\frac{1}{3}\\right)^{k-9}$, so $9$ must first be written as a power of $\\frac{1}{3}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The function $f$ is a quadratic function. If $f(0)=-3$, $f(1)=-7$, and $f(4)=5$, what is the minimum value of $f(x)$?",
+   "answer": "-15/2",
+   "explanation": "Write $f(x)=ax^2+bx+c$. From $f(0)=-3$, $c=-3$. Then $f(1)=a+b-3=-7$ gives $a+b=-4$, and $f(4)=16a+4b-3=5$ gives $4a+b=2$. Subtracting, $3a=6$, so $a=2$ and $b=-6$. So $f(x)=2x^2-6x-3$. The vertex is at $x=-\\frac{b}{2a}=\\frac{6}{4}=\\frac{3}{2}$, which is not one of the given inputs, and the minimum value is $f\\left(\\frac{3}{2}\\right)=2\\cdot\\frac{9}{4}-9-3=-\\frac{15}{2}$. Taking the smallest given value, $-7$, as the minimum is the trap: the vertex lies between the data points.",
+   "accept": [
+    "-7.5"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The graph of $y=ax^2+bx+c$ in the $xy$-plane, where $a$, $b$, and $c$ are constants, touches the $x$-axis at exactly one point and passes through the points $(0,8)$ and $(6,2)$. What is the sum of all possible values of the $x$-coordinate of the vertex of the graph?",
+   "answer": "16",
+   "explanation": "Touching the $x$-axis at exactly one point means the vertex is on the $x$-axis, so $y=a(x-h)^2$. From $(0,8)$: $ah^2=8$. From $(6,2)$: $a(6-h)^2=2$. Dividing, $\\frac{h^2}{(6-h)^2}=4$, so $\\frac{h}{6-h}=2$ or $\\frac{h}{6-h}=-2$. The first gives $h=12-2h$, so $h=4$ (with $a=\\frac{1}{2}$). The second gives $h=-12+2h$, so $h=12$ (with $a=\\frac{8}{144}=\\frac{1}{18}$). Both parabolas work: $\\frac{1}{18}(6-12)^2=2$. The sum is $4+12=16$. Taking only the positive square root misses $h=12$.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=a(x-h)^2+k$, where $a$, $h$, and $k$ are constants and $a<0$. The graph of $y=f(x)$ in the $xy$-plane crosses the $x$-axis at two points, and both $x$-intercepts are positive. Which of the following must be negative?",
+   "choices": {
+    "A": "$h$",
+    "B": "$k$",
+    "C": "$a+k$",
+    "D": "$ah^2+k$"
+   },
+   "answer": "D",
+   "explanation": "Since $a<0$, the parabola opens downward and $(h,k)$ is its highest point. Crossing the $x$-axis twice requires the highest point to be above the axis, so $k>0$. The vertex lies midway between the two positive intercepts, so $h>0$. The value $ah^2+k$ is $f(0)$, the $y$-intercept. Because $x=0$ lies to the left of both zeros and the graph opens downward, $f$ is negative there, so $ah^2+k<0$ must hold.",
+   "rationales": {
+    "A": "The axis of symmetry lies between the two positive $x$-intercepts, so $h$ must be positive, not negative.",
+    "B": "A downward-opening parabola with two $x$-intercepts has its vertex above the $x$-axis, so $k$ is positive.",
+    "C": "The sign of $a+k$ is not determined: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $a+k=3$, while $a=-5$, $h=3$, $k=4$ also fits with $a+k=-1$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-6x$ and $g(x)=x+k$, where $k$ is a constant. The minimum value of $y=f(g(x))$ occurs at $x=1$. What is the value of $f(g(0))$?",
+   "choices": {
+    "A": "$-9$",
+    "B": "$16$",
+    "C": "$-8$",
+    "D": "$2$"
+   },
+   "answer": "C",
+   "explanation": "Since $f(u)=u^2-6u=(u-3)^2-9$ is smallest when $u=3$, $f(g(x))$ is smallest when $g(x)=x+k=3$, that is, at $x=3-k$. Setting $3-k=1$ gives $k=2$. Then $g(0)=2$ and $f(g(0))=f(2)=4-12=-8$.",
+   "rationales": {
+    "A": "This is the minimum value of $f(g(x))$, reached at $x=1$, not the value at $x=0$.",
+    "B": "This uses $k=-2$, shifting the wrong way; the minimum of $f(x+k)$ moves to $x=3-k$, so $k$ must be $2$.",
+    "D": "This computes $g(f(0))=0+2$, applying the functions in the reverse order."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The function $f$ is defined by $f(x)=\\dfrac{kx+5}{x-h}$, where $k$ and $h$ are constants. The function $f$ is undefined only at $x=2$, and there is no value of $x$ for which $f(x)=3$. If $f(a)=13$, what is the value of $a$?",
+   "answer": "31/10",
+   "explanation": "The only undefined input is where $x-h=0$, so $h=2$. Next, $f(x)=3$ means $kx+5=3(x-2)$, or $(k-3)x=-11$. If $k\\neq3$, this has the solution $x=\\frac{-11}{k-3}$, which is valid unless it equals the excluded input $2$, which happens only for $k=-\\frac{5}{2}$. But with $k=-\\frac{5}{2}$, $f(x)=\\frac{-2.5(x-2)}{x-2}=-2.5$ for every allowed $x$, so $f(a)=13$ would be impossible. Hence $k=3$ and $f(x)=\\frac{3x+5}{x-2}$. Solving $\\frac{3a+5}{a-2}=13$: $3a+5=13a-26$, so $10a=31$ and $a=\\frac{31}{10}$.",
+   "accept": [
+    "3.1"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The function $g$ is defined by $g(x)=\\sqrt{k-2x}+\\sqrt{x-3}$, where $k$ is a constant. Exactly $5$ integer values of $x$ are in the domain of $g$. What is the greatest possible integer value of $k$?",
+   "answer": "15",
+   "explanation": "Both square roots must be real. From $x-3\\ge0$, $x\\ge3$; from $k-2x\\ge0$, $x\\le\\frac{k}{2}$. The domain is $3\\le x\\le\\frac{k}{2}$, whose integers start at $3$. Exactly $5$ integers means $3,4,5,6,7$ are included but $8$ is not: $7\\le\\frac{k}{2}<8$, so $14\\le k<16$. The greatest integer value of $k$ is $15$ (at $k=16$, $x=8$ would also be allowed, giving $6$ integers).",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=-x^2+6x+k$, where $k$ is a constant. If $f(x)>0$ for exactly $7$ integer values of $x$, how many integer values of $k$ are possible?",
+   "choices": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$8$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: $f(x)=-(x-3)^2+9+k$, so $f(x)>0$ exactly when $(x-3)^2<9+k$. The integers satisfying this are centered at $x=3$; exactly $7$ of them means $x=0,1,\\ldots,6$, so $|x-3|=3$ works but $|x-3|=4$ does not. That requires $9<9+k$ and $16\\ge 9+k$, so $0<k\\le7$. The integer values are $k=1,2,\\ldots,7$: $7$ values. Check the ends: $k=7$ gives $(x-3)^2<16$, so $x=0$ to $6$; $k=0$ gives $(x-3)^2<9$, only $5$ integers.",
+   "rationales": {
+    "A": "This treats the upper boundary as strict and drops $k=7$, but at $k=7$ the inequality $(x-3)^2<16$ still excludes $x=-1$ and $x=7$, leaving exactly $7$ integers.",
+    "C": "This includes $k=0$, but then $f(0)=0$ and $f(6)=0$ are not greater than $0$, leaving only $5$ integers.",
+    "D": "This sets $9+k=16$ so that $x=-1$ and $x=7$ are exactly the zeros, finding only $k=7$; any $k$ with $0<k\\le7$ also leaves exactly $7$ integers."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-6x+3$ and $g(x)=3-2f(2x-3)$. If $g(k)=7$, what is the greatest possible value of $k$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$3+\\sqrt{2}$",
+    "D": "$1$"
+   },
+   "answer": "A",
+   "explanation": "From $g(k)=7$: $3-2f(2k-3)=7$, so $f(2k-3)=-2$. Let $u=2k-3$. Then $u^2-6u+3=-2$, so $u^2-6u+5=0$ and $(u-1)(u-5)=0$, giving $u=1$ or $u=5$. Converting back with $k=\\frac{u+3}{2}$ gives $k=2$ or $k=4$. The greatest possible value is $4$.",
+   "rationales": {
+    "B": "This is the greatest value of the inner input $u=2k-3$; it still has to be converted back to $k$ using $k=\\frac{u+3}{2}$.",
+    "C": "This comes from solving $3-2f=7$ as $f=2$ instead of $f=-2$, which leads to $u=3\\pm2\\sqrt2$ and $k=3\\pm\\sqrt2$.",
+    "D": "This undoes the inner expression with the wrong sign, using $k=\\frac{u-3}{2}$ with $u=5$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=(x-h)^2+k$, where $h$ and $k$ are constants. The minimum value of $f(x)$ is $4$, $f(1)=8$, and $f(4)>f(0)$. What is the sum of all solutions to the equation $f(x)=f(6)$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$-8$",
+    "C": "$-1$",
+    "D": "$-2$"
+   },
+   "answer": "D",
+   "explanation": "The minimum value of $(x-h)^2+k$ is $k$, so $k=4$. Then $(1-h)^2+4=8$ gives $(1-h)^2=4$, so $h=-1$ or $h=3$. If $h=3$, then $f(4)=5<f(0)=13$, which violates the condition; if $h=-1$, then $f(4)=29>f(0)=5$. So $f(x)=(x+1)^2+4$. The solutions of $f(x)=f(6)$ are symmetric about the axis $x=-1$: one is $x=6$, and the other is $x=-8$ (check: $(-8+1)^2+4=53=f(6)$). Their sum is $6+(-8)=-2$, which is twice the axis value.",
+   "rationales": {
+    "A": "This uses $h=3$, the case ruled out by $f(4)>f(0)$; with axis $x=3$, the solutions $0$ and $6$ sum to $6$.",
+    "B": "This is the second solution, $x=-8$, rather than the sum of both solutions, $6$ and $-8$.",
+    "C": "This is the axis of symmetry $x=-1$; the two solutions are symmetric about it, so their sum is twice that value."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=x^2-2kx+3k+18$, where $k$ is a constant. For how many integer values of $k$ does the graph of $y=f(x)$ in the $xy$-plane lie entirely above the line $y=2x+12$?",
+   "choices": {
+    "A": "$6$",
+    "B": "Infinitely many",
+    "C": "$4$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "The graph lies entirely above the line exactly when $f(x)-(2x+12)>0$ for every $x$. That difference is $x^2-(2k+2)x+3k+6$, an upward-opening parabola, so it is always positive exactly when it has no real zeros: its discriminant must be negative. $(2k+2)^2-4(3k+6)<0$ simplifies to $4(k^2-k-5)<0$, so $k^2-k-5<0$. The roots of $k^2-k-5=0$ are $\\frac{1\\pm\\sqrt{21}}{2}\\approx-1.79$ and $2.79$, so $-1.79<k<2.79$. The integers are $-1$, $0$, $1$, and $2$: there are $4$.",
+   "rationales": {
+    "A": "This adds $2x$ instead of subtracting it when forming $f(x)-(2x+12)$, which leads to $k^2-5k-5<0$ and the six integers $0$ through $5$.",
+    "B": "This reverses the discriminant inequality; values of $k$ outside the interval make the parabola cross the line at two points.",
+    "D": "This finds when the graph lies above the $x$-axis, $k^2-3k-18<0$, ignoring the line $y=2x+12$ entirely."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The graph of the quadratic function $f$ in the $xy$-plane has its vertex at $(2,-8)$ and passes through the point $(0,4)$. For how many integer values of $c$ does the equation $f(x)=c$ have two solutions that are both positive?",
+   "choices": {
+    "A": "$12$",
+    "B": "$11$",
+    "C": "$3$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "explanation": "Write $f(x)=a(x-2)^2-8$; from $f(0)=4a-8=4$, $a=3$. The parabola opens upward, so $f(x)=c$ has two solutions exactly when $c>-8$, and they are $x=2\\pm\\sqrt{\\frac{c+8}{3}}$, symmetric about $x=2$. Both are positive when the smaller one is positive, which happens when $c$ is below the $y$-intercept $f(0)=4$; at $c=4$ the smaller solution is $0$, which is not positive. So $-8<c<4$, and the integers are $-7,-6,\\ldots,3$: $11$ values.",
+   "rationales": {
+    "A": "This includes $c=4$, but then the solutions are $x=0$ and $x=4$, and $0$ is not positive.",
+    "C": "This skips finding $a$ and uses $f(x)=(x-2)^2-8$, whose $y$-intercept is $-4$, giving only $c=-7,-6,-5$.",
+    "D": "This counts only nonnegative values of $c$, but horizontal lines below the $x$-axis also cut the parabola at two positive $x$-values."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A stone arch has the shape of a parabola that opens downward, and its highest point is directly above the midpoint of its base. At ground level the arch is $40$ meters wide, and at a height of $12$ meters above the ground it is $20$ meters wide. What is the width, in meters, of the arch at a height of $7$ meters above the ground?",
+   "answer": "30",
+   "explanation": "Place the origin on the ground below the highest point, so the arch is $y=H-ax^2$, where $H$ is its height. Width $40$ at ground level means $(20,0)$ is on the arch: $H-400a=0$. Width $20$ at height $12$ means $(10,12)$ is on the arch: $H-100a=12$. Subtracting, $300a=12$, so $a=\\frac{1}{25}$ and $H=16$. At height $7$: $16-\\frac{x^2}{25}=7$, so $x^2=225$ and $x=\\pm15$. The width there is $30$ meters.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "For a quadratic function $f$ of the form $f(x)=ax^2+bx+c$, with unknown constants $a$, $b$, and $c$, it is known only that $f(-2)=7$ and $f(2)=19$. What is the value of $f(5)-f(-5)$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$15$",
+    "C": "$75$",
+    "D": "$30$"
+   },
+   "answer": "D",
+   "explanation": "For any $t$, $f(t)-f(-t)=(at^2+bt+c)-(at^2-bt+c)=2bt$, because the $ax^2$ and $c$ terms cancel. So $f(2)-f(-2)=4b=19-7=12$ and $b=3$. Although $a$ and $c$ cannot be found, they are not needed: $f(5)-f(-5)=2b(5)=10b=30$.",
+   "rationales": {
+    "A": "This is $f(2)-f(-2)$, the difference at the given points; at $t=5$ the difference $2bt$ is larger.",
+    "B": "This uses $f(t)-f(-t)=bt$, forgetting that the $bx$ term contributes $+bt$ and $-(-bt)$, which doubles it.",
+    "C": "This scales the difference by $t^2$, as if it came from the $ax^2$ term, but that term cancels; the difference grows in proportion to $t$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=a(b)^x$, where $a$ and $b$ are constants, $b>0$, and $b\\neq1$. The graph of $y=f(x)$ in the $xy$-plane lies entirely below the $x$-axis, and $f(x+1)-f(x)>0$ for every value of $x$. Which of the following must be true?",
+   "choices": {
+    "A": "$f(3)-f(2)<f(2)-f(1)$",
+    "B": "$f(3)-f(2)>f(2)-f(1)$",
+    "C": "$b>1$",
+    "D": "$\\dfrac{f(1)}{f(0)}>1$"
+   },
+   "answer": "A",
+   "explanation": "Since $b^x>0$, the graph lies below the $x$-axis only if $a<0$. Next, $f(x+1)-f(x)=ab^x(b-1)$; because $ab^x<0$, this is positive only if $b-1<0$, so $0<b<1$. Now compare consecutive differences: $f(3)-f(2)=ab^2(b-1)$ and $f(2)-f(1)=ab(b-1)$. Their ratio is $b$, which is between $0$ and $1$, and both are positive, so $f(3)-f(2)<f(2)-f(1)$: $f$ rises toward the $x$-axis by smaller and smaller amounts. For example, $f(x)=-8(0.5)^x$ gives $f(1)=-4$, $f(2)=-2$, $f(3)=-1$, with differences $2$ and then $1$.",
+   "rationales": {
+    "B": "This assumes an increasing exponential function speeds up, which holds for $a>0$, $b>1$; here $0<b<1$, so each rise is $b$ times the previous one and the rises shrink.",
+    "C": "This reads the positive difference $f(x+1)-f(x)$ as growth with $b>1$, but with $a<0$ a base greater than $1$ makes $f$ fall further below the axis.",
+    "D": "The ratio $\\frac{f(1)}{f(0)}$ equals $b$, which is less than $1$; the values increase only because they are negative numbers moving toward $0$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2+k$ and $g(x)=2x-1$, where $k$ is a constant. For which of the following values of $k$ does the equation $f(g(x))=g(f(x))$ have no real solution?",
+   "choices": {
+    "A": "$k>0$",
+    "B": "$k<2$",
+    "C": "$k<0$",
+    "D": "$k\\le0$"
+   },
+   "answer": "C",
+   "explanation": "Compute both compositions: $f(g(x))=(2x-1)^2+k=4x^2-4x+1+k$ and $g(f(x))=2(x^2+k)-1=2x^2+2k-1$. Setting them equal: $4x^2-4x+1+k=2x^2+2k-1$, so $2x^2-4x+2=k$, or $2(x-1)^2=k$. The left side is never negative, so there is no real solution exactly when $k<0$. (For $k=0$ there is one solution and for $k>0$ there are two.)",
+   "rationales": {
+    "A": "This is the condition for two real solutions; when $k>0$, $2(x-1)^2=k$ has $x=1\\pm\\sqrt{k/2}$.",
+    "B": "This comes from squaring $2x-1$ as $4x^2+1$, dropping the middle term $-4x$, which leads to $2x^2=k-2$ instead of $2(x-1)^2=k$.",
+    "D": "This includes $k=0$, but then $2(x-1)^2=0$ has the one real solution $x=1$, so the equation does have a solution."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The graph of the quadratic function $g$ in the $xy$-plane has its vertex at $(1,4)$ and passes through the point $(3,-4)$. A function $f$ satisfies $g(x)=f(x+2)-3$ for all values of $x$. What is the value of $f(0)$?",
+   "choices": {
+    "A": "$-1$",
+    "B": "$-11$",
+    "C": "$-17$",
+    "D": "$5$"
+   },
+   "answer": "B",
+   "explanation": "First find $g$: $g(x)=a(x-1)^2+4$ and $g(3)=4a+4=-4$, so $a=-2$. Next, solve $g(x)=f(x+2)-3$ for $f$: replacing $x$ by $x-2$ gives $g(x-2)=f(x)-3$, so $f(x)=g(x-2)+3$. Then $f(0)=g(-2)+3=-2(-3)^2+4+3=-18+7=-11$. Equivalently, $f(0)=g(-2)+3$ because $g(-2)=f(0)-3$.",
+   "rationales": {
+    "A": "This applies the transformation to $g$ again instead of undoing it, using $f(x)=g(x+2)-3$, so $f(0)=g(2)-3=-1$.",
+    "C": "This undoes the horizontal shift correctly but subtracts $3$ again instead of adding it back, using $f(x)=g(x-2)-3$.",
+    "D": "This adds $3$ back but shifts the wrong way, using $f(x)=g(x+2)+3$, which gives $g(2)+3=5$."
+   },
+   "source": "original"
+  }
+ ]
+}

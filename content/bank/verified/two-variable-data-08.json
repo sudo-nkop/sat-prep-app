@@ -1,0 +1,499 @@
+{
+ "questions": [
+  {
+   "id": "b-two-variable-data-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "An ecologist modeled the areas covered by two water plants in a lake $x$ weeks after monitoring began. The area of an invasive plant, in square meters, is modeled by $y = a(b)^x$, where $a$ and $b$ are positive constants; this model predicts 180 square meters at week 2 and 607.5 square meters at week 5. The area of a native plant, in square meters, is modeled by $y = 150x + 300$. According to the models, what is the first whole-number week $x$ for which the predicted area of the invasive plant is greater than the predicted area of the native plant?",
+   "answer": "7",
+   "explanation": "First find the exponential model. From week 2 to week 5 it multiplies by $b$ three times, so $b^3 = \\frac{607.5}{180} = 3.375$ and $b = 1.5$; then $a = \\frac{180}{1.5^2} = 80$, so $y = 80(1.5)^x$. Now compare at whole weeks: week 5 gives 607.5 vs. 1,050; week 6 gives about 911 vs. 1,200; week 7 gives about 1,366.9 vs. 1,350. Earlier weeks give smaller exponential values (80 at week 0) against at least 300, so the first such week is 7. Using 180 as the starting value instead of 80 would wrongly give week 4."
+  },
+  {
+   "id": "b-two-variable-data-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A pharmacologist measured the concentration of a drug in a patient's blood after a single dose. The concentration was 48 milligrams per liter (mg/L) 3 hours after the dose and 12 mg/L 9 hours after the dose, and it decreased exponentially. Which equation best models the predicted concentration $C$, in mg/L, $m$ minutes after the dose?",
+   "choices": {
+    "A": "$C = 48(0.5)^{m/180}$",
+    "B": "$C = 96(0.5)^{m/3}$",
+    "C": "$C = 96(0.5)^{m/180}$",
+    "D": "$C = 96(0.25)^{m/180}$"
+   },
+   "answer": "C",
+   "explanation": "From 3 hours to 9 hours the concentration fell from 48 to 12, a factor of $\\frac{1}{4} = (0.5)^2$, over 6 hours, so it halves every 3 hours. Going back 3 hours from the 3-hour reading doubles it, so the starting concentration is $96$ mg/L. Three hours is 180 minutes, so $C = 96(0.5)^{m/180}$. Check: $m = 180$ gives 48 and $m = 540$ gives $96(0.5)^3 = 12$.",
+   "rationales": {
+    "A": "This uses the 3-hour reading of 48 mg/L as the starting value; the model must predict 48 mg/L at 180 minutes, not at 0 minutes.",
+    "B": "This keeps the half-life in hours (3) while $m$ counts minutes, so the concentration would halve every 3 minutes instead of every 180 minutes.",
+    "D": "The concentration falls to one-fourth over 6 hours, not over 3 hours; this model quarters it every 180 minutes, predicting 24 mg/L at 3 hours."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The table shows four values of $y$ for selected values of $x$.\n\n| $x$ | 0 | 2 | 4 | 6 |\n| $y$ | 7 | 15 | 39 | 79 |\n\nThe relationship between $x$ and $y$ is exactly linear, exactly quadratic, or exactly exponential. Based on the relationship, what is the value of $y$ when $x = 10$?",
+   "choices": {
+    "A": "159",
+    "B": "207",
+    "C": "367",
+    "D": "687"
+   },
+   "answer": "B",
+   "explanation": "The changes in $y$ are 8, 24, 40, which are not constant, and the ratios $\\frac{15}{7}$, $\\frac{39}{15}$ are not equal, so the data are neither linear nor exponential. The second differences are both 16, so the data are quadratic. With $x$ going up by 2, $y = ax^2 + bx + c$ has second difference $2a(2)^2 = 8a$, so $a = 2$. Then $c = 7$, and $2(4) + 2b + 7 = 15$ gives $b = 0$. So $y = 2x^2 + 7$, and $y(10) = 200 + 7 = 207$. Check: $2(36) + 7 = 79$.",
+   "rationales": {
+    "A": "This continues the last change, 40 per 2 units of $x$, as if the data were linear, but the changes 8, 24, 40 are not constant.",
+    "C": "This divides the second difference 16 by $2^2 = 4$ to get $a = 4$, forgetting that for a step of 2 the second difference is $2a(2)^2 = 8a$.",
+    "D": "This uses the shortcut that the second difference equals $2a$, which holds only when $x$ goes up by 1, giving $a = 8$ instead of 2."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A greenhouse manager tested different amounts of nitrogen fertilizer on identical plots of tomato plants. The table shows the tomato yield $y$, in grams, for a plot given $x$ grams of fertilizer.\n\n| Fertilizer ($x$) | 10 | 20 | 40 |\n| Yield ($y$) | 1,950 | 2,750 | 3,150 |\n\nA quadratic model $y = ax^2 + bx + c$ fits these three data points exactly. According to the model, what amount of fertilizer, in grams, gives the maximum predicted yield?",
+   "answer": "35",
+   "explanation": "Subtracting pairs of equations removes $c$: from $x = 10$ to $x = 20$, $300a + 10b = 800$; from $x = 20$ to $x = 40$, $1{,}200a + 20b = 400$. Doubling the first gives $600a + 20b = 1{,}600$; subtracting it from the second gives $600a = -1{,}200$, so $a = -2$ and $b = 140$. The maximum of a downward parabola is at $x = -\\frac{b}{2a} = \\frac{140}{4} = 35$. Check: the model is $y = -2(x - 35)^2 + 3{,}200$, which gives 1,950, 2,750 and 3,150. Note that 40, the tested amount with the highest yield, is not the vertex."
+  },
+  {
+   "id": "b-two-variable-data-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A botanist modeled the percent of seeds that germinate at a temperature of $x$ degrees Celsius for two plant species, for $10 \\le x \\le 45$. For species 1, the predicted percent is $y = -0.2x^2 + 12x - 85$. For species 2, the predicted percent is $y = 1.5x + 30$. For which temperatures do the models predict that at least $75\\%$ of the seeds of both species germinate?",
+   "choices": {
+    "A": "$20 \\le x \\le 40$",
+    "B": "$30 \\le x \\le 45$",
+    "C": "$30 \\le x \\le 32$",
+    "D": "$30 \\le x \\le 40$"
+   },
+   "answer": "D",
+   "explanation": "Species 1: completing the square gives $y = -0.2(x - 30)^2 + 95$. Then $-0.2(x - 30)^2 + 95 \\ge 75$ means $(x - 30)^2 \\le 100$, so $20 \\le x \\le 40$. Species 2: $1.5x + 30 \\ge 75$ means $x \\ge 30$. Both conditions hold when $30 \\le x \\le 40$. Check: at 30 degrees the predictions are $95\\%$ and $75\\%$; at 40 degrees they are $75\\%$ and $90\\%$.",
+   "rationales": {
+    "A": "This is the condition for species 1 alone; for temperatures from 20 to 30 degrees, the species 2 model predicts less than $75\\%$.",
+    "B": "This is the condition for species 2 alone; above 40 degrees the species 1 model predicts less than $75\\%$, falling to $50\\%$ at 45 degrees.",
+    "C": "This multiplies 20 by 0.2 instead of dividing, getting $(x - 30)^2 \\le 4$ for species 1 rather than $(x - 30)^2 \\le 100$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A traffic engineer modeled the stopping distance $d$, in meters, of a car traveling at a speed of $s$ kilometers per hour with the equation $d = as^2 + bs$, where $a$ and $b$ are constants. The model fits two measurements exactly: a stopping distance of 6 meters at 20 kilometers per hour and a stopping distance of 18 meters at 40 kilometers per hour. According to the model, what is the predicted stopping distance, in meters, at 60 kilometers per hour?",
+   "answer": "36",
+   "explanation": "The two measurements give $400a + 20b = 6$ and $1{,}600a + 40b = 18$. Doubling the first gives $800a + 40b = 12$; subtracting from the second gives $800a = 6$, so $a = 0.0075$. Then $20b = 6 - 3 = 3$, so $b = 0.15$. At $s = 60$: $d = 0.0075(3{,}600) + 0.15(60) = 27 + 9 = 36$ meters. A linear extension of the two measurements (12 more meters per 20 km/h) would give only 30 meters."
+  },
+  {
+   "id": "b-two-variable-data-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A photographer modeled the resale value $V$, in dollars, of a camera $t$ years after it was purchased with the equation $V = 2{,}400(0.75)^{(t - 2)/3}$. According to the model, what is the first whole number of years after purchase at which the predicted value is less than half of the predicted value at the time of purchase?",
+   "choices": {
+    "A": "8",
+    "B": "6",
+    "C": "7",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "The predicted value at purchase is $V(0) = 2{,}400(0.75)^{-2/3} \\approx 2{,}907$, not 2,400. Dividing, $\\frac{V(t)}{V(0)} = (0.75)^{(t-2)/3 + 2/3} = (0.75)^{t/3}$. We need $(0.75)^{t/3} < 0.5$. At $t = 7$, $(0.75)^{7/3} \\approx 0.511$; at $t = 8$, $(0.75)^{8/3} \\approx 0.464$. So the first whole year is 8 (a predicted value of about 1,350 dollars).",
+   "rationales": {
+    "B": "This treats the $25\\%$ drop per 3 years as linear, so that two drops make $50\\%$; the model instead multiplies by 0.75 every 3 years.",
+    "C": "At $t = 7$ the value is $(0.75)^{7/3} \\approx 0.511$ of the purchase value, which is still slightly more than half.",
+    "D": "This takes 2,400 as the purchase value and finds when the value drops below 1,200, but 2,400 is the predicted value at $t = 2$, not at purchase."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A real estate analyst used two lines of best fit to model the sale price $y$, in dollars, of a house with $x$ square feet of floor space. For neighborhood 1 the line is $y = 150x + 40{,}000$, and for neighborhood 2 the line is $y = 120x + 70{,}000$. A builder plans 30 houses in neighborhood 1 and 20 houses in neighborhood 2, all with the same floor space. According to the lines, for which floor space, in square feet, is the mean predicted price of all 50 houses $\\$328{,}000$?",
+   "choices": {
+    "A": "1,920",
+    "B": "2,000",
+    "C": "2,022",
+    "D": "2,150"
+   },
+   "answer": "B",
+   "explanation": "The mean predicted price is the weighted average $\\frac{30(150x + 40{,}000) + 20(120x + 70{,}000)}{50} = \\frac{6{,}900x + 2{,}600{,}000}{50} = 138x + 52{,}000$. Setting $138x + 52{,}000 = 328{,}000$ gives $138x = 276{,}000$, so $x = 2{,}000$. Check: the lines predict 340,000 and 310,000 dollars, and $\\frac{30(340{,}000) + 20(310{,}000)}{50} = 328{,}000$.",
+   "rationales": {
+    "A": "This uses only the neighborhood 1 line, solving $150x + 40{,}000 = 328{,}000$, and ignores the 20 houses in neighborhood 2.",
+    "C": "This averages the two lines equally, $135x + 55{,}000$, ignoring that 30 of the 50 houses are in neighborhood 1; it gives about 2,022.",
+    "D": "This uses only the neighborhood 2 line, solving $120x + 70{,}000 = 328{,}000$, and ignores the 30 houses in neighborhood 1."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A food bank modeled the time $t$, in hours, that $n$ volunteers need to sort a large donation with the equation $t = \\frac{k}{n} + c$, where $k$ and $c$ are constants and $c$ represents setup time that does not depend on the number of volunteers. The model fits two observations exactly: 4 volunteers needed 14 hours, and 6 volunteers needed 10 hours. According to the model, what is the least number of volunteers needed to sort the donation in at most 5 hours?",
+   "choices": {
+    "A": "7",
+    "B": "10",
+    "C": "12",
+    "D": "16"
+   },
+   "answer": "D",
+   "explanation": "The observations give $\\frac{k}{4} + c = 14$ and $\\frac{k}{6} + c = 10$. Subtracting, $k\\left(\\frac{1}{4} - \\frac{1}{6}\\right) = 4$, so $\\frac{k}{12} = 4$, $k = 48$, and $c = 14 - 12 = 2$. Then $\\frac{48}{n} + 2 \\le 5$ means $\\frac{48}{n} \\le 3$, so $n \\ge 16$. Check: 16 volunteers need exactly $3 + 2 = 5$ hours, and 15 need $3.2 + 2 = 5.2$ hours.",
+   "rationales": {
+    "A": "This adds the setup time to 5 instead of subtracting it, solving $\\frac{48}{n} \\le 7$ instead of $\\frac{48}{n} \\le 3$.",
+    "B": "This finds $k = 48$ but ignores the setup time, solving $\\frac{48}{n} \\le 5$, which gives $n \\ge 9.6$.",
+    "C": "This ignores the setup time and treats time as inversely proportional to $n$ using the second observation, $\\frac{60}{n} \\le 5$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A coach collected data on weekly training hours $x$ and race improvement $y$, in seconds, for two groups of runners. The 10 runners in group 1 have a mean of 4 training hours and a mean improvement of 20 seconds. The 30 runners in group 2 have a mean of 8 training hours and a mean improvement of 36 seconds. The least-squares line of best fit for all 40 runners has a slope of 3 and passes through the point whose coordinates are the mean $x$-value and the mean $y$-value of all 40 runners. According to this line, what is the predicted improvement, in seconds, for a runner who trains 10 hours per week?",
+   "choices": {
+    "A": "38",
+    "B": "40",
+    "C": "42",
+    "D": "41"
+   },
+   "answer": "D",
+   "explanation": "The combined means must be weighted by group size. Mean $x$: $\\frac{10(4) + 30(8)}{40} = \\frac{280}{40} = 7$. Mean $y$: $\\frac{10(20) + 30(36)}{40} = \\frac{1{,}280}{40} = 32$. The line passes through $(7, 32)$ with slope 3, so at $x = 10$ it predicts $32 + 3(10 - 7) = 41$ seconds.",
+   "rationales": {
+    "A": "This uses group 1's mean point $(4, 20)$ for the whole data set, giving $20 + 3(6) = 38$, though group 1 has only 10 of the 40 runners.",
+    "B": "This averages the two group means equally, $(6, 28)$, ignoring that group 2 has three times as many runners as group 1.",
+    "C": "This uses group 2's mean point $(8, 36)$ for the whole data set, giving $36 + 3(2) = 42$, which leaves out group 1."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An engineer recorded readings $y$ from a sensor at several settings $x$, and the least-squares line of best fit for the data is $y = 2x + 3$. Later, the engineer learned that each reading must be corrected: the corrected value equals 1.1 times the reading, minus 4. Every reading is replaced by its corrected value, the settings $x$ are unchanged, and a new least-squares line of best fit is found. Which equation is the new least-squares line of best fit?",
+   "choices": {
+    "A": "$y = 2.2x - 0.7$",
+    "B": "$y = 2.2x - 1.1$",
+    "C": "$y = 2x - 0.7$",
+    "D": "$y = 2.2x + 3.3$"
+   },
+   "answer": "A",
+   "explanation": "Each corrected value is $1.1y - 4$. Applying the same change to every $y$-value stretches all vertical distances by 1.1 and then shifts everything down 4, so the best-fitting line undergoes the same change: $y = 1.1(2x + 3) - 4 = 2.2x + 3.3 - 4 = 2.2x - 0.7$. For example, the old line predicted 13 at $x = 5$; the new line predicts $1.1(13) - 4 = 10.3 = 2.2(5) - 0.7$.",
+   "rationales": {
+    "B": "This subtracts 4 before multiplying by 1.1, computing $1.1(2x + 3 - 4)$; the correction multiplies first and then subtracts 4.",
+    "C": "This applies the correction to the intercept only; multiplying every reading by 1.1 also multiplies every rise, so the slope becomes 2.2.",
+    "D": "This multiplies the line by 1.1 but leaves out the subtraction of 4 that is part of every corrected value."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An engineer modeled the strength of a radio signal $x$ kilometers from a tower with the equation $y = a(b)^x$, where $a$ and $b$ are positive constants. According to the model, the predicted strength 4 kilometers from the tower is less than $10\\%$ of the predicted strength at the tower, and the predicted strength 2 kilometers from the tower is more than $25\\%$ of the predicted strength at the tower. Which of the following could be the value of $b$?",
+   "choices": {
+    "A": "0.3",
+    "B": "0.55",
+    "C": "0.45",
+    "D": "0.65"
+   },
+   "answer": "B",
+   "explanation": "The prediction at the tower is $a$, so the conditions are $ab^4 < 0.1a$ and $ab^2 > 0.25a$, that is $b^4 < 0.1$ and $b^2 > 0.25$. Since $b > 0$, these mean $b < (0.1)^{1/4} \\approx 0.562$ and $b > 0.5$. Only 0.55 lies between: $0.55^2 = 0.3025 > 0.25$ and $0.55^4 \\approx 0.0915 < 0.1$.",
+   "rationales": {
+    "A": "This satisfies the 4-kilometer condition, $0.3^4 = 0.0081 < 0.1$, but $0.3^2 = 0.09$ is not more than 0.25, so the 2-kilometer condition fails.",
+    "C": "This satisfies the 4-kilometer condition but gives $0.45^2 = 0.2025$, less than 0.25; the 2-kilometer condition needs $b > 0.5$.",
+    "D": "This satisfies the 2-kilometer condition, but $0.65^4 \\approx 0.179$ is more than 0.1, so the 4-kilometer condition fails."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A nutritionist used a line of best fit to model the protein content $y$, in grams, of a serving of a snack bar with $x$ grams of nuts. For the bar with 4 grams of nuts, which has 30 grams of protein, the residual is 2. For the bar with 10 grams of nuts, which has 41 grams of protein, the residual is $-5$. According to the line of best fit, how many grams of nuts would a bar need for a predicted protein content of 70 grams?",
+   "answer": "18",
+   "explanation": "A residual is actual minus predicted, so the line predicts $30 - 2 = 28$ grams at $x = 4$ and $41 - (-5) = 46$ grams at $x = 10$. Its slope is $\\frac{46 - 28}{10 - 4} = 3$, and its intercept is $28 - 3(4) = 16$, so the line is $y = 3x + 16$. Setting $3x + 16 = 70$ gives $x = 18$ grams. Using the two actual points instead would give a slope of about 1.83 and a much larger answer."
+  },
+  {
+   "id": "b-two-variable-data-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data analyst fit two models to the same data set, for $0 \\le x \\le 10$: $y = x^2 - 5x + 30$ and $y = 3x + k$, where $k$ is a constant. For which values of $k$ do the two models give the same predicted value of $y$ for exactly two values of $x$ in the interval $0 \\le x \\le 10$?",
+   "choices": {
+    "A": "$14 < k \\le 30$",
+    "B": "$k > 14$",
+    "C": "$14 < k \\le 50$",
+    "D": "$14 \\le k \\le 30$"
+   },
+   "answer": "A",
+   "explanation": "Setting the models equal gives $x^2 - 8x + (30 - k) = 0$, so $x = 4 \\pm \\sqrt{k - 14}$. Two different solutions need $k > 14$. Both must lie in $0 \\le x \\le 10$: the larger needs $\\sqrt{k - 14} \\le 6$, so $k \\le 50$, and the smaller needs $\\sqrt{k - 14} \\le 4$, so $k \\le 30$. Together, $14 < k \\le 30$. At $k = 30$ the solutions are 0 and 8, both in the interval.",
+   "rationales": {
+    "B": "This only requires a positive discriminant; for $k > 30$ the smaller solution, $4 - \\sqrt{k - 14}$, is negative and lies outside the interval.",
+    "C": "This checks only that the larger solution, $4 + \\sqrt{k - 14}$, is at most 10; the smaller solution falls below 0 once $k$ exceeds 30.",
+    "D": "At $k = 14$ the discriminant is 0, so the models agree at only one value of $x$, namely $x = 4$, not two values."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A laboratory bought two machines at the same time. Machine $P$ cost $\\$40{,}000$, and its predicted resale value is halved every 6 years. Machine $Q$ cost $\\$10{,}000$, and its predicted resale value is halved every 12 years. According to these models, how many years after purchase will the two machines have the same predicted resale value?",
+   "choices": {
+    "A": "8",
+    "B": "12",
+    "C": "24",
+    "D": "48"
+   },
+   "answer": "C",
+   "explanation": "The predicted values are $40{,}000(0.5)^{t/6}$ and $10{,}000(0.5)^{t/12}$. Setting them equal and dividing by $10{,}000(0.5)^{t/6}$ gives $4 = (0.5)^{t/12 - t/6} = 2^{t/12}$. Since $4 = 2^2$, $\\frac{t}{12} = 2$ and $t = 24$. Check: after 24 years, $P$ is worth $40{,}000(0.5)^4 = 2{,}500$ and $Q$ is worth $10{,}000(0.5)^2 = 2{,}500$ dollars.",
+   "rationales": {
+    "A": "This adds the two decay exponents, solving $2^{t/6 + t/12} = 4$; the values are equal when the difference of the exponents is 2.",
+    "B": "This finds when machine $P$ falls to 10,000 dollars, ignoring that machine $Q$ also loses value during those 12 years.",
+    "D": "This sets $\\frac{t}{12} = 4$, using the ratio 4 as the exponent instead of writing 4 as $2^2$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "For a group of adults, a line of best fit models height, in centimeters, as a function of arm span, in centimeters. According to the line, for every increase of 5 centimeters in arm span, the predicted height increases by 4 centimeters, and the predicted height for an arm span of 168 centimeters is 170 centimeters. For which arm spans $s$, in centimeters, is the predicted height greater than the arm span?",
+   "choices": {
+    "A": "$s > 178$",
+    "B": "$s < 160$",
+    "C": "$s < 178$",
+    "D": "$s > 160$"
+   },
+   "answer": "C",
+   "explanation": "The slope is $\\frac{4}{5} = 0.8$, so the line is $y = 170 + 0.8(s - 168) = 0.8s + 35.6$. The prediction exceeds the arm span when $0.8s + 35.6 > s$, that is $35.6 > 0.2s$, or $s < 178$. Check: at $s = 168$ the prediction 170 is greater than 168, and at $s = 188$ the prediction 186 is less than 188.",
+   "rationales": {
+    "A": "This finds the crossing point correctly but reverses the direction; since the slope 0.8 is less than 1, the arm span overtakes the prediction for larger spans.",
+    "B": "This inverts the stated rate, using a slope of $\\frac{5}{4}$, which moves the crossing point to 160 and would also reverse the direction.",
+    "D": "This inverts the stated rate to a slope of $\\frac{5}{4}$; with that slope the prediction would exceed the span for spans above 160."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The number of weekly visitors, in thousands, to a community website $x$ weeks after it launched is modeled by $y = a(1.2)^x$, where $a$ is a positive constant. The constant was chosen so that the sum of the model's predictions for weeks 0, 1, and 2 equals the total number of visitors actually recorded in those three weeks, 364 thousand. According to the model, what is the first whole-number week in which the predicted number of weekly visitors is greater than 364 thousand?",
+   "answer": "8",
+   "explanation": "The sum of the predictions is $a + 1.2a + 1.44a = 3.64a = 364$, so $a = 100$. We need $100(1.2)^x > 364$, that is $(1.2)^x > 3.64$. Since $1.2^7 \\approx 3.58$ and $1.2^8 \\approx 4.30$, week 7 predicts about 358 thousand and week 8 about 430 thousand. The first such week is 8. (Using the three-week average, about 121.3, as $a$ would wrongly give week 7.)"
+  },
+  {
+   "id": "b-two-variable-data-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A metal part was removed from a furnace and left to cool in a room kept at 20 degrees Celsius. Its temperature $T$, in degrees Celsius, $m$ minutes after removal is modeled by $T = 20 + c(b)^m$, where $c$ and $b$ are positive constants. The model predicts a temperature of 90 degrees Celsius at $m = 0$ and 62 degrees Celsius at $m = 10$. According to the model, what is the predicted temperature, in degrees Celsius, at $m = 20$?",
+   "choices": {
+    "A": "34",
+    "B": "37.2",
+    "C": "42.7",
+    "D": "45.2"
+   },
+   "answer": "D",
+   "explanation": "At $m = 0$, $T = 20 + c = 90$, so $c = 70$. At $m = 10$, $20 + 70b^{10} = 62$, so $b^{10} = \\frac{42}{70} = 0.6$: every 10 minutes the excess over room temperature is multiplied by 0.6. At $m = 20$, $b^{20} = (0.6)^2 = 0.36$, so $T = 20 + 70(0.36) = 20 + 25.2 = 45.2$ degrees Celsius.",
+   "rationales": {
+    "A": "This continues the drop of 28 degrees per 10 minutes linearly; the model shrinks the excess over room temperature by a constant factor instead.",
+    "B": "This multiplies the whole temperature 62 by the factor 0.6, instead of multiplying only the 42-degree excess over room temperature.",
+    "C": "This applies the ratio $\\frac{62}{90}$ to the whole temperature, ignoring the constant 20 that the model adds to the decaying part."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A rancher used the model $w = 1.4x + 42$ to predict the weight $w$, in kilograms, of a calf $x$ weeks after birth. The rancher rewrote the model as $p = ad + b$, where $p$ is the predicted weight, in pounds, $d$ days after birth, and $a$ and $b$ are constants (1 kilogram is equivalent to 2.2 pounds). According to the rewritten model, what is the first whole number of days after birth at which the calf's predicted weight is at least 180 pounds?",
+   "answer": "200",
+   "explanation": "Both constants change. The slope becomes $\\frac{1.4(2.2)}{7} = 0.44$ pound per day, and the starting weight becomes $42(2.2) = 92.4$ pounds, so $p = 0.44d + 92.4$. Then $0.44d + 92.4 \\ge 180$ gives $0.44d \\ge 87.6$, so $d \\ge 199.09$. The first whole number of days is 200. Check: $0.44(199) + 92.4 = 179.96$ and $0.44(200) + 92.4 = 180.4$. Forgetting to convert the 42 would give 314 days."
+  },
+  {
+   "id": "b-two-variable-data-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A transportation analyst modeled a car's fuel efficiency $y$, in miles per gallon, at a speed of $x$ tens of miles per hour with the equation $y = a(x - h)^2 + k$, where $a$, $h$, and $k$ are nonzero constants. The model's predicted fuel efficiency at $x = 4$ is greater than its prediction at $x = 2$, and its prediction at $x = 2$ is greater than its prediction at $x = 10$. Which of the following must be true?",
+   "choices": {
+    "A": "$a < 0$ and $h < 6$",
+    "B": "$a < 0$ and $h > 6$",
+    "C": "$a > 0$ and $h < 6$",
+    "D": "$a < 0$ and $h = 4$"
+   },
+   "answer": "A",
+   "explanation": "Because the prediction at $x = 4$ is greater than at both $x = 2$ and $x = 10$, which lie on either side of 4, the parabola cannot open upward, so $a < 0$. For a downward parabola, the predicted value is larger the closer $x$ is to $h$. The prediction at 2 exceeds the prediction at 10, so 2 is closer to $h$ than 10 is; that means $h$ is less than the midpoint, $\\frac{2 + 10}{2} = 6$. So $a < 0$ and $h < 6$ must be true. (Also $h > 3$, but that is not offered.)",
+   "rationales": {
+    "B": "This reverses the symmetry reasoning; if $h$ were greater than 6, the value $x = 10$ would be closer to the vertex than $x = 2$ and would have the larger prediction.",
+    "C": "With $a > 0$ the parabola has a minimum, so a middle value such as $x = 4$ could not be greater than the predictions on both sides of it.",
+    "D": "The vertex need not be at the largest of the three listed values; for example, $h = 5$ also makes the prediction at 4 exceed the other two."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A physics class launched a ball and fit the model $h = -4.9t^2 + vt + c$ to its height data, where $h$ is the height, in meters, $t$ seconds after launch and $v$ and $c$ are constants. The model predicts a height of 21.6 meters at $t = 1$ and 31.4 meters at $t = 2$. According to the model, what is the maximum predicted height, in meters?",
+   "choices": {
+    "A": "30.625",
+    "B": "32.625",
+    "C": "31.4",
+    "D": "33.2"
+   },
+   "answer": "B",
+   "explanation": "Subtracting the two equations, $(-19.6 + 2v + c) - (-4.9 + v + c) = 31.4 - 21.6$, so $v - 14.7 = 9.8$ and $v = 24.5$; then $c = 21.6 + 4.9 - 24.5 = 2$. The vertex is at $t = \\frac{24.5}{2(4.9)} = 2.5$, so the maximum is $-4.9(6.25) + 24.5(2.5) + 2 = -30.625 + 61.25 + 2 = 32.625$ meters.",
+   "rationales": {
+    "A": "This finds $v = 24.5$ and the vertex time 2.5 correctly but leaves out the constant $c = 2$ when evaluating the height.",
+    "C": "31.4 meters is the greater of the two given heights, but the ball is still rising at $t = 2$; the vertex is at $t = 2.5$.",
+    "D": "This assumes $c = 0$ and finds $v = 25.5$ from the single point at $t = 2$, so the model no longer fits the height at $t = 1$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "An orchard manager modeled the predicted apple yield $y$, in hundreds of bushels per acre, when $x$ tens of trees are planted per acre with the equation $y = a(x - h)^2 + k$, where $a$, $h$, and $k$ are constants. The model predicts 48 hundred bushels per acre for both $x = 4$ and $x = 12$, and 28 hundred bushels per acre for $x = 2$. What is the maximum predicted yield, in hundreds of bushels per acre?",
+   "choices": {
+    "A": "48",
+    "B": "59.25",
+    "C": "64",
+    "D": "88"
+   },
+   "answer": "C",
+   "explanation": "Equal predictions at $x = 4$ and $x = 12$ put the vertex midway between them, so $h = 8$. Then $a(4 - 8)^2 + k = 48$ gives $16a + k = 48$, and $a(2 - 8)^2 + k = 28$ gives $36a + k = 28$. Subtracting, $20a = -20$, so $a = -1$ and $k = 64$. Since $a < 0$, the maximum predicted yield is $k = 64$ hundred bushels per acre.",
+   "rationales": {
+    "A": "48 is the prediction at the two given equal points, but the vertex lies between them at $x = 8$, where the prediction is higher.",
+    "B": "This puts the vertex at $x = 7$, midway between 2 and 12, instead of midway between the two points with equal predictions, 4 and 12.",
+    "D": "This treats the model as linear between $x = 2$ and $x = 4$, rising 10 per unit, and extends that rate to $x = 8$."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A food scientist placed a cold drink in a room and modeled its temperature $y$, in degrees Celsius, $x$ minutes later with the equation $y = a(b)^x + c$, where $a$, $b$, and $c$ are nonzero constants and $b > 0$. The data show that the drink started at 4 degrees Celsius, that its temperature increased throughout the experiment, and that the temperature leveled off, approaching the room temperature of 22 degrees Celsius. Which of the following must be true about the model?",
+   "choices": {
+    "A": "$a > 0$ and $b > 1$",
+    "B": "$a < 0$ and $b > 1$",
+    "C": "$a < 0$ and $0 < b < 1$",
+    "D": "$a > 0$ and $0 < b < 1$"
+   },
+   "answer": "C",
+   "explanation": "For the temperature to level off, $a(b)^x$ must shrink toward 0, so $0 < b < 1$, and the temperature approaches $c$; thus $c = 22$. At $x = 0$, $y = a + c = 4$, so $a = 4 - 22 = -18 < 0$. With $a < 0$ and $0 < b < 1$, the negative term $-18(b)^x$ shrinks in size, so the temperature rises toward 22, matching the data.",
+   "rationales": {
+    "A": "This describes exponential growth without bound; such a model would keep rising past 22 degrees instead of leveling off.",
+    "B": "With $b > 1$ the term $a(b)^x$ grows in size, so a negative $a$ would make the temperature fall without bound, not level off.",
+    "D": "A positive term $a(b)^x$ that shrinks toward 0 would make the temperature decrease toward 22, so the drink would be cooling from above."
+   }
+  },
+  {
+   "id": "b-two-variable-data-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "An agronomist modeled the yield $y$, in bushels, of a test field given $x$ kilograms of fertilizer with the equation $y = -0.3x^2 + 21x + 50$, for $0 \\le x \\le 50$. According to the model, the average rate of change of the predicted yield from $x = 10$ to $x = k$, where $k > 10$, is 6 bushels per kilogram. For what other amount of fertilizer, in kilograms, does the model predict the same yield as it does for $x = k$?",
+   "answer": "30",
+   "explanation": "The average rate of change is $\\frac{y(k) - y(10)}{k - 10} = \\frac{-0.3(k^2 - 100) + 21(k - 10)}{k - 10}$. Factoring $k^2 - 100 = (k - 10)(k + 10)$ and dividing by $k - 10$ gives $-0.3(k + 10) + 21$. Setting this equal to 6 gives $k + 10 = 50$, so $k = 40$. The parabola's vertex is at $x = -\\frac{21}{2(-0.3)} = 35$, and equal yields occur at amounts symmetric about 35, so the other amount is $35 - 5 = 30$. Check: $y(10) = 230$, $y(40) = 410$, $\\frac{410 - 230}{30} = 6$, and $y(30) = -270 + 630 + 50 = 410$."
+  },
+  {
+   "id": "b-two-variable-data-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the five points $(1, 3)$, $(2, 5)$, $(3, 7)$, $(4, 20)$, and $(5, 11)$. The least-squares line of best fit for the data passes through the point whose coordinates are the mean of the $x$-values and the mean of the $y$-values, and the residual of the point $(4, 20)$ from this line is 7.7. According to the line of best fit, what is the predicted value of $y$ when $x = 10$?",
+   "answer": "30.9",
+   "explanation": "The mean $x$-value is 3 and the mean $y$-value is $\\frac{3 + 5 + 7 + 20 + 11}{5} = 9.2$, so the line passes through $(3, 9.2)$. A residual is actual minus predicted, so the line predicts $20 - 7.7 = 12.3$ at $x = 4$. The slope is $\\frac{12.3 - 9.2}{4 - 3} = 3.1$, so the line is $y = 9.2 + 3.1(x - 3) = 3.1x - 0.1$, and at $x = 10$ it predicts $31 - 0.1 = 30.9$."
+  }
+ ]
+}
