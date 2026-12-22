@@ -262,21 +262,82 @@
     return syncing;
   }
 
+  // ---- upload packing: both backends cap a progress upload at 1.9 MB (D1 can't
+  // store a value over 2 MB), so the blob is gzipped and, if it's still too big,
+  // the oldest question-log sessions are left out of the *uploaded* copy only.
+  const UPLOAD_LIMIT = 1800000;
+  const LOG_KEY = 'sat-app:question-log';
+  const canGzip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+  const byteLen = str => (typeof TextEncoder === 'function' ? new TextEncoder().encode(str).length : str.length * 3);
+
+  async function gzipB64(str) {
+    const stream = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
+    const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  async function gunzipB64(b64) {
+    const bin = atob(b64);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text();
+  }
+
+  // Server copy -> { keys, stamps }. Accepts the gzip envelope and plain JSON.
+  async function unpackRemote(d) {
+    if (!d) return { keys: {}, stamps: {} };
+    if (d.encoding === 'gzip+base64') {
+      if (!canGzip) throw new Error('old-browser');
+      return JSON.parse(await gunzipB64(d.gz));
+    }
+    if (d.encoding) throw new Error('unknown-encoding');
+    return d;
+  }
+
+  // { keys, stamps } -> { payload, base }. `base` matches what was uploaded, so
+  // sessions trimmed from the upload aren't later read as deletions.
+  async function packForUpload(data, base) {
+    let d = data, b = base;
+    for (let round = 0; round < 10; round++) {
+      const json = JSON.stringify(d);
+      const payload = canGzip ? { v: 1, encoding: 'gzip+base64', gz: await gzipB64(json), rawBytes: byteLen(json) } : d;
+      const size = canGzip ? payload.gz.length + 120 : byteLen(json);
+      if (size <= UPLOAD_LIMIT) return { payload, base: b, trimmed: d !== data };
+      const rows = parse(d.keys && d.keys[LOG_KEY], []);
+      if (!Array.isArray(rows) || !rows.length) return { payload, base: b, trimmed: d !== data };   // server answers 413
+      const drop = Math.max(Math.ceil(rows.length / 8), rows.length - Math.floor(rows.length * (UPLOAD_LIMIT / size) * 0.9));
+      const gone = new Set(rows.slice(0, drop).map(r => String(r.sid)));   // oldest first; whole sessions
+      const kept = rows.filter(r => !gone.has(String(r.sid)));
+      d = { ...d, keys: { ...d.keys, [LOG_KEY]: JSON.stringify(kept) } };
+      b = { ...b, [LOG_KEY]: [...new Set(kept.map(r => String(r.sid)))] };
+    }
+    return { payload: d, base: b, trimmed: true };
+  }
+
   async function doSync() {
     for (let attempt = 0; attempt < 3; attempt++) {
       const got = await api('GET', '/api/progress');
       if (!got.ok) return fail(got);
-      const remote = got.data.data || { keys: {}, stamps: {} };
+      let remote;
+      try { remote = await unpackRemote(got.data.data); } catch (e) {
+        lastSyncError = e.message === 'old-browser'
+          ? 'This browser is too old to read your synced progress. Update it, or use another browser, then sync again.'
+          : 'Your synced progress couldn\'t be read. Your progress on this device is safe.';
+        return { ok: false, error: lastSyncError };
+      }
       // No awaits from here to applyMerged: the merge sees the latest local state.
       writesDuringSync = 0;
       const local = collectLocal();
       const merged = mergeProgress(local, remote, readJSON(AK.syncBase, null));
       const changed = applyMerged(merged.data, local.keys);
       if (changed.length) refreshAfterSync(changed);
-      const put = await api('PUT', '/api/progress', { data: merged.data, baseUpdatedAt: got.data.updatedAt || 0 }, { timeout: 30000 });
+      const packed = await packForUpload(merged.data, merged.base);
+      const put = await api('PUT', '/api/progress', { data: packed.payload, baseUpdatedAt: got.data.updatedAt || 0 }, { timeout: 30000 });
       if (put.status === 409) continue;           // another device synced in between: merge again
       if (!put.ok) return fail(put);
-      writeJSON(AK.syncBase, merged.base);
+      writeJSON(AK.syncBase, packed.base);
       meta = { lastSyncedAt: Date.now(), serverUpdatedAt: put.data.updatedAt, dirty: writesDuringSync > 0 };
       writeJSON(AK.syncMeta, meta);
       lastSyncError = '';
@@ -875,5 +936,5 @@
 
   // Public surface for app.js (quiz ⚑ Report) and other modules / tests.
   window.openReportSheet = openReportSheet;
-  window.Daybreak = { syncNow, mergeProgress, flushReportQueue, checkApi, openReportSheet, apiUrl, TRADEMARK };
+  window.Daybreak = { packForUpload, unpackRemote, syncNow, mergeProgress, flushReportQueue, checkApi, openReportSheet, apiUrl, TRADEMARK };
 })();

@@ -12,7 +12,8 @@ behave identically so the front end only changes `apiBase` in `www/config.js`.
   (`Transfer-Encoding` present) get **411**. An empty body counts as `{}`. A body that isn't JSON, or
   JSON that isn't an object, gets **400** (`bad_request`).
 * Body size limits: **16 KiB** (16,384 bytes) for every endpoint except `PUT /api/progress`, which
-  allows `MAX_PROGRESS_BYTES` (default **8 MiB**, 8,388,608 bytes). Over the limit: **413** (`too_large`),
+  allows `MAX_PROGRESS_BYTES` (default **1,900,000** bytes, the same on both backends because
+  Cloudflare D1 can't store a value over 2 MB). Over the limit: **413** (`too_large`),
   checked against `Content-Length` before reading.
 * Every response body is JSON: `Content-Type: application/json; charset=utf-8`.
 * Every API response carries `Cache-Control: no-store`.
@@ -163,6 +164,22 @@ Then, atomically (one transaction):
   **409** `stale` "Progress changed on another device; sync again."
 * else store `data` (compact JSON) with `updated_at = max(now_ms, previous_updated_at + 1)`.
 * **200** `{"ok": true, "updatedAt": <ms>, "size": <length of the stored JSON text>}`
+
+#### What clients put in `data`
+
+The server treats `data` as opaque apart from the checks above. The Daybreak client sends one of two
+shapes, and must read both:
+
+* **Plain** (browsers without `CompressionStream`, and older clients):
+  `{"v": 1, "keys": {"sat-app:...": "<raw localStorage string>"}, "stamps": {"<key>": <ms>}}`
+* **Compressed** (current client):
+  `{"v": 1, "encoding": "gzip+base64", "gz": "<standard base64 of gzip(UTF-8 JSON of the plain shape)>", "rawBytes": <int>}`.
+  It has no `keys`, so the key checks don't apply to it. A server must not try to decode it.
+
+The client keeps each upload under about 1.8 MB. If the compressed form is still bigger, it leaves the
+oldest `sat-app:question-log` sessions out of the uploaded copy, oldest first. Nothing is removed on the
+device. A new device that downloads that copy starts without those oldest rows. Any other
+`encoding` value is an error on the client side.
 
 `size` is informational.
 

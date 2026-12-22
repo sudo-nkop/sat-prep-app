@@ -140,7 +140,7 @@ class Config:
         tp = kw.get('trust_proxy')
         self.trust_proxy = (str(env('TRUST_PROXY', '0')).lower() in ('1', 'true', 'yes')) if tp is None else bool(tp)
         self.token_ttl = int(float(kw.get('token_ttl_days') or env('TOKEN_TTL_DAYS', '90')) * 86400)
-        self.max_progress = int(kw.get('max_progress_bytes') or env('MAX_PROGRESS_BYTES', str(8 * 1024 * 1024)))
+        self.max_progress = int(kw.get('max_progress_bytes') or env('MAX_PROGRESS_BYTES', '1900000'))
         self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
         self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
