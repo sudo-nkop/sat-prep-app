@@ -969,14 +969,24 @@ function renderFreeResponseInput(s, q, container) {
   if (!reviewed) setTimeout(() => input.focus(), 0);
 }
 
+// The student's calendar day (not UTC: evening practice in the Americas used to count as
+// tomorrow), offset by whole days.
+function localDay(offset) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+// A streak only counts while it is alive: last practice today or yesterday.
+function currentStreak(stats) {
+  return stats.lastDay === localDay(0) || stats.lastDay === localDay(-1) ? (stats.streak || 0) : 0;
+}
 // Adds to lifetime answered/correct totals and bumps the daily streak.
 function bumpStats(count, correctCount) {
   const stats = getStats();
   stats.answered += count;
   stats.correct += correctCount;
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDay(0);
   if (stats.lastDay !== today) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    const yesterday = localDay(-1);
     stats.streak = (stats.lastDay === yesterday) ? (stats.streak + 1) : 1;
     stats.lastDay = today;
   }
@@ -1462,7 +1472,7 @@ function weeklyAccuracy(now = Date.now()) {
 function refreshHome() {
   const stats = getStats();
   const scoreboard = computeScoreboard();
-  const streak = stats.streak || 0;
+  const streak = currentStreak(stats);
   document.getElementById('streak-num').textContent = streak;
   const unit = document.getElementById('streak-unit');
   if (unit) unit.textContent = streak === 1 ? 'day' : 'days';
@@ -1498,7 +1508,7 @@ function refreshHome() {
     const elapsed = Date.now() - last;
     if (elapsed > hours * 3600 * 1000) {
       banner.hidden = false;
-      const days = stats.streak || 0;
+      const days = currentStreak(stats);
       document.getElementById('reminder-text').textContent =
         days > 0 ? `Keep your ${days}-day streak going: a short set counts.` : 'A few questions today keeps the plan on track.';
     } else {
