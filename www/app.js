@@ -1579,7 +1579,19 @@ function applyAccentColor(hex) {
   root.style.setProperty('--focus', `0 0 0 3px ${dark ? '#0e1330' : '#ffffff'}, 0 0 0 5px ${ink}`);
 }
 
-function applyTheme(theme) {
+// 'system' follows the device's light/dark setting, live.
+const _darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function resolveTheme(theme) { return theme === 'system' ? (_darkQuery && _darkQuery.matches ? 'dark' : 'light') : theme; }
+if (_darkQuery && _darkQuery.addEventListener) {
+  _darkQuery.addEventListener('change', () => { if (getSettings().theme !== 'system') return;
+    applyTheme('system');
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const moon = document.getElementById('calc-icon-moon'), sun = document.getElementById('calc-icon-sun');
+    if (moon && sun) { moon.hidden = dark; sun.hidden = !dark; }
+  });
+}
+function applyTheme(setting) {
+  const theme = resolveTheme(setting);
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = theme === 'dark' ? '#0e1330' : '#f1f3f8';
@@ -1591,7 +1603,7 @@ function applySettings() {
   applyTheme(s.theme);
   document.getElementById('theme-select').value = s.theme;
   document.getElementById('reminder-interval').value = String(s.reminderHours);
-  document.getElementById('accent-color').value = s.accentColor || DEFAULT_ACCENT[s.theme] || DEFAULT_ACCENT.light;
+  document.getElementById('accent-color').value = s.accentColor || DEFAULT_ACCENT[resolveTheme(s.theme)] || DEFAULT_ACCENT.light;
 }
 
 // ---------- import ----------
@@ -2650,7 +2662,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   syncCalcThemeIcon();
   document.getElementById('calc-theme-toggle').onclick = () => {
     const s = getSettings();
-    s.theme = s.theme === 'dark' ? 'light' : 'dark';
+    s.theme = resolveTheme(s.theme) === 'dark' ? 'light' : 'dark';
     save(KEY.settings, s);
     applyTheme(s.theme);
     document.getElementById('theme-select').value = s.theme;
@@ -2782,7 +2794,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('theme-select').onchange = (e) => {
     const s = getSettings(); s.theme = e.target.value; save(KEY.settings, s);
     applyTheme(s.theme);
-    if (!s.accentColor) document.getElementById('accent-color').value = DEFAULT_ACCENT[s.theme];
+    if (!s.accentColor) document.getElementById('accent-color').value = DEFAULT_ACCENT[resolveTheme(s.theme)];
   };
   document.getElementById('accent-color').oninput = (e) => {
     const s = getSettings(); s.accentColor = e.target.value; save(KEY.settings, s);
@@ -2791,7 +2803,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('accent-reset').onclick = () => {
     const s = getSettings(); s.accentColor = ''; save(KEY.settings, s);
     applyAccentColor('');
-    document.getElementById('accent-color').value = DEFAULT_ACCENT[s.theme] || DEFAULT_ACCENT.light;
+    document.getElementById('accent-color').value = DEFAULT_ACCENT[resolveTheme(s.theme)] || DEFAULT_ACCENT.light;
   };
   document.getElementById('reminder-interval').onchange = (e) => {
     const s = getSettings(); s.reminderHours = Number(e.target.value); save(KEY.settings, s);
