@@ -89,20 +89,10 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 2,
-   "prompt": "A rectangular box has a volume of 360 cubic centimeters. Its length is 10 centimeters and its width is 6 centimeters. What is its height, in centimeters?",
-   "choices": {
-    "A": "$3.6$",
-    "B": "$22.5$",
-    "C": "$36$",
-    "D": "$6$"
-   },
-   "answer": "D",
-   "explanation": "Volume equals length times width times height: $10 \\times 6 \\times h = 360$, so $60h = 360$ and $h = 6$ centimeters. Check: $10 \\times 6 \\times 6 = 360$ cubic centimeters, matching the given volume.",
-   "rationales": {
-    "A": "This divides 360 by 100, as if the base area were $10 \\times 10$.",
-    "B": "This divides 360 by $10 + 6 = 16$, adding the dimensions instead of multiplying them.",
-    "C": "This divides 360 by 10 only, forgetting to also divide by the width 6."
-   },
+   "prompt": "A square has a perimeter of 36 inches. What is the area of the square, in square inches?",
+   "type": "free-response",
+   "answer": "81",
+   "explanation": "A square has four equal sides, so each side is $\\frac{36}{4} = 9$ inches. The area of a square is the side length squared: $9^2 = 81$ square inches.",
    "source": "original"
   },
   {
@@ -112,19 +102,19 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 2,
-   "prompt": "A sphere has a radius of 6 centimeters. What is its volume, in cubic centimeters? (The volume of a sphere is $V = \\frac{4}{3}\\pi r^3$.)",
+   "prompt": "Each edge of a cube is tripled in length. By what factor does the volume of the cube increase?",
    "choices": {
-    "A": "$48\\pi$",
-    "B": "$864\\pi$",
-    "C": "$288\\pi$",
-    "D": "$144\\pi$"
+    "A": "$6$",
+    "B": "$9$",
+    "C": "$3$",
+    "D": "$27$"
    },
-   "answer": "C",
-   "explanation": "Substitute $r = 6$: $V = \\frac{4}{3}\\pi (6)^3 = \\frac{4}{3}\\pi (216) = 288\\pi$ cubic centimeters. Note that the radius is cubed before multiplying by $\\frac{4}{3}$, since $\\frac{4}{3} \\times 216 = 288$.",
+   "answer": "D",
+   "explanation": "If the original edge is $s$, the original volume is $s^3$. The new edge is $3s$, so the new volume is $(3s)^3 = 27s^3$. The volume increases by a factor of 27.",
    "rationales": {
-    "A": "This uses $r^2$ instead of $r^3$: $\\frac{4}{3}\\pi(36)$.",
-    "B": "This multiplies 216 by 4 and forgets to divide by 3.",
-    "D": "This is the surface area, $4\\pi r^2 = 4\\pi(36)$, not the volume."
+    "A": "This multiplies 3 by 2 instead of cubing 3.",
+    "B": "This is the factor for surface area, which involves two dimensions, not three.",
+    "C": "This scales the volume like a length, but volume involves three dimensions."
    },
    "source": "original"
   },
@@ -135,10 +125,20 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 2,
-   "prompt": "A square has a perimeter of 36 inches. What is the area of the square, in square inches?",
-   "type": "free-response",
-   "answer": "81",
-   "explanation": "A square has four equal sides, so each side is $\\frac{36}{4} = 9$ inches. The area of a square is the side length squared: $9^2 = 81$ square inches.",
+   "prompt": "A cylinder and a cone have the same radius and the same volume. If the cylinder's height is 5 inches, what is the cone's height?",
+   "choices": {
+    "A": "$\\frac{5}{3}$ inches",
+    "B": "10 inches",
+    "C": "15 inches",
+    "D": "5 inches"
+   },
+   "answer": "C",
+   "explanation": "The cylinder's volume is $\\pi r^2 (5)$ and the cone's is $\\frac{1}{3}\\pi r^2 h$. Setting them equal: $\\frac{1}{3}h = 5$, so $h = 15$ inches. A cone with the same base must be three times as tall to hold the same volume.",
+   "rationales": {
+    "A": "This divides by 3 instead of multiplying; such a cone would have one-ninth of the cylinder's volume.",
+    "B": "This doubles the height, but the cone formula has a factor of $\\frac{1}{3}$, not $\\frac{1}{2}$.",
+    "D": "Equal heights would give the cone only one-third of the cylinder's volume."
+   },
    "source": "original"
   },
   {
@@ -147,20 +147,20 @@
    "section": "math",
    "domain": "geometry-trig",
    "topic": "area-volume",
-   "difficulty": 2,
-   "prompt": "Each edge of a cube is tripled in length. By what factor does the volume of the cube increase?",
+   "difficulty": 3,
+   "prompt": "The radius of a right circular cylinder is increased by 50%, and its height is decreased by 20%. By what percent does the volume of the cylinder change?",
    "choices": {
-    "A": "$3$",
-    "B": "$6$",
-    "C": "$9$",
-    "D": "$27$"
+    "A": "It increases by 30%.",
+    "B": "It increases by 125%.",
+    "C": "It increases by 20%.",
+    "D": "It increases by 80%."
    },
    "answer": "D",
-   "explanation": "If the original edge is $s$, the original volume is $s^3$. The new edge is $3s$, so the new volume is $(3s)^3 = 27s^3$. The volume increases by a factor of 27.",
+   "explanation": "Volume is $\\pi r^2 h$. The new volume is $\\pi(1.5r)^2(0.8h) = 2.25 \\times 0.8 \\, \\pi r^2 h = 1.8\\pi r^2 h$, which is 180% of the original. That is an increase of 80%.",
    "rationales": {
-    "A": "This scales the volume like a length, but volume involves three dimensions.",
-    "B": "This multiplies 3 by 2 instead of cubing 3.",
-    "C": "This is the factor for surface area, which involves two dimensions, not three."
+    "A": "This adds the percent changes, $50 - 20 = 30$, but the radius is squared in the volume formula and the changes multiply.",
+    "B": "This is the effect of the radius change alone, $1.5^2 = 2.25$; it ignores the 20% decrease in height.",
+    "C": "This multiplies $1.5 \\times 0.8 = 1.2$, forgetting that the radius is squared."
    },
    "source": "original"
   },
@@ -171,19 +171,19 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 3,
-   "prompt": "A right circular cone has a volume of $96\\pi$ cubic centimeters and a height of 8 centimeters. What is the radius of the base, in centimeters? (The volume of a cone is $V = \\frac{1}{3}\\pi r^2 h$.)",
+   "prompt": "A cube has a total surface area of 150 square inches. A sphere fits inside the cube so that it touches all six faces. What is the volume of the sphere, in cubic inches? (The volume of a sphere is $V = \\frac{4}{3}\\pi r^3$.)",
    "choices": {
-    "A": "$36$",
-    "B": "$12$",
-    "C": "$2\\sqrt{3}$",
-    "D": "$6$"
+    "A": "$\\frac{25}{3}\\pi$",
+    "B": "$125\\pi$",
+    "C": "$\\frac{500}{3}\\pi$",
+    "D": "$\\frac{125}{6}\\pi$"
    },
    "answer": "D",
-   "explanation": "Substitute: $96\\pi = \\frac{1}{3}\\pi r^2 (8)$. Divide by $\\pi$ and multiply by 3: $288 = 8r^2$, so $r^2 = 36$ and $r = 6$ centimeters.",
+   "explanation": "Each face has area $\\frac{150}{6} = 25$, so the edge is 5 inches. A sphere touching all six faces has a diameter equal to the edge, so its radius is 2.5 inches. Its volume is $\\frac{4}{3}\\pi(2.5)^3 = \\frac{4}{3} \\cdot \\frac{125}{8}\\pi = \\frac{125}{6}\\pi$.",
    "rationales": {
-    "A": "This is the value of $r^2$; the radius is its square root, 6.",
-    "B": "This solves $96 = 8r$, treating $r^2$ as $r$ and ignoring the $\\frac{1}{3}$; a radius of 12 would give a volume of $384\\pi$.",
-    "C": "This forgets the factor $\\frac{1}{3}$, solving $96 = 8r^2$ to get $r^2 = 12$."
+    "A": "This uses $r^2$ instead of $r^3$ in the volume formula: $\\frac{4}{3}\\pi(2.5)^2 = \\frac{25}{3}\\pi$.",
+    "B": "This is the volume of the cube with $\\pi$ attached, not the volume of the sphere.",
+    "C": "This uses the edge, 5, as the radius; the sphere's diameter, not its radius, equals the edge."
    },
    "source": "original"
   },
@@ -194,10 +194,10 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 3,
-   "prompt": "A rectangular swimming pool is 25 meters long, 10 meters wide, and 2 meters deep. It is filled with water to 80% of its depth. How many cubic meters of water are in the pool?",
+   "prompt": "The lengths of the legs of a right triangle are in the ratio $3:4$, and the area of the triangle is 54 square centimeters. What is the perimeter of the triangle, in centimeters?",
    "type": "free-response",
-   "answer": "400",
-   "explanation": "The full pool would hold $25 \\times 10 \\times 2 = 500$ cubic meters. Filling to 80% of the depth means the water is $0.8 \\times 2 = 1.6$ meters deep, so the volume of water is $25 \\times 10 \\times 1.6 = 400$ cubic meters.",
+   "answer": "36",
+   "explanation": "Let the legs be $3k$ and $4k$. The area is $\\frac{1}{2}(3k)(4k) = 6k^2 = 54$, so $k^2 = 9$ and $k = 3$. The legs are 9 and 12, the hypotenuse is $\\sqrt{81 + 144} = 15$, and the perimeter is $9 + 12 + 15 = 36$ centimeters.",
    "source": "original"
   },
   {
@@ -207,19 +207,19 @@
    "domain": "geometry-trig",
    "topic": "area-volume",
    "difficulty": 3,
-   "prompt": "A cylinder and a cone have the same radius and the same volume. If the cylinder's height is 5 inches, what is the cone's height?",
+   "prompt": "Two right circular cylinders are similar. The larger cylinder has a volume of $54\\pi$ cubic centimeters and a total surface area of $90\\pi$ square centimeters. The smaller cylinder has a volume of $16\\pi$ cubic centimeters. What is the total surface area of the smaller cylinder, in square centimeters?",
    "choices": {
-    "A": "10 inches",
-    "B": "$\\frac{5}{3}$ inches",
-    "C": "15 inches",
-    "D": "5 inches"
+    "A": "$\\frac{405}{2}\\pi$",
+    "B": "$60\\pi$",
+    "C": "$40\\pi$",
+    "D": "$\\frac{80}{3}\\pi$"
    },
    "answer": "C",
-   "explanation": "The cylinder's volume is $\\pi r^2 (5)$ and the cone's is $\\frac{1}{3}\\pi r^2 h$. Setting them equal: $\\frac{1}{3}h = 5$, so $h = 15$ inches. A cone with the same base must be three times as tall to hold the same volume.",
+   "explanation": "The ratio of volumes is $\\frac{16}{54} = \\frac{8}{27}$, so the ratio of corresponding lengths is $\\sqrt[3]{\\frac{8}{27}} = \\frac{2}{3}$. Areas scale by the square of that ratio, $\\frac{4}{9}$, so the smaller surface area is $90\\pi \\cdot \\frac{4}{9} = 40\\pi$.",
    "rationales": {
-    "A": "This doubles the height, but the cone formula has a factor of $\\frac{1}{3}$, not $\\frac{1}{2}$.",
-    "B": "This divides by 3 instead of multiplying; such a cone would have one-ninth of the cylinder's volume.",
-    "D": "Equal heights would give the cone only one-third of the cylinder's volume."
+    "A": "This scales in the wrong direction, multiplying by $\\frac{9}{4}$ instead of $\\frac{4}{9}$.",
+    "B": "This scales the area by the length ratio, $\\frac{2}{3}$, instead of its square.",
+    "D": "This scales the area by the volume ratio, $\\frac{8}{27}$; areas scale by the square of the length ratio."
    },
    "source": "original"
   }

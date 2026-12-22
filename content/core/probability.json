@@ -71,29 +71,6 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A spinner is divided into 8 equal sections, 3 of which are yellow. If the spinner is spun twice, what is the probability that it lands on yellow both times?",
-   "choices": {
-    "A": "$\\frac{6}{64}$",
-    "B": "$\\frac{3}{8}$",
-    "C": "$\\frac{6}{8}$",
-    "D": "$\\frac{9}{64}$"
-   },
-   "answer": "D",
-   "explanation": "Each spin lands on yellow with probability $\\frac{3}{8}$, and the spins are independent. Multiply: $\\frac{3}{8} \\times \\frac{3}{8} = \\frac{9}{64}$.",
-   "rationales": {
-    "A": "This multiplies the numerators by adding them, $3 + 3$, instead of $3 \\times 3$.",
-    "B": "This is the probability for a single spin, not for two spins in a row.",
-    "C": "This adds the probabilities instead of multiplying them, which overstates the chance of two events both happening."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-probability-005",
-   "tier": "core",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
    "difficulty": 3,
    "prompt": "In a group of 50 people, 28 like tea, 22 like coffee, and 9 like both. If a person is chosen at random from the group, what is the probability that the person likes neither tea nor coffee? Give your answer as a fraction.",
    "type": "free-response",
@@ -106,25 +83,48 @@
    "source": "original"
   },
   {
-   "id": "c-probability-006",
+   "id": "c-probability-005",
    "tier": "core",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 3,
+   "difficulty": 2,
    "prompt": "A box holds 4 defective and 16 working batteries. Two batteries are chosen at random without replacement. What is the probability that both are defective?",
    "choices": {
-    "A": "$\\frac{1}{5}$",
-    "B": "$\\frac{12}{400}$",
+    "A": "$\\frac{12}{400}$",
+    "B": "$\\frac{1}{5}$",
     "C": "$\\frac{1}{25}$",
     "D": "$\\frac{3}{95}$"
    },
    "answer": "D",
    "explanation": "The first battery is defective with probability $\\frac{4}{20}$. Given that, 3 of the remaining 19 are defective, so the second is defective with probability $\\frac{3}{19}$. Multiply: $\\frac{4}{20} \\times \\frac{3}{19} = \\frac{12}{380} = \\frac{3}{95}$.",
    "rationales": {
-    "A": "This is the probability that only the first battery is defective.",
-    "B": "This reduces the numerator for the second draw but not the denominator: $\\frac{4}{20} \\times \\frac{3}{20}$.",
+    "A": "This reduces the numerator for the second draw but not the denominator: $\\frac{4}{20} \\times \\frac{3}{20}$.",
+    "B": "This is the probability that only the first battery is defective.",
     "C": "This treats the draws as if with replacement: $\\frac{4}{20} \\times \\frac{4}{20} = \\frac{1}{25}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-probability-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A bag contains only red and blue marbles. The probability of randomly selecting a red marble is $\\frac{1}{3}$. After 4 red marbles are added to the bag, the probability of randomly selecting a red marble is $\\frac{1}{2}$. How many marbles were in the bag originally?",
+   "choices": {
+    "A": "$4$",
+    "B": "$16$",
+    "C": "$8$",
+    "D": "$12$"
+   },
+   "answer": "D",
+   "explanation": "Let $r$ be the original number of red marbles and $n$ the total, so $n = 3r$. After adding 4 red marbles, $\\frac{r + 4}{n + 4} = \\frac{1}{2}$, so $2r + 8 = 3r + 4$ and $r = 4$. The bag originally held $n = 12$ marbles. Check: $\\frac{8}{16} = \\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is the original number of red marbles, not the total number of marbles.",
+    "B": "This is the total after the 4 red marbles are added, not the original total.",
+    "C": "This is the number of blue marbles, which stays 8 throughout, not the original total."
    },
    "source": "original"
   }

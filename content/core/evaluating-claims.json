@@ -53,20 +53,10 @@
    "domain": "psda",
    "topic": "evaluating-claims",
    "difficulty": 2,
-   "prompt": "A survey of 1,000 randomly chosen adults in a country found that people who drink more coffee tend to sleep fewer hours. Which statement is best supported by the survey?",
-   "choices": {
-    "A": "The association applies only to the 1,000 adults surveyed.",
-    "B": "Among adults in the country, higher coffee consumption is associated with fewer hours of sleep.",
-    "C": "Drinking more coffee causes adults to sleep less.",
-    "D": "Sleeping less causes adults to drink more coffee."
-   },
-   "answer": "B",
-   "explanation": "A random sample allows the association to be generalized to adults in the country. Because the survey is observational, it cannot show which variable, if either, causes the other.",
-   "rationales": {
-    "A": "Because the sample was random, the result can reasonably be generalized to the country's adults.",
-    "C": "The survey did not randomly assign coffee amounts, so it cannot establish causation.",
-    "D": "This is also a causal claim, and the survey cannot establish causation in either direction."
-   },
+   "prompt": "In a random sample of 80 households in a town of 12,000 households, 18 had a solar panel. A news report claims that about 4,000 households in the town have solar panels. Based on the sample, what is the best estimate of the number of households in the town with solar panels?",
+   "type": "free-response",
+   "answer": "2700",
+   "explanation": "The sample proportion is $\\frac{18}{80} = 0.225$. Applying it to the town: $0.225 \\times 12{,}000 = 2700$ households. The sample suggests the report's figure of 4,000 is too high, although a margin of error would be needed to judge exactly how far off it might be.",
    "source": "original"
   },
   {
@@ -76,10 +66,20 @@
    "domain": "psda",
    "topic": "evaluating-claims",
    "difficulty": 3,
-   "prompt": "In a random sample of 80 households in a town of 12,000 households, 18 had a solar panel. A news report claims that about 4,000 households in the town have solar panels. Based on the sample, what is the best estimate of the number of households in the town with solar panels?",
-   "type": "free-response",
-   "answer": "2700",
-   "explanation": "The sample proportion is $\\frac{18}{80} = 0.225$. Applying it to the town: $0.225 \\times 12{,}000 = 2700$ households. The sample suggests the report's figure of 4,000 is too high, although a margin of error would be needed to judge exactly how far off it might be.",
+   "prompt": "A company claims that its new battery lasts longer than its old battery. In a test, 40 randomly selected new batteries lasted a mean of 52 hours and 40 randomly selected old batteries lasted a mean of 50 hours. The margin of error for each mean is 3 hours. Which conclusion is best supported?",
+   "choices": {
+    "A": "Every new battery lasts longer than every old battery.",
+    "B": "The data do not provide convincing evidence that the new battery lasts longer on average.",
+    "C": "The new battery lasts 2 hours longer than the old battery on average.",
+    "D": "The old battery lasts longer on average."
+   },
+   "answer": "B",
+   "explanation": "The plausible range for the new mean is 49 to 55 hours, and for the old mean it is 47 to 53 hours. These intervals overlap substantially, so the 2-hour difference in sample means could be due to sampling variability. The data do not convincingly support the claim.",
+   "rationales": {
+    "A": "Means describe averages; they say nothing about every individual battery.",
+    "C": "The 2-hour difference is within the margins of error, so the true difference may be zero or even negative.",
+    "D": "The sample means favor the new battery, so there is no evidence the old one lasts longer."
+   },
    "source": "original"
   },
   {
@@ -89,19 +89,19 @@
    "domain": "psda",
    "topic": "evaluating-claims",
    "difficulty": 3,
-   "prompt": "A company claims that its new battery lasts longer than its old battery. In a test, 40 randomly selected new batteries lasted a mean of 52 hours and 40 randomly selected old batteries lasted a mean of 50 hours. The margin of error for each mean is 3 hours. Which conclusion is best supported?",
+   "prompt": "A transit agency claims that fewer than 40% of the city's commuters use public transit. In a random sample of 1,200 of the city's commuters, 36% used public transit, with a margin of error of 3 percentage points. Which statement is best supported by the data?",
    "choices": {
-    "A": "The old battery lasts longer on average.",
-    "B": "Every new battery lasts longer than every old battery.",
-    "C": "The data do not provide convincing evidence that the new battery lasts longer on average.",
-    "D": "The new battery lasts 2 hours longer than the old battery on average."
+    "A": "The data do not support the claim, because 36% is within 4 percentage points of 40%.",
+    "B": "The data show that exactly 36% of the city's commuters use public transit.",
+    "C": "The data support the claim, because all plausible values from 33% to 39% are less than 40%.",
+    "D": "The data contradict the claim, because some commuters in the sample used public transit."
    },
    "answer": "C",
-   "explanation": "The plausible range for the new mean is 49 to 55 hours, and for the old mean it is 47 to 53 hours. These intervals overlap substantially, so the 2-hour difference in sample means could be due to sampling variability. The data do not convincingly support the claim.",
+   "explanation": "The plausible values for the population percent are $36\\% \\pm 3\\%$, or 33% to 39%. Every value in that interval is less than 40%, so the data support the claim that fewer than 40% use public transit.",
    "rationales": {
-    "A": "The sample means favor the new battery, so there is no evidence the old one lasts longer.",
-    "B": "Means describe averages; they say nothing about every individual battery.",
-    "D": "The 2-hour difference is within the margins of error, so the true difference may be zero or even negative."
+    "A": "What matters is whether the interval reaches 40%; it extends only to 39%, so all plausible values are below 40%.",
+    "B": "A sample percent estimates the population percent; the true value could be anywhere from about 33% to 39%.",
+    "D": "The claim is about fewer than 40%, not zero; some riders in the sample is fully consistent with it."
    },
    "source": "original"
   }

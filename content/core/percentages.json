@@ -66,47 +66,24 @@
    "domain": "psda",
    "topic": "percentages",
    "difficulty": 2,
-   "prompt": "The price of a stock rose from $\\$40$ to $\\$52$. By what percent did the price increase?",
-   "choices": {
-    "A": "30%",
-    "B": "23%",
-    "C": "130%",
-    "D": "12%"
-   },
-   "answer": "A",
-   "explanation": "Percent increase is $\\frac{\\text{new} - \\text{original}}{\\text{original}} \\times 100\\%$. Here $\\frac{52 - 40}{40} = \\frac{12}{40} = 0.30$, a 30% increase.",
-   "rationales": {
-    "B": "This divides the increase by the new price, $\\frac{12}{52} \\approx 0.23$, instead of the original price.",
-    "C": "This is the new price as a percent of the original; the increase is $130\\% - 100\\% = 30\\%$.",
-    "D": "This is the dollar increase, not the percent increase."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-percentages-005",
-   "tier": "core",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 2,
    "prompt": "After a 20% increase, the number of members in a club is 72. How many members did the club have before the increase?",
    "choices": {
-    "A": "$86.4$",
-    "B": "$60$",
-    "C": "$52$",
+    "A": "$60$",
+    "B": "$52$",
+    "C": "$86.4$",
     "D": "$57.6$"
    },
-   "answer": "B",
+   "answer": "A",
    "explanation": "A 20% increase means the new number is 120% of the original: $1.2x = 72$. Dividing gives $x = 60$. Check: 20% of 60 is 12, and $60 + 12 = 72$.",
    "rationales": {
-    "A": "This increases 72 by another 20% instead of undoing the increase.",
-    "C": "This subtracts 20 members instead of 20 percent.",
+    "B": "This subtracts 20 members instead of 20 percent.",
+    "C": "This increases 72 by another 20% instead of undoing the increase.",
     "D": "This takes 20% off 72; but the 20% was computed on the original number, not on 72."
    },
    "source": "original"
   },
   {
-   "id": "c-percentages-006",
+   "id": "c-percentages-005",
    "tier": "core",
    "section": "math",
    "domain": "psda",
@@ -119,26 +96,39 @@
    "source": "original"
   },
   {
+   "id": "c-percentages-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "The population of a town decreased by 10% from 2018 to 2020 and then increased by 10% from 2020 to 2022. The 2022 population was what percent of the 2018 population?",
+   "choices": {
+    "A": "90%",
+    "B": "99%",
+    "C": "101%",
+    "D": "100%"
+   },
+   "answer": "B",
+   "explanation": "Let the 2018 population be $P$. In 2020 it is $0.9P$, and in 2022 it is $1.1 \\times 0.9P = 0.99P$. So the 2022 population is 99% of the 2018 population. The 10% increase is applied to a smaller number, so it does not fully undo the 10% decrease.",
+   "rationales": {
+    "A": "This considers only the decrease and ignores the later increase.",
+    "C": "This reverses the effect; the second change is applied to the smaller 2020 population.",
+    "D": "This assumes a 10% decrease and a 10% increase cancel, but they apply to different base amounts."
+   },
+   "source": "original"
+  },
+  {
    "id": "c-percentages-007",
    "tier": "core",
    "section": "math",
    "domain": "psda",
    "topic": "percentages",
    "difficulty": 3,
-   "prompt": "The population of a town decreased by 10% from 2018 to 2020 and then increased by 10% from 2020 to 2022. The 2022 population was what percent of the 2018 population?",
-   "choices": {
-    "A": "99%",
-    "B": "90%",
-    "C": "100%",
-    "D": "101%"
-   },
-   "answer": "A",
-   "explanation": "Let the 2018 population be $P$. In 2020 it is $0.9P$, and in 2022 it is $1.1 \\times 0.9P = 0.99P$. So the 2022 population is 99% of the 2018 population. The 10% increase is applied to a smaller number, so it does not fully undo the 10% decrease.",
-   "rationales": {
-    "B": "This considers only the decrease and ignores the later increase.",
-    "C": "This assumes a 10% decrease and a 10% increase cancel, but they apply to different base amounts.",
-    "D": "This reverses the effect; the second change is applied to the smaller 2020 population."
-   },
+   "prompt": "The price of an item was increased by $p\\%$, and then the new price was decreased by $p\\%$. The final price was 4% less than the original price. What is the value of $p$?",
+   "type": "free-response",
+   "answer": "20",
+   "explanation": "If the original price is 1, the final price is $\\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{p}{100}\\right) = 1 - \\frac{p^2}{10{,}000}$. Setting this equal to 0.96 gives $\\frac{p^2}{10{,}000} = 0.04$, so $p^2 = 400$ and $p = 20$. Check: $1.2 \\times 0.8 = 0.96$.",
    "source": "original"
   },
   {
@@ -148,19 +138,19 @@
    "domain": "psda",
    "topic": "percentages",
    "difficulty": 3,
-   "prompt": "In a survey, 64 people, or 16% of those surveyed, said they bike to work. Of the people surveyed, 35% said they drive. How many people said they drive?",
+   "prompt": "In 2020, the population of Town X was 25% greater than the population of Town Y. From 2020 to 2021, the population of Town X decreased by 8%, and the population of Town Y increased by 15%. The 2021 population of Town X was what percent of the 2021 population of Town Y?",
    "choices": {
-    "A": "$400$",
-    "B": "$22.4$",
-    "C": "$140$",
-    "D": "$224$"
+    "A": "$100\\%$",
+    "B": "$77\\%$",
+    "C": "$102\\%$",
+    "D": "$125\\%$"
    },
-   "answer": "C",
-   "explanation": "First find the total number surveyed: $0.16N = 64$, so $N = 400$. Then 35% of 400 is $0.35 \\times 400 = 140$ people who drive.",
+   "answer": "A",
+   "explanation": "Let Town Y's 2020 population be 100, so Town X's was 125. In 2021, Town X had $125 \\times 0.92 = 115$ and Town Y had $100 \\times 1.15 = 115$. So Town X's population was $\\frac{115}{115} = 100\\%$ of Town Y's.",
    "rationales": {
-    "A": "This is the total number of people surveyed, not the number who drive.",
-    "B": "This takes 35% of 64 instead of 35% of the whole group.",
-    "D": "This multiplies 64 by 3.5, scaling the bikers instead of using the total."
+    "B": "This subtracts the two changes from 100, $100 - 8 - 15 = 77$, ignoring that Town X started 25% larger and that Town Y grew.",
+    "C": "This adds and subtracts the percents directly, $25 - 8 - 15 = 2$, and treats the result as 2% more; percent changes apply to different bases and cannot be added this way.",
+    "D": "This keeps the 2020 comparison and ignores both changes."
    },
    "source": "original"
   }

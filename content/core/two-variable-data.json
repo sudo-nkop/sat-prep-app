@@ -29,21 +29,11 @@
    "section": "math",
    "domain": "psda",
    "topic": "two-variable-data",
-   "difficulty": 1,
-   "prompt": "For a group of trees, the line of best fit relating trunk diameter $d$, in inches, to height $h$, in feet, is $h = 3.2d + 14$. What is the best interpretation of 3.2?",
-   "choices": {
-    "A": "For each additional inch of diameter, the predicted height increases by 3.2 feet.",
-    "B": "The tallest tree is 3.2 times as tall as the shortest tree.",
-    "C": "A tree with a diameter of 0 inches is predicted to be 3.2 feet tall.",
-    "D": "For each additional foot of height, the predicted diameter increases by 3.2 inches."
-   },
-   "answer": "A",
-   "explanation": "In $h = 3.2d + 14$, 3.2 is the slope: the change in predicted height $h$ for each 1-unit increase in diameter $d$. So each additional inch of diameter adds 3.2 feet to the predicted height.",
-   "rationales": {
-    "B": "The slope describes a rate of change, not a comparison of two particular trees.",
-    "C": "This describes the $y$-intercept, which is 14, not 3.2.",
-    "D": "This reverses the variables; the slope gives change in $h$ per unit of $d$."
-   },
+   "difficulty": 2,
+   "prompt": "A line of best fit for a data set is $y = -1.5x + 40$. One data point is $(10, 22)$. What is the difference between the actual $y$-value and the predicted $y$-value at $x = 10$ (actual minus predicted)?",
+   "type": "free-response",
+   "answer": "-3",
+   "explanation": "The predicted value at $x = 10$ is $-1.5(10) + 40 = 25$. The actual value is 22. The residual, actual minus predicted, is $22 - 25 = -3$, so the point lies 3 units below the line.",
    "source": "original"
   },
   {
@@ -53,10 +43,20 @@
    "domain": "psda",
    "topic": "two-variable-data",
    "difficulty": 2,
-   "prompt": "A line of best fit for a data set is $y = -1.5x + 40$. One data point is $(10, 22)$. What is the difference between the actual $y$-value and the predicted $y$-value at $x = 10$ (actual minus predicted)?",
-   "type": "free-response",
-   "answer": "-3",
-   "explanation": "The predicted value at $x = 10$ is $-1.5(10) + 40 = 25$. The actual value is 22. The residual, actual minus predicted, is $22 - 25 = -3$, so the point lies 3 units below the line.",
+   "prompt": "The table shows the value of an investment: year 0: $\\$1{,}000$; year 1: $\\$1{,}080$; year 2: $\\$1{,}166.40$; year 3: $\\$1{,}259.71$. Which type of model best fits the data?",
+   "choices": {
+    "A": "Exponential growth, because the value increases by 8% each year.",
+    "B": "Linear growth, because the value increases by 8% each year.",
+    "C": "Linear growth, because the value increases by $\\$80$ each year.",
+    "D": "Exponential decay, because the yearly increase shrinks."
+   },
+   "answer": "A",
+   "explanation": "Check the ratios: $\\frac{1080}{1000} = 1.08$, $\\frac{1166.40}{1080} = 1.08$, and $\\frac{1259.71}{1166.40} \\approx 1.08$. A constant ratio means exponential growth at 8% per year. The yearly dollar increases (80, 86.40, 93.31) grow, so it is not linear.",
+   "rationales": {
+    "B": "A constant percent change describes exponential growth, not linear growth.",
+    "C": "The increases are $\\$80$, then $\\$86.40$, then $\\$93.31$, not a constant $\\$80$.",
+    "D": "The value is increasing, and the yearly increases get larger, not smaller."
+   },
    "source": "original"
   },
   {
@@ -65,20 +65,20 @@
    "section": "math",
    "domain": "psda",
    "topic": "two-variable-data",
-   "difficulty": 2,
-   "prompt": "The table shows the value of an investment: year 0: $\\$1{,}000$; year 1: $\\$1{,}080$; year 2: $\\$1{,}166.40$; year 3: $\\$1{,}259.71$. Which type of model best fits the data?",
+   "difficulty": 1,
+   "prompt": "The function $P(t) = 250(1.12)^t$ models the number of members of an online forum $t$ months after it launched. According to the model, which is closest to the number of members 6 months after launch?",
    "choices": {
-    "A": "Exponential decay, because the yearly increase shrinks.",
-    "B": "Linear growth, because the value increases by 8% each year.",
-    "C": "Linear growth, because the value increases by $\\$80$ each year.",
-    "D": "Exponential growth, because the value increases by 8% each year."
+    "A": "$1{,}680$",
+    "B": "$268$",
+    "C": "$430$",
+    "D": "$493$"
    },
    "answer": "D",
-   "explanation": "Check the ratios: $\\frac{1080}{1000} = 1.08$, $\\frac{1166.40}{1080} = 1.08$, and $\\frac{1259.71}{1166.40} \\approx 1.08$. A constant ratio means exponential growth at 8% per year. The yearly dollar increases (80, 86.40, 93.31) grow, so it is not linear.",
+   "explanation": "Substitute $t = 6$: $P(6) = 250(1.12)^6$. Since $1.12^6 \\approx 1.974$, $P(6) \\approx 250 \\times 1.974 \\approx 493$ members.",
    "rationales": {
-    "A": "The value is increasing, and the yearly increases get larger, not smaller.",
-    "B": "A constant percent change describes exponential growth, not linear growth.",
-    "C": "The increases are $\\$80$, then $\\$86.40$, then $\\$93.31$, not a constant $\\$80$."
+    "A": "This multiplies $250 \\times 1.12 \\times 6$, treating the exponent as a factor.",
+    "B": "This reads the 12% monthly growth as 1.2%, computing $250(1.012)^6 \\approx 268$; the factor 1.12 means each month the count is multiplied by 1.12, so six months nearly double it.",
+    "C": "This uses simple growth, $250 + 6 \\times 0.12 \\times 250 = 430$, ignoring compounding."
    },
    "source": "original"
   },
@@ -89,20 +89,10 @@
    "domain": "psda",
    "topic": "two-variable-data",
    "difficulty": 3,
-   "prompt": "A scatterplot shows that as the number of hours a store is open each week increases, its weekly revenue tends to increase, with points closely clustered around a line. Which statement is best supported?",
-   "choices": {
-    "A": "There is a strong negative association between hours open and weekly revenue.",
-    "B": "Staying open more hours causes revenue to increase.",
-    "C": "There is no association between hours open and weekly revenue.",
-    "D": "There is a strong positive association between hours open and weekly revenue."
-   },
-   "answer": "D",
-   "explanation": "Points clustered closely around an upward-sloping line show a strong positive association: higher values of one variable go with higher values of the other. A scatterplot of observational data shows association but cannot by itself establish cause and effect.",
-   "rationales": {
-    "A": "A negative association would mean revenue tends to fall as hours rise, the opposite of the pattern described.",
-    "B": "A scatterplot of observational data cannot establish causation; other factors, such as store size, could explain both.",
-    "C": "Points closely clustered around a line indicate a clear association, not the absence of one."
-   },
+   "prompt": "A line of best fit for a scatterplot passes through the points $(2, 15)$ and $(10, 55)$. One data point in the scatterplot has an $x$-value of 7, and its actual $y$-value is 4 less than the value predicted by the line of best fit. What is the actual $y$-value of this data point?",
+   "type": "free-response",
+   "answer": "36",
+   "explanation": "The slope is $\\frac{55 - 15}{10 - 2} = 5$, and $15 = 5(2) + b$ gives $b = 5$, so the line is $y = 5x + 5$. At $x = 7$ it predicts $5(7) + 5 = 40$. The actual value is 4 less, so it is $40 - 4 = 36$.",
    "source": "original"
   },
   {
@@ -112,19 +102,19 @@
    "domain": "psda",
    "topic": "two-variable-data",
    "difficulty": 3,
-   "prompt": "The function $P(t) = 250(1.12)^t$ models the number of members of an online forum $t$ months after it launched. According to the model, which is closest to the number of members 6 months after launch?",
+   "prompt": "The table shows values of $y$ for several values of $x$: when $x = 0$, $y = 3$; when $x = 2$, $y = 6$; when $x = 4$, $y = 12$; when $x = 6$, $y = 24$. Which equation could model this relationship?",
    "choices": {
-    "A": "$268$",
-    "B": "$1{,}680$",
-    "C": "$430$",
-    "D": "$493$"
+    "A": "$y = 3(2)^{2x}$",
+    "B": "$y = 3(2)^x$",
+    "C": "$y = \\frac{3}{2}x + 3$",
+    "D": "$y = 3(2)^{\\frac{x}{2}}$"
    },
    "answer": "D",
-   "explanation": "Substitute $t = 6$: $P(6) = 250(1.12)^6$. Since $1.12^6 \\approx 1.974$, $P(6) \\approx 250 \\times 1.974 \\approx 493$ members.",
+   "explanation": "Each time $x$ increases by 2, $y$ doubles, so the relationship is exponential with a doubling period of 2. With initial value 3, $y = 3(2)^{\\frac{x}{2}}$. Check: at $x = 4$, $3(2)^2 = 12$; at $x = 6$, $3(2)^3 = 24$.",
    "rationales": {
-    "A": "This raises 1.12 to the power 6 incorrectly as $1.072$, adding only 7.2% total growth; six months of 12% monthly growth nearly doubles the count.",
-    "B": "This multiplies $250 \\times 1.12 \\times 6$, treating the exponent as a factor.",
-    "C": "This uses simple growth, $250 + 6 \\times 0.12 \\times 250 = 430$, ignoring compounding."
+    "A": "This doubles $y$ twice for every unit increase in $x$, giving 48 at $x = 2$.",
+    "B": "This doubles $y$ every time $x$ increases by 1, giving 12 at $x = 2$ instead of 6.",
+    "C": "This linear model fits $(0, 3)$ and $(2, 6)$ but predicts 9 at $x = 4$; the differences in $y$ are not constant, so the data are not linear."
    },
    "source": "original"
   }

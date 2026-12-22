@@ -1,0 +1,509 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-systems-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$ax + 3y = 6$\n$12x + ay = b$\n\nIn the given system of equations, $a$ and $b$ are constants, and $a < 0$. If the system has infinitely many solutions, what is the value of $b$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$-12$",
+    "C": "$-3$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "For infinitely many solutions the second equation must be a constant multiple $r$ of the first: $12 = ra$, $a = 3r$, and $b = 6r$. From the first two, $12 = (3r)r$, so $r^2 = 4$ and $r = \\pm 2$, giving $a = 3r = \\pm 6$. Since $a < 0$, $r = -2$ and $a = -6$. Then $b = 6r = -12$. Check: multiplying $-6x + 3y = 6$ by $-2$ gives $12x - 6y = -12$, which matches the second equation with $a = -6$.",
+   "rationales": {
+    "A": "This uses $a = 6$, the positive solution of $a^2 = 36$; the problem requires $a < 0$, which changes the sign of the scale factor.",
+    "C": "This divides the constant 6 by the scale factor $-2$ instead of multiplying, so the second equation would not be a multiple of the first.",
+    "D": "This uses $a = 6$ and also divides by the scale factor instead of multiplying, combining a sign trap with an inverted ratio."
+   }
+  },
+  {
+   "id": "b-linear-systems-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$(k - 1)x + 4y = 8$\n$3x + (k + 3)y = 12$\n\nIn the given system of equations, $k$ is a constant. For what value of $k$ does the system have infinitely many solutions?",
+   "answer": "3",
+   "explanation": "Infinitely many solutions requires the lines to be identical, so first the coefficients must be proportional: $(k - 1)(k + 3) = 4 \\cdot 3$, which gives $k^2 + 2k - 15 = 0$, so $k = 3$ or $k = -5$. Now check the constants. If $k = 3$, the equations are $2x + 4y = 8$ and $3x + 6y = 12$, both equivalent to $x + 2y = 4$, so the lines are the same. If $k = -5$, the equations are $-6x + 4y = 8$ and $3x - 2y = 12$, which simplify to $3x - 2y = -4$ and $3x - 2y = 12$: parallel, distinct lines with no solution. So only $k = 3$ works."
+  },
+  {
+   "id": "b-linear-systems-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$(2k + 1)x + (k - 1)y = 3k + 3$\n\nIn the given equation, $k$ is a constant. For every value of $k$, the graph of the equation in the $xy$-plane passes through the same point. Which point is it?",
+   "choices": {
+    "A": "$(0, 3)$",
+    "B": "$(2, -1)$",
+    "C": "$(3, 0)$",
+    "D": "$(-1, 2)$"
+   },
+   "answer": "B",
+   "explanation": "Collect the terms that contain $k$: $k(2x + y - 3) + (x - y - 3) = 0$. A point lies on every line in the family exactly when both groups are zero, so $2x + y = 3$ and $x - y = 3$. Adding these gives $3x = 6$, so $x = 2$ and $y = -1$. Check: $(2k + 1)(2) + (k - 1)(-1) = 4k + 2 - k + 1 = 3k + 3$ for every $k$.",
+   "rationales": {
+    "A": "This regroups the equation as $k(2x + y - 3) + (x - y + 3) = 0$, flipping the sign of the constant in the second group, so it solves $x - y = -3$ instead of $x - y = 3$.",
+    "C": "This lies on the line for $k = 0$, which is $x - y = 3$, but for $k = 1$ the line is $3x = 6$, which does not contain $(3, 0)$.",
+    "D": "This finds the correct coordinates but reverses them; substituting $x = -1$ and $y = 2$ gives $-3$, not $3k + 3$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$3x + 2y = k + 4$\n$x - 4y = 2k - 1$\n\nIn the given system of equations, $k$ is a constant. In the $xy$-plane, the graphs of the two equations intersect at a point that lies on the line passing through $(1, 6)$ and $(6, -4)$. What is the value of $k$?",
+   "answer": "7",
+   "explanation": "The line through $(1, 6)$ and $(6, -4)$ has slope $\\frac{-4 - 6}{6 - 1} = -2$, so its equation is $y = -2(x - 1) + 6 = -2x + 8$. The intersection point satisfies all three equations. Substituting $y = -2x + 8$: the first equation gives $3x - 4x + 16 = k + 4$, so $k = 12 - x$; the second gives $x + 8x - 32 = 2k - 1$, so $9x - 31 = 2k$. Substituting $k = 12 - x$: $9x - 31 = 24 - 2x$, so $11x = 55$, $x = 5$, and $k = 7$. Check: the point is $(5, -2)$, which is on the line, and $3(5) + 2(-2) = 11 = 7 + 4$, $5 + 8 = 13 = 2(7) - 1$."
+  },
+  {
+   "id": "b-linear-systems-0185",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, line $m$ is the result of translating the graph of $2x + 3y = 12$ to the right $h$ units, where $h > 0$. Line $m$ intersects the graph of $x - y = 2$ at the point $(p, q)$. Which expression is equal to $p + q$?",
+   "choices": {
+    "A": "$\\frac{26 - 4h}{5}$",
+    "B": "$\\frac{26 + 2h}{5}$",
+    "C": "$\\frac{26 + 4h}{5}$",
+    "D": "$\\frac{26 + 6h}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Translating right $h$ units replaces $x$ with $x - h$: $2(x - h) + 3y = 12$, or $2x + 3y = 12 + 2h$. Substituting $x = y + 2$: $5y + 4 = 12 + 2h$, so $y = \\frac{8 + 2h}{5}$ and $x = y + 2 = \\frac{18 + 2h}{5}$. Then $p + q = \\frac{26 + 4h}{5}$. Check with $h = 4$: line $m$ is $2x + 3y = 20$, which meets $x - y = 2$ at $\\left(\\frac{26}{5}, \\frac{16}{5}\\right)$, and $\\frac{26 + 16}{5} = \\frac{42}{5}$.",
+   "rationales": {
+    "A": "This replaces $x$ with $x + h$, which translates the line to the left $h$ units; a shift to the right replaces $x$ with $x - h$.",
+    "B": "This adds $h$ to the constant, giving $2x + 3y = 12 + h$; because the $x$-coefficient is 2, a right shift of $h$ adds $2h$, not $h$.",
+    "D": "This translates the line up $h$ units, replacing $y$ with $y - h$, which adds $3h$ to the constant instead of $2h$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Tank 1 is drained at a constant rate: it holds 600 liters at time $t = 0$ and 450 liters at $t = 15$, where $t$ is measured in minutes. Tank 2 is filled at a constant rate: it holds 60 liters at $t = 0$ and 110 liters at $t = 10$. There is a moment when tank 1 holds twice as much water as tank 2, and a later moment when tank 2 holds twice as much water as tank 1. How many minutes pass between these two moments?",
+   "answer": "21.6",
+   "accept": [
+    "108/5"
+   ],
+   "explanation": "The rates are $\\frac{600 - 450}{15} = 10$ liters per minute out of tank 1 and $\\frac{110 - 60}{10} = 5$ liters per minute into tank 2, so the amounts are $600 - 10t$ and $60 + 5t$. Tank 1 holds twice tank 2 when $600 - 10t = 2(60 + 5t)$, so $20t = 480$ and $t = 24$. Tank 2 holds twice tank 1 when $60 + 5t = 2(600 - 10t)$, so $25t = 1{,}140$ and $t = 45.6$ (tank 1 still holds 144 liters then). The time between the moments is $45.6 - 24 = 21.6$ minutes."
+  },
+  {
+   "id": "b-linear-systems-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$3x + 2y = 4k + 1$\n$x - y = 2k + 3$\n\nIn the given system of equations, $k$ is a constant. The solution $(x, y)$ of the system depends on $k$, but the value of $x + 4y$ does not depend on $k$. What is the value of $x + 4y$?",
+   "choices": {
+    "A": "$7$",
+    "B": "$5$",
+    "C": "$-2$",
+    "D": "$-5$"
+   },
+   "answer": "D",
+   "explanation": "Look for a combination of the equations in which $k$ cancels. Subtracting twice the second equation from the first gives $(3x - 2x) + (2y + 2y) = (4k + 1) - (4k + 6)$, that is, $x + 4y = -5$. Since the $k$ terms cancel, $x + 4y = -5$ for every value of $k$. Check with $k = 0$: $3x + 2y = 1$ and $x - y = 3$ give $x = \\frac{7}{5}$, $y = -\\frac{8}{5}$, and $\\frac{7}{5} - \\frac{32}{5} = -5$.",
+   "rationales": {
+    "A": "This adds the constants instead of subtracting: the combination is the first equation minus twice the second, so the constant is $1 - 6$, not $1 + 6$.",
+    "B": "This has the right size but the wrong sign; subtracting twice the second equation gives $1 - 6 = -5$ on the right side.",
+    "C": "This doubles only the $k$ term of the second equation's right side, computing $(4k + 1) - (4k + 3)$ instead of $(4k + 1) - (4k + 6)$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0188",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A courier charges a fixed fee per delivery, plus a fixed amount per mile driven, plus a fixed amount per package delivered. A delivery of 3 packages driven 8 miles costs $\\$29$, and a delivery of 6 packages driven 14 miles costs $\\$47$. What is the cost, in dollars, of a delivery of 1 package driven 4 miles?",
+   "answer": "17",
+   "explanation": "Let $f$, $m$, and $p$ be the fixed fee, cost per mile, and cost per package: $f + 8m + 3p = 29$ and $f + 14m + 6p = 47$. Three unknowns cannot all be found, but the needed combination $f + 4m + p$ can be built from the equations. Try $r(f + 8m + 3p) + s(f + 14m + 6p)$ with $r + s = 1$ (for $f$) and $3r + 6s = 1$ (for $p$): this gives $s = -\\frac{2}{3}$ and $r = \\frac{5}{3}$, and the miles coefficient is $\\frac{5}{3}(8) - \\frac{2}{3}(14) = 4$, as needed. So $f + 4m + p = \\frac{5}{3}(29) - \\frac{2}{3}(47) = \\frac{145 - 94}{3} = 17$. For example, $f = 7$, $m = 2$, $p = 2$ fits both deliveries and gives $7 + 8 + 2 = 17$."
+  },
+  {
+   "id": "b-linear-systems-0189",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, point $A$ is at $(-4, -2)$ and point $B$ is at $(12, 6)$. Line $\\ell$ is perpendicular to the graph of $y = 2x$ and has an $x$-intercept of 10. Line $\\ell$ intersects segment $AB$ at point $P$. The length of segment $AP$ is what fraction of the length of segment $AB$?",
+   "answer": "9/16",
+   "accept": [
+    ".5625"
+   ],
+   "explanation": "Line $\\ell$ has slope $-\\frac{1}{2}$ (the negative reciprocal of 2) and passes through $(10, 0)$, so $y = -\\frac{1}{2}(x - 10)$, or $x + 2y = 10$. Points $A$ and $B$ both satisfy $y = \\frac{1}{2}x$, so segment $AB$ lies on that line. Substituting $y = \\frac{1}{2}x$ into $x + 2y = 10$ gives $2x = 10$, so $P = \\left(5, \\frac{5}{2}\\right)$. Along a segment, distances are proportional to changes in $x$: $AP$ spans $5 - (-4) = 9$ units of $x$ and $AB$ spans $12 - (-4) = 16$, so $AP$ is $\\frac{9}{16}$ of $AB$. (Measuring from the origin instead of from $A$ gives $\\frac{5}{12}$.)"
+  },
+  {
+   "id": "b-linear-systems-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "For the linear function $f$, $f(2) + f(5) = 31$ and $f(5) - 2f(2) = 4$. What is the value of $f(10)$?",
+   "answer": "131/3",
+   "accept": [
+    "43.66",
+    "43.67"
+   ],
+   "explanation": "Treat $u = f(2)$ and $v = f(5)$ as unknowns: $u + v = 31$ and $v - 2u = 4$. Subtracting the second from the first gives $3u = 27$, so $u = 9$ and $v = 22$. The slope of $f$ is $\\frac{22 - 9}{5 - 2} = \\frac{13}{3}$. Then $f(10) = f(5) + 5 \\cdot \\frac{13}{3} = 22 + \\frac{65}{3} = \\frac{131}{3}$."
+  },
+  {
+   "id": "b-linear-systems-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$y = 2x - 3z$\n$x + 2y = 5(x - 2z) + 12$\n\nIf $(x, y, z)$ satisfies the given system of equations, what is the value of $z$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$-3$",
+    "C": "$\\frac{12}{7}$",
+    "D": "The value cannot be determined from the information given."
+   },
+   "answer": "A",
+   "explanation": "Substitute $y = 2x - 3z$ into the second equation: $x + 2(2x - 3z) = 5(x - 2z) + 12$. The left side is $5x - 6z$ and the right side is $5x - 10z + 12$. The $5x$ terms cancel, leaving $-6z = -10z + 12$, so $4z = 12$ and $z = 3$. Although $x$ and $y$ cannot be found individually, every solution has $z = 3$.",
+   "rationales": {
+    "B": "This comes from distributing the 5 to only the $x$ term, writing $5x - 2z$ instead of $5x - 10z$, which flips the sign of the result.",
+    "C": "This comes from distributing the 2 to only the $x$ term of $2x - 3z$, writing $4x - 3z$ instead of $4x - 6z$.",
+    "D": "Two equations in three unknowns usually cannot be solved, but here the $x$ terms cancel after substitution, so $z$ is determined."
+   }
+  },
+  {
+   "id": "b-linear-systems-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Two runners start from the same point and run in opposite directions along a straight path, each at a constant speed. Runner 1 starts 10 minutes before runner 2. At the moment runner 2 has been running for 30 minutes, the runners are 13 kilometers apart, and runner 1 has run 1.6 times as far as runner 2. What is runner 1's speed, in kilometers per hour?",
+   "answer": "12",
+   "explanation": "Let $a$ and $b$ be the speeds of runners 1 and 2 in kilometers per minute. At that moment runner 1 has run for 40 minutes and runner 2 for 30 minutes. Distance apart: $40a + 30b = 13$. Distance ratio: $40a = 1.6(30b) = 48b$. Substituting $40a = 48b$ into the first equation gives $78b = 13$, so $b = \\frac{1}{6}$ km per minute and $40a = 8$, so $a = \\frac{1}{5}$ km per minute. In kilometers per hour, runner 1's speed is $60 \\cdot \\frac{1}{5} = 12$. (Forgetting the 10-minute head start, or answering in km per minute, are the traps.)"
+  },
+  {
+   "id": "b-linear-systems-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A supplier charges one price per unit for the first 10 units of an order and a lower price per unit for each unit beyond the first 10. An order of 25 units costs $\\$205$, and an order of 40 units costs $\\$310$. A customer needs 30 units. How much does the customer save by placing one order for 30 units instead of two separate orders for 15 units each?",
+   "choices": {
+    "A": "$\\$0$",
+    "B": "$\\$30$",
+    "C": "$\\$45$",
+    "D": "$\\$60$"
+   },
+   "answer": "B",
+   "explanation": "Let $p$ be the price of each of the first 10 units and $q$ the price of each additional unit: $10p + 15q = 205$ and $10p + 30q = 310$. Subtracting, $15q = 105$, so $q = 7$ and $p = 10$. One 30-unit order costs $10(10) + 20(7) = 240$ dollars. Each 15-unit order costs $10(10) + 5(7) = 135$ dollars, so two cost $270$. The saving is $270 - 240 = 30$ dollars: the second order pays the higher price on 10 extra units, costing $10(10 - 7) = 30$ more.",
+   "rationales": {
+    "A": "This assumes the cost is proportional to the number of units, but each separate order pays the higher price on its own first 10 units.",
+    "C": "This charges the higher price on all 15 units of one of the two orders instead of on only its first 10 units.",
+    "D": "This prices each 15-unit order entirely at the higher price of $\\$10$ per unit, ignoring the lower price beyond 10 units."
+   }
+  },
+  {
+   "id": "b-linear-systems-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The function $f$ is defined by $f(x) = ax - 4$, where $a$ is a nonzero constant. The function $g$ is linear, with $g(2) = f(5)$ and $g(5) = f(2)$. In the $xy$-plane, the graphs of $y = f(x)$ and $y = g(x)$ intersect at a point whose $y$-coordinate is 10. What is the value of $a$?",
+   "answer": "4",
+   "explanation": "We have $f(5) = 5a - 4$ and $f(2) = 2a - 4$, so $g(2) = 5a - 4$ and $g(5) = 2a - 4$. The slope of $g$ is $\\frac{(2a - 4) - (5a - 4)}{5 - 2} = -a$, so $g(x) = -a(x - 2) + 5a - 4 = -ax + 7a - 4$. Setting $f(x) = g(x)$: $ax - 4 = -ax + 7a - 4$, so $2ax = 7a$ and, since $a \\neq 0$, $x = \\frac{7}{2}$ for every $a$. The intersection has $y = f\\left(\\frac{7}{2}\\right) = \\frac{7}{2}a - 4 = 10$, so $\\frac{7}{2}a = 14$ and $a = 4$."
+  },
+  {
+   "id": "b-linear-systems-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, point $T$ lies on the line $y = x - 4$ and is the same distance from the origin as from the point $(4, 2)$. What are the coordinates of point $T$?",
+   "choices": {
+    "A": "$(3, -1)$",
+    "B": "$(2, 1)$",
+    "C": "$\\left(\\frac{8}{3}, -\\frac{4}{3}\\right)$",
+    "D": "$(4, 0)$"
+   },
+   "answer": "A",
+   "explanation": "Write $T = (x, y)$. Equal distances means $x^2 + y^2 = (x - 4)^2 + (y - 2)^2 = x^2 - 8x + 16 + y^2 - 4y + 4$. The squared terms cancel, leaving the linear equation $8x + 4y = 20$, or $2x + y = 5$. Solving with $y = x - 4$: $2x + x - 4 = 5$, so $x = 3$ and $y = -1$. Check: the distances are $\\sqrt{10}$ and $\\sqrt{1 + 9} = \\sqrt{10}$.",
+   "rationales": {
+    "B": "This is the midpoint of the origin and $(4, 2)$; it is equally distant from both points, but it does not lie on the line $y = x - 4$.",
+    "C": "This drops the constant 4 when expanding $(y - 2)^2$, giving the condition $2x + y = 4$ instead of $2x + y = 5$.",
+    "D": "This is where the line meets the $x$-axis; its distance from the origin is 4 but its distance from $(4, 2)$ is only 2."
+   }
+  },
+  {
+   "id": "b-linear-systems-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "A scientist defines a new temperature scale, $N$, on which water freezes at $40°N$ and boils at $260°N$. The $N$-reading is a linear function of the Celsius temperature. On the Fahrenheit scale, water freezes at $32°F$ and boils at $212°F$. At one temperature, the $N$-scale and the Fahrenheit scale show the same numerical reading. What is that reading?",
+   "choices": {
+    "A": "$-20$",
+    "B": "$-40$",
+    "C": "$14$",
+    "D": "$-4$"
+   },
+   "answer": "D",
+   "explanation": "Write both scales in terms of the Celsius temperature $C$. Over the 100 Celsius degrees from freezing to boiling, $N$ rises 220 and $F$ rises 180, so $N = 2.2C + 40$ and $F = 1.8C + 32$. Setting them equal: $2.2C + 40 = 1.8C + 32$, so $0.4C = -8$ and $C = -20$. At that temperature $F = 1.8(-20) + 32 = -4$ and $N = 2.2(-20) + 40 = -4$, so both scales read $-4$.",
+   "rationales": {
+    "A": "This is the Celsius temperature at which the two readings match, but the question asks for the shared reading on the $N$ and Fahrenheit scales.",
+    "B": "This is the well-known temperature where the Celsius and Fahrenheit readings match, not where the $N$ and Fahrenheit readings match.",
+    "C": "This takes the slope of the $N$-scale as $\\frac{260}{100} = 2.6$, forgetting to subtract the freezing reading of 40, which leads to $C = -10$ and a shared reading of 14."
+   }
+  },
+  {
+   "id": "b-linear-systems-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A shop sells small candles for $\\$8$ each and large candles for $\\$14$ each. Last month the shop's candle revenue was $\\$1{,}240$. If the prices had been switched, so that small candles sold for $\\$14$ and large candles for $\\$8$, the same sales would have brought in $\\$1{,}180$. What would the revenue have been if the shop had sold the same total number of candles, but equal numbers of small and large candles, at the original prices?",
+   "choices": {
+    "A": "$\\$1{,}240$",
+    "B": "$\\$1{,}180$",
+    "C": "$\\$1{,}210$",
+    "D": "$\\$2{,}420$"
+   },
+   "answer": "C",
+   "explanation": "Let $s$ and $l$ be the numbers of small and large candles: $8s + 14l = 1{,}240$ and $14s + 8l = 1{,}180$. Adding gives $22(s + l) = 2{,}420$, so $s + l = 110$. An equal split is 55 of each, which at the original prices brings in $55(8) + 55(14) = 55(22) = 1{,}210$ dollars. (Solving fully gives $s = 50$ and $l = 60$, but only the total is needed.)",
+   "rationales": {
+    "A": "This is the actual revenue, which came from unequal numbers of small and large candles (50 small and 60 large).",
+    "B": "This is the revenue with switched prices, not the revenue from an equal split at the original prices.",
+    "D": "This is $22$ times the total number of candles, the sum of the two revenues; it counts each candle at both prices instead of one."
+   }
+  },
+  {
+   "id": "b-linear-systems-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$ax + by = 1$\n$bx + ay = 1$\n\nIn the given system of equations, $a$ and $b$ are constants with $a \\neq b$ and $a \\neq -b$. If $(x, y)$ is the solution to the system, which expression is equal to $x$?",
+   "choices": {
+    "A": "$\\frac{1}{a - b}$",
+    "B": "$\\frac{2}{a + b}$",
+    "C": "$\\frac{1}{a^2 - b^2}$",
+    "D": "$\\frac{1}{a + b}$"
+   },
+   "answer": "D",
+   "explanation": "Subtracting the second equation from the first gives $(a - b)x - (a - b)y = 0$, that is, $(a - b)(x - y) = 0$. Since $a \\neq b$, $x = y$. Substituting into the first equation, $(a + b)x = 1$, so $x = \\frac{1}{a + b}$ (allowed because $a \\neq -b$). Check with $a = 2$, $b = 3$: $2x + 3y = 1$ and $3x + 2y = 1$ give $x = y = \\frac{1}{5}$.",
+   "rationales": {
+    "A": "This divides by the factor $a - b$ that comes from subtracting the equations; that step only shows $x = y$, and the value of $x$ comes from adding.",
+    "B": "This is the value of $x + y$, found by adding the equations; since $x = y$, the value of $x$ is half of it.",
+    "C": "This divides by $a^2 - b^2$ after eliminating $y$ but drops the factor $a - b$ from the numerator; the correct result $\\frac{a - b}{a^2 - b^2}$ simplifies to $\\frac{1}{a + b}$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$ax + y = 15$\n$x + ay = 18$\n\nIn the given system of equations, $a$ is a constant. The solution to the system is $(p, p + 3)$. What is the value of $p$?",
+   "choices": {
+    "A": "$15$",
+    "B": "$7$",
+    "C": "$4$",
+    "D": "$2$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $x = p$ and $y = p + 3$. The first equation gives $ap + p + 3 = 15$, so $p(a + 1) = 12$. The second gives $p + ap + 3a = 18$, so $p(a + 1) + 3a = 18$. The product $p(a + 1)$ appears in both, so $12 + 3a = 18$, giving $a = 2$. Then $3p = 12$ and $p = 4$. Check: the solution is $(4, 7)$, and $2(4) + 7 = 15$, $4 + 2(7) = 18$.",
+   "rationales": {
+    "A": "This substitutes the point as $(p + 3, p)$, reversing the coordinates, which leads to $a = 0$ and $p = 15$.",
+    "B": "This is $p + 3$, the $y$-coordinate of the solution, rather than $p$.",
+    "D": "This is the value of the constant $a$, not the value of $p$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A list of 10 numbers includes the number $x$. If $x$ were replaced by the number $y$, the mean of the list would increase by 1. If instead $x$ were replaced by $2y$, the mean of the list would increase by 4. If $x$ were simply removed from the list, the mean of the remaining 9 numbers would be 22. What is the mean of the original list of 10 numbers?",
+   "choices": {
+    "A": "$24$",
+    "B": "$19.8$",
+    "C": "$22.8$",
+    "D": "$21.8$"
+   },
+   "answer": "D",
+   "explanation": "Changing the mean of 10 numbers by 1 changes the sum by 10, so $y - x = 10$; similarly $2y - x = 40$. Subtracting gives $y = 30$, so $x = 20$. After $x$ is removed, the 9 remaining numbers have a sum of $9 \\times 22 = 198$. The original sum is $198 + 20 = 218$, so the original mean is $\\frac{218}{10} = 21.8$.",
+   "rationales": {
+    "A": "This divides by 10 instead of 9 for the list after removal, taking the remaining sum to be $220$ instead of $198$.",
+    "B": "This uses only the sum of the remaining 9 numbers, $198$, and forgets to add back the removed number $x = 20$.",
+    "C": "This adds back $y = 30$ instead of $x = 20$, confusing the replacement number with the removed number."
+   }
+  },
+  {
+   "id": "b-linear-systems-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$x + y = 10$\n$x - 2y = k$\n\nIn the given system of equations, $k$ is a constant. For which values of $k$ are both $x$ and $y$ positive in the solution $(x, y)$ of the system?",
+   "choices": {
+    "A": "$-20 < k < 10$",
+    "B": "$-10 < k < 20$",
+    "C": "$k < 10$",
+    "D": "$k > -20$"
+   },
+   "answer": "A",
+   "explanation": "Subtracting the second equation from the first gives $3y = 10 - k$, so $y = \\frac{10 - k}{3}$. Then $x = 10 - y = \\frac{20 + k}{3}$. For $y > 0$ we need $k < 10$, and for $x > 0$ we need $k > -20$. Both hold exactly when $-20 < k < 10$.",
+   "rationales": {
+    "B": "This reverses the signs of both endpoints, which happens when $x$ and $y$ are found with sign errors.",
+    "C": "This uses only the condition $y > 0$ and ignores the requirement that $x$ is also positive.",
+    "D": "This uses only the condition $x > 0$ and ignores the requirement that $y$ is also positive."
+   }
+  },
+  {
+   "id": "b-linear-systems-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the point where the graphs of $3x + y = 11$ and $x - y = 1$ intersect. Line $\\ell$ has a nonzero $x$-intercept, and its $y$-intercept is twice its $x$-intercept. What is the $y$-intercept of line $\\ell$?",
+   "choices": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$\\frac{7}{2}$",
+    "D": "$11$"
+   },
+   "answer": "A",
+   "explanation": "Adding the two equations gives $4x = 12$, so $x = 3$ and $y = 2$: line $\\ell$ passes through $(3, 2)$. If the $x$-intercept is $c$, the $y$-intercept is $2c$, and the line through $(c, 0)$ and $(0, 2c)$ is $\\frac{x}{c} + \\frac{y}{2c} = 1$, or $2x + y = 2c$. Substituting $(3, 2)$: $8 = 2c$, so $c = 4$, and the $y$-intercept is $2c = 8$.",
+   "rationales": {
+    "B": "This is the $x$-intercept of line $\\ell$; the $y$-intercept is twice this value.",
+    "C": "This reverses the condition, making the $x$-intercept twice the $y$-intercept, which gives the line $x + 2y = 7$.",
+    "D": "This is the $y$-intercept of $3x + y = 11$, one of the given lines, not of line $\\ell$."
+   }
+  },
+  {
+   "id": "b-linear-systems-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "A theater sells adult tickets for $a$ dollars each and student tickets for $s$ dollars each, where $a > s$. On one night, the theater sold $T$ tickets in total, and its ticket revenue was $R$ dollars. Which expression represents how many more adult tickets than student tickets were sold that night?",
+   "choices": {
+    "A": "$\\frac{R - sT}{a - s}$",
+    "B": "$\\frac{2R - (a + s)T}{a - s}$",
+    "C": "$\\frac{2R - (a + s)T}{a + s}$",
+    "D": "$\\frac{(a + s)T - 2R}{a - s}$"
+   },
+   "answer": "B",
+   "explanation": "Let $n$ and $m$ be the numbers of adult and student tickets: $n + m = T$ and $an + sm = R$. Subtracting $s$ times the first equation from the second gives $(a - s)n = R - sT$, so $n = \\frac{R - sT}{a - s}$. Then $n - m = 2n - T = \\frac{2R - 2sT - (a - s)T}{a - s} = \\frac{2R - (a + s)T}{a - s}$. Check with $a = 12$, $s = 8$, 30 adult and 20 student tickets: $T = 50$, $R = 520$, and $\\frac{1{,}040 - 1{,}000}{4} = 10$.",
+   "rationales": {
+    "A": "This is the number of adult tickets alone; the difference requires subtracting the student count, $T$ minus that number.",
+    "C": "This divides by $a + s$; the denominator comes from eliminating the student tickets, which leaves the factor $a - s$.",
+    "D": "This is the number of student tickets minus adult tickets, the opposite of the requested difference."
+   }
+  },
+  {
+   "id": "b-linear-systems-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "Last year, item $J$ and item $K$ each had a fixed price, and 2 of item $J$ and 1 of item $K$ together cost $\\$50$. This year, the price of item $J$ increased by 10% and the price of item $K$ decreased by 20%, yet the total cost of 1 of item $J$ and 1 of item $K$ is the same as it was last year. By what percent did the total cost of 2 of item $J$ and 1 of item $K$ change from last year to this year?",
+   "choices": {
+    "A": "It did not change.",
+    "B": "It decreased by 5%.",
+    "C": "It increased by 4%.",
+    "D": "It decreased by 10%."
+   },
+   "answer": "C",
+   "explanation": "Let $J$ and $K$ be last year's prices. One of each costs the same this year, so $1.1J + 0.8K = J + K$, which gives $0.1J = 0.2K$, or $J = 2K$. With $2J + K = 50$: $5K = 50$, so $K = 10$ and $J = 20$. This year 2 of item $J$ and 1 of item $K$ cost $2(22) + 8 = 52$ dollars, which is $\\frac{52 - 50}{50} = 4\\%$ more than last year.",
+   "rationales": {
+    "A": "This assumes every combination keeps its cost, but only the combination of one of each item is balanced; the purchase with 2 of item $J$ rises.",
+    "B": "This swaps the percents when writing the balance condition, setting $0.2J = 0.1K$, which gives a total of $\\$47.50$ this year.",
+    "D": "This simply combines the percents as $10\\% - 20\\%$, ignoring that the changes apply to different prices and quantities."
+   }
+  },
+  {
+   "id": "b-linear-systems-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$2x + 3y = 12$\n$x - y = c$\n\nIn the given system of equations, $c$ is a constant. Suppose $c$ is increased by 6 and, at the same time, the constant 12 in the first equation is decreased by 4. By how much does $x + y$ for the solution of the system change?",
+   "choices": {
+    "A": "It decreases by $\\frac{2}{5}$.",
+    "B": "It increases by $\\frac{14}{5}$.",
+    "C": "It decreases by $\\frac{16}{5}$.",
+    "D": "It increases by 2."
+   },
+   "answer": "A",
+   "explanation": "Solve in general with first constant $d$: from $x = y + c$, $2y + 2c + 3y = d$, so $y = \\frac{d - 2c}{5}$ and $x = \\frac{d + 3c}{5}$. Then $x + y = \\frac{2d + c}{5}$. Changing $d$ by $-4$ and $c$ by $+6$ changes $x + y$ by $\\frac{2(-4) + 6}{5} = -\\frac{2}{5}$. Check: with $c = 0$, $d = 12$ the solution is $\\left(\\frac{12}{5}, \\frac{12}{5}\\right)$, sum $\\frac{24}{5}$; with $c = 6$, $d = 8$ it is $\\left(\\frac{26}{5}, -\\frac{4}{5}\\right)$, sum $\\frac{22}{5}$.",
+   "rationales": {
+    "B": "This is the change in $x$ alone; $y$ decreases by $\\frac{16}{5}$ at the same time, so the sum falls slightly.",
+    "C": "This is the change in $y$ alone and leaves out the increase of $\\frac{14}{5}$ in $x$.",
+    "D": "This adds the changes in the two constants, $6 - 4$, as if $x + y$ changed by the same amounts as the constants."
+   }
+  }
+ ]
+}

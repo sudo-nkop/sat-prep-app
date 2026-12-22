@@ -66,47 +66,24 @@
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 2,
-   "prompt": "In a right triangle, one acute angle measures $30^\\circ$ and the hypotenuse has length 14. What is the length of the side opposite the $30^\\circ$ angle?",
+   "prompt": "In right triangle $PQR$, angle $R$ is a right angle and $\\cos P = \\frac{5}{13}$. What is $\\sin Q$?",
    "choices": {
-    "A": "$14\\sqrt{3}$",
-    "B": "$28$",
-    "C": "$7$",
-    "D": "$7\\sqrt{3}$"
+    "A": "$\\frac{13}{5}$",
+    "B": "$\\frac{5}{12}$",
+    "C": "$\\frac{5}{13}$",
+    "D": "$\\frac{12}{13}$"
    },
    "answer": "C",
-   "explanation": "In a 30-60-90 triangle, the side opposite $30^\\circ$ is half the hypotenuse. So it is $\\frac{14}{2} = 7$. Equivalently, $\\sin 30^\\circ = \\frac{1}{2} = \\frac{x}{14}$, giving $x = 7$.",
+   "explanation": "Angles $P$ and $Q$ are complementary because they are the two acute angles of a right triangle. For complementary angles, $\\sin Q = \\cos P$. The side adjacent to $P$ is the side opposite $Q$, so $\\sin Q = \\frac{5}{13}$.",
    "rationales": {
-    "A": "This multiplies the hypotenuse by $\\sqrt{3}$, which is longer than the hypotenuse and impossible for a leg.",
-    "B": "This doubles the hypotenuse instead of halving it.",
-    "D": "This is the side opposite the $60^\\circ$ angle, which is $\\sqrt{3}$ times the shorter leg."
+    "A": "This is the reciprocal of $\\cos P$, not $\\sin Q$.",
+    "B": "This is $\\tan P$, the ratio of the two legs.",
+    "D": "This is $\\sin P$ (and $\\cos Q$), found from the missing leg 12."
    },
    "source": "original"
   },
   {
    "id": "c-right-triangles-trig-005",
-   "tier": "core",
-   "section": "math",
-   "domain": "geometry-trig",
-   "topic": "right-triangles-trig",
-   "difficulty": 2,
-   "prompt": "In right triangle $PQR$, angle $R$ is a right angle and $\\cos P = \\frac{5}{13}$. What is $\\sin Q$?",
-   "choices": {
-    "A": "$\\frac{5}{13}$",
-    "B": "$\\frac{13}{5}$",
-    "C": "$\\frac{12}{13}$",
-    "D": "$\\frac{5}{12}$"
-   },
-   "answer": "A",
-   "explanation": "Angles $P$ and $Q$ are complementary because they are the two acute angles of a right triangle. For complementary angles, $\\sin Q = \\cos P$. The side adjacent to $P$ is the side opposite $Q$, so $\\sin Q = \\frac{5}{13}$.",
-   "rationales": {
-    "B": "This is the reciprocal of $\\cos P$, not $\\sin Q$.",
-    "C": "This is $\\sin P$ (and $\\cos Q$), found from the missing leg 12.",
-    "D": "This is $\\tan P$, the ratio of the two legs."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-right-triangles-trig-006",
    "tier": "core",
    "section": "math",
    "domain": "geometry-trig",
@@ -119,7 +96,7 @@
    "source": "original"
   },
   {
-   "id": "c-right-triangles-trig-007",
+   "id": "c-right-triangles-trig-006",
    "tier": "core",
    "section": "math",
    "domain": "geometry-trig",
@@ -127,17 +104,40 @@
    "difficulty": 2,
    "prompt": "A kite string is 60 meters long and makes an angle of $40^\\circ$ with the level ground. Which expression gives the height of the kite above the ground, assuming the string is straight?",
    "choices": {
-    "A": "$60 \\tan 40^\\circ$",
-    "B": "$60 \\sin 40^\\circ$",
-    "C": "$\\frac{60}{\\sin 40^\\circ}$",
-    "D": "$60 \\cos 40^\\circ$"
+    "A": "$60 \\sin 40^\\circ$",
+    "B": "$60 \\tan 40^\\circ$",
+    "C": "$60 \\cos 40^\\circ$",
+    "D": "$\\frac{60}{\\sin 40^\\circ}$"
    },
-   "answer": "B",
+   "answer": "A",
    "explanation": "The string is the hypotenuse of a right triangle, and the height is the side opposite the $40^\\circ$ angle. Since $\\sin 40^\\circ = \\frac{h}{60}$, the height is $h = 60 \\sin 40^\\circ$.",
    "rationales": {
-    "A": "Tangent relates the opposite side to the adjacent side, but 60 is the hypotenuse, not the adjacent side.",
-    "C": "This would be correct only if 60 were the height and the hypotenuse were unknown.",
-    "D": "This gives the horizontal distance along the ground, the side adjacent to the angle."
+    "B": "Tangent relates the opposite side to the adjacent side, but 60 is the hypotenuse, not the adjacent side.",
+    "C": "This gives the horizontal distance along the ground, the side adjacent to the angle.",
+    "D": "This would be correct only if 60 were the height and the hypotenuse were unknown."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-right-triangles-trig-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "For an acute angle $\\theta$, $\\sin \\theta = \\cos(2\\theta - 30^\\circ)$. What is the value of $\\theta$?",
+   "choices": {
+    "A": "$20^\\circ$",
+    "B": "$40^\\circ$",
+    "C": "$60^\\circ$",
+    "D": "$30^\\circ$"
+   },
+   "answer": "B",
+   "explanation": "For acute angles, $\\sin a = \\cos b$ exactly when $a + b = 90^\\circ$. So $\\theta + 2\\theta - 30 = 90$, giving $3\\theta = 120$ and $\\theta = 40^\\circ$. Check: $2(40) - 30 = 50$, and $40 + 50 = 90$.",
+   "rationales": {
+    "A": "This solves $3\\theta - 30 = 30$; the complementary-angle sum must be 90.",
+    "C": "This solves $3\\theta = 180$, using a supplementary relationship instead of a complementary one.",
+    "D": "This sets $\\theta = 2\\theta - 30$, which would make sine equal sine, not sine equal cosine."
    },
    "source": "original"
   },
@@ -147,21 +147,11 @@
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
-   "difficulty": 3,
-   "prompt": "In triangle $DEF$, angle $F$ is a right angle and $\\tan D = \\frac{3}{4}$. If $DE = 30$, what is the length of $EF$?",
-   "choices": {
-    "A": "$18$",
-    "B": "$40$",
-    "C": "$22.5$",
-    "D": "$24$"
-   },
-   "answer": "A",
-   "explanation": "$\\tan D = \\frac{EF}{DF} = \\frac{3}{4}$, so the legs are $3k$ and $4k$ and the hypotenuse is $5k$. Since $DE = 30 = 5k$, $k = 6$. The side opposite $D$ is $EF = 3k = 18$.",
-   "rationales": {
-    "B": "This divides 30 by $\\frac{3}{4}$, which gives a length longer than the hypotenuse.",
-    "C": "This multiplies 30 by $\\frac{3}{4}$, treating $DE$ as the adjacent leg instead of the hypotenuse.",
-    "D": "This is $DF = 4k$, the side adjacent to angle $D$."
-   },
+   "difficulty": 2,
+   "prompt": "A ramp rises 3 feet over a horizontal distance of 4 feet. A second ramp has the same angle of elevation and a length (measured along the slope) of 20 feet. How many feet does the second ramp rise?",
+   "type": "free-response",
+   "answer": "12",
+   "explanation": "The first ramp forms a 3-4-5 right triangle, so its length along the slope is 5 feet. Ramps with the same angle are similar triangles. The scale factor is $\\frac{20}{5} = 4$, so the second ramp rises $3 \\times 4 = 12$ feet.",
    "source": "original"
   },
   {
@@ -171,19 +161,19 @@
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "For an acute angle $\\theta$, $\\sin \\theta = \\cos(2\\theta - 30^\\circ)$. What is the value of $\\theta$?",
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle and $\\sin A = 0.6$. What is the value of $\\tan(90^\\circ - A)$?",
    "choices": {
-    "A": "$30^\\circ$",
-    "B": "$20^\\circ$",
-    "C": "$60^\\circ$",
-    "D": "$40^\\circ$"
+    "A": "$\\frac{4}{3}$",
+    "B": "$\\frac{4}{5}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{3}{4}$"
    },
-   "answer": "D",
-   "explanation": "For acute angles, $\\sin a = \\cos b$ exactly when $a + b = 90^\\circ$. So $\\theta + 2\\theta - 30 = 90$, giving $3\\theta = 120$ and $\\theta = 40^\\circ$. Check: $2(40) - 30 = 50$, and $40 + 50 = 90$.",
+   "answer": "A",
+   "explanation": "Angle $90^\\circ - A$ is angle $B$. With $\\sin A = \\frac{3}{5}$, the side opposite $A$ is 3, the hypotenuse is 5, and the side adjacent to $A$ is 4. For angle $B$, the opposite side is 4 and the adjacent side is 3, so $\\tan B = \\frac{4}{3}$.",
    "rationales": {
-    "A": "This sets $\\theta = 2\\theta - 30$, which would make sine equal sine, not sine equal cosine.",
-    "B": "This solves $3\\theta - 30 = 30$; the complementary-angle sum must be 90.",
-    "C": "This solves $3\\theta = 180$, using a supplementary relationship instead of a complementary one."
+    "B": "This is $\\cos A$, or equivalently $\\sin B$, not $\\tan B$.",
+    "C": "This is $\\sin A$, or equivalently $\\cos B$, not $\\tan B$.",
+    "D": "This is $\\tan A$, not the tangent of the complementary angle."
    },
    "source": "original"
   },
@@ -194,10 +184,20 @@
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "A ramp rises 3 feet over a horizontal distance of 4 feet. A second ramp has the same angle of elevation and a length (measured along the slope) of 20 feet. How many feet does the second ramp rise?",
-   "type": "free-response",
-   "answer": "12",
-   "explanation": "The first ramp forms a 3-4-5 right triangle, so its length along the slope is 5 feet. Ramps with the same angle are similar triangles. The scale factor is $\\frac{20}{5} = 4$, so the second ramp rises $3 \\times 4 = 12$ feet.",
+   "prompt": "In triangle $ABC$, angle $A$ measures $30^\\circ$ and angle $B$ measures $45^\\circ$. The altitude from $C$ to $\\overline{AB}$ has length 6. What is the length of $\\overline{AB}$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$6 + 2\\sqrt{3}$",
+    "C": "$12\\sqrt{3}$",
+    "D": "$6 + 6\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "Let $D$ be the foot of the altitude. In right triangle $ACD$, angle $A$ is $30^\\circ$, so $AD = \\frac{6}{\\tan 30^\\circ} = 6\\sqrt{3}$. In right triangle $BCD$, angle $B$ is $45^\\circ$, so $BD = 6$. So $AB = AD + BD = 6 + 6\\sqrt{3}$.",
+   "rationales": {
+    "A": "This doubles the altitude, which would be the hypotenuse $AC$, not the base $AB$.",
+    "B": "This uses $AD = 6\\tan 30^\\circ = 2\\sqrt{3}$, confusing the opposite and adjacent sides for angle $A$.",
+    "C": "This is $2 \\times AD$, which doubles only the longer segment and leaves out $BD$."
+   },
    "source": "original"
   }
  ]

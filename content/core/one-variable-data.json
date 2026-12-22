@@ -69,20 +69,10 @@
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 2,
-   "prompt": "The ages of members of a book club are 24, 27, 29, 31, 33, and 70. If the age 70 is removed, which statement is true?",
-   "choices": {
-    "A": "The mean stays the same and the median decreases.",
-    "B": "The mean decreases more than the median.",
-    "C": "The mean and median decrease by the same amount.",
-    "D": "The median decreases more than the mean."
-   },
-   "answer": "B",
-   "explanation": "With 70: mean $= \\frac{214}{6} \\approx 35.7$ and median $= \\frac{29 + 31}{2} = 30$. Without 70: mean $= \\frac{144}{5} = 28.8$ and median $= 29$. The mean drops about 6.9 while the median drops only 1, because the mean is sensitive to outliers.",
-   "rationales": {
-    "A": "Removing a value far above the others must lower the mean; it falls from about 35.7 to 28.8.",
-    "C": "The mean drops by about 6.9 and the median by 1, which are not equal.",
-    "D": "The median changes from 30 to 29, only 1, while the mean changes by about 6.9."
-   },
+   "prompt": "The mean of five numbers is 14. The mean of three of these numbers is 10. What is the mean of the other two numbers?",
+   "type": "free-response",
+   "answer": "20",
+   "explanation": "The five numbers sum to $5 \\times 14 = 70$. The three numbers sum to $3 \\times 10 = 30$. The other two sum to $70 - 30 = 40$, so their mean is $\\frac{40}{2} = 20$.",
    "source": "original"
   },
   {
@@ -92,19 +82,19 @@
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 2,
-   "prompt": "Data set $P$ is 10, 20, 30, 40, 50. Data set $Q$ is 28, 29, 30, 31, 32. Which statement correctly compares the two data sets?",
+   "prompt": "A frequency table shows the number of pets owned by 20 students: 0 pets: 6 students; 1 pet: 7 students; 2 pets: 4 students; 3 pets: 3 students. What is the median number of pets owned?",
    "choices": {
-    "A": "They have the same mean, and $P$ has a greater standard deviation.",
-    "B": "$P$ has a greater mean and a greater standard deviation.",
-    "C": "They have the same mean, and $Q$ has a greater standard deviation.",
-    "D": "They have the same mean and the same standard deviation."
+    "A": "1.2",
+    "B": "1",
+    "C": "2",
+    "D": "1.5"
    },
-   "answer": "A",
-   "explanation": "Both sets have mean 30 (each is symmetric about 30). The values in $P$ are spread far from 30 (up to 20 away), while those in $Q$ are at most 2 away. Standard deviation measures spread about the mean, so $P$ has the greater standard deviation.",
+   "answer": "B",
+   "explanation": "With 20 students, the median is the mean of the 10th and 11th values in order. The first 6 values are 0, and values 7 through 13 are 1. So the 10th and 11th values are both 1, and the median is 1.",
    "rationales": {
-    "B": "Both sets sum to 150 over 5 values, so their means are equal at 30.",
-    "C": "This reverses the comparison; $Q$'s values are clustered tightly around 30.",
-    "D": "The means match, but the spreads are very different, so the standard deviations cannot be equal."
+    "A": "This is the mean, $\\frac{0 + 7 + 8 + 9}{20} = 1.2$, not the median.",
+    "C": "This picks the middle of the list of categories, not the middle student.",
+    "D": "This averages the categories 0, 1, 2, 3 to get 1.5, ignoring how many students are in each."
    },
    "source": "original"
   },
@@ -115,10 +105,20 @@
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
-   "prompt": "The mean of five numbers is 14. The mean of three of these numbers is 10. What is the mean of the other two numbers?",
-   "type": "free-response",
-   "answer": "20",
-   "explanation": "The five numbers sum to $5 \\times 14 = 70$. The three numbers sum to $3 \\times 10 = 30$. The other two sum to $70 - 30 = 40$, so their mean is $\\frac{40}{2} = 20$.",
+   "prompt": "A data set of 15 different values has a median of 40 and a mean of 42. Each of the 7 values less than the median is decreased by 5, and the greatest value is increased by 20. Which statement about the new data set is true?",
+   "choices": {
+    "A": "The median is 40, and the mean is 41.",
+    "B": "The median is 40, and the mean is 43.",
+    "C": "The median is 35, and the mean is 41.",
+    "D": "The median is 40, and the mean is 42."
+   },
+   "answer": "A",
+   "explanation": "The median is the 8th value, which is unchanged, and the order of the values is unchanged, so the median stays 40. The sum changes by $-7 \\times 5 + 20 = -15$, so the mean changes by $\\frac{-15}{15} = -1$, from 42 to 41.",
+   "rationales": {
+    "B": "This adds the 20 but forgets the decrease of 5 in each of 7 values, or treats the net change with the wrong sign.",
+    "C": "The median is the middle (8th) value, which was not changed; only values below it decreased.",
+    "D": "The sum of the data changed by $-15$, so the mean must change."
+   },
    "source": "original"
   },
   {
@@ -128,19 +128,19 @@
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
-   "prompt": "A frequency table shows the number of pets owned by 20 students: 0 pets: 6 students; 1 pet: 7 students; 2 pets: 4 students; 3 pets: 3 students. What is the median number of pets owned?",
+   "prompt": "A data set of 12 values has a mean of 50 and a standard deviation of 8. Two new values, both equal to 50, are added to the data set. Which statement best describes the new data set compared with the original?",
    "choices": {
-    "A": "2",
-    "B": "1.2",
-    "C": "1.5",
-    "D": "1"
+    "A": "The mean is the same, and the standard deviation is larger.",
+    "B": "The mean is greater, and the standard deviation is smaller.",
+    "C": "The mean is the same, and the standard deviation is the same.",
+    "D": "The mean is the same, and the standard deviation is smaller."
    },
    "answer": "D",
-   "explanation": "With 20 students, the median is the mean of the 10th and 11th values in order. The first 6 values are 0, and values 7 through 13 are 1. So the 10th and 11th values are both 1, and the median is 1.",
+   "explanation": "Adding values equal to the mean leaves the sum divided by count at 50, so the mean is unchanged. Those values are 0 units from the mean, so the data become more concentrated around the mean on average, and the standard deviation decreases.",
    "rationales": {
-    "A": "This picks the middle of the list of categories, not the middle student.",
-    "B": "This is the mean, $\\frac{0 + 7 + 8 + 9}{20} = 1.2$, not the median.",
-    "C": "This averages the categories 0, 1, 2, 3 to get 1.5, ignoring how many students are in each."
+    "A": "Values far from the mean increase the standard deviation; values exactly at the mean decrease it.",
+    "B": "The mean stays 50 because the new values equal the old mean, so it does not increase.",
+    "C": "The added values are at the mean, so they reduce the typical distance from the mean; the spread does not stay the same."
    },
    "source": "original"
   }

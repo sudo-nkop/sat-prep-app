@@ -66,70 +66,24 @@
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 2,
-   "prompt": "In a circle with radius 12, a central angle measures $60^\\circ$. What is the length of the arc intercepted by the angle?",
+   "prompt": "The equation $x^2 + y^2 - 6x + 8y = 0$ defines a circle in the $xy$-plane. What is the radius of the circle?",
    "choices": {
-    "A": "$24\\pi$",
-    "B": "$2\\pi$",
-    "C": "$4\\pi$",
-    "D": "$24$"
+    "A": "$25$",
+    "B": "$10$",
+    "C": "$5$",
+    "D": "$\\sqrt{14}$"
    },
    "answer": "C",
-   "explanation": "The arc is $\\frac{60}{360} = \\frac{1}{6}$ of the circle. The circumference is $2\\pi(12) = 24\\pi$, so the arc length is $\\frac{24\\pi}{6} = 4\\pi$.",
+   "explanation": "Complete the square: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 0 + 9 + 16$, so $(x - 3)^2 + (y + 4)^2 = 25$. The radius is $\\sqrt{25} = 5$.",
    "rationales": {
-    "A": "This is the full circumference, not one-sixth of it.",
-    "B": "This uses the radius in place of the diameter, $\\frac{12\\pi}{6}$.",
-    "D": "This drops the factor $\\pi$ and uses $\\frac{144}{6}$, mixing up the sector area, $24\\pi$, with the arc length."
+    "A": "This is the value of $r^2$ after completing the square; the radius is its square root, 5.",
+    "B": "This is the diameter, twice the radius; the completed-square form gives $r^2 = 25$, so $r = 5$.",
+    "D": "This adds $6 + 8 = 14$ and takes the square root, instead of completing the square."
    },
    "source": "original"
   },
   {
    "id": "c-circles-005",
-   "tier": "core",
-   "section": "math",
-   "domain": "geometry-trig",
-   "topic": "circles",
-   "difficulty": 2,
-   "prompt": "A sector of a circle with radius 6 has an area of $9\\pi$. What is the measure of the sector's central angle?",
-   "choices": {
-    "A": "$90^\\circ$",
-    "B": "$9^\\circ$",
-    "C": "$270^\\circ$",
-    "D": "$45^\\circ$"
-   },
-   "answer": "A",
-   "explanation": "The full circle has area $\\pi(6)^2 = 36\\pi$. The sector is $\\frac{9\\pi}{36\\pi} = \\frac{1}{4}$ of the circle, so its central angle is $\\frac{1}{4} \\times 360 = 90$ degrees.",
-   "rationales": {
-    "B": "This copies the coefficient 9 from the sector area as the angle.",
-    "C": "This is the angle of the remaining part of the circle, $360 - 90$.",
-    "D": "This uses a fraction of $\\frac{1}{8}$, as if the full area were $72\\pi$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-circles-006",
-   "tier": "core",
-   "section": "math",
-   "domain": "geometry-trig",
-   "topic": "circles",
-   "difficulty": 2,
-   "prompt": "The equation $x^2 + y^2 - 6x + 8y = 0$ defines a circle in the $xy$-plane. What is the radius of the circle?",
-   "choices": {
-    "A": "$25$",
-    "B": "$5$",
-    "C": "$\\sqrt{14}$",
-    "D": "$10$"
-   },
-   "answer": "B",
-   "explanation": "Complete the square: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 0 + 9 + 16$, so $(x - 3)^2 + (y + 4)^2 = 25$. The radius is $\\sqrt{25} = 5$.",
-   "rationales": {
-    "A": "This is the value of $r^2$ after completing the square; the radius is its square root, 5.",
-    "C": "This adds $6 + 8 = 14$ and takes the square root, instead of completing the square.",
-    "D": "This is the diameter, twice the radius; the completed-square form gives $r^2 = 25$, so $r = 5$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-circles-007",
    "tier": "core",
    "section": "math",
    "domain": "geometry-trig",
@@ -145,12 +99,12 @@
    "source": "original"
   },
   {
-   "id": "c-circles-008",
+   "id": "c-circles-006",
    "tier": "core",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
-   "difficulty": 3,
+   "difficulty": 2,
    "prompt": "A circle in the $xy$-plane has center $(-1, 4)$ and passes through the point $(3, 1)$. Which equation defines the circle?",
    "choices": {
     "A": "$(x + 1)^2 + (y - 4)^2 = 25$",
@@ -164,6 +118,52 @@
     "B": "This uses $r = 5$ on the right side instead of $r^2 = 25$.",
     "C": "This uses the point on the circle as the center.",
     "D": "This reverses the signs of the center's coordinates, placing the center at $(1, -4)$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-circles-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "The equation $x^2 + y^2 + 4x - 10y = k$, where $k$ is a constant, defines a circle in the $xy$-plane with radius 7. What is the value of $k$?",
+   "choices": {
+    "A": "$49$",
+    "B": "$20$",
+    "C": "$-20$",
+    "D": "$78$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: $(x^2 + 4x + 4) + (y^2 - 10y + 25) = k + 4 + 25$, so $(x + 2)^2 + (y - 5)^2 = k + 29$. The radius is 7, so $k + 29 = 49$ and $k = 20$.",
+   "rationales": {
+    "A": "This sets $k$ equal to $r^2$, forgetting the 29 added to both sides when completing the square.",
+    "C": "This makes a sign error when moving the 29 to the other side.",
+    "D": "This adds 29 to 49 instead of subtracting it."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-circles-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "A sector of a circle has an arc length of $6\\pi$ and an area of $27\\pi$. What is the radius of the circle?",
+   "choices": {
+    "A": "$9$",
+    "B": "$3$",
+    "C": "$3\\sqrt{3}$",
+    "D": "$\\frac{9}{2}$"
+   },
+   "answer": "A",
+   "explanation": "A sector's area equals $\\frac{1}{2} \\times$ radius $\\times$ arc length, because both are the same fraction of the full circle: $\\frac{\\theta}{360}\\pi r^2 = \\frac{1}{2}r \\cdot \\frac{\\theta}{360} 2\\pi r$. So $27\\pi = \\frac{1}{2} r (6\\pi)$, giving $r = 9$. Check: the arc is $\\frac{6\\pi}{18\\pi} = \\frac{1}{3}$ of the circumference, and the area is $\\frac{1}{3}(81\\pi) = 27\\pi$.",
+   "rationales": {
+    "B": "This treats $6\\pi$ as the full circumference, but then the sector would be the whole circle, with area $9\\pi$, not $27\\pi$.",
+    "C": "This treats $27\\pi$ as the area of the whole circle, solving $\\pi r^2 = 27\\pi$; the sector is only part of the circle.",
+    "D": "This divides the area by the arc length, forgetting the factor of $\\frac{1}{2}$."
    },
    "source": "original"
   }

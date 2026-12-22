@@ -1,0 +1,496 @@
+{
+ "questions": [
+  {
+   "id": "b-sample-statistics-0121",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A genetics lab estimated the percent of fruit flies in its breeding colony that carry a certain recessive allele. The estimate came from a random sample of 150 flies and had a margin of error of 6 percentage points. The lab plans a new random sample from the same colony and wants the margin of error to be about 3 percentage points. Assume the sample percent stays about the same and the margin of error is inversely proportional to the square root of the sample size. About how many flies should the new sample contain?",
+   "choices": {
+    "A": "300",
+    "B": "75",
+    "C": "600",
+    "D": "2,400"
+   },
+   "answer": "C",
+   "explanation": "If the margin of error is inversely proportional to $\\sqrt{n}$, then $\\frac{E_2}{E_1}=\\sqrt{\\frac{n_1}{n_2}}$. Here $\\frac{3}{6}=\\frac{1}{2}=\\sqrt{\\frac{150}{n_2}}$, so $\\frac{150}{n_2}=\\frac{1}{4}$ and $n_2=600$. Halving the margin of error requires about four times as many flies: $4\\times150=600$.",
+   "rationales": {
+    "A": "This doubles the sample size, treating the margin of error as inversely proportional to the sample size itself; doubling only divides the margin by about $\\sqrt{2}$.",
+    "B": "This halves the sample size, which would make the margin of error larger, about $6\\sqrt{2}\\approx8.5$ points, not smaller.",
+    "D": "This multiplies the sample size by 16, which would cut the margin of error to about one-fourth, 1.5 points, overshooting the 3-point goal."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A genetics lab tested a random sample of 400 of the 9,000 tomato seedlings in its greenhouse for a gene variant. The lab reported that 18% of the sampled seedlings carry the variant, with a margin of error of 3.8 percentage points for the percent of all 9,000 seedlings that carry it. The margin of error is intended to account for which of the following?",
+   "choices": {
+    "A": "The chance that the genetic test gave the wrong result for some of the seedlings that were tested",
+    "B": "The natural variation in the sample percent from one random sample of 400 seedlings to another",
+    "C": "The possibility that seedlings near the greenhouse door were more likely to be chosen than others",
+    "D": "The difference between 18% and the percent of seedlings in other greenhouses that carry the variant"
+   },
+   "answer": "B",
+   "explanation": "Different random samples of 400 seedlings would give somewhat different sample percents just by chance. The margin of error describes how far the sample percent could plausibly be from the true percent because of this random sampling variation. It does not cover measurement mistakes, biased selection, or other populations.",
+   "rationales": {
+    "A": "Testing mistakes are measurement error; the margin of error measures only random sampling variability and says nothing about faulty tests.",
+    "C": "An unequal chance of selection is a source of bias, and the margin of error assumes a truly random sample instead of correcting for bias.",
+    "D": "The margin of error describes this greenhouse's 9,000 seedlings only, so it gives no information about seedlings in other greenhouses."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0123",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Archaeologists divided a site into 640 grid squares of equal size. They excavated a random sample of 32 of the squares and found a total of 1,184 pottery fragments in those squares. Using the sample, they estimated the mean number of pottery fragments per square for the whole site, with a margin of error of 5 fragments per square. Based on this estimate, what is the greatest plausible number of pottery fragments in all 640 squares of the site?",
+   "answer": "26880",
+   "explanation": "The sample mean is $\\frac{1{,}184}{32}=37$ fragments per square. Adding the margin of error gives the greatest plausible mean for the site: $37+5=42$ fragments per square. Since the site has 640 squares, the greatest plausible total is $42\\times640=26{,}880$ fragments. (Using 37 without the margin of error would give only the point estimate, 23,680.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A consulting firm surveyed a random sample of customers of Chain P and, separately, a random sample of customers of Chain Q, two hardware chains in the same state. Of the Chain P customers surveyed, 58% said they had used the chain's mobile app in the past month, with a margin of error of 4 percentage points. Of the Chain Q customers surveyed, 47% said the same, with a margin of error of 5 percentage points. Which of the following conclusions is best supported by the surveys?",
+   "choices": {
+    "A": "The percent of all Chain P customers who used the app is exactly 11 percentage points greater than that of Chain Q.",
+    "B": "Because the two surveys have different margins of error, their results cannot be compared with each other at all.",
+    "C": "Between 42% and 62% of all hardware-store customers in the state used a store's mobile app in the past month.",
+    "D": "A greater percent of all Chain P customers than of all Chain Q customers used the chain's app in the past month."
+   },
+   "answer": "D",
+   "explanation": "The plausible values are $58\\pm4$, or 54% to 62%, for Chain P and $47\\pm5$, or 42% to 52%, for Chain Q. Every plausible value for Chain P is above every plausible value for Chain Q, because the intervals do not overlap. Since each survey randomly sampled its own chain's customers, the data support the conclusion that a greater percent of all Chain P customers used the app.",
+   "rationales": {
+    "A": "The 11-point gap is between the two sample percents; the true difference could plausibly be anywhere from 2 to 20 points.",
+    "B": "Results with different margins of error can still be compared by checking whether their ranges of plausible values overlap.",
+    "C": "This stitches the two intervals together and over-generalizes to every hardware store in the state, though only two chains' customers were sampled."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A research facility keeps a colony of 3,000 laboratory mice. A geneticist randomly selected 200 mice from the colony and found that 15% of them carry a particular coat-color allele. The margin of error for this estimate is 5 percentage points. Which of the following statements is best supported?",
+   "choices": {
+    "A": "Between 300 and 600 of the mice in the colony plausibly carry the allele.",
+    "B": "Between 20 and 40 of the mice in the colony plausibly carry the allele.",
+    "C": "Exactly 450 of the mice in the colony carry the coat-color allele.",
+    "D": "Between 10% and 20% of all laboratory mice in the country carry the allele."
+   },
+   "answer": "A",
+   "explanation": "The plausible values for the percent of colony mice with the allele are $15\\%\\pm5\\%$, or 10% to 20%. Applying these to the whole colony of 3,000 mice gives $0.10\\times3{,}000=300$ and $0.20\\times3{,}000=600$, so between 300 and 600 colony mice plausibly carry the allele.",
+   "rationales": {
+    "B": "These counts come from applying 10% and 20% to the 200 sampled mice instead of to the 3,000 mice in the colony.",
+    "C": "The count 450 is 15% of 3,000, a point estimate only; the margin of error shows the true count is not known exactly.",
+    "D": "The sample came from one facility's colony, so the result cannot be generalized to all laboratory mice in the country."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0126",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A hydrologist measured the depth to groundwater at a random sample of 50 of the 800 monitoring wells in a river basin. The mean depth for the sample was 14.2 meters, and the margin of error for estimating the mean depth of all 800 wells was 1.1 meters. Which of the following statements is best supported?",
+   "choices": {
+    "A": "Most of the 800 wells in the basin have a depth to groundwater between 13.1 and 15.3 meters.",
+    "B": "The mean depth to groundwater for all 800 wells in the basin is plausibly between 13.1 and 15.3 meters.",
+    "C": "Another random sample of 50 wells from the basin would have a mean depth between 13.1 and 15.3 meters.",
+    "D": "The mean depth to groundwater for all wells in the state is plausibly between 13.1 and 15.3 meters."
+   },
+   "answer": "B",
+   "explanation": "Adding and subtracting the margin of error from the sample mean gives $14.2-1.1=13.1$ and $14.2+1.1=15.3$ meters. Because the 50 wells were chosen at random from the basin's 800 wells, this range gives plausible values for the mean depth of all 800 wells, the population that was sampled. It says nothing definite about individual wells or other samples.",
+   "rationales": {
+    "A": "The interval estimates a mean, not individual wells; many single wells could be much shallower or deeper than this narrow range.",
+    "C": "The interval describes where the population mean plausibly lies, not a guarantee about where any future sample mean must fall.",
+    "D": "Only wells in one river basin were sampled, so the interval cannot be applied to every well in the state."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A retail chain surveyed a random sample of customers at its stores in its eastern region and, separately, a random sample of customers at its stores in its western region. In the eastern sample, 62% of customers said they had used self-checkout on their most recent visit, with a margin of error of 4 percentage points. In the western sample, 45% said so, with a margin of error of 3 percentage points. Based on these results, what is the greatest plausible difference, in percentage points, between the percent of all eastern-region customers and the percent of all western-region customers who used self-checkout on their most recent visit?",
+   "answer": "24",
+   "explanation": "The plausible values are $62\\pm4$, or 58% to 66%, for the eastern region and $45\\pm3$, or 42% to 48%, for the western region. The difference is greatest when the eastern percent is as high as plausible and the western percent is as low as plausible: $66-42=24$ percentage points. (The difference of the sample percents, 17, is only the point estimate.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A retail chain surveyed a random sample of 1,600 of its shoppers about a new loyalty program. The margin of error for the percent of all shoppers who like the program was 2.5 percentage points. The chain then used only the 400 respondents who shop exclusively online to estimate the percent of all online-only shoppers who like the program. Assume the margin of error is inversely proportional to the square root of the number of respondents used. Which of the following is closest to the margin of error, in percentage points, for the online-only estimate?",
+   "choices": {
+    "A": "1.25",
+    "B": "2.5",
+    "C": "5",
+    "D": "10"
+   },
+   "answer": "C",
+   "explanation": "The online-only estimate uses $\\frac{400}{1{,}600}=\\frac{1}{4}$ as many respondents. Since the margin of error is inversely proportional to $\\sqrt{n}$, it is multiplied by $\\sqrt{4}=2$. So the new margin of error is about $2\\times2.5=5$ percentage points. Estimates for subgroups of a sample are less precise than the estimate for the whole sample.",
+   "rationales": {
+    "A": "A smaller group of respondents gives a larger margin of error, not a smaller one; halving the margin is the wrong direction.",
+    "B": "The margin of error depends on how many respondents are used, so using one-fourth as many cannot leave it unchanged.",
+    "D": "This multiplies the margin by 4, treating it as inversely proportional to the number of respondents instead of its square root."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0129",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A furniture retailer claims that 90% of its online orders are delivered on time. Four independent auditors each examined a different random sample of the retailer's online orders and reported the sample percent of orders delivered on time, along with a margin of error. Which auditor's results provide convincing evidence that the percent of all the retailer's online orders delivered on time is less than 90%?",
+   "choices": {
+    "A": "Sample percent 85%, margin of error 6 percentage points",
+    "B": "Sample percent 88%, margin of error 3 percentage points",
+    "C": "Sample percent 87%, margin of error 2 percentage points",
+    "D": "Sample percent 91%, margin of error 4 percentage points"
+   },
+   "answer": "C",
+   "explanation": "A result is convincing evidence against the claim only if 90% lies outside the range of plausible values. For 87% with a margin of 2, the range is $87-2=85$ to $87+2=89$, which lies entirely below 90%. The other ranges are 79% to 91%, 85% to 91%, and 87% to 95%; each contains 90%, so each is consistent with the claim.",
+   "rationales": {
+    "A": "This has the lowest sample percent, but its plausible range, 79% to 91%, still includes 90%, so the claim remains plausible.",
+    "B": "The plausible range here is 85% to 91%, which includes 90%, so the data are consistent with the claim.",
+    "D": "The plausible range, 87% to 95%, includes 90% and values above it, so these results give no evidence against the claim."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0130",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Of all the customers of a grocery chain, 60% shop at its urban stores and 40% shop at its suburban stores. From a random sample of urban-store customers, the chain estimated that 30% of its urban-store customers have used its delivery service. From a separate random sample of suburban-store customers, it estimated that 45% of its suburban-store customers have used the service. Based on these estimates, what percent of all the chain's customers have used the delivery service? (Disregard the percent sign when entering your answer.)",
+   "answer": "36",
+   "explanation": "Each group's estimate must be weighted by that group's share of all customers. Urban customers contribute $0.60\\times30=18$ percentage points and suburban customers contribute $0.40\\times45=18$ percentage points, so the overall estimate is $18+18=36\\%$. Simply averaging 30% and 45% would give 37.5%, which wrongly treats the two groups as equal in size.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0131",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "An archaeological site has three distinct soil layers. A team randomly selected 40 of the 500 excavation units in the upper layer and found charcoal in 30% of the selected units, with a margin of error of 12 percentage points. The team now wants to estimate the percent of excavation units in all three layers of the site that contain charcoal. Which change to the study would best allow this?",
+   "choices": {
+    "A": "Randomly select 200 units from the upper layer instead of 40, reducing the margin of error.",
+    "B": "In each layer, excavate the units that are closest to the site's main trench.",
+    "C": "Keep the same 40 units but report the 12-point margin of error for every layer.",
+    "D": "Randomly select excavation units from a list of all the units in all three layers."
+   },
+   "answer": "D",
+   "explanation": "Results from a random sample can be generalized only to the population the sample was drawn from. The current sample represents only the upper layer. To estimate the percent for all three layers, the team must give every unit in all three layers a chance of selection, which means randomly selecting from a list of all those units.",
+   "rationales": {
+    "A": "A larger sample shrinks the margin of error but still represents only the upper layer, not all three layers.",
+    "B": "Choosing the units nearest the main trench is a convenience sample, which could be biased toward certain activity areas.",
+    "C": "The margin of error describes the upper layer only; attaching it to other layers does not make the sample represent them."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A home-goods chain emailed a satisfaction survey to all 60,000 customers in its rewards program. Of the 2,400 customers who chose to respond, 70% said they were satisfied with their most recent purchase. An analyst calculated a margin of error of about 2 percentage points for this result, using the formula for a random sample of 2,400 people. Which of the following is the most appropriate conclusion?",
+   "choices": {
+    "A": "The 70% figure may not reflect all rewards customers, since those who chose to respond may differ from those who did not.",
+    "B": "Because 2,400 responses is a large sample, between 68% and 72% of all rewards customers are plausibly satisfied.",
+    "C": "Since every rewards customer had a chance to respond, between 68% and 72% of all rewards customers are plausibly satisfied.",
+    "D": "Exactly 42,000 of the 60,000 customers in the rewards program are satisfied with their most recent purchase."
+   },
+   "answer": "A",
+   "explanation": "The respondents were not randomly selected; they chose to answer. Customers with strong opinions are often more likely to respond, so the sample may not represent all 60,000 rewards customers. The margin of error only describes random sampling variation, so the 68% to 72% range is not trustworthy here. The best conclusion is that the 70% figure may not reflect all rewards customers.",
+   "rationales": {
+    "B": "A large number of responses does not fix voluntary-response bias, and the margin of error assumes a random sample.",
+    "C": "Being invited is not the same as being randomly selected; the customers decided for themselves whether to respond, so the sample is self-selected.",
+    "D": "This applies 70% to all 60,000 customers as if it were exact, ignoring both the margin of error and the self-selected sample."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Hydrologists measured turbidity, in nephelometric turbidity units (NTU), in random samples of water taken over one season from River X and from River Y. The mean turbidity of the River X samples was 12.4 NTU, with a margin of error of 1.5 NTU. The mean turbidity of the River Y samples was 14.6 NTU, with a margin of error of 0.9 NTU. Which of the following conclusions is best supported?",
+   "choices": {
+    "A": "Since the 2.2 NTU gap between sample means exceeds each margin of error, River Y's mean turbidity over the season was greater.",
+    "B": "The data do not provide convincing evidence that River Y's mean turbidity over the season was greater than River X's.",
+    "C": "A mean turbidity of 13.8 NTU over the season is plausible for River X but is not plausible for River Y.",
+    "D": "On most days during the season, the water in River Y was more turbid than the water in River X."
+   },
+   "answer": "B",
+   "explanation": "The plausible values for the mean are $12.4\\pm1.5$, or 10.9 to 13.9 NTU, for River X and $14.6\\pm0.9$, or 13.7 to 15.5 NTU, for River Y. These intervals overlap from 13.7 to 13.9 NTU, so the two rivers could plausibly have the same mean turbidity. Therefore the data do not convincingly show that River Y's mean was greater.",
+   "rationales": {
+    "A": "Comparing the gap to each margin separately is not enough; the intervals 10.9 to 13.9 and 13.7 to 15.5 overlap.",
+    "C": "The value 13.8 lies inside both plausible ranges, 10.9 to 13.9 NTU and 13.7 to 15.5 NTU, so it is plausible for both rivers.",
+    "D": "The intervals estimate seasonal means, not daily comparisons, so they cannot show which river was murkier on most days."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0134",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Using a random sample of 36 wells in a region, a hydrologist reported that the plausible values for the mean water depth of all wells in the region range from 4.2 to 5.0 meters. This range was found by adding the margin of error to and subtracting it from the sample mean. Suppose a second random sample of 144 wells from the same region has the same sample mean. If the margin of error is inversely proportional to the square root of the sample size, what is the lower endpoint, in meters, of the new range of plausible values?",
+   "answer": "4.4",
+   "explanation": "The sample mean is the midpoint, $\\frac{4.2+5.0}{2}=4.6$ meters, and the margin of error is half the width, $\\frac{5.0-4.2}{2}=0.4$ meter. The new sample is $\\frac{144}{36}=4$ times as large, so the margin of error is divided by $\\sqrt{4}=2$, giving 0.2 meter. The new lower endpoint is $4.6-0.2=4.4$ meters.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0135",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A chain of 25 bookstores wants to estimate the percent of all its customers who would join a paid membership program. Which of the following methods is most likely to produce an unbiased estimate with the smallest margin of error?",
+   "choices": {
+    "A": "Randomly select 1,500 customers from a list of customers of the chain's largest store.",
+    "B": "Post the survey on the chain's website and use all 4,000 responses received.",
+    "C": "Randomly select 300 customers from a list of all customers of the 25 stores.",
+    "D": "Randomly select 1,500 customers from a list of all customers of the 25 stores."
+   },
+   "answer": "D",
+   "explanation": "An unbiased estimate requires a random sample from the whole population of interest, here all customers of the 25 stores. Among unbiased methods, the larger random sample gives the smaller margin of error. Randomly selecting 1,500 customers from the full list meets both goals, while the other methods are biased or use fewer people.",
+   "rationales": {
+    "A": "Customers of one store may differ from the chain's customers as a whole, so this sample does not represent all 25 stores.",
+    "B": "A voluntary online survey lets customers choose to respond, so even 4,000 responses may be biased.",
+    "C": "This sample is unbiased, but with only 300 customers its margin of error would be about $\\sqrt{5}$ times as large as with 1,500."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A zebrafish facility houses 4,800 fish. A geneticist screened a random sample of 160 of the fish and found that 40 of them carry a fluorescent marker. The margin of error for the percent of all fish in the facility that carry the marker is 6 percentage points. The facility will need a new tank system if more than 1,000 of its fish carry the marker. Which of the following statements is best supported?",
+   "choices": {
+    "A": "It is plausible that more than 1,000 of the fish carry the marker, but it is also plausible that fewer than 1,000 do.",
+    "B": "More than 1,000 of the fish carry the marker, because 25% of the 4,800 fish in the facility is 1,200.",
+    "C": "Fewer than 1,000 of the fish carry the marker, because only 40 of the screened fish carry it.",
+    "D": "Between 34 and 46 of the 4,800 fish in the facility plausibly carry the fluorescent marker."
+   },
+   "answer": "A",
+   "explanation": "The sample percent is $\\frac{40}{160}=25\\%$, so plausible values for the facility are $25\\pm6$, or 19% to 31%. In counts, that is $0.19\\times4{,}800=912$ to $0.31\\times4{,}800=1{,}488$ fish. This range includes numbers both below and above 1,000, so either outcome is plausible.",
+   "rationales": {
+    "B": "The count 1,200 is only the point estimate; once the margin of error is applied, counts as low as 912 are also plausible.",
+    "C": "The 40 carriers are in the sample of 160, not the facility; the sample count must be scaled up to all 4,800 fish.",
+    "D": "This applies the margin of error to the sample count, 40, as if it were a number of fish, instead of to the percent."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0137",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "An archaeological site is divided into two zones. Zone 1 has 300 excavation units and Zone 2 has 900 excavation units. A team randomly selected 30 units from Zone 1 and found animal bone in 12 of them. The team also randomly selected 45 units from Zone 2 and found animal bone in 9 of them. Based on these samples, what is the best estimate of the total number of excavation units at the site that contain animal bone?",
+   "answer": "300",
+   "explanation": "Estimate each zone separately. In Zone 1, $\\frac{12}{30}=40\\%$ of sampled units had bone, so about $0.40\\times300=120$ units do. In Zone 2, $\\frac{9}{45}=20\\%$ had bone, so about $0.20\\times900=180$ units do. The total estimate is $120+180=300$ units. Pooling the samples ($\\frac{21}{75}\\times1{,}200=336$) is wrong because Zone 1 was sampled at a higher rate than Zone 2.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0138",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A plant genetics lab tested a random sample of 250 of the 5,000 seeds in a batch, and 30 of the tested seeds failed to germinate. The margin of error for the percent of all seeds in the batch that germinate is 4 percentage points. What is the greatest plausible percent of the 5,000 seeds in the batch that germinate? (Disregard the percent sign when entering your answer.)",
+   "answer": "92",
+   "explanation": "Of the 250 tested seeds, $250-30=220$ germinated, which is $\\frac{220}{250}=88\\%$. The plausible values for the percent of the whole batch that germinate are $88\\pm4$, or 84% to 92%. The greatest plausible percent is 92. (Adding 4 to the failure rate of 12% would answer a different question.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0139",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A clothing retailer randomly selected 400 of the 18,000 sales transactions from last week and found that the mean purchase amount of the selected transactions was $\\$42.50$. The margin of error for the mean purchase amount of all 18,000 transactions is $\\$3.10$. Which of the following is the range of plausible values for the total amount of all 18,000 transactions?",
+   "choices": {
+    "A": "$\\$15{,}760$ to $\\$18{,}240$",
+    "B": "$\\$709{,}200$ to $\\$820{,}800$",
+    "C": "$\\$741{,}285$ to $\\$788{,}715$",
+    "D": "$\\$764{,}996.90$ to $\\$765{,}003.10$"
+   },
+   "answer": "B",
+   "explanation": "Plausible values for the mean are $42.50-3.10=39.40$ to $42.50+3.10=45.60$ dollars per transaction. Multiplying by the 18,000 transactions gives $39.40\\times18{,}000=709{,}200$ and $45.60\\times18{,}000=820{,}800$. So the total is plausibly between $\\$709{,}200$ and $\\$820{,}800$.",
+   "rationales": {
+    "A": "These totals multiply the plausible means by the 400 sampled transactions instead of by all 18,000 transactions.",
+    "C": "This treats the $\\$3.10$ margin of error as 3.1 percent of the total instead of as dollars per transaction.",
+    "D": "This adds and subtracts $\\$3.10$ from the total without multiplying the margin of error by 18,000 transactions."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Geneticists estimated the percent of cells showing a certain trait in two different yeast strains, using a separate random sample of cells from each strain. For Strain X, the sample percent was 42%, with a margin of error of 5 percentage points. For Strain Y, the sample percent was 51%, with a margin of error of 6 percentage points. Which of the following statements is true?",
+   "choices": {
+    "A": "A true percent of 50% is plausible for both strains.",
+    "B": "The data provide convincing evidence that the true percent for Strain Y is greater than for Strain X.",
+    "C": "A true percent of 46% is plausible for both strains.",
+    "D": "The true percent for Strain Y is at least 9 percentage points greater than for Strain X."
+   },
+   "answer": "C",
+   "explanation": "The plausible values are $42\\pm5$, or 37% to 47%, for Strain X and $51\\pm6$, or 45% to 57%, for Strain Y. These ranges overlap from 45% to 47%. Since 46% lies in that overlap, it is a plausible true percent for both strains, while 50% is plausible only for Strain Y.",
+   "rationales": {
+    "A": "The value 50% is plausible for Strain Y but lies above the top of Strain X's range, which ends at 47%.",
+    "B": "The ranges 37% to 47% and 45% to 57% overlap, so the strains could plausibly have equal true percents.",
+    "D": "The 9-point gap is between sample percents only; the true difference could be zero or even slightly negative."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0141",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A grocery chain surveyed a random sample of its customers in each of two years. In the first year, 48% of the surveyed customers said they bring reusable bags, with a margin of error of 3 percentage points. In the second year, 41% said so, with a margin of error of 3 percentage points. Which of the following statements is best supported?",
+   "choices": {
+    "A": "The percent of all customers who bring reusable bags fell by exactly 7 percentage points from the first year to the second.",
+    "B": "The percent of all customers who bring reusable bags fell by at least 7 percentage points from the first year to the second.",
+    "C": "No drop is shown, because the combined margins of error, 6 percentage points, account for the 7-point difference.",
+    "D": "The percent of all customers who bring reusable bags fell, and the drop could plausibly be as small as 1 percentage point."
+   },
+   "answer": "D",
+   "explanation": "The plausible values are $48\\pm3$, or 45% to 51%, in the first year and $41\\pm3$, or 38% to 44%, in the second. The ranges do not overlap, so the data support a drop. The smallest plausible drop is $45-44=1$ point and the largest is $51-38=13$ points, so the drop could be as small as 1 percentage point.",
+   "rationales": {
+    "A": "The 7-point difference is between sample percents; the true change is plausibly anywhere from 1 to 13 points.",
+    "B": "A drop of 7 points is only the point estimate; drops smaller than 7, as small as 1 point, are also plausible.",
+    "C": "Six points is less than the 7-point difference, and the ranges 45% to 51% and 38% to 44% do not overlap at all."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0142",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A water utility randomly selected 200 of the households among its customers in City Z that have installed low-flow fixtures. The mean water use of the selected households was 162 gallons per day, with a margin of error of 9 gallons per day. Which conclusion is best supported?",
+   "choices": {
+    "A": "The mean daily water use of all utility customer households in City Z with low-flow fixtures is plausibly between 153 and 171 gallons.",
+    "B": "The mean daily water use of all households in City Z, with or without low-flow fixtures, is plausibly between 153 and 171 gallons.",
+    "C": "Installing low-flow fixtures causes a household in City Z to use about 162 gallons of water per day.",
+    "D": "Most utility customer households in City Z with low-flow fixtures use between 153 and 171 gallons of water per day."
+   },
+   "answer": "A",
+   "explanation": "The plausible values for the mean are $162-9=153$ to $162+9=171$ gallons per day. The sample was randomly selected from utility customer households in City Z with low-flow fixtures, so the interval applies to the mean of exactly that population, not to all households, not to individuals, and not to causes.",
+   "rationales": {
+    "B": "Only households with low-flow fixtures were sampled, so the result cannot be generalized to every household in the city.",
+    "C": "No households without fixtures were studied and there was no random assignment, so no cause-and-effect claim is supported.",
+    "D": "The interval estimates the mean of the group; individual households can use far more or less than the mean."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0143",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Two researchers each selected a random sample of receipts from the 50,000 receipts issued by a grocery chain last month to estimate the percent of receipts that included fresh produce. The first researcher used 250 receipts and the second used 1,000 receipts. Assuming both used the same method and their sample percents were about the same, which of the following is most likely true?",
+   "choices": {
+    "A": "The second researcher's margin of error is about one-fourth of the first researcher's margin of error.",
+    "B": "The second researcher's margin of error is about half of the first researcher's margin of error.",
+    "C": "The second researcher's sample percent is certain to be closer to the true percent than the first's.",
+    "D": "The second researcher's range of plausible values must contain the first researcher's sample percent."
+   },
+   "answer": "B",
+   "explanation": "The margin of error for a sample percent is roughly inversely proportional to the square root of the sample size. The second sample is $\\frac{1{,}000}{250}=4$ times as large, so its margin of error is about $\\frac{1}{\\sqrt{4}}=\\frac{1}{2}$ of the first. Nothing about random samples guarantees which estimate is closer to the truth.",
+   "rationales": {
+    "A": "Four times the sample size divides the margin of error by $\\sqrt{4}=2$, not by 4; the relationship is not linear.",
+    "C": "A larger sample is more likely to be close, but by chance a smaller sample can land closer to the true percent.",
+    "D": "Two random samples can disagree by chance, so the larger sample's interval need not contain the other sample percent."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0144",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Two teams estimated the mean number of stone tools per excavation unit at a large site. Team 1 randomly selected 25 units and reported a mean of 6.2 tools per unit, with a margin of error of 1.8 tools. Team 2 excavated 100 units chosen by volunteers, who picked units where artifacts were visible on the surface, and reported a mean of 9.5 tools per unit, with a margin of error of 0.9 tool. Which statement is best supported?",
+   "choices": {
+    "A": "Team 2's estimate is more trustworthy, since it used four times as many units and has the smaller margin of error.",
+    "B": "The mean number of stone tools per unit for the whole site is plausibly between 8.6 and 10.4 tools.",
+    "C": "Team 1's estimate is more trustworthy for the whole site, since Team 2's units likely overrepresent tool-rich areas.",
+    "D": "Both estimates are equally trustworthy for the whole site, since each team reported a margin of error."
+   },
+   "answer": "C",
+   "explanation": "Team 1 used random selection, so its estimate, plausibly 4.4 to 8.0 tools per unit, is unbiased for the whole site. Team 2's units were chosen because artifacts were visible, which likely favors tool-rich units, so its higher mean is probably biased upward. Its smaller margin of error reflects only sample size, not freedom from bias.",
+   "rationales": {
+    "A": "Sample size and a small margin of error cannot fix a biased selection method; the volunteers favored units with visible artifacts.",
+    "B": "This interval comes from Team 2's biased sample, so it likely overstates the site-wide mean number of tools per unit.",
+    "D": "A margin of error measures random sampling variability only; it does not make a nonrandom sample trustworthy."
+   },
+   "source": "original"
+  }
+ ]
+}
