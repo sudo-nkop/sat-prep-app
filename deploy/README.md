@@ -16,7 +16,7 @@ a queue on the student's device and send themselves once the API answers again.
 
 | Item | Cost |
 |---|---|
-| Domain (a `.com` at Cloudflare Registrar, sold at cost) | about $10–11 a year |
+| Domain (a `.com` at Cloudflare Registrar, sold at cost) | about $10 to $11 a year |
 | GitHub Pages hosting and HTTPS | $0 |
 | Cloudflare DNS and Cloudflare Tunnel | $0 |
 | Tailscale (Personal plan) for SSH | $0 |
@@ -39,7 +39,7 @@ The Mac's electricity is the only other cost.
 
 ### 1. Buy the domain
 
-- [ ] Create a free Cloudflare account and buy the domain under **Domain Registration > Register Domains**. Cloudflare sells at cost (a `.com` is roughly $10–11/yr) and its DNS is then already set up for the tunnel.
+- [ ] Create a free Cloudflare account and buy the domain under **Domain Registration > Register Domains**. Cloudflare sells at cost (a `.com` is roughly $10 to $11 a year) and its DNS is then already set up for the tunnel.
 - [ ] (A domain bought elsewhere also works: add it to Cloudflare as a site on the Free plan and change the nameservers at your registrar.)
 
 ### 2. Front end on GitHub Pages with your domain

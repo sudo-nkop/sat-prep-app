@@ -1,113 +1,86 @@
-# SAT Practice — cross-platform app
+# Daybreak
 
-A self-contained SAT prep app. Same code runs:
-- **In a laptop browser** — full PWA, no installs needed.
-- **On Android** — install as a PWA (instant, no APK build), OR build a real `.apk` with the bundled script.
+SAT prep, one day at a time. Daybreak is a Digital SAT practice app that runs in any browser, installs on a phone as a PWA, and works offline once it has loaded. Every question has its own explanation for each wrong answer.
 
-## Folder layout
+What it does:
+
+- Practice sets by section, skill and difficulty, with explanations
+- Timed sections and full adaptive practice tests with an estimated score range
+- A weak-topic report and short drills on those skills
+- A countdown plan that sets a daily load up to your test date
+- Optional accounts that save progress and merge it across devices
+- An in-app "Report a problem" sheet that works offline and sends later
+
+SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.
+
+## Layout
 
 ```
-sat-prep-app/
-├── www/                   # the entire app (HTML/CSS/JS + questions)
-│   ├── index.html
-│   ├── app.js
-│   ├── styles.css
-│   ├── manifest.json
-│   ├── sw.js              # service worker (offline support)
-│   ├── vendor/katex/      # KaTeX (math typesetting, vendored for offline)
-│   ├── icons/             # 192 + 512 px PNG icons
-│   └── data/
-│       ├── questions.json # ← add more questions here (LaTeX in $...$)
-│       └── README.md      # schema + how to add
-├── capacitor-scaffold/    # Capacitor config used by the APK build
-├── study-materials/       # standalone markdown cheatsheets + practice sets
-├── build-apk.sh           # builds android/app/build/outputs/.../app-debug.apk
-├── run-laptop.sh          # starts a local server + opens the browser
-└── README.md
+www/            the app, served as-is (no build step)
+  index.html    every screen
+  app.js        core logic; www/js/*.js holds one module per feature
+  styles.css    theme tokens; www/css/*.css per feature
+  config.js     apiBase, app name, version
+  landing.html  public landing page that links into the app
+  data/         questions.json (generated) and skills.json
+content/        question sources and CONTENT_SPEC.md
+scripts/        build_bank.py and check_questions.py
+server/         optional Python API (accounts, sync, reports), stdlib only
+deploy/         running the API on a Mac behind a Cloudflare Tunnel
+docs/           V2_ARCHITECTURE.md
 ```
 
-`study-materials/` is a separate set of plain markdown notes (cheatsheets,
-practice problems, answer keys) you can read independently of the app.
-The app's question bank lives in `www/data/questions.json`.
+## Run it locally
 
-## Run on the laptop (zero setup)
+Static app only, no accounts:
 
 ```bash
 bash run-laptop.sh
 ```
 
-This starts `python3 -m http.server` on port 8765 and opens the app in your default browser.
-
-You can also just double-click `www/index.html` — but the service worker / install prompt only work over `http://` (not `file://`), so the script is recommended.
-
-## Install on Android (the easy way — no APK build)
-
-1. Run `bash run-laptop.sh` on your laptop, or host the `www/` folder on any web server / GitHub Pages / Netlify / Vercel.
-2. On your Android phone, open the URL in **Chrome**.
-3. Chrome will offer to install the app. Tap **Install**, or open the menu → **Install app**.
-4. The app appears on your home screen, runs full-screen, and works offline once installed.
-
-This is the recommended route — same UX as a native app, no APK signing, no Android SDK required.
-
-## Build a real `.apk` (for sideloading or sharing)
-
-This needs Node 18+, Java 17+, and the Android SDK installed locally. On Fedora/Nobara:
+App plus the API, so accounts, sync and reports work:
 
 ```bash
-sudo dnf install nodejs npm java-17-openjdk
-# Then install Android Studio once: https://developer.android.com/studio
-# After install, run Android Studio → SDK Manager → install Android SDK Platform-Tools, Android API 34, Build-Tools.
-# Set in ~/.bashrc:
-export ANDROID_HOME=$HOME/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+python3 server/app.py           # http://127.0.0.1:8765
 ```
 
-Then:
+Leave `apiBase` empty in `www/config.js` when the app and the API share an origin, as they do here. Run the server tests with `python3 -m unittest discover -s server`. The server needs Python 3.8 or newer and nothing from pip. See `server/README.md` for settings and `server/API.md` for the full HTTP contract.
+
+## Deploy cheaply
+
+The setup in `deploy/README.md` costs about the price of a domain, roughly $10 to $11 a year for a `.com`:
+
+- GitHub Pages serves `www/` from `main` on your domain, free.
+- The API runs on a Mac you already own, started by launchd.
+- A free Cloudflare Tunnel publishes it at `api.<your domain>`, so you open no ports.
+- Tailscale is used for SSH when you deploy (`deploy/deploy-mac.sh`).
+
+If the Mac is off, the app still works. People can practice, and their progress and reports wait on the device until the API is back.
+
+## Questions
+
+Edit questions in `content/`, never in `www/data/questions.json`, then run:
+
+```bash
+python3 scripts/build_bank.py && python3 scripts/check_questions.py
+```
+
+The format and quality bar are in `content/CONTENT_SPEC.md`. In an explanation, cite a choice as `[[A]]` to `[[D]]`; choices are shuffled at runtime. After changing `app.js`, `styles.css` or `questions.json`, bump `CACHE` in `www/sw.js` so installed copies update.
+
+People can also load their own questions from Settings, under "Advanced: import your own questions". Those stay on their device.
+
+## Android
+
+The PWA is the easy route: open the site in Chrome on the phone and tap **Install**.
+
+To build an APK instead you need Node 18+, Java 17+ and the Android SDK (`ANDROID_HOME` set). Then:
 
 ```bash
 bash build-apk.sh
 ```
 
-The script:
-1. Initializes a Capacitor workspace under `.cap-project/` (first run only).
-2. Syncs `www/` into the Android project.
-3. Runs `./gradlew assembleDebug`.
-4. Copies the result to `sat-practice-debug.apk` in this folder.
+It sets up a Capacitor project in `.cap-project/`, copies `www/` in, runs `./gradlew assembleDebug` and leaves `sat-practice-debug.apk` here. [PWABuilder](https://www.pwabuilder.com/) can also package the hosted site into a signed APK without a local SDK.
 
-Transfer that APK to your phone (USB, Google Drive, etc.), enable "Install unknown apps" for your file manager, and tap the file.
+## Privacy
 
-### Hosted alternative (no SDK)
-If you don't want to install Android Studio, host the `www/` folder somewhere public (GitHub Pages works) and use [PWABuilder](https://www.pwabuilder.com/) — paste your URL, click "Package for Stores → Android", download a signed APK. No local setup needed.
-
-## Adding more practice problems
-
-Open `www/data/questions.json` and append to the `questions` array. Schema in `www/data/README.md`.
-
-The app reloads from the JSON on every launch — no rebuild needed for the laptop version. For the APK, run `bash build-apk.sh` again to bake the new questions into the package (or have the app fetch a remote URL — see below).
-
-### Pulling from a remote question repo
-
-To make the app fetch from a remote URL (e.g. a GitHub raw file) instead of the bundled JSON:
-
-1. Open `www/app.js`.
-2. Find `await fetch('data/questions.json'…)` (in `loadQuestions()`).
-3. Replace the URL with your remote raw URL, e.g. `https://raw.githubusercontent.com/<you>/<repo>/main/questions.json`.
-4. Reload — the app will pull questions live.
-
-The service worker caches the response so the app still works offline after the first load.
-
-## Notes
-
-- **Practice reminders** use the browser's Notification API. Open Settings → Enable browser notifications. On Android (after PWA install) these appear as system notifications.
-- **Streak counter** updates whenever you submit a practice answer for the day.
-- **All data is local** — nothing is sent anywhere. Reset under Settings → Reset all data.
-
-## What's tested
-
-- Two sections (Math, Reading & Writing).
-- Three timed test modes: full R&W (32 min), full Math (35 min), Mixed mini-test (20 min).
-- Practice mode: filter by section, topic, difficulty, count.
-- Cheatsheets: math formulas, grammar, reading, test day.
-- History of past sessions.
-
-The starter `questions.json` ships with ~50 SAT-style questions covering algebra, advanced math, problem solving, geometry/trig, grammar, reading comprehension, transitions, and rhetorical synthesis. Drop more in to grow the bank.
+Without an account, everything stays in the browser's `localStorage`. With one, the server stores the email, a PBKDF2 password hash and a copy of the app's progress data. Settings has a Reset button, and the Account screen can delete the account and everything stored with it.

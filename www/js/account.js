@@ -104,6 +104,10 @@
         return arr.length > 20000 ? arr.slice(arr.length - 20000) : arr;
       },
     },
+    'sat-app:full-tests': {
+      id: t => String(t.id), group: t => String(t.id),
+      finish: arr => arr.sort((a, b) => whenMs(b.when) - whenMs(a.when)).slice(0, 10),
+    },
     'sat-app:seen': { id: String, group: String },
     'sat-app:mastered': { id: String, group: String },
     'sat-app:deleted': { id: String, group: String },
@@ -147,8 +151,13 @@
       } else if (MAX_KEYS.has(k)) {
         if (lHas || rHas) keys[k] = JSON.stringify(Math.max(Number(parse(lk[k], 0)) || 0, Number(parse(rk[k], 0)) || 0));
       } else {
-        // last write wins; a tie goes to the account copy
-        const useLocal = lt > rt || (lt === rt && !rHas);
+        // last write wins; a tie goes to the account copy. Exception: skipping the
+        // plan onboarding on a new device must not wipe a plan made on another one.
+        let useLocal = lt > rt || (lt === rt && !rHas);
+        if (k === 'sat-app:plan' && lHas && rHas) {
+          const lSkip = !!(parse(lk[k], {}) || {}).skipped, rSkip = !!(parse(rk[k], {}) || {}).skipped;
+          if (lSkip !== rSkip) useLocal = rSkip;
+        }
         if (useLocal ? lHas : rHas) keys[k] = useLocal ? lk[k] : rk[k];
       }
     }
