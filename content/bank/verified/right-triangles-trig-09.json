@@ -1,0 +1,490 @@
+{
+ "questions": [
+  {
+   "id": "b-right-triangles-trig-0241",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In right triangle $PQR$, angle $R$ is the right angle. The bisector of angle $QPR$ meets $\\overline{QR}$ at point $S$, where $RS=3$ and $SQ=5$. What is the value of $\\tan(\\angle QPR)$?",
+   "answer": "4/3",
+   "accept": [
+    "1.333"
+   ],
+   "explanation": "By the angle bisector theorem, $\\frac{PR}{PQ}=\\frac{RS}{SQ}=\\frac{3}{5}$, so write $PR=3k$ and $PQ=5k$. The leg $QR=3+5=8$, and the Pythagorean theorem gives $(3k)^2+8^2=(5k)^2$, so $16k^2=64$ and $k=2$. Then $PR=6$, $PQ=10$, and $\\tan(\\angle QPR)=\\frac{QR}{PR}=\\frac{8}{6}=\\frac{4}{3}$. (Doubling $\\tan(\\angle RPS)=\\frac{3}{6}$ would give $1$, which is not the tangent of the full angle.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0242",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "For an acute angle $x$, $\\frac{\\cos x}{1-\\sin x}=3$. What is the value of $\\sin x$?",
+   "answer": "4/5",
+   "accept": [
+    ".8",
+    "0.8"
+   ],
+   "explanation": "Cross-multiplying gives $\\cos x=3(1-\\sin x)$. Square both sides and use $\\cos^2x=1-\\sin^2x=(1-\\sin x)(1+\\sin x)$: $(1-\\sin x)(1+\\sin x)=9(1-\\sin x)^2$. Because $x$ is acute, $\\sin x\\ne1$, so dividing by $1-\\sin x$ gives $1+\\sin x=9-9\\sin x$. Then $10\\sin x=8$ and $\\sin x=\\frac{4}{5}$. Check: $\\cos x=\\frac{3}{5}$ and $\\frac{3/5}{1-4/5}=3$.",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0243",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "The side lengths of a right triangle, from shortest to longest, are $a$, $ar$, and $ar^2$, where $a>0$ and $r>1$. What is the sine of the triangle's smallest angle?",
+   "choices": {
+    "A": "$\\sqrt{\\frac{\\sqrt{5}-1}{2}}$",
+    "B": "$\\frac{\\sqrt{5}-1}{4}$",
+    "C": "$\\frac{3-\\sqrt{5}}{2}$",
+    "D": "$\\frac{\\sqrt{5}-1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "The hypotenuse is $ar^2$, so $a^2+(ar)^2=(ar^2)^2$. Dividing by $a^2$ gives $r^4-r^2-1=0$, a quadratic in $r^2$, so $r^2=\\frac{1+\\sqrt5}{2}$ (the positive root). The smallest angle is opposite the side $a$, so its sine is $\\frac{a}{ar^2}=\\frac{1}{r^2}=\\frac{2}{1+\\sqrt5}=\\frac{2(\\sqrt5-1)}{5-1}=\\frac{\\sqrt5-1}{2}$.",
+   "rationales": {
+    "A": "This is $\\frac{ar}{ar^2}=\\frac{1}{r}$, the cosine of the smallest angle (adjacent side over hypotenuse), not its sine.",
+    "B": "This rationalizes $\\frac{2}{1+\\sqrt5}$ but drops the factor of $2$ in the numerator, leaving half the correct value.",
+    "C": "This squares the ratio a second time, computing $\\frac{1}{r^4}$ instead of $\\frac{a}{ar^2}=\\frac{1}{r^2}$ for the side opposite the smallest angle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In a right triangle, the altitude drawn to the hypotenuse is one-fourth as long as the hypotenuse. What is the tangent of the triangle's smaller acute angle?",
+   "choices": {
+    "A": "$2-\\sqrt{3}$",
+    "B": "$2+\\sqrt{3}$",
+    "C": "$\\frac{1}{4}$",
+    "D": "$\\frac{\\sqrt{3}}{3}$"
+   },
+   "answer": "A",
+   "explanation": "Let the legs be $a<b$ and the hypotenuse $c$. Computing the area two ways gives $\\frac{1}{2}ab=\\frac{1}{2}c\\cdot\\frac{c}{4}$, so $ab=\\frac{c^2}{4}=\\frac{a^2+b^2}{4}$. Divide by $b^2$ and let $t=\\frac{a}{b}$, the tangent of the smaller angle: $t=\\frac{t^2+1}{4}$, so $t^2-4t+1=0$ and $t=2\\pm\\sqrt3$. The smaller acute angle is less than $45^\\circ$, so its tangent is less than $1$: $t=2-\\sqrt3$.",
+   "rationales": {
+    "B": "This is the other root of the quadratic, the tangent of the larger acute angle; the smaller angle's tangent must be less than $1$.",
+    "C": "This takes the given ratio of altitude to hypotenuse as the tangent, but $\\frac{1}{4}$ equals the product $\\sin\\theta\\cos\\theta$, not $\\tan\\theta$.",
+    "D": "This assumes a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, whose altitude to the hypotenuse is $\\frac{\\sqrt3}{4}$ of the hypotenuse, not $\\frac{1}{4}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0245",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In right triangle $JKL$, angle $L$ is the right angle, $JL=6$, and $KL=8$. Point $M$ lies on $\\overline{KL}$ so that the measure of angle $MJK$ equals the measure of angle $JKL$. What is the value of $\\tan(\\angle JML)$?",
+   "answer": "24/7",
+   "accept": [
+    "3.428",
+    "3.429"
+   ],
+   "explanation": "Equal angles at $J$ and $K$ make triangle $JMK$ isosceles with $MJ=MK$. Let $MK=x$, so $ML=8-x$ and, in right triangle $JLM$, $MJ^2=6^2+(8-x)^2$. Setting $MJ=x$: $36+64-16x+x^2=x^2$, so $x=\\frac{100}{16}=\\frac{25}{4}$ and $ML=8-\\frac{25}{4}=\\frac{7}{4}$. Then $\\tan(\\angle JML)=\\frac{JL}{ML}=\\frac{6}{7/4}=\\frac{24}{7}$. (Angle $JML$ is an exterior angle of triangle $JMK$, so it is twice angle $K$, but its tangent is not twice $\\tan K=\\frac{3}{4}$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0246",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A right triangle has legs of lengths $7$ and $24$. Point $I$ is the center of the circle inscribed in the triangle, and point $P$ is the vertex of the triangle's smallest angle. What is the tangent of the angle between segment $\\overline{PI}$ and the hypotenuse?",
+   "choices": {
+    "A": "$\\frac{1}{7}$",
+    "B": "$\\frac{7}{48}$",
+    "C": "$\\frac{1}{8}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "A",
+   "explanation": "The hypotenuse is $\\sqrt{7^2+24^2}=25$. In a right triangle the inradius is $r=\\frac{7+24-25}{2}=3$, because the tangent segments from the right-angle vertex form a square of side $r$. The smallest angle is opposite the leg of length $7$, so $P$ is where the leg of length $24$ meets the hypotenuse, and the tangent segments from $P$ have length $24-3=21$. The radius to the point of tangency on the hypotenuse is perpendicular to it, so the required tangent is $\\frac{r}{21}=\\frac{3}{21}=\\frac{1}{7}$.",
+   "rationales": {
+    "B": "This halves the tangent of the smallest angle, $\\frac{7}{24}$; $\\overline{PI}$ bisects that angle, but halving an angle does not halve its tangent.",
+    "C": "This divides the radius by the whole leg, $\\frac{3}{24}$; the point of tangency on the hypotenuse is $21$ units from $P$, not $24$.",
+    "D": "This uses the tangent segment from the other acute vertex, $7-3=4$, which gives the half-angle at the larger acute angle, not at $P$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A point inside an equilateral triangle is at distances $1$, $2$, and $3$ from the three sides of the triangle. What is the area of the triangle?",
+   "choices": {
+    "A": "$9\\sqrt{3}$",
+    "B": "$12\\sqrt{3}$",
+    "C": "$36\\sqrt{3}$",
+    "D": "$3\\sqrt{3}$"
+   },
+   "answer": "B",
+   "explanation": "Connect the point to the three vertices. This splits the triangle into three triangles whose bases are the sides (each of length $s$) and whose heights are $1$, $2$, and $3$, so the total area is $\\frac{1}{2}s(1+2+3)=3s$. An equilateral triangle of side $s$ has height $s\\sin60^\\circ=\\frac{\\sqrt3}{2}s$ and area $\\frac{\\sqrt3}{4}s^2$. So $\\frac{\\sqrt3}{4}s^2=3s$, giving $s=\\frac{12}{\\sqrt3}=4\\sqrt3$, and the area is $3s=12\\sqrt3$.",
+   "rationales": {
+    "A": "This takes the sum of the distances, $6$, as the side length; that sum equals the triangle's height, not its side.",
+    "C": "This takes the side to be $12$, twice the height of $6$; in an equilateral triangle the height is $\\frac{\\sqrt3}{2}$ times the side, not half of it.",
+    "D": "This takes the height to be $\\sqrt3$ times the side, so the side is $\\frac{6}{\\sqrt3}$; the height is $\\frac{\\sqrt3}{2}$ times the side."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0248",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AC=6$, and $BC=3$. The bisector of angle $ACB$ meets $\\overline{AB}$ at point $D$. What is the length of $\\overline{CD}$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$\\frac{3\\sqrt{5}}{2}$",
+    "C": "$\\frac{6\\sqrt{5}}{5}$",
+    "D": "$2\\sqrt{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let $d$ be the distance from $D$ to each leg (every point on an angle bisector is equidistant from the angle's sides). Triangles $ACD$ and $BCD$ together make triangle $ABC$, so $\\frac{1}{2}(6)d+\\frac{1}{2}(3)d=\\frac{1}{2}(6)(3)$; then $\\frac{9}{2}d=9$ and $d=2$. The perpendiculars from $D$ to the two legs form a square of side $2$ with $\\overline{CD}$ as its diagonal, since the bisector makes $45^\\circ$ with each leg. So $CD=2\\sqrt2$.",
+   "rationales": {
+    "A": "This is the distance from $D$ to each leg; $\\overline{CD}$ is the diagonal of a square with side $2$, so it is $\\sqrt2$ times as long.",
+    "B": "This is the median from $C$, half the hypotenuse $3\\sqrt5$; the bisector meets $\\overline{AB}$ closer to $B$, not at the midpoint.",
+    "C": "This is the altitude from $C$, $\\frac{6\\cdot3}{3\\sqrt5}$; the altitude is perpendicular to $\\overline{AB}$, but the angle bisector is not."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0249",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle. The median from $A$ to the midpoint of $\\overline{BC}$ has length $\\sqrt{73}$, and the median from $B$ to the midpoint of $\\overline{AC}$ has length $2\\sqrt{13}$. What is the length of $\\overline{AB}$?",
+   "answer": "10",
+   "explanation": "Let $AC=b$ and $BC=a$. The median from $A$ ends at the midpoint of $\\overline{BC}$, so it is the hypotenuse of a right triangle with legs $b$ and $\\frac{a}{2}$: $b^2+\\frac{a^2}{4}=73$. Likewise, $a^2+\\frac{b^2}{4}=52$. Adding the equations gives $\\frac{5}{4}(a^2+b^2)=125$, so $a^2+b^2=100$ and $AB=\\sqrt{100}=10$. (Solving fully gives $a=6$ and $b=8$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "Triangle $PQR$ has $PQ=PR=2$, and the measure of angle $QPR$ is $30^\\circ$. What is the length of $\\overline{QR}$?",
+   "choices": {
+    "A": "$\\sqrt{6}+\\sqrt{2}$",
+    "B": "$\\sqrt{6}-\\sqrt{2}$",
+    "C": "$2-\\sqrt{3}$",
+    "D": "$3-\\sqrt{3}$"
+   },
+   "answer": "B",
+   "explanation": "Drop the perpendicular from $Q$ to $\\overline{PR}$, meeting it at $H$. In right triangle $PHQ$, with hypotenuse $2$ and a $30^\\circ$ angle at $P$, $QH=1$ and $PH=\\sqrt3$. Since $PR=2$, $HR=2-\\sqrt3$. Then $QR^2=QH^2+HR^2=1+(7-4\\sqrt3)=8-4\\sqrt3$. Because $(\\sqrt6-\\sqrt2)^2=8-2\\sqrt{12}=8-4\\sqrt3$ and $\\sqrt6-\\sqrt2>0$, $QR=\\sqrt6-\\sqrt2$.",
+   "rationales": {
+    "A": "This uses $HR=2+\\sqrt3$, adding $PH$ to $PR$ instead of subtracting; the foot $H$ of the altitude lies between $P$ and $R$.",
+    "C": "This is $HR$, the leg of right triangle $QHR$ along $\\overline{PR}$; $\\overline{QR}$ is that triangle's hypotenuse.",
+    "D": "This adds the legs $QH=1$ and $HR=2-\\sqrt3$ instead of combining them with the Pythagorean theorem."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0251",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle. The median from $C$ to the midpoint of $\\overline{AB}$ is perpendicular to the median from $A$ to the midpoint of $\\overline{BC}$. What is the value of $\\tan(\\angle BAC)$?",
+   "choices": {
+    "A": "$\\frac{\\sqrt{2}}{2}$",
+    "B": "$\\sqrt{2}$",
+    "C": "$2$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "Place $C=(0,0)$, $A=(b,0)$, and $B=(0,a)$. The median from $C$ goes to $\\left(\\frac{b}{2},\\frac{a}{2}\\right)$, so its direction is $\\left(\\frac{b}{2},\\frac{a}{2}\\right)$. The median from $A$ goes to the midpoint $\\left(0,\\frac{a}{2}\\right)$ of $\\overline{BC}$, so its direction is $\\left(-b,\\frac{a}{2}\\right)$. Perpendicular directions have slopes whose product is $-1$: $\\frac{a}{b}\\cdot\\frac{a/2}{-b}=-1$, so $a^2=2b^2$ and $\\frac{a}{b}=\\sqrt2$. Since $\\tan(\\angle BAC)=\\frac{BC}{AC}=\\frac{a}{b}$, the answer is $\\sqrt2$.",
+   "rationales": {
+    "A": "This is $\\frac{AC}{BC}$, the tangent of angle $ABC$; the leg opposite angle $BAC$ is $\\overline{BC}$, the longer leg here.",
+    "C": "This is $\\frac{BC^2}{AC^2}$; the condition gives the ratio of the squared legs, so the tangent is its square root.",
+    "D": "This makes the median from $C$ perpendicular to side $\\overline{AB}$ itself (an isosceles right triangle), not to the median from $A$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0252",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the origin and makes an angle $\\theta$ with the positive $x$-axis, where $0^\\circ<\\theta<90^\\circ$ and $\\tan\\theta=\\frac{1}{2}$. Point $P(5,0)$ is reflected across line $\\ell$ to point $P'$. What is the $y$-coordinate of $P'$?",
+   "answer": "4",
+   "explanation": "The reflection's midpoint is the foot $F$ of the perpendicular from $P$ to $\\ell$. Since $\\cos\\theta=\\frac{2}{\\sqrt5}$, $OF=5\\cos\\theta=2\\sqrt5$, and $F$ lies on $\\ell$ in the direction $\\left(\\frac{2}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, so $F=(4,2)$. Then $P'=2F-P=(8-5,4-0)=(3,4)$. The $y$-coordinate is $4$. (Check: $OP'=5=OP$, and ray $OP'$ makes angle $2\\theta$ with the $x$-axis.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0253",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A surveyor stands at point $Q$ on level ground and measures the angle of elevation to the top of a vertical tower. The surveyor then walks $30$ meters straight toward the tower, to point $P$, where the angle of elevation is exactly twice the angle measured at $Q$. Point $P$ is $18$ meters from the base of the tower. What is the height of the tower, in meters?",
+   "answer": "24",
+   "explanation": "Let $T$ be the top of the tower and $\\alpha$ the angle at $Q$. The angle of elevation at $P$, $2\\alpha$, is an exterior angle of triangle $QPT$, so it equals $\\alpha+\\angle QTP$; thus $\\angle QTP=\\alpha=\\angle TQP$. Triangle $QPT$ is isosceles with $PT=PQ=30$. Now $\\overline{PT}$ is the hypotenuse of the right triangle with horizontal leg $18$, so the height is $\\sqrt{30^2-18^2}=\\sqrt{576}=24$. (Check: $\\tan2\\alpha=\\frac{24}{18}$ and $\\tan\\alpha=\\frac{24}{48}$.)",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0254",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AC=8$, and $BC=6$. A square is built on hypotenuse $\\overline{AB}$, on the side of $\\overline{AB}$ opposite $C$. What is the distance from $C$ to the center of the square?",
+   "choices": {
+    "A": "$5$",
+    "B": "$10$",
+    "C": "$7\\sqrt{2}$",
+    "D": "$\\sqrt{2}$"
+   },
+   "answer": "C",
+   "explanation": "Place $C=(0,0)$, $A=(8,0)$, $B=(0,6)$. The midpoint of $\\overline{AB}$ is $(4,3)$. The square's center lies on the perpendicular to $\\overline{AB}$ through that midpoint, half a side ($5$) away, on the side away from $C$. A unit vector perpendicular to $\\overline{AB}$ pointing away from $C$ is $\\left(\\frac{3}{5},\\frac{4}{5}\\right)$, so the center is $(4,3)+5\\left(\\frac{3}{5},\\frac{4}{5}\\right)=(7,7)$. Its distance from $C$ is $\\sqrt{7^2+7^2}=7\\sqrt2$.",
+   "rationales": {
+    "A": "This is the distance from $C$ to the midpoint of $\\overline{AB}$; the square's center is $5$ units farther out, perpendicular to $\\overline{AB}$.",
+    "B": "This adds the distance $5$ from $C$ to the midpoint of $\\overline{AB}$ and the half-side $5$, as if $C$, the midpoint, and the center were collinear.",
+    "D": "This puts the square's center on the same side of $\\overline{AB}$ as $C$, at $(1,-1)$; the square is built on the opposite side."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0255",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "Points $P$ and $Q$ lie on the unit circle centered at the origin. Ray $OP$ makes an angle of $\\theta$ radians with the positive $x$-axis, where $0<\\theta<\\frac{\\pi}{2}$, and ray $OQ$ makes an angle of $\\theta+\\frac{\\pi}{2}$ radians, both measured counterclockwise. The sum of the $x$-coordinates of $P$ and $Q$ is $\\frac{1}{5}$. What is the $y$-coordinate of $Q$?",
+   "choices": {
+    "A": "$\\frac{4}{5}$",
+    "B": "$-\\frac{3}{5}$",
+    "C": "$\\frac{12}{25}$",
+    "D": "$\\frac{3}{5}$"
+   },
+   "answer": "A",
+   "explanation": "$P=(\\cos\\theta,\\sin\\theta)$. Rotating $P$ by $\\frac{\\pi}{2}$ counterclockwise gives $Q=(-\\sin\\theta,\\cos\\theta)$. So $\\cos\\theta-\\sin\\theta=\\frac{1}{5}$. Squaring, $1-2\\sin\\theta\\cos\\theta=\\frac{1}{25}$, so $\\sin\\theta\\cos\\theta=\\frac{12}{25}$. Then $\\cos\\theta$ and $-\\sin\\theta$ have sum $\\frac{1}{5}$ and product $-\\frac{12}{25}$, so they are the roots of $t^2-\\frac{1}{5}t-\\frac{12}{25}=0$, namely $\\frac{4}{5}$ and $-\\frac{3}{5}$. Since $\\cos\\theta>0$ in Quadrant I, $\\cos\\theta=\\frac{4}{5}$, and the $y$-coordinate of $Q$ is $\\frac{4}{5}$.",
+   "rationales": {
+    "B": "This is the $x$-coordinate of $Q$, $-\\sin\\theta$, not its $y$-coordinate.",
+    "C": "This is $\\sin\\theta\\cos\\theta$, the product found after squaring $\\cos\\theta-\\sin\\theta=\\frac{1}{5}$; it is a step toward $\\cos\\theta$, not the coordinate itself.",
+    "D": "This is the $y$-coordinate of $P$, $\\sin\\theta$; rotating by $\\frac{\\pi}{2}$ moves $\\cos\\theta$, not $\\sin\\theta$, into the $y$-coordinate."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0256",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "For an acute angle $x$, $\\sin^4x-\\cos^4x=\\frac{7}{25}$. What is the value of $\\tan x$?",
+   "answer": "4/3",
+   "accept": [
+    "1.333"
+   ],
+   "explanation": "Factor the difference of squares: $\\sin^4x-\\cos^4x=(\\sin^2x-\\cos^2x)(\\sin^2x+\\cos^2x)=\\sin^2x-\\cos^2x$, since $\\sin^2x+\\cos^2x=1$. So $\\sin^2x-\\cos^2x=\\frac{7}{25}$ and $\\sin^2x+\\cos^2x=1$. Adding gives $2\\sin^2x=\\frac{32}{25}$, so $\\sin^2x=\\frac{16}{25}$ and $\\cos^2x=\\frac{9}{25}$. For acute $x$, $\\sin x=\\frac{4}{5}$, $\\cos x=\\frac{3}{5}$, and $\\tan x=\\frac{4}{3}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0257",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In regular hexagon $ABCDEF$, the distance from vertex $A$ to the line containing side $\\overline{CD}$ is $12$. What is the area of the hexagon?",
+   "choices": {
+    "A": "$216\\sqrt{3}$",
+    "B": "$54\\sqrt{3}$",
+    "C": "$36\\sqrt{3}$",
+    "D": "$72\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "Each interior angle of a regular hexagon is $120^\\circ$. Triangle $ABC$ is isosceles with a $120^\\circ$ angle at $B$, so angle $BCA=30^\\circ$ and angle $ACD=120^\\circ-30^\\circ=90^\\circ$. Thus $\\overline{AC}$ is perpendicular to line $CD$, and the given distance is $AC=12$. Dropping the altitude from $B$ in triangle $ABC$ gives $AC=2s\\cos30^\\circ=s\\sqrt3$, so $s=\\frac{12}{\\sqrt3}=4\\sqrt3$. The hexagon is six equilateral triangles of side $s$, so its area is $6\\cdot\\frac{\\sqrt3}{4}\\cdot48=72\\sqrt3$.",
+   "rationales": {
+    "A": "This takes the side length to be $12$; but $12$ is the length of the short diagonal $\\overline{AC}$, which is $\\sqrt3$ times the side.",
+    "B": "This treats $12$ as a long diagonal (twice the side), giving side $6$; the distance from $A$ to line $CD$ is the short diagonal.",
+    "C": "This is the area of equilateral triangle $ACE$, whose sides are short diagonals of length $12$, not the area of the whole hexagon."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A parallelogram has sides of lengths $6$ and $8$ and an area of $24\\sqrt{3}$. What is the length of the longer diagonal of the parallelogram?",
+   "choices": {
+    "A": "$2\\sqrt{13}$",
+    "B": "$2\\sqrt{37}$",
+    "C": "$10$",
+    "D": "$14$"
+   },
+   "answer": "B",
+   "explanation": "With base $8$, the height is $\\frac{24\\sqrt3}{8}=3\\sqrt3$, so the side of length $6$ makes an angle $\\theta$ with the base where $\\sin\\theta=\\frac{3\\sqrt3}{6}=\\frac{\\sqrt3}{2}$; the angles are $60^\\circ$ and $120^\\circ$. Place the base from $(0,0)$ to $(8,0)$ and the slanted side from $(0,0)$ to $(6\\cos60^\\circ,6\\sin60^\\circ)=(3,3\\sqrt3)$. The fourth vertex is $(11,3\\sqrt3)$, so the longer diagonal is $\\sqrt{11^2+(3\\sqrt3)^2}=\\sqrt{148}=2\\sqrt{37}$.",
+   "rationales": {
+    "A": "This is the shorter diagonal, from $(8,0)$ to $(3,3\\sqrt3)$, of length $\\sqrt{25+27}$; the question asks for the longer one.",
+    "C": "This treats the parallelogram as a rectangle with sides $6$ and $8$, but then its area would be $48$, not $24\\sqrt3$.",
+    "D": "This adds the two side lengths as if they lay along one line; a diagonal is the third side of a triangle, so it is shorter than $14$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0259",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "Rectangle $JKLM$ has $JK=10$ and $KL=4$. Point $N$ lies on side $\\overline{LM}$ so that angle $JNK$ is a right angle and $MN<NL$. What is the value of $\\tan(\\angle NJK)$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{5}{2}$"
+   },
+   "answer": "A",
+   "explanation": "Place $J=(0,0)$, $K=(10,0)$, $L=(10,4)$, $M=(0,4)$, and $N=(x,4)$, so $MN=x$. Angle $JNK$ is right when $JN^2+NK^2=JK^2$: $(x^2+16)+((10-x)^2+16)=100$, which simplifies to $x^2-10x+16=0$, so $x=2$ or $x=8$. Since $MN<NL$, $x=2$. Angle $NJK$ lies between $\\overline{JK}$, along the $x$-axis, and $\\overline{JN}$, which rises $4$ over a run of $2$, so $\\tan(\\angle NJK)=\\frac{4}{2}=2$.",
+   "rationales": {
+    "B": "This is $\\tan(\\angle NKJ)=\\frac{4}{8}$, the other acute angle of right triangle $JNK$; it also results from choosing $MN=8$, which breaks $MN<NL$.",
+    "C": "This is $\\frac{KL}{JK}=\\frac{4}{10}$, the tangent of the angle that diagonal $\\overline{JL}$ makes with $\\overline{JK}$, not angle $NJK$.",
+    "D": "This is the ratio $\\frac{JK}{KL}$ of the rectangle's sides; it never uses the right-angle condition that locates point $N$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0260",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "An isosceles triangle has a base of length $10$. The altitude drawn from one endpoint of the base to the opposite leg has length $8$. What is the length of each leg of the triangle?",
+   "choices": {
+    "A": "$\\frac{25}{4}$",
+    "B": "$\\sqrt{89}$",
+    "C": "$\\frac{25}{3}$",
+    "D": "$6$"
+   },
+   "answer": "C",
+   "explanation": "Let $\\theta$ be a base angle. The altitude from a base endpoint to the opposite leg forms a right triangle whose hypotenuse is the base, $10$, and whose angle at the other base endpoint is $\\theta$, so $\\sin\\theta=\\frac{8}{10}=\\frac{4}{5}$ and $\\cos\\theta=\\frac{3}{5}$. Now drop the altitude from the apex, which bisects the base; in that right triangle $\\cos\\theta=\\frac{5}{L}$, where $L$ is a leg. So $\\frac{5}{L}=\\frac{3}{5}$ and $L=\\frac{25}{3}$.",
+   "rationales": {
+    "A": "This uses $\\sin\\theta=\\frac{4}{5}$ in place of $\\cos\\theta$ in $\\frac{5}{L}$; the half-base is adjacent to the base angle, not opposite it.",
+    "B": "This treats $8$ as the altitude from the apex to the base, giving $\\sqrt{5^2+8^2}$; the given altitude is drawn to a leg.",
+    "D": "This is the third side of the right triangle with hypotenuse $10$ and leg $8$, which is only the part of a leg next to the base."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0261",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "A pyramid has a square base with sides of length $10$, and its top vertex is directly above the center of the base. Each triangular face makes a $60^\\circ$ angle with the base. What is the length of each lateral edge, from the top vertex to a corner of the base?",
+   "choices": {
+    "A": "$10\\sqrt{2}$",
+    "B": "$10$",
+    "C": "$5\\sqrt{5}$",
+    "D": "$5\\sqrt{3}$"
+   },
+   "answer": "C",
+   "explanation": "The angle between a face and the base is measured in the vertical plane through the center perpendicular to a base edge. There, the height $h$, the distance $5$ from the center to the midpoint of a base edge, and the face's slant height form a right triangle with a $60^\\circ$ angle at the base, so $h=5\\tan60^\\circ=5\\sqrt3$. The center is $\\frac{10\\sqrt2}{2}=5\\sqrt2$ from each corner, so the lateral edge is $\\sqrt{(5\\sqrt3)^2+(5\\sqrt2)^2}=\\sqrt{125}=5\\sqrt5$.",
+   "rationales": {
+    "A": "This applies the $60^\\circ$ angle to a lateral edge instead of a face, using the center-to-corner distance $5\\sqrt2$ to get height $5\\sqrt6$.",
+    "B": "This is the slant height of a face, $\\frac{5}{\\cos60^\\circ}$, measured to the midpoint of a base edge rather than to a corner.",
+    "D": "This is the pyramid's height, $5\\tan60^\\circ$; the lateral edge is the hypotenuse of a right triangle with the height as one leg."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0262",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In triangle $ABC$, $AB=13$ and $AC=15$. The altitude from $A$ to $\\overline{BC}$ has length $12$, and its foot lies between $B$ and $C$. What is the value of $\\sin(\\angle BAC)$?",
+   "choices": {
+    "A": "$\\frac{33}{65}$",
+    "B": "$\\frac{16}{65}$",
+    "C": "$\\frac{12}{13}$",
+    "D": "$\\frac{56}{65}$"
+   },
+   "answer": "D",
+   "explanation": "Let $H$ be the foot of the altitude. Then $BH=\\sqrt{13^2-12^2}=5$ and $HC=\\sqrt{15^2-12^2}=9$, so $BC=14$ and the area is $\\frac{1}{2}(14)(12)=84$. The height from $C$ to line $AB$ is $AC\\sin(\\angle BAC)$, so the area also equals $\\frac{1}{2}(13)(15)\\sin(\\angle BAC)$. Then $\\frac{195}{2}\\sin(\\angle BAC)=84$, so $\\sin(\\angle BAC)=\\frac{168}{195}=\\frac{56}{65}$.",
+   "rationales": {
+    "A": "This is the cosine of angle $BAC$ (for example, from $A=(0,12)$, $B=(-5,0)$, $C=(9,0)$), not its sine.",
+    "B": "This takes $BC=9-5=4$, which would hold only if the foot of the altitude were outside $\\overline{BC}$; here the pieces add to $14$.",
+    "C": "This is $\\sin B$ from right triangle $ABH$; angle $BAC$, at vertex $A$, is a different angle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0263",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AC=8$, and $BC=6$. Point $D$ lies on hypotenuse $\\overline{AB}$, with $D\\ne B$, so that $CD=CB$. What is the length of $\\overline{AD}$?",
+   "choices": {
+    "A": "$\\frac{36}{5}$",
+    "B": "$\\frac{32}{5}$",
+    "C": "$\\frac{14}{5}$",
+    "D": "$4$"
+   },
+   "answer": "C",
+   "explanation": "Triangle $BCD$ is isosceles with $CB=CD=6$, so the altitude from $C$ to $\\overline{AB}$ bisects its base $\\overline{BD}$. With $AB=10$, $\\cos B=\\frac{BC}{AB}=\\frac{6}{10}=\\frac{3}{5}$, so the distance from $B$ to the foot of that altitude is $6\\cos B=\\frac{18}{5}$, and $BD=2\\cdot\\frac{18}{5}=\\frac{36}{5}$. Then $AD=10-\\frac{36}{5}=\\frac{14}{5}$.",
+   "rationales": {
+    "A": "This is $BD$, the base of isosceles triangle $BCD$; the question asks for the rest of the hypotenuse, $\\overline{AD}$.",
+    "B": "This is the distance from $A$ to the foot of the altitude from $C$, the midpoint of $\\overline{BD}$, not to $D$ itself.",
+    "D": "This assumes $BD=BC=6$, measuring the equal sides from $B$; the given equal sides are $\\overline{CD}$ and $\\overline{CB}$, which meet at $C$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-right-triangles-trig-0264",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Point $D$ lies on $\\overline{BC}$ so that $\\overline{AD}$ bisects angle $BAC$ and $AD=BD$. If $CD=3$, what is the length of $\\overline{BC}$?",
+   "answer": "9",
+   "explanation": "Because $AD=BD$, triangle $ABD$ is isosceles, so $\\angle B=\\angle BAD$. Because $\\overline{AD}$ bisects angle $A$, $\\angle BAD=\\frac{A}{2}$. Then $A+\\angle B=A+\\frac{A}{2}=90^\\circ$, so $A=60^\\circ$ and $\\angle CAD=30^\\circ$. In right triangle $ACD$, $CD=AD\\sin30^\\circ$, so $AD=\\frac{3}{1/2}=6$. Then $BD=AD=6$ and $BC=CD+BD=3+6=9$.",
+   "source": "original"
+  }
+ ]
+}

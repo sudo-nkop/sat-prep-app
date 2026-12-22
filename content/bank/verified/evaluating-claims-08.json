@@ -1,0 +1,473 @@
+{
+ "questions": [
+  {
+   "id": "b-evaluating-claims-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "An ecologist estimated the number of wild orchids in a 2-hectare meadow (1 hectare = 10,000 square meters). She placed 120 square frames, each with an area of 0.25 square meter, at randomly chosen locations and counted the orchids inside each frame. The mean was 0.35 orchid per frame, with a margin of error of 0.10 orchid per frame. A conservation group claims that the meadow has at least 30,000 orchids. Based on the estimate, what is the least plausible number of orchids in the meadow?",
+   "answer": "20000",
+   "explanation": "The least plausible mean is $0.35 - 0.10 = 0.25$ orchid per frame. Each frame covers 0.25 square meter, so this is $\\frac{0.25}{0.25} = 1$ orchid per square meter. The meadow covers $2 \\times 10{,}000 = 20{,}000$ square meters, so the least plausible number is $1 \\times 20{,}000 = 20{,}000$ orchids (the greatest is $\\frac{0.45}{0.25} \\times 20{,}000 = 36{,}000$). The claim of at least 30,000 is plausible but not supported. Treating the counts as per square meter would give only 5,000."
+  },
+  {
+   "id": "b-evaluating-claims-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Researchers randomly assigned 180 runners with knee pain to three groups of 60: a new knee brace, a sham brace that looks and feels the same but gives no support, or no brace. Runners given a brace were not told which kind it was. After four weeks, mean self-reported pain scores had fallen by 40% in the new-brace group, 34% in the sham-brace group, and 10% in the no-brace group. The brace maker claims that the support provided by its brace reduces pain by 30 percentage points more than going without a brace does. Which statement best evaluates the claim?",
+   "choices": {
+    "A": "It is supported, because the groups were randomly assigned and pain fell by 30 percentage points more in the new-brace group than in the no-brace group.",
+    "B": "It is not supported, because the support itself is estimated to account for only about 6 of those 30 percentage points; most of the difference also appeared with the sham brace.",
+    "C": "It is not supported, because a sham brace gives no support, so it is not a fair comparison group for the new brace.",
+    "D": "It is not supported, because the runners were not randomly selected from all runners, so no cause-and-effect conclusion can be drawn."
+   },
+   "answer": "B",
+   "explanation": "The new brace and the sham brace differ only in the support, so their comparison isolates the effect of the support: $40\\% - 34\\% = 6$ percentage points. The 30-point difference between the new brace and no brace ($40\\% - 10\\%$) also includes the effect of wearing something that runners believe may help, which matters because pain was self-reported. The sham group shows that 24 of the 30 points appear without any support, so the claim attributes too much to the support.",
+   "rationales": {
+    "A": "The new-brace versus no-brace comparison mixes the support with the expectation of wearing a brace; the sham group shows most of the gap appears without support.",
+    "C": "The sham brace is the right comparison precisely because it matches the new brace in every way except the support being tested.",
+    "D": "Random assignment allows causal conclusions for the runners in the study; random selection affects only how widely the results can be generalized."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A survey of 225 randomly selected visitors to a national park produced the interval from 41% to 53% for the percent of all visitors who saw wildlife during their visit. The park wants a new survey whose interval, from its lowest to its highest value, is at most 8 percentage points wide. Assume that the margin of error is inversely proportional to the square root of the sample size and that the percent of visitors who saw wildlife is similar to the first survey's. What is the least number of visitors the new survey must include?",
+   "answer": "507",
+   "explanation": "The first interval, 41% to 53%, is 12 points wide, so its margin of error is $\\frac{12}{2} = 6$ points. An interval at most 8 points wide has a margin of at most 4 points. Shrinking the margin by a factor of $\\frac{6}{4} = 1.5$ requires multiplying the sample size by $1.5^2 = 2.25$: $225 \\times 2.25 = 506.25$. The sample size must be a whole number at least 506.25, so the least number is 507 visitors. Using 506 would give a margin slightly greater than 4 points."
+  },
+  {
+   "id": "b-evaluating-claims-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "In a baseball league of 300 players, the 20 players with the highest batting averages in April had a mean April average of .352, and their mean May average was .291. The 20 players with the lowest April averages had a mean April average of .171, and their mean May average was .233. The league's overall mean was .262 in both months. A hitting coach worked with the 20 lowest players throughout May and claims that the coaching raised their batting averages by 62 points. Which statement best evaluates the coach's claim?",
+   "choices": {
+    "A": "It is supported, because the lowest group's mean rose by 62 points while the league's overall mean did not change.",
+    "B": "It is not supported, because the 20 highest players, who had no extra coaching, moved about as far toward the league mean.",
+    "C": "It is supported, because the drop of the 20 highest players shows that without coaching, batting averages tend to fall from April to May.",
+    "D": "It is not supported, because a group of only 20 players is too small for any change in its mean batting average to be meaningful."
+   },
+   "answer": "B",
+   "explanation": "Players are put in the top or bottom group partly because of luck in one month, so their next month's averages tend to move back toward the league mean. The top group, which got no special coaching, fell $0.352 - 0.291 = 0.061$, or 61 points, while the bottom group rose $0.233 - 0.171 = 0.062$, or 62 points, by almost exactly the same amount. That symmetry is what regression to the mean predicts, so the data give no evidence that the coaching helped.",
+   "rationales": {
+    "A": "A steady league mean does not rule out regression to the mean; the top group fell by the same amount without any coaching.",
+    "C": "The top group fell toward the league mean and the bottom group rose toward it; averages do not tend to fall in general, since the league mean held at .262.",
+    "D": "Sample size is not the main issue; the symmetric moves of the top and bottom groups toward the mean explain the change directly."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "A state ranked all 1,500 of its elementary schools by the mean score of their fifth graders on a reading test. Of the 50 schools with the highest means, 38 had fewer than 40 fifth graders; of the 50 schools with the lowest means, 35 also had fewer than 40 fifth graders. About 30% of all the schools have fewer than 40 fifth graders. A legislator says, \"The top-50 list shows that small schools produce better readers.\" Which statement best evaluates the legislator's claim?",
+   "choices": {
+    "A": "It is supported, because 76% of the top 50 schools are small, compared with only 30% of all schools.",
+    "B": "It is not supported, because small schools are also overrepresented among the lowest 50 schools, which shows that small schools produce worse readers.",
+    "C": "It is not supported, because 50 schools is too small a sample of the 1,500 schools to support any conclusion.",
+    "D": "It is not supported, because small schools are overrepresented at both ends of the ranking, as expected when means of fewer students vary more."
+   },
+   "rationales": {
+    "A": "This looks only at the top of the ranking; small schools are just as overrepresented among the 50 lowest schools.",
+    "B": "This makes the same mistake in reverse: appearing at an extreme is expected for small schools whether their students read better, worse, or the same.",
+    "C": "The top 50 is not a sample meant to estimate anything; the real issue is that small schools' means vary more, placing them at both extremes."
+   },
+   "answer": "D",
+   "explanation": "Of the top 50 schools, $\\frac{38}{50} = 76\\%$ are small, but of the bottom 50, $\\frac{35}{50} = 70\\%$ are also small, while only 30% of all schools are small. A mean based on few students varies more from year to year and school to school than a mean based on many students, so small schools are more likely to land at either extreme by chance. Their overrepresentation at both ends is evidence of greater variability, not of better (or worse) reading instruction.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An engineer randomly assigned 90 concrete samples to three groups of 30. Group 1 used the standard mix with the standard curing method; group 2 used the standard mix with a new curing method; group 3 used the standard mix plus a new additive with the new curing method. The mean strengths were 32, 37, and 41 megapascals, respectively, and all differences were too large to be due to chance. A supplier claims that its additive increases mean strength by 9 megapascals. Which statement best evaluates the claim?",
+   "choices": {
+    "A": "With the new curing method, the additive added about 4 megapascals; its effect with standard curing is unknown.",
+    "B": "The claim is supported, because the samples with the additive had a mean strength 9 megapascals greater than group 1's.",
+    "C": "With either curing method, the additive raises mean strength by about 4 megapascals.",
+    "D": "No effect of the additive can be estimated, because no group used the additive with the standard curing method."
+   },
+   "answer": "A",
+   "explanation": "To isolate the additive, compare groups that differ only in the additive: groups 2 and 3 both used the new curing method, so the additive's effect with that method is $41 - 37 = 4$ megapascals. The 9-megapascal difference between groups 3 and 1 combines the additive with the curing method, whose effect without the additive was $37 - 32 = 5$. Because no group used the additive with standard curing, its effect under standard curing is unknown.",
+   "rationales": {
+    "B": "Groups 3 and 1 differ in both the additive and the curing method, so the 9 megapascals includes the curing method's 5-megapascal effect.",
+    "C": "The additive was tested only with the new curing method, and the effect could differ under standard curing, so this overgeneralizes.",
+    "D": "Groups 2 and 3 differ only in the additive, so its effect with the new curing method can be estimated as 4 megapascals."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "From a random sample of 400 bulbs, a factory estimated that the mean lifetime of all the bulbs it makes is 1,180 hours, with a margin of error of 20 hours. In the sample, individual lifetimes ranged from 820 to 1,530 hours, and about 30% of the bulbs lasted less than 1,100 hours. A store is considering two guarantees. Plan 1 refunds any single bulb that lasts less than 1,100 hours. Plan 2 refunds a case of 500 bulbs, randomly selected from the factory's production, if the mean lifetime of the bulbs in the case is less than 1,100 hours. Which statement is best supported?",
+   "choices": {
+    "A": "About 30% of cases would qualify for a refund under Plan 2, the same as the percent of single bulbs that would qualify under Plan 1.",
+    "B": "Neither plan would lead to many refunds, because 1,100 hours is below the interval of plausible values, from 1,160 to 1,200 hours.",
+    "C": "Plan 2 would lead to more refunds than Plan 1, because a case of 500 bulbs is more likely than a single bulb to contain a short-lived bulb.",
+    "D": "Many single bulbs would qualify under Plan 1, but cases would very rarely qualify under Plan 2, because means of 500 bulbs vary far less than single lifetimes."
+   },
+   "answer": "D",
+   "explanation": "Single lifetimes vary widely: about 30% of sampled bulbs lasted under 1,100 hours, so many bulbs would qualify under Plan 1. A case's mean lifetime averages 500 random bulbs, and averages of many values vary far less than individual values; they cluster near the population mean, which is plausibly 1,160 to 1,200 hours. A case mean as low as 1,100 hours would be extremely unusual, so Plan 2 would very rarely pay.",
+   "rationales": {
+    "A": "This treats a mean of 500 bulbs as if it varied as much as a single bulb; averages of many bulbs stay close to the population mean.",
+    "B": "The interval from 1,160 to 1,200 hours describes the mean of all bulbs, not individual bulbs; about 30% of single bulbs last under 1,100 hours.",
+    "C": "Plan 2 depends on the case's mean, not on whether any one bulb fails early, so short-lived bulbs are offset by long-lived ones."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A university surveyed some of its students about library use. Each undergraduate had a 1 in 60 chance of being selected, and each graduate student had a 1 in 10 chance of being selected. Of the 300 undergraduates selected, 90 said they use the library every week; of the 200 graduate students selected, 120 said they do. Based on the survey, what is the best estimate of the total number of the university's students who use the library every week?",
+   "answer": "6600",
+   "explanation": "Because each undergraduate had a 1 in 60 chance of selection, each selected undergraduate represents about 60 undergraduates, and each selected graduate student represents about 10 graduate students. So the estimate is $90 \\times 60 + 120 \\times 10 = 5{,}400 + 1{,}200 = 6{,}600$ students. Equivalently, there are about $300 \\times 60 = 18{,}000$ undergraduates (30% weekly users) and $200 \\times 10 = 2{,}000$ graduate students (60%). Pooling the sample as 42% of 20,000 students (8,400) ignores that graduate students were oversampled."
+  },
+  {
+   "id": "b-evaluating-claims-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A district randomly assigned students at two schools to a summer reading program or to no program. At school $H$, with 400 participating students, the program group's mean fall reading score was 6.1 points higher than the no-program group's, and the difference was statistically significant. At school $K$, with 60 participating students, the program group's mean was 5.6 points higher, and the difference was not statistically significant. A board member concludes that the program works at school $H$ but not at school $K$, so it should be continued only at school $H$. Which statement best evaluates the board member's conclusion?",
+   "choices": {
+    "A": "It is not supported, because the estimated effects at the two schools are nearly equal; the smaller study at school $K$ is simply less precise, and a nonsignificant result does not show there is no effect.",
+    "B": "It is supported, because only school $H$'s difference was statistically significant, which shows that the program had an effect there and none at school $K$.",
+    "C": "It is not supported, because the students were not randomly selected from all the district's students.",
+    "D": "It is supported, because school $H$'s estimated effect of 6.1 points is larger than school $K$'s estimated effect of 5.6 points."
+   },
+   "answer": "A",
+   "explanation": "The two schools' estimated effects, 6.1 and 5.6 points, are almost the same. School $K$'s study had only 60 students, so its estimate has much more chance variation, and a 5.6-point difference could not be distinguished from chance there. Failing to show an effect is not the same as showing there is no effect. The data give no evidence that the program works differently at the two schools, so the conclusion to keep it only at school $H$ is not supported.",
+   "rationales": {
+    "B": "\"Not statistically significant\" means the data could not rule out chance with only 60 students; it does not show the effect at school $K$ is zero.",
+    "C": "The conclusion concerns students at these two schools, who were randomly assigned; the flaw is reading the nonsignificant result as no effect.",
+    "D": "A difference of 0.5 point between two estimates, one of them from a small sample, is far too small to show the program works better at school $H$."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "Researchers recruited 200 adult volunteers and randomly assigned 100 of them to a 12-week high-intensity exercise program and the other 100 to a 12-week stretching program. Of the high-intensity group, 45 dropped out, most saying the workouts were too difficult; of the stretching group, 6 dropped out. Among the participants who completed the study, the high-intensity group showed a much greater mean improvement on a fitness test. Which is the most serious problem with concluding that, for these volunteers, assignment to the high-intensity program causes greater improvement than assignment to stretching?",
+   "choices": {
+    "A": "The participants were volunteers rather than a random sample of adults, so the results cannot be applied to all adults.",
+    "B": "The study had no control group that did no exercise at all, so the effects of the two programs cannot be compared.",
+    "C": "Each group started with only 100 people, which is too few for random assignment to produce groups that are similar.",
+    "D": "Those who finished the high-intensity program may have been fitter at the start than those who finished stretching, undoing the balance that random assignment created."
+   },
+   "rationales": {
+    "A": "This is a real limit on generalizing, but the conclusion in question is only about these volunteers, so it is not the problem with this claim.",
+    "B": "The stretching group serves as the comparison group; the conclusion compares the two programs, which does not require a no-exercise group.",
+    "C": "Groups of 100 are generally large enough for random assignment to balance them; the imbalance comes from who dropped out afterward."
+   },
+   "answer": "D",
+   "explanation": "Random assignment makes the two groups comparable only if they are compared as assigned. Here 45% of the high-intensity group dropped out, mostly because the workouts were too hard, compared with 6% of the stretching group. The remaining high-intensity participants are probably the ones who were already fitter or more motivated, so the comparison of completers may reflect who stayed rather than the effect of the program. This attrition bias undermines the causal conclusion even for the volunteers.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A city's transit agency runs 1,800 bus trips each weekday. To learn why people ride, the agency randomly selected 60 of one week's weekday trips and surveyed every rider on each selected trip. Of the 2,400 responses, 62% came from riders who said they were traveling to work or school on that trip. Which statement about the 62% is most appropriate?",
+   "choices": {
+    "A": "It estimates the percent of the individual rides taken on that week's weekday buses that were rides to work or school.",
+    "B": "It estimates the percent of the people who rode a weekday bus that week who were traveling to work or school.",
+    "C": "It describes only the 60 selected trips and gives no information about the agency's other trips that week.",
+    "D": "It estimates the percent of all people who ride the agency's buses on any day of the week who travel to work or school."
+   },
+   "answer": "A",
+   "explanation": "The random selection was of trips, and everyone on a selected trip was surveyed, so every weekday ride that week had the same chance of being included. That makes the responses a random sample of rides, not of people: a person who rides 10 times a week is about 10 times as likely to be surveyed as a person who rides once, and could even be surveyed twice. So the 62% estimates the percent of that week's weekday rides that were trips to work or school. It is not an estimate for people, for weekends, or for other weeks.",
+   "rationales": {
+    "B": "This treats the sample as a sample of people, but frequent riders were much more likely to be on a selected trip, so people are not equally represented.",
+    "C": "This is too narrow: the 60 trips were randomly selected from that week's weekday trips, so the result can be generalized to those trips' rides.",
+    "D": "This is too broad: weekend trips were not sampled, and the sample counts rides rather than people, so frequent riders are overrepresented."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A wildlife region has 5,000 deer, 3,200 of which live in its forest zone. Researchers randomly selected 160 deer in the forest zone and tested them for a parasite. Based on the sample, they estimated that 25% of the forest-zone deer carry the parasite, with a margin of error of 5 percentage points. No deer outside the forest zone were tested.\n\nI. At least 600 deer in the region carry the parasite.\nII. Fewer than 1,600 deer in the region carry the parasite.\n\nWhich of these claims is supported by the study?",
+   "choices": {
+    "A": "I only",
+    "B": "II only",
+    "C": "I and II",
+    "D": "Neither I nor II"
+   },
+   "answer": "A",
+   "explanation": "Plausible values for the forest zone are 20% to 30% of 3,200 deer, or 640 to 960 deer. Claim I: the other 1,800 deer contribute at least 0, so the region has at least about 640 carriers, which supports \"at least 600.\" Claim II: the 1,800 deer outside the forest zone were not tested, so anywhere from 0 to 1,800 of them could carry the parasite, and the total could be as large as $960 + 1{,}800 = 2{,}760$. The study does not support claim II.",
+   "rationales": {
+    "B": "This reverses the logic: the untested deer cannot lower the count below the forest zone's 640, but they can raise it, so only the upper-limit claim is blocked.",
+    "C": "Applying the forest-zone interval to all 5,000 deer gives 1,000 to 1,500, which seems to support claim II, but the 1,800 untested deer could raise the total above 1,600.",
+    "D": "Because untested deer can only add carriers, the forest-zone lower limit of 640 still supports claim I even though part of the region was not sampled."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An archaeological site is divided into 600 excavation squares of equal size: 400 in the plaza zone, 100 in the terrace zone, and 100 in the riverbank zone, which is flooded and cannot be excavated. An archaeologist randomly selected 20 squares in the plaza zone and 20 squares in the terrace zone and excavated them. Pottery fragments were found in 8 of the plaza squares and 14 of the terrace squares. Which statement is best supported by these results?",
+   "choices": {
+    "A": "About 55% of the 600 squares at the site contain pottery fragments.",
+    "B": "About 46% of the 500 squares in the plaza and terrace zones contain pottery fragments.",
+    "C": "About 55% of the 500 squares in the plaza and terrace zones contain pottery fragments.",
+    "D": "About 46% of the 600 squares at the site contain pottery fragments."
+   },
+   "answer": "B",
+   "explanation": "Each zone was sampled separately, so each sample estimates its own zone: $\\frac{8}{20} = 40\\%$ of the 400 plaza squares is 160 squares, and $\\frac{14}{20} = 70\\%$ of the 100 terrace squares is 70 squares. Together that is $\\frac{160 + 70}{500} = \\frac{230}{500} = 46\\%$ of the 500 squares in those two zones. Pooling the 40 squares ($\\frac{22}{40} = 55\\%$) gives the small terrace zone as much weight as the plaza zone, and the riverbank zone was never sampled, so no estimate applies to all 600 squares.",
+   "rationales": {
+    "A": "This pools the two samples as if they were one, overweighting the small terrace zone, and it also extends the result to the unsampled riverbank zone.",
+    "C": "The scope is right, but 55% pools the samples equally even though the plaza zone has four times as many squares as the terrace zone.",
+    "D": "The weighting is right, but the riverbank zone was not sampled at all, so the estimate cannot be applied to all 600 squares."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A city held a lottery among 1,000 student applicants: 500 were randomly chosen to be offered free tutoring vouchers, and the other 500 were not. Of the 500 students offered vouchers, 300 used them. On a later test, the mean score of all 500 offered students was 512 and the mean of the 500 students not offered was 506. Among offered students, those who used the vouchers had a mean of 520, and those who did not use them had a mean of 500. Which claim is best supported by these results?",
+   "choices": {
+    "A": "Being offered a voucher raised the mean score by about 6 points for students like these applicants.",
+    "B": "No cause-and-effect conclusion is possible, because 40% of the students who were offered vouchers did not use them.",
+    "C": "Using tutoring raised scores by about 14 points, because students who used the vouchers scored 14 points higher than students who were not offered vouchers.",
+    "D": "Using tutoring raised scores by about 20 points, because students who used the vouchers scored 20 points higher than offered students who did not use them."
+   },
+   "answer": "A",
+   "explanation": "Only the offer was randomly assigned, so the valid comparison is offered versus not offered: $512 - 506 = 6$ points. (Check: $0.6(520) + 0.4(500) = 512$.) Students chose whether to use their vouchers, so users may differ from non-users in motivation or ability; comparisons involving only users (20 or 14 points) mix the tutoring's effect with those differences. The study supports a causal effect of being offered a voucher for applicants like these.",
+   "rationales": {
+    "B": "The offer was randomly assigned, so comparing all offered students with all students not offered still supports a causal conclusion about the offer.",
+    "C": "Users chose to use the vouchers, so comparing them with the randomly formed not-offered group is no longer a comparison between random groups.",
+    "D": "Students decided for themselves whether to use the vouchers, so users and offered non-users may differ in ways other than tutoring."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A fitness app randomly assigned 200,000 of its users to receive daily reminders to walk or to receive no reminders. After six months, the mean daily step count of both groups was about 6,000 steps, and the reminder group's mean was 35 steps higher. An analysis showed that a difference this large was very unlikely to occur by chance alone. A headline read, \"Reminders Lead to Big Jumps in Daily Activity.\" Which statement best evaluates the headline?",
+   "choices": {
+    "A": "The data suggest reminders caused a real increase for users like these, but an increase of less than 1% is not a big jump.",
+    "B": "The headline is supported, because a difference that is very unlikely to be due to chance must be large.",
+    "C": "The headline is not supported, because with such a large sample, a difference of 35 steps is most likely due to chance.",
+    "D": "The headline is not supported, because the users were not randomly selected from all adults, so no cause-and-effect conclusion is possible."
+   },
+   "rationales": {
+    "B": "With 200,000 users, even a tiny difference can be very unlikely to occur by chance; being unlikely by chance says nothing about size.",
+    "C": "The analysis showed the opposite: large samples make chance differences small, so a 35-step difference is very unlikely to be chance.",
+    "D": "Random assignment supports a causal conclusion for the app's users; random selection from all adults affects generalization, not causation."
+   },
+   "answer": "A",
+   "explanation": "Random assignment plus the chance analysis support the conclusion that reminders caused the reminder group's higher step count among the app's users. But the size of the effect is $\\frac{35}{6{,}000} \\approx 0.6\\%$ of a typical day's steps, which is tiny. A difference can be unlikely to be due to chance without being large, especially with a very large sample, so the word \"big\" in the headline is not supported.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A botanist randomly assigned 80 bean seedlings to four groups of 20. Each group received one combination of fertilizer (yes or no) and watering schedule (daily or weekly). After six weeks, the mean heights, in centimeters, were as follows.\n\n| Group | Daily watering | Weekly watering |\n| Fertilizer | 34 | 22 |\n| No fertilizer | 26 | 20 |\n\nAssume all differences shown are too large to be due to chance. A gardening website claims that, for plants like these, fertilizer increases mean height by 8 centimeters. Which statement best evaluates the claim?",
+   "choices": {
+    "A": "The claim is supported, because the fertilized plants with daily watering were 8 centimeters taller than the unfertilized plants with daily watering.",
+    "B": "The claim understates the effect, because the fertilized plants with daily watering were 14 centimeters taller than the unfertilized plants with weekly watering.",
+    "C": "The claim is only partly supported: fertilizer added about 8 centimeters with daily watering but only about 2 centimeters with weekly watering.",
+    "D": "The claim overstates the effect, because averaged over the two schedules fertilizer added 5 centimeters, and it adds 5 centimeters under either schedule."
+   },
+   "answer": "C",
+   "explanation": "To isolate fertilizer, compare groups that differ only in fertilizer. With daily watering, $34 - 26 = 8$ centimeters; with weekly watering, $22 - 20 = 2$ centimeters. The effect of fertilizer depends on the watering schedule, so a single 8-centimeter effect holds only for daily watering. The average of the two effects is 5 centimeters, but no single number describes fertilizer's effect under both schedules.",
+   "rationales": {
+    "A": "The 8-centimeter difference is correct for daily watering, but under weekly watering fertilizer added only 2 centimeters, so the general claim is not supported.",
+    "B": "Comparing fertilized daily plants with unfertilized weekly plants changes two factors at once, so the 14 centimeters mixes fertilizer and watering effects.",
+    "D": "The 5-centimeter average hides that the effect differs by schedule: 8 centimeters with daily watering and 2 with weekly watering."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A city has 18,000 households, 3,000 of which are in apartment buildings that have no composting service, so none of those households compost. A researcher randomly selected 250 of the other 15,000 households, and 55 of them said they compost. The margin of error for the percent of those 15,000 households that compost is 4 percentage points. A council member claims that at least 5,000 households in the city compost. Based on the survey and the margin of error, what is the greatest plausible number of households in the city that compost?",
+   "answer": "3900",
+   "explanation": "The sample percent is $\\frac{55}{250} = 22\\%$, so plausible values for the percent of the 15,000 sampled-from households that compost are $22\\% \\pm 4\\%$, from 18% to 26%. The greatest plausible number among those households is $0.26 \\times 15{,}000 = 3{,}900$, and the 3,000 apartment households add none. So at most about $3{,}900$ households compost, and the council member's claim is not supported. Applying 26% to all 18,000 households (4,680) wrongly includes the apartment households.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "For each of 40 counties, a researcher recorded the percent of adults who own a bicycle and the average blood pressure of adults in the county. Counties with a higher percent of bicycle owners tended to have a lower average blood pressure, and the association was strong. A report concludes, \"In these counties, an adult who owns a bicycle tends to have lower blood pressure than an adult who does not.\" Which statement best evaluates the report's conclusion?",
+   "choices": {
+    "A": "It is supported, because the association between bicycle ownership and blood pressure across the 40 counties is strong.",
+    "B": "It is not supported, because the data are observational, so they cannot show that owning a bicycle causes lower blood pressure.",
+    "C": "It is not supported, because county-level data do not show how bicycle owners and nonowners within the counties compare.",
+    "D": "It is supported only for counties in which more than half of adults own a bicycle."
+   },
+   "rationales": {
+    "A": "A strong association between county averages need not hold for individuals; the pattern could come from other differences between counties.",
+    "B": "The report's conclusion is a comparison, not a causal claim, so the lack of an experiment is not the flaw in this conclusion.",
+    "D": "Restricting to some counties does not fix the problem, since county-level data never compare individual owners with nonowners."
+   },
+   "answer": "C",
+   "explanation": "The data are recorded at the county level: one ownership percent and one average blood pressure per county. Such data can show that counties with more bicycle owners have lower average blood pressure, but not that owners themselves have lower blood pressure than their neighbors; for example, in high-ownership counties both owners and nonowners might have low blood pressure for some other reason. Drawing individual-level conclusions from group-level data is the ecological fallacy, which is a different issue from causation.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "Two driving schools each had 400 students take the road test last year. At school $A$, 270 of the 300 students with prior driving experience passed, and 50 of the 100 students with no experience passed. At school $B$, 95 of the 100 students with prior experience passed, and $x$ of the 300 students with no experience passed. A report states that school $B$ had a higher pass rate than school $A$ among experienced students and also among students with no experience, but a lower overall pass rate. If the report is accurate, what is the greatest possible value of $x$?",
+   "answer": "224",
+   "explanation": "Experienced students: school $B$'s rate is $\\frac{95}{100} = 95\\%$, higher than school $A$'s $\\frac{270}{300} = 90\\%$. Students with no experience: school $B$'s rate must beat $\\frac{50}{100} = 50\\%$, so $\\frac{x}{300} > 0.5$, or $x \\ge 151$. Overall, both schools tested 400 students, so school $B$'s rate is lower exactly when its number of passes is lower: $95 + x < 270 + 50 = 320$, so $x < 225$. The greatest whole number satisfying both conditions is $x = 224$. The reversal happens because most of school $B$'s students were inexperienced."
+  },
+  {
+   "id": "b-evaluating-claims-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A fisheries agency randomly selected 200 of the 5,000 adult trout at a hatchery and weighed each selected trout. Based on the sample, the agency reported a mean weight of 2.35 kilograms with a margin of error of 0.08 kilogram. Later, the agency found that its scale had added exactly 0.15 kilogram to every weight it recorded. Which statement gives the most appropriate interval of plausible values for the mean weight of all 5,000 trout?",
+   "choices": {
+    "A": "From 2.27 to 2.43 kilograms, because the margin of error already accounts for errors in measurement.",
+    "B": "From 2.12 to 2.28 kilograms, because every weight should be reduced by 0.15 kilogram and the margin of error is unchanged.",
+    "C": "From 2.42 to 2.58 kilograms, because the scale's error of 0.15 kilogram must be added to the reported mean.",
+    "D": "No interval can be given, because the error changed every recorded weight, so the margin of error must be recomputed from a new sample."
+   },
+   "rationales": {
+    "A": "The margin of error covers only random sampling variability; a scale that adds 0.15 kilogram to every weight is a systematic bias it does not include.",
+    "C": "The scale read too heavy, so the 0.15 kilogram must be subtracted from the reported mean, not added to it.",
+    "D": "Subtracting the same amount from every weight leaves the standard deviation, and thus the margin of error, unchanged, so the interval can be corrected."
+   },
+   "answer": "B",
+   "explanation": "Because the scale added the same 0.15 kilogram to every fish, the true sample mean is $2.35 - 0.15 = 2.20$ kilograms. Shifting every value by a constant does not change their spread, so the margin of error stays 0.08 kilogram. The corrected interval is $2.20 \\pm 0.08$, from 2.12 to 2.28 kilograms. The reported interval was off because a margin of error does not account for a biased measuring instrument.",
+   "source": "original"
+  },
+  {
+   "id": "b-evaluating-claims-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "An ecologist measured the water temperature at 40 randomly selected locations in each of two lakes, using the same probe for all 80 measurements. Based on the samples, lake $M$ has a mean temperature of 18.6 degrees Celsius, with a margin of error of 0.4 degrees Celsius, and lake $M$'s mean temperature exceeds lake $N$'s by 2.2 degrees Celsius, with a margin of error of 0.5 degrees Celsius. Later, the ecologist discovered that the probe had read exactly 0.8 degrees Celsius too high on every measurement. Which statement about the corrected results is most appropriate?",
+   "choices": {
+    "A": "Both reported results are still correct, because the margins of error already account for errors in measurement.",
+    "B": "Lake $M$'s mean temperature should be corrected to 17.8 degrees Celsius, and the estimated difference between the lakes should be corrected to 1.4 degrees Celsius.",
+    "C": "Lake $M$'s mean temperature should be corrected to 17.8 degrees Celsius, but the estimated difference of 2.2 degrees Celsius does not need to change.",
+    "D": "Neither result can be used, because an error in every measurement makes both margins of error invalid."
+   },
+   "answer": "C",
+   "explanation": "Every measurement in both lakes was 0.8 degrees Celsius too high. Lake $M$'s corrected mean is $18.6 - 0.8 = 17.8$ degrees Celsius, and since subtracting a constant does not change the spread, its margin stays 0.4 degrees Celsius. Lake $N$'s mean is also 0.8 degrees Celsius too high, so the difference is $(\\bar{x}_M - 0.8) - (\\bar{x}_N - 0.8) = \\bar{x}_M - \\bar{x}_N = 2.2$ degrees Celsius; the error cancels. The comparison between the lakes is unaffected even though each lake's level was biased.",
+   "rationales": {
+    "A": "A margin of error covers random sampling variation only; a probe that reads 0.8 degrees Celsius high is a systematic bias that shifts each lake's mean.",
+    "B": "Both lakes' means are too high by the same 0.8 degrees Celsius, so their difference is unchanged; subtracting 0.8 from the difference double-counts the error.",
+    "D": "A constant shift leaves the spread of the measurements, and so the margins of error, unchanged; the results can be corrected rather than discarded."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A city ranked its intersections by the number of crashes in 2024. From the 20 intersections with the most crashes, it randomly selected 10 to receive red-light cameras; the other 10 received none. The camera intersections had 260 crashes in 2024 and 156 in 2025. The other 10 intersections had 200 crashes in 2024 and 150 in 2025. Assume that without cameras, the number of crashes at the camera intersections would have fallen by the same percent as at the other 10 intersections. Based on this assumption, how many crashes in 2025 were prevented by the cameras?",
+   "answer": "39",
+   "explanation": "The intersections without cameras fell from 200 to 150 crashes, a drop of $\\frac{50}{200} = 25\\%$, even without cameras, because intersections chosen for having the most crashes tend to have fewer the next year. Without cameras, the camera intersections would be expected to have $260 \\times 0.75 = 195$ crashes in 2025. They had 156, so the cameras prevented about $195 - 156 = 39$ crashes. Subtracting the raw drops ($104 - 50 = 54$) ignores that the two groups started from different totals."
+  },
+  {
+   "id": "b-evaluating-claims-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "District $P$ has 10,000 households and district $Q$ has 15,000 households. Independent random samples of households were taken in each district. Based on the samples, 46% of district $P$'s households and 38% of district $Q$'s households have a vegetable garden, and each estimate has a margin of error of 3 percentage points. Which statement is best supported by these estimates?",
+   "choices": {
+    "A": "Both the percent and the number of households with a vegetable garden are greater in district $P$ than in district $Q$.",
+    "B": "The percent of households with a vegetable garden is greater in district $P$, but the data cannot show which district has more such households, because the districts differ in size.",
+    "C": "The percent of households with a vegetable garden is greater in district $P$, but the number of such households is greater in district $Q$.",
+    "D": "Neither the percents nor the numbers can be compared, because each estimate has a margin of error of 3 percentage points."
+   },
+   "answer": "C",
+   "explanation": "Plausible percents are 43% to 49% for district $P$ and 35% to 41% for district $Q$; these intervals do not overlap, so $P$'s percent is greater. Converting to counts: district $P$ has from $0.43 \\times 10{,}000 = 4{,}300$ to $0.49 \\times 10{,}000 = 4{,}900$ such households, and district $Q$ has from $0.35 \\times 15{,}000 = 5{,}250$ to $0.41 \\times 15{,}000 = 6{,}150$. Even $Q$'s least plausible count exceeds $P$'s greatest plausible count, so $Q$ has more households with a vegetable garden.",
+   "rationales": {
+    "A": "A higher percent does not mean a higher count; district $Q$ is 1.5 times as large, and its plausible counts are all greater than $P$'s.",
+    "B": "The different sizes are known, so each interval can be converted to counts, and the count intervals do not overlap.",
+    "D": "The percent intervals, 43% to 49% and 35% to 41%, do not overlap, and neither do the count intervals, so both comparisons are supported."
+   }
+  }
+ ]
+}
