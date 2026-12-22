@@ -180,7 +180,41 @@ function go(id, push = true) {
   if (id === 'screen-home') refreshHome();
   window.scrollTo(0, 0);
   emit('screen:shown', id);
+  syncBackGuard();
 }
+
+// ---------- browser / hardware back ----------
+// One extra history entry stands in for the whole in-app stack. The browser's (or Android's)
+// back button pops it; we then do what the on-screen back would do, and put the entry back
+// while there is still somewhere to go back to. On Home the next press leaves the app as usual.
+let _backGuard = false, _droppingGuard = false;
+function syncBackGuard() {
+  const want = screenStack.length > 1;
+  try {
+    if (want && !_backGuard && !_droppingGuard) { history.pushState({ daybreak: 1 }, ''); _backGuard = true; }
+    else if (!want && _backGuard && !_droppingGuard) { _droppingGuard = true; history.back(); }
+  } catch { _droppingGuard = false; }
+}
+function handleBrowserBack() {
+  const shown = sel => { const el = document.querySelector(sel); return el && !el.hidden; };
+  const dlg = document.getElementById('confirm-dialog');
+  if (dlg && dlg.open) { dlg.close('cancel'); return; }
+  if (shown('#report-overlay')) { document.querySelector('#report-overlay [data-report-close]')?.click(); return; }
+  if (shown('#search-overlay')) { closeSearch(); return; }
+  if (shown('#nav-overlay')) { hideNavigator(); return; }
+  if (shown('#ref-panel')) { document.getElementById('ref-close').click(); return; }
+  if (document.body.classList.contains('calc-open')) { document.getElementById('calc-close').click(); return; }
+  const top = screenStack[screenStack.length - 1];
+  // In a quiz the X asks before leaving a test (and saves a full test), so go through it.
+  if (top === 'screen-quiz' && currentSession) { document.getElementById('quiz-exit-btn').click(); return; }
+  back();
+}
+window.addEventListener('popstate', () => {
+  if (_droppingGuard) { _droppingGuard = false; _backGuard = false; syncBackGuard(); return; }
+  _backGuard = false;
+  if (screenStack.length > 1) handleBrowserBack();
+  syncBackGuard();
+});
 function back() {
   if (screenStack[screenStack.length - 1] === 'screen-pre-review' && currentSession) {
     document.getElementById('pre-review-back').click();
@@ -1149,6 +1183,9 @@ function showResults(timeUp) {
     `;
   }).join('');
   renderMath(review);
+  // Back from Results goes to where the session was started, not into the finished quiz
+  // (where Finish could save the same session twice).
+  while (screenStack.length > 1 && ['screen-quiz', 'screen-pre-review', 'screen-module-break'].includes(screenStack[screenStack.length - 1])) screenStack.pop();
   go('screen-results');
   emit('results:shown', { session: s });
 }

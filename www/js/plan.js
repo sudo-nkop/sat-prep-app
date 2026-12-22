@@ -22,6 +22,7 @@
     { v: 1500, label: '1500+', sub: 'About top 2%' },
   ];
   const UNBOOKED_DAYS = 56;
+  const MAX_DAYS_OUT = 548;      // the date pickers' max; typed dates past it are refused too
   const TAPER_DAYS = 3;          // lighter review on the 3 days before the rest day
   const DONE_SHARE = 0.6;        // a plan set counts as done once 60% of it is answered
   const PHASES = {
@@ -527,7 +528,7 @@
         <h2 class="ob-title">When is your SAT?</h2>
         <p class="ob-sub">We'll build a day-by-day plan that ends on test day.</p>
         <label class="field ob-date-field"><span>Test date</span>
-          <input type="date" id="ob-date" min="${ob.minDate}" max="${addDays(t, 548)}" value="${ob.testDate}" ${ob.booked ? '' : 'disabled'}>
+          <input type="date" id="ob-date" min="${ob.minDate}" max="${addDays(t, MAX_DAYS_OUT)}" value="${ob.testDate}" ${ob.booked ? '' : 'disabled'}>
         </label>
         <button type="button" class="ob-toggle${ob.booked ? '' : ' on'}" id="ob-unbooked" aria-pressed="${!ob.booked}">
           <span class="ob-check">${ICON_CHECK}</span>
@@ -603,9 +604,11 @@
   function onboardingInput(e) {
     if (e.target.id !== 'ob-date' || !ob) return;
     const v = e.target.value;
-    ob.testDate = isYmd(v) && v >= ob.minDate ? v : '';
+    const maxD = addDays(today(), MAX_DAYS_OUT);
+    ob.testDate = isYmd(v) && v >= ob.minDate && v <= maxD ? v : '';
     const note = document.getElementById('ob-date-note');
-    if (note) note.innerHTML = ob.testDate ? `${diffDays(today(), ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}` : (v ? 'Pick a date after today.' : '&nbsp;');
+    if (note) note.innerHTML = ob.testDate ? `${diffDays(today(), ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}`
+      : !v ? '&nbsp;' : v > maxD ? 'Pick a date in the next 18 months.' : 'Pick a date after today.';
     document.getElementById('ob-next').disabled = !ob.testDate;
   }
 
@@ -778,7 +781,7 @@
     const minD = addDays(today(), 1);
     const editHtml = `<details class="plan-panel plan-edit" ${editOpen ? 'open' : ''}>
         <summary><h3>${info.phase === 'past' ? 'Set your next test date' : 'Change test date, goal or time'}</h3></summary>
-        <label class="field"><span>Test date</span><input type="date" id="plan-date" min="${minD}" max="${addDays(today(), 548)}" value="${plan.testDate > today() ? plan.testDate : ''}"></label>
+        <label class="field"><span>Test date</span><input type="date" id="plan-date" min="${minD}" max="${addDays(today(), MAX_DAYS_OUT)}" value="${plan.testDate > today() ? plan.testDate : ''}"></label>
         <label class="plan-booked"><input type="checkbox" id="plan-booked" ${plan.booked && info.phase !== 'past' ? 'checked' : ''}> <span>I've booked this date</span></label>
         <div class="ob-label">Target score</div>
         <div class="ob-options ob-targets compact">${TARGETS.map(o => `<button type="button" class="ob-opt${plan.target === o.v ? ' on' : ''}" data-edit-target="${o.v}"><strong>${o.label}</strong></button>`).join('')}</div>
@@ -812,6 +815,7 @@
     if (e.target.id === 'plan-date') {
       const v = e.target.value;
       if (!isYmd(v) || v <= today()) { flashSaved('Pick a date after today.'); return; }
+      if (v > addDays(today(), MAX_DAYS_OUT)) { flashSaved('Pick a date in the next 18 months.'); return; }
       const wasPast = plan.testDate < today();
       plan.testDate = v;
       plan.booked = !!document.getElementById('plan-booked')?.checked;
