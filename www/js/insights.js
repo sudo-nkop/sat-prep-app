@@ -286,7 +286,7 @@
     const left = Math.max(0, UNLOCK_ANSWERS - total);
     return `
       <div class="ins-locked">
-        <div class="ins-lock-icon" aria-hidden="true">🎯</div>
+        <div class="ins-lock-icon" aria-hidden="true"><svg class="i"><use href="#i-target"/></svg></div>
         <div class="ins-lock-body">
           <p class="ins-headline">Answer ${UNLOCK_ANSWERS} questions to unlock your weak-topic report</p>
           <div class="ins-bar"><span class="ins-accent" style="width:${pct(Math.min(1, total / UNLOCK_ANSWERS))}%"></span></div>
@@ -311,14 +311,22 @@
         body = `<p class="ins-headline">Your lowest skill is ${esc(top.name)} at <strong>${pct(1 - top.missRate)}%</strong>. Nice work. A quick drill keeps it sharp.</p>
           <div class="ins-actions">${drillBtn(top.topic, 'btn primary ins-drill-btn', `Practice ${Math.min(DRILL_SIZE, bankFor(top.topic).length)}`)}</div>`;
       } else {
-        body = weakCard(top);
+        const count = Math.min(DRILL_SIZE, bankFor(top.topic).length);
+        const missPct = pct(top.missRate);
+        body = `
+          <h3 class="ins-home-title">You miss ${missPct}% of ${esc(top.name)} questions.</h3>
+          <div class="meter ins-meter" role="img" aria-label="${missPct}% missed"><i style="width:${Math.max(2, missPct)}%"></i></div>
+          <div class="ins-home-foot">
+            <p class="ins-sub">${top.attempts - top.correct} wrong in your ${top.attempts} answers${top.trend === 'improving' ? ', getting better' : top.trend === 'slipping' ? ', worse lately' : ''}</p>
+            ${count ? drillBtn(top.topic, 'btn primary ins-drill-btn', `Practice these ${count}`) : ''}
+          </div>`;
       }
     }
     el.innerHTML = `
       <div class="ins-card ins-home">
         <div class="ins-card-head">
           <span class="ins-eyebrow">Weakest skill</span>
-          ${total >= UNLOCK_ANSWERS ? '<button class="ins-link" data-ins-open>See all skills →</button>' : ''}
+          ${total >= UNLOCK_ANSWERS ? '<button class="ins-link" data-ins-open>All skills</button>' : ''}
         </div>
         ${body}
       </div>`;
@@ -372,7 +380,7 @@
           <div class="ins-card-head"><span class="ins-eyebrow">This session by skill</span><span class="ins-sub">worst first</span></div>
           <ul class="ins-rows">${rowsHtml}</ul>${more}` : ''}
         <div class="ins-card-head ins-gap"><span class="ins-eyebrow">Your weakest topics overall</span>
-          ${total >= UNLOCK_ANSWERS ? '<button class="ins-link" data-ins-open>See all skills →</button>' : ''}</div>
+          ${total >= UNLOCK_ANSWERS ? '<button class="ins-link" data-ins-open>All skills</button>' : ''}</div>
         ${lifetime}
       </div>`;
   }
@@ -431,7 +439,7 @@
         ${bar(acc, thin ? 'ins-bar-thin' : '')}
         <div class="ins-skill-meta">
           <span>${s.attempts} answered${thin ? ' · need ' + (MIN_ATTEMPTS - s.attempts) + ' more' : ''}</span>
-          ${s.avgSec ? `<span class="${slowFlag ? 'ins-bad' : ''}" title="${slowFlag ? 'Over pace (' + pace + 's per question)' : 'Average time per question'}">⏱ ${fmtSec(s.avgSec)}</span>` : ''}
+          ${s.avgSec ? `<span class="${slowFlag ? 'ins-bad' : ''}" title="${slowFlag ? 'Over pace (' + pace + 's per question)' : 'Average time per question'}"><svg class="i s" aria-hidden="true" style="vertical-align:-3px;margin-right:3px"><use href="#i-clock"/></svg>${fmtSec(s.avgSec)}</span>` : ''}
           ${trendHtml(s.trend)}
           ${drillBtn(t, 'btn small')}
         </div>

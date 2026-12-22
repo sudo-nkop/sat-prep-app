@@ -783,7 +783,7 @@
     ['What does it cost right now?', 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'],
     ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.'],
     ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress and any error reports you send. You can delete your account and that data from the Account page.'],
-    ['I found a mistake in a question.', 'Tap ⚑ Report on the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
+    ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
   ];
   const ICONS = {
     questions: '<path d="M4 5h16v12H8l-4 4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/>',
@@ -803,7 +803,7 @@
     el.innerHTML = `
       <div class="db-about">
         <header class="db-horizon">
-          <img class="db-about-logo" src="icons/icon.svg" alt="" width="52" height="52">
+          <svg class="db-about-mark" aria-hidden="true"><use href="#mark"/></svg>
           <h2>${esc(CFG.tagline || 'SAT prep, one day at a time')}.</h2>
           <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
           <div class="db-cta-row">
@@ -822,6 +822,10 @@
         <section class="db-section" aria-labelledby="db-plans">
           <h3 id="db-plans">Free and Test-Date Pass</h3>
           <p class="muted">Right now everything is free. When paid plans start, this is the planned split.</p>
+          <div class="db-plan-cards">
+            <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">No card needed</p><p>Daily practice with explanations, timed sections and your history.</p></div>
+            <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p><p>Everything, until the end of your test day. One payment, no renewal.</p></div>
+          </div>
           <div class="db-plans-wrap">
             <table class="db-plans">
               <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>
