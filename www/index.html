@@ -1,18 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#f1f3f8">
 <meta name="description" content="Daybreak: Digital SAT prep with original practice questions, full-length adaptive tests and a countdown plan to your test date. Works offline.">
 <title>Daybreak: SAT prep, one day at a time</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
 <!-- v2 feature styles (one file per feature) -->
@@ -22,17 +19,40 @@
 <link rel="stylesheet" href="css/product.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4.5M5.5 4.5h11l-2.2 4 2.2 4h-11"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4M9.5 2.5h5"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8.5 8.5a4.5 4.5 0 1 0 0 7c2-1.5 5-5.5 7-7a4.5 4.5 0 1 1 0 7c-2-1.5-5-5.5-7-7z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M5 18a7 7 0 0 1 14 0M2.5 18.5h19M12 5v2.5M5.3 8.3l1.6 1.6M18.7 8.3l-1.6 1.6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <!-- Daybreak mark: a D whose bowl is a sun on the horizon -->
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M10 24a6 6 0 0 1 12 0z" fill="#f2a33a"/><path d="M6 24V8h7a10 10 0 0 1 10 10v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 24.5h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
 
 <header id="topbar">
-  <button class="back-btn" id="back-btn" hidden aria-label="Back">←</button>
+  <button class="back-btn" id="back-btn" hidden aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button>
+  <svg class="topbar-mark" aria-hidden="true"><use href="#mark"/></svg>
   <h1 id="page-title">Daybreak</h1>
-  <button class="icon-btn" id="search-btn" aria-label="Search questions">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-  </button>
-  <button class="icon-btn" id="account-btn" aria-label="Account" title="Account">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-  </button>
-  <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+  <button class="icon-btn" id="search-btn" aria-label="Search questions"><svg class="i"><use href="#i-search"/></svg></button>
+  <button class="icon-btn" id="account-btn" aria-label="Account" title="Account"><svg class="i"><use href="#i-user"/></svg></button>
+  <button class="icon-btn" id="settings-btn" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
 </header>
 
 <main id="app">
@@ -44,68 +64,49 @@
       <button class="btn-link" id="reminder-dismiss">Dismiss</button>
     </div>
 
-    <!-- Stats on top -->
-    <div class="hero">
-      <div class="streak-card">
-        <div class="streak-num" id="streak-num">0</div>
-        <div class="streak-label">day streak</div>
-      </div>
-      <div class="stats-card">
-        <div class="stat"><span id="stat-questions">0</span><small>answered</small></div>
-        <div class="stat"><span id="stat-accuracy">—</span><small>accuracy</small></div>
-      </div>
+    <div class="home-greet">
+      <h2 id="home-greeting">Good morning</h2>
+      <small id="home-sub">SAT prep, one day at a time</small>
     </div>
 
-    <!-- v2 mount points: countdown plan (js/plan.js) and weak topics (js/insights.js) -->
-    <div id="home-plan-card"></div>
-    <div id="home-insights-card"></div>
+    <div class="home-cols">
+      <div class="home-main">
+        <!-- v2 mount points: countdown plan (js/plan.js) and weak topics (js/insights.js) -->
+        <div id="home-plan-card"></div>
+        <div id="home-insights-card"></div>
+      </div>
 
-    <!-- Five tiles side by side -->
-    <div class="menu-grid">
-      <button class="menu-tile" data-go="screen-practice-setup">
-        <div class="tile-icon">✏️</div>
-        <div class="tile-tag">Mode 01</div>
-        <div class="tile-title">Practice</div>
-        <div class="tile-sub">Untimed, with explanations</div>
-      </button>
-      <button class="menu-tile" data-go="screen-test-setup">
-        <div class="tile-icon">⏱</div>
-        <div class="tile-tag">Mode 02</div>
-        <div class="tile-title">Timed Test</div>
-        <div class="tile-sub">Real-test conditions</div>
-      </button>
-      <button class="menu-tile" data-go="screen-endless-setup">
-        <div class="tile-icon">∞</div>
-        <div class="tile-tag">Mode 03</div>
-        <div class="tile-title">Endless</div>
-        <div class="tile-sub">Keep going until you stop</div>
-      </button>
-      <button class="menu-tile" data-go="screen-cheatsheets">
-        <div class="tile-icon">📋</div>
-        <div class="tile-tag">Study</div>
-        <div class="tile-title">Cheat­sheets</div>
-        <div class="tile-sub">Formulas &amp; tips</div>
-      </button>
-      <button class="menu-tile" data-go="screen-history">
-        <div class="tile-icon">📈</div>
-        <div class="tile-tag">Track</div>
-        <div class="tile-title">History</div>
-        <div class="tile-sub">Past sessions</div>
-      </button>
-      <button class="menu-tile" data-go="screen-about">
-        <div class="tile-icon">🌅</div>
-        <div class="tile-tag">Daybreak</div>
-        <div class="tile-title">What you get</div>
-        <div class="tile-sub">Features &amp; plans</div>
-      </button>
-    </div>
+      <div class="home-side">
+        <div class="stats">
+          <div class="stat-tile">
+            <span class="label">Streak</span>
+            <span class="value"><span id="streak-num">0</span> <span id="streak-unit">days</span></span>
+            <span class="sub"><span id="stat-questions">0</span> answered in all</span>
+          </div>
+          <div class="stat-tile">
+            <span class="label" id="stat-acc-label">Correct overall</span>
+            <span class="value" id="stat-accuracy">—</span>
+            <span class="delta" id="stat-acc-delta"></span>
+          </div>
+        </div>
 
+        <nav class="modes" aria-label="Practice modes">
+          <button class="mode wide" data-go="screen-test-setup"><svg class="i"><use href="#i-timer"/></svg><span>Full Practice Test<small>98 questions, adaptive. Or one timed section.</small></span></button>
+          <button class="mode" data-go="screen-practice-setup"><svg class="i"><use href="#i-pencil"/></svg>Practice</button>
+          <button class="mode" data-go="screen-endless-setup"><svg class="i"><use href="#i-loop"/></svg>Endless</button>
+          <button class="mode" data-go="screen-cheatsheets"><svg class="i"><use href="#i-sheet"/></svg>Cheatsheets</button>
+          <button class="mode" data-go="screen-history"><svg class="i"><use href="#i-hist"/></svg>History</button>
+          <button class="mode half" data-go="screen-insights"><svg class="i"><use href="#i-target"/></svg>Your skills</button>
+          <button class="mode half" data-go="screen-about"><svg class="i"><use href="#i-sun"/></svg>What you get</button>
+        </nav>
     <div class="install-prompt" id="install-prompt" hidden>
       <div>
         <strong>Install this app</strong>
         <p>Add to your home screen for offline use.</p>
       </div>
       <button class="btn primary" id="install-btn">Install</button>
+    </div>
+      </div>
     </div>
   </section>
 
@@ -188,101 +189,99 @@
 
   <!-- TEST SETUP -->
   <section class="screen" id="screen-test-setup" hidden>
-    <h2>Timed Test</h2>
-    <p class="muted">Simulate the real Digital SAT under timed conditions.</p>
+    <h2>Timed tests</h2>
+    <p class="muted">Practice under test-day timing. Answers and explanations come after you submit.</p>
     <div class="test-options">
       <button class="opt opt-full" data-test="full">
-        <div class="opt-icon">🎯</div>
+        <div class="opt-icon"><svg class="i"><use href="#i-timer"/></svg></div>
         <div>
           <strong>Full SAT Practice Test</strong>
-          <small>98 questions · ~2h 14min · 4 modules</small>
+          <small>98 questions, about 2 h 14 min, 4 modules</small>
           <div class="opt-detail">Adaptive like the real test: Module 2 of each section gets harder or easier based on Module 1. Ends with an estimated score range and a full mistake review.</div>
         </div>
       </button>
       <div class="test-options-row">
         <button class="opt" data-test="rw">
           <strong>Reading &amp; Writing</strong>
-          <small>27 questions · 32 min</small>
+          <small>27 questions, 32 min</small>
         </button>
         <button class="opt" data-test="math">
           <strong>Math</strong>
-          <small>22 questions · 35 min</small>
+          <small>22 questions, 35 min</small>
         </button>
       </div>
       <button class="opt opt-mini" data-test="mixed">
         <strong>Mini Mixed Test</strong>
-        <small>15 questions · 20 min</small>
+        <small>15 questions, 20 min</small>
       </button>
     </div>
-    <p class="muted small">During the test: navigate freely, mark questions for review, right-click choices to strike through. No explanations until after you submit.</p>
+    <p class="muted small">During a test you can jump to any question with the numbered navigator, mark questions for review, and cross out choices with the ABC tool (or right-click a choice).</p>
   </section>
 
   <!-- QUIZ (used for both practice and test) -->
   <section class="screen quiz-screen" id="screen-quiz" hidden>
 
-    <!-- ── SAT-STYLE HEADER ─────────────────────────────── -->
     <div class="sat-header">
-      <div class="sat-header-left">
-        <button class="sat-exit-btn" id="quiz-exit-btn" aria-label="Exit">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <button class="icon-btn sat-exit-btn" id="quiz-exit-btn" aria-label="Leave"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="quiz-ctx"><b id="quiz-section-label" class="quiz-section-label"></b><span id="quiz-ctx-sub"></span></div>
+      <div class="timer-wrap" id="quiz-timer-wrap" hidden>
+        <button class="timer-pill" id="quiz-timer-toggle" aria-label="Hide timer" aria-pressed="false">
+          <svg class="i s" aria-hidden="true"><use href="#i-clock"/></svg><span class="timer" id="quiz-timer">32:00</span>
         </button>
-        <span id="quiz-section-label" class="quiz-section-label"></span>
       </div>
-      <div class="sat-header-center">
-        <div class="timer-wrap" id="quiz-timer-wrap" hidden>
-          <span class="timer" id="quiz-timer">32:00</span>
-          <button class="timer-toggle-btn" id="quiz-timer-toggle" title="Hide timer" aria-label="Toggle timer"></button>
-        </div>
-      </div>
-      <div class="sat-header-right">
-        <button class="sat-tool-btn" id="quiz-report" title="Report a problem with this question">⚑ Report</button>
-        <button class="sat-tool-btn" id="quiz-ref" hidden>Reference</button>
-        <button class="sat-tool-btn" id="quiz-calc" hidden>Calculator</button>
+      <div class="sat-tools">
+        <button class="sat-tool-btn" id="quiz-calc" hidden aria-label="Calculator"><svg class="i"><use href="#i-calc"/></svg><span class="tool-label">Calculator</span></button>
+        <button class="sat-tool-btn" id="quiz-ref" hidden aria-label="Reference sheet"><svg class="i"><use href="#i-book"/></svg><span class="tool-label">Reference</span></button>
       </div>
     </div>
 
     <!-- thin progress bar -->
-    <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quiz-progress-bar"></div></div>
 
     <!-- ── SCROLLABLE QUESTION BODY ─────────────────────── -->
     <div class="sat-body" id="question-container">
       <div class="sat-q-meta">
         <span class="sat-q-num" id="sat-q-num">1</span>
-        <span class="difficulty-badge" id="q-difficulty"></span>
-        <button class="mark-review-btn" id="quiz-mark-review" hidden>
-          <span class="mark-check"></span>
+        <button class="mark-review-btn" id="quiz-mark-review" aria-pressed="false" hidden>
+          <svg class="i s" aria-hidden="true"><use href="#i-bookmark"/></svg>
           <span class="mark-label">Mark for Review</span>
         </button>
+        <span class="difficulty-badge" id="q-difficulty"></span>
+        <span class="meta-spacer"></span>
+        <button class="report-link" id="quiz-report" aria-label="Report a problem with this question"><svg class="i s" aria-hidden="true"><use href="#i-flag"/></svg><span class="rl-text">Report</span></button>
       </div>
       <div class="q-passage" id="q-passage" hidden></div>
       <div class="q-prompt" id="q-prompt"></div>
       <div class="choices" id="q-choices"></div>
       <div class="explanation" id="q-explanation" hidden>
-        <div class="explanation-result" id="q-result"></div>
-        <p id="q-explanation-text"></p>
+        <div class="verdict" id="q-result" role="status"></div>
+        <div class="expl-card">
+          <h3 id="q-expl-h">Explanation</h3>
+          <div id="q-explanation-text"></div>
+        </div>
       </div>
     </div>
 
-    <!-- ── SAT-STYLE BOTTOM TOOLBAR ─────────────────────── -->
-    <div class="sat-bottom-bar">
-      <div class="sat-bottom-left">
-        <button class="elim-btn" id="quiz-eliminator" hidden title="Toggle answer eliminator">
-          <span>ABC</span>
-        </button>
-      </div>
-      <div class="sat-bottom-center">
-        <button class="sat-nav-toggle" id="quiz-nav-toggle">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          <span id="quiz-progress">1 of 27</span>
-          <svg class="nav-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 9 12 15 6 9"/></svg>
-        </button>
-      </div>
-      <div class="sat-bottom-right">
-        <button class="btn sat-nav-btn" id="quiz-prev" hidden>Back</button>
-        <button class="btn sat-nav-btn" id="quiz-skip" hidden>Skip</button>
-        <button class="btn primary sat-nav-btn" id="quiz-submit">Submit Answer</button>
-        <button class="btn sat-nav-btn" id="quiz-next" hidden>Next</button>
-        <button class="btn danger sat-nav-btn" id="quiz-finish" hidden>End Section</button>
+    <!-- ── BOTTOM DOCK: numbered navigator + actions ────── -->
+    <div class="quiz-dock">
+      <div class="qstrip" id="quiz-strip" role="group" aria-label="Questions" hidden></div>
+      <div class="sat-bottom-bar">
+        <div class="sat-bottom-left">
+          <button class="icon-btn nav-arrow" id="quiz-prev" aria-label="Previous question" hidden><svg class="i"><use href="#i-left"/></svg></button>
+          <button class="elim-btn" id="quiz-eliminator" hidden aria-pressed="false" title="Cross out answer choices"><span>ABC</span></button>
+        </div>
+        <div class="sat-bottom-center">
+          <button class="sat-nav-toggle" id="quiz-nav-toggle" aria-haspopup="dialog">
+            <span><span class="qn-word">Question </span><span id="quiz-progress">1 of 27</span></span>
+            <svg class="i s" aria-hidden="true"><use href="#i-up"/></svg>
+          </button>
+        </div>
+        <div class="sat-bottom-right">
+          <button class="btn sat-nav-btn" id="quiz-skip" hidden>Skip</button>
+          <button class="btn primary sat-nav-btn" id="quiz-submit">Submit</button>
+          <button class="btn primary sat-nav-btn" id="quiz-next" hidden>Next</button>
+          <button class="btn primary sat-nav-btn" id="quiz-finish" hidden>End Section</button>
+        </div>
       </div>
     </div>
   </section>
@@ -304,8 +303,9 @@
         </button>
       </div>
     </div>
+    <!-- src is set on first open (app.js openCalc), so Desmos isn't downloaded on every app start -->
     <iframe id="calc-frame"
-      src="https://www.desmos.com/calculator"
+      data-src="https://www.desmos.com/calculator"
       title="Desmos Graphing Calculator"
       allowfullscreen></iframe>
   </div>
@@ -313,16 +313,16 @@
 
   <!-- QUESTION NAVIGATOR OVERLAY -->
   <div id="nav-overlay" hidden>
-    <div id="nav-panel">
+    <div id="nav-panel" role="dialog" aria-modal="true" aria-labelledby="nav-title">
       <div class="nav-panel-header">
-        <span>Question Navigator</span>
-        <button id="nav-close" class="nav-close-btn">✕</button>
+        <span id="nav-title">Questions</span>
+        <button id="nav-close" class="nav-close-btn" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
       <div class="nav-legend">
         <span class="nav-leg"><span class="nav-dot nav-dot-current"></span>Current</span>
         <span class="nav-leg"><span class="nav-dot nav-dot-answered"></span>Answered</span>
-        <span class="nav-leg"><span class="nav-dot nav-dot-flagged"></span>For Review</span>
-        <span class="nav-leg"><span class="nav-dot nav-dot-unanswered"></span>Unanswered</span>
+        <span class="nav-leg"><span class="nav-dot nav-dot-flagged"></span>Marked for review</span>
+        <span class="nav-leg"><span class="nav-dot nav-dot-unanswered"></span>Not answered</span>
       </div>
       <div id="nav-grid" class="nav-grid"></div>
     </div>
@@ -331,7 +331,7 @@
   <!-- MODULE BREAK SCREEN -->
   <section class="screen" id="screen-module-break" hidden>
     <div class="break-card">
-      <div class="break-check">✓</div>
+      <div class="break-check"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
       <h2 id="break-module-name">Module Complete</h2>
       <div class="break-score-row">
         <span id="break-score" class="break-score">—</span>
@@ -339,7 +339,7 @@
       </div>
       <div id="break-next-label" class="break-next-label muted"></div>
       <button class="btn primary big" id="break-continue">Start Next Module</button>
-      <button class="btn" id="break-quit" style="margin-top:10px">End Test &amp; View Results</button>
+      <button class="btn big" id="break-quit" style="margin-top:8px">End Test &amp; View Results</button>
     </div>
   </section>
 
@@ -350,7 +350,7 @@
     <div id="pre-review-summary" class="pre-review-summary"></div>
     <div id="pre-review-grid" class="nav-grid pre-review-grid"></div>
     <div class="pre-review-actions">
-      <button class="btn" id="pre-review-back">← Return to Test</button>
+      <button class="btn" id="pre-review-back">Return to test</button>
       <button class="btn primary" id="pre-review-submit">Submit Section</button>
     </div>
   </section>
@@ -359,7 +359,7 @@
   <div id="ref-panel" hidden>
     <div class="ref-panel-header">
       <span>Math Reference Sheet</span>
-      <button id="ref-close" class="nav-close-btn">✕</button>
+      <button id="ref-close" class="nav-close-btn" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="ref-panel-content">
       <div class="ref-section">
@@ -417,7 +417,7 @@
     <div class="review-list" id="review-list"></div>
 
     <div class="results-export-row">
-      <button class="btn" id="export-session-csv">⬇ Export Session CSV</button>
+      <button class="btn" id="export-session-csv">Export session as CSV</button>
     </div>
     <button class="btn primary big" data-go="screen-home">Done</button>
   </section>
@@ -518,7 +518,8 @@ Explain: Why B is correct.</pre>
     <h2>Settings</h2>
 
     <!-- account / product (js/account.js) -->
-    <div class="db-settings-account">
+    <div class="set-group db-settings-account">
+      <h3>Account</h3>
       <p class="muted small" id="settings-account-status">Not signed in. Your progress is saved on this device only.</p>
       <div class="db-settings-row">
         <button class="btn" data-go="screen-account">Account &amp; sync</button>
@@ -526,56 +527,58 @@ Explain: Why B is correct.</pre>
       </div>
     </div>
 
-    <hr>
-
-    <label class="field">
-      <span>Practice reminder</span>
-      <select id="reminder-interval">
-        <option value="0">Off</option>
-        <option value="12">Every 12 hours</option>
-        <option value="24" selected>Every 24 hours</option>
-        <option value="48">Every 48 hours</option>
-      </select>
-    </label>
-
-    <label class="field">
-      <span>Theme</span>
-      <select id="theme-select">
-        <option value="dark" selected>Dark</option>
-        <option value="light">Light</option>
-      </select>
-    </label>
-
-    <label class="field">
-      <span>Accent color</span>
-      <div class="accent-picker-row">
-        <input type="color" id="accent-color" value="#66bb6a">
-        <button class="btn-link" id="accent-reset">Reset to default</button>
+    <div class="set-group">
+      <h3>Look</h3>
+      <label class="field">
+        <span>Theme</span>
+        <select id="theme-select">
+          <option value="light" selected>Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">Match device</option>
+        </select>
+      </label>
+      <div class="field">
+        <span id="accent-label">Accent color</span>
+        <div class="accent-picker-row">
+          <input type="color" id="accent-color" value="#b9412a" aria-labelledby="accent-label">
+          <button class="btn-link" id="accent-reset">Reset to default</button>
+        </div>
       </div>
-    </label>
+    </div>
 
-    <button class="btn" id="enable-notifs">Enable browser notifications</button>
-    <p class="muted small" id="notif-status"></p>
+    <div class="set-group">
+      <h3>Reminders</h3>
+      <label class="field">
+        <span>Practice reminder</span>
+        <select id="reminder-interval">
+          <option value="0">Off</option>
+          <option value="12">Every 12 hours</option>
+          <option value="24" selected>Every 24 hours</option>
+          <option value="48">Every 48 hours</option>
+        </select>
+      </label>
+      <button class="btn" id="enable-notifs">Enable browser notifications</button>
+      <p class="muted small" id="notif-status"></p>
+    </div>
 
-    <hr>
+    <div class="set-group">
+      <h3>Help</h3>
+      <p class="muted small">To report a wrong answer key or a typo, tap Report on the question itself. For anything else, send a report here.</p>
+      <button class="btn" id="settings-report-btn">Report a problem</button>
 
-    <h3>Help</h3>
-    <p class="muted small">To report a wrong answer key or a typo, tap ⚑ Report on the question itself. For anything else, send a report here.</p>
-    <button class="btn" id="settings-report-btn">Report a problem</button>
+      <details class="db-advanced">
+        <summary>Advanced: import your own questions</summary>
+        <p class="muted small">Add questions from a worksheet or your own notes. They're saved on this device (and to your account if you're signed in) and mixed into every practice mode.</p>
+        <button class="btn" data-go="screen-import">Import questions</button>
+      </details>
+    </div>
 
-    <details class="db-advanced">
-      <summary>Advanced: import your own questions</summary>
-      <p class="muted small">Add questions from a worksheet or your own notes. They're saved on this device (and to your account if you're signed in) and mixed into every practice mode.</p>
-      <button class="btn" data-go="screen-import">Import questions</button>
-    </details>
-
-    <hr>
-
-    <h3>About</h3>
-    <p class="muted small">Daybreak 2.0.0. SAT prep, one day at a time.</p>
-    <p class="muted small db-trademark">SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.</p>
-
-    <button class="btn danger" id="reset-app">Reset all data</button>
+    <div class="set-group">
+      <h3>About</h3>
+      <p class="muted small">Daybreak 2.0.0. SAT prep, one day at a time.</p>
+      <p class="muted small db-trademark">SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.</p>
+      <button class="btn danger" id="reset-app">Reset all data</button>
+    </div>
   </section>
 
   <!-- ===== v2 feature screens (each owned by one js/ module) ===== -->
@@ -595,9 +598,9 @@ Explain: Why B is correct.</pre>
   <div id="search-overlay" hidden>
     <div class="search-header">
       <div class="search-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="search-input" placeholder="Search questions by keyword…" autocomplete="off" spellcheck="false">
-        <button class="search-clear-btn" id="search-clear" hidden aria-label="Clear">✕</button>
+        <svg class="i s" aria-hidden="true" style="color:var(--muted)"><use href="#i-search"/></svg>
+        <input type="search" id="search-input" placeholder="Search questions by keyword…" aria-label="Search questions" autocomplete="off" spellcheck="false">
+        <button class="search-clear-btn" id="search-clear" hidden aria-label="Clear"><svg class="i s"><use href="#i-x"/></svg></button>
       </div>
       <button class="btn-link" id="search-close">Cancel</button>
     </div>
@@ -607,7 +610,7 @@ Explain: Why B is correct.</pre>
       <button class="sf-btn" data-sf="rw">Reading &amp; Writing</button>
     </div>
     <div id="search-results" class="search-results">
-      <p class="search-hint muted small">Search across 749 questions by keyword, topic, or phrase.</p>
+      <p class="search-hint muted small">Search across all questions by keyword, topic, or phrase.</p>
     </div>
     <div id="search-actions" class="search-actions" hidden>
       <button class="btn primary big" id="search-practice-btn">Practice matched questions</button>

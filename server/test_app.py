@@ -328,6 +328,35 @@ class TestStaticAndHeaders(ServerCase):
             self.assertEqual(status, 200, path)
             self.assertTrue(resp.getheader('Content-Type').startswith(ctype), (path, resp.getheader('Content-Type')))
 
+    def test_gzip_large_text(self):
+        import gzip
+        big = '{"questions":[' + ','.join('{"id":"q%d","prompt":"Which choice completes the text?"}' % i for i in range(400)) + ']}'
+        with open(os.path.join(self.static, 'data', 'questions.json'), 'w') as fh:
+            fh.write(big)
+        status, raw, resp = self.request('GET', '/data/questions.json', headers={'Accept-Encoding': 'gzip, br'})
+        self.assertEqual(status, 200)
+        self.assertEqual(resp.getheader('Content-Encoding'), 'gzip')
+        self.assertEqual(resp.getheader('Vary'), 'Accept-Encoding')
+        self.assertTrue(resp.getheader('Content-Type').startswith('application/json'))
+        self.assertEqual(resp.getheader('Cache-Control'), 'no-cache')
+        body = raw if isinstance(raw, bytes) else None
+        if body is None:  # request() may decode JSON; fetch raw bytes directly
+            conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+            conn.request('GET', '/data/questions.json', headers={'Accept-Encoding': 'gzip'})
+            r = conn.getresponse(); body = r.read(); conn.close()
+        self.assertLess(len(body), len(big) // 3)
+        self.assertEqual(gzip.decompress(body).decode(), big)
+        # revalidation still gives 304 with the gzipped variant
+        lm = resp.getheader('Last-Modified')
+        status, _, resp = self.request('GET', '/data/questions.json', headers={'Accept-Encoding': 'gzip', 'If-Modified-Since': lm})
+        self.assertEqual(status, 304)
+        # no Accept-Encoding: plain bytes
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        conn.putrequest('GET', '/data/questions.json', skip_accept_encoding=True); conn.endheaders()
+        r = conn.getresponse(); plain = r.read(); conn.close()
+        self.assertIsNone(r.getheader('Content-Encoding'))
+        self.assertEqual(plain.decode(), big)
+
     def test_blocked_paths(self):
         for path in ('/.secret', '/data/', '/../app.py', '/%2e%2e/app.py', '/nope.html'):
             conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)

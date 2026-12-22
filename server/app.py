@@ -25,6 +25,7 @@ See server/README.md for what each one does.
 import argparse
 import base64
 import getpass
+import gzip
 import hashlib
 import hmac
 import http.server
@@ -74,6 +75,26 @@ EXTRA_TYPES = {
     '.txt': 'text/plain; charset=utf-8',
     '.html': 'text/html; charset=utf-8',
 }
+# Text files worth compressing: questions.json is ~9 MB raw, ~2.3 MB gzipped.
+GZIP_EXT = ('.json', '.js', '.css', '.html', '.svg', '.txt', '.md')
+_gzip_cache = {}  # fs path -> (mtime_ns, size, compressed bytes)
+_gzip_lock = threading.Lock()
+
+
+def gzipped(fs_path, st):
+    """Compressed bytes for a static file, cached until the file changes."""
+    key = (st.st_mtime_ns, st.st_size)
+    with _gzip_lock:
+        hit = _gzip_cache.get(fs_path)
+    if hit and hit[:2] == key:
+        return hit[2]
+    with open(fs_path, 'rb') as f:
+        data = gzip.compress(f.read(), compresslevel=6, mtime=0)
+    with _gzip_lock:
+        _gzip_cache[fs_path] = (*key, data)
+    return data
+
+
 NO_CACHE = ('/', '/index.html', '/landing.html', '/sw.js', '/config.js', '/manifest.json')
 
 CSP = "; ".join([
@@ -481,9 +502,41 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # never serve dotfiles (e.g. .DS_Store, .git)
         if any(part.startswith('.') for part in path.split('/') if part):
             return self.send_error(404)
+        if self._send_gzip(head):
+            return None
         if head:
             return super().do_HEAD()
         return super().do_GET()
+
+    def _send_gzip(self, head):
+        """Serve a compressible file gzipped when the client accepts it. False = not handled."""
+        if 'gzip' not in (self.headers.get('Accept-Encoding') or '').lower():
+            return False
+        fs_path = self.translate_path(self.path)
+        if os.path.isdir(fs_path):
+            fs_path = os.path.join(fs_path, 'index.html')
+        if not fs_path.endswith(GZIP_EXT) or not os.path.isfile(fs_path):
+            return False
+        st = os.stat(fs_path)
+        if st.st_size < 1024:
+            return False
+        last_mod = self.date_time_string(int(st.st_mtime))
+        if self.headers.get('If-Modified-Since') == last_mod and 'If-None-Match' not in self.headers:
+            self.send_response(304)
+            self.send_header('Vary', 'Accept-Encoding')
+            self.end_headers()
+            return True
+        body = gzipped(fs_path, st)
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(fs_path))
+        self.send_header('Content-Encoding', 'gzip')
+        self.send_header('Vary', 'Accept-Encoding')
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Last-Modified', last_mod)
+        self.end_headers()
+        if not head:
+            self.wfile.write(body)
+        return True
 
     def send_response(self, code, message=None):
         super().send_response(code, message)
