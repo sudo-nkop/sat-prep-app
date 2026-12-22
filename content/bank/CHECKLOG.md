@@ -114,3 +114,16 @@
 - inferences-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
 - audit fixes (bad_ids.json bank items) + blank-substitution sweep: 22 verified items edited in 6 files; relabeled 14 (3->1 ×14); fixed 7; moved to rejected 1 (near-duplicate ×1); audit/bad_ids.json bank items + blank-substitution sweep
 - audit relabel correction: 14 verified items edited in 3 files; relabeled 13 (1->2 ×13); fixed 0; moved to rejected 0; correction: audit parenthetical is the target rating
+- inferences-04.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- retroactive d3 re-rate, math: 89 verified items edited in 10 files; relabeled 89 (3->1 ×4, 3->2 ×85); fixed 0; moved to rejected 0; retroactive d3 re-rate, math (audit rubric)
+- retroactive d3 re-rate, R&W + de-personalize endowment-effect study: 37 verified items edited in 6 files; relabeled 36 (3->2 ×36); fixed 1; moved to rejected 0; retroactive d3 re-rate, R&W
+- core near-duplicate sweep (choice-set + number/text overlap vs content/core and app): 8 verified items edited in 7 files; relabeled 0; fixed 0; moved to rejected 8 (near-duplicate ×8); core near-duplicate sweep
+- cross-text-06.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- evidence-textual-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- inferences-05.json: 22 in, 20 passed, 2 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- inferences-06.json: 22 in, 17 passed, 5 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- linear-equations-one-var-03.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 6 (2->1 ×6)
+- linear-equations-one-var-04.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 4 (2->1 ×4)
+- linear-equations-one-var-05.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- linear-equations-one-var-06.json: 22 in, 22 passed, 0 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- linear-equations-two-var-03.json: 23 in, 23 passed, 0 fixed, 0 rejected; relabeled 8 (2->1 ×8)
