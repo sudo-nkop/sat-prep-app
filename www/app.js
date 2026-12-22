@@ -2598,7 +2598,8 @@ function scheduleReminder() {
 // ---------- service worker / PWA ----------
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    // Reading navigator.serviceWorker throws in an opaque-origin sandboxed frame.
+    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* no offline cache here */ }
   });
 }
 window.addEventListener('beforeinstallprompt', (e) => {
