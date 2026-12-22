@@ -3,24 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#003087">
-<title>SAT Practice</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Daybreak: Digital SAT prep with original practice questions, full-length adaptive tests and a countdown plan to your test date. Works offline.">
+<title>Daybreak: SAT prep, one day at a time</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
+<!-- v2 feature styles (one file per feature) -->
+<link rel="stylesheet" href="css/insights.css">
+<link rel="stylesheet" href="css/fulltest.css">
+<link rel="stylesheet" href="css/plan.css">
+<link rel="stylesheet" href="css/product.css">
 </head>
 <body>
 
 <header id="topbar">
   <button class="back-btn" id="back-btn" hidden aria-label="Back">←</button>
-  <h1 id="page-title">SAT Practice</h1>
+  <h1 id="page-title">Daybreak</h1>
   <button class="icon-btn" id="search-btn" aria-label="Search questions">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </button>
+  <button class="icon-btn" id="account-btn" aria-label="Account" title="Account">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
   </button>
   <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
 </header>
@@ -45,6 +55,10 @@
         <div class="stat"><span id="stat-accuracy">—</span><small>accuracy</small></div>
       </div>
     </div>
+
+    <!-- v2 mount points: countdown plan (js/plan.js) and weak topics (js/insights.js) -->
+    <div id="home-plan-card"></div>
+    <div id="home-insights-card"></div>
 
     <!-- Five tiles side by side -->
     <div class="menu-grid">
@@ -78,11 +92,11 @@
         <div class="tile-title">History</div>
         <div class="tile-sub">Past sessions</div>
       </button>
-      <button class="menu-tile" data-go="screen-import">
-        <div class="tile-icon">➕</div>
-        <div class="tile-tag">Add</div>
-        <div class="tile-title">Import</div>
-        <div class="tile-sub">Add questions</div>
+      <button class="menu-tile" data-go="screen-about">
+        <div class="tile-icon">🌅</div>
+        <div class="tile-tag">Daybreak</div>
+        <div class="tile-title">What you get</div>
+        <div class="tile-sub">Features &amp; plans</div>
       </button>
     </div>
 
@@ -182,7 +196,7 @@
         <div>
           <strong>Full SAT Practice Test</strong>
           <small>98 questions · ~2h 14min · 4 modules</small>
-          <div class="opt-detail">R&amp;W Module 1 → R&amp;W Module 2 → Math Module 1 → Math Module 2</div>
+          <div class="opt-detail">Adaptive like the real test: Module 2 of each section gets harder or easier based on Module 1. Ends with an estimated score range and a full mistake review.</div>
         </div>
       </button>
       <div class="test-options-row">
@@ -240,6 +254,7 @@
           <span class="mark-label">Mark for Review</span>
         </button>
       </div>
+      <div class="q-passage" id="q-passage" hidden></div>
       <div class="q-prompt" id="q-prompt"></div>
       <div class="choices" id="q-choices"></div>
       <div class="explanation" id="q-explanation" hidden>
@@ -389,10 +404,16 @@
       <div class="result-pct" id="result-pct">0%</div>
       <div class="result-bar-track"><div class="result-bar-fill" id="result-bar"></div></div>
     </div>
+    <!-- v2: estimated score range for full tests (js/fulltest.js) -->
+    <div id="results-estimate"></div>
     <div class="result-detail" id="result-time" hidden></div>
     <div class="result-breakdown" id="result-breakdown"></div>
+    <!-- v2: weak topics from this session (js/insights.js) -->
+    <div id="results-insights"></div>
 
     <h3>Review</h3>
+    <!-- v2: review filters / mistakes-only toggle (js/fulltest.js) -->
+    <div id="results-review-tools"></div>
     <div class="review-list" id="review-list"></div>
 
     <div class="results-export-row">
@@ -496,6 +517,17 @@ Explain: Why B is correct.</pre>
   <section class="screen" id="screen-settings" hidden>
     <h2>Settings</h2>
 
+    <!-- account / product (js/account.js) -->
+    <div class="db-settings-account">
+      <p class="muted small" id="settings-account-status">Not signed in. Your progress is saved on this device only.</p>
+      <div class="db-settings-row">
+        <button class="btn" data-go="screen-account">Account &amp; sync</button>
+        <button class="btn" data-go="screen-about">What you get</button>
+      </div>
+    </div>
+
+    <hr>
+
     <label class="field">
       <span>Practice reminder</span>
       <select id="reminder-interval">
@@ -527,12 +559,37 @@ Explain: Why B is correct.</pre>
 
     <hr>
 
+    <h3>Help</h3>
+    <p class="muted small">To report a wrong answer key or a typo, tap ⚑ Report on the question itself. For anything else, send a report here.</p>
+    <button class="btn" id="settings-report-btn">Report a problem</button>
+
+    <details class="db-advanced">
+      <summary>Advanced: import your own questions</summary>
+      <p class="muted small">Add questions from a worksheet or your own notes. They're saved on this device (and to your account if you're signed in) and mixed into every practice mode.</p>
+      <button class="btn" data-go="screen-import">Import questions</button>
+    </details>
+
+    <hr>
+
     <h3>About</h3>
-    <p class="muted small">SAT Practice v1.0 · Questions stored in <code>data/questions.json</code>. Add more by editing that file — see <code>data/README.md</code>.</p>
-    <a class="btn" id="settings-report-btn" href="https://github.com/sudo-nkop/sat-prep-app/issues/new?labels=bug&template=bug_report.md" target="_blank" rel="noopener">Report an issue on GitHub</a>
+    <p class="muted small">Daybreak 2.0.0. SAT prep, one day at a time.</p>
+    <p class="muted small db-trademark">SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.</p>
 
     <button class="btn danger" id="reset-app">Reset all data</button>
   </section>
+
+  <!-- ===== v2 feature screens (each owned by one js/ module) ===== -->
+  <!-- js/insights.js -->
+  <section class="screen" id="screen-insights" hidden></section>
+  <!-- js/fulltest.js -->
+  <section class="screen" id="screen-test-review" hidden></section>
+  <!-- js/plan.js -->
+  <section class="screen" id="screen-onboarding" hidden></section>
+  <section class="screen" id="screen-plan" hidden></section>
+  <!-- js/account.js -->
+  <section class="screen" id="screen-account" hidden></section>
+  <section class="screen" id="screen-about" hidden></section>
+  <div id="report-overlay" hidden></div>
 
   <!-- SEARCH OVERLAY -->
   <div id="search-overlay" hidden>
@@ -561,6 +618,12 @@ Explain: Why B is correct.</pre>
 
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
+<!-- v2 feature modules: loaded after app.js, use its globals + on()/emit() hooks -->
+<script src="js/insights.js"></script>
+<script src="js/fulltest.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/account.js"></script>
 </body>
 </html>
