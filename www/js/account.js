@@ -568,6 +568,13 @@
   function renderAccount() {
     const el = document.getElementById('screen-account');
     if (!el) return;
+    // Re-renders happen in the background (API check, sync finishing): keep what was typed,
+    // the open "Delete account" panel and the focused field.
+    const kept = {};
+    el.querySelectorAll('input[name]').forEach(i => { if (i.value) kept[i.closest('form')?.className + '|' + i.name] = i.value; });
+    const dangerOpen = !!el.querySelector('details.db-danger[open]');
+    const focused = document.activeElement && el.contains(document.activeElement) && document.activeElement.name
+      ? document.activeElement.closest('form')?.className + '|' + document.activeElement.name : null;
     const auth = getAuth();
     const queued = readJSON(AK.reportQueue, []).length;
     const noticeHtml = notice ? `<p class="db-notice" role="status">${esc(notice)}</p>` : '';
@@ -648,6 +655,12 @@
         </form>
         <p class="muted small">Forgot your password? Send a report from Settings with your email address and we'll reset it.</p>`;
     }
+    el.querySelectorAll('input[name]').forEach(i => {
+      const k = i.closest('form')?.className + '|' + i.name;
+      if (kept[k] != null) i.value = kept[k];
+      if (k === focused) i.focus();
+    });
+    if (dangerOpen) el.querySelector('details.db-danger')?.setAttribute('open', '');
     wireAccount(el);
   }
 
