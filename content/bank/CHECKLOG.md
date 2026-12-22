@@ -250,3 +250,8 @@
 - linear-equations-one-var-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 9 (3->2 ×9)
 - text-structure-purpose-08.json: 25 in, 24 passed, 1 fixed, 0 rejected; relabeled 8 (3->2 ×8)
 - area-volume-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- sample-statistics-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 8 (3->2 ×8)
+- one-variable-data-08.json: 25 in, 25 passed, 0 fixed, 0 rejected; relabeled 7 (3->2 ×7)
+- verb-forms-09.json: 30 in, 28 passed, 2 fixed, 0 rejected; relabeled 18 (3->2 ×18)
+- percentages-09.json: 30 in, 30 passed, 0 fixed, 0 rejected; relabeled 13 (3->2 ×13)
+- ratios-rates-units-09.json: 30 in, 30 passed, 0 fixed, 0 rejected; relabeled 14 (3->2 ×14)

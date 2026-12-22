@@ -1,0 +1,505 @@
+{
+ "questions": [
+  {
+   "id": "b-one-variable-data-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two data sets, $P$ and $Q$, each consist of 23 numbers. For each data set, the first quartile is the median of the 11 least numbers and the third quartile is the median of the 11 greatest numbers. The five-number summaries of the data sets are shown.\n\n| Data set | Minimum | First quartile | Median | Third quartile | Maximum |\n| $P$ | 10 | 18 | 25 | 30 | 42 |\n| $Q$ | 14 | 22 | 25 | 34 | 38 |\n\nWhich of the following must be true?",
+   "choices": {
+    "A": "More numbers in $Q$ than in $P$ are greater than 30.",
+    "B": "The interquartile range of $Q$ is greater than the interquartile range of $P$.",
+    "C": "The mean of $Q$ is greater than the mean of $P$.",
+    "D": "The standard deviation of $P$ is greater than the standard deviation of $Q$."
+   },
+   "answer": "A",
+   "explanation": "With 23 numbers in increasing order, the median is the 12th number, the 11 least numbers are the 1st through 11th (their median is the 6th number), and the 11 greatest are the 13th through 23rd (their median is the 18th number). In $P$ the 18th number is 30, so only the 19th through 23rd numbers can be greater than 30: at most 5 numbers. In $Q$ the 18th number is 34, so the 18th through 23rd numbers are all at least 34: at least 6 numbers greater than 30. So $Q$ must have more numbers greater than 30 than $P$ does. The other statements can fail: both interquartile ranges equal 12, and the mean and standard deviation are not fixed by a five-number summary.",
+   "rationales": {
+    "B": "Both interquartile ranges equal 12, since $30 - 18 = 12$ and $34 - 22 = 12$, so neither is greater than the other.",
+    "C": "The five-number summary does not fix the mean; for example, $P$ could have six numbers equal to 30 and five equal to 42 while $Q$'s free numbers sit at their lower limits, giving $P$ the larger mean.",
+    "D": "This assumes the larger range of $P$ forces a larger standard deviation, but if most numbers of $P$ cluster at 18, 25 and 30 while $Q$'s numbers sit at 14, 22, 34 and 38, $Q$ has the larger standard deviation."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of the 12 numbers 3, 5, 8, 10, 13, 15, 18, 20, 24, 27, 30, and 33. Then $n$ numbers, each equal to 40, are added to the data set, where $n$ is a positive integer. For each data set, the first quartile is the median of the lower half of the ordered values, and the third quartile is the median of the upper half; when the number of values is odd, the median value is excluded from both halves. What is the least value of $n$ for which the interquartile range of the new data set is less than the interquartile range of the original data set?",
+   "answer": "22",
+   "explanation": "The original quartiles are the medians of the lower half 3, 5, 8, 10, 13, 15 and the upper half 18, 20, 24, 27, 30, 33: 9 and 25.5, so the original interquartile range is 16.5. Adding 40s first raises the third quartile, and once $n \\ge 5$ more than a quarter of the values equal 40, so the third quartile is 40. The new interquartile range is then less than 16.5 only if the first quartile is greater than $40 - 16.5 = 23.5$. With $12 + n$ values, the lower half has $h$ values, where $h$ is $12 + n$ divided by 2 and rounded down, and for $n > 12$ the lower half contains all 12 original values followed by some 40s, so the first quartile is the median of those $h$ values. The first quartile reaches 24, the 9th original value, when $h = 17$, which happens first for $12 + n = 34$, so $n = 22$. For $n = 20$ and $n = 21$, $h = 16$ and the first quartile is $\\frac{20 + 24}{2} = 22$, giving an interquartile range of 18. For $n = 22$, the quartiles are 24 and 40, and the interquartile range is 16, less than 16.5."
+  },
+  {
+   "id": "b-one-variable-data-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "Each of 40 students rated a school play on a scale of 1 to 5. For each rating, the table shows the percent of the 40 students who gave that rating or a lower rating.\n\n| Rating | Cumulative percent of students |\n| 1 | 10 |\n| 2 | 35 |\n| 3 | 50 |\n| 4 | 80 |\n| 5 | 100 |\n\nWhich of the following correctly gives the mean and the median of the 40 ratings?",
+   "choices": {
+    "A": "The mean is 3.25, and the median is 3.",
+    "B": "The mean is 3, and the median is 3.5.",
+    "C": "The mean is 3.25, and the median is 4.",
+    "D": "The mean is 3.25, and the median is 3.5."
+   },
+   "answer": "D",
+   "explanation": "Convert the cumulative percents to counts of the 40 students: 4, 14, 20, 32 and 40 students gave a rating of at most 1, 2, 3, 4 and 5. So the numbers of students giving each rating are 4, 10, 6, 12 and 8. The mean is $\\frac{1(4) + 2(10) + 3(6) + 4(12) + 5(8)}{40} = \\frac{130}{40} = 3.25$. The median of 40 ratings is the mean of the 20th and 21st ratings in order. Exactly 20 students gave a rating of 3 or lower, so the 20th rating is 3 and the 21st rating is 4, and the median is $\\frac{3 + 4}{2} = 3.5$.",
+   "rationales": {
+    "A": "This reads the median as 3 because the cumulative percent reaches 50 at a rating of 3, but with 40 ratings the 21st rating is 4, so the median is 3.5.",
+    "B": "This takes the mean of the five possible ratings, 1 through 5, instead of weighting each rating by the 4, 10, 6, 12 and 8 students who gave it.",
+    "C": "This uses the first rating whose cumulative percent passes 50 as the median, ignoring that the median of an even number of ratings averages the 20th and 21st."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Each of four data sets consists of 20 numbers.\n\nData set $P$: ten 3s and ten 7s\nData set $Q$: one 1, eighteen 5s, and one 9\nData set $R$: four 2s, twelve 5s, and four 8s\nData set $S$: two 1s, sixteen 5s, and two 9s\n\nWhich data set has the greatest standard deviation?",
+   "choices": {
+    "A": "$P$",
+    "B": "$Q$",
+    "C": "$R$",
+    "D": "$S$"
+   },
+   "answer": "A",
+   "explanation": "Each data set is symmetric about 5, so each has mean 5, and the standard deviation is the square root of the mean squared distance from 5. In $P$, every number is exactly 2 from the mean, so the standard deviation is exactly 2. In $Q$, the mean squared distance is $\\frac{2(4^2)}{20} = 1.6$, so the standard deviation is about 1.26. In $R$, it is $\\frac{8(3^2)}{20} = 3.6$, giving about 1.90. In $S$, it is $\\frac{4(4^2)}{20} = 3.2$, giving about 1.79. Only $P$ has a standard deviation of 2, the greatest, even though its range, 4, is the smallest.",
+   "rationales": {
+    "B": "Data set $Q$ has the largest range, 8, but eighteen of its 20 numbers equal the mean, so its standard deviation is only about 1.26.",
+    "C": "Data set $R$ is close, but twelve of its numbers sit at the mean, giving a mean squared distance of 3.6 and a standard deviation of about 1.90, less than 2.",
+    "D": "Data set $S$ has the largest range along with $Q$, but sixteen of its numbers equal the mean, so its standard deviation is only about 1.79."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 7 positive integers. The median of the data set is 10, the mean is 11, and the range is 12. Which of the following could be the greatest number in the data set?",
+   "choices": {
+    "A": "13",
+    "B": "14",
+    "C": "17",
+    "D": "21"
+   },
+   "answer": "C",
+   "explanation": "Order the numbers $a_1 \\le a_2 \\le \\cdots \\le a_7$, and let $g = a_7$. Then $a_4 = 10$, the sum is $7(11) = 77$, and $a_1 = g - 12$. The sum is as large as possible when $a_2 = a_3 = 10$ and $a_5 = a_6 = g$, giving $(g - 12) + 30 + 3g = 4g + 18$; this must be at least 77, so $g \\ge 14.75$. The sum is as small as possible when $a_2 = a_3 = g - 12$ and $a_5 = a_6 = 10$, giving $3(g - 12) + 30 + g = 4g - 6$; this must be at most 77, so $g \\le 20.75$. So $g$ is an integer from 15 to 20, and only 17 is among the choices. For example, 5, 10, 10, 10, 10, 15, 17 has median 10, sum 77, and range 12.",
+   "rationales": {
+    "A": "With a greatest number of 13, the sum is at most $4(13) + 18 = 70$, which is less than the required 77, even though the least number, 1, is positive.",
+    "B": "This rounds the bound $g \\ge 14.75$ down instead of up; with $g = 14$ the sum is at most $4(14) + 18 = 74$, which is too small.",
+    "D": "This checks only that the least number, $21 - 12 = 9$, is at most the median; the smallest possible sum would then be $4(21) - 6 = 78$, which exceeds 77."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A store recorded the amount spent on every purchase made on one day. Each purchase was paid for in exactly one of three ways: cash, card, or mobile app. Of the purchases, $20\\%$ were paid in cash, and the number of purchases paid by card was twice the number paid by mobile app. The mean amount was $\\$50.00$ for cash purchases, $\\$38.00$ for card purchases, and $\\$41.20$ for all purchases. What was the mean amount, in dollars, of the purchases paid by mobile app?",
+   "answer": "41",
+   "explanation": "The card and app purchases make up the other $80\\%$ in a $2 : 1$ ratio, so card purchases are $\\frac{2}{3}(80\\%) = \\frac{8}{15}$ of all purchases and app purchases are $\\frac{4}{15}$. The overall mean is the weighted mean of the group means: $41.20 = 0.2(50) + \\frac{8}{15}(38) + \\frac{4}{15}m$, where $m$ is the app mean. This gives $41.20 = 10 + 20.2\\overline{6} + \\frac{4}{15}m$, so $\\frac{4}{15}m = 10.9\\overline{3}$ and $m = 41$. The mean app purchase was $\\$41$."
+  },
+  {
+   "id": "b-one-variable-data-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Each of the 25 students in a class took an exam. The median of the 25 scores was 80, and the mean of the 25 scores was 76. Which of the following must be true?",
+   "choices": {
+    "A": "At least one student scored less than 70.",
+    "B": "At least one student scored less than 72.",
+    "C": "More than half of the students scored less than 76.",
+    "D": "The range of the scores is at least 10."
+   },
+   "answer": "B",
+   "explanation": "The scores total $25(76) = 1{,}900$. Because the median, the 13th score in order, is 80, at least 13 scores are 80 or more, and those 13 scores total at least $13(80) = 1{,}040$. The other 12 scores therefore total at most $1{,}900 - 1{,}040 = 860$, so their mean is at most $\\frac{860}{12} \\approx 71.7$. Not all 12 can be 72 or more, so at least one student scored less than 72. The other claims can fail: for example, thirteen scores of 80, eight of 72 and four of 71 have median 80 and mean 76, yet no score is below 70, the range is 9, and only 12 scores are below 76.",
+   "rationales": {
+    "A": "Thirteen scores of 80, eight of 72 and four of 71 have mean 76 and median 80 with a lowest score of 71, so a score below 70 is not guaranteed.",
+    "C": "At least 13 scores equal 80 or more, which is above 76, so at most 12 of the 25 students can score below the mean.",
+    "D": "The scores 80 (13 times), 72 (8 times) and 71 (4 times) meet both conditions with a range of only 9, so a range of 10 is not guaranteed."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A librarian recorded the number of books each of 24 members borrowed in one month. The results are shown in the table.\n\n| Books borrowed | Number of members |\n| 1 | 5 |\n| 2 | 8 |\n| 3 | 3 |\n| 4 | 6 |\n| 5 | 2 |\n\nLater, data for some new members, each of whom borrowed 8 books, were added. The mean number of books borrowed for the new data set is 4. What is the median number of books borrowed for the new data set?",
+   "choices": {
+    "A": "2",
+    "B": "3",
+    "C": "3.5",
+    "D": "4"
+   },
+   "answer": "C",
+   "explanation": "The 24 original members borrowed $5 + 16 + 9 + 24 + 10 = 64$ books. If $k$ members who borrowed 8 books are added, $\\frac{64 + 8k}{24 + k} = 4$, so $64 + 8k = 96 + 4k$ and $k = 8$. The new data set has 32 values, so the median is the mean of the 16th and 17th values in order. The running totals are 5, 13, 16, 22 and 24 for 1 through 5 books, so the 16th value is 3 and the 17th value is 4. The median is $\\frac{3 + 4}{2} = 3.5$.",
+   "rationales": {
+    "A": "This is the median of the original 24 members; adding eight values of 8 above the median moves the middle positions from the 12th and 13th to the 16th and 17th.",
+    "B": "This is only the 16th value of the 32; with an even number of values, the median is the mean of the 16th value, 3, and the 17th value, 4.",
+    "D": "This is only the 17th value of the 32; the median must average it with the 16th value, which is 3, giving 3.5."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "In a course, a student's quiz average is the mean of the student's quiz scores after the lowest of 6 quiz scores is dropped. The course grade is $0.4Q + 0.6E$, where $Q$ is the quiz average and $E$ is the final exam score. Nadia scored 72, 85, 90, 64, and 88 on the first 5 quizzes and 89 on the final exam. What is the least score she can earn on the 6th quiz to have a course grade of at least 87?",
+   "answer": "85",
+   "explanation": "The course grade condition is $0.4Q + 0.6(89) \\ge 87$, so $0.4Q \\ge 33.6$ and $Q \\ge 84$. If the 6th score $x$ is less than 64, then $x$ is dropped and $Q = \\frac{72 + 85 + 90 + 64 + 88}{5} = 79.8$, which is too low. So $x \\ge 64$, the score 64 is dropped, and $Q = \\frac{72 + 85 + 90 + 88 + x}{5} = \\frac{335 + x}{5}$. Then $\\frac{335 + x}{5} \\ge 84$ gives $x \\ge 85$. The least score is 85, and it is indeed at least 64, so 64 is the dropped score."
+  },
+  {
+   "id": "b-one-variable-data-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The table shows the number of books read over the summer by the students in two classes, where $k$ is a positive integer.\n\n| Books read | Class 1 | Class 2 |\n| 0 | 2 | 1 |\n| 1 | 5 | 3 |\n| 2 | 6 | $k$ |\n| 3 | 4 | 7 |\n| 4 | 3 | 5 |\n\nThe data for the two classes are combined into one data set. What is the least value of $k$ for which the median of the combined data set is 2?",
+   "answer": "3",
+   "explanation": "Combined, the counts for 0 through 4 books are 3, 8, $6 + k$, 11 and 8, a total of $36 + k$ students, and $17 + k$ of them read 2 or fewer books. Only 11 read fewer than 2, so the median is 2 exactly when every middle position is at most $17 + k$. If $k$ is odd, the total is odd and the single middle position is $\\frac{37 + k}{2}$; requiring $\\frac{37 + k}{2} \\le 17 + k$ gives $k \\ge 3$. If $k$ is even, the middle positions are $\\frac{36 + k}{2}$ and $\\frac{36 + k}{2} + 1$; requiring $\\frac{38 + k}{2} \\le 17 + k$ gives $k \\ge 4$. Checking small values: $k = 1$ gives a median of 3, $k = 2$ gives 2.5, and $k = 3$ gives 39 students whose 20th value is 2. The least value is 3."
+  },
+  {
+   "id": "b-one-variable-data-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of 8 integers. Five of the integers are 12, 15, 19, 22, and 30, and the mean of all 8 integers is 20. What is the greatest possible value of the median of the data set?",
+   "answer": "20.5",
+   "explanation": "The 8 integers total $8(20) = 160$, so the three unknown integers $u \\le v \\le w$ total $160 - 98 = 62$. The median is the mean of the 4th and 5th values. The 4th value cannot be 22 or more, because that would require all three unknowns to be at least 22, a total of at least 66. If $u \\le 19$, the 4th value is at most 19 and the 5th at most 22, so the median is at most 20.5. If $u > 19$, the 4th value is $u$ and the 5th is at most $v$, and since $w \\ge v$, $u + 2v \\le 62$; with $u \\le v$ this forces $u + v \\le 41$ for integers, so again the median is at most 20.5. The value 20.5 is reached, for example, with 20, 21, 21: the list 12, 15, 19, 20, 21, 21, 22, 30 has total 160 and median 20.5. (Without the integer condition, $\\frac{62}{3}$ three times would give a larger median.)",
+   "accept": [
+    "41/2"
+   ]
+  },
+  {
+   "id": "b-one-variable-data-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A survey asked households how many pets they have. The results are shown in the table, where $k$ is a positive integer.\n\n| Number of pets | Number of households |\n| 0 | 7 |\n| 1 | 4 |\n| 2 | 8 |\n| 3 | $k$ |\n| 4 | 3 |\n\nFor how many values of $k$ is the mean number of pets greater than the median number of pets?",
+   "answer": "3",
+   "explanation": "There are $22 + k$ households, with a total of $4 + 16 + 3k + 12 = 32 + 3k$ pets, so the mean is $\\frac{32 + 3k}{22 + k}$, which is always less than 3. Since 19 households have 2 or fewer pets, the median is 2 while every middle position is at most 19: for odd totals this needs $\\frac{23 + k}{2} \\le 19$, and for even totals $\\frac{24 + k}{2} \\le 19$, so the median is 2 for $k \\le 15$. For those values, the mean exceeds 2 when $32 + 3k > 44 + 2k$, that is, $k > 12$, giving $k = 13, 14, 15$. For $k = 16$, the median is 2.5 and the mean is $\\frac{80}{38} \\approx 2.11$; for $k \\ge 17$, the median is 3 and the mean is less than 3. So there are 3 values of $k$."
+  },
+  {
+   "id": "b-one-variable-data-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two classes of 19 students each took the same test. For each class, the first quartile is the median of the 9 lowest scores and the third quartile is the median of the 9 highest scores. The five-number summaries of the scores are shown.\n\n| Class | Minimum | First quartile | Median | Third quartile | Maximum |\n| 1 | 50 | 60 | 70 | 80 | 95 |\n| 2 | 55 | 72 | 78 | 85 | 99 |\n\nThe 38 scores are combined into one data set. Which of the following could be the median of the combined data set?",
+   "choices": {
+    "A": "70",
+    "B": "71.5",
+    "C": "76.5",
+    "D": "79"
+   },
+   "answer": "C",
+   "explanation": "The combined median is the mean of the 19th and 20th of the 38 scores. In class 1, the 15th score is 80, so at most 14 scores are below 72; in class 2, the 5th score is 72, so at most 4 scores are below 72. At most 18 scores are below 72, so the 19th score is at least 72 and the median is at least 72. Similarly, at most 9 scores in each class (the 11th through 19th in class 1, which may exceed 78, and the 11th through 19th in class 2) are above 78, so at most 18 are above 78, the 20th score is at most 78, and the median is at most 78. The value 76.5 is possible: if class 1's 11th through 14th scores are 77 and class 2's 6th through 9th scores are 76, with the remaining free scores at their lower limits, the 19th and 20th combined scores are 76 and 77.",
+   "rationales": {
+    "A": "This is the median of class 1 alone; combining with class 2, whose scores are mostly higher, forces at least 20 of the 38 scores to be 72 or more.",
+    "B": "This lies between the two class medians, but at most 18 scores can be below 72, so the combined median cannot be less than 72.",
+    "D": "At most 18 of the 38 scores can be greater than 78, so the 20th score is at most 78 and the median cannot reach 79."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the 7 numbers 10, 12, 13, 15, 16, 18, and 26. An integer $x$ is added to the data set. For the new data set of 8 numbers, the first quartile is the median of the 4 least numbers, and the third quartile is the median of the 4 greatest numbers. A number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. For how many values of $x$ is 26 an outlier in the new data set?",
+   "choices": {
+    "A": "0",
+    "B": "6",
+    "C": "7",
+    "D": "8"
+   },
+   "answer": "C",
+   "explanation": "Without $x$, the quartiles are 12 and 18, the upper boundary is $18 + 1.5(6) = 27$, and 26 is not an outlier, so $x$ must shrink the spread. If $x \\le 10$, the quartiles are 11 and 17 and the boundary is 26, so 26 is not above it. For $x = 11$ and $x = 12$, the quartiles are 11.5 and 17 or 12 and 17, giving boundaries 25.25 and 24.5. For $13 \\le x \\le 16$, the quartiles are 12.5 and 17 and the boundary is 23.75. For $x = 17$, the quartiles are 12.5 and 17.5, giving 25. For $x = 18$, they are 12.5 and 18, giving $18 + 1.5(5.5) = 26.25$, which 26 does not exceed; larger $x$ gives an even larger boundary. So 26 is an outlier exactly for $x = 11, 12, \\ldots, 17$: 7 values.",
+   "rationales": {
+    "A": "This assumes adding a number inside the range cannot create an outlier, but values from 11 to 17 pull the quartiles together and lower the upper boundary below 26.",
+    "B": "This misses one endpoint of the interval from 11 to 17, such as $x = 11$, where the quartiles 11.5 and 17 give a boundary of 25.25 and 26 is an outlier.",
+    "D": "This includes $x = 18$, but then the quartiles are 12.5 and 18, the boundary is 26.25, and 26 is not more than 1.5 times the interquartile range above the third quartile."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A data set consists of the 9 numbers 6, 15, 16, 17, 18, 20, 21, 23, and 40. The first quartile is the median of the numbers less than the median, the third quartile is the median of the numbers greater than the median, and a number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. Every number that is an outlier in this data set is removed. Compared with the original data set, how do the mean and the median of the remaining numbers change?",
+   "choices": {
+    "A": "The mean decreases, and the median decreases.",
+    "B": "The mean decreases, and the median does not change.",
+    "C": "The mean decreases, and the median increases.",
+    "D": "The mean increases, and the median increases."
+   },
+   "answer": "A",
+   "explanation": "The median is 18. The numbers less than 18 are 6, 15, 16, 17, so the first quartile is 15.5; the numbers greater than 18 are 20, 21, 23, 40, so the third quartile is 22. The interquartile range is 6.5, and the boundaries are $15.5 - 9.75 = 5.75$ and $22 + 9.75 = 31.75$. Only 40 is an outlier; 6 is not, since $6 > 5.75$. Removing 40 leaves 8 numbers with mean $\\frac{136}{8} = 17$, less than the original mean $\\frac{176}{9} \\approx 19.6$, and median $\\frac{17 + 18}{2} = 17.5$, less than 18. Both decrease.",
+   "rationales": {
+    "B": "This happens only if 6 is also removed, but 6 is above the lower boundary 5.75; removing just 40 leaves 8 numbers whose median is 17.5.",
+    "C": "This takes the new median as the mean of 18 and 20, but after 40 is removed, the middle two of the 8 numbers are 17 and 18.",
+    "D": "This treats 6 as the only outlier; 6 is above the lower boundary 5.75, while 40 is above the upper boundary 31.75 and its removal lowers both measures."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the 11 numbers 20, 31, 32, 33, 34, 35, 36, 37, 39, 47, and 80. The first quartile is the median of the numbers less than the median, the third quartile is the median of the numbers greater than the median, and a number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. An analyst removes every outlier from the data set, then finds the outliers of the remaining numbers and removes them, and repeats this process until the remaining numbers have no outliers. How many numbers remain at the end?",
+   "choices": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "10"
+   },
+   "answer": "B",
+   "explanation": "For the 11 numbers, the median is 35, the first quartile is 32 and the third quartile is 39, so the interquartile range is 7 and the boundaries are $32 - 10.5 = 21.5$ and $39 + 10.5 = 49.5$. Both 20 and 80 are outliers. The remaining 9 numbers, 31 through 47, have median 35, first quartile 32.5 and third quartile 38, so the boundaries are $32.5 - 8.25 = 24.25$ and $38 + 8.25 = 46.25$, and now 47 is an outlier. The remaining 8 numbers, 31 through 39, have quartiles 32.5 and 36.5, so the boundaries are 26.5 and 42.5, and no number is an outlier. So 8 numbers remain.",
+   "rationales": {
+    "A": "This removes one more number, such as 39, in a final round, but for 31 through 39 the upper boundary is $36.5 + 1.5(4) = 42.5$, so 39 is not an outlier.",
+    "C": "This stops after the first round; removing 20 and 80 changes the quartiles, and 47 becomes an outlier among the remaining 9 numbers.",
+    "D": "This removes only 80, missing that 20 is below the lower boundary $32 - 1.5(7) = 21.5$, and it also misses the second round."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A gym recorded the number of fitness classes each of its 30 members attended in one week. For each number of classes, the table shows how many members attended that many classes or fewer, where $k$ is a positive integer.\n\n| Number of classes | Cumulative number of members |\n| 0 | 4 |\n| 1 | 11 |\n| 2 | $k$ |\n| 3 | 26 |\n| 4 | 30 |\n\nThe median number of classes attended is 2.5. What is the mean number of classes attended?",
+   "answer": "32/15",
+   "explanation": "With 30 members, the median is the mean of the 15th and 16th values. A median of 2.5 with whole-number values requires the 15th value to be 2 and the 16th to be 3, so exactly 15 members attended 2 or fewer classes: $k = 15$. Subtracting consecutive cumulative counts, the numbers of members attending 0, 1, 2, 3 and 4 classes are 4, 7, 4, 11 and 4. The total number of classes is $0 + 7 + 8 + 33 + 16 = 64$, so the mean is $\\frac{64}{30} = \\frac{32}{15} \\approx 2.133$.",
+   "accept": [
+    "2.133"
+   ]
+  },
+  {
+   "id": "b-one-variable-data-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The table shows the frequencies of the values 1 through 5 in three data sets, $P$, $Q$, and $R$, each consisting of 20 values.\n\n| Value | Frequency in $P$ | Frequency in $Q$ | Frequency in $R$ |\n| 1 | 1 | 10 | 4 |\n| 2 | 2 | 4 | 4 |\n| 3 | 3 | 3 | 4 |\n| 4 | 4 | 2 | 4 |\n| 5 | 10 | 1 | 4 |\n\nWhich of the following is true about the standard deviations of the three data sets?",
+   "choices": {
+    "A": "The standard deviation of $P$ is greater than the standard deviation of $Q$.",
+    "B": "The three data sets have equal standard deviations.",
+    "C": "The standard deviations of $P$ and $Q$ are equal, and both are greater than the standard deviation of $R$.",
+    "D": "The standard deviations of $P$ and $Q$ are equal, and both are less than the standard deviation of $R$."
+   },
+   "answer": "D",
+   "explanation": "Data set $Q$ is a mirror image of $P$: replacing each value $v$ in $P$ with $6 - v$ gives $Q$. Reflecting a data set does not change the distances from the mean, so $P$ (mean 4) and $Q$ (mean 2) have equal standard deviations. For $P$, the squared distances from 4 give $\\frac{1(9) + 2(4) + 3(1) + 4(0) + 10(1)}{20} = \\frac{30}{20} = 1.5$, so its standard deviation is about 1.22. For $R$ (mean 3), $\\frac{4(4 + 1 + 0 + 1 + 4)}{20} = 2$, so its standard deviation is about 1.41. So $P$ and $Q$ have equal standard deviations that are less than that of $R$.",
+   "rationales": {
+    "A": "This confuses a larger mean with a larger spread; $Q$ is the mirror image of $P$, so their values are equally spread about their means.",
+    "B": "All three use the same five values with the same range, but $R$ spreads its values evenly while half of $P$ sits at one value, giving $R$ the larger standard deviation.",
+    "C": "This treats the lopsided frequencies as extra spread, but half the values of $P$ sit at 5, just 1 from the mean of 4, so its mean squared distance is 1.5, less than 2 for $R$."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of 20 nonnegative numbers, and the mean of the data set is 40. The first quartile is the median of the 10 least numbers, and the third quartile is the median of the 10 greatest numbers. The first quartile is 40, and the third quartile is 56. A number is an outlier if it is more than 1.5 times the interquartile range below the first quartile or above the third quartile. What is the greatest possible number of outliers in the data set?",
+   "answer": "6",
+   "explanation": "The interquartile range is 16, so outliers are numbers less than $40 - 24 = 16$ or greater than $56 + 24 = 80$. Order the numbers $v_1 \\le \\cdots \\le v_{20}$. Then $v_5 + v_6 = 80$ and $v_{15} + v_{16} = 112$. Since $v_5 = 80 - v_6 \\ge 80 - 56 = 24$ and $v_{16} = 112 - v_{15} \\le 112 - 40 = 72$, only $v_1$ through $v_4$ can be low outliers and only $v_{17}$ through $v_{20}$ can be high outliers. Now use the sum, $20(40) = 800$. The numbers $v_5$ through $v_{16}$ total at least $80 + 8(40) + 112 = 512$, because $v_7$ through $v_{14}$ are each at least $v_6 \\ge 40$. Each of $v_{17}$ through $v_{20}$ is at least $v_{16} \\ge 56$, and each high outlier exceeds 80. With 3 high outliers the total would exceed $0 + 512 + 56 + 3(80) = 808 > 800$, so there are at most 2 high outliers. With 2 high outliers and all 4 low outliers, the total can be 800: four 0s, ten 40s, four 56s, and two 88s have quartiles 40 and 56, mean 40, and 6 outliers. So the greatest possible number is 6."
+  },
+  {
+   "id": "b-one-variable-data-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of 31 numbers. The first quartile is the median of the 15 least numbers, and the third quartile is the median of the 15 greatest numbers. The data set has a minimum of 4, a first quartile of 10, a median of 16, a third quartile of 21, a maximum of 40, and a mean of 18. Which of the following must be true?",
+   "choices": {
+    "A": "More than half of the numbers are less than the mean.",
+    "B": "Exactly 7 of the numbers are greater than 21.",
+    "C": "At least one of the numbers is equal to 18.",
+    "D": "At least 9 of the numbers are greater than 18."
+   },
+   "answer": "A",
+   "explanation": "With 31 numbers in order, the median is the 16th number, so the 1st through 16th numbers are all at most 16. Since the mean is 18, all 16 of these numbers are less than the mean, and 16 is more than half of 31. The other statements can fail. The third quartile is the 24th number, so the 25th through 30th numbers are at least 21 but may equal 21. For example, the list 4, seven 10s, eight 16s, seven 17s, 21, 21, five 31s, and 40 has the required five-number summary and total $31(18) = 558$, yet only 6 numbers exceed 21, none equals 18, and only 8 exceed 18.",
+   "rationales": {
+    "B": "The 24th number is 21, but the 25th through 30th numbers can also equal 21, so fewer than 7 numbers may be greater than 21.",
+    "C": "The mean need not be one of the data values; a list with this summary and a total of 558 can avoid 18 entirely.",
+    "D": "Only the 24th through 31st numbers, which are at least 21, must exceed 18; the 17th through 23rd can all be 17, leaving just 8 numbers above the mean."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set of whole numbers from 1 to 5 is summarized in the table, where $k$ is a positive integer.\n\n| Value | Frequency |\n| 1 | $k$ |\n| 2 | 2 |\n| 3 | 4 |\n| 4 | 7 |\n| 5 | 6 |\n\nThe data set has exactly one mode, and the mode is less than the mean, which is less than the median. Which of the following could be the value of $k$?",
+   "choices": {
+    "A": "8",
+    "B": "12",
+    "C": "15",
+    "D": "16"
+   },
+   "answer": "B",
+   "explanation": "For the mode to be less than the mean, the mode must be 1, so $k > 7$. The total of the values is $k + 4 + 12 + 28 + 30 = k + 74$ and there are $k + 19$ values. For $k = 12$: there are 31 values, the median is the 16th value, and since $12 + 2 = 14$ values are at most 2 and 18 are at most 3, the median is 3. The mean is $\\frac{86}{31} \\approx 2.77$. So $1 < 2.77 < 3$, as required. For $k = 8$, the mean $\\frac{82}{27} \\approx 3.04$ exceeds the median 3. For $k = 15$, the median is 2.5 and the mean is $\\frac{89}{34} \\approx 2.62$. For $k = 16$, the median is 2 and the mean is $\\frac{90}{35} \\approx 2.57$.",
+   "rationales": {
+    "A": "Here the mode is 1 and the median is 3, but the mean is $\\frac{82}{27} \\approx 3.04$, slightly greater than the median, so the order fails.",
+    "C": "With 34 values, the 17th value is 2 and the 18th is 3, so the median is 2.5, which is less than the mean $\\frac{89}{34} \\approx 2.62$.",
+    "D": "With 35 values, the median is the 18th value, which is 2, and the mean $\\frac{90}{35} \\approx 2.57$ is greater than the median."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Data set $P$ consists of 10 numbers with a mean of 34 and a median of 30. Data set $Q$ consists of 15 numbers with a mean of 32 and a median of 40. The two data sets are combined into one data set of 25 numbers. Which of the following must be true about the combined data set?",
+   "choices": {
+    "A": "The mean is 33.",
+    "B": "The median is 35.",
+    "C": "The mean is greater than the median.",
+    "D": "The median is at least 30 and at most 40."
+   },
+   "answer": "D",
+   "explanation": "The combined median is the 13th of 25 numbers. In $P$, the median is the mean of the 5th and 6th numbers, so at least 5 numbers are at most 30 and at least 5 are at least 30. In $Q$, the median is the 8th number, so at least 8 numbers are at most 40 and at least 8 are at least 40. So at least $5 + 8 = 13$ numbers are at most 40, making the 13th number at most 40, and at least 13 numbers are at least 30, making the 13th number at least 30. The other claims can fail. The combined mean is $\\frac{10(34) + 15(32)}{25} = 32.8$, not 33. If $P$ is nine 30s and one 70 and $Q$ is seven numbers equal to $\\frac{160}{7}$ and eight 40s, the median is 30; if $P$ is five 10s, four 50s and one 90 with the same $Q$, the median is 40, which is greater than the mean.",
+   "rationales": {
+    "A": "This averages the two means without weighting by size; the combined mean is $\\frac{340 + 480}{25} = 32.8$.",
+    "B": "This averages the two medians, but the combined median depends on how the values are arranged; it can be 30 or 40, for example.",
+    "C": "The mean is always 32.8, but the median can be as high as 40, for example when the 13th number is one of the 40s in $Q$."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A researcher recorded the times, in minutes, that 20 people waited for a bus. The results are grouped in the table. Each interval includes its left endpoint but not its right endpoint.\n\n| Waiting time (minutes) | Number of people |\n| 0 to 10 | 4 |\n| 10 to 20 | 6 |\n| 20 to 30 | 7 |\n| 30 to 40 | 3 |\n\nWhich of the following could be the mean waiting time, in minutes, of the 20 people?",
+   "choices": {
+    "A": "14",
+    "B": "14.5",
+    "C": "24.5",
+    "D": "25"
+   },
+   "answer": "B",
+   "explanation": "The mean is least when every time is at the left endpoint of its interval, which is allowed: $\\frac{4(0) + 6(10) + 7(20) + 3(30)}{20} = \\frac{290}{20} = 14.5$. If every time were at the right endpoint, the mean would be $\\frac{4(10) + 6(20) + 7(30) + 3(40)}{20} = \\frac{490}{20} = 24.5$, but right endpoints are excluded, so each time is strictly less than its right endpoint and the mean is strictly less than 24.5. The possible means satisfy $14.5 \\le \\text{mean} < 24.5$, so of the choices only 14.5 could be the mean.",
+   "rationales": {
+    "A": "The mean cannot be less than 14.5, the value obtained when every time sits at the left endpoint of its interval, so 14 is impossible.",
+    "C": "This mean requires every time to equal its interval's right endpoint, but each interval excludes its right endpoint, so the mean is always less than 24.5.",
+    "D": "This exceeds even the right-endpoint total of 490 minutes divided by 20, and no time can reach its right endpoint, so 25 is impossible."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A teacher has two sections of a course. Section 2 has 30 students, and their mean score on a test was 80. Two students transferred from section 2 to section 1, and their test scores went with them. After the transfer, the mean score in section 2 was 80.5, and the mean score in section 1 was 0.5 point higher than it was before the transfer. Before the transfer, the mean score in section 1 was 70. How many students were in section 1 before the transfer?",
+   "choices": {
+    "A": "6",
+    "B": "8",
+    "C": "10",
+    "D": "12"
+   },
+   "answer": "C",
+   "explanation": "Section 2's scores totaled $30(80) = 2{,}400$ before and $28(80.5) = 2{,}254$ after, so the two transferred scores total 146 (mean 73). If section 1 had $n$ students, its total went from $70n$ to $70n + 146$ with $n + 2$ students, and $\\frac{70n + 146}{n + 2} = 70.5$. Then $70n + 146 = 70.5n + 141$, so $0.5n = 5$ and $n = 10$. Equivalently, the two scores together are $146 - 2(70.5) = 5$ points above the new mean, and that surplus must be balanced by the original $n$ students, whose scores are on average 0.5 point below it: $0.5n = 5$.",
+   "rationales": {
+    "A": "This divides the 3-point gap between 73 and 70 by 0.5, ignoring that two students transferred and that the new count is $n + 2$.",
+    "B": "This sets $2(2.5) = 0.5(n + 2)$, as if all $n + 2$ students were below the new mean, which gives $n + 2 = 10$ and $n = 8$; only the $n$ original students are below it.",
+    "D": "This compares the transferred scores with the old mean, $2(73 - 70) = 0.5n$, but the new mean of 70.5 already includes the two transferred scores."
+   }
+  },
+  {
+   "id": "b-one-variable-data-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A survey asked 24 people how many concerts they attended last year. The results are shown in the table.\n\n| Concerts attended | Number of people |\n| 0 | 6 |\n| 1 | 9 |\n| 2 | 4 |\n| 3 | 3 |\n| 4 | 2 |\n\nResponses from $k$ more people, each of whom attended 10 concerts, are added to the data, where $k$ is a positive integer. For how many values of $k$ is the median of the new data set equal to the median of the original data set and the mean of the new data set more than 1 greater than its median?",
+   "choices": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "B",
+   "explanation": "The original median is the mean of the 12th and 13th values; 15 people attended at most 1 concert and 6 attended none, so the median is 1. After adding $k$ values of 10 above the median, the median stays 1 as long as every middle position is at most 15: for an odd total $\\frac{25 + k}{2} \\le 15$, and for an even total $\\frac{24 + k}{2} + 1 \\le 15$, so $k \\le 5$. The original total is $9 + 8 + 9 + 8 = 34$, so the new mean is $\\frac{34 + 10k}{24 + k}$, and it exceeds $1 + 1 = 2$ when $34 + 10k > 48 + 2k$, that is, $k > 1.75$. So $k = 2, 3, 4, 5$: 4 values.",
+   "rationales": {
+    "A": "This leaves out one valid value, such as $k = 5$, where the 29 values have the 15th value equal to 1 and the mean $\\frac{84}{29} \\approx 2.9$ exceeds 2.",
+    "C": "This counts $k = 1$ through 5 using only the median condition; for $k = 1$ the mean is $\\frac{44}{25} = 1.76$, which is not more than 1 greater than the median.",
+    "D": "This allows $k = 6$, but then the 30 values have 16th value 2, so the median becomes 1.5 and no longer equals the original median."
+   }
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "questions": [
+  {
+   "id": "b-sample-statistics-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A state parks agency surveyed a random sample of 900 adults in the state about trail use. The margin of error for the percent of all adults in the state who used a state trail last year was 3.2 percentage points. Of the 900 respondents, 225 were aged 18 to 29, and the agency also estimated the percent of all adults in the state aged 18 to 29 who used a state trail, using only those 225 respondents. For a new random sample of adults in the state, the agency wants the margin of error for the estimate for adults aged 18 to 29 to be at most 4 percentage points. Assume that every margin of error in this situation, for the whole sample or for an age group, equals $\\frac{k}{\\sqrt{n}}$ percentage points, where $n$ is the number of respondents used and $k$ is the same constant for all such estimates, and that exactly 25% of the respondents in the new sample will be aged 18 to 29. What is the minimum total number of adults the new sample must include?",
+   "answer": "2304",
+   "explanation": "The subgroup estimate uses only 225 respondents, which is $\\frac{1}{4}$ of 900, so its margin of error is $3.2\\sqrt{\\frac{900}{225}}=3.2(2)=6.4$ percentage points. To bring 6.4 down to 4, $\\sqrt{n}$ must grow by a factor of $\\frac{6.4}{4}=1.6$, so the number of respondents aged 18 to 29 must be $225(1.6)^2=576$. Since these respondents are 25% of the new sample, the total sample must be $\\frac{576}{0.25}=2{,}304$ adults. (Using the 3.2-point margin for the whole sample would give only 576, and stopping at the subgroup count would also give 576.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A music streaming service used a random sample of 400 of its subscribers to estimate the percent of all its subscribers who listen to podcasts on the service. It reported that the plausible values for this percent range from 47.1% to 56.9%; this range was found by adding the margin of error to and subtracting it from the sample percent. Later, in a second random sample of 900 subscribers from the same population, 486 said they listen to podcasts on the service, and the margin of error was computed in the same way, at the same confidence level. Assume the margin of error is inversely proportional to the square root of the sample size. Which statement about the claim that more than half of all subscribers listen to podcasts on the service is best supported by the second sample?",
+   "choices": {
+    "A": "The second sample does not support the claim, because its range of plausible values, 49.1% to 58.9%, includes 50%.",
+    "B": "The second sample does not support the claim, because its range of plausible values, about 46.7% to 61.4%, includes 50%.",
+    "C": "The second sample supports the claim, because its range of plausible values, about 50.7% to 57.3%, lies entirely above 50%.",
+    "D": "The second sample supports the claim, because its range of plausible values, about 51.8% to 56.2%, lies entirely above 50%."
+   },
+   "answer": "C",
+   "explanation": "From the first range, the margin of error for $n=400$ is $\\frac{56.9-47.1}{2}=4.9$ points. For $n=900$ it is $4.9\\sqrt{\\frac{400}{900}}=4.9\\cdot\\frac{2}{3}\\approx3.27$ points. The second sample percent is $\\frac{486}{900}=54\\%$, so its range is about $54\\pm3.27$, or 50.7% to 57.3%. Every plausible value from the second sample is above 50%, so the second sample supports the claim (the first sample, whose range includes 50%, did not).",
+   "rationales": {
+    "A": "This keeps the first sample's 4.9-point margin of error, but the second sample is larger, so its margin of error is only about 3.3 points.",
+    "B": "This multiplies the margin of error by 1.5, but a larger sample gives a smaller margin; the margin should be divided by $\\sqrt{\\frac{900}{400}}=1.5$.",
+    "D": "This scales the margin by $\\frac{400}{900}$ instead of by $\\sqrt{\\frac{400}{900}}$, so the stated range of about 51.8% to 56.2% is too narrow."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A town library has a goal that the households in the town borrow a mean of at least 2 books per month. A random sample of 60 of the town's households was asked how many library books the household borrowed last month. Of the sampled households, 9 borrowed 0 books, 15 borrowed 1 book, 18 borrowed 2 books, 12 borrowed 3 books, and 6 borrowed 4 books. The margin of error for the mean number of books borrowed last month by all households in the town is 0.30 book. Which of the following is best supported?",
+   "choices": {
+    "A": "Plausible values for the mean of all households are 1.55 to 2.15 books, so it is plausible, but not established, that the goal was met last month.",
+    "B": "The goal was met last month, because the median number of books borrowed by the sampled households is 2.",
+    "C": "The goal was not met last month, because the sample mean, 1.85 books, is less than 2 books.",
+    "D": "The goal was met last month, because the greatest plausible value for the mean, 2.15 books, is greater than 2 books."
+   },
+   "answer": "A",
+   "explanation": "The sampled households borrowed $0(9)+1(15)+2(18)+3(12)+4(6)=111$ books, so the sample mean is $\\frac{111}{60}=1.85$ books. Plausible values for the mean of all households are $1.85\\pm0.30$, or 1.55 to 2.15 books. Some plausible values are at least 2 and some are below 2, so meeting the goal is plausible but not established. The median, 2, is irrelevant because the goal concerns the mean.",
+   "rationales": {
+    "B": "The goal concerns the mean, not the median; the sample mean is $\\frac{111}{60}=1.85$ books, and the plausible means range from 1.55 to 2.15.",
+    "C": "This ignores the 0.30 margin of error; plausible values for the mean of all households run up to 2.15 books, so meeting the goal is plausible.",
+    "D": "One plausible value above 2 does not establish the goal, because means as low as 1.55 books are also plausible."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A city has 50,000 adult residents. A survey firm randomly selected 600 adults from the city's list of residential utility account holders, which includes 80% of the city's adult residents; the other 20% are not on the list. Of the 600 adults surveyed, 240 said they compost food scraps. The margin of error for the percent of all adults on the list who compost is 4 percentage points. Without making any assumption about the adults who are not on the list, which of the following gives all plausible values for the percent of all the city's adult residents who compost?",
+   "choices": {
+    "A": "36% to 44%",
+    "B": "28.8% to 55.2%",
+    "C": "28.8% to 35.2%",
+    "D": "32% to 52%"
+   },
+   "answer": "B",
+   "explanation": "The sample percent is $\\frac{240}{600}=40\\%$, so plausible values for adults on the list are 36% to 44%. The overall percent is $0.8p+0.2q$, where $p$ is the percent on the list and $q$, the percent among adults not on the list, could be anything from 0% to 100%. The least plausible value is $0.8(36)+0.2(0)=28.8\\%$, and the greatest is $0.8(44)+0.2(100)=55.2\\%$.",
+   "rationales": {
+    "A": "This applies the list-based range to the whole city, but 20% of adults were never on the list, and nothing is known about them.",
+    "C": "This assumes that none of the adults who are not on the list compost, but without assumptions they could all compost, adding up to 20 points.",
+    "D": "This accounts for the adults not on the list but uses only the sample percent, 40%, and ignores the 4-point margin of error."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A complete census of all the farms in a county five years ago found that exactly 40% of them used cover crops. This year, a random sample of 1,000 of the county's farms found that 46% use cover crops, and the margin of error for the percent of all the county's farms that use cover crops this year is 3 percentage points. Which of the following is best supported?",
+   "choices": {
+    "A": "The percent of farms using cover crops has increased by at least 7.5 percentage points since the census.",
+    "B": "It is plausible that the percent of farms using cover crops increased by 10 percentage points since the census.",
+    "C": "The percent of farms using cover crops has increased by at least 15% of its earlier value since the census.",
+    "D": "Every plausible value this year is at least 3 percentage points above the census value, and it is plausible that the percent rose by more than 20% of its earlier value."
+   },
+   "answer": "D",
+   "explanation": "The census value, 40%, is exact. Plausible values this year are $46\\pm3$, or 43% to 49%, so the increase is plausibly 3 to 9 percentage points; it is at least 3 points. So the data support an increase of at least 3 points. Relative to the earlier value, the increase is plausibly $\\frac{3}{40}=7.5\\%$ to $\\frac{9}{40}=22.5\\%$, so an increase of more than 20% of the earlier value is plausible.",
+   "rationales": {
+    "A": "7.5% is the least plausible increase relative to 40%, not in percentage points; the least plausible increase is 3 percentage points.",
+    "B": "A 10-point increase would mean 50% this year, but the greatest plausible value this year is 49%, so the increase is at most 9 points.",
+    "C": "15% of 40 comes from the sample percent, 46%; with 43% plausible, the relative increase could be as small as 7.5%."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A hospital network wants evidence that a vitamin supplement causes faster recovery after a certain surgery for all of the network's patients who have that surgery. Four studies were done, each with 300 patients who had the surgery, and each reported how many fewer days the supplement group took to recover, on average, along with a margin of error for that difference. Study 1 randomly selected 300 of the network's patients, and each patient chose whether to take the supplement: 1.8 days fewer, margin of error 0.9 day. Study 2 used 300 of the network's patients who volunteered and randomly assigned half to take the supplement: 1.6 days fewer, margin of error 0.8 day. Study 3 randomly selected 300 of the network's patients and randomly assigned half to take the supplement: 0.6 day fewer, margin of error 0.9 day. Study 4 randomly selected 300 of the network's patients and randomly assigned half to take the supplement: 1.2 days fewer, margin of error 0.7 day. Which study provides the evidence the network wants?",
+   "choices": {
+    "A": "Study 4",
+    "B": "Study 1",
+    "C": "Study 2",
+    "D": "Study 3"
+   },
+   "answer": "A",
+   "explanation": "A causal conclusion needs random assignment, and extending it to all of the network's patients needs random selection; only Studies 3 and 4 have both. Study 3's plausible differences are $0.6\\pm0.9$, or $-0.3$ to 1.5 days, which include 0. Study 4's are $1.2\\pm0.7$, or 0.5 to 1.9 days, all positive. So Study 4 alone shows convincingly that the supplement shortens recovery for the network's patients.",
+   "rationales": {
+    "B": "Patients chose whether to take the supplement, so other differences between the groups could explain faster recovery; this shows only an association.",
+    "C": "Random assignment supports a causal claim, but only for patients like the volunteers, not for all of the network's surgery patients.",
+    "D": "Its design is right, but the plausible differences, $-0.3$ to 1.5 days, include 0, so the effect is not convincing."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "An engineer tested a random sample of 40 light bulbs from a large shipment and reported that the plausible values for the mean lifetime of all bulbs in the shipment range from 1,172 to 1,252 hours; this range was found by adding the margin of error to and subtracting it from the sample mean. Later, the engineer found that one bulb's lifetime had been recorded as 1,880 hours when it was actually 1,080 hours. After this value was corrected, the margin of error recomputed from the corrected data was 38 hours. What is the least plausible value, in hours, for the mean lifetime of all bulbs in the shipment based on the corrected data?",
+   "answer": "1154",
+   "explanation": "The original sample mean is the center of the range: $\\frac{1{,}172+1{,}252}{2}=1{,}212$ hours, so the 40 lifetimes added to $40(1{,}212)=48{,}480$ hours. The correction lowers the sum by $1{,}880-1{,}080=800$ hours, so the corrected mean is $\\frac{48{,}480-800}{40}=1{,}192$ hours, which is $\\frac{800}{40}=20$ hours lower. The least plausible value is $1{,}192-38=1{,}154$ hours. (Lowering the mean by the full 800 hours or keeping the old margin of 40 hours gives a wrong value.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A national park has three entrance gates, and only the north gate has a vehicle counter. In July, the counter recorded exactly 3,600 vehicles entering through the north gate. In a random sample of 250 of the vehicles that entered the park in July through any gate, 60 had entered through the north gate. The margin of error for the percent of all July vehicles that entered through the north gate is 5 percentage points. Which of the following best describes the plausible values for the total number of vehicles that entered the park in July?",
+   "choices": {
+    "A": "From 14,250 to 15,750",
+    "B": "From about 12,400 to about 17,600",
+    "C": "From about 12,400 to about 18,900",
+    "D": "From 2,850 to 4,350"
+   },
+   "answer": "C",
+   "explanation": "The sample percent is $\\frac{60}{250}=24\\%$, so plausible values for the north-gate percent are 19% to 29%. The 3,600 north-gate vehicles are that percent of the total $T$, so $T=\\frac{3{,}600}{p}$. Dividing by the largest plausible percent gives the smallest total: $\\frac{3{,}600}{0.29}\\approx12{,}414$; dividing by the smallest gives $\\frac{3{,}600}{0.19}\\approx18{,}947$. So the total is plausibly from about 12,400 to about 18,900 (the best estimate, 15,000, is not at the center).",
+   "rationales": {
+    "A": "This takes 5% of the estimate 15,000 as the margin, but the margin applies to the percent; dividing 3,600 by 29% and 19% gives about 12,400 to 18,900.",
+    "B": "This assumes the range of totals is centered on 15,000; because the total is 3,600 divided by the percent, the upper end is about 18,900.",
+    "D": "These are plausible numbers of north-gate vehicles, 19% to 29% of 15,000, not the total number of vehicles that entered the park."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A city has 40,000 households. Four groups each estimated the percent of all households in the city that have a rain barrel. Group 1 surveyed 500 shoppers at a garden center and found 22%, with a margin of error of 3.6 percentage points. Group 2 posted an online survey that 1,200 residents chose to answer and found 15%, with a margin of error of 2.0 percentage points. Group 3 randomly selected 300 households from a complete list of the city's households and found 6%, with a margin of error of 2.7 percentage points. Group 4 randomly selected 300 households from a list of the households in one neighborhood of the city and found 9%, with a margin of error of 3.2 percentage points. Based on these studies, which of the following is the most appropriate statement about all households in the city?",
+   "choices": {
+    "A": "It is plausible that between 18.4% and 25.6% of the city's households have a rain barrel.",
+    "B": "It is plausible that between 3.3% and 8.7% of the city's households have a rain barrel.",
+    "C": "It is plausible that between 13% and 17% of the city's households have a rain barrel.",
+    "D": "It is plausible that between 5.8% and 12.2% of the city's households have a rain barrel."
+   },
+   "answer": "B",
+   "explanation": "Only Group 3 selected households at random from the whole population of interest, the city's households, so only its result can be generalized to the city. Its plausible values are $6\\pm2.7$, or 3.3% to 8.7%. Group 1 (garden-center shoppers) and Group 2 (self-selected respondents) used biased samples, and Group 4's random sample represents only one neighborhood. A margin of error does not correct any of these problems.",
+   "rationales": {
+    "A": "Garden-center shoppers are likely more interested in gardening than typical residents, so Group 1's sample is biased and cannot represent the city.",
+    "C": "Group 2's respondents chose to answer, so the sample is self-selected; its larger size and smaller margin of error do not remove that bias.",
+    "D": "Group 4 sampled only one neighborhood, so its result applies to that neighborhood, not to all 40,000 households in the city."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A fish farm harvested salmon from one of its pens last week, and the harvested salmon weighed 18,700 kilograms in all. The farm weighed a random sample of the harvested salmon and found a mean weight of 2.4 kilograms per fish. The margin of error for the mean weight of all the harvested salmon is 0.2 kilogram. Based on this information, what is the greatest plausible number of salmon that were harvested?",
+   "answer": "8500",
+   "explanation": "Plausible values for the mean weight of all harvested salmon are $2.4\\pm0.2$, or 2.2 to 2.6 kg. The number of salmon $N$ satisfies $N\\times(\\text{mean weight})=18{,}700$, so $N=\\frac{18{,}700}{\\text{mean weight}}$. The greatest $N$ comes from the least plausible mean: $\\frac{18{,}700}{2.2}=8{,}500$ salmon. (The sample mean gives the estimate of about 7,792, and the greatest plausible mean, 2.6 kg, gives the least plausible number, about 7,192.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A high school has 1,200 students in 40 homerooms. Every student is in exactly one homeroom, and homeroom sizes range from 20 to 40 students. Three plans for surveying students are proposed.\nPlan 1: Randomly select 4 of the 40 homerooms and survey every student in them.\nPlan 2: Randomly select 3 students from each of the 40 homerooms.\nPlan 3: Number the students 1 through 1,200 in alphabetical order, randomly choose a starting number from 1 to 10, and survey that student and every 10th student after that one.\nWhich of these plans give every student at the school the same probability of being surveyed?",
+   "choices": {
+    "A": "Plans 1 and 3 only",
+    "B": "Plan 3 only",
+    "C": "Plans 2 and 3 only",
+    "D": "Plans 1, 2, and 3"
+   },
+   "answer": "A",
+   "explanation": "Find each student's chance under each plan. Plan 1: a student is surveyed exactly when the student's homeroom is chosen, which has probability $\\frac{4}{40}=\\frac{1}{10}$ for every homeroom regardless of size. Plan 2: a student in a homeroom of 20 has probability $\\frac{3}{20}$, but a student in a homeroom of 40 has only $\\frac{3}{40}$, so chances differ. Plan 3: each student is surveyed for exactly one of the 10 equally likely starting numbers, so the probability is $\\frac{1}{10}$. Plans 1 and 3 give equal chances.",
+   "rationales": {
+    "C": "Choosing 3 students from every homeroom is not equal for students: a student in a homeroom of 20 has chance $\\frac{3}{20}$, one in a homeroom of 40 only $\\frac{3}{40}$.",
+    "D": "Plan 2 does not qualify, because students in small homerooms are twice as likely to be chosen as students in homerooms of 40.",
+    "B": "Plan 1 also gives every student a $\\frac{1}{10}$ chance, because each homeroom is equally likely to be chosen no matter how many students it has."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A school district has 7,200 students: 1,200 seniors and 6,000 students in other grades. The district asked all 1,200 seniors whether they favor a later start time, and 960 of them said yes. For the other 6,000 students, the district surveyed a random sample of 370, of whom 40% favor a later start time; the margin of error for the percent of all 6,000 non-seniors who favor it is 5 percentage points. Which of the following is best supported about the percent of all 7,200 students who favor a later start time?",
+   "choices": {
+    "A": "Plausible values range from 35% to 45%, so it is not plausible that a majority of all 7,200 students favor it.",
+    "B": "Plausible values range from 55% to 65%, so it is established that a majority of all 7,200 students favor it.",
+    "C": "Plausible values range from about 41.7% to about 51.7%, so it is plausible, but not established, that a majority favor it.",
+    "D": "Plausible values range from 42.5% to about 50.8%, so it is plausible, but not established, that a majority of all 7,200 students favor it."
+   },
+   "answer": "D",
+   "explanation": "The seniors are counted completely: 960 favor. Among the 6,000 non-seniors, plausible percents are 35% to 45%, or $0.35(6{,}000)=2{,}100$ to $0.45(6{,}000)=2{,}700$ students. The total is plausibly $960+2{,}100=3{,}060$ to $960+2{,}700=3{,}660$ of 7,200, which is $\\frac{3{,}060}{7{,}200}=42.5\\%$ to $\\frac{3{,}660}{7{,}200}\\approx50.8\\%$. Values above 50% are plausible, but so are values below it, so a majority is plausible but not established.",
+   "rationales": {
+    "A": "This uses only the non-senior sample and ignores the 960 seniors who are known to favor a later start, which raises the overall percent.",
+    "B": "This averages 80% and 40% as if the groups were the same size; there are five times as many non-seniors as seniors.",
+    "C": "The estimate of about 46.7% is right, but only the 6,000 non-seniors carry uncertainty, so the margin is $\\frac{6{,}000}{7{,}200}(5)\\approx4.2$ points, not 5."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A city of 48,000 residents has a target that more than 60% of its residents rate the city's parks as good. In a random sample of 500 residents, 315 rated the parks as good, and the margin of error for the percent of all residents who rate the parks as good is 4.2 percentage points. Which of the following statements are supported by these results?\nI. It is plausible that the city has met its target.\nII. The results show convincingly that the city has met its target.\nIII. It is plausible that no more than 28,000 of the city's residents rate the parks as good.",
+   "choices": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "I, II, and III",
+    "D": "I only"
+   },
+   "answer": "D",
+   "explanation": "The sample percent is $\\frac{315}{500}=63\\%$, so plausible values are $63\\pm4.2$, or 58.8% to 67.2%. Statement I: values above 60% are plausible, so it is supported. Statement II: values from 58.8% to 60% are also plausible, so meeting the target is not established. Statement III: $\\frac{28{,}000}{48{,}000}\\approx58.3\\%$, and the least plausible count is $0.588(48{,}000)\\approx28{,}224$, so at most 28,000 is not plausible. Only I is supported.",
+   "rationales": {
+    "A": "Statement II fails: plausible values start at 58.8%, below the 60% target, so meeting the target is not established.",
+    "B": "No more than 28,000 of 48,000 means at most about 58.3%, which is below the least plausible value, 58.8%, so statement III fails.",
+    "C": "Plausible values from 58.8% to 60% show the target is not established, and 28,000 residents is under 58.8% of 48,000."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A pilot study used a random sample of 64 trees in a forest and reported that the plausible values for the mean trunk diameter of all trees in the forest range from 49.0 to 55.0 centimeters; this range was found by adding the margin of error to and subtracting it from the sample mean. A follow-up study will use a new random sample of 256 trees from the same forest. Assume the margin of error is inversely proportional to the square root of the sample size. The forest will qualify for a conservation grant if the least plausible value for the mean trunk diameter in the follow-up study is at least 50.0 centimeters. What is the least sample mean, in centimeters, the follow-up study can have for the forest to qualify?",
+   "answer": "51.5",
+   "explanation": "The pilot's margin of error is $\\frac{55.0-49.0}{2}=3.0$ cm. The follow-up sample is $\\frac{256}{64}=4$ times as large, so its margin is $3.0\\div\\sqrt{4}=1.5$ cm. The least plausible value is the sample mean minus 1.5, which must be at least 50.0, so the sample mean must be at least $50.0+1.5=51.5$ cm. (Dividing the margin by 4 would give 50.75, and keeping the pilot's margin would give 53.0.)",
+   "accept": [
+    "51.50"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Entomologists marked 200 ground beetles in a meadow with a dot of paint and released them. From earlier work, they know that 10% of such paint marks wear off before the recapture date. On the recapture date, they caught a random sample of 150 beetles in the meadow, and 12 of them still had a visible paint mark. Assume that exactly 10% of the 200 marked beetles have lost their marks, that the population did not change, and that the marked beetles mixed evenly with the others. What is the best estimate of the number of ground beetles in the meadow?",
+   "choices": {
+    "A": "2,025",
+    "B": "2,250",
+    "C": "2,500",
+    "D": "2,778"
+   },
+   "answer": "B",
+   "explanation": "Only 90% of the marked beetles still carry a visible mark: $0.9(200)=180$ beetles. In the sample, the fraction with visible marks is $\\frac{12}{150}=\\frac{2}{25}$, so $\\frac{180}{N}=\\frac{2}{25}$ and $N=\\frac{180\\cdot25}{2}=2{,}250$ beetles.",
+   "rationales": {
+    "A": "This applies the 10% loss twice: it finds 2,250 and then multiplies by 0.9 again, although the loss was already counted by using 180 visibly marked beetles.",
+    "C": "This uses all 200 marked beetles, but only 180 still had visible marks, so the 12 visibly marked beetles in the sample must be compared with 180.",
+    "D": "This divides 2,500 by 0.9, adjusting in the wrong direction; fewer visible marks in the population means the estimate must be smaller than 2,500."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A city surveyed a random sample of 800 adult residents. Of the respondents, 35% rent their homes, and 126 of the respondents are renters who bike to work at least once a week. The margin of error for the percent of all the city's adult renters who bike to work at least once a week, estimated from the renters in the sample, is 5.8 percentage points. What is the greatest plausible percent of all the city's adult renters who bike to work at least once a week? (Disregard the percent sign when entering your answer.)",
+   "answer": "50.8",
+   "explanation": "The sample contains $0.35(800)=280$ renters. Of them, 126 bike to work, so the sample percent for renters is $\\frac{126}{280}=45\\%$. The greatest plausible percent for all of the city's adult renters is $45+5.8=50.8\\%$. (Using $\\frac{126}{800}=15.75\\%$ would give the percent of all respondents who are renters who bike, not the percent of renters.)",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0227",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Based on a random sample of 8,000 residents of Region P, which has 2.5 million residents, researchers estimated that 3,400 out of every 100,000 residents of Region P are certified scuba divers, with a margin of error of 400 per 100,000. A complete count shows that 2.9% of all the country's residents are certified scuba divers. Which of the following statements are supported?\nI. Between 75,000 and 95,000 residents of Region P are plausibly certified scuba divers.\nII. The data give convincing evidence that the percent of residents who are certified scuba divers is greater in Region P than in the country as a whole.\nIII. It is plausible that 0.35% of Region P's residents are certified scuba divers.",
+   "choices": {
+    "A": "I only",
+    "B": "I and III only",
+    "C": "I and II only",
+    "D": "II and III only"
+   },
+   "answer": "C",
+   "explanation": "Plausible rates are $3{,}400\\pm400$, or 3,000 to 3,800 per 100,000, which is 3.0% to 3.8%. Statement I: $0.030(2{,}500{,}000)=75{,}000$ and $0.038(2{,}500{,}000)=95{,}000$, so it is supported. Statement II: 2.9% is below every plausible value for Region P, so it is supported. Statement III: 0.35% is far below 3.0%, so it is not plausible.",
+   "rationales": {
+    "A": "Statement II is also supported: 2.9% is 2,900 per 100,000, which is below the least plausible value for Region P, 3,000 per 100,000.",
+    "B": "This converts 3,400 per 100,000 to 0.34% instead of 3.4%; the plausible percents are 3.0% to 3.8%, so 0.35% is far too low.",
+    "D": "Statement I is supported, since 3.0% to 3.8% of 2.5 million is 75,000 to 95,000, and statement III is not."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A survey firm will ask a random sample of 250 residents of a town whether they support a plan for a new park, and the margin of error for the percent of all residents who support it will be 6.2 percentage points. The firm has already surveyed 120 of the 250 residents, and 70 of them support the plan. Of the remaining 130 residents to be surveyed, what is the least number who must support the plan for the range of plausible values (sample percent plus or minus the margin of error) to lie entirely above 50%?",
+   "answer": "71",
+   "explanation": "The least plausible value is the sample percent minus 6.2, and it must exceed 50, so the sample percent must exceed 56.2%. Of 250 residents, that means more than $0.562(250)=140.5$ supporters, so at least 141 are needed. Check: 140 supporters give 56.0%, and $56.0-6.2=49.8$, which is below 50; 141 give 56.4%, and $56.4-6.2=50.2$. Since 70 have already said yes, at least $141-70=71$ of the remaining 130 must support the plan.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Wildlife biologists tested a random sample of 300 of the deer in a nature reserve, and 96 of the sampled deer tested positive for a certain bacterium. Using the sample percent and its margin of error, the biologists concluded that between 1,350 and 1,850 of the deer in the reserve plausibly carry the bacterium. What is the margin of error, in percentage points, that the biologists used?",
+   "answer": "5",
+   "explanation": "The sample percent is $\\frac{96}{300}=32\\%$. The center of the range of counts, $\\frac{1{,}350+1{,}850}{2}=1{,}600$, corresponds to 32% of the reserve's deer, so the reserve has $\\frac{1{,}600}{0.32}=5{,}000$ deer. Half the width of the range is $\\frac{1{,}850-1{,}350}{2}=250$ deer, and $\\frac{250}{5{,}000}=0.05$, so the margin of error is 5 percentage points.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A gym chain introduced a new class schedule. Before the change, 290 of a random sample of 500 members attended at least one class per week. After the change, 396 of a new random sample of 600 members attended at least one class per week. The margin of error for the difference between the percent of all members who attend at least one class per week after the change and the percent before the change is 5.9 percentage points. The chain claims that the new schedule raised this percent by at least 10 percentage points. Which of the following is best supported?",
+   "choices": {
+    "A": "The new schedule caused the percent of all members who attend at least one class per week to rise, by a plausible 2.1 to 13.9 percentage points.",
+    "B": "The percent of all members who attend at least one class per week rose by at least 10 percentage points, because a rise of 13.9 points is plausible.",
+    "C": "The data show that the claim is false, because the difference between the sample percents, 8 percentage points, is less than 10 percentage points.",
+    "D": "The percent of all members who attend at least one class per week rose by a plausible 2.1 to 13.9 percentage points, so a rise of at least 10 points is plausible but not established."
+   },
+   "answer": "D",
+   "explanation": "The sample percents are $\\frac{290}{500}=58\\%$ and $\\frac{396}{600}=66\\%$, a difference of 8 points. Plausible values for the true change are $8\\pm5.9$, or 2.1 to 13.9 points. All are positive, so the percent rose, but changes below 10 points are plausible, so the claimed rise of at least 10 points is not established. Because the schedule was not randomly assigned, the data also cannot show that the schedule caused the rise.",
+   "rationales": {
+    "A": "The schedule was not randomly assigned; this before-and-after comparison shows a rise, but other changes between the two times could have caused it.",
+    "B": "A rise of 13.9 points is plausible, but so is a rise of only 2.1 points, so a rise of at least 10 points is not established.",
+    "C": "This ignores the 5.9-point margin of error; rises of more than 10 points are plausible, so the data do not show that the claim is false."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A random sample of 40 of a town's 3,000 households was asked how many cars each household owns. In the sample, 6 households owned no car, 14 owned 1 car, and each of the other 20 households owned either 2 or 3 cars. Based on the sample, the plausible values for the mean number of cars per household for all households in the town range from 1.35 to 2.05; this range was found by adding the margin of error to and subtracting it from the sample mean. Based on the sample, what percent of all the town's households are estimated to own 3 cars?",
+   "choices": {
+    "A": "15%",
+    "B": "35%",
+    "C": "50%",
+    "D": "25%"
+   },
+   "answer": "B",
+   "explanation": "The sample mean is the center of the range: $\\frac{1.35+2.05}{2}=1.70$, so the 40 households own $1.70(40)=68$ cars. If $x$ households own 2 cars, then $20-x$ own 3, and $0(6)+1(14)+2x+3(20-x)=68$, so $74-x=68$ and $x=6$. Then $20-6=14$ sampled households own 3 cars, or $\\frac{14}{40}=35\\%$, which estimates the percent for the town.",
+   "rationales": {
+    "A": "15% is the percent of sampled households with 2 cars, 6 out of 40; the question asks about households with 3 cars, which number 14.",
+    "C": "50% is the percent of sampled households with 2 or 3 cars combined; the sample mean is needed to split those 20 households.",
+    "D": "This assumes the 20 households are split evenly between 2 and 3 cars, which gives a sample mean of 1.6, not the 1.70 at the center of the range."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0232",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Based on a random sample of trees in a forest of 10,000 trees, foresters estimated that 30% of the trees in the forest are infested with a bark beetle, with a margin of error of 4 percentage points. After the survey, 1,000 trees that were known to be infested were cut down and removed, and no other trees were added, removed, or newly infested. Which of the following gives the plausible values for the percent of the remaining 9,000 trees that are infested?",
+   "choices": {
+    "A": "From about 17.8% to about 26.7%",
+    "B": "From 16% to 24%",
+    "C": "From about 28.9% to about 37.8%",
+    "D": "From 26% to 34%"
+   },
+   "answer": "A",
+   "explanation": "Before removal, plausible numbers of infested trees are 26% to 34% of 10,000, or 2,600 to 3,400. Removing 1,000 infested trees leaves 1,600 to 2,400 infested trees among 9,000 trees. As percents: $\\frac{1{,}600}{9{,}000}\\approx17.8\\%$ to $\\frac{2{,}400}{9{,}000}\\approx26.7\\%$.",
+   "rationales": {
+    "B": "This subtracts 10 percentage points from each end, but 1,000 trees is 10% of 10,000, and the remaining trees are counted out of 9,000.",
+    "C": "This divides the plausible infested counts, 2,600 to 3,400, by 9,000 without first removing the 1,000 infested trees that were cut down.",
+    "D": "This assumes the percent infested is unchanged, but all 1,000 removed trees were infested, so the percent among remaining trees falls."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A news website has 30,000 registered readers. It posted an online poll, and 4,000 registered readers chose to respond; 58% of them said the site's new layout is easier to read, and the site reported a margin of error of 1.5 percentage points. Separately, the site surveyed a random sample of 500 registered readers, and 49% of them said so, with a margin of error of 4.4 percentage points. Later, a survey of all 30,000 registered readers, all of whom responded, found that 14,100 of them said the new layout is easier to read. Which of the following is best supported?",
+   "choices": {
+    "A": "The online poll gave the better estimate, because its larger sample produced a smaller margin of error than the random sample did.",
+    "B": "The random sample's estimate was biased, because its sample percent, 49%, does not equal the true percent, 47%.",
+    "C": "The random sample's range of plausible values contains the true percent, but the online poll's range does not, because its margin of error does not account for bias from readers choosing whether to respond.",
+    "D": "Neither range of plausible values contains the true percent, so both margins of error must have been computed incorrectly."
+   },
+   "answer": "C",
+   "explanation": "The true percent is $\\frac{14{,}100}{30{,}000}=47\\%$. The random sample's range is $49\\pm4.4$, or 44.6% to 53.4%, which contains 47%. The online poll's range is $58\\pm1.5$, or 56.5% to 59.5%, which misses 47% by about 10 points. A margin of error accounts only for random sampling variation, not for the bias created when readers choose whether to respond, so a large self-selected sample can be precise but wrong.",
+   "rationales": {
+    "A": "The true percent is 47%, which is outside the online poll's range of 56.5% to 59.5%; a small margin of error cannot fix a biased sample.",
+    "B": "A random sample's percent is expected to differ from the true percent by chance; 47% lies inside its range of 44.6% to 53.4%.",
+    "D": "The random sample's range, 44.6% to 53.4%, does contain the true percent, $\\frac{14{,}100}{30{,}000}=47\\%$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "An agricultural agency estimated wheat harvests in two regions using a separate random sample of farms from each region. Region 1 has 400 farms; its sample mean was 120 tons of wheat per farm, with a margin of error of 10 tons. Region 2 has 300 farms; its sample mean was 170 tons of wheat per farm, with a margin of error of 15 tons. Which of the following is best supported?",
+   "choices": {
+    "A": "The data show convincingly that Region 2 has both a greater mean harvest per farm and a greater total harvest than Region 1.",
+    "B": "The data show convincingly that Region 1 has a greater total harvest than Region 2, because Region 1 has 100 more farms.",
+    "C": "The data do not show convincingly that the regions differ in either mean harvest per farm or total harvest.",
+    "D": "The data show convincingly that Region 2 has a greater mean harvest per farm, but not that it has a greater total harvest."
+   },
+   "answer": "D",
+   "explanation": "Plausible mean harvests are 110 to 130 tons for Region 1 and 155 to 185 tons for Region 2; these ranges do not overlap, so Region 2's mean is convincingly greater. Totals: Region 1 is plausibly $400(110)=44{,}000$ to $400(130)=52{,}000$ tons, and Region 2 is $300(155)=46{,}500$ to $300(185)=55{,}500$ tons. These ranges overlap, so neither total is convincingly greater.",
+   "rationales": {
+    "A": "Region 2's plausible totals, 46,500 to 55,500 tons, overlap Region 1's, 44,000 to 52,000 tons, so a greater total is not shown.",
+    "B": "More farms does not settle it: Region 1's plausible totals overlap Region 2's, so neither region's total is convincingly greater.",
+    "C": "The plausible means, 110 to 130 tons and 155 to 185 tons, do not overlap, so Region 2's mean harvest per farm is convincingly greater."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A transportation office surveyed a random sample of 400 of a city's 20,000 commuters. Of those surveyed, 180 ride a bus to work at least once a week, 150 ride a train to work at least once a week, and 90 do neither. The margin of error for the percent of all the city's commuters who ride both a bus and a train to work at least once a week is 2 percentage points. Based on this survey, what is the greatest plausible number of the city's commuters who ride both a bus and a train to work at least once a week?",
+   "choices": {
+    "A": "1,000",
+    "B": "1,100",
+    "C": "1,400",
+    "D": "4,900"
+   },
+   "answer": "C",
+   "explanation": "In the sample, $400-90=310$ commuters ride a bus or a train. Since $180+150=330$ counts those who ride both twice, $330-310=20$ ride both. The sample percent is $\\frac{20}{400}=5\\%$, so plausible values are 3% to 7%, and the greatest plausible number is $0.07(20{,}000)=1{,}400$ commuters.",
+   "rationales": {
+    "A": "1,000 commuters is the estimate from the 5% sample percent itself; it ignores the 2-point margin of error that the question asks about.",
+    "B": "This adds the margin of error as 2 commuters to the sample count of 20 instead of 2 percentage points to the 5% sample percent.",
+    "D": "This treats the 90 commuters who ride neither as riding both, giving 22.5% plus 2 points; the overlap must be found from 180, 150, and 310."
+   },
+   "source": "original"
+  }
+ ]
+}
