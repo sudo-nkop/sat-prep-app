@@ -324,9 +324,7 @@ function showFullSatResults() {
   };
   const saved = load(KEY.fullTests, []);
   saved.unshift(test);
-  try { save(KEY.fullTests, saved.slice(0, FT.keep)); } catch (e) {
-    try { save(KEY.fullTests, saved.slice(0, 3)); } catch (e2) { console.warn('[fulltest] could not save test', e2); }
-  }
+  if (!save(KEY.fullTests, saved.slice(0, FT.keep))) save(KEY.fullTests, saved.slice(0, 3));
   ftClearProgress();
 
   // Rebuild the displayed (shuffled) questions for the log, CSV export and insights.
@@ -597,7 +595,7 @@ function ftRenderReviewToggle(s) {
 }
 
 // ---------- resume ----------
-function ftClearProgress() { localStorage.removeItem(KEY.fullTestProgress); }
+function ftClearProgress() { removeKey(KEY.fullTestProgress); }
 function ftSaveProgress() {
   const st = fullSatState;
   if (!st || (st.phase !== 'module' && st.phase !== 'break')) return;

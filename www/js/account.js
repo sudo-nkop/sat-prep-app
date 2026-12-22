@@ -38,7 +38,16 @@
   const rawSet = Storage.prototype.setItem;
   const rawRemove = Storage.prototype.removeItem;
   const rawGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const readJSON = (k, fb) => { try { const v = JSON.parse(rawGet(k)); return v ?? fb; } catch { return fb; } };
+  // Wrong-shape values (array vs object) count as missing, like load() in app.js.
+  const readJSON = (k, fb) => {
+    try {
+      const v = JSON.parse(rawGet(k));
+      if (v == null) return fb;
+      if (Array.isArray(fb) && !Array.isArray(v)) return fb;
+      if (fb && typeof fb === 'object' && !Array.isArray(fb) && (typeof v !== 'object' || Array.isArray(v))) return fb;
+      return v;
+    } catch { return fb; }
+  };
   const writeJSON = (k, v) => { try { rawSet.call(localStorage, k, JSON.stringify(v)); return true; } catch { return false; } };
 
   let stamps = readJSON(AK.syncStamps, {});

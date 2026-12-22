@@ -67,8 +67,9 @@
   function hasPlan(p = getPlan()) { return !!(p && isYmd(p.testDate) && isYmd(p.startDate)); }
   function savePlan(p) { save(KEY.plan, p); }
   function getProgress() {
-    const p = load(KEY.planProgress, null) || {};
-    p.days = p.days || {}; p.sets = p.sets || {}; p.checklist = p.checklist || {};
+    const p = load(KEY.planProgress, {});
+    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    p.days = obj(p.days); p.sets = obj(p.sets); p.checklist = obj(p.checklist);
     return p;
   }
   function saveProgress(p) { save(KEY.planProgress, p); }

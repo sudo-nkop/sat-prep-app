@@ -56,10 +56,55 @@ function domainName(domain) {
 function sectionName(section) { return section === 'math' ? 'Math' : 'Reading & Writing'; }
 
 // ---------- storage helpers ----------
+// Storage can be blocked outright (an opaque-origin sandboxed iframe, strict privacy settings):
+// reading window.localStorage then throws, which used to stop the app before it loaded the
+// questions. Fall back to an in-memory store so the app works for this visit.
+(function () {
+  try { window.localStorage.getItem('sat-app:probe'); return; } catch (e) { /* blocked */ }
+  const data = new Map();
+  const mem = {
+    getItem: k => (data.has(String(k)) ? data.get(String(k)) : null),
+    setItem: (k, v) => { data.set(String(k), String(v)); },
+    removeItem: k => { data.delete(String(k)); },
+    clear: () => data.clear(),
+    key: i => [...data.keys()][i] ?? null,
+    get length() { return data.size; },
+  };
+  try { Object.defineProperty(window, 'localStorage', { configurable: true, value: mem }); window.__storageBlocked = true; } catch (e) { /* leave as is */ }
+})();
+
+// A stored value of the wrong shape (an old version, a hand edit, a bad import) counts as missing:
+// an array fallback needs an array, an object fallback a plain object.
 function load(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  let v;
+  try { v = JSON.parse(localStorage.getItem(key)); } catch { return fallback; }
+  if (v == null) return fallback;
+  if (Array.isArray(fallback) && !Array.isArray(v)) return fallback;
+  if (fallback && typeof fallback === 'object' && !Array.isArray(fallback) && (typeof v !== 'object' || Array.isArray(v))) return fallback;
+  return v;
 }
-function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+// Never throws. When storage is full it drops the oldest quarter of the question log (the
+// biggest key) and tries again; if that isn't enough it tells the student once per visit.
+let _storageWarned = false;
+function save(key, val) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) {
+      const full = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
+      if (!full) break;
+      if (key === KEY.questionLog && Array.isArray(val) && val.length > 100) { val = val.slice(Math.floor(val.length / 4)); continue; }
+      const log = load(KEY.questionLog, []);
+      if (key === KEY.questionLog || log.length <= 100) break;
+      try { localStorage.setItem(KEY.questionLog, JSON.stringify(log.slice(Math.floor(log.length / 4)))); } catch { break; }
+    }
+  }
+  console.warn('[storage] could not save', key);
+  if (!_storageWarned && typeof notify === 'function') {
+    _storageWarned = true;
+    notify('Your device storage is full, so some progress could not be saved. Free up space or export your history.', 8000);
+  }
+  return false;
+}
+function removeKey(key) { try { localStorage.removeItem(key); } catch {} }
 
 function getSettings() { return { ...DEFAULT_SETTINGS, ...load(KEY.settings, {}) }; }
 function getStats() { return load(KEY.stats, { answered: 0, correct: 0, streak: 0, lastDay: null }); }
@@ -2811,7 +2856,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('enable-notifs').onclick = enableNotifications;
   document.getElementById('reset-app').onclick = async () => {
     if (!await askConfirm({ title: 'Reset all data?', body: 'This erases your stats, history, plan and settings on this device and logs you out.', ok: 'Erase everything', cancel: 'Cancel' })) return;
-    Object.values(KEY).forEach(k => localStorage.removeItem(k));
+    Object.values(KEY).forEach(k => removeKey(k));
     location.reload();
   };
   document.getElementById('clear-history').onclick = async () => {
