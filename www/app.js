@@ -411,6 +411,29 @@ function startPractice() {
   renderQuiz();
 }
 
+// Start an untimed practice session from an explicit list of bank questions.
+// Used by weak-topic drills, the daily plan, and mistake review.
+//   opts.label  -> shown in the quiz header (e.g. "Transitions drill")
+//   opts.source -> tag stored on the history record (e.g. 'insights', 'plan')
+function startQuestionSet(questions, opts = {}) {
+  const qs = (questions || []).filter(Boolean).map(shuffleChoices);
+  if (!qs.length) { alert('No questions available for this set yet.'); return null; }
+  addSeenIds(qs.map(q => q.id));
+  currentSession = {
+    mode: 'practice', questions: qs,
+    answers: new Array(qs.length).fill(null),
+    times: new Array(qs.length).fill(0),
+    flagged: new Set(), idx: 0,
+    startedAt: Date.now(), durationMs: null,
+    moduleLabel: opts.label || '',
+    source: opts.source || null,
+    _qStart: Date.now(),
+  };
+  go('screen-quiz');
+  renderQuiz();
+  return currentSession;
+}
+
 function getSelectedEndlessDifficulties() {
   const active = [...document.querySelectorAll('#endless-difficulty .diff-btn.active')];
   if (active.length === 0 || active.length === 3) return 'all';
@@ -1048,7 +1071,7 @@ function finishQuiz(timeUp = false) {
   }
   const sessionTs = Date.now();
   const hist = getHistory();
-  hist.unshift({ when: sessionTs, mode: s.mode, kind: s.kind || null, score: correct, total: s.questions.length, durationMs: s.durationMs });
+  hist.unshift({ when: sessionTs, mode: s.mode, kind: s.kind || null, source: s.source || null, score: correct, total: s.questions.length, durationMs: s.durationMs });
   save(KEY.history, hist.slice(0, 50));
   const modeLabel = s.mode === 'test' ? `Test_${s.kind || 'mixed'}` : s.mode === 'endless' ? 'Endless' : 'Practice';
   const rows = appendQuestionLog(sessionTs, new Date(sessionTs).toISOString(), modeLabel, s.questions, s.answers, s.times, s.durationMs);

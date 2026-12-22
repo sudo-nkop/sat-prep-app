@@ -6,7 +6,7 @@ so the modules can use `app.js` globals directly (`allQuestions`, `questionById`
 `fullSatState`, `go()`, `back()`, `load()`, `save()`, `KEY`, `shuffle()`, `shuffleChoices()`,
 `isCorrectAnswer()`, `renderQuiz()`, `startTimer()`, `renderMath()`, `escapeHtml()`, `renderRichText()`,
 `explanationHtml()`, `skillName()`, `domainName()`, `sectionName()`, `getQuestionLog()`, `getHistory()`,
-`getSeenIds()`, `getMasteredIds()`, `addSeenIds()`, `refreshHome()`).
+`getSeenIds()`, `getMasteredIds()`, `addSeenIds()`, `refreshHome()`, `startQuestionSet(questions, {label, source})` to launch a practice set).
 
 ## Ownership (one module per feature; keep edits to app.js/index.html minimal)
 
