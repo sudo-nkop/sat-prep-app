@@ -94,7 +94,7 @@ Desmos is blocked if outside iframes are blocked (the built-in calculator panel 
 
 | Severity | Issue | Why it's left |
 |---|---|---|
-| Major (if the Mac server hosts the app) | `server/app.py` doesn't gzip or set long cache headers, so first load on a slow phone is about a minute (see above). | A server change. GitHub Pages already gzips. Worth adding before pointing students at the Mac deployment. |
+| ~~Major (if the Mac server hosts the app)~~ Fixed after QA | `server/app.py` now gzips text files over 1 KB (cached in memory until the file changes, `Vary: Accept-Encoding`, 304 revalidation kept). Re-measured: bank ready in **17.5 s** on Fast 3G (2.26 MB transferred), down from 59 s. Regression test `test_gzip_large_text`. | Done. |
 | Minor | History keeps only 50 sessions, but Home "answered in all" and the History scoreboard sum the history, so after 50 sessions the totals drop. | Changing retention or the source of the totals is a design decision. |
 | Minor | On the pre-submit review screen the module timer display stops, and expiry doesn't auto-submit until the student goes back (the deadline is still enforced). | Behaviour change to the test engine; needs a decision on what expiry should do mid-review. |
 | Minor | Repeating-decimal answers depend on each question's accept list (for example −2/3 doesn't accept −0.666, while 10/3 accepts 3.33). | Grading rules were out of scope; fix per question in `content/` or add a rule in `isCorrectAnswer`. |
