@@ -194,7 +194,7 @@ npx wrangler d1 time-travel restore daybreak --timestamp 2026-12-20T10:00:00Z   
 | `ALLOWED_ORIGINS` | empty | yes |
 | `ADMIN_TOKEN` (secret) | empty → admin API returns 404 | yes |
 | `TOKEN_TTL_DAYS` | 90 | yes |
-| `MAX_PROGRESS_BYTES` | 1,900,000 (max 2,000,000) | app.py defaults to 8 MiB; D1 can't store more than 2 MB in one value |
+| `MAX_PROGRESS_BYTES` | 1,900,000 (max 2,000,000) | same default as app.py; D1 can't store more than 2 MB in one value |
 | `RATE_LIMIT_LOGIN` / `_SIGNUP` / `_REPORT` | `10/300`, `5/3600`, `20/3600` | yes |
 | `PBKDF2_ITERATIONS` | 100000 (10,000–100,000) | app.py is fixed at 100,000 |
 
@@ -205,8 +205,9 @@ Client IPs come from `CF-Connecting-IP`, which Cloudflare sets on every request 
 Checked by `npm run test:e2e`, which runs one scripted conversation (46 steps) against both and
 compares every status, error code, JSON key set and CORS/security header. Known differences:
 
-* **Progress size:** 1.9 MB default cap instead of 8 MiB (D1 value limit). A larger upload gets the
-  same `413 too_large`.
+* **Progress size:** none any more. Both default to a 1.9 MB cap (D1 value limit), and the client
+  gzips its upload and trims the oldest question-log sessions from the uploaded copy to stay under
+  it (see `server/API.md`).
 * **Rate limits** live in D1 (a Worker has no memory between requests) as a sliding window
   approximation: the current minute-window plus a decaying share of the previous one. Same limits,
   same 429 body and `Retry-After`; the exact `Retry-After` number can differ by a few seconds.
