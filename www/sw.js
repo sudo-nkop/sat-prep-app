@@ -19,6 +19,8 @@ const ASSETS = [
   './css/product.css',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon.svg',
+  './landing.html',
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/contrib/auto-render.min.js',
