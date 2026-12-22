@@ -147,10 +147,10 @@ function ftOrder(section, qs) {
 }
 
 // ---------- test flow ----------
-function startFullSat() {
-  if (!allQuestions.length) { alert('Questions are still loading. Try again in a moment.'); return; }
+async function startFullSat() {
+  if (!allQuestions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
   if (load(KEY.fullTestProgress, null) &&
-      !confirm('You have a practice test in progress. Start a new one and discard it?')) return;
+      !await askConfirm({ title: 'Start a new practice test?', body: 'You have a practice test in progress. Starting a new one discards it.', ok: 'Discard and start new', cancel: 'Keep it' })) return;
   ftClearProgress();
   const now = Date.now();
   fullSatState = {
@@ -166,7 +166,7 @@ function startFullSatModule(idx) {
   const mix = mod.no === 1 ? FT.mix.m1 : FT.mix[st.routes[mod.section] || 'easier'];
   const qs = ftBuildModule(mod.section, mix, st.usedIds).map(shuffleChoices);
   if (!qs.length) {
-    alert(`There aren't enough ${sectionName(mod.section)} questions left for this module.`);
+    notify(`There aren't enough ${sectionName(mod.section)} questions left for this module.`);
     showFullSatResults();
     return;
   }
@@ -257,8 +257,13 @@ function ftRenderBreak() {
   btn.onclick = () => startFullSatModule(fullSatState.current);
   const quit = document.getElementById('break-quit');
   quit.textContent = 'End test & see results';
-  quit.onclick = () => {
-    if (confirm('End the practice test now? Modules you haven\'t taken won\'t be scored.')) showFullSatResults();
+  quit.onclick = async () => {
+    const ok = await askConfirm({
+      title: 'End the test now?',
+      body: 'Modules you haven\'t taken won\'t be scored, so you may not get a total score range.',
+      ok: 'End test and see results', cancel: 'Keep going',
+    });
+    if (ok && fullSatState) showFullSatResults();
   };
   clearInterval(ftBreakTimer);
   if (sectionBreak) {
@@ -319,9 +324,7 @@ function showFullSatResults() {
   };
   const saved = load(KEY.fullTests, []);
   saved.unshift(test);
-  try { save(KEY.fullTests, saved.slice(0, FT.keep)); } catch (e) {
-    try { save(KEY.fullTests, saved.slice(0, 3)); } catch (e2) { console.warn('[fulltest] could not save test', e2); }
-  }
+  if (!save(KEY.fullTests, saved.slice(0, FT.keep))) save(KEY.fullTests, saved.slice(0, 3));
   ftClearProgress();
 
   // Rebuild the displayed (shuffled) questions for the log, CSV export and insights.
@@ -373,19 +376,32 @@ function ftCounts(test) {
   return c;
 }
 
+// Score range on the 400-1600 scale as a bullet: one band for this test, a tick for the last one.
 function ftEstimateHtml(est, opts = {}) {
+  const pos = v => ((ftClamp(v, 400, 1600) - 400) / 1200 * 100).toFixed(2);
   const sec = (key) => {
     const e = est.sections[key];
     if (!e) return `<div class="ft-est-sec"><span>${sectionName(key)}</span><strong>—</strong><small>Take both modules to get a range</small></div>`;
     return `<div class="ft-est-sec"><span>${sectionName(key)}</span><strong>${e.low}–${e.high}</strong>
-      <small>Module 1: ${e.p1}% of weighted points → <b>${FT_ROUTE[e.route]}</b> Module 2</small></div>`;
+      <small>${e.p1}% of Module 1's weighted points, so you got the <b>${FT_ROUTE[e.route].toLowerCase()}</b> Module 2</small></div>`;
   };
+  const t = est.total, prev = opts.prev && opts.prev.total ? opts.prev.total : null;
+  const prevMid = prev ? Math.round((prev.low + prev.high) / 2) : null;
+  const bullet = t ? `
+    <div class="est-bullet" role="img" aria-label="Range ${t.low} to ${t.high} on the 400 to 1600 scale${prev ? `. Last test: ${prev.low} to ${prev.high}` : ''}">
+      <div class="est-track"></div>
+      ${prev ? `<div class="est-prev" style="left:${pos(prevMid)}%"></div>` : ''}
+      <div class="est-band" style="left:${pos(t.low)}%;width:${Math.max(1.5, (t.high - t.low) / 12).toFixed(2)}%"></div>
+    </div>
+    <div class="est-scale" aria-hidden="true"><span>400</span>${prev ? `<span class="est-scale-prev" style="left:${ftClamp(Number(pos(prevMid)), 18, 82)}%">Last test ${prev.low}–${prev.high}</span>` : ''}<span>1600</span></div>` : '';
   return `<div class="ft-estimate${opts.compact ? ' compact' : ''}">
-    <div class="ft-est-label">Estimated score range <span>Based on this practice test. Not an official SAT score.</span></div>
-    <div class="ft-est-total">${est.total ? `${est.total.low}–${est.total.high}` : '—'}</div>
-    ${est.total ? '<div class="ft-est-scale">out of 400–1600</div>' : '<div class="ft-est-scale">Finish all four modules to get a total range.</div>'}
-    <div class="ft-est-sections">${sec('rw')}${sec('math')}</div>
-    ${opts.compact ? '' : `<details class="ft-est-how"><summary>How we estimate</summary>
+    <section class="est" aria-labelledby="ft-est-label">
+      <div class="est-label" id="ft-est-label">Estimated score range</div>
+      <div class="est-big">${t ? `${t.low}–${t.high}` : 'No total yet'}</div>
+      <p class="est-note">${t ? 'An estimate from this practice test, not an official SAT score.' : 'Finish all four modules to get a total range.'}</p>
+      ${bullet}
+    </section>
+    ${opts.compact ? '' : `<details class="ft-est-how"><summary><svg class="i s" aria-hidden="true"><use href="#i-info"/></svg>How we estimate this range</summary>
       <p>Each section has two modules. Module 1 mixes easy, medium and hard questions. If you earned at least
       ${Math.round(FT.routeThreshold * 100)}% of Module 1's difficulty-weighted points (easy 1, medium 1.5, hard 2),
       you got the harder Module 2; otherwise you got the easier one, as on the real adaptive test.</p>
@@ -395,6 +411,7 @@ function ftEstimateHtml(est, opts = {}) {
       because a single practice test can't pin a score down exactly.</p>
       <p>The College Board scores the real SAT with item statistics we don't have, so treat this as a guide to
       where you are, not a prediction of your test-day score.</p></details>`}
+    <div class="ft-est-sections">${sec('rw')}${sec('math')}</div>
   </div>`;
 }
 
@@ -410,7 +427,8 @@ function ftRenderResults(test) {
   timeEl.hidden = false;
   timeEl.textContent = `Total time: ${fmtDuration(test.durationMs)}${test.partial ? ' · test ended early' : ''}`;
 
-  document.getElementById('results-estimate').innerHTML = ftEstimateHtml(test.estimate);
+  const prev = load(KEY.fullTests, []).find(t => t.id < test.id && t.estimate && t.estimate.total);
+  document.getElementById('results-estimate').innerHTML = ftEstimateHtml(test.estimate, { prev: prev ? prev.estimate : null });
   document.getElementById('result-breakdown').innerHTML = test.modules.map(m =>
     `<div class="breakdown-item ft-mod-item"><strong>${m.score}/${m.total}</strong>${escapeHtml(m.label)}
       <span class="ft-route ${m.route || 'mixed'}">${m.route ? FT_ROUTE[m.route] + ' module' : 'Mixed difficulty'}</span>
@@ -423,7 +441,7 @@ function ftRenderResults(test) {
       <span><b>${c.incorrect}</b> incorrect</span><span><b>${c.skipped}</b> skipped</span><span><b>${c.marked}</b> marked for review</span>
     </div>
     <div class="ft-tools-btns">
-      <button class="btn primary" id="ft-open-review">Review mistakes</button>
+      <button class="btn primary" id="ft-open-review">${c.missed.length ? `Review ${c.missed.length} mistake${c.missed.length === 1 ? '' : 's'}` : 'Review the test'}</button>
       <button class="btn" id="ft-retry" ${c.missed.length ? '' : 'disabled'}>Retry my mistakes (${c.missed.length})</button>
     </div></div>`;
   document.getElementById('ft-open-review').onclick = () => ftOpenReview(test.id, c.incorrect ? 'incorrect' : c.skipped ? 'skipped' : 'all');
@@ -437,7 +455,7 @@ function ftRetry(id) {
   const test = ftGetTest(id);
   if (!test) return;
   const missed = ftCounts(test).missed;
-  if (!missed.length) { alert('No mistakes to retry. Nice work!'); return; }
+  if (!missed.length) { notify('No mistakes to retry. Nice work!'); return; }
   startQuestionSet(missed, { label: 'Full test mistakes', source: 'fulltest' });
 }
 
@@ -446,7 +464,7 @@ let ftReview = { id: null, status: 'all', skill: 'all', diff: 'all' };
 
 function ftOpenReview(id, status = 'all') {
   const test = ftGetTest(id);
-  if (!test) { alert('This test review is no longer saved.'); return; }
+  if (!test) { notify('This test review is no longer saved.'); return; }
   ftReview = { id, status, skill: 'all', diff: 'all' };
   ftRenderReview(test);
   go('screen-test-review');
@@ -464,7 +482,7 @@ function ftRenderReview(test) {
   const chip = (k, label, n) => `<button class="sf-btn${ftReview.status === k ? ' active' : ''}" data-ftf="${k}">${label} (${n})</button>`;
   scr.innerHTML = `
     <h2>Practice test review</h2>
-    <p class="muted small">${d.toLocaleDateString()} · ${test.score}/${test.total} correct${test.estimate.total
+    <p class="muted small">${d.toLocaleDateString()} · ${test.score} of ${test.total} correct${test.estimate.total
       ? ` · estimated ${test.estimate.total.low}–${test.estimate.total.high} (not an official score)` : ''}</p>
     <div class="ft-filters">
       <div class="ft-chips">${chip('all', 'All', c.all)}${chip('incorrect', 'Incorrect', c.incorrect)}${chip('skipped', 'Skipped', c.skipped)}${chip('marked', 'Marked for review', c.marked)}</div>
@@ -545,8 +563,8 @@ function ftItemHtml(q, it, i, status) {
       <span class="ft-status ${status}">${statusText}</span>
       <span class="ft-chip">${escapeHtml(skillName(q.topic))}</span>
       <span class="ft-chip diff d${ftDiff(q)}">${FT_DIFF[ftDiff(q)]}</span>
-      <span class="ft-time" title="Time spent on this question">⏱ ${ftSec(it.ms)}</span>
-      ${it.flag ? '<span class="ft-flag">⚑ Marked</span>' : ''}
+      <span class="ft-time" title="Time spent on this question"><svg class="i s" aria-hidden="true"><use href="#i-clock"/></svg>${ftSec(it.ms)}</span>
+      ${it.flag ? '<span class="ft-flag"><svg class="i s" aria-hidden="true"><use href="#i-bookmark"/></svg>Marked for review</span>' : ''}
     </div>
     ${q.passage ? `<div class="q-passage ft-passage">${renderRichText(q.passage)}</div>` : ''}
     <div class="ft-prompt">${renderRichText(q.prompt)}</div>
@@ -577,7 +595,7 @@ function ftRenderReviewToggle(s) {
 }
 
 // ---------- resume ----------
-function ftClearProgress() { localStorage.removeItem(KEY.fullTestProgress); }
+function ftClearProgress() { removeKey(KEY.fullTestProgress); }
 function ftSaveProgress() {
   const st = fullSatState;
   if (!st || (st.phase !== 'module' && st.phase !== 'break')) return;
@@ -664,8 +682,8 @@ function ftRenderResumeCard() {
     <div class="ft-resume-btns"><button class="btn primary" id="ft-resume">Resume</button>
       <button class="btn small" id="ft-discard">Discard</button></div>`;
   document.getElementById('ft-resume').onclick = ftResumeFullSat;
-  document.getElementById('ft-discard').onclick = () => {
-    if (!confirm('Discard your practice test in progress? This cannot be undone.')) return;
+  document.getElementById('ft-discard').onclick = async () => {
+    if (!await askConfirm({ title: 'Discard this practice test?', body: 'Your answers so far are deleted. This can\'t be undone.', ok: 'Discard', cancel: 'Keep it' })) return;
     ftClearProgress();
     if (fullSatState && fullSatState.phase !== 'done') fullSatState = null;
     ftRenderResumeCard();
@@ -758,12 +776,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (list) new MutationObserver(ftDecorateHistory).observe(list, { childList: true });
 });
 
-// The quiz's exit button says progress is lost; for the full test it is saved instead.
-document.addEventListener('click', e => {
+// Leaving a module mid-way (the X) asks first. Progress is saved, so it says the test can be resumed.
+document.addEventListener('click', async e => {
   if (!e.target.closest || !e.target.closest('#quiz-exit-btn') || !ftInModule()) return;
   e.stopImmediatePropagation();
   e.preventDefault();
-  if (confirm('Leave the practice test? Your progress is saved. Resume it from Timed Test.')) back();
+  const s = currentSession;
+  const answered = s ? s.answers.filter(a => a != null).length : 0;
+  const ok = await askConfirm({
+    title: 'Leave this module?',
+    body: `Your ${answered} answer${answered === 1 ? '' : 's'}, your marked questions and the time left are saved, and the timer stops. ` +
+      'Resume it from Full Practice Test on Home.',
+    ok: 'Leave and save', cancel: 'Keep going',
+  });
+  if (ok && ftInModule()) back();
 }, true);
 
 // Save progress after every answer / navigation / flag, and periodically for the timer.

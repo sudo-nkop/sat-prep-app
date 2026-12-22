@@ -38,7 +38,16 @@
   const rawSet = Storage.prototype.setItem;
   const rawRemove = Storage.prototype.removeItem;
   const rawGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const readJSON = (k, fb) => { try { const v = JSON.parse(rawGet(k)); return v ?? fb; } catch { return fb; } };
+  // Wrong-shape values (array vs object) count as missing, like load() in app.js.
+  const readJSON = (k, fb) => {
+    try {
+      const v = JSON.parse(rawGet(k));
+      if (v == null) return fb;
+      if (Array.isArray(fb) && !Array.isArray(v)) return fb;
+      if (fb && typeof fb === 'object' && !Array.isArray(fb) && (typeof v !== 'object' || Array.isArray(v))) return fb;
+      return v;
+    } catch { return fb; }
+  };
   const writeJSON = (k, v) => { try { rawSet.call(localStorage, k, JSON.stringify(v)); return true; } catch { return false; } };
 
   let stamps = readJSON(AK.syncStamps, {});
@@ -568,6 +577,13 @@
   function renderAccount() {
     const el = document.getElementById('screen-account');
     if (!el) return;
+    // Re-renders happen in the background (API check, sync finishing): keep what was typed,
+    // the open "Delete account" panel and the focused field.
+    const kept = {};
+    el.querySelectorAll('input[name]').forEach(i => { if (i.value) kept[i.closest('form')?.className + '|' + i.name] = i.value; });
+    const dangerOpen = !!el.querySelector('details.db-danger[open]');
+    const focused = document.activeElement && el.contains(document.activeElement) && document.activeElement.name
+      ? document.activeElement.closest('form')?.className + '|' + document.activeElement.name : null;
     const auth = getAuth();
     const queued = readJSON(AK.reportQueue, []).length;
     const noticeHtml = notice ? `<p class="db-notice" role="status">${esc(notice)}</p>` : '';
@@ -648,6 +664,12 @@
         </form>
         <p class="muted small">Forgot your password? Send a report from Settings with your email address and we'll reset it.</p>`;
     }
+    el.querySelectorAll('input[name]').forEach(i => {
+      const k = i.closest('form')?.className + '|' + i.name;
+      if (kept[k] != null) i.value = kept[k];
+      if (k === focused) i.focus();
+    });
+    if (dangerOpen) el.querySelector('details.db-danger')?.setAttribute('open', '');
     wireAccount(el);
   }
 
@@ -721,7 +743,7 @@
   }
 
   async function logout() {
-    if (!confirm('Log out? Your progress stays on this device.')) return;
+    if (!await askConfirm({ title: 'Log out?', body: 'Your progress stays on this device.', ok: 'Log out', cancel: 'Cancel' })) return;
     if (meta.dirty) await syncNow('logout');
     await api('POST', '/api/logout', {});
     const a = getAuth();
@@ -738,7 +760,7 @@
   async function deleteAccount(form) {
     fieldError(form, 'password', '');
     if (!form.password.value) return fieldError(form, 'password', 'Enter your password to confirm.');
-    if (!confirm('Delete your account and the progress saved on the server? This can\'t be undone.')) return;
+    if (!await askConfirm({ title: 'Delete your account?', body: 'This deletes your account and the progress saved on the server. It can\'t be undone.', ok: 'Delete account', cancel: 'Cancel' })) return;
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = 'Deleting…';
@@ -759,10 +781,10 @@
   // ---------------------------------------------------------------- about page
 
   const INCLUDED = [
-    ['questions', 'Original questions', '<span data-db-bank>About 5,000</span> questions written for the Digital SAT, across every Reading and Writing and Math skill at three difficulty levels. Each wrong answer choice has its own explanation of the mistake that leads to it.'],
+    ['questions', 'Original questions', '<span data-db-bank>6,600+</span> questions written for the Digital SAT, across every Reading and Writing and Math skill at three difficulty levels. Each wrong answer choice has its own explanation of the mistake that leads to it.'],
     ['test', 'Adaptive practice tests', 'Four timed modules in the real order. How you do on the first module of a section sets the difficulty of the second, as on the real test, and you finish with an estimated score range.'],
     ['target', 'Weak-topic reports', 'Daybreak sorts every answer by skill and shows which skills cost you the most points. From there you can start a short drill on those skills.'],
-    ['calendar', 'A countdown plan', 'Enter your test date and how many days a week you can study. Each day gets a set of questions sized to the time you have left.'],
+    ['calendar', 'A countdown plan', 'Enter your test date and how much time you have each day. Each day gets a set of questions sized to the time you have left.'],
     ['cloud', 'Progress saved to your account', 'Your history, answers and plan are copied to your account, so a new phone or a cleared browser doesn\'t erase them. Practice on two devices and both sets of work are kept.'],
     ['offline', 'Works offline', 'After the first visit the whole question bank is stored on your device. You can practice with no signal, and it syncs once you\'re back online.'],
   ];
@@ -783,7 +805,7 @@
     ['What does it cost right now?', 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'],
     ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.'],
     ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress and any error reports you send. You can delete your account and that data from the Account page.'],
-    ['I found a mistake in a question.', 'Tap ⚑ Report on the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
+    ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
   ];
   const ICONS = {
     questions: '<path d="M4 5h16v12H8l-4 4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/>',
@@ -803,7 +825,7 @@
     el.innerHTML = `
       <div class="db-about">
         <header class="db-horizon">
-          <img class="db-about-logo" src="icons/icon.svg" alt="" width="52" height="52">
+          <svg class="db-about-mark" aria-hidden="true"><use href="#mark"/></svg>
           <h2>${esc(CFG.tagline || 'SAT prep, one day at a time')}.</h2>
           <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
           <div class="db-cta-row">
@@ -822,6 +844,10 @@
         <section class="db-section" aria-labelledby="db-plans">
           <h3 id="db-plans">Free and Test-Date Pass</h3>
           <p class="muted">Right now everything is free. When paid plans start, this is the planned split.</p>
+          <div class="db-plan-cards">
+            <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">No card needed</p><p>Daily practice with explanations, timed sections and your history.</p></div>
+            <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p><p>Everything, until the end of your test day. One payment, no renewal.</p></div>
+          </div>
           <div class="db-plans-wrap">
             <table class="db-plans">
               <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>
@@ -850,7 +876,7 @@
   function updateBankCount() {
     const n = typeof allQuestions !== 'undefined' ? allQuestions.filter(q => !String(q.id || '').startsWith('imported-')).length : 0;
     if (!n) return;
-    const text = n >= 1000 ? 'About ' + (Math.round(n / 100) * 100).toLocaleString() : n.toLocaleString();
+    const text = n >= 1000 ? (Math.floor(n / 100) * 100).toLocaleString() + '+' : n.toLocaleString();   // matches landing.html: "6,600+"
     document.querySelectorAll('[data-db-bank]').forEach(s => { s.textContent = text; });
   }
 

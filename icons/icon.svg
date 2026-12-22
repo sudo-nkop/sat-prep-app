@@ -2,34 +2,23 @@
   <title>Daybreak</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e1a3d"/>
-      <stop offset="0.62" stop-color="#2b3f78"/>
-      <stop offset="0.62" stop-color="#0b1430"/>
-      <stop offset="1" stop-color="#0b1430"/>
+      <stop offset="0" stop-color="#141a3a"/>
+      <stop offset="0.55" stop-color="#26346c"/>
+      <stop offset="0.68" stop-color="#5a3d6c"/>
+      <stop offset="0.68" stop-color="#141a3a"/>
+      <stop offset="1" stop-color="#141a3a"/>
     </linearGradient>
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd76e"/>
-      <stop offset="1" stop-color="#ff8a3d"/>
+      <stop offset="0" stop-color="#ffd890"/>
+      <stop offset="1" stop-color="#f2a33a"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="1" r="0.75">
-      <stop offset="0" stop-color="#ffb547" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="above"><rect x="0" y="0" width="512" height="317"/></clipPath>
   </defs>
   <!-- full-bleed background so the icon survives any mask shape -->
   <rect width="512" height="512" fill="url(#sky)"/>
-  <rect width="512" height="317" fill="url(#glow)"/>
-  <!-- the artwork stays inside the maskable safe zone (radius 205 around the centre) -->
-  <g stroke="#ffc35a" stroke-width="18" stroke-linecap="round">
-    <line x1="256" y1="176" x2="256" y2="132"/>
-    <line x1="177" y1="207" x2="150" y2="176"/>
-    <line x1="335" y1="207" x2="362" y2="176"/>
-    <line x1="140" y1="270" x2="100" y2="256"/>
-    <line x1="372" y1="270" x2="412" y2="256"/>
+  <!-- the mark: a D whose bowl is a sun on the horizon; kept inside the maskable safe zone -->
+  <g transform="translate(80 79) scale(11)">
+    <path d="M10 24a6 6 0 0 1 12 0z" fill="url(#sun)"/>
+    <path d="M6 24V8h7a10 10 0 0 1 10 10v6" fill="none" stroke="#f6efe4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 24.5h26" stroke="#f6efe4" stroke-width="2.6" stroke-linecap="round"/>
   </g>
-  <circle cx="256" cy="317" r="98" fill="url(#sun)" clip-path="url(#above)"/>
-  <rect x="104" y="311" width="304" height="12" rx="6" fill="#ffd76e"/>
-  <rect x="164" y="349" width="184" height="10" rx="5" fill="#ff8a3d" opacity="0.55"/>
-  <rect x="210" y="381" width="92" height="9" rx="4.5" fill="#ff8a3d" opacity="0.3"/>
 </svg>

@@ -16,7 +16,9 @@ const KEY = {
 
 const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'Daybreak';
 
-const DEFAULT_SETTINGS = { reminderHours: 24, theme: 'dark', accentColor: '' };
+const DEFAULT_SETTINGS = { reminderHours: 24, theme: 'light', accentColor: '' };
+// Sunrise accent per theme; a custom accent from Settings replaces it (see applyAccentColor).
+const DEFAULT_ACCENT = { light: '#b9412a', dark: '#ff9374' };
 
 // ---------- state ----------
 let allQuestions = [];
@@ -54,10 +56,55 @@ function domainName(domain) {
 function sectionName(section) { return section === 'math' ? 'Math' : 'Reading & Writing'; }
 
 // ---------- storage helpers ----------
+// Storage can be blocked outright (an opaque-origin sandboxed iframe, strict privacy settings):
+// reading window.localStorage then throws, which used to stop the app before it loaded the
+// questions. Fall back to an in-memory store so the app works for this visit.
+(function () {
+  try { window.localStorage.getItem('sat-app:probe'); return; } catch (e) { /* blocked */ }
+  const data = new Map();
+  const mem = {
+    getItem: k => (data.has(String(k)) ? data.get(String(k)) : null),
+    setItem: (k, v) => { data.set(String(k), String(v)); },
+    removeItem: k => { data.delete(String(k)); },
+    clear: () => data.clear(),
+    key: i => [...data.keys()][i] ?? null,
+    get length() { return data.size; },
+  };
+  try { Object.defineProperty(window, 'localStorage', { configurable: true, value: mem }); window.__storageBlocked = true; } catch (e) { /* leave as is */ }
+})();
+
+// A stored value of the wrong shape (an old version, a hand edit, a bad import) counts as missing:
+// an array fallback needs an array, an object fallback a plain object.
 function load(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  let v;
+  try { v = JSON.parse(localStorage.getItem(key)); } catch { return fallback; }
+  if (v == null) return fallback;
+  if (Array.isArray(fallback) && !Array.isArray(v)) return fallback;
+  if (fallback && typeof fallback === 'object' && !Array.isArray(fallback) && (typeof v !== 'object' || Array.isArray(v))) return fallback;
+  return v;
 }
-function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+// Never throws. When storage is full it drops the oldest quarter of the question log (the
+// biggest key) and tries again; if that isn't enough it tells the student once per visit.
+let _storageWarned = false;
+function save(key, val) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) {
+      const full = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
+      if (!full) break;
+      if (key === KEY.questionLog && Array.isArray(val) && val.length > 100) { val = val.slice(Math.floor(val.length / 4)); continue; }
+      const log = load(KEY.questionLog, []);
+      if (key === KEY.questionLog || log.length <= 100) break;
+      try { localStorage.setItem(KEY.questionLog, JSON.stringify(log.slice(Math.floor(log.length / 4)))); } catch { break; }
+    }
+  }
+  console.warn('[storage] could not save', key);
+  if (!_storageWarned && typeof notify === 'function') {
+    _storageWarned = true;
+    notify('Your device storage is full, so some progress could not be saved. Free up space or export your history.', 8000);
+  }
+  return false;
+}
+function removeKey(key) { try { localStorage.removeItem(key); } catch {} }
 
 function getSettings() { return { ...DEFAULT_SETTINGS, ...load(KEY.settings, {}) }; }
 function getStats() { return load(KEY.stats, { answered: 0, correct: 0, streak: 0, lastDay: null }); }
@@ -146,7 +193,7 @@ const screenStack = ['screen-home'];
 const SCREEN_TITLES = {
   'screen-home': APP_NAME,
   'screen-practice-setup': 'Practice',
-  'screen-test-setup': 'Timed Test',
+  'screen-test-setup': 'Timed tests',
   'screen-endless-setup': 'Endless Mode',
   'screen-results': 'Results',
   'screen-cheatsheets': 'Cheatsheets',
@@ -170,12 +217,61 @@ function go(id, push = true) {
   if (push) screenStack.push(id);
   document.getElementById('back-btn').hidden = screenStack.length <= 1;
   const quizTitle = currentSession?.mode === 'test' ? 'Test' : currentSession?.mode === 'endless' ? 'Endless' : 'Practice';
-  document.getElementById('page-title').textContent = id === 'screen-quiz' ? quizTitle : (SCREEN_TITLES[id] || APP_NAME);
+  const title = id === 'screen-quiz' ? quizTitle : (SCREEN_TITLES[id] || APP_NAME);
+  document.getElementById('page-title').textContent = title;
+  // The top bar already names the screen; a heading that repeats it stays for screen readers only.
+  const heading = document.querySelector(`#${id} > h2:first-child`);
+  if (heading) heading.classList.toggle('sr-only', heading.textContent.trim().toLowerCase() === title.toLowerCase());
   if (id === 'screen-home') refreshHome();
   window.scrollTo(0, 0);
   emit('screen:shown', id);
+  syncBackGuard();
 }
+
+// ---------- browser / hardware back ----------
+// One extra history entry stands in for the whole in-app stack. The browser's (or Android's)
+// back button pops it; we then do what the on-screen back would do, and put the entry back
+// while there is still somewhere to go back to. On Home the next press leaves the app as usual.
+let _backGuard = false, _droppingGuard = false;
+function syncBackGuard() {
+  const want = screenStack.length > 1;
+  try {
+    if (want && !_backGuard && !_droppingGuard) { history.pushState({ daybreak: 1 }, ''); _backGuard = true; }
+    else if (!want && _backGuard && !_droppingGuard) { _droppingGuard = true; history.back(); }
+  } catch { _droppingGuard = false; }
+}
+function handleBrowserBack() {
+  const shown = sel => { const el = document.querySelector(sel); return el && !el.hidden; };
+  const dlg = document.getElementById('confirm-dialog');
+  if (dlg && dlg.open) { dlg.close('cancel'); return; }
+  if (shown('#report-overlay')) { document.querySelector('#report-overlay [data-report-close]')?.click(); return; }
+  if (shown('#search-overlay')) { closeSearch(); return; }
+  if (shown('#nav-overlay')) { hideNavigator(); return; }
+  if (shown('#ref-panel')) { document.getElementById('ref-close').click(); return; }
+  if (document.body.classList.contains('calc-open')) { document.getElementById('calc-close').click(); return; }
+  const top = screenStack[screenStack.length - 1];
+  // In a quiz the X asks before leaving a test (and saves a full test), so go through it.
+  if (top === 'screen-quiz' && currentSession) { document.getElementById('quiz-exit-btn').click(); return; }
+  back();
+}
+window.addEventListener('popstate', () => {
+  if (_droppingGuard) { _droppingGuard = false; _backGuard = false; syncBackGuard(); return; }
+  _backGuard = false;
+  if (screenStack.length > 1) handleBrowserBack();
+  syncBackGuard();
+});
 function back() {
+  // An open cheatsheet goes back to the list of cheatsheets first.
+  if (screenStack[screenStack.length - 1] === 'screen-cheatsheets' && !document.getElementById('cheatsheet-content').hidden) {
+    renderCheatsheets();
+    document.getElementById('page-title').textContent = SCREEN_TITLES['screen-cheatsheets'];
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (screenStack[screenStack.length - 1] === 'screen-pre-review' && currentSession) {
+    document.getElementById('pre-review-back').click();
+    return;
+  }
   if (screenStack.length > 1) {
     if (screenStack[screenStack.length - 1] === 'screen-quiz' && currentSession) {
       const visitedIds = currentSession.questions
@@ -245,7 +341,8 @@ function populateTopicFilter() {
       [...topics].sort((a, b) => skillName(a).localeCompare(skillName(b))).map(t => `<option value="${escapeHtml(t)}">${escapeHtml(skillName(t))}</option>`).join('');
     updateUnseenLabel();
   }
-  sectionSel.addEventListener('change', refresh);
+  // Called again after imports/deletes: register the listener once, not once per call.
+  if (!sectionSel.dataset.wired) { sectionSel.dataset.wired = '1'; sectionSel.addEventListener('change', () => populateTopicFilter()); }
   refresh();
 }
 
@@ -388,15 +485,13 @@ function startPractice() {
     (difficulties === 'all' || difficulties.has(q.difficulty))
   );
   if (basePool.length === 0) {
-    alert('No questions match those filters. Try widening your criteria.');
+    notify('No questions match those filters. Try widening them.');
     return;
   }
   const availableCount = basePool.filter(q => !masteredIds.has(q.id)).length;
   if (availableCount === 0) {
-    if (confirm(`You've mastered all ${basePool.length} questions matching these filters!\n\nReset your progress to practice them again?`)) {
-      save(KEY.mastered, []);
-      startPractice();
-    }
+    askConfirm({ title: `You've mastered all ${basePool.length} questions here`, body: 'Reset your mastered questions to practice them again?', ok: 'Reset and start', cancel: 'Not now' })
+      .then(ok => { if (ok) { save(KEY.mastered, []); startPractice(); } });
     return;
   }
 
@@ -423,7 +518,7 @@ function startPractice() {
 //   opts.source -> tag stored on the history record (e.g. 'insights', 'plan')
 function startQuestionSet(questions, opts = {}) {
   const qs = (questions || []).filter(Boolean).map(shuffleChoices);
-  if (!qs.length) { alert('No questions available for this set yet.'); return null; }
+  if (!qs.length) { notify('No questions available for this set yet.'); return null; }
   addSeenIds(qs.map(q => q.id));
   currentSession = {
     mode: 'practice', questions: qs,
@@ -471,11 +566,11 @@ function populateEndlessTopicFilter() {
     allQuestions.forEach(q => {
       if (sec === 'all' || q.section === sec) topics.add(q.topic);
     });
+    // Same skill names as the Practice topic list (was the raw slug with only its first hyphen replaced).
     sel.innerHTML = '<option value="all">All topics</option>' +
-      [...topics].sort().map(t => `<option value="${t}">${t.replace('-', ' ')}</option>`).join('');
+      [...topics].sort((a, b) => skillName(a).localeCompare(skillName(b))).map(t => `<option value="${escapeHtml(t)}">${escapeHtml(skillName(t))}</option>`).join('');
     updateEndlessLabel();
   }
-  sectionSel.addEventListener('change', refresh);
   refresh();
 }
 
@@ -502,7 +597,7 @@ function startEndless() {
 
   const pool = buildEndlessPool(config);
   if (pool.length === 0) {
-    alert('No questions match those filters. Try widening your criteria.');
+    notify('No questions match those filters. Try widening them.');
     return;
   }
 
@@ -537,10 +632,8 @@ function startTest(kind) {
   const pool = allQuestions.filter(q => section === 'all' || q.section === section);
   const availableCount = pool.filter(q => !masteredIds.has(q.id)).length;
   if (availableCount === 0) {
-    if (confirm(`You've mastered all ${pool.length} questions in this section!\n\nReset your progress to start fresh?`)) {
-      save(KEY.mastered, []);
-      startTest(kind);
-    }
+    askConfirm({ title: `You've mastered all ${pool.length} questions in this section`, body: 'Reset your mastered questions to start fresh?', ok: 'Reset and start', cancel: 'Not now' })
+      .then(ok => { if (ok) { save(KEY.mastered, []); startTest(kind); } });
     return;
   }
 
@@ -571,7 +664,7 @@ function startTimer() {
   timerEl.hidden = false;
   delete timerEl.dataset.timerHidden;
   const toggleBtn = document.getElementById('quiz-timer-toggle');
-  if (toggleBtn) toggleBtn.classList.remove('timer-off');
+  if (toggleBtn) { toggleBtn.classList.remove('timer-off'); toggleBtn.setAttribute('aria-pressed', 'false'); toggleBtn.setAttribute('aria-label', 'Hide timer'); }
   if (timerWrap) timerWrap.hidden = false;
   function tick() {
     const remaining = currentSession.deadline - Date.now();
@@ -605,18 +698,25 @@ function renderQuiz() {
 
   // section / module label
   const labelEl = document.getElementById('quiz-section-label');
+  const subEl = document.getElementById('quiz-ctx-sub');
   if (labelEl) {
-    if (s.moduleLabel) labelEl.textContent = s.moduleLabel;
-    else if (s.mode === 'test') labelEl.textContent = s.kind === 'rw' ? 'Reading & Writing' : s.kind === 'math' ? 'Math' : 'Mixed';
-    else if (s.mode === 'endless') labelEl.textContent = '∞ Endless';
-    else labelEl.textContent = '';
+    let label, sub;
+    if (s.moduleLabel && s.kind === 'full') {
+      const parts = s.moduleLabel.split(' · ');
+      label = parts[0]; sub = parts[1] || '';
+    } else if (s.moduleLabel) { label = s.moduleLabel; sub = sectionName(q.section); }
+    else if (s.mode === 'test') { label = s.kind === 'rw' ? 'Reading and Writing' : s.kind === 'math' ? 'Math' : 'Mixed test'; sub = 'Timed'; }
+    else if (s.mode === 'endless') { label = 'Endless'; sub = sectionName(q.section); }
+    else { label = 'Practice'; sub = sectionName(q.section); }
+    labelEl.textContent = label;
+    if (subEl) subEl.textContent = sub;
   }
 
   document.getElementById('quiz-calc').hidden = q.section !== 'math';
   const refBtn = document.getElementById('quiz-ref');
   if (refBtn) refBtn.hidden = q.section !== 'math';
   if (s.mode === 'endless') {
-    document.getElementById('quiz-progress').textContent = `Q ${s.idx + 1}`;
+    document.getElementById('quiz-progress').textContent = `${s.idx + 1}`;
   } else {
     document.getElementById('quiz-progress').textContent = `${s.idx + 1} of ${s.questions.length}`;
   }
@@ -652,6 +752,7 @@ function renderQuiz() {
     btn.className = 'choice';
     btn.dataset.letter = letter;
     btn.innerHTML = `<span class="letter">${letter}</span><span class="ctxt">${escapeHtml(q.choices[letter])}</span>`;
+    btn.setAttribute('aria-pressed', String(s.answers[s.idx] === letter));
     if (s.answers[s.idx] === letter) btn.classList.add('selected');
     // restore strikethrough state
     const struck = s._struck?.[s.idx];
@@ -678,8 +779,9 @@ function renderQuiz() {
       }
       if (s.mode === 'practice' && s.answers[s.idx] != null && !document.getElementById('q-explanation').hidden) return;
       s.answers[s.idx] = letter;
-      [...choices.children].forEach(c => c.classList.remove('selected'));
+      [...choices.children].forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', 'true');
       updateNavigator();
     };
     btn.addEventListener('contextmenu', e => {
@@ -708,14 +810,19 @@ function renderQuiz() {
   // flag / mark for review visual
   const markBtn = document.getElementById('quiz-mark-review');
   if (markBtn) {
-    markBtn.hidden = s.mode === 'practice';
+    // Timed tests and the full test only; it writes to s.flagged, which the test review filters on.
+    markBtn.hidden = s.mode !== 'test';
     const isMarked = s.flagged.has(s.idx);
     markBtn.classList.toggle('marked', isMarked);
+    markBtn.setAttribute('aria-pressed', String(isMarked));
     const markLabel = markBtn.querySelector('.mark-label');
     if (markLabel) markLabel.textContent = isMarked ? 'Marked for Review' : 'Mark for Review';
   }
   const elimBtn = document.getElementById('quiz-eliminator');
-  if (elimBtn) elimBtn.hidden = s.mode === 'practice' || isFreeResponse(q);
+  if (elimBtn) elimBtn.hidden = s.mode !== 'test' || isFreeResponse(q);
+  if (elimBtn && elimBtn.hidden) { choices.classList.remove('elim-mode'); elimBtn.classList.remove('active'); elimBtn.setAttribute('aria-pressed', 'false'); }
+  const strip = document.getElementById('quiz-strip');
+  if (strip) strip.hidden = s.mode !== 'test';
 
   // explanation reset
   const expl = document.getElementById('q-explanation');
@@ -730,7 +837,7 @@ function renderQuiz() {
   // Reset button labels (may have been changed by endless mode)
   if (s.mode !== 'endless') {
     next.textContent = 'Next';
-    finish.textContent = 'End Section';
+    finish.textContent = s.mode === 'test' ? 'End Section' : 'Finish';
   }
 
   prev.hidden = s.idx === 0;
@@ -740,7 +847,7 @@ function renderQuiz() {
       submit.hidden = true;
       skip.hidden = true;
       next.hidden = false;
-      next.textContent = 'Next Question';
+      next.textContent = 'Next question';
       finish.hidden = false;
       showExplanation();
     } else {
@@ -779,22 +886,49 @@ function showExplanation() {
   const q = s.questions[s.idx];
   const ans = s.answers[s.idx];
   const correct = isCorrectAnswer(q, ans);
-  // mark choices
+  // mark choices: colour only, plus a word so the result never depends on colour alone
   [...document.getElementById('q-choices').children].forEach(btn => {
     const l = btn.dataset.letter;
+    if (!l) return;
     btn.disabled = true;
     btn.classList.remove('selected');
-    if (l === q.answer) btn.classList.add('correct');
-    if (l === ans && !correct) btn.classList.add('incorrect');
+    btn.removeAttribute('aria-pressed');
+    btn.querySelector('.choice-tag')?.remove();
+    let tag = '';
+    if (l === q.answer) { btn.classList.add('correct'); tag = l === ans ? 'Your answer, correct' : 'Correct'; }
+    if (l === ans && !correct) { btn.classList.add('incorrect'); tag = 'Your answer'; }
+    if (tag) btn.insertAdjacentHTML('beforeend', `<em class="choice-tag">${tag}</em>`);
   });
   const expl = document.getElementById('q-explanation');
+  const wasHidden = expl.hidden;
   expl.hidden = false;
+  const fr = isFreeResponse(q);
+  const choiceText = !fr && q.choices[q.answer] ? String(q.choices[q.answer]) : '';
+  const showText = choiceText && choiceText.length <= 48 && !/[$\\]/.test(choiceText);
+  const answerLine = fr
+    ? `The answer is ${escapeHtml(String(q.answer))}.`
+    : `The answer is ${q.answer}${showText ? `, ${escapeHtml(choiceText.replace(/[.,;:]+$/, ''))}` : ''}.`;
+  const status = correct ? 'correct' : (ans != null ? 'incorrect' : 'skipped');
+  const tagText = correct ? 'Correct.' : ans != null ? (fr ? `Incorrect. You entered ${escapeHtml(String(ans))}.` : `Incorrect. You picked ${ans}.`) : 'Skipped.';
+  const icon = correct ? 'i-check' : 'i-x';
   const result = document.getElementById('q-result');
-  result.textContent = correct ? 'Correct' : (ans ? 'Incorrect' : 'Skipped');
-  result.className = 'explanation-result ' + (correct ? 'correct' : 'incorrect');
+  result.className = 'verdict ' + status;
+  result.innerHTML = `<div class="verdict-tag"><svg class="i s" aria-hidden="true"><use href="#${icon}"/></svg>${tagText}</div>
+    <p class="verdict-answer">${correct && !fr ? `${q.answer}${showText ? `, ${escapeHtml(choiceText.replace(/[.,;:]+$/, ''))}` : ''}.` : answerLine}</p>`;
+  const heading = document.getElementById('q-expl-h');
+  if (heading) heading.textContent = fr ? 'How to get it' : `Why ${q.answer} is right`;
   const explText = document.getElementById('q-explanation-text');
   explText.innerHTML = explanationHtml(q);
+  const rats = explText.querySelector('.expl-rationales');
+  if (rats) rats.insertAdjacentHTML('beforebegin', '<h4>Why the others are wrong</h4>');
+  renderMath(result);
   renderMath(explText);
+  // Bring the verdict into view right after Submit (not when revisiting an answered question).
+  if (wasHidden && s._justSubmitted) {
+    s._justSubmitted = false;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => result.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }));
+  }
 }
 
 function renderFreeResponseInput(s, q, container) {
@@ -835,14 +969,24 @@ function renderFreeResponseInput(s, q, container) {
   if (!reviewed) setTimeout(() => input.focus(), 0);
 }
 
+// The student's calendar day (not UTC: evening practice in the Americas used to count as
+// tomorrow), offset by whole days.
+function localDay(offset) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+// A streak only counts while it is alive: last practice today or yesterday.
+function currentStreak(stats) {
+  return stats.lastDay === localDay(0) || stats.lastDay === localDay(-1) ? (stats.streak || 0) : 0;
+}
 // Adds to lifetime answered/correct totals and bumps the daily streak.
 function bumpStats(count, correctCount) {
   const stats = getStats();
   stats.answered += count;
   stats.correct += correctCount;
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDay(0);
   if (stats.lastDay !== today) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    const yesterday = localDay(-1);
     stats.streak = (stats.lastDay === yesterday) ? (stats.streak + 1) : 1;
     stats.lastDay = today;
   }
@@ -852,7 +996,8 @@ function bumpStats(count, correctCount) {
 function submitAnswer() {
   const s = currentSession;
   if (s.answers[s.idx] == null) {
-    alert('Pick an answer first (or use Flag to skip).');
+    const q0 = s.questions[s.idx];
+    notify((isFreeResponse(q0) ? 'Enter an answer first' : 'Pick an answer first') + (s.mode === 'practice' ? ', or tap Skip.' : '.'));
     return;
   }
   recordElapsed();
@@ -862,6 +1007,7 @@ function submitAnswer() {
   const correct = isCorrectAnswer(q, s.answers[s.idx]);
   if (correct) addMasteredIds([q.id]);
   bumpStats(1, correct ? 1 : 0);
+  s._justSubmitted = true;
   renderQuiz();
 }
 
@@ -913,31 +1059,95 @@ function toggleFlag() {
   renderQuiz();
 }
 
+// One renderer for both navigators: the numbered strip under a timed test and the full grid sheet.
+// States combine: a question can be current, answered and marked at once.
+function navButtonHtml(s, i) {
+  const isCurrent = i === s.idx;
+  const isAnswered = s.answers[i] != null;
+  const isFlagged = s.flagged.has(i);
+  const cls = ['qb', isCurrent && 'is-current', isAnswered && 'is-answered', isFlagged && 'is-marked'].filter(Boolean).join(' ');
+  const label = `Question ${i + 1}, ${isAnswered ? 'answered' : 'not answered'}${isFlagged ? ', marked for review' : ''}${isCurrent ? ', current' : ''}`;
+  return `<button class="${cls}" data-qi="${i}" aria-label="${label}"${isCurrent ? ' aria-current="true"' : ''}>${i + 1}</button>`;
+}
+function jumpToQuestion(i) {
+  if (!currentSession || i === currentSession.idx) { hideNavigator(); return; }
+  recordElapsed();
+  currentSession.idx = i;
+  hideNavigator();
+  renderQuiz();
+}
 function updateNavigator() {
   const s = currentSession;
+  if (!s) return;
   const grid = document.getElementById('nav-grid');
-  if (!grid || !s) return;
-  grid.innerHTML = s.questions.map((q, i) => {
-    const isCurrent = i === s.idx;
-    const isAnswered = s.answers[i] != null;
-    const isFlagged = s.flagged.has(i);
-    let cls = 'nav-q-btn';
-    if (isCurrent) cls += ' nav-current';
-    else if (isFlagged) cls += ' nav-flagged';
-    else if (isAnswered) cls += ' nav-answered';
-    return `<button class="${cls}" data-qi="${i}">${i+1}</button>`;
-  }).join('');
-  grid.querySelectorAll('[data-qi]').forEach(btn => {
-    btn.onclick = () => {
-      recordElapsed();
-      currentSession.idx = Number(btn.dataset.qi);
-      hideNavigator();
-      renderQuiz();
-    };
+  if (grid) {
+    grid.innerHTML = s.questions.map((q, i) => navButtonHtml(s, i)).join('');
+    grid.querySelectorAll('[data-qi]').forEach(btn => { btn.onclick = () => jumpToQuestion(Number(btn.dataset.qi)); });
+  }
+  const strip = document.getElementById('quiz-strip');
+  if (strip && !strip.hidden) {
+    strip.innerHTML = s.questions.map((q, i) => navButtonHtml(s, i)).join('');
+    strip.querySelectorAll('[data-qi]').forEach(btn => { btn.onclick = () => jumpToQuestion(Number(btn.dataset.qi)); });
+    const cur = strip.querySelector('[aria-current]');
+    if (cur && strip.scrollWidth > strip.clientWidth) {
+      const target = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+      strip.scrollLeft = Math.max(0, target);
+    }
+  }
+}
+// Short in-app message (a toast). Used instead of alert(), which some embeds (sandboxed
+// iframes) refuse, so the student would get no feedback at all.
+let _notifyTimer = null;
+function notify(msg, ms = 3800) {
+  let el = document.getElementById('app-toast');
+  if (!el) { el = document.createElement('div'); el.id = 'app-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_notifyTimer);
+  _notifyTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+// In-app confirm sheet (a native <dialog>): resolves true for the confirm button.
+// The safe choice (cancel) is the primary button and has focus.
+function askConfirm({ title, body = '', ok = 'OK', cancel = 'Cancel' }) {
+  return new Promise(resolve => {
+    let dlg = document.getElementById('confirm-dialog');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'confirm-dialog';
+      dlg.className = 'confirm-dialog';
+      dlg.setAttribute('aria-labelledby', 'confirm-title');
+      dlg.setAttribute('aria-describedby', 'confirm-body');
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close('cancel'); });
+      document.body.appendChild(dlg);
+    }
+    dlg.innerHTML = `<form method="dialog">
+      <h2 id="confirm-title"></h2><p id="confirm-body"></p>
+      <div class="confirm-actions"><button class="btn" value="ok" id="confirm-ok"></button><button class="btn primary" value="cancel" id="confirm-cancel" autofocus></button></div>
+    </form>`;
+    dlg.querySelector('#confirm-title').textContent = title;
+    dlg.querySelector('#confirm-body').textContent = body;
+    dlg.querySelector('#confirm-ok').textContent = ok;
+    dlg.querySelector('#confirm-cancel').textContent = cancel;
+    dlg.returnValue = '';
+    dlg.onclose = () => resolve(dlg.returnValue === 'ok');
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else resolve(window.confirm(title + (body ? '\n\n' + body : '')));
   });
 }
-function showNavigator() { document.getElementById('nav-overlay').hidden = false; updateNavigator(); }
-function hideNavigator() { document.getElementById('nav-overlay').hidden = true; }
+
+function showNavigator() {
+  document.getElementById('nav-overlay').hidden = false;
+  updateNavigator();
+  const cur = document.querySelector('#nav-grid [aria-current]') || document.getElementById('nav-close');
+  if (cur) cur.focus({ preventScroll: false });
+}
+function hideNavigator() {
+  const ov = document.getElementById('nav-overlay');
+  if (ov.hidden) return;
+  ov.hidden = true;
+  document.getElementById('quiz-nav-toggle')?.focus({ preventScroll: true });
+}
 
 // Full SAT practice test (startFullSat, startFullSatModule, showModuleBreak,
 // showFullSatResults) lives in js/fulltest.js.
@@ -955,7 +1165,7 @@ function finishQuiz(timeUp = false) {
   if (s.mode === 'endless') {
     const reviewedIdxs = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
     if (reviewedIdxs.length === 0) {
-      alert('Answer at least one question before ending the session.');
+      notify('Answer at least one question before ending the session.');
       return;
     }
     s.questions = reviewedIdxs.map(i => s.questions[i]);
@@ -1045,6 +1255,9 @@ function showResults(timeUp) {
     `;
   }).join('');
   renderMath(review);
+  // Back from Results goes to where the session was started, not into the finished quiz
+  // (where Finish could save the same session twice).
+  while (screenStack.length > 1 && ['screen-quiz', 'screen-pre-review', 'screen-module-break'].includes(screenStack[screenStack.length - 1])) screenStack.pop();
   go('screen-results');
   emit('results:shown', { session: s });
 }
@@ -1064,10 +1277,8 @@ function showPreSubmitReview() {
   grid.innerHTML = s.questions.map((q, i) => {
     const isAnswered = s.answers[i] != null;
     const isFlagged = s.flagged.has(i);
-    let cls = 'nav-q-btn';
-    if (isFlagged) cls += ' nav-flagged';
-    else if (isAnswered) cls += ' nav-answered';
-    return `<button class="${cls}" data-qidx="${i}" title="Q${i+1}">${i+1}</button>`;
+    const cls = ['qb', isAnswered && 'is-answered', isFlagged && 'is-marked'].filter(Boolean).join(' ');
+    return `<button class="${cls}" data-qidx="${i}" aria-label="Question ${i + 1}, ${isAnswered ? 'answered' : 'not answered'}${isFlagged ? ', marked for review' : ''}">${i+1}</button>`;
   }).join('');
   grid.querySelectorAll('[data-qidx]').forEach(btn => {
     btn.onclick = () => {
@@ -1178,7 +1389,7 @@ function startSearchPractice() {
 function exportSessionCSV() {
   const s = currentSession;
   if (!s || !s.questions || s.questions.length === 0) {
-    alert('No session data to export. Complete a practice or test first.');
+    notify('No session to export yet. Finish a practice set or test first.');
     return;
   }
   const totalMs = s.durationMs ?? (s.times || []).reduce((a, b) => a + b, 0);
@@ -1206,7 +1417,7 @@ function exportSessionCSV() {
 function exportHistoryCSV() {
   const log = getQuestionLog();
   if (log.length === 0) {
-    alert('No question data to export yet. Complete a session first.');
+    notify('Nothing to export yet. Finish a session first.');
     return;
   }
   const header = ['Session_ID', 'DateTime', 'Mode', 'Question_ID', 'Section', 'Skill', 'Difficulty',
@@ -1247,13 +1458,46 @@ function renderMath(el) {
 }
 
 // ---------- home stats ----------
+// Correct-answer rate over the last 7 days, and the change from the 7 days before.
+function weeklyAccuracy(now = Date.now()) {
+  const WEEK = 7 * 86400000;
+  const rows = getQuestionLog().filter(r => r.result === 'Correct' || r.result === 'Incorrect');
+  const tally = (from, to) => {
+    let n = 0, c = 0;
+    rows.forEach(r => { if (r.t >= from && r.t < to) { n += 1; if (r.result === 'Correct') c += 1; } });
+    return { n, pct: n ? Math.round(c / n * 100) : null };
+  };
+  return { week: tally(now - WEEK, now + 1), prev: tally(now - 2 * WEEK, now - WEEK) };
+}
 function refreshHome() {
   const stats = getStats();
   const scoreboard = computeScoreboard();
-  document.getElementById('streak-num').textContent = stats.streak || 0;
+  const streak = currentStreak(stats);
+  document.getElementById('streak-num').textContent = streak;
+  const unit = document.getElementById('streak-unit');
+  if (unit) unit.textContent = streak === 1 ? 'day' : 'days';
   document.getElementById('stat-questions').textContent = scoreboard.answered;
-  document.getElementById('stat-accuracy').textContent =
-    scoreboard.accuracy != null ? scoreboard.accuracy + '%' : '—';
+  const hour = new Date().getHours();
+  const greet = document.getElementById('home-greeting');
+  if (greet) greet.textContent = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const sub = document.getElementById('home-sub');
+  if (sub) sub.textContent = 'SAT prep, one day at a time';
+  const accEl = document.getElementById('stat-accuracy');
+  const accLabel = document.getElementById('stat-acc-label');
+  const deltaEl = document.getElementById('stat-acc-delta');
+  const wk = weeklyAccuracy();
+  if (wk.week.n) {
+    accLabel.textContent = 'Correct this week';
+    accEl.textContent = wk.week.pct + '%';
+    const d = wk.prev.n >= 5 ? wk.week.pct - wk.prev.pct : null;
+    deltaEl.textContent = d == null ? `${wk.week.n} answered` : d === 0 ? 'Same as last week' : `${d > 0 ? '+' : '−'}${Math.abs(d)} pts on last week`;
+    deltaEl.classList.toggle('up', d != null && d > 0);
+  } else {
+    accLabel.textContent = 'Correct overall';
+    accEl.textContent = scoreboard.accuracy != null ? scoreboard.accuracy + '%' : '—';
+    deltaEl.textContent = scoreboard.answered ? 'Nothing this week yet' : 'No answers yet';
+    deltaEl.classList.remove('up');
+  }
 
   // reminder banner
   const settings = getSettings();
@@ -1264,9 +1508,9 @@ function refreshHome() {
     const elapsed = Date.now() - last;
     if (elapsed > hours * 3600 * 1000) {
       banner.hidden = false;
-      const days = stats.streak || 0;
+      const days = currentStreak(stats);
       document.getElementById('reminder-text').textContent =
-        days > 0 ? `Don't break your ${days}-day streak — practice now!` : 'Time for some SAT practice!';
+        days > 0 ? `Keep your ${days}-day streak going: a short set counts.` : 'A few questions today keeps the plan on track.';
     } else {
       banner.hidden = true;
     }
@@ -1297,7 +1541,7 @@ function renderHistory() {
   const list = document.getElementById('history-list');
   const hist = getHistory();
   if (hist.length === 0) {
-    list.innerHTML = '<div class="history-empty">No sessions yet — try a practice session!</div>';
+    list.innerHTML = '<div class="history-empty">No sessions yet. Finish a practice set and it shows up here.</div>';
     return;
   }
   list.innerHTML = hist.map(h => {
@@ -1310,15 +1554,14 @@ function renderHistory() {
         <strong>${h.score} / ${h.total}</strong> <span class="history-item-meta">· ${pct}% · ${mode}</span>
         <div class="history-item-meta">${date}</div>
       </div>
-      <button class="icon-btn delete-history-btn" data-when="${h.when}" title="Delete this session" aria-label="Delete this session">🗑</button>
+      <button class="icon-btn delete-history-btn" data-when="${h.when}" title="Delete this session" aria-label="Delete this session"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
     </div>`;
   }).join('');
 
   list.querySelectorAll('.delete-history-btn').forEach(btn => {
     btn.onclick = () => {
-      if (confirm('Delete this session from history? This cannot be undone.')) {
-        deleteHistorySession(Number(btn.dataset.when));
-      }
+      askConfirm({ title: 'Delete this session?', body: 'It is removed from your history and stats. This can\'t be undone.', ok: 'Delete', cancel: 'Keep it' })
+        .then(ok => { if (ok) deleteHistorySession(Number(btn.dataset.when)); });
     };
   });
 }
@@ -1363,25 +1606,59 @@ function darkenHex(hex, factor) {
   return '#' + [r,g,b].map(c => Math.round(c * factor).toString(16).padStart(2,'0')).join('');
 }
 
+function hexRgb(hex) { return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); }
+function rgbHex(rgb) { return '#' + rgb.map(c => Math.round(Math.max(0, Math.min(255, c))).toString(16).padStart(2, '0')).join(''); }
+function mixHex(a, b, t) { const x = hexRgb(a), y = hexRgb(b); return rgbHex(x.map((c, i) => c + (y[i] - c) * t)); }
+function relLum(hex) {
+  return hexRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+    .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+}
+function contrastRatio(a, b) { const la = relLum(a), lb = relLum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
+
+// A custom accent fills buttons and the selected answer as picked. Where it is used as text it is
+// nudged toward the page's ink until it reaches 4.5:1 on a card, and button text flips between
+// white and night indigo, whichever reads better on it. Re-run when the theme changes.
 function applyAccentColor(hex) {
   const root = document.documentElement;
-  if (!hex) {
-    root.style.removeProperty('--accent');
-    root.style.removeProperty('--accent-dark');
-    return;
-  }
+  const props = ['--accent', '--accent-dark', '--accent-ink', '--on-accent', '--focus'];
+  if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) { props.forEach(p => root.style.removeProperty(p)); return; }
+  const dark = root.dataset.theme === 'dark';
+  const surface = dark ? '#182046' : '#ffffff';
+  let ink = hex;
+  for (let i = 0; i < 12 && contrastRatio(ink, surface) < 4.5; i++) ink = mixHex(ink, dark ? '#ffffff' : '#141a3a', 0.15);
+  const on = contrastRatio('#ffffff', hex) >= contrastRatio('#141a3a', hex) ? '#ffffff' : '#141a3a';
   root.style.setProperty('--accent', hex);
-  root.style.setProperty('--accent-dark', darkenHex(hex, 0.78));
+  root.style.setProperty('--accent-ink', ink);
+  root.style.setProperty('--on-accent', on);
+  root.style.setProperty('--accent-dark', mixHex(hex, dark ? '#ffffff' : '#000000', 0.22));
+  root.style.setProperty('--focus', `0 0 0 3px ${dark ? '#0e1330' : '#ffffff'}, 0 0 0 5px ${ink}`);
+}
+
+// 'system' follows the device's light/dark setting, live.
+const _darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function resolveTheme(theme) { return theme === 'system' ? (_darkQuery && _darkQuery.matches ? 'dark' : 'light') : theme; }
+if (_darkQuery && _darkQuery.addEventListener) {
+  _darkQuery.addEventListener('change', () => { if (getSettings().theme !== 'system') return;
+    applyTheme('system');
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const moon = document.getElementById('calc-icon-moon'), sun = document.getElementById('calc-icon-sun');
+    if (moon && sun) { moon.hidden = dark; sun.hidden = !dark; }
+  });
+}
+function applyTheme(setting) {
+  const theme = resolveTheme(setting);
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === 'dark' ? '#0e1330' : '#f1f3f8';
+  applyAccentColor(getSettings().accentColor || '');
 }
 
 function applySettings() {
   const s = getSettings();
-  document.documentElement.dataset.theme = s.theme;
+  applyTheme(s.theme);
   document.getElementById('theme-select').value = s.theme;
   document.getElementById('reminder-interval').value = String(s.reminderHours);
-  applyAccentColor(s.accentColor || '');
-  document.getElementById('accent-color').value =
-    s.accentColor || (s.theme === 'dark' ? '#66bb6a' : '#2e7d32');
+  document.getElementById('accent-color').value = s.accentColor || DEFAULT_ACCENT[resolveTheme(s.theme)] || DEFAULT_ACCENT.light;
 }
 
 // ---------- import ----------
@@ -1479,9 +1756,8 @@ function renderManageList() {
 
   list.querySelectorAll('.delete-q-btn').forEach(btn => {
     btn.onclick = () => {
-      if (confirm('Delete this question? This cannot be undone.')) {
-        deleteQuestion(btn.dataset.id);
-      }
+      askConfirm({ title: 'Delete this question?', body: 'This can\'t be undone.', ok: 'Delete', cancel: 'Keep it' })
+        .then(ok => { if (ok) deleteQuestion(btn.dataset.id); });
     };
   });
 }
@@ -1536,7 +1812,7 @@ function initImportScreen() {
     document.getElementById('import-preview').hidden = true;
     document.getElementById('import-confirm-btn').hidden = true;
     parsedQuestions = [];
-    alert(`Added! Your bank now has ${allQuestions.length} questions.`);
+    notify(`Added. Your bank now has ${allQuestions.length} questions.`);
   };
 
   // manual add
@@ -2332,7 +2608,8 @@ function scheduleReminder() {
 // ---------- service worker / PWA ----------
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
+    // Reading navigator.serviceWorker throws in an opaque-origin sandboxed frame.
+    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* no offline cache here */ }
   });
 }
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -2409,6 +2686,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const calcPanel = document.getElementById('calc-panel');
   const calcBackdrop = document.getElementById('calc-backdrop');
   function openCalc() {
+    const frame = document.getElementById('calc-frame');
+    if (frame && !frame.getAttribute('src') && frame.dataset.src) frame.src = frame.dataset.src;
     calcPanel.setAttribute('aria-hidden', 'false');
     calcBackdrop.hidden = false;
     document.body.classList.add('calc-open');
@@ -2439,9 +2718,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   syncCalcThemeIcon();
   document.getElementById('calc-theme-toggle').onclick = () => {
     const s = getSettings();
-    s.theme = s.theme === 'dark' ? 'light' : 'dark';
+    s.theme = resolveTheme(s.theme) === 'dark' ? 'light' : 'dark';
     save(KEY.settings, s);
-    document.documentElement.dataset.theme = s.theme;
+    applyTheme(s.theme);
     document.getElementById('theme-select').value = s.theme;
     syncCalcThemeIcon();
   };
@@ -2449,18 +2728,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (currentSession.mode === 'test') {
       showPreSubmitReview();
     } else if (currentSession.mode === 'endless') {
-      if (confirm('End session and see your results?')) finishQuiz();
+      askConfirm({ title: 'End this session?', body: 'You\'ll see your results, and the answers are saved to History.', ok: 'End session', cancel: 'Keep going' })
+        .then(ok => { if (ok) finishQuiz(); });
     } else {
       finishQuiz();
     }
   };
 
   // Quiz exit (← back button in SAT header)
-  document.getElementById('quiz-exit-btn')?.addEventListener('click', () => {
+  document.getElementById('quiz-exit-btn')?.addEventListener('click', async () => {
     if (currentSession?.mode === 'test') {
-      if (!confirm('Exit test? Your progress on this section will not be saved.')) return;
+      const ok = await askConfirm({ title: 'Leave this test?', body: 'Timed sections aren\'t saved, so your answers so far will be lost.', ok: 'Leave test', cancel: 'Keep going' });
+      if (!ok) return;
     } else if (currentSession?.mode === 'endless') {
-      if (!confirm('Exit endless session? Progress will not be saved.')) return;
+      const ok = await askConfirm({ title: 'Leave this session?', body: 'To save your answers, use End Session instead.', ok: 'Leave without saving', cancel: 'Keep going' });
+      if (!ok) return;
     }
     stopTimer();
     back();
@@ -2472,10 +2754,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (timer.dataset.timerHidden) {
       delete timer.dataset.timerHidden;
       this.classList.remove('timer-off');
+      this.setAttribute('aria-pressed', 'false');
+      this.setAttribute('aria-label', 'Hide timer');
+      if (currentSession?.deadline) {
+        const left = Math.max(0, currentSession.deadline - Date.now());
+        timer.textContent = `${String(Math.floor(left / 60000)).padStart(2, '0')}:${String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}`;
+      }
     } else {
       timer.dataset.timerHidden = '1';
-      timer.textContent = '--:--';
+      timer.textContent = 'Show';
       this.classList.add('timer-off');
+      this.setAttribute('aria-pressed', 'true');
+      this.setAttribute('aria-label', 'Show timer');
     }
   });
 
@@ -2484,6 +2774,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const choicesEl = document.getElementById('q-choices');
     const active = choicesEl.classList.toggle('elim-mode');
     this.classList.toggle('active', active);
+    this.setAttribute('aria-pressed', String(active));
   });
 
   // Navigator
@@ -2491,6 +2782,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('nav-close').onclick = hideNavigator;
   document.getElementById('nav-overlay').addEventListener('click', e => {
     if (e.target === document.getElementById('nav-overlay')) hideNavigator();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !document.getElementById('nav-overlay').hidden) hideNavigator();
   });
 
   // Mark for Review button
@@ -2555,10 +2849,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // settings
   document.getElementById('theme-select').onchange = (e) => {
     const s = getSettings(); s.theme = e.target.value; save(KEY.settings, s);
-    document.documentElement.dataset.theme = s.theme;
-    if (!s.accentColor) {
-      document.getElementById('accent-color').value = s.theme === 'dark' ? '#66bb6a' : '#2e7d32';
-    }
+    applyTheme(s.theme);
+    if (!s.accentColor) document.getElementById('accent-color').value = DEFAULT_ACCENT[resolveTheme(s.theme)];
   };
   document.getElementById('accent-color').oninput = (e) => {
     const s = getSettings(); s.accentColor = e.target.value; save(KEY.settings, s);
@@ -2567,20 +2859,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('accent-reset').onclick = () => {
     const s = getSettings(); s.accentColor = ''; save(KEY.settings, s);
     applyAccentColor('');
-    document.getElementById('accent-color').value =
-      s.theme === 'dark' ? '#66bb6a' : '#2e7d32';
+    document.getElementById('accent-color').value = DEFAULT_ACCENT[resolveTheme(s.theme)] || DEFAULT_ACCENT.light;
   };
   document.getElementById('reminder-interval').onchange = (e) => {
     const s = getSettings(); s.reminderHours = Number(e.target.value); save(KEY.settings, s);
   };
   document.getElementById('enable-notifs').onclick = enableNotifications;
-  document.getElementById('reset-app').onclick = () => {
-    if (!confirm('Erase all stats, history, and settings?')) return;
-    Object.values(KEY).forEach(k => localStorage.removeItem(k));
+  document.getElementById('reset-app').onclick = async () => {
+    if (!await askConfirm({ title: 'Reset all data?', body: 'This erases your stats, history, plan and settings on this device and logs you out.', ok: 'Erase everything', cancel: 'Cancel' })) return;
+    Object.values(KEY).forEach(k => removeKey(k));
     location.reload();
   };
-  document.getElementById('clear-history').onclick = () => {
-    if (!confirm('Clear all history and reset mastered questions? You\'ll see all questions again.')) return;
+  document.getElementById('clear-history').onclick = async () => {
+    if (!await askConfirm({ title: 'Clear history?', body: 'This clears your history and mastered questions, so you\'ll see every question again.', ok: 'Clear history', cancel: 'Cancel' })) return;
     save(KEY.history, []);
     save(KEY.seen, []);
     save(KEY.mastered, []);
@@ -2589,8 +2880,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderHistory();
     refreshHome();
   };
-  document.getElementById('reset-seen').onclick = () => {
-    if (!confirm('Reset mastered questions? All questions will become available again.')) return;
+  document.getElementById('reset-seen').onclick = async () => {
+    if (!await askConfirm({ title: 'Reset mastered questions?', body: 'Every question becomes available again.', ok: 'Reset', cancel: 'Cancel' })) return;
     save(KEY.mastered, []);
     renderHistory();
   };
@@ -2599,7 +2890,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadQuestions();
     updateUnseenLabel();
   } catch (e) {
-    alert('Could not load questions: ' + e.message + '\nMake sure data/questions.json is reachable.');
+    notify('Could not load the questions. Check your connection and reload.', 15000);
+    console.error('[load] questions', e);
   }
 
   if ('Notification' in window) {

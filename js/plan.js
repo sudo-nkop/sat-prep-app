@@ -22,6 +22,7 @@
     { v: 1500, label: '1500+', sub: 'About top 2%' },
   ];
   const UNBOOKED_DAYS = 56;
+  const MAX_DAYS_OUT = 548;      // the date pickers' max; typed dates past it are refused too
   const TAPER_DAYS = 3;          // lighter review on the 3 days before the rest day
   const DONE_SHARE = 0.6;        // a plan set counts as done once 60% of it is answered
   const PHASES = {
@@ -66,8 +67,9 @@
   function hasPlan(p = getPlan()) { return !!(p && isYmd(p.testDate) && isYmd(p.startDate)); }
   function savePlan(p) { save(KEY.plan, p); }
   function getProgress() {
-    const p = load(KEY.planProgress, null) || {};
-    p.days = p.days || {}; p.sets = p.sets || {}; p.checklist = p.checklist || {};
+    const p = load(KEY.planProgress, {});
+    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    p.days = obj(p.days); p.sets = obj(p.sets); p.checklist = obj(p.checklist);
     return p;
   }
   function saveProgress(p) { save(KEY.planProgress, p); }
@@ -327,7 +329,7 @@
 
   function startDailySet() {
     const set = getDailySet();
-    if (!set || !set.questions.length) { alert('Questions are still loading. Try again in a moment.'); return; }
+    if (!set || !set.questions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
     const { info } = set;
     const label = (info.phase === 'taper' ? 'Review set' : "Today's set") + ` · Day ${info.dayIdx} of ${info.total}`;
     const s = startQuestionSet(set.questions, { label, source: 'plan' });
@@ -395,6 +397,7 @@
 
   let _toastTimer = null;
   function toast(msg) {
+    if (typeof notify === 'function') { notify(msg); return; }
     let el = document.getElementById('plan-toast');
     if (!el) { el = document.createElement('div'); el.id = 'plan-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
     el.textContent = msg;
@@ -420,66 +423,89 @@
   const ICON_CAL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/></svg>';
 
   // ---------- home card ----------
+  // The countdown card is the one sky on Home: the sun sits on the horizon on day 1 and rises a
+  // little each day until it clears the horizon on test day. --sun-y is how far it has risen
+  // (a share of its own height); the rise itself is animated in plan.css.
+  // The sun rises once per visit. A re-render during the rise continues it (negative delay)
+  // instead of restarting it; after that the sun is simply drawn at today's height.
+  let _riseStart = null;
+  function sunDelay() {
+    const home = document.getElementById('screen-home');
+    if (!home || home.hidden) return 0;
+    const now = performance.now();
+    if (_riseStart == null) _riseStart = now;
+    return -Math.round(now - _riseStart);
+  }
+  const ARROW = '<span class="knob" aria-hidden="true"><svg class="i s"><use href="#i-right"/></svg></span>';
+  function dawnCard({ title, date, body, action, rise, done, phase }) {
+    return `
+      <div class="bezel">
+        <section class="dawn plan-card${done ? ' is-done' : ''}" data-plan="open-card" aria-label="Your SAT countdown">
+          <div class="dawn-top">
+            <div class="dawn-sun" aria-hidden="true" style="--sun-y:${(-rise * 100).toFixed(1)}%;animation-delay:${sunDelay()}ms"></div>
+            <div class="dawn-head">
+              <h3 class="dawn-title">${title}</h3>
+              ${phase ? `<button type="button" class="dawn-phase" data-plan="open" aria-label="Open your plan: ${escapeHtml(phase)} phase">${escapeHtml(phase)}<svg class="i s" aria-hidden="true"><use href="#i-right"/></svg></button>` : ''}
+            </div>
+            ${date ? `<div class="dawn-date">${date}</div>` : ''}
+          </div>
+          <div class="dawn-bottom">
+            ${body}
+            ${action}
+          </div>
+        </section>
+      </div>`;
+  }
   function renderHomeCard() {
     const el = document.getElementById('home-plan-card');
     if (!el) return;
+    const sub = document.getElementById('home-sub');
     const plan = getPlan();
     if (!hasPlan(plan)) {
-      el.innerHTML = `
-        <div class="plan-card plan-card-setup">
-          <div class="pc-icon">${ICON_CAL}</div>
-          <div class="pc-main">
-            <div class="pc-title">When is your SAT?</div>
-            <div class="pc-sub">Get a daily set that ends on test day.</div>
-          </div>
-          <button class="btn primary" data-plan="onboard">Set up</button>
-        </div>`;
+      el.innerHTML = dawnCard({
+        title: 'When is your SAT?',
+        date: '',
+        body: `<p class="dawn-set">Add your test date and each day gets a set sized to the time you have left.</p>`,
+        action: `<button class="btn sunbtn block" data-plan="onboard">Set up my plan${ARROW}</button>`,
+        rise: 0.18,
+      });
       return;
     }
     const info = planInfo(plan);
     const prog = getProgress();
     const model = learnerModel();
     const { done, count } = dayRecord(info.date, plan, prog, model);
-    const countdown = info.left > 0
-      ? `<span class="pc-days">${info.left}</span> ${info.left === 1 ? 'day' : 'days'} to your SAT`
-      : info.left === 0 ? 'Test day is here' : 'Your SAT date has passed';
-    const pct = Math.min(100, Math.round(((info.dayIdx - 1) + (done ? 1 : 0)) / info.total * 100));
+    const progress = Math.min(1, Math.max(0, ((info.dayIdx - 1) + (done ? 1 : 0)) / info.total));
+    // 0.22 of the sun shows on day 1, 0.9 the day before the test, all of it on test day.
+    const rise = info.phase === 'testday' || info.phase === 'past' ? 1.12 : 0.22 + 0.68 * progress;
+    if (sub) sub.textContent = info.phase === 'past' || info.phase === 'testday' ? 'SAT prep, one day at a time' : `Day ${info.dayIdx} of your ${info.total}-day plan`;
+    const title = info.left > 1 ? `${info.left} days to<br>your SAT`
+      : info.left === 1 ? 'Your SAT is<br>tomorrow' : info.left === 0 ? 'Test day<br>is here' : 'Your SAT date<br>has passed';
+    const date = escapeHtml(fmtLong(plan.testDate)) + (plan.booked ? '' : ' · not booked yet');
     let body = '', action = '';
     if (info.phase === 'past') {
-      body = `<div class="pc-sub">How did it go? Set your next test date to get a new plan.</div>`;
-      action = `<button class="btn primary" data-plan="edit">Set new date</button>`;
+      body = `<p class="dawn-set">How did it go? Set your next test date to get a new plan.</p>`;
+      action = `<button class="btn sunbtn block" data-plan="edit">Set a new date${ARROW}</button>`;
     } else if (info.phase === 'testday') {
-      body = `<div class="pc-sub">Good luck today! Breathe, pace yourself, and trust your prep. 🍀</div>`;
-      action = `<button class="btn" data-plan="open">Open</button>`;
+      body = `<p class="dawn-set">Good luck today. Pace yourself, and skip and come back when a question sticks.</p>`;
+      action = `<button class="btn onsky block" data-plan="open">Test-day reminders</button>`;
     } else if (info.phase === 'rest') {
-      body = `<div class="pc-sub">Rest day. No new practice: pack your bag and sleep early.</div>`;
-      action = `<button class="btn primary" data-plan="open">Checklist</button>`;
+      body = `<p class="dawn-set">Rest day. No new practice: pack your bag and sleep early.</p>`;
+      action = `<button class="btn sunbtn block" data-plan="open">Open the checklist${ARROW}</button>`;
     } else if (done) {
       const rec = prog.days[info.date] || {};
-      const acc = rec.done && rec.answered ? ` · ${Math.round((rec.correct || 0) / rec.answered * 100)}% correct` : '';
-      body = `<div class="pc-done">${ICON_CHECK}<span>${info.practiceTest && rec.test && !rec.done ? 'Practice test done' : "Today's set done"}${acc}. See you tomorrow!</span></div>`;
-      action = `<button class="btn" data-plan="open">View plan</button>`;
+      const acc = rec.done && rec.answered ? `, ${Math.round((rec.correct || 0) / rec.answered * 100)}% correct` : '';
+      body = `<p class="dawn-set dawn-done"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>${info.practiceTest && rec.test && !rec.done ? 'Practice test done' : "Today's set is done"}${acc}. See you tomorrow.</span></p>`;
+      action = `<button class="btn onsky block" data-plan="open">View your plan</button>`;
     } else if (info.practiceTest) {
-      body = `<div class="pc-sub"><strong>Practice test day.</strong> Take a full timed test (about 2 h 15 min), or <button type="button" class="pc-link" data-plan="start">do today's set</button> (${info.size.total} questions · ~${info.minutes} min).</div>`;
-      action = `<button class="btn primary" data-plan="test">Start test</button>`;
+      body = `<p class="dawn-set"><b>Practice test day.</b> A full timed test takes about 2 h 15 min. Short on time? <button type="button" class="dawn-link" data-plan="start">Do today's set</button> instead (${info.size.total} questions).</p>`;
+      action = `<button class="btn sunbtn block" data-plan="test">Start the practice test${ARROW}</button>`;
     } else {
-      const prog2 = count ? ` · ${count} answered so far` : '';
-      body = `<div class="pc-sub">${info.phase === 'taper' ? 'Light review' : "Today's set"}: <strong>${info.size.total} questions</strong> · ~${info.minutes} min${prog2}</div>`;
-      action = `<button class="btn primary" data-plan="start">Start</button>`;
+      const so = count ? `, ${count} answered so far` : '';
+      body = `<p class="dawn-set">${info.phase === 'taper' ? 'Light review' : "Today's set"}: <b>${info.size.total} questions</b>, about ${info.minutes} min${so}</p>`;
+      action = `<button class="btn sunbtn block" data-plan="start">${count ? "Continue today's set" : "Start today's set"}${ARROW}</button>`;
     }
-    el.innerHTML = `
-      <div class="plan-card${done ? ' is-done' : ''}" data-plan="open-card" role="button" tabindex="0" aria-label="Open your study plan">
-        <div class="pc-head">
-          <div class="pc-count">${countdown}</div>
-          <span class="pc-phase phase-${info.phase}">${PHASES[info.phase].name}</span>
-        </div>
-        <div class="pc-row">
-          <div class="pc-main">${body}</div>
-          ${action}
-        </div>
-        ${info.phase !== 'past' && info.phase !== 'testday' ? `<div class="pc-meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-        <div class="pc-foot"><span>Day ${info.dayIdx} of ${info.total}</span><span>${escapeHtml(fmtDate(plan.testDate))}${plan.booked ? '' : ' · not booked'}</span></div>` : ''}
-      </div>`;
+    el.innerHTML = dawnCard({ title, date, body, action, rise, done, phase: PHASES[info.phase].name });
   }
 
   // ---------- onboarding ----------
@@ -500,11 +526,11 @@
     if (ob.step === 1) {
       canNext = !!ob.testDate;
       body = `
-        <div class="ob-hero-icon">${ICON_CAL}</div>
+        <svg class="ob-mark" aria-hidden="true"><use href="#mark"/></svg>
         <h2 class="ob-title">When is your SAT?</h2>
         <p class="ob-sub">We'll build a day-by-day plan that ends on test day.</p>
         <label class="field ob-date-field"><span>Test date</span>
-          <input type="date" id="ob-date" min="${ob.minDate}" max="${addDays(t, 548)}" value="${ob.testDate}" ${ob.booked ? '' : 'disabled'}>
+          <input type="date" id="ob-date" min="${ob.minDate}" max="${addDays(t, MAX_DAYS_OUT)}" value="${ob.testDate}" ${ob.booked ? '' : 'disabled'}>
         </label>
         <button type="button" class="ob-toggle${ob.booked ? '' : ' on'}" id="ob-unbooked" aria-pressed="${!ob.booked}">
           <span class="ob-check">${ICON_CHECK}</span>
@@ -545,7 +571,7 @@
     el.innerHTML = `
       <div class="ob">
         <div class="ob-top">
-          <button type="button" class="ob-nav" id="ob-back" aria-label="Back" ${ob.step === 1 ? 'style="visibility:hidden"' : ''}>←</button>
+          <button type="button" class="ob-nav" id="ob-back" aria-label="Back" ${ob.step === 1 ? 'style="visibility:hidden"' : ''}><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
           ${obDots()}
           <button type="button" class="btn-link ob-skip" id="ob-skip">Skip</button>
         </div>
@@ -580,9 +606,11 @@
   function onboardingInput(e) {
     if (e.target.id !== 'ob-date' || !ob) return;
     const v = e.target.value;
-    ob.testDate = isYmd(v) && v >= ob.minDate ? v : '';
+    const maxD = addDays(today(), MAX_DAYS_OUT);
+    ob.testDate = isYmd(v) && v >= ob.minDate && v <= maxD ? v : '';
     const note = document.getElementById('ob-date-note');
-    if (note) note.innerHTML = ob.testDate ? `${diffDays(today(), ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}` : (v ? 'Pick a date after today.' : '&nbsp;');
+    if (note) note.innerHTML = ob.testDate ? `${diffDays(today(), ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}`
+      : !v ? '&nbsp;' : v > maxD ? 'Pick a date in the next 18 months.' : 'Pick a date after today.';
     document.getElementById('ob-next').disabled = !ob.testDate;
   }
 
@@ -755,7 +783,7 @@
     const minD = addDays(today(), 1);
     const editHtml = `<details class="plan-panel plan-edit" ${editOpen ? 'open' : ''}>
         <summary><h3>${info.phase === 'past' ? 'Set your next test date' : 'Change test date, goal or time'}</h3></summary>
-        <label class="field"><span>Test date</span><input type="date" id="plan-date" min="${minD}" max="${addDays(today(), 548)}" value="${plan.testDate > today() ? plan.testDate : ''}"></label>
+        <label class="field"><span>Test date</span><input type="date" id="plan-date" min="${minD}" max="${addDays(today(), MAX_DAYS_OUT)}" value="${plan.testDate > today() ? plan.testDate : ''}"></label>
         <label class="plan-booked"><input type="checkbox" id="plan-booked" ${plan.booked && info.phase !== 'past' ? 'checked' : ''}> <span>I've booked this date</span></label>
         <div class="ob-label">Target score</div>
         <div class="ob-options ob-targets compact">${TARGETS.map(o => `<button type="button" class="ob-opt${plan.target === o.v ? ' on' : ''}" data-edit-target="${o.v}"><strong>${o.label}</strong></button>`).join('')}</div>
@@ -789,6 +817,7 @@
     if (e.target.id === 'plan-date') {
       const v = e.target.value;
       if (!isYmd(v) || v <= today()) { flashSaved('Pick a date after today.'); return; }
+      if (v > addDays(today(), MAX_DAYS_OUT)) { flashSaved('Pick a date in the next 18 months.'); return; }
       const wasPast = plan.testDate < today();
       plan.testDate = v;
       plan.booked = !!document.getElementById('plan-booked')?.checked;
