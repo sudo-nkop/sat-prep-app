@@ -56,7 +56,7 @@ ready for a payment webhook to set a Test-Date Pass later.
 
 ## Security notes
 
-- Passwords: PBKDF2-HMAC-SHA256, 16-byte random salt per user, 310,000 iterations (never below 200,000),
+- Passwords: PBKDF2-HMAC-SHA256, 16-byte random salt per user, 100,000 iterations (the Cloudflare Workers maximum, so hashes move between backends),
   stored as `pbkdf2_sha256$iterations$salt$hash`. Unknown emails still run a hash, so timing doesn't reveal accounts.
 - Tokens: 32 random bytes; only their SHA-256 is stored; expire after `TOKEN_TTL_DAYS`.
 - Responses carry a CSP, `nosniff`, `frame-ancestors 'none'`, `Referrer-Policy`, and `no-store` on the API.

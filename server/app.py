@@ -11,6 +11,7 @@ Xcode command-line tools, Python 3.9+). One SQLite file holds everything.
     python3 server/app.py resolve <report-id>
     python3 server/app.py reset-password <email>
     python3 server/app.py backup <dest.sqlite3>
+    python3 server/app.py export <file.json>   /   import <file.json> [--replace]
 
 Configuration comes from flags or environment variables (flags win):
 
@@ -44,12 +45,16 @@ VERSION = '2.0.0'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
-PBKDF2_ITERATIONS = 310_000          # OWASP 2023 guidance for PBKDF2-SHA256
+# 100,000 is the most Cloudflare Workers' Web Crypto PBKDF2 allows; using it here keeps
+# password hashes portable between this server and the Workers + D1 backend.
+# Verification always uses the count stored in the hash string.
+PBKDF2_ITERATIONS = 100_000
 MIN_PASSWORD = 8
 MAX_PASSWORD = 256
 MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
 REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
-EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth', 'sat-app:sync-meta')
+EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
+EXCLUDED_SYNC_PREFIX = 'sat-app:sync-'      # client-side sync bookkeeping
 EMAIL_RE = re.compile(r'^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,63}$')
 
 EXTRA_TYPES = {
@@ -139,7 +144,7 @@ class Config:
         self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
         self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
-        self.iterations = max(200_000, int(kw.get('iterations') or PBKDF2_ITERATIONS))
+        self.iterations = PBKDF2_ITERATIONS   # fixed: see PBKDF2_ITERATIONS
 
 
 # ---------------------------------------------------------------- storage
@@ -593,7 +598,7 @@ def r_put_progress(h, db):
         if not isinstance(keys, dict):
             raise ApiError(400, '"data.keys" must be an object.')
         for k, v in keys.items():
-            if not k.startswith('sat-app:') or k in EXCLUDED_SYNC_KEYS:
+            if not k.startswith('sat-app:') or k in EXCLUDED_SYNC_KEYS or k.startswith(EXCLUDED_SYNC_PREFIX):
                 raise ApiError(400, 'Key %r is not synced.' % k[:80])
             if not isinstance(v, str):
                 raise ApiError(400, 'Values in "data.keys" must be strings (raw localStorage values).')
@@ -814,6 +819,105 @@ def cmd_backup(cfg, args):
     print('Backed up %s -> %s' % (store.path, dest))
 
 
+EXPORT_FORMAT = 'daybreak-export'
+
+
+def _ent(raw):
+    try:
+        return json.loads(raw or '{}')
+    except ValueError:
+        return {}
+
+
+def export_data(db):
+    """Everything except login sessions, in the format documented in server/API.md."""
+    users = [{'id': r['id'], 'email': r['email'], 'password_hash': r['password_hash'],
+              'created_at': r['created_at'], 'last_login_at': r['last_login_at'],
+              'entitlements': _ent(r['entitlements'])}
+             for r in db.execute('SELECT * FROM users ORDER BY id')]
+    progress = [{'user_id': r['user_id'], 'data': json.loads(r['data']), 'updated_at': r['updated_at']}
+                for r in db.execute('SELECT * FROM progress ORDER BY user_id')]
+    reports = [{k: r[k] for k in ('id', 'client_id', 'created_at', 'question_id', 'skill', 'section', 'reason',
+                                  'message', 'email', 'user_id', 'app_version', 'user_agent', 'status')}
+               for r in db.execute('SELECT * FROM reports ORDER BY id')]
+    return {'format': EXPORT_FORMAT, 'version': 1, 'exported_at': now_ms(),
+            'users': users, 'progress': progress, 'reports': reports}
+
+
+def import_data(db, dump, replace=False):
+    """Load an export. Users are matched by email (ids are remapped); existing users
+    and their progress are kept unless replace=True wipes the database first."""
+    if dump.get('format') != EXPORT_FORMAT or dump.get('version') != 1:
+        raise ValueError('Not a daybreak-export version 1 file.')
+    counts = {'users': 0, 'users_skipped': 0, 'progress': 0, 'reports': 0}
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        if replace:
+            for t in ('sessions', 'progress', 'reports', 'users'):
+                db.execute('DELETE FROM ' + t)
+        idmap = {}
+        for u in dump.get('users', []):
+            email = str(u['email']).strip().lower()
+            if not str(u.get('password_hash', '')).startswith('pbkdf2_sha256$'):
+                raise ValueError('User %s has an unsupported password hash.' % email)
+            row = db.execute('SELECT id FROM users WHERE email = ?', (email,)).fetchone()
+            if row:
+                idmap[u['id']] = None          # keep the existing account untouched
+                counts['users_skipped'] += 1
+                continue
+            cur = db.execute('INSERT INTO users (email, password_hash, created_at, last_login_at, entitlements) '
+                             'VALUES (?,?,?,?,?)', (email, u['password_hash'], int(u.get('created_at') or time.time()),
+                                                    u.get('last_login_at'), json.dumps(u.get('entitlements') or {})))
+            idmap[u['id']] = cur.lastrowid
+            counts['users'] += 1
+        for p in dump.get('progress', []):
+            uid = idmap.get(p['user_id'])
+            if not uid:
+                continue
+            blob = json.dumps(p['data'], separators=(',', ':'))
+            db.execute('INSERT OR REPLACE INTO progress (user_id, data, updated_at, size) VALUES (?,?,?,?)',
+                       (uid, blob, int(p['updated_at']), len(blob)))
+            counts['progress'] += 1
+        for r in dump.get('reports', []):
+            cur = db.execute(
+                'INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, '
+                'email, user_id, app_version, user_agent, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                (r.get('client_id'), int(r['created_at']), r.get('question_id'), r.get('skill'), r.get('section'),
+                 r['reason'], r.get('message') or '', r.get('email'), idmap.get(r.get('user_id')),
+                 r.get('app_version'), r.get('user_agent'), r.get('status') or 'open'))
+            counts['reports'] += cur.rowcount
+        db.execute('COMMIT')
+    except BaseException:
+        db.execute('ROLLBACK')
+        raise
+    return counts
+
+
+def cmd_export(cfg, args):
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        dump = export_data(db)
+    out = os.path.expanduser(args.file)
+    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # contains password hashes
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        json.dump(dump, fh, indent=1)
+    print('Exported %d users, %d progress blobs, %d reports -> %s'
+          % (len(dump['users']), len(dump['progress']), len(dump['reports']), out))
+
+
+def cmd_import(cfg, args):
+    with open(os.path.expanduser(args.file), encoding='utf-8') as fh:
+        dump = json.load(fh)
+    store = Store(cfg.db_path)
+    with store.connect() as db:
+        try:
+            c = import_data(db, dump, replace=args.replace)
+        except ValueError as e:
+            sys.exit(str(e))
+    print('Imported %(users)d users (%(users_skipped)d already existed, kept), %(progress)d progress blobs, '
+          '%(reports)d reports.' % c)
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     p = argparse.ArgumentParser(prog='app.py', description='Daybreak server and admin CLI.')
@@ -837,6 +941,11 @@ def main(argv=None):
     pw.add_argument('--password-stdin', action='store_true', help='read the new password from stdin')
     bk = sub.add_parser('backup', help='write a consistent copy of the database')
     bk.add_argument('dest')
+    ex = sub.add_parser('export', help='dump users, progress and reports to JSON (see API.md)')
+    ex.add_argument('file')
+    im = sub.add_parser('import', help='load a JSON export (users matched by email)')
+    im.add_argument('file')
+    im.add_argument('--replace', action='store_true', help='wipe this database first')
     args = p.parse_args(argv)
 
     load_env_file(args.env_file or os.environ.get('DAYBREAK_ENV_FILE'))
@@ -853,6 +962,10 @@ def main(argv=None):
         cmd_reset_password(cfg, args)
     elif cmd == 'backup':
         cmd_backup(cfg, args)
+    elif cmd == 'export':
+        cmd_export(cfg, args)
+    elif cmd == 'import':
+        cmd_import(cfg, args)
 
 
 if __name__ == '__main__':

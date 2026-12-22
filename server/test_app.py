@@ -40,7 +40,7 @@ class ServerCase(unittest.TestCase):
                 fh.write(body)
         kw = dict(host='127.0.0.1', port=0, db_path=os.path.join(self.tmp.name, 'db.sqlite3'),
                   static_dir=self.static, allowed_origins='https://example.github.io',
-                  admin_token='admin-secret', trust_proxy=False, iterations=200_000)
+                  admin_token='admin-secret', trust_proxy=False)
         kw.update(self.cfg_overrides)
         self.server = app.make_server(app.Config(**kw))
         self.port = self.server.server_address[1]
@@ -124,7 +124,8 @@ class TestAccounts(ServerCase):
         db.close()
         algo, iters, salt, digest = stored.split('$')
         self.assertEqual(algo, 'pbkdf2_sha256')
-        self.assertGreaterEqual(int(iters), 200_000)
+        self.assertEqual(int(iters), 100_000)
+        self.assertEqual(len(__import__('base64').b64decode(salt)), 16)
         self.assertNotIn('correct horse', stored)
         self.assertEqual(len(tok), 64)           # sha256 hex, not the token itself
         self.assertTrue(app.verify_password('correct horse', stored))
@@ -244,6 +245,32 @@ class TestReports(ServerCase):
         self.assertIn('No open reports', out.getvalue())
 
 
+class TestExportImport(ServerCase):
+    def test_roundtrip_to_new_db(self):
+        token = self.signup('move@example.com')
+        self.request('PUT', '/api/progress', {'data': {'keys': {'sat-app:seen': '["q1"]'}}}, token=token)
+        self.request('POST', '/api/report', {'reason': 'typo', 'questionId': 'q1', 'clientId': 'c1'})
+        dump_path = os.path.join(self.tmp.name, 'dump.json')
+        new_db = os.path.join(self.tmp.name, 'new.sqlite3')
+        with redirect_stdout(io.StringIO()):
+            app.main(['--db', self.server.cfg.db_path, 'export', dump_path])
+            app.main(['--db', new_db, 'import', dump_path])
+            app.main(['--db', new_db, 'import', dump_path])     # idempotent: nothing duplicated
+        with open(dump_path) as fh:
+            dump = json.load(fh)
+        self.assertEqual(dump['format'], 'daybreak-export')
+        self.assertEqual(dump['users'][0]['email'], 'move@example.com')
+        self.assertEqual(oct(os.stat(dump_path).st_mode & 0o777), '0o600')
+        db = sqlite3.connect(new_db)
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM users').fetchone()[0], 1)
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM reports').fetchone()[0], 1)
+        stored, = db.execute('SELECT password_hash FROM users').fetchone()
+        data, = db.execute('SELECT data FROM progress').fetchone()
+        db.close()
+        self.assertTrue(app.verify_password('correct horse', stored))
+        self.assertEqual(json.loads(data)['keys']['sat-app:seen'], '["q1"]')
+
+
 class TestAdminOff(ServerCase):
     cfg_overrides = {'admin_token': ''}
 
@@ -349,8 +376,16 @@ class TestConfig(unittest.TestCase):
             os.unlink(fh.name)
             os.environ.pop('DAYBREAK_TEST_X', None)
 
-    def test_iterations_floor(self):
-        self.assertGreaterEqual(app.Config(iterations=1000).iterations, 200_000)
+    def test_iterations_fixed_for_portability(self):
+        self.assertEqual(app.Config(iterations=1000).iterations, 100_000)
+
+    def test_known_hash_vector(self):
+        # Shared with the Workers backend: same salt + password must give this string.
+        h = app.hash_password('correct horse', 100_000, salt=bytes(range(16)))
+        self.assertEqual(h.split('$')[:3], ['pbkdf2_sha256', '100000', 'AAECAwQFBgcICQoLDA0ODw=='])
+        self.assertTrue(app.verify_password('correct horse', h))
+        # hashes with other iteration counts still verify
+        self.assertTrue(app.verify_password('x' * 8, app.hash_password('x' * 8, 200_000)))
 
     def test_backup(self):
         with tempfile.TemporaryDirectory() as d:
