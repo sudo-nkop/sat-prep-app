@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybreak UI draft C: Focus Mono</title>
+<style>
+@font-face { font-family: "KaTeX_Main"; src: url("../../www/vendor/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "KaTeX_Main"; src: url("../../www/vendor/katex/fonts/KaTeX_Main-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "KaTeX_Main"; src: url("../../www/vendor/katex/fonts/KaTeX_Main-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* tokens:start */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #f4f5f6;
+  --card: #ffffff;
+  --card-hover: #ebedef;
+  --border: rgba(16, 18, 20, 0.12);
+  --border-strong: rgba(16, 18, 20, 0.34);
+  --text: #2a2d31;
+  --text-strong: #101214;
+  --muted: #5b6168;
+  --accent: #ffd84a;            /* highlighter yellow: a fill, never text on light */
+  --accent-dark: #e8bd12;
+  --good: #1f6b41;
+  --bad: #b0281c;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 999px;
+  --shadow: none;
+  --sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  /* new */
+  --serif: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;   /* vendored with KaTeX; also sets math */
+  --on-accent: #101214;
+  --accent-ink: #6b5200;        /* accent when it has to be text */
+  --rule: rgba(16, 18, 20, 0.14);
+  --focus: 0 0 0 2px #f4f5f6, 0 0 0 4px #101214;
+  --accent-edge: #101214;       /* yellow is 1.3:1 on light grey, so every yellow mark gets an ink edge */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #101214;
+  --card: #17191c;
+  --card-hover: #1f2226;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --text: #c9cdd3;
+  --text-strong: #f5f6f7;
+  --muted: #8f959d;
+  --accent: #ffd84a;
+  --accent-dark: #ffe68f;
+  --good: #8fd8aa;
+  --bad: #ff9d92;
+  --on-accent: #101214;
+  --accent-ink: #ffd84a;
+  --rule: rgba(255, 255, 255, 0.12);
+  --focus: 0 0 0 2px #101214, 0 0 0 4px #ffd84a;
+  --accent-edge: transparent;
+  color-scheme: dark;
+}
+/* tokens:end */
+
+/* ---------- presentation sheet (not part of the app) ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #2a2d31; font-family: var(--sans); color: #f5f6f7; -webkit-font-smoothing: antialiased; }
+.sheet-head { display: flex; align-items: flex-end; gap: 32px; padding: 52px 60px 20px; }
+.sheet-head h1 { font: 400 52px/1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+.sheet-head p { margin: 12px 0 0; font-size: 17px; line-height: 1.5; max-width: 64ch; color: #c9cdd3; }
+.mark-lockup { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font: 500 18px var(--sans); }
+.toggle { margin-left: auto; min-height: 44px; padding: 0 18px; border: 1px solid #f5f6f7; background: transparent; font: 600 15px var(--sans); color: #f5f6f7; cursor: pointer; }
+.row { display: flex; gap: 40px; padding: 16px 60px 40px; align-items: flex-start; }
+.cap { font: 500 15px/1.3 var(--sans); color: #c9cdd3; margin: 0 0 14px 4px; }
+.bottom { display: flex; gap: 48px; padding: 8px 60px 72px; align-items: flex-start; }
+.side { display: flex; gap: 22px; }
+.side .phone-wrap { zoom: 0.62; }
+.side .cap { font-size: 24px; }
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); color: var(--text); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 11px #050607, 0 0 0 12px #3a3e44, 0 30px 60px -24px rgba(0,0,0,.6); font-family: var(--sans); display: flex; flex-direction: column; }
+.status { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 32px 0 38px; font: 600 15px var(--sans); color: var(--text-strong); }
+.status .batt { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; opacity: .8; }
+.status .batt::after { content: ""; position: absolute; inset: 1.5px 7px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+.homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text-strong); opacity: .35; z-index: 3; }
+
+/* ---------- app components ---------- */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; border-radius: 0; }
+button:focus-visible { outline: none; box-shadow: var(--focus); }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; flex: none; }
+svg.i.s { width: 16px; height: 16px; }
+h2, h3 { margin: 0; color: var(--text-strong); font-weight: 400; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.scr { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 4px 24px 30px; }
+.scr > * { flex: none; }
+.serif { font-family: var(--serif); }
+.btn { min-height: 52px; padding: 0 20px; border: 1px solid transparent; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+  transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out); }
+.btn:active { transform: scale(0.98); }
+.btn.hi { background: var(--accent); color: var(--on-accent); }
+.btn.line { background: transparent; border-color: var(--border-strong); color: var(--text-strong); }
+.btn.bare { background: transparent; color: var(--text-strong); padding: 0 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.btn.block { width: 100%; }
+.icon-btn { width: 44px; height: 44px; border: 0; background: transparent; color: var(--text-strong); display: grid; place-items: center; }
+.tnum { font-variant-numeric: tabular-nums; }
+.lbl { font-size: 13px; color: var(--muted); }
+
+/* top row */
+.top { display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0 -10px 0 0; }
+.top .brand { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--text-strong); }
+
+/* home */
+.days { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; }
+.days .n { font-size: 152px; line-height: 0.8; font-weight: 300; letter-spacing: -0.06em; color: var(--text-strong); margin-left: -8px; }
+.days .t { font: 400 25px/1.15 var(--serif); color: var(--text-strong); padding-bottom: 4px; }
+.days .t span { display: block; font: 400 14px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+.sub { font-size: 14px; color: var(--muted); margin-top: 16px; }
+.todayrow { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 16px; }
+.todayrow p { font: 400 19px/1.35 var(--serif); color: var(--text-strong); margin-bottom: 14px; }
+.weak { margin-top: 32px; }
+.weak h2 { font: 400 27px/1.2 var(--serif); }
+.weak .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: auto; }
+.grid button { background: var(--bg); border: 0; min-height: 54px; padding: 0 14px; text-align: left; font-size: 15.5px; font-weight: 500; color: var(--text-strong); display: flex; align-items: center; justify-content: space-between; }
+.grid button svg { color: var(--muted); }
+.grid .wide { grid-column: span 2; }
+@media (hover: hover) and (pointer: fine) { .grid button:hover, .choice:hover { background: var(--card-hover); } }
+
+/* question */
+.qtop { display: flex; align-items: center; gap: 8px; height: 48px; margin: 0 -10px; }
+.qtop .ctx { flex: 1; font-size: 13.5px; color: var(--muted); }
+.qtop .ctx b { color: var(--text-strong); font-weight: 500; }
+.qtop .time { font-size: 17px; font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; border: 0; background: none; min-height: 44px; padding: 0 6px; }
+.code { display: flex; align-items: flex-end; gap: 4px; height: 26px; margin: 6px 0 0; }
+.code i { flex: 1; height: 12px; background: var(--border-strong); }
+.code i.a { background: var(--text-strong); }
+.code i.m { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-strong); }
+.code i.c { height: 26px; background: var(--accent); }
+.codecap { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin: 0 0 -10px; }
+.navb { min-height: 44px; border: 0; background: none; padding: 0; color: var(--text-strong); font-size: 13.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.passage { font: 400 19.5px/1.6 var(--serif); color: var(--text-strong); margin-top: 26px; }
+.blank { display: inline-block; width: 70px; height: 1.05em; background: var(--accent); vertical-align: -0.15em; }
+.stem { font-size: 15px; font-weight: 600; color: var(--text-strong); margin-top: 22px; line-height: 1.4; }
+.choices { margin-top: 12px; border-top: 1px solid var(--rule); }
+.choice { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 18px; padding: 0 6px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; text-align: left; font: 400 19px var(--serif); color: var(--text-strong); }
+.choice .l { font: 600 14px var(--sans); color: var(--muted); width: 14px; }
+.choice .tx { padding: 2px 6px; margin-left: -6px; background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 140ms var(--ease-out); }
+.choice[aria-pressed="true"] .tx { background-size: 100% 100%; color: var(--on-accent); }
+.choice[aria-pressed="true"] .l { color: var(--text-strong); }
+.qfoot { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+.qfoot .sp { flex: 1; }
+.markb { min-height: 44px; border: 0; background: none; color: var(--text-strong); font-size: 14.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; padding: 0; }
+.markb[aria-pressed="true"] svg { fill: currentColor; }
+
+/* explanation */
+.verdict { margin-top: 18px; }
+.verdict h2 { font: 400 46px/1 var(--serif); }
+.verdict p { font-size: 15.5px; color: var(--text); margin-top: 10px; }
+.verdict p b { color: var(--text-strong); font-weight: 600; }
+.res { margin-top: 18px; border-top: 1px solid var(--rule); }
+.rc { min-height: 46px; display: flex; align-items: center; gap: 18px; padding: 0 6px; border-bottom: 1px solid var(--rule); font: 400 18px var(--serif); color: var(--muted); }
+.rc .l { font: 600 14px var(--sans); width: 14px; }
+.rc em { margin-left: auto; font: 600 13px var(--sans); font-style: normal; display: inline-flex; align-items: center; gap: 4px; }
+.rc.ok { color: var(--text-strong); }
+.rc.ok .tx { background: var(--accent); color: var(--on-accent); padding: 2px 6px; margin-left: -6px; }
+.rc.ok em { color: var(--good); }
+.rc.no { color: var(--text-strong); }
+.rc.no .tx { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.rc.no em { color: var(--bad); }
+.expl { font: 400 17px/1.55 var(--serif); color: var(--text-strong); margin-top: 20px; }
+.whyh { font-size: 13px; color: var(--muted); margin-top: 20px; }
+.why { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.why li { display: grid; grid-template-columns: 22px 1fr; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.why b { font-weight: 600; color: var(--text-strong); }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 24px 30px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
+
+/* results */
+.est { margin-top: 16px; }
+.est .big { font-size: 64px; white-space: nowrap; font-weight: 300; letter-spacing: -0.05em; line-height: 0.95; color: var(--text-strong); margin: 8px 0 0 -4px; }
+.est .note { font: italic 400 16px/1.4 var(--serif); color: var(--text); margin-top: 10px; }
+.scale { position: relative; height: 40px; margin-top: 20px; }
+.scale .ln { position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: var(--border-strong); }
+.scale .band { position: absolute; top: 2px; height: 15px; left: 65%; width: 6.7%; background: var(--accent); transform-origin: left; }
+.scale .prev { position: absolute; top: 0; left: 59.2%; width: 1px; height: 19px; background: var(--text-strong); }
+.scale span { position: absolute; top: 24px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.secs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 18px; }
+.secs > div { background: var(--bg); padding: 12px 14px; }
+.secs b { display: block; font-size: 28px; font-weight: 300; letter-spacing: -0.03em; color: var(--text-strong); margin: 2px 0 4px; }
+.secs small { font-size: 13px; color: var(--text); line-height: 1.35; display: block; }
+.wl { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.wl .n { font: 400 18px/1.3 var(--serif); color: var(--text-strong); }
+.wl .m { grid-column: 1; display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 4px; background: var(--border); position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--text-strong); }
+.wl .btn { grid-row: 1 / span 2; grid-column: 2; }
+
+/* pricing */
+.ph h2 { font: 400 32px/1.12 var(--serif); margin-top: 18px; }
+.ph p { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.45; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 20px; }
+.cols > div { background: var(--bg); padding: 14px; }
+.cols .p { font-size: 40px; font-weight: 300; letter-spacing: -0.04em; color: var(--text-strong); line-height: 1; margin-top: 8px; }
+.cols .pass { background: var(--card); }
+.cols .pass .tag { display: inline-block; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 600; padding: 1px 6px; }
+.cols small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.fl { list-style: none; margin: 14px 0 0; padding: 0; }
+.fl li { display: grid; grid-template-columns: 1fr 64px 40px; align-items: center; min-height: 38px; border-bottom: 1px solid var(--rule); font-size: 14.5px; color: var(--text-strong); }
+.fl li span { text-align: center; font-size: 13px; color: var(--muted); }
+.fl li svg { justify-self: center; }
+.fl li.h { min-height: 28px; font-size: 12.5px; color: var(--muted); }
+
+/* desktop */
+.desk { width: 1280px; height: 800px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 30px 60px -28px rgba(0,0,0,.6); display: flex; flex-direction: column; font-family: var(--sans); }
+.d-top { height: 64px; flex: none; display: flex; align-items: center; gap: 24px; padding: 0 32px; border-bottom: 1px solid var(--rule); }
+.d-top .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--text-strong); }
+.d-top .ctx { font-size: 14px; color: var(--muted); }
+.d-top .ctx b { color: var(--text-strong); font-weight: 500; }
+.d-top .sp { flex: 1; }
+.d-top .btn { min-height: 44px; font-size: 14.5px; font-weight: 500; }
+.d-top .time { font-size: 20px; font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.d-body { flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 0; }
+.d-left { padding: 56px 40px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; }
+.d-left .qn { font-size: 160px; font-weight: 300; letter-spacing: -0.06em; line-height: 0.8; color: var(--text-strong); }
+.d-left .of { font-size: 15px; color: var(--muted); margin-top: 14px; }
+.d-left .code { margin-top: auto; }
+.d-right { padding: 56px 72px; }
+.d-right .q { font: 400 32px/1.3 var(--serif); color: var(--text-strong); max-width: 24ch; }
+.d-right .choices { margin-top: 32px; max-width: 640px; }
+.d-right .choice { min-height: 64px; font-size: 24px; }
+.mi { font-style: italic; }
+.d-foot { height: 76px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 32px; border-top: 1px solid var(--rule); }
+.d-foot .sp { flex: 1; }
+
+/* yellow marks carry an ink edge in light mode (non-text contrast 3:1) */
+.blank, .choice[aria-pressed="true"] .tx, .rc.ok .tx, .scale .band, .code i.c { box-shadow: inset 0 -3px 0 var(--accent-edge); }
+.btn.hi, .cols .pass .tag { box-shadow: inset 0 0 0 1.5px var(--accent-edge); }
+
+/* motion: crossfades and one band that draws in on the results screen */
+@media (prefers-reduced-motion: no-preference) {
+  .scale .band { animation: draw 320ms var(--ease-out) 150ms both; }
+}
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <!-- Daybreak mark, Focus Mono: a solid block cut by a slot of light at the horizon -->
+  <symbol id="mark" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" fill="currentColor"/><rect x="5" y="18" width="22" height="3.5" fill="#ffd84a"/></symbol>
+</svg>
+
+<div class="sheet" id="sheet" data-theme="dark">
+<header class="sheet-head">
+  <div>
+    <div class="mark-lockup"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Daybreak</div>
+    <h1>C. Focus Mono</h1>
+    <p>Dark first, and almost colourless. Big light numerals, passages set in Computer Modern (the face of a maths textbook, already shipped with KaTeX), square corners and hairline rules. One highlighter yellow marks what you are working on: the blank, your answer, the next step.</p>
+  </div>
+  <button class="toggle" id="toggle" type="button">Show light mode</button>
+</header>
+
+<div class="row" id="phones">
+  <!-- 1 HOME -->
+  <div class="phone-wrap" data-key="home">
+    <p class="cap">1. Home</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="top"><span class="brand"><svg width="20" height="20" aria-hidden="true"><use href="#mark"/></svg>Daybreak</span><button class="icon-btn" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></button></div>
+        <div class="days"><span class="n">23</span><span class="t">days to<br>your SAT<span>Saturday, March 14</span></span></div>
+        <p class="sub">6-day streak. 72% correct this week, up 5 points.</p>
+        <div class="todayrow">
+          <p>Today's set is 24 questions, about 30 minutes.</p>
+          <button class="btn hi block">Start today's set</button>
+        </div>
+        <div class="weak">
+          <h2>You miss 60% of Transitions questions.</h2>
+          <div class="foot"><span class="lbl">15 of your last 25</span><button class="btn line">Practice these 10</button></div>
+        </div>
+        <div class="grid" style="margin-top:28px">
+          <button class="wide">Full Practice Test<svg class="i s"><use href="#i-arrow"/></svg></button>
+          <button>Practice<svg class="i s"><use href="#i-arrow"/></svg></button>
+          <button>Endless<svg class="i s"><use href="#i-arrow"/></svg></button>
+          <button>Cheatsheets<svg class="i s"><use href="#i-arrow"/></svg></button>
+          <button>History<svg class="i s"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 2 QUESTION -->
+  <div class="phone-wrap" data-key="question">
+    <p class="cap">2. Question, Reading and Writing</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qtop">
+          <button class="icon-btn" aria-label="Leave the module"><svg class="i"><use href="#i-x"/></svg></button>
+          <span class="ctx"><b>Reading and Writing</b>, Module 1</span>
+          <button class="time" aria-label="Time left 24 minutes 18 seconds. Tap to hide">24:18</button>
+        </div>
+        <div class="code" role="img" aria-label="Question 7 of 27. 6 answered, question 4 marked for review"><i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="codecap"><button class="navb" aria-label="Question 7 of 27. Show all questions">7 of 27<svg class="i s"><use href="#i-grid"/></svg></button><span>1 marked</span></div>
+        <p class="passage">The Japanese art of kintsugi repairs broken pottery with lacquer mixed with powdered gold. Rather than hiding the cracks, the repair highlights them as shining seams. <span class="blank" aria-label="blank"></span> a mended bowl is often considered more beautiful, and more valuable, than it was before it broke.</p>
+        <p class="stem">Which choice completes the text with the most logical transition?</p>
+        <div class="choices">
+          <button class="choice" aria-pressed="false"><span class="l">A</span><span class="tx">By comparison,</span></button>
+          <button class="choice" aria-pressed="true"><span class="l">B</span><span class="tx">Consequently,</span></button>
+          <button class="choice" aria-pressed="false"><span class="l">C</span><span class="tx">Alternatively,</span></button>
+          <button class="choice" aria-pressed="false"><span class="l">D</span><span class="tx">Nonetheless,</span></button>
+        </div>
+        <div class="qfoot">
+          <button class="markb" aria-pressed="false"><svg class="i s"><use href="#i-flag"/></svg>Mark for review</button>
+          <span class="sp"></span>
+          <button class="btn line" aria-label="Previous question" style="padding:0 14px"><svg class="i"><use href="#i-left"/></svg></button>
+          <button class="btn hi">Next</button>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 3 EXPLANATION -->
+  <div class="phone-wrap" data-key="explain">
+    <p class="cap">3. Answer explanation</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qtop">
+          <button class="icon-btn" aria-label="Close practice"><svg class="i"><use href="#i-x"/></svg></button>
+          <span class="ctx"><b>Transitions</b>, 4 of 10</span>
+        </div>
+        <div class="verdict" role="status"><h2>Incorrect.</h2><p>You chose <b>D</b>. The answer is <b>B</b>.</p></div>
+        <div class="res">
+          <div class="rc"><span class="l">A</span><span class="tx">By comparison,</span></div>
+          <div class="rc ok"><span class="l">B</span><span class="tx">Consequently,</span><em><svg class="i s"><use href="#i-check"/></svg>Answer</em></div>
+          <div class="rc"><span class="l">C</span><span class="tx">Alternatively,</span></div>
+          <div class="rc no"><span class="l">D</span><span class="tx">Nonetheless,</span><em><svg class="i s"><use href="#i-x"/></svg>Yours</em></div>
+        </div>
+        <p class="expl">The text explains that kintsugi turns cracks into shining gold seams. The last sentence gives the outcome: the mended bowl is valued more highly. “Consequently” signals that this outcome results from the repair.</p>
+        <p class="whyh">Why not the others</p>
+        <ul class="why">
+          <li><b>A</b><span>“By comparison” sets up a contrast between two things, but the sentence keeps describing the same bowl.</span></li>
+          <li><b>C</b><span>“Alternatively” introduces another option, but the sentence describes a result.</span></li>
+          <li><b>D</b><span>“Nonetheless” suggests the bowl's value is surprising, but it follows from the repair.</span></li>
+        </ul>
+        <div class="dock"><button class="btn hi block">Next question</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 4 RESULTS -->
+  <div class="phone-wrap" data-key="results">
+    <p class="cap">4. Full-test results</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qtop"><button class="icon-btn" aria-label="Back to Home"><svg class="i"><use href="#i-left"/></svg></button><span class="ctx"><b>Practice test 3</b>, February 19</span></div>
+        <div class="est">
+          <span class="lbl">Estimated score range</span>
+          <div class="big tnum">1180-1260</div>
+          <p class="note">An estimate from this practice test, not an official SAT score.</p>
+          <div class="scale" role="img" aria-label="1180 to 1260 on the 400 to 1600 scale. Last test 1110.">
+            <div class="ln"></div><div class="prev"></div><div class="band"></div>
+            <span style="left:0">400</span><span style="left:59.2%;transform:translateX(-50%)">last 1110</span><span style="right:0">1600</span>
+          </div>
+        </div>
+        <div class="secs">
+          <div><span class="lbl">Reading and Writing</span><b class="tnum">600-640</b><small>Harder Module 2 after 71% on Module 1</small></div>
+          <div><span class="lbl">Math</span><b class="tnum">580-620</b><small>Easier Module 2 after 54% on Module 1</small></div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="wl"><span class="n">Transitions</span><span class="m"><span class="bar"><i style="width:67%"></i></span>4 of 6 missed</span><button class="btn bare">Drill 10</button></div>
+          <div class="wl"><span class="n">Nonlinear functions</span><span class="m"><span class="bar"><i style="width:60%"></i></span>3 of 5 missed</span><button class="btn bare">Drill 10</button></div>
+          <div class="wl"><span class="n">Boundaries</span><span class="m"><span class="bar"><i style="width:43%"></i></span>3 of 7 missed</span><button class="btn bare">Drill 10</button></div>
+        </div>
+        <div class="dock"><button class="btn hi block">Review 19 mistakes</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 5 PRICING -->
+  <div class="phone-wrap" data-key="pricing">
+    <p class="cap">5. What you get</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qtop"><button class="icon-btn" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button><span class="ctx"><b>What you get</b></span></div>
+        <div class="ph"><h2>Practice is free. The pass is for the last weeks.</h2><p>Pay once. The pass ends the day after your test.</p></div>
+        <div class="cols">
+          <div><span class="lbl">Free</span><div class="p tnum">$0</div><small>For as long as you like</small></div>
+          <div class="pass"><span class="tag">Test-Date Pass</span><div class="p tnum">$19</div><small>Example price, per test date</small></div>
+        </div>
+        <ul class="fl">
+          <li class="h"><span style="text-align:left">Included</span><span>Free</span><span>Pass</span></li>
+          <li>Practice and Endless<svg class="i s" aria-label="Yes"><use href="#i-check"/></svg><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Wrong-answer explanations<svg class="i s" aria-label="Yes"><use href="#i-check"/></svg><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Cheatsheets and history<svg class="i s" aria-label="Yes"><use href="#i-check"/></svg><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Weak-skill drills<span>3 a week</span><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Adaptive full tests<span>No</span><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Estimated score range<span>No</span><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Countdown study plan<span>No</span><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+          <li>Sync across devices<span>No</span><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></li>
+        </ul>
+        <div class="dock"><button class="btn hi block">Get the Test-Date Pass</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <p class="cap">6. Question on a laptop, Math</p>
+    <div class="desk">
+      <div class="d-top">
+        <span class="brand"><svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>Daybreak</span>
+        <span class="ctx"><b>Math</b>, Module 2</span>
+        <span class="sp"></span>
+        <button class="btn line"><svg class="i s"><use href="#i-calc"/></svg>Calculator</button>
+        <button class="btn line">Formulas</button>
+        <span class="time">18:42</span>
+      </div>
+      <div class="d-body">
+        <div class="d-left">
+          <span class="qn">12</span>
+          <span class="of">of 22 in this module</span>
+          <div class="code" role="img" aria-label="11 answered, question 5 marked"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="d-right">
+          <p class="q">Which system of equations has no solution?</p>
+          <div class="choices">
+            <button class="choice" aria-pressed="false"><span class="l">A</span><span class="tx"><span class="mi">x</span> + 2<span class="mi">y</span> = 4 and 2<span class="mi">x</span> + 4<span class="mi">y</span> = 8</span></button>
+            <button class="choice" aria-pressed="true"><span class="l">B</span><span class="tx"><span class="mi">x</span> + 2<span class="mi">y</span> = 4 and 2<span class="mi">x</span> + 4<span class="mi">y</span> = 6</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">C</span><span class="tx"><span class="mi">x</span> + 2<span class="mi">y</span> = 4 and 4<span class="mi">x</span> + 2<span class="mi">y</span> = 4</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">D</span><span class="tx"><span class="mi">x</span> + 2<span class="mi">y</span> = 4 and 2<span class="mi">x</span> − 4<span class="mi">y</span> = 8</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="d-foot">
+        <button class="markb" aria-pressed="true"><svg class="i s"><use href="#i-flag"/></svg>Marked for review</button>
+        <span class="sp"></span>
+        <button class="btn line">Back</button>
+        <button class="btn hi">Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <div class="phone-wrap" data-key="worst">
+      <p class="cap">Worst case: long skill names</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="batt"></span></div>
+        <div class="scr">
+          <div class="qtop"><button class="icon-btn" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button><span class="ctx"><b>Weak spots</b></span></div>
+          <h2 class="serif" style="font-size:32px;line-height:1.12;margin-top:18px">Three skills cost you the most points.</h2>
+          <div style="margin-top:18px;border-top:1px solid var(--rule)">
+            <div class="wl"><span class="n">Nonlinear equations in one variable and systems of equations in two variables</span><span class="m"><span class="bar"><i style="width:71%"></i></span>5 of 7 missed</span><button class="btn bare">Drill 10</button></div>
+            <div class="wl"><span class="n">Command of Evidence: Quantitative</span><span class="m"><span class="bar"><i style="width:50%"></i></span>4 of 8 missed</span><button class="btn bare">Drill 10</button></div>
+            <div class="wl"><span class="n">Percentages</span><span class="m"><span class="bar"><i style="width:40%"></i></span>2 of 5 missed</span><button class="btn bare">Drill 10</button></div>
+          </div>
+          <p class="lbl" style="margin-top:14px;line-height:1.45">Long names wrap to two lines or more. Numbers never truncate.</p>
+        </div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const side = document.getElementById('side');
+  const other = t => (t === 'light' ? 'dark' : 'light');
+  const copies = ['question', 'home'].map(k => {
+    const c = document.querySelector(`#phones [data-key="${k}"]`).cloneNode(true);
+    c.dataset.copy = '1';
+    side.prepend(c);
+    return c;
+  });
+  function apply(t) {
+    sheet.dataset.theme = t;
+    copies.forEach(c => {
+      c.dataset.theme = other(t);
+      const n = c.dataset.key === 'home' ? 'Home' : 'Question';
+      c.querySelector('.cap').textContent = `${n} in ${other(t)} mode`;
+    });
+    document.getElementById('toggle').textContent = `Show ${other(t)} mode`;
+  }
+  document.getElementById('toggle').addEventListener('click', () => apply(other(sheet.dataset.theme)));
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('button.choice');
+    if (ch) ch.parentElement.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b === ch)));
+    const mk = e.target.closest('.markb');
+    if (mk) mk.setAttribute('aria-pressed', String(mk.getAttribute('aria-pressed') !== 'true'));
+  });
+  apply(new URLSearchParams(location.search).get('theme') || 'dark');
+</script>
+</body>
+</html>

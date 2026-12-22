@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybreak UI draft D: Momentum</title>
+<style>
+/* tokens:start */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #eef0f7;
+  --card: #ffffff;
+  --card-hover: #f5f6fb;
+  --border: rgba(18, 20, 43, 0.10);
+  --border-strong: rgba(18, 20, 43, 0.24);
+  --text: #23263d;
+  --text-strong: #12142b;
+  --muted: #555a73;
+  --accent: #2d4bff;            /* cobalt: actions, rings, the hero block */
+  --accent-dark: #1d33c4;
+  --good: #16754b;
+  --bad: #c0241c;
+  --radius: 26px;
+  --radius-sm: 16px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 0 rgba(18, 20, 43, 0.04), 0 12px 28px -16px rgba(45, 75, 255, 0.35);
+  --sans: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", Inter, system-ui, sans-serif;
+  /* new */
+  --on-accent: #ffffff;
+  --accent-soft: #e2e7ff;
+  --pop: #ff6aa8;               /* pink: second block colour, always with dark text */
+  --pop-soft: #ffe3ef;
+  --on-pop: #12142b;
+  --ink: #12142b;               /* dark tile */
+  --on-ink: #ffffff;
+  --track: #dfe3f2;             /* ring and bar tracks */
+  --data-pop: #e0438a;          /* pink as a chart mark, darker than the block pink to clear 3:1 */
+  --good-soft: #def3e8;
+  --bad-soft: #fde5e3;
+  --focus: 0 0 0 3px #ffffff, 0 0 0 5px #2d4bff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #111219;
+  --card: #1b1d28;
+  --card-hover: #232634;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #dfe1ec;
+  --text-strong: #ffffff;
+  --muted: #a3a7bc;
+  --accent: #7088ff;
+  --accent-dark: #a8b6ff;
+  --good: #5fd49c;
+  --bad: #ff877b;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 14px 30px -16px rgba(0, 0, 0, 0.7);
+  --on-accent: #0c0e1d;
+  --accent-soft: rgba(112, 136, 255, 0.18);
+  --pop: #ff7fb5;
+  --pop-soft: rgba(255, 127, 181, 0.16);
+  --on-pop: #12142b;
+  --ink: #2b2e45;
+  --on-ink: #ffffff;
+  --track: #2c2f42;
+  --data-pop: #e8609e;
+  --good-soft: rgba(95, 212, 156, 0.14);
+  --bad-soft: rgba(255, 135, 123, 0.14);
+  --focus: 0 0 0 3px #111219, 0 0 0 5px #7088ff;
+  color-scheme: dark;
+}
+/* tokens:end */
+
+/* ---------- presentation sheet (not part of the app) ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #dde0ec; font-family: var(--sans); color: #12142b; -webkit-font-smoothing: antialiased; }
+.sheet-head { display: flex; align-items: flex-end; gap: 32px; padding: 52px 60px 20px; }
+.sheet-head h1 { font: 800 48px/1.02 var(--sans); margin: 0; letter-spacing: -0.03em; }
+.sheet-head p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 64ch; color: #3a3e58; }
+.mark-lockup { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 800 20px var(--sans); letter-spacing: -0.02em; }
+.toggle { margin-left: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #12142b; font: 700 15px var(--sans); color: #fff; cursor: pointer; }
+.row { display: flex; gap: 40px; padding: 16px 60px 40px; align-items: flex-start; }
+.cap { font: 600 15px/1.3 var(--sans); color: #3a3e58; margin: 0 0 14px 4px; }
+.bottom { display: flex; gap: 48px; padding: 8px 60px 72px; align-items: flex-start; }
+.side { display: flex; gap: 22px; }
+.side .phone-wrap { zoom: 0.62; }
+.side .cap { font-size: 24px; }
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); color: var(--text); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 11px #12142b, 0 34px 70px -24px rgba(18, 20, 43, 0.5); font-family: var(--sans); display: flex; flex-direction: column; }
+.status { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 32px 0 38px; font: 700 15px var(--sans); color: var(--text-strong); }
+.status .batt { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; opacity: .8; }
+.status .batt::after { content: ""; position: absolute; inset: 1.5px 7px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+.homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text-strong); opacity: .3; z-index: 3; }
+
+/* ---------- app components ---------- */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+button:focus-visible { outline: none; box-shadow: var(--focus); }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.s { width: 16px; height: 16px; }
+h2, h3 { margin: 0; color: var(--text-strong); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.scr { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 4px 18px 30px; }
+.scr > * { flex: none; }
+.btn { min-height: 50px; padding: 0 22px; border-radius: var(--radius-pill); border: 0; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+  transition: transform 140ms var(--ease-out); }
+.btn:active { transform: scale(0.96); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.white { background: #ffffff; color: #1d33c4; }
+.btn.ink { background: var(--ink); color: var(--on-ink); }
+.btn.soft { background: var(--accent-soft); color: var(--text-strong); }
+.btn.block { width: 100%; }
+.icon-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--card); color: var(--text-strong); display: grid; place-items: center; box-shadow: var(--shadow); }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.tnum { font-variant-numeric: tabular-nums; }
+.ring { transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-linecap: round; }
+
+/* home */
+.hello { display: flex; align-items: center; justify-content: space-between; }
+.hello h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.streak { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 6px; border-radius: var(--radius-pill); background: var(--card); box-shadow: var(--shadow); border: 0; font-weight: 800; font-size: 15px; color: var(--text-strong); }
+.streak b { width: 32px; height: 32px; border-radius: 50%; background: var(--pop); color: var(--on-pop); display: grid; place-items: center; font-size: 15px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); }
+.week div { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.week i { width: 26px; height: 26px; border-radius: 50%; background: var(--track); display: grid; place-items: center; color: var(--on-accent); }
+.week i.d { background: var(--accent); }
+.week i.t { background: conic-gradient(var(--accent) 0 37.5%, var(--track) 0); position: relative; }
+.week i.t::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--card); }
+.week .today { color: var(--text-strong); }
+.hero { background: var(--accent); color: var(--on-accent); border-radius: var(--radius); padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.hero h3 { color: inherit; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+.hero .sub { font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 6px; }
+.hero .rg { grid-row: 1 / span 2; grid-column: 2; position: relative; width: 96px; height: 96px; }
+.hero .rg .lab { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.1; }
+.hero .rg .lab b { display: block; font-size: 24px; font-weight: 800; }
+.hero .btn { grid-column: 1 / -1; margin-top: 12px; }
+.weak { background: var(--pop); color: var(--on-pop); border-radius: var(--radius); padding: 16px 16px 14px; }
+.weak h3 { color: inherit; font-size: 21px; line-height: 1.22; font-weight: 800; letter-spacing: -0.01em; }
+.weak .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.weak .foot span { font-size: 13.5px; font-weight: 700; }
+.bento { display: grid; grid-template-columns: 1.1fr 1fr; grid-auto-rows: 58px; gap: 10px; }
+.tile { border: 0; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); padding: 0 14px; text-align: left; font-weight: 800; font-size: 15.5px; color: var(--text-strong); display: flex; align-items: center; gap: 10px; transition: transform 140ms var(--ease-out); }
+.tile:active { transform: scale(0.96); }
+.tile .ic { width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.tile.big { grid-row: span 2; background: var(--ink); color: var(--on-ink); flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; }
+.tile.big .ic { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.tile.big small { display: block; font-size: 13px; font-weight: 600; opacity: .85; margin-top: 2px; }
+
+/* question */
+.qtop { display: flex; align-items: center; gap: 10px; }
+.segs { flex: 1; display: flex; gap: 2px; }
+.segs i { flex: 1; height: 8px; border-radius: 4px; background: var(--track); }
+.segs i.a { background: var(--accent); }
+.segs i.m { background: var(--pop); }
+.segs i.c { background: var(--text-strong); height: 12px; margin-top: -2px; }
+.timer { min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 0; background: var(--accent-soft); color: var(--text-strong); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+.qmeta { display: flex; align-items: center; justify-content: space-between; }
+.qmeta span { font-size: 14px; font-weight: 700; color: var(--muted); }
+.markp { min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 2px solid var(--border-strong); background: transparent; color: var(--text-strong); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.markp[aria-pressed="true"] { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+.passage { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; font-size: 17px; line-height: 1.6; color: var(--text-strong); font-weight: 500; }
+.blank { display: inline-block; width: 62px; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: 0.1em; }
+.stem { font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--text-strong); letter-spacing: -0.01em; }
+.choices { display: grid; gap: 8px; }
+.choice { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 8px; border-radius: 20px; border: 0; background: var(--card); box-shadow: var(--shadow); text-align: left; font-weight: 700; font-size: 16.5px; color: var(--text-strong);
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out); }
+.choice:active { transform: scale(0.97); }
+.choice .l { width: 40px; height: 40px; border-radius: 13px; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-weight: 800; flex: none; }
+[data-theme="dark"] .choice .l { color: var(--text-strong); }
+.choice[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.choice[aria-pressed="true"] .l { background: rgba(255, 255, 255, 0.22); color: var(--on-accent); }
+.qnav { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+.qnav .btn { flex: 1; }
+@media (hover: hover) and (pointer: fine) { .choice:not([aria-pressed="true"]):hover, .tile:hover { background: var(--card-hover); } }
+
+/* explanation */
+.verdict { border-radius: var(--radius); background: var(--bad-soft); padding: 16px; display: flex; gap: 12px; align-items: center; }
+.verdict .badge { width: 48px; height: 48px; border-radius: 16px; background: var(--bad); color: var(--card); display: grid; place-items: center; flex: none; }
+.verdict h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.verdict p { font-size: 14.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.rc { min-height: 46px; border-radius: 16px; background: var(--card); display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 6px; font-weight: 700; font-size: 15.5px; color: var(--text-strong); }
+.rc .l { width: 34px; height: 34px; border-radius: 11px; background: var(--track); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; }
+.rc.ok { background: var(--good-soft); box-shadow: inset 0 0 0 2px var(--good); }
+.rc.ok .l { background: var(--good); color: var(--card); }
+.rc.no { box-shadow: inset 0 0 0 2px var(--bad); }
+.rc.no .l { background: var(--bad); color: var(--card); }
+.rc em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 800; display: inline-flex; gap: 4px; align-items: center; }
+.rc.ok em { color: var(--good); } .rc.no em { color: var(--bad); }
+.res { display: grid; gap: 6px; }
+.expl h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.expl p { font-size: 15px; line-height: 1.5; font-weight: 500; }
+.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.why li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.42; font-weight: 500; }
+.why b { width: 28px; height: 28px; border-radius: 9px; background: var(--track); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--text-strong); }
+.why strong { font-weight: 800; color: var(--text-strong); }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 18px 30px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
+
+/* results */
+.rhead { display: flex; align-items: center; gap: 12px; }
+.rhead h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.rhead span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gauge { position: relative; padding: 16px 16px 14px; text-align: center; }
+.gauge svg { display: block; margin: 0 auto; overflow: visible; }
+.gauge .arc { fill: none; stroke-linecap: round; }
+.gauge .val { position: absolute; left: 0; right: 0; top: 74px; }
+.gauge .val b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1; }
+.gauge .val span { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.gauge .note { font-size: 13.5px; color: var(--text); font-weight: 600; margin-top: 10px; line-height: 1.4; }
+.gauge .ends { display: flex; justify-content: space-between; width: 252px; margin: 4px auto 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.secs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sec { border-radius: var(--radius-sm); padding: 12px 14px; }
+.sec.rw { background: var(--accent-soft); }
+.sec.ma { background: var(--pop-soft); }
+.sec span { font-size: 13px; font-weight: 700; color: var(--text); }
+.sec b { display: block; font-size: 24px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.02em; margin: 2px 0 6px; }
+.sec small { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); margin-top: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 800; color: var(--text-strong); }
+.wl { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 8px 0; }
+.wl + .wl { border-top: 1px solid var(--border); }
+.wl .n { font-size: 15px; font-weight: 800; color: var(--text-strong); }
+.wl .m { grid-column: 1; display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wl .bar { flex: 1; height: 8px; border-radius: 4px; background: var(--track); position: relative; }
+.wl .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--data-pop); }
+.wl .btn { grid-row: 1 / span 2; grid-column: 2; min-height: 44px; padding: 0 16px; font-size: 14px; }
+
+/* pricing */
+.ph h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.ph p { font-size: 15px; font-weight: 600; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+.plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; }
+.plan { border-radius: var(--radius-sm); padding: 14px; background: var(--card); box-shadow: var(--shadow); }
+.plan.pass { background: var(--accent); color: var(--on-accent); }
+.plan h3 { color: inherit; font-size: 15px; font-weight: 800; }
+.plan .p { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 2px; }
+.plan small { font-size: 12.5px; font-weight: 600; line-height: 1.35; display: block; }
+.plan:not(.pass) small { color: var(--muted); }
+.feats { list-style: none; margin: 0; padding: 4px 14px; }
+.feats li { display: grid; grid-template-columns: 1fr 66px 40px; align-items: center; min-height: 40px; font-size: 14.5px; font-weight: 700; color: var(--text-strong); }
+.feats li + li { border-top: 1px solid var(--border); }
+.feats li > span { text-align: center; font-size: 12.5px; color: var(--muted); }
+.feats .y { justify-self: center; width: 24px; height: 24px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; }
+[data-theme="dark"] .feats .y { color: var(--text-strong); }
+.feats li.h { min-height: 30px; font-size: 12.5px; color: var(--muted); }
+
+/* desktop */
+.desk { width: 1280px; height: 800px; border-radius: 22px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(18,20,43,.15), 0 34px 70px -28px rgba(18,20,43,.5); display: grid; grid-template-columns: 300px 1fr; font-family: var(--sans); }
+.d-side { background: var(--accent); color: var(--on-accent); padding: 28px 24px; display: flex; flex-direction: column; gap: 18px; }
+.d-side .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+.d-side .ctx { font-size: 15px; font-weight: 700; }
+.d-side .ctx b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.d-side .rg { position: relative; width: 150px; height: 150px; }
+.d-side .rg .lab { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 13px; line-height: 1.2; }
+.d-side .rg .lab b { display: block; font-size: 34px; font-weight: 800; }
+.d-side .time { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.d-side .time span { display: block; font-size: 13px; font-weight: 700; }
+.d-side .tools { margin-top: auto; display: grid; gap: 8px; }
+.d-side .tools .btn { background: rgba(10, 14, 60, 0.30); color: var(--on-accent); justify-content: flex-start; }
+.d-main { padding: 44px 64px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.d-main .qmeta { max-width: 720px; }
+.d-main .stem { font-size: 28px; letter-spacing: -0.02em; }
+.d-main .choices { max-width: 720px; gap: 12px; }
+.d-main .choice { min-height: 68px; font-size: 21px; }
+.mx { font-family: "Cambria Math", Cambria, Caladea, Georgia, serif; font-weight: 400; font-size: 22px; }
+.mx i { font-style: italic; }
+.d-main .qnav { max-width: 720px; }
+
+/* motion: one moment per screen. Rings fill once on load; the correct answer pops; the gauge sweeps. */
+@media (prefers-reduced-motion: no-preference) {
+  .fill { animation: fill 800ms var(--ease-out) 150ms both; }
+  .verdict .badge { animation: pop 420ms var(--ease-pop) both; }
+}
+@keyframes fill { from { stroke-dashoffset: 100; } }
+@keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4.5M5.5 4.5h11l-2.2 4 2.2 4h-11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4M9.5 2.5h5"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8.5 8.5a4.5 4.5 0 1 0 0 7c2-1.5 5-5.5 7-7a4.5 4.5 0 1 1 0 7c-2-1.5-5-5.5-7-7z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <!-- Daybreak mark, Momentum: a rising arc, the day's progress, with the sun at its tip -->
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M6 24a10 10 0 0 1 17.5-6.6" fill="none" stroke="#2d4bff" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="14.5" r="3.6" fill="#ff6aa8"/><path d="M4 27h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="sheet" id="sheet" data-theme="light">
+<header class="sheet-head">
+  <div>
+    <div class="mark-lockup"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Daybreak</div>
+    <h1>D. Momentum</h1>
+    <p>Bold blocks of cobalt and pink, chunky rounded controls, and progress you can see from across the room: a ring for today's set, a week of streak dots, a gauge for the score. Rounded type, heavy weights, no mascots.</p>
+  </div>
+  <button class="toggle" id="toggle" type="button">Show dark mode</button>
+</header>
+
+<div class="row" id="phones">
+  <!-- 1 HOME -->
+  <div class="phone-wrap" data-key="home">
+    <p class="cap">1. Home</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="hello"><h2>Hi, Maya</h2><button class="streak" aria-label="6-day streak"><b>6</b>day streak</button></div>
+        <div class="week" role="img" aria-label="This week: Monday to Friday done, Saturday 9 of 24 so far">
+          <div><i class="d"><svg class="i s"><use href="#i-check"/></svg></i>M</div><div><i class="d"><svg class="i s"><use href="#i-check"/></svg></i>T</div><div><i class="d"><svg class="i s"><use href="#i-check"/></svg></i>W</div><div><i class="d"><svg class="i s"><use href="#i-check"/></svg></i>T</div><div><i class="d"><svg class="i s"><use href="#i-check"/></svg></i>F</div><div class="today"><i class="t"></i>S</div><div><i></i>S</div>
+        </div>
+        <section class="hero">
+          <div><h3>23 days</h3><p class="sub">to your SAT on Saturday, March 14</p></div>
+          <div class="rg" role="img" aria-label="Today's set: 9 of 24 done">
+            <svg class="ring" width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle class="fill" cx="48" cy="48" r="40" stroke="#ffffff" stroke-width="10" pathLength="100" stroke-dasharray="100" stroke-dashoffset="62.5"/></svg>
+            <span class="lab"><span><b>9</b>of 24</span></span>
+          </div>
+          <p class="sub" style="grid-column:1">Today's set: 24 questions, about 30 min</p>
+          <button class="btn white">Continue today's set</button>
+        </section>
+        <section class="weak">
+          <h3>You miss 60% of Transitions questions.</h3>
+          <div class="foot"><span>15 of your last 25</span><button class="btn ink">Practice these 10</button></div>
+        </section>
+        <p style="font-size:14px;font-weight:700;color:var(--muted);margin:2px 2px -2px">72% correct this week, up 5 points</p>
+        <div class="bento">
+          <button class="tile big"><span class="ic"><svg class="i"><use href="#i-timer"/></svg></span><span>Full Practice Test<small>98 questions, adaptive</small></span></button>
+          <button class="tile"><span class="ic"><svg class="i"><use href="#i-pencil"/></svg></span>Practice</button>
+          <button class="tile"><span class="ic"><svg class="i"><use href="#i-loop"/></svg></span>Endless</button>
+          <button class="tile"><span class="ic"><svg class="i"><use href="#i-sheet"/></svg></span>Cheatsheets</button>
+          <button class="tile"><span class="ic"><svg class="i"><use href="#i-hist"/></svg></span>History</button>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 2 QUESTION -->
+  <div class="phone-wrap" data-key="question">
+    <p class="cap">2. Question, Reading and Writing</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="qtop">
+          <button class="icon-btn" aria-label="Leave the module" style="box-shadow:none;background:transparent;width:44px;height:44px;margin-left:-8px"><svg class="i"><use href="#i-x"/></svg></button>
+          <div class="segs" role="img" aria-label="Question 7 of 27. 6 answered, 1 marked"><i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="timer" aria-label="Time left 24 minutes 18 seconds. Tap to hide"><svg class="i s"><use href="#i-clock"/></svg>24:18</button>
+        </div>
+        <div class="qmeta"><span>Reading and Writing, question 7 of 27</span><button class="markp" aria-pressed="false"><svg class="i s"><use href="#i-flag"/></svg>Mark</button></div>
+        <p class="passage">The Japanese art of kintsugi repairs broken pottery with lacquer mixed with powdered gold. Rather than hiding the cracks, the repair highlights them as shining seams. <span class="blank" aria-label="blank"></span> a mended bowl is often considered more beautiful, and more valuable, than it was before it broke.</p>
+        <p class="stem">Which choice completes the text with the most logical transition?</p>
+        <div class="choices">
+          <button class="choice" aria-pressed="false"><span class="l">A</span>By comparison,</button>
+          <button class="choice" aria-pressed="true"><span class="l">B</span>Consequently,</button>
+          <button class="choice" aria-pressed="false"><span class="l">C</span>Alternatively,</button>
+          <button class="choice" aria-pressed="false"><span class="l">D</span>Nonetheless,</button>
+        </div>
+        <div class="qnav">
+          <button class="icon-btn" aria-label="Previous question"><svg class="i"><use href="#i-left"/></svg></button>
+          <button class="btn primary">Next question</button>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 3 EXPLANATION -->
+  <div class="phone-wrap" data-key="explain">
+    <p class="cap">3. Answer explanation</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="verdict" role="status"><span class="badge"><svg class="i"><use href="#i-x"/></svg></span><div><h3>Incorrect</h3><p>You chose D. The answer is B.</p></div></div>
+        <div class="res">
+          <div class="rc"><span class="l">A</span>By comparison,</div>
+          <div class="rc ok"><span class="l">B</span>Consequently,<em><svg class="i s"><use href="#i-check"/></svg>Answer</em></div>
+          <div class="rc"><span class="l">C</span>Alternatively,</div>
+          <div class="rc no"><span class="l">D</span>Nonetheless,<em>Yours</em></div>
+        </div>
+        <div class="card expl"><h3>Why B works</h3><p>The text explains that kintsugi turns cracks into shining gold seams. The last sentence gives the outcome: the mended bowl is valued more highly. “Consequently” signals that this outcome results from the repair.</p></div>
+        <div class="card expl"><h3>Why the others are wrong</h3>
+          <ul class="why">
+            <li><b>A</b><span><strong>By comparison</strong> sets up a contrast between two things, but the sentence keeps describing the same bowl.</span></li>
+            <li><b>C</b><span><strong>Alternatively</strong> introduces another option, but the sentence describes a result.</span></li>
+            <li><b>D</b><span><strong>Nonetheless</strong> suggests the bowl's value is surprising, but it follows from the repair.</span></li>
+          </ul>
+        </div>
+        <div class="dock"><button class="btn primary block">Next question</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 4 RESULTS -->
+  <div class="phone-wrap" data-key="results">
+    <p class="cap">4. Full-test results</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="rhead"><button class="icon-btn" aria-label="Back to Home"><svg class="i"><use href="#i-left"/></svg></button><div><h2>Practice test 3</h2><span>79 of 98 correct</span></div></div>
+        <section class="card gauge">
+          <svg width="252" height="132" viewBox="0 0 252 132" role="img" aria-label="Estimated range 1180 to 1260 on the 400 to 1600 scale. Last test 1110.">
+            <path class="arc" d="M16 126 A110 110 0 0 1 236 126" stroke="var(--track)" stroke-width="18"/>
+            <path class="arc fill" d="M16 126 A110 110 0 0 1 236 126" stroke="var(--accent)" stroke-width="18" pathLength="100" stroke-dasharray="6.7 100" stroke-dashoffset="-65" style="animation-name:none"/>
+            <line x1="153.4" y1="34" x2="161.4" y2="7.2" stroke="var(--data-pop)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="ends"><span>400</span><span>1600</span></div>
+          <div class="val"><span>Estimated range</span><b class="tnum">1180-1260</b></div>
+          <p class="note">An estimate from this practice test, not an official SAT score. The pink tick is your last test, 1110.</p>
+        </section>
+        <div class="secs">
+          <div class="sec rw"><span>Reading and Writing</span><b class="tnum">600-640</b><span class="chip">Harder Module 2</span><small>after 71% on Module 1</small></div>
+          <div class="sec ma"><span>Math</span><b class="tnum">580-620</b><span class="chip">Easier Module 2</span><small>after 54% on Module 1</small></div>
+        </div>
+        <section class="card" style="padding:6px 14px">
+          <div class="wl"><span class="n">Transitions</span><span class="m"><span class="bar"><i style="width:67%"></i></span>4 of 6 missed</span><button class="btn soft">Drill 10</button></div>
+          <div class="wl"><span class="n">Nonlinear functions</span><span class="m"><span class="bar"><i style="width:60%"></i></span>3 of 5 missed</span><button class="btn soft">Drill 10</button></div>
+          <div class="wl"><span class="n">Boundaries</span><span class="m"><span class="bar"><i style="width:43%"></i></span>3 of 7 missed</span><button class="btn soft">Drill 10</button></div>
+        </section>
+        <div class="dock"><button class="btn primary block">Review 19 mistakes</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 5 PRICING -->
+  <div class="phone-wrap" data-key="pricing">
+    <p class="cap">5. What you get</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="ph" style="margin-top:6px"><h2>Free gets you practicing. The pass gets you to test day.</h2><p>One payment. It runs until the day after your SAT.</p></div>
+        <div class="plans">
+          <div class="plan"><h3>Free</h3><div class="p tnum">$0</div><small>Daily practice, no time limit</small></div>
+          <div class="plan pass"><h3>Test-Date Pass</h3><div class="p tnum">$19</div><small>Example price, per test date</small></div>
+        </div>
+        <ul class="card feats">
+          <li class="h"><span style="text-align:left">Included</span><span>Free</span><span>Pass</span></li>
+          <li>Practice and Endless<span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Wrong-answer explanations<span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Cheatsheets and history<span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Weak-skill drills<span>3 a week</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Adaptive full tests<span>No</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Estimated score range<span>No</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Countdown study plan<span>No</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+          <li>Sync across devices<span>No</span><span class="y"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></span></li>
+        </ul>
+        <div class="dock"><button class="btn primary block">Get the Test-Date Pass</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <p class="cap">6. Question on a laptop, Math</p>
+    <div class="desk">
+      <aside class="d-side">
+        <span class="brand"><svg width="28" height="28" aria-hidden="true" style="color:#fff"><use href="#mark"/></svg>Daybreak</span>
+        <span class="ctx"><b>Math</b>Module 2, harder</span>
+        <div class="rg" role="img" aria-label="Question 12 of 22">
+          <svg class="ring" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="rgba(255,255,255,.25)" stroke-width="14"/><circle class="fill" cx="75" cy="75" r="62" stroke="#ffffff" stroke-width="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="50"/></svg>
+          <span class="lab"><span><b>12</b>of 22</span></span>
+        </div>
+        <div class="time">18:42<span>left in this module</span></div>
+        <div class="tools">
+          <button class="btn"><svg class="i"><use href="#i-calc"/></svg>Calculator</button>
+          <button class="btn"><svg class="i"><use href="#i-book"/></svg>Formulas</button>
+        </div>
+      </aside>
+      <main class="d-main">
+        <div class="qmeta"><span>Question 12</span><button class="markp" aria-pressed="true"><svg class="i s"><use href="#i-flag"/></svg>Marked</button></div>
+        <p class="stem">Which system of equations has no solution?</p>
+        <div class="choices">
+          <button class="choice" aria-pressed="false"><span class="l">A</span><span class="mx"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 8</span></button>
+          <button class="choice" aria-pressed="true"><span class="l">B</span><span class="mx"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 6</span></button>
+          <button class="choice" aria-pressed="false"><span class="l">C</span><span class="mx"><i>x</i> + 2<i>y</i> = 4 and 4<i>x</i> + 2<i>y</i> = 4</span></button>
+          <button class="choice" aria-pressed="false"><span class="l">D</span><span class="mx"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> − 4<i>y</i> = 8</span></button>
+        </div>
+        <div class="qnav" style="margin-top:12px"><button class="icon-btn" aria-label="Previous question"><svg class="i"><use href="#i-left"/></svg></button><button class="btn primary">Next question</button></div>
+      </main>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <div class="phone-wrap" data-key="worst">
+      <p class="cap">Worst case: a perfect test</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="batt"></span></div>
+        <div class="scr">
+          <div class="rhead"><button class="icon-btn" aria-label="Back to Home"><svg class="i"><use href="#i-left"/></svg></button><div><h2>Practice test 7</h2><span>97 of 98 correct</span></div></div>
+          <section class="card gauge">
+            <svg width="252" height="132" viewBox="0 0 252 132" role="img" aria-label="Estimated range 1560 to 1600, the top of the scale">
+              <path class="arc" d="M16 126 A110 110 0 0 1 236 126" stroke="var(--track)" stroke-width="18"/>
+              <path class="arc" d="M16 126 A110 110 0 0 1 236 126" stroke="var(--accent)" stroke-width="18" pathLength="100" stroke-dasharray="3.4 100" stroke-dashoffset="-96.6"/>
+            </svg>
+            <div class="ends"><span>400</span><span>1600</span></div>
+            <div class="val"><span>Estimated range</span><b class="tnum">1560-1600</b></div>
+            <p class="note">The range stops at 1600, the top of the scale. An estimate, not an official score.</p>
+          </section>
+          <div class="secs">
+            <div class="sec rw"><span>Reading and Writing</span><b class="tnum">780-800</b><span class="chip">Harder Module 2</span></div>
+            <div class="sec ma"><span>Math</span><b class="tnum">780-800</b><span class="chip">Harder Module 2</span></div>
+          </div>
+          <section class="card"><p style="font-weight:800;color:var(--text-strong);font-size:16px">No weak skills on this test</p><p style="font-size:14px;font-weight:600;margin-top:4px;line-height:1.45">You missed one Boundaries question. Review it, or take another full test closer to the date.</p></section>
+          <div class="dock"><button class="btn primary block">Review 1 mistake</button></div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const side = document.getElementById('side');
+  const other = t => (t === 'light' ? 'dark' : 'light');
+  const copies = ['question', 'home'].map(k => {
+    const c = document.querySelector(`#phones [data-key="${k}"]`).cloneNode(true);
+    c.dataset.copy = '1';
+    side.prepend(c);
+    return c;
+  });
+  function apply(t) {
+    sheet.dataset.theme = t;
+    copies.forEach(c => {
+      c.dataset.theme = other(t);
+      const n = c.dataset.key === 'home' ? 'Home' : 'Question';
+      c.querySelector('.cap').textContent = `${n} in ${other(t)} mode`;
+    });
+    document.getElementById('toggle').textContent = `Show ${other(t)} mode`;
+  }
+  document.getElementById('toggle').addEventListener('click', () => apply(other(sheet.dataset.theme)));
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('button.choice');
+    if (ch) ch.parentElement.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b === ch)));
+    const mk = e.target.closest('.markp');
+    if (mk) mk.setAttribute('aria-pressed', String(mk.getAttribute('aria-pressed') !== 'true'));
+  });
+  apply(new URLSearchParams(location.search).get('theme') || 'light');
+</script>
+</body>
+</html>

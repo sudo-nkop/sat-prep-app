@@ -39,6 +39,8 @@
   --sun-btn: #ffcf7a;           /* button sitting on the sky */
   --on-sun-btn: #2a1606;
   --focus: 0 0 0 3px #ffffff, 0 0 0 5px #b9412a;
+  --data: #b9412a;              /* meter fill, checked with the dataviz validator */
+  --data-band: #e57f2e;         /* score band on the night card, both modes */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-rise: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
@@ -66,6 +68,7 @@
   --night: #080b20;
   --dawn-sky: linear-gradient(176deg, #080b20 0%, #1d2858 48%, #63385f 82%, #87394f 100%);
   --focus: 0 0 0 3px #0e1330, 0 0 0 5px #ff9374;
+  --data: #e57f2e;
   color-scheme: dark;
 }
 /* tokens:end */
@@ -94,6 +97,7 @@ body { margin: 0; background: #d6d9e4; font-family: var(--sans); color: #141a3a;
 .status .batt::after { content: ""; position: absolute; inset: 1.5px 7px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
 .homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text-strong); opacity: .3; }
 .scr { flex: 1; min-height: 0; overflow: hidden; padding: 6px 20px 30px; display: flex; flex-direction: column; gap: 14px; }
+.scr > * { flex: none; }
 
 /* ---------- app components ---------- */
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
@@ -107,9 +111,9 @@ p { text-wrap: pretty; }
 .btn:active { transform: scale(0.97); }
 .btn.primary { background: var(--accent); color: var(--on-accent); }
 .btn.quiet { background: var(--bg-2); color: var(--text-strong); }
-.btn.sun { background: var(--sun-btn); color: var(--on-sun-btn); padding: 0 6px 0 22px; justify-content: space-between; }
-.btn.sun .knob { width: 36px; height: 36px; border-radius: 50%; background: rgba(42, 22, 6, 0.10); display: grid; place-items: center; transition: transform 200ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .btn.sun:hover .knob { transform: translateX(2px); } .choice:hover { background: var(--card-hover); } }
+.btn.sunbtn { background: var(--sun-btn); color: var(--on-sun-btn); padding: 0 6px 0 22px; justify-content: space-between; }
+.btn.sunbtn .knob { width: 36px; height: 36px; border-radius: 50%; background: rgba(42, 22, 6, 0.10); display: grid; place-items: center; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .btn.sunbtn:hover .knob { transform: translateX(2px); } .choice:hover { background: var(--card-hover); } }
 .btn.block { width: 100%; }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--text-strong); display: grid; place-items: center; }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
@@ -122,31 +126,35 @@ p { text-wrap: pretty; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-2); color: var(--text-strong); display: grid; place-items: center; font-weight: 600; border: 0; }
 .bezel { padding: 6px; border-radius: 30px; background: var(--card); box-shadow: var(--shadow); }
 .dawn { background: var(--dawn-sky); color: var(--on-sky); border-radius: 24px; padding: 20px 18px 16px; position: relative; overflow: hidden; }
-.dawn .horizon { position: absolute; left: 0; right: 0; top: 150px; height: 1px; background: rgba(255, 255, 255, 0.35); }
+.dawn .horizon { position: absolute; left: 0; right: 0; top: 138px; height: 1px; background: rgba(255, 255, 255, 0.35); }
 /* the sun sits higher the closer the test is: day 33 of 56 = 59% risen */
-.dawn .sun { position: absolute; right: 26px; top: 150px; width: 84px; height: 84px; border-radius: 50%; transform: translateY(calc(-59% + 0px));
+.dawn .sun { position: absolute; right: 26px; top: 138px; width: 84px; height: 84px; border-radius: 50%; transform: translateY(calc(-59% + 0px));
   background: radial-gradient(circle, #fff4d8 0 34%, #ffd38a 35% 56%, rgba(255, 196, 110, 0) 72%); clip-path: inset(0 0 41% 0); }
 .dawn > :not(.sun):not(.horizon) { position: relative; }
 .dawn h3 { color: var(--on-sky); font: 600 34px/1.06 var(--serif); letter-spacing: -0.01em; }
 .dawn .date { font-size: 15px; margin-top: 8px; }
-.dawn .set { margin: 50px 0 14px; font-size: 15px; line-height: 1.45; }
+.dawn .set { margin: 34px 0 12px; font-size: 15px; line-height: 1.45; }
 .dawn .set b { font-weight: 600; }
 .weak h3 { font: 600 21px/1.28 var(--serif); margin: 0 0 6px; }
-.weak .meta { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.weak .meta { font-size: 14px; line-height: 1.35; color: var(--muted); margin: 0; }
+.weak .foot { display: flex; align-items: center; gap: 12px; }
+.weak .foot .btn { padding: 0 18px; white-space: nowrap; }
+.weak .foot .meta { flex: 1; }
 .meter { height: 8px; border-radius: 4px; background: var(--ember-soft); margin-bottom: 14px; position: relative; }
-.meter i { position: absolute; inset: 0 40% 0 0; background: var(--accent); border-radius: 4px; }
+.meter i { position: absolute; inset: 0 40% 0 0; background: var(--data); border-radius: 4px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .stat { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); }
 .stat .label { font-size: 13.5px; color: var(--muted); }
 .stat .value { font-size: 24px; color: var(--text-strong); display: block; margin-top: 2px; }
 .stat .delta { font-size: 13px; color: var(--good); font-weight: 600; }
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.mode { min-height: 66px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--text-strong);
+.modes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.mode { grid-column: span 2; min-height: 64px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--text-strong);
   display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: transform 160ms var(--ease-out); }
 .mode:active { transform: scale(0.97); }
 .mode svg { color: var(--accent); }
-.mode.wide { grid-column: span 2; }
-.mode.wide small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.mode.wide { grid-column: span 4; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+.mode.half { grid-column: span 2; }
+.mode.wide small { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); font-size: 13px; }
 
 /* question */
 .qbar { display: flex; align-items: center; gap: 4px; margin: -4px -8px 0; }
@@ -176,7 +184,8 @@ p { text-wrap: pretty; }
 .dots i.m { background: var(--horizon); }
 .dots i.c { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--card); }
 
-/* explanation */
+/* explanation: the screen scrolls under a docked action */
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 20px 30px; background: linear-gradient(to bottom, transparent, var(--bg) 34%); }
 .verdict { border-radius: var(--radius); padding: 16px 18px; background: var(--bad-soft); }
 .verdict .tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--bad); margin-bottom: 6px; }
 .verdict h3 { font: 600 24px/1.15 var(--serif); }
@@ -193,7 +202,7 @@ p { text-wrap: pretty; }
 .expl h3 { font: 600 18px var(--serif); margin-bottom: 6px; }
 .expl p { margin: 0; font-size: 15px; line-height: 1.55; }
 .why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.why li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.45; }
+.why li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; line-height: 1.42; }
 .why b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-size: 13px; font-weight: 600; color: var(--text-strong); }
 .why strong { font-weight: 600; color: var(--text-strong); }
 .linkish { background: none; border: 0; min-height: 44px; color: var(--accent); font-weight: 600; font-size: 15px; padding: 0; }
@@ -205,7 +214,7 @@ p { text-wrap: pretty; }
 .est .note { font-size: 14px; line-height: 1.4; max-width: 30ch; }
 .bullet { position: relative; height: 12px; margin: 22px 0 6px; }
 .bullet .track { position: absolute; inset: 3px 0; border-radius: 3px; background: rgba(255, 255, 255, 0.28); }
-.bullet .band { position: absolute; left: 65%; width: 6.7%; top: 0; bottom: 0; border-radius: 4px; background: var(--sun-btn); transform-origin: left center; }
+.bullet .band { position: absolute; left: 65%; width: 6.7%; top: 0; bottom: 0; border-radius: 4px; background: var(--data-band); transform-origin: left center; }
 .bullet .prev { position: absolute; left: 59.2%; top: -4px; bottom: -4px; width: 2px; background: #ffffff; border-radius: 1px; }
 .scale-l { display: flex; justify-content: space-between; font-size: 13px; }
 .scale-l span:nth-child(2) { margin-left: 18%; }
@@ -230,13 +239,13 @@ p { text-wrap: pretty; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .plan { border-radius: var(--radius); padding: 16px 14px 14px; background: var(--card); border: 1.5px solid var(--border); }
 .plan.pass { border: 0; background: var(--night); color: #ffffff; position: relative; overflow: hidden; }
-.plan.pass::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #a3455c, #f2a33a); }
 .plan h3 { font-weight: 600; font-size: 16px; color: inherit; }
+.plan.pass .price { color: var(--sun-btn); }
 .plan .price { font-size: 32px; font-weight: 600; margin: 8px 0 4px; letter-spacing: -0.02em; }
 .plan .per { font-size: 13px; line-height: 1.35; }
 .plan:not(.pass) .per { color: var(--muted); }
 .feat { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2px 16px; }
-.fr { display: grid; grid-template-columns: 1fr 52px 44px; align-items: center; min-height: 42px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text-strong); }
+.fr { display: grid; grid-template-columns: 1fr 70px 40px; align-items: center; min-height: 42px; border-bottom: 1px solid var(--border); font-size: 14.5px; color: var(--text-strong); }
 .fr:last-child { border-bottom: 0; }
 .fr.h { font-size: 13px; color: var(--muted); min-height: 36px; }
 .fr > span { text-align: center; color: var(--muted); font-size: 13px; }
@@ -258,11 +267,11 @@ p { text-wrap: pretty; }
 .d-top .ctx b { color: var(--text-strong); font-weight: 600; }
 .d-top .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 .d-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-.d-left { padding: 48px 56px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; }
+.d-left { padding: 48px 56px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 28px; }
 .d-right { padding: 48px 56px; display: flex; flex-direction: column; gap: 16px; }
 .math { font: 400 26px/1.5 var(--serif); color: var(--text-strong); margin: 0; }
 .math i, .m i { font-style: italic; }
-.hint { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: auto; }
+.hint { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: 16px; line-height: 1.55; max-width: 46ch; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); }
 .d-foot { height: 80px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 28px; background: var(--card); border-top: 1px solid var(--border); }
 .d-foot .dots i { width: 14px; height: 14px; border-radius: 4px; }
 .choice .m { font-family: var(--serif); font-size: 20px; font-weight: 400; }
@@ -329,22 +338,21 @@ p { text-wrap: pretty; }
             <h3>23 days to<br>your SAT</h3>
             <div class="date">Saturday, March 14</div>
             <p class="set">Today's set: <b>24 questions</b>, about 30 min</p>
-            <button class="btn sun block">Start today's set<span class="knob"><svg class="i s"><use href="#i-right"/></svg></span></button>
+            <button class="btn sunbtn block">Start today's set<span class="knob"><svg class="i s"><use href="#i-right"/></svg></span></button>
           </section>
         </div>
         <section class="card weak">
           <h3>You miss 60% of Transitions questions.</h3>
-          <p class="meta">15 of your last 25 answers were wrong.</p>
           <div class="meter" role="img" aria-label="60% missed"><i></i></div>
-          <button class="btn primary block">Practice these 10</button>
+          <div class="foot"><p class="meta">15 wrong in your last 25 answers</p><button class="btn primary">Practice these 10</button></div>
         </section>
         <div class="stats">
           <div class="stat"><span class="label">Streak</span><span class="value num">6 days</span></div>
           <div class="stat"><span class="label">Correct this week</span><span class="value num">72%</span><span class="delta">+5 pts on last week</span></div>
         </div>
         <div class="modes">
-          <button class="mode"><svg class="i"><use href="#i-pencil"/></svg>Practice</button>
           <button class="mode wide"><svg class="i"><use href="#i-timer"/></svg><span>Full Practice Test<br><small>98 questions, adaptive</small></span></button>
+          <button class="mode"><svg class="i"><use href="#i-pencil"/></svg>Practice</button>
           <button class="mode"><svg class="i"><use href="#i-loop"/></svg>Endless</button>
           <button class="mode"><svg class="i"><use href="#i-sheet"/></svg>Cheatsheets</button>
           <button class="mode"><svg class="i"><use href="#i-hist"/></svg>History</button>
@@ -395,9 +403,8 @@ p { text-wrap: pretty; }
       <div class="status"><span>9:41</span><span class="batt"></span></div>
       <div class="scr" style="gap:12px">
         <div class="verdict" role="status">
-          <div class="tag"><svg class="i s"><use href="#i-x"/></svg>Incorrect</div>
+          <div class="tag"><svg class="i s"><use href="#i-x"/></svg>Incorrect. You picked D.</div>
           <h3>The answer is B, Consequently.</h3>
-          <p>You picked D. This one goes into your next Transitions drill.</p>
         </div>
         <div class="res">
           <div class="rc"><span class="l">A</span>By comparison,</div>
@@ -417,7 +424,7 @@ p { text-wrap: pretty; }
             <li><b>D</b><span><strong>Nonetheless</strong> suggests the bowl's value is surprising, but it follows directly from the golden repair.</span></li>
           </ul>
         </div>
-        <button class="btn primary block" style="margin-top:auto">Next question</button>
+        <div class="dock"><button class="btn primary block">Next question</button></div>
       </div>
       <div class="homebar"></div>
     </div>

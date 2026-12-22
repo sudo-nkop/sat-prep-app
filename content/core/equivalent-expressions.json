@@ -194,47 +194,24 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 2,
-   "prompt": "Which expression is equivalent to $\\frac{6x^2 + 9x}{3x}$, for $x > 0$?",
+   "prompt": "Which expression is a factored form of $x^3 - 2x^2 - 15x$?",
    "choices": {
-    "A": "$6x + 3$",
-    "B": "$2x^2 + 3x$",
-    "C": "$2x + 3$",
-    "D": "$2x + 9x$"
+    "A": "$x(x - 15)(x + 1)$",
+    "B": "$(x - 5)(x + 3)$",
+    "C": "$x(x - 5)(x + 3)$",
+    "D": "$x(x + 5)(x - 3)$"
    },
    "answer": "C",
-   "explanation": "Divide each term of the numerator by $3x$: $\\frac{6x^2}{3x} = 2x$ and $\\frac{9x}{3x} = 3$. So the expression equals $2x + 3$. Check with $x = 1$: $\\frac{15}{3} = 5 = 2 + 3$.",
+   "explanation": "First factor out $x$: $x(x^2 - 2x - 15)$. Then find two numbers that multiply to $-15$ and add to $-2$: $-5$ and 3. So the expression is $x(x - 5)(x + 3)$.",
    "rationales": {
-    "A": "This divides $6x^2$ by $x$ only, not by $3x$.",
-    "B": "This divides the coefficients by 3 but forgets to divide by $x$.",
-    "D": "This divides only the first term by $3x$ and leaves $9x$ unchanged."
+    "A": "This expands to $x^3 - 14x^2 - 15x$; the middle coefficient is wrong.",
+    "B": "This loses the common factor $x$, so it expands to a quadratic, not a cubic.",
+    "D": "This expands to $x^3 + 2x^2 - 15x$; the signs in the factors are reversed."
    },
    "source": "original"
   },
   {
    "id": "c-equivalent-expressions-011",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "equivalent-expressions",
-   "difficulty": 2,
-   "prompt": "Which expression is a factored form of $x^3 - 2x^2 - 15x$?",
-   "choices": {
-    "A": "$(x - 5)(x + 3)$",
-    "B": "$x(x + 5)(x - 3)$",
-    "C": "$x(x - 15)(x + 1)$",
-    "D": "$x(x - 5)(x + 3)$"
-   },
-   "answer": "D",
-   "explanation": "First factor out $x$: $x(x^2 - 2x - 15)$. Then find two numbers that multiply to $-15$ and add to $-2$: $-5$ and 3. So the expression is $x(x - 5)(x + 3)$.",
-   "rationales": {
-    "A": "This loses the common factor $x$, so it expands to a quadratic, not a cubic.",
-    "B": "This expands to $x^3 + 2x^2 - 15x$; the signs in the factors are reversed.",
-    "C": "This expands to $x^3 - 14x^2 - 15x$; the middle coefficient is wrong."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-equivalent-expressions-012",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
@@ -247,25 +224,48 @@
    "source": "original"
   },
   {
-   "id": "c-equivalent-expressions-013",
+   "id": "c-equivalent-expressions-012",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 2,
-   "prompt": "Which expression is equivalent to $\\sqrt[3]{x^6 y^3}$, where $x > 0$ and $y > 0$?",
+   "prompt": "Which expression is equivalent to $\\frac{1}{x} + \\frac{2}{x + 1}$?",
    "choices": {
-    "A": "$x^2 y$",
-    "B": "$x^2 y^3$",
-    "C": "$x^3 y$",
-    "D": "$x^{18} y^9$"
+    "A": "$\\frac{3}{x(x + 1)}$",
+    "B": "$\\frac{3}{2x + 1}$",
+    "C": "$\\frac{x + 3}{x(x + 1)}$",
+    "D": "$\\frac{3x + 1}{x(x + 1)}$"
+   },
+   "answer": "D",
+   "explanation": "Use the common denominator $x(x + 1)$: $\\frac{x + 1}{x(x + 1)} + \\frac{2x}{x(x + 1)} = \\frac{3x + 1}{x(x + 1)}$. Check with $x = 1$: $1 + 1 = 2$ and $\\frac{4}{2} = 2$.",
+   "rationales": {
+    "A": "This uses the common denominator but forgets to multiply the numerators by the missing factors.",
+    "B": "This adds numerators and denominators separately, which is not how fractions add.",
+    "C": "This multiplies only one numerator by its missing factor: $(x + 1) + 2$ instead of $(x + 1) + 2x$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-equivalent-expressions-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "If $(ax + 5)(2x + b) = 6x^2 + 19x + 15$ for all values of $x$, where $a$ and $b$ are constants, what is the value of $a + b$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$8$",
+    "D": "$9$"
    },
    "answer": "A",
-   "explanation": "A cube root is the power $\\frac{1}{3}$. So $(x^6 y^3)^{1/3} = x^{6/3} y^{3/3} = x^2 y$. Check: $(x^2 y)^3 = x^6 y^3$.",
+   "explanation": "Expand: $(ax + 5)(2x + b) = 2ax^2 + (ab + 10)x + 5b$. Matching coefficients: $2a = 6$ gives $a = 3$, and $5b = 15$ gives $b = 3$. The middle term checks: $ab + 10 = 9 + 10 = 19$. So $a + b = 6$.",
    "rationales": {
-    "B": "This takes the cube root of $y^3$ but not of $x^6$.",
-    "C": "This divides the exponent 6 by 2, as if taking a square root.",
-    "D": "This multiplies each exponent by 3 instead of dividing by 3."
+    "B": "This takes $b = 2$ from the factor $2x$ rather than solving $5b = 15$.",
+    "C": "This takes $a = 5$ and $b = 3$, confusing the constant 5 with the coefficient $a$; the leading term would then be $10x^2$, not $6x^2$.",
+    "D": "This uses $a = 6$ and $b = 3$, but then the leading coefficient would be $2 \\cdot 6 = 12$, not 6."
    },
    "source": "original"
   },
@@ -276,20 +276,10 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 2,
-   "prompt": "Which expression is equivalent to $\\frac{1}{x} + \\frac{2}{x + 1}$?",
-   "choices": {
-    "A": "$\\frac{3}{x(x + 1)}$",
-    "B": "$\\frac{x + 3}{x(x + 1)}$",
-    "C": "$\\frac{3}{2x + 1}$",
-    "D": "$\\frac{3x + 1}{x(x + 1)}$"
-   },
-   "answer": "D",
-   "explanation": "Use the common denominator $x(x + 1)$: $\\frac{x + 1}{x(x + 1)} + \\frac{2x}{x(x + 1)} = \\frac{3x + 1}{x(x + 1)}$. Check with $x = 1$: $1 + 1 = 2$ and $\\frac{4}{2} = 2$.",
-   "rationales": {
-    "A": "This uses the common denominator but forgets to multiply the numerators by the missing factors.",
-    "B": "This multiplies only one numerator by its missing factor: $(x + 1) + 2$ instead of $(x + 1) + 2x$.",
-    "C": "This adds numerators and denominators separately, which is not how fractions add."
-   },
+   "prompt": "The expression $\\frac{2x^2 + 7x - 4}{x + 4}$ is equivalent to $mx + n$ for $x \\ne -4$, where $m$ and $n$ are constants. What is the value of $mn$?",
+   "type": "free-response",
+   "answer": "-2",
+   "explanation": "Factor the numerator: $2x^2 + 7x - 4 = (2x - 1)(x + 4)$. Canceling $x + 4$ leaves $2x - 1$, so $m = 2$ and $n = -1$. Then $mn = -2$. Check: $(2x - 1)(x + 4) = 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4$.",
    "source": "original"
   },
   {
@@ -298,20 +288,20 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 3,
-   "prompt": "If $(ax + 5)(2x + b) = 6x^2 + 19x + 15$ for all values of $x$, where $a$ and $b$ are constants, what is the value of $a + b$?",
+   "difficulty": 2,
+   "prompt": "The expression $(x^2 + kx - 3)(x - 2)$ has an $x^2$-coefficient of 5 when expanded, where $k$ is a constant. What is the value of $k$?",
    "choices": {
-    "A": "$6$",
-    "B": "$8$",
-    "C": "$9$",
-    "D": "$5$"
+    "A": "$-7$",
+    "B": "$5$",
+    "C": "$3$",
+    "D": "$7$"
    },
-   "answer": "A",
-   "explanation": "Expand: $(ax + 5)(2x + b) = 2ax^2 + (ab + 10)x + 5b$. Matching coefficients: $2a = 6$ gives $a = 3$, and $5b = 15$ gives $b = 3$. The middle term checks: $ab + 10 = 9 + 10 = 19$. So $a + b = 6$.",
+   "answer": "D",
+   "explanation": "Expand: $x^3 - 2x^2 + kx^2 - 2kx - 3x + 6 = x^3 + (k - 2)x^2 - (2k + 3)x + 6$. The $x^2$-coefficient is $k - 2$. Setting $k - 2 = 5$ gives $k = 7$.",
    "rationales": {
-    "B": "This takes $a = 5$ and $b = 3$, confusing the constant 5 with the coefficient $a$; the leading term would then be $10x^2$, not $6x^2$.",
-    "C": "This uses $a = 6$ and $b = 3$, but then the leading coefficient would be $2 \\cdot 6 = 12$, not 6.",
-    "D": "This takes $b = 2$ from the factor $2x$ rather than solving $5b = 15$."
+    "A": "This sets $-k - 2 = 5$, flipping the sign of $kx \\cdot x$.",
+    "B": "This ignores the $-2x^2$ term entirely and sets $k = 5$.",
+    "C": "This subtracts 2 instead of adding it when solving $k - 2 = 5$; with $k = 3$ the $x^2$-coefficient is $3 - 2 = 1$."
    },
    "source": "original"
   },
@@ -321,11 +311,11 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 3,
-   "prompt": "The expression $\\frac{2x^2 + 7x - 4}{x + 4}$ is equivalent to $mx + n$ for $x \\ne -4$, where $m$ and $n$ are constants. What is the value of $mn$?",
+   "difficulty": 2,
+   "prompt": "If $x^2 + y^2 = 34$ and $xy = 15$, what is the value of $(x + y)^2$?",
    "type": "free-response",
-   "answer": "-2",
-   "explanation": "Factor the numerator: $2x^2 + 7x - 4 = (2x - 1)(x + 4)$. Canceling $x + 4$ leaves $2x - 1$, so $m = 2$ and $n = -1$. Then $mn = -2$. Check: $(2x - 1)(x + 4) = 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4$.",
+   "answer": "64",
+   "explanation": "Expand: $(x + y)^2 = x^2 + 2xy + y^2 = (x^2 + y^2) + 2xy = 34 + 2(15) = 64$. There is no need to find $x$ and $y$; for example, $x = 5$ and $y = 3$ satisfy both conditions, and $8^2 = 64$.",
    "source": "original"
   },
   {
@@ -335,19 +325,19 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "Which expression is equivalent to $\\frac{x^2 - 4}{x^2 + 4x + 4} \\cdot \\frac{x + 2}{x - 2}$, for $x \\ne 2$ and $x \\ne -2$?",
+   "prompt": "Which expression is equivalent to $\\frac{x^2 + 5x + 6}{x + 2} - \\frac{x^2 - 9}{x - 3}$, for $x \\ne -2$ and $x \\ne 3$?",
    "choices": {
-    "A": "$\\frac{x + 2}{x - 2}$",
-    "B": "$1$",
-    "C": "$x + 2$",
-    "D": "$\\frac{x - 2}{x + 2}$"
+    "A": "$0$",
+    "B": "$2x + 6$",
+    "C": "$-6$",
+    "D": "$6$"
    },
-   "answer": "B",
-   "explanation": "Factor: $x^2 - 4 = (x - 2)(x + 2)$ and $x^2 + 4x + 4 = (x + 2)^2$. The product is $\\frac{(x - 2)(x + 2)}{(x + 2)^2} \\cdot \\frac{x + 2}{x - 2} = \\frac{(x - 2)(x + 2)^2}{(x + 2)^2(x - 2)} = 1$.",
+   "answer": "A",
+   "explanation": "Factor each fraction: $\\frac{(x + 2)(x + 3)}{x + 2} = x + 3$ and $\\frac{(x + 3)(x - 3)}{x - 3} = x + 3$. The difference is $(x + 3) - (x + 3) = 0$ for every allowed $x$.",
    "rationales": {
-    "A": "This is the second fraction alone; it treats the first fraction as equal to 1.",
-    "C": "This cancels $x - 2$ but keeps an extra factor of $x + 2$ in the numerator.",
-    "D": "This simplifies the first fraction correctly to $\\frac{x - 2}{x + 2}$ but forgets to multiply by the second fraction."
+    "B": "This adds the simplified fractions instead of subtracting them.",
+    "C": "This simplifies the first fraction to $x - 3$ and the second to $x + 3$; $x^2 + 5x + 6$ factors as $(x + 2)(x + 3)$.",
+    "D": "This simplifies the second fraction to $x - 3$ instead of $x + 3$, giving $(x + 3) - (x - 3) = 6$."
    },
    "source": "original"
   },
@@ -358,19 +348,19 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "The expression $(x^2 + kx - 3)(x - 2)$ has an $x^2$-coefficient of 5 when expanded, where $k$ is a constant. What is the value of $k$?",
+   "prompt": "Which expression is equivalent to $\\dfrac{1}{\\frac{1}{x} + \\frac{1}{y}}$, where $x > 0$ and $y > 0$?",
    "choices": {
-    "A": "$-7$",
-    "B": "$7$",
-    "C": "$5$",
-    "D": "$3$"
+    "A": "$\\frac{x + y}{xy}$",
+    "B": "$\\frac{xy}{x + y}$",
+    "C": "$\\frac{1}{x + y}$",
+    "D": "$x + y$"
    },
    "answer": "B",
-   "explanation": "Expand: $x^3 - 2x^2 + kx^2 - 2kx - 3x + 6 = x^3 + (k - 2)x^2 - (2k + 3)x + 6$. The $x^2$-coefficient is $k - 2$. Setting $k - 2 = 5$ gives $k = 7$.",
+   "explanation": "Add the fractions in the denominator using the common denominator $xy$: $\\frac{1}{x} + \\frac{1}{y} = \\frac{y + x}{xy}$. Taking the reciprocal gives $\\frac{xy}{x + y}$. Check with $x = 2$ and $y = 3$: $\\frac{1}{\\frac{1}{2} + \\frac{1}{3}} = \\frac{6}{5}$ and $\\frac{6}{5}$ matches.",
    "rationales": {
-    "A": "This sets $-k - 2 = 5$, flipping the sign of $kx \\cdot x$.",
-    "C": "This ignores the $-2x^2$ term entirely and sets $k = 5$.",
-    "D": "This subtracts 2 instead of adding it when solving $k - 2 = 5$; with $k = 3$ the $x^2$-coefficient is $3 - 2 = 1$."
+    "A": "This is the denominator $\\frac{1}{x} + \\frac{1}{y}$ itself, not its reciprocal.",
+    "C": "This adds the denominators $x$ and $y$ directly, but $\\frac{1}{x} + \\frac{1}{y} \\ne \\frac{1}{x + y}$.",
+    "D": "This takes the reciprocal of each term separately, but the reciprocal of a sum is not the sum of the reciprocals."
    },
    "source": "original"
   },
@@ -381,19 +371,19 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "Which expression is equivalent to $\\left(x^{\\frac{2}{3}}\\right)^{3} \\cdot x^{-\\frac{1}{2}}$, for $x > 0$?",
+   "prompt": "The expression $6x^2 + kx - 20$, where $k$ is a constant, can be written as $(2x - 5)(ax + b)$, where $a$ and $b$ are constants. What is the value of $k$?",
    "choices": {
-    "A": "$x^{\\frac{5}{2}}$",
-    "B": "$x^{-1}$",
-    "C": "$x^{\\frac{1}{6}}$",
-    "D": "$x^{\\frac{3}{2}}$"
+    "A": "$-23$",
+    "B": "$-7$",
+    "C": "$4$",
+    "D": "$7$"
    },
-   "answer": "D",
-   "explanation": "Power of a power: $\\left(x^{2/3}\\right)^3 = x^{(2/3)(3)} = x^2$. Then multiply: $x^2 \\cdot x^{-1/2} = x^{2 - 1/2} = x^{3/2}$.",
+   "answer": "B",
+   "explanation": "Matching the $x^2$-terms, $2a = 6$, so $a = 3$. Matching constants, $-5b = -20$, so $b = 4$. Then $(2x - 5)(3x + 4) = 6x^2 + 8x - 15x - 20 = 6x^2 - 7x - 20$, so $k = -7$.",
    "rationales": {
-    "A": "This adds $\\frac{1}{2}$ instead of subtracting it.",
-    "B": "This multiplies $2$ by $-\\frac{1}{2}$ instead of adding the exponents.",
-    "C": "This adds $\\frac{2}{3}$ and $-\\frac{1}{2}$ without first applying the outer power 3."
+    "A": "This uses $b = -4$, which gives a constant of $+20$ instead of $-20$, and a middle term of $-8x - 15x$.",
+    "C": "This is the value of $b$, not the coefficient $k$.",
+    "D": "This has the right size but the wrong sign; the middle terms are $8x$ and $-15x$, which sum to $-7x$."
    },
    "source": "original"
   },
@@ -404,10 +394,20 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "If $x^2 + y^2 = 34$ and $xy = 15$, what is the value of $(x + y)^2$?",
-   "type": "free-response",
-   "answer": "64",
-   "explanation": "Expand: $(x + y)^2 = x^2 + 2xy + y^2 = (x^2 + y^2) + 2xy = 34 + 2(15) = 64$. There is no need to find $x$ and $y$; for example, $x = 5$ and $y = 3$ satisfy both conditions, and $8^2 = 64$.",
+   "prompt": "Which expression is equivalent to $\\left(8x^6\\right)^{\\frac{2}{3}}$, where $x > 0$?",
+   "choices": {
+    "A": "$4x^9$",
+    "B": "$\\frac{16}{3}x^4$",
+    "C": "$16x^4$",
+    "D": "$4x^4$"
+   },
+   "answer": "D",
+   "explanation": "A power of $\\frac{2}{3}$ means a cube root, then a square. The cube root of $8x^6$ is $2x^2$, and squaring gives $4x^4$. Equivalently, $8^{\\frac{2}{3}} = 4$ and $(x^6)^{\\frac{2}{3}} = x^4$.",
+   "rationales": {
+    "A": "This adds the exponents, $6 + 3$, instead of multiplying $6 \\cdot \\frac{2}{3} = 4$.",
+    "B": "This multiplies the coefficient 8 by $\\frac{2}{3}$ instead of raising it to the power $\\frac{2}{3}$.",
+    "C": "This computes $8^{\\frac{2}{3}}$ as $8 \\cdot 2 = 16$, ignoring the cube root; in fact $8^{\\frac{2}{3}} = (\\sqrt[3]{8})^2 = 4$."
+   },
    "source": "original"
   },
   {
@@ -417,20 +417,10 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "The expression $\\frac{3}{x - 1} - \\frac{2}{x + 1}$ is equivalent to which of the following, for $x \\ne 1$ and $x \\ne -1$?",
-   "choices": {
-    "A": "$\\frac{1}{x^2 - 1}$",
-    "B": "$\\frac{x + 5}{x^2 - 1}$",
-    "C": "$\\frac{x + 1}{x^2 - 1}$",
-    "D": "$\\frac{5x + 1}{x^2 - 1}$"
-   },
-   "answer": "B",
-   "explanation": "Use the common denominator $(x - 1)(x + 1) = x^2 - 1$: $\\frac{3(x + 1) - 2(x - 1)}{x^2 - 1} = \\frac{3x + 3 - 2x + 2}{x^2 - 1} = \\frac{x + 5}{x^2 - 1}$.",
-   "rationales": {
-    "A": "This subtracts the numerators 3 and 2 directly without multiplying by the missing factors.",
-    "C": "This distributes $-2(x - 1)$ as $-2x - 2$, giving $3x + 3 - 2x - 2 = x + 1$.",
-    "D": "This adds $3x + 2x$ instead of subtracting the second product; at $x = 0$ the original expression is $-5$, but this choice gives $-1$."
-   },
+   "prompt": "The expression $3x^2 + 17x + 22$ can be written as $a(x + 2)^2 + b(x + 2)$, where $a$ and $b$ are constants. What is the value of $b$?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Expanding, $a(x^2 + 4x + 4) + b(x + 2) = ax^2 + (4a + b)x + (4a + 2b)$. Matching $x^2$-terms gives $a = 3$. Matching $x$-terms gives $12 + b = 17$, so $b = 5$. Check the constant: $4(3) + 2(5) = 22$.",
    "source": "original"
   },
   {
@@ -440,19 +430,19 @@
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "Which of the following is equivalent to $4^{x} \\cdot 2^{x + 3}$?",
+   "prompt": "If $x - \\frac{1}{x} = 3$, what is the value of $x^2 + \\frac{1}{x^2}$?",
    "choices": {
-    "A": "$6^{2x + 3}$",
-    "B": "$2^{2x^2 + 6x}$",
-    "C": "$8^{2x + 3}$",
-    "D": "$8 \\cdot 2^{3x}$"
+    "A": "$9$",
+    "B": "$11$",
+    "C": "$7$",
+    "D": "$10$"
    },
-   "answer": "D",
-   "explanation": "Rewrite $4^x = (2^2)^x = 2^{2x}$. Then $2^{2x} \\cdot 2^{x + 3} = 2^{3x + 3} = 2^3 \\cdot 2^{3x} = 8 \\cdot 2^{3x}$. This holds for all $x$.",
+   "answer": "B",
+   "explanation": "Square both sides: $\\left(x - \\frac{1}{x}\\right)^2 = x^2 - 2 \\cdot x \\cdot \\frac{1}{x} + \\frac{1}{x^2} = x^2 - 2 + \\frac{1}{x^2}$. So $x^2 - 2 + \\frac{1}{x^2} = 9$, and $x^2 + \\frac{1}{x^2} = 11$.",
    "rationales": {
-    "A": "This adds the bases 4 and 2, which is not a valid exponent rule.",
-    "B": "This multiplies the exponents $2x$ and $x + 3$ instead of adding them, which is the rule for a power of a power, not a product.",
-    "C": "This multiplies the bases 4 and 2 and adds the exponents, which is not a valid exponent rule."
+    "A": "This squares each term separately and forgets the middle term $-2$ from the expansion.",
+    "C": "This subtracts the middle term instead of adding it back: $9 - 2 = 7$.",
+    "D": "This treats the middle term as $-1$ instead of $-2 \\cdot x \\cdot \\frac{1}{x} = -2$."
    },
    "source": "original"
   }

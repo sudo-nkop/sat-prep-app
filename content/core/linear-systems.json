@@ -171,19 +171,19 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 2,
-   "prompt": "At a farm stand, 2 bags of apples and 3 bags of pears cost $\\$23.50$, and 3 bags of apples and 2 bags of pears cost $\\$26.50$. What is the cost of 1 bag of apples and 1 bag of pears together?",
+   "prompt": "Which system of equations has no solution?",
    "choices": {
-    "A": "$\\$12.50$",
-    "B": "$\\$6.50$",
-    "C": "$\\$3.50$",
-    "D": "$\\$10.00$"
+    "A": "$x + 2y = 4$ and $4x + 2y = 4$",
+    "B": "$x + 2y = 4$ and $2x + 4y = 8$",
+    "C": "$x + 2y = 4$ and $2x - 4y = 8$",
+    "D": "$x + 2y = 4$ and $2x + 4y = 6$"
    },
    "answer": "D",
-   "explanation": "Add the two equations: $(2a + 3p) + (3a + 2p) = 23.50 + 26.50$, so $5a + 5p = 50$. Dividing by 5 gives $a + p = 10$. One bag of each costs $\\$10.00$. (Separately, $a = 6.50$ and $p = 3.50$, which also sum to 10.)",
+   "explanation": "Doubling $x + 2y = 4$ gives $2x + 4y = 8$. The equation $2x + 4y = 6$ has the same left side but a different constant, so the lines are parallel and distinct, and the system has no solution: no point can make $2x + 4y$ equal both 8 and 6.",
    "rationales": {
-    "A": "This averages the two totals, $\\$25$, and halves it, but each purchase contains 5 bags, not 2, so the division is wrong.",
-    "B": "This is the price of a bag of apples alone, not one bag of apples plus one bag of pears.",
-    "C": "This is the price of a bag of pears alone, not the combined price."
+    "A": "The slopes are $-\\frac{1}{2}$ and $-2$, which differ, so the lines cross at exactly one point, $(0, 2)$.",
+    "B": "The second equation is exactly twice the first, so the two describe the same line: infinitely many solutions.",
+    "C": "The slopes are $-\\frac{1}{2}$ and $\\frac{1}{2}$, which differ, so the lines cross at exactly one point, $(4, 0)$."
    },
    "source": "original"
   },
@@ -194,19 +194,19 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 2,
-   "prompt": "Which system of equations has no solution?",
+   "prompt": "In the system below, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?\n\n$4x + ay = 10$\n$bx + 6y = 15$",
    "choices": {
-    "A": "$x + 2y = 4$ and $2x + 4y = 8$",
-    "B": "$x + 2y = 4$ and $2x + 4y = 6$",
-    "C": "$x + 2y = 4$ and $4x + 2y = 4$",
-    "D": "$x + 2y = 4$ and $2x - 4y = 8$"
+    "A": "$12$",
+    "B": "$10$",
+    "C": "$\\frac{35}{3}$",
+    "D": "$8$"
    },
    "answer": "B",
-   "explanation": "Doubling $x + 2y = 4$ gives $2x + 4y = 8$. The equation $2x + 4y = 6$ has the same left side but a different constant, so the lines are parallel and distinct, and the system has no solution: no point can make $2x + 4y$ equal both 8 and 6.",
+   "explanation": "Infinitely many solutions means the second equation is a multiple of the first. The constants give the multiplier: $\\frac{15}{10} = \\frac{3}{2}$. So $b = \\frac{3}{2} \\cdot 4 = 6$ and $6 = \\frac{3}{2}a$, giving $a = 4$. Therefore $a + b = 4 + 6 = 10$.",
    "rationales": {
-    "A": "The second equation is exactly twice the first, so the two describe the same line: infinitely many solutions.",
-    "C": "The slopes are $-\\frac{1}{2}$ and $-2$, which differ, so the lines cross at exactly one point, $(0, 2)$.",
-    "D": "The slopes are $-\\frac{1}{2}$ and $\\frac{1}{2}$, which differ, so the lines cross at exactly one point, $(4, 0)$."
+    "A": "This sets $a = 6$ to match the 6 in the second equation, but proportional equations need $\\frac{3}{2}a = 6$, so $a = 4$.",
+    "C": "This inverts the multiplier, using $\\frac{2}{3}$ instead of $\\frac{3}{2}$, which gives $b = \\frac{8}{3}$ and $a = 9$; but $10 \\cdot \\frac{2}{3} \\ne 15$.",
+    "D": "This finds $a = 4$ correctly but copies $b = 4$ from the first equation instead of scaling it: $b = \\frac{3}{2} \\cdot 4 = 6$."
    },
    "source": "original"
   },
@@ -217,10 +217,20 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "If $(x, y)$ is the solution to the system below, what is the value of $x + y$?\n\n$\\frac{1}{2}x + \\frac{1}{3}y = 7$\n$\\frac{1}{4}x - \\frac{1}{6}y = -\\frac{1}{2}$",
-   "type": "free-response",
-   "answer": "18",
-   "explanation": "Multiply the first equation by 6: $3x + 2y = 42$. Multiply the second by 12: $3x - 2y = -6$. Adding gives $6x = 36$, so $x = 6$. Then $3(6) + 2y = 42$ gives $y = 12$. So $x + y = 18$. Check the second original equation: $1.5 - 2 = -0.5$.",
+   "prompt": "A boat travels 36 miles downstream in 2 hours and returns the same 36 miles upstream in 3 hours. Assuming the boat's speed in still water and the speed of the current are constant, what is the speed of the current, in miles per hour?",
+   "choices": {
+    "A": "$3$",
+    "B": "$12$",
+    "C": "$6$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Let $b$ be the boat's still-water speed and $c$ the current's speed. Downstream: $b + c = \\frac{36}{2} = 18$. Upstream: $b - c = \\frac{36}{3} = 12$. Subtracting gives $2c = 6$, so $c = 3$ miles per hour (and $b = 15$).",
+   "rationales": {
+    "B": "This is the upstream speed, $b - c$, not the current's speed.",
+    "C": "This is $2c$, the difference between the downstream and upstream speeds, without dividing by 2.",
+    "D": "This is the boat's speed in still water, not the speed of the current."
+   },
    "source": "original"
   },
   {
@@ -230,19 +240,19 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "In the system below, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?\n\n$4x + ay = 10$\n$bx + 6y = 15$",
+   "prompt": "In the system below, $a$ and $b$ are constants. The system has no solution. Which of the following could be the values of $a$ and $b$?\n\n$ax + 3y = 7$\n$4x + 6y = b$",
    "choices": {
-    "A": "$10$",
-    "B": "$\\frac{35}{3}$",
-    "C": "$8$",
-    "D": "$12$"
+    "A": "$a = 2$ and $b = 10$",
+    "B": "$a = 8$ and $b = 28$",
+    "C": "$a = 2$ and $b = 14$",
+    "D": "$a = 4$ and $b = 7$"
    },
    "answer": "A",
-   "explanation": "Infinitely many solutions means the second equation is a multiple of the first. The constants give the multiplier: $\\frac{15}{10} = \\frac{3}{2}$. So $b = \\frac{3}{2} \\cdot 4 = 6$ and $6 = \\frac{3}{2}a$, giving $a = 4$. Therefore $a + b = 4 + 6 = 10$.",
+   "explanation": "No solution means the lines are parallel but distinct. The $y$-coefficient doubles from 3 to 6, so the $x$-coefficient must also double: $4 = 2a$, so $a = 2$. The lines are distinct only if the constant does not double, so $b \\ne 14$. Of the choices, only $a = 2$ and $b = 10$ meets both conditions.",
    "rationales": {
-    "B": "This inverts the multiplier, using $\\frac{2}{3}$ instead of $\\frac{3}{2}$, which gives $b = \\frac{8}{3}$ and $a = 9$; but $10 \\cdot \\frac{2}{3} \\ne 15$.",
-    "C": "This finds $a = 4$ correctly but copies $b = 4$ from the first equation instead of scaling it: $b = \\frac{3}{2} \\cdot 4 = 6$.",
-    "D": "This sets $a = 6$ to match the 6 in the second equation, but proportional equations need $\\frac{3}{2}a = 6$, so $a = 4$."
+    "B": "With $a = 8$ the slopes are $-\\frac{8}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once.",
+    "C": "With $b = 14$ the second equation is exactly twice the first, so the lines coincide and there are infinitely many solutions.",
+    "D": "With $a = 4$ the slopes are $-\\frac{4}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once."
    },
    "source": "original"
   },
@@ -253,20 +263,10 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "The system below has exactly one solution $(x, y)$. What is the value of $x - y$?\n\n$5x + 3y = 31$\n$3x + 5y = 1$",
-   "choices": {
-    "A": "$15$",
-    "B": "$\\frac{15}{4}$",
-    "C": "$4$",
-    "D": "$-15$"
-   },
-   "answer": "A",
-   "explanation": "Subtract the second equation from the first: $(5x + 3y) - (3x + 5y) = 31 - 1$, so $2x - 2y = 30$ and $x - y = 15$. Solving fully confirms this: $x = 9.5$ and $y = -5.5$, and $9.5 - (-5.5) = 15$.",
-   "rationales": {
-    "B": "This divides 30 by 8, mixing the sum method's coefficient with the difference method's constant.",
-    "C": "This is $x + y$, found by adding the equations ($8x + 8y = 32$), not $x - y$.",
-    "D": "This subtracts in the wrong order on one side only, computing $1 - 31$ while keeping $2x - 2y$ on the left."
-   },
+   "prompt": "A total of $\\$12{,}000$ was invested in two accounts. One account pays 3% simple annual interest and the other pays 5%. After one year, the two accounts together earned $\\$470$ in interest. How many dollars were invested in the 5% account?",
+   "type": "free-response",
+   "answer": "5500",
+   "explanation": "Let $a$ be the amount at 3% and $b$ the amount at 5%: $a + b = 12{,}000$ and $0.03a + 0.05b = 470$. Substituting $a = 12{,}000 - b$: $360 - 0.03b + 0.05b = 470$, so $0.02b = 110$ and $b = 5{,}500$. Check: $0.03(6{,}500) + 0.05(5{,}500) = 195 + 275 = 470$.",
    "source": "original"
   },
   {
@@ -276,19 +276,19 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "A boat travels 36 miles downstream in 2 hours and returns the same 36 miles upstream in 3 hours. Assuming the boat's speed in still water and the speed of the current are constant, what is the speed of the current, in miles per hour?",
+   "prompt": "In the system below, $m$ and $b$ are constants. The system has no solution, and the graph of the first equation passes through the point $(2, 1)$. What is the value of $b$?\n\n$y = mx + b$\n$3x - 2y = 10$",
    "choices": {
-    "A": "$12$",
-    "B": "$3$",
-    "C": "$6$",
-    "D": "$15$"
+    "A": "$1$",
+    "B": "$-2$",
+    "C": "$4$",
+    "D": "$-5$"
    },
    "answer": "B",
-   "explanation": "Let $b$ be the boat's still-water speed and $c$ the current's speed. Downstream: $b + c = \\frac{36}{2} = 18$. Upstream: $b - c = \\frac{36}{3} = 12$. Subtracting gives $2c = 6$, so $c = 3$ miles per hour (and $b = 15$).",
+   "explanation": "The second equation is $y = \\frac{3}{2}x - 5$. No solution requires parallel, distinct lines, so $m = \\frac{3}{2}$. Since $(2, 1)$ is on the first line, $1 = \\frac{3}{2}(2) + b$, so $b = -2$. Because $-2 \\ne -5$, the lines are distinct, as required.",
    "rationales": {
-    "A": "This is the upstream speed, $b - c$, not the current's speed.",
-    "C": "This is $2c$, the difference between the downstream and upstream speeds, without dividing by 2.",
-    "D": "This is the boat's speed in still water, not the speed of the current."
+    "A": "This is the $y$-coordinate of the given point, not the $y$-intercept of the line.",
+    "C": "This uses slope $-\\frac{3}{2}$, a sign error when solving $3x - 2y = 10$ for $y$, which gives $1 = -3 + b$.",
+    "D": "With $b = -5$ the two equations describe the same line, which gives infinitely many solutions, and the line would not pass through $(2, 1)$."
    },
    "source": "original"
   },
@@ -299,10 +299,20 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "In the system below, $k$ is a constant. The system has no solution. What is the value of $k$?\n\n$kx - 4y = 9$\n$3x + 2y = 7$",
-   "type": "free-response",
-   "answer": "-6",
-   "explanation": "A system of two linear equations has no solution when the lines are parallel but distinct. Rewriting gives slopes $\\frac{k}{4}$ and $-\\frac{3}{2}$. Setting $\\frac{k}{4} = -\\frac{3}{2}$ gives $k = -6$. Then the first equation is $-6x - 4y = 9$, or $3x + 2y = -4.5$, which is parallel to $3x + 2y = 7$ and distinct from it, so there is no solution.",
+   "prompt": "In the system below, $k$ is a constant. For what value of $k$ does the system have infinitely many solutions?\n\n$2x + ky = 5$\n$kx + 8y = 10$",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$ or $-4$",
+    "C": "$-4$",
+    "D": "$4$"
+   },
+   "answer": "D",
+   "explanation": "Infinitely many solutions means the second equation is a multiple of the first. The constants show the multiplier is $\\frac{10}{5} = 2$. Then $k = 2 \\cdot 2 = 4$ and $8 = 2k$, so $k = 4$; both conditions agree. With $k = -4$, the first equation times $-2$ gives $-4x + 8y = -10$, whose constant does not match 10.",
+   "rationales": {
+    "A": "With $k = 2$ the equations are $2x + 2y = 5$ and $2x + 8y = 10$, which have different slopes and exactly one solution.",
+    "B": "This solves $k^2 = 16$ from the coefficients alone and does not check the constants, which rule out $-4$.",
+    "C": "With $k = -4$ the lines are parallel, but the constants do not scale by the same factor, so there is no solution."
+   },
    "source": "original"
   },
   {
@@ -312,20 +322,10 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "At a bakery, a muffin costs $\\$1.25$ more than a scone. Four muffins and three scones cost $\\$19.70$. What is the cost of one scone?",
-   "choices": {
-    "A": "$\\$2.64$",
-    "B": "$\\$2.81$",
-    "C": "$\\$3.35$",
-    "D": "$\\$2.10$"
-   },
-   "answer": "D",
-   "explanation": "Let $s$ be the price of a scone, so a muffin costs $s + 1.25$. Then $4(s + 1.25) + 3s = 19.70$, so $7s + 5 = 19.70$, $7s = 14.70$, and $s = 2.10$. A muffin costs $\\$3.35$; check: $4(3.35) + 3(2.10) = 13.40 + 6.30 = 19.70$.",
-   "rationales": {
-    "A": "This subtracts the $\\$1.25$ difference only once instead of four times, solving $7s = 18.45$ and rounding to $\\$2.64$.",
-    "B": "This divides the total by 7 without first subtracting the $\\$5$ extra that the four muffins add.",
-    "C": "This is the price of a muffin, not a scone."
-   },
+   "prompt": "If $(x, y)$ is the solution to the system below, what is the value of $x - y$?\n\n$\\frac{x}{2} + \\frac{y}{3} = 4$\n$\\frac{x}{3} + \\frac{y}{2} = 1$",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "Subtract the second equation from the first: $\\left(\\frac{1}{2} - \\frac{1}{3}\\right)x + \\left(\\frac{1}{3} - \\frac{1}{2}\\right)y = 4 - 1$, so $\\frac{x}{6} - \\frac{y}{6} = 3$. Multiplying by 6 gives $x - y = 18$. (Solving fully gives $x = 12$ and $y = -6$, which also differ by 18.)",
    "source": "original"
   }
  ]

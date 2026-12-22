@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybreak UI draft B: Exam Calm</title>
+<style>
+/* tokens:start */
+:root, [data-theme="light"] {
+  /* required app names */
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --card-hover: #f1f3f6;
+  --border: rgba(16, 22, 32, 0.12);
+  --border-strong: rgba(16, 22, 32, 0.30);
+  --text: #2b3038;
+  --text-strong: #101318;
+  --muted: #59606b;
+  --accent: #0b6363;            /* ink teal: the only colour that is not a status */
+  --accent-dark: #074a4a;
+  --good: #1d6e40;
+  --bad: #b3261e;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;         /* timer and tags only */
+  --shadow: none;               /* depth is borders only */
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  /* new */
+  --on-accent: #ffffff;
+  --accent-soft: #e3f0ef;       /* selected answer fill, meter track */
+  --good-soft: #e6f2ea;
+  --bad-soft: #fbe9e7;
+  --mark: #8a5a00;              /* marked-for-review flag: text-safe amber */
+  --mark-soft: #fbf1dc;
+  --rule: rgba(16, 22, 32, 0.12);
+  --focus: 0 0 0 2px #ffffff, 0 0 0 4px #0b6363;
+  --data: #008c80;              /* chart marks, checked with the dataviz validator */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #15171a;
+  --card: #1d2024;
+  --card-hover: #24282d;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --text: #d3d7dd;
+  --text-strong: #f3f4f6;
+  --muted: #9ba2ac;
+  --accent: #62c6bf;
+  --accent-dark: #9adcd6;
+  --good: #6fd093;
+  --bad: #ff8d84;
+  --on-accent: #0b1a1a;
+  --accent-soft: rgba(98, 198, 191, 0.14);
+  --good-soft: rgba(111, 208, 147, 0.13);
+  --bad-soft: rgba(255, 141, 132, 0.13);
+  --mark: #f0c060;
+  --mark-soft: rgba(240, 192, 96, 0.14);
+  --rule: rgba(255, 255, 255, 0.11);
+  --focus: 0 0 0 2px #15171a, 0 0 0 4px #62c6bf;
+  --data: #22a99e;
+  color-scheme: dark;
+}
+/* tokens:end */
+
+/* ---------- presentation sheet (not part of the app) ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e6e8ec; font-family: var(--sans); color: #101318; -webkit-font-smoothing: antialiased; }
+.sheet-head { display: flex; align-items: flex-end; gap: 32px; padding: 52px 60px 20px; }
+.sheet-head h1 { font: 650 44px/1.05 var(--sans); margin: 0; letter-spacing: -0.025em; }
+.sheet-head p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 64ch; color: #3b414b; }
+.mark-lockup { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 650 19px var(--sans); letter-spacing: -0.01em; }
+.toggle { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #101318; background: transparent; font: 600 15px var(--sans); color: #101318; cursor: pointer; }
+.row { display: flex; gap: 40px; padding: 16px 60px 40px; align-items: flex-start; }
+.cap { font: 500 15px/1.3 var(--sans); color: #3b414b; margin: 0 0 14px 4px; }
+.bottom { display: flex; gap: 48px; padding: 8px 60px 72px; align-items: flex-start; }
+.side { display: flex; gap: 22px; }
+.side .phone-wrap { zoom: 0.62; }
+.side .cap { font-size: 24px; }
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); color: var(--text); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 11px #1b1e23, 0 30px 60px -24px rgba(16, 20, 30, 0.45); font-family: var(--sans); display: flex; flex-direction: column; }
+.status { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 32px 0 38px; font: 600 15px var(--sans); color: var(--text-strong); background: var(--card); }
+.status .batt { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; opacity: .8; }
+.status .batt::after { content: ""; position: absolute; inset: 1.5px 7px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+.homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text-strong); opacity: .3; z-index: 3; }
+
+/* ---------- app components ---------- */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+button:focus-visible { outline: none; box-shadow: var(--focus); }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.s { width: 16px; height: 16px; }
+h2, h3 { margin: 0; color: var(--text-strong); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.scr { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.scr > * { flex: none; }
+.pad { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid transparent; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+  transition: background-color 120ms var(--ease-out), transform 100ms var(--ease-out); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.line { background: var(--card); border-color: var(--border-strong); color: var(--text-strong); }
+.btn.block { width: 100%; }
+.icon-btn { width: 44px; height: 44px; border-radius: var(--radius-sm); border: 0; background: transparent; color: var(--text-strong); display: grid; place-items: center; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.label { font-size: 13px; color: var(--muted); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* app bar + tab bar */
+.appbar { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+.appbar .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 17px; color: var(--text-strong); letter-spacing: -0.01em; }
+.appbar .sp { flex: 1; }
+.tabs { margin-top: auto; height: 84px; padding: 0 8px 30px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--border); }
+.tab { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); min-height: 54px; }
+.tab[aria-current="page"] { color: var(--accent); }
+
+/* home */
+.count { padding: 14px 16px 0; }
+.count .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.count h2 { font-size: 21px; font-weight: 650; letter-spacing: -0.02em; }
+.count .when { font-size: 13.5px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(56, 1fr); gap: 1px; margin: 12px 0 6px; height: 8px; }
+.days i { background: var(--accent-soft); }
+.days i.d { background: var(--accent); }
+.days i.t { background: var(--text-strong); }
+.count .cap2 { margin-bottom: -2px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; }
+.today { display: flex; align-items: center; gap: 12px; padding: 9px 16px; margin-top: 12px; border-top: 1px solid var(--rule); }
+.today div { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.today b { display: block; font-size: 16px; color: var(--text-strong); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+.kpi { padding: 8px 16px 9px; }
+.kpi + .kpi { border-left: 1px solid var(--rule); }
+.kpi b { display: block; font-size: 20px; font-weight: 650; color: var(--text-strong); letter-spacing: -0.01em; }
+.kpi .delta { font-size: 12.5px; color: var(--good); font-weight: 600; }
+.weak { padding: 12px 16px; }
+.weak p.h { font-size: 17px; font-weight: 600; color: var(--text-strong); line-height: 1.35; }
+.meterrow { display: flex; align-items: center; gap: 10px; margin: 8px 0 10px; font-size: 13px; color: var(--muted); }
+.meter { flex: 1; height: 6px; background: var(--accent-soft); position: relative; border-radius: 1px; }
+.meter i { position: absolute; inset: 0 40% 0 0; background: var(--data); border-radius: 1px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list button { width: 100%; min-height: 46px; border: 0; background: transparent; display: flex; align-items: center; gap: 14px; padding: 4px 12px 4px 16px; text-align: left; border-top: 1px solid var(--rule); }
+.list li:first-child button { border-top: 0; }
+.list .t { flex: 1; font-size: 15.5px; font-weight: 600; color: var(--text-strong); line-height: 1.3; }
+.list .t small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.list svg:first-child { color: var(--accent); }
+.list .chev { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .list button:hover, .choice:hover { background: var(--card-hover); } }
+
+/* question */
+.tbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 4px 8px 4px 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; }
+.tbar .sec { font-size: 13px; color: var(--muted); line-height: 1.25; }
+.tbar .sec b { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-strong); }
+.tbar .clock { text-align: center; }
+.tbar .clock b { display: block; font-size: 18px; font-weight: 650; color: var(--text-strong); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.tbar .clock button { border: 0; background: none; font-size: 12.5px; color: var(--accent); font-weight: 600; min-height: 24px; padding: 0 8px; }
+.tbar .r { justify-self: end; }
+.qhead { display: flex; align-items: center; gap: 10px; padding: 10px 16px 0; }
+.qnum { min-width: 32px; height: 32px; display: grid; place-items: center; background: var(--text-strong); color: var(--bg); font-weight: 650; font-size: 15px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.markbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--text-strong); font-size: 14.5px; font-weight: 500; border-radius: var(--radius-sm); }
+.markbtn svg { color: var(--muted); }
+.markbtn[aria-pressed="true"] { background: var(--mark-soft); color: var(--mark); }
+.markbtn[aria-pressed="true"] svg { color: var(--mark); fill: currentColor; }
+.qhead .rule { flex: 1; height: 1px; background: var(--border); }
+.passage { padding: 12px 16px 14px; font-size: 16.5px; line-height: 1.62; color: var(--text-strong); border-bottom: 1px solid var(--rule); }
+.blank { display: inline-block; width: 56px; border-bottom: 1.5px solid var(--text-strong); transform: translateY(-4px); }
+.stem { padding: 14px 16px 10px; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text-strong); }
+.choices { padding: 0 16px; display: grid; gap: 8px; }
+.choice { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 6px 12px; text-align: left; background: var(--card); border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 16px; color: var(--text-strong);
+  transition: border-color 100ms var(--ease-out), background-color 100ms var(--ease-out); }
+.choice .l { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--text-strong); display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.choice[aria-pressed="true"] { border: 2px solid var(--accent); padding: 5px 11px; background: var(--accent-soft); }
+.choice[aria-pressed="true"] .l { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.nav { margin-top: auto; background: var(--card); border-top: 1px solid var(--border); padding: 8px 16px 34px; }
+.strip { display: flex; gap: 4px; overflow: hidden; margin: 0 -16px 8px; padding: 0 16px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.qb { flex: none; width: 44px; height: 40px; border: 1px dashed var(--border-strong); border-radius: 4px; background: transparent; font-size: 14px; font-weight: 600; color: var(--text-strong); position: relative; font-variant-numeric: tabular-nums; }
+.qb.a { border-style: solid; background: var(--card-hover); }
+.qb.c { border: 2px solid var(--accent); }
+.qb.m::after { content: ""; position: absolute; top: -1px; right: 4px; width: 8px; height: 11px; background: var(--mark); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.navrow { display: flex; gap: 8px; align-items: center; }
+.navrow .mid { flex: 1; border: 0; background: transparent; min-height: 44px; font-size: 14.5px; font-weight: 600; color: var(--text-strong); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
+/* explanation */
+.choice.ok { border: 2px solid var(--good); padding: 5px 11px; background: var(--good-soft); }
+.choice.ok .l { background: var(--good); border-color: var(--good); color: var(--card); }
+.choice.no { border: 2px solid var(--bad); padding: 5px 11px; background: var(--bad-soft); }
+.choice.no .l { background: var(--bad); border-color: var(--bad); color: var(--card); }
+.choice .st { margin-left: auto; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.choice.ok .st { color: var(--good); } .choice.no .st { color: var(--bad); }
+.result { margin: 12px 16px 0; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--bad); border-radius: var(--radius); background: var(--bad-soft); color: var(--text-strong); font-size: 15px; line-height: 1.4; }
+.result svg { color: var(--bad); margin-top: 1px; }
+.expl { margin: 12px 16px 0; }
+.expl h3 { font-size: 15px; font-weight: 650; margin-bottom: 4px; }
+.expl p { font-size: 15px; line-height: 1.55; }
+.why { margin: 0; display: grid; grid-template-columns: 26px 1fr; gap: 8px 8px; font-size: 14.5px; line-height: 1.45; }
+.why dt { font-weight: 650; color: var(--text-strong); }
+.why dd { margin: 0; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px; background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 8px; }
+
+/* results */
+.rh { padding: 16px 16px 0; }
+.rh h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.rh p { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.est { padding: 14px 16px 14px; }
+.est .big { font-size: 48px; font-weight: 650; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1.05; margin: 4px 0 6px; }
+.est .note { font-size: 13.5px; color: var(--text); line-height: 1.4; }
+.axis { position: relative; height: 44px; margin-top: 14px; }
+.axis .line { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--border-strong); }
+.axis .tick { position: absolute; top: 6px; width: 1px; height: 9px; background: var(--border-strong); }
+.axis .tl { position: absolute; top: 22px; font-size: 12px; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.axis .band { position: absolute; top: 4px; height: 13px; background: var(--data); border-radius: 2px; }
+.axis .prev { position: absolute; top: 2px; width: 2px; height: 17px; background: var(--text-strong); }
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.t th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--muted); padding: 8px 16px; border-bottom: 1px solid var(--rule); }
+table.t td { padding: 10px 12px 10px 16px; white-space: nowrap; border-bottom: 1px solid var(--rule); color: var(--text-strong); font-variant-numeric: tabular-nums; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td:first-child { white-space: normal; }
+table.t td small { display: block; color: var(--muted); font-size: 12.5px; }
+.wrow { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 10px 12px 10px 16px; border-top: 1px solid var(--rule); }
+.wrow .n { font-size: 15px; font-weight: 600; color: var(--text-strong); }
+.wrow .meterrow { margin: 6px 0 0; grid-column: 1; }
+.wrow .btn { grid-row: 1 / span 2; grid-column: 2; }
+.sechead { font-size: 13px; font-weight: 600; color: var(--muted); padding: 14px 16px 6px; }
+
+/* pricing */
+.ph { padding: 18px 16px 4px; }
+.ph h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+.ph p { font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.cmp th, table.cmp td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: center; color: var(--text-strong); }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; padding-left: 16px; }
+table.cmp thead th { vertical-align: bottom; padding-top: 12px; }
+table.cmp thead .pl { font-size: 13px; font-weight: 600; }
+table.cmp thead .pr { display: block; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; }
+table.cmp thead .pp { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+table.cmp .passcol { background: var(--accent-soft); }
+table.cmp td span.no { color: var(--muted); font-size: 13px; white-space: nowrap; }
+table.cmp td svg { color: var(--accent); vertical-align: middle; }
+table.cmp tr:last-child td { border-bottom: 0; }
+.fine { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+/* empty state (worst case) */
+.empty { padding: 14px 16px; }
+.empty p.h { font-size: 16px; font-weight: 600; color: var(--text-strong); }
+.empty p.b { font-size: 14px; color: var(--muted); line-height: 1.45; margin: 4px 0 12px; }
+
+/* desktop */
+.desk { width: 1280px; height: 800px; border-radius: 10px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(16,20,30,.18), 0 30px 60px -28px rgba(16,20,30,.45); display: flex; flex-direction: column; font-family: var(--sans); }
+.d-top { height: 64px; flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border); }
+.d-top .sec { font-size: 14px; color: var(--muted); }
+.d-top .sec b { color: var(--text-strong); font-weight: 600; font-size: 15px; display: block; }
+.d-top .clock { text-align: center; }
+.d-top .clock b { font-size: 20px; font-weight: 650; color: var(--text-strong); font-variant-numeric: tabular-nums; display: block; }
+.d-top .clock button { border: 0; background: none; font-size: 13px; color: var(--accent); font-weight: 600; min-height: 22px; }
+.d-top .tools { justify-self: end; display: flex; gap: 4px; }
+.d-top .tools .btn { border: 0; background: transparent; color: var(--text-strong); flex-direction: column; gap: 2px; font-size: 12.5px; font-weight: 500; min-height: 52px; padding: 0 12px; }
+.d-body { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 40px 24px; }
+.d-col { width: 720px; }
+.d-col .qhead { padding: 0 0 18px; }
+.d-col .stem { padding: 0 0 20px; font-size: 20px; }
+.d-col .choices { padding: 0; gap: 12px; }
+.d-col .choice { min-height: 60px; font-size: 19px; padding: 6px 16px; }
+.d-col .choice[aria-pressed="true"] { padding: 5px 15px; }
+.m { font-family: "Cambria Math", Cambria, Caladea, Georgia, serif; font-size: 20px; }
+.m i { font-style: italic; }
+.d-foot { height: 68px; flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 24px; background: var(--card); border-top: 1px solid var(--border); }
+.d-foot .who { font-size: 14px; color: var(--muted); }
+.d-foot .mid { border: 1px solid var(--border-strong); background: var(--card); border-radius: var(--radius-sm); min-height: 44px; padding: 0 16px; font-size: 15px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; color: var(--text-strong); }
+.d-foot .r { justify-self: end; display: flex; gap: 8px; }
+
+/* motion: almost none. Answers and navigation repeat 98 times a test, so they change instantly. */
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4M9.5 2.5h5"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8.5 8.5a4.5 4.5 0 1 0 0 7c2-1.5 5-5.5 7-7a4.5 4.5 0 1 1 0 7c-2-1.5-5-5.5-7-7z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/></symbol>
+  <!-- Daybreak mark, Exam Calm: a filled answer bubble resting on the horizon -->
+  <symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="14" r="4.5" fill="#0b6363"/><path d="M4 26.5h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="sheet" id="sheet" data-theme="light">
+<header class="sheet-head">
+  <div>
+    <div class="mark-lockup"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Daybreak</div>
+    <h1>B. Exam Calm</h1>
+    <p>Close to the feel of the real digital test, so test day holds no surprises: one sans face, hairline borders, small corners and one ink-teal colour. Answers change instantly, the timer can be hidden, and every number lines up in columns.</p>
+  </div>
+  <button class="toggle" id="toggle" type="button">Show dark mode</button>
+</header>
+
+<div class="row" id="phones">
+  <!-- 1 HOME -->
+  <div class="phone-wrap" data-key="home">
+    <p class="cap">1. Home</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="appbar"><span class="brand"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>Daybreak</span><span class="sp"></span><button class="icon-btn" aria-label="Settings"><svg class="i"><use href="#i-more"/></svg></button></div>
+        <div class="pad">
+          <section class="panel" aria-label="Countdown">
+            <div class="count">
+              <div class="top"><h2>23 days to your SAT</h2><span class="when">Sat, Mar 14</span></div>
+              <div class="days" role="img" aria-label="Day 33 of 56 in your plan">
+                <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="cap2"><span>Plan day 33 of 56</span><span>Test day</span></div>
+            </div>
+            <div class="today"><div><b>Today's set</b>24 questions, about 30 min</div><button class="btn line">Start set</button></div>
+            <div class="kpis">
+              <div class="kpi"><span class="label">Streak</span><b>6 days</b></div>
+              <div class="kpi"><span class="label">Correct this week</span><b>72%</b><span class="delta">+5 pts on last week</span></div>
+            </div>
+          </section>
+          <section class="panel weak">
+            <p class="h">You miss 60% of Transitions questions.</p>
+            <div class="meterrow"><span class="meter" role="img" aria-label="60% missed"><i></i></span><span class="tnum">15 of last 25 wrong</span></div>
+            <button class="btn primary block">Practice these 10</button>
+          </section>
+          <ul class="panel list">
+            <li><button><svg class="i"><use href="#i-pencil"/></svg><span class="t">Practice<small>Untimed, one skill at a time</small></span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+            <li><button><svg class="i"><use href="#i-timer"/></svg><span class="t">Full Practice Test<small>98 questions, 2 h 14 min, adaptive</small></span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+            <li><button><svg class="i"><use href="#i-loop"/></svg><span class="t">Endless</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+            <li><button><svg class="i"><use href="#i-sheet"/></svg><span class="t">Cheatsheets</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+            <li><button><svg class="i"><use href="#i-hist"/></svg><span class="t">History</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+          </ul>
+        </div>
+        <nav class="tabs" aria-label="Main">
+          <button class="tab" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</button>
+          <button class="tab"><svg class="i"><use href="#i-cal"/></svg>Plan</button>
+          <button class="tab"><svg class="i"><use href="#i-target"/></svg>Weak spots</button>
+          <button class="tab"><svg class="i"><use href="#i-user"/></svg>Account</button>
+        </nav>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 2 QUESTION -->
+  <div class="phone-wrap" data-key="question">
+    <p class="cap">2. Question, Reading and Writing</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="tbar">
+          <div class="sec"><b>Reading and Writing</b>Module 1</div>
+          <div class="clock"><b>24:18</b><button>Hide</button></div>
+          <div class="r"><button class="icon-btn" aria-label="More: directions, report a problem"><svg class="i"><use href="#i-more"/></svg></button></div>
+        </div>
+        <div class="qhead"><span class="qnum">7</span><button class="markbtn" aria-pressed="false"><svg class="i s"><use href="#i-flag"/></svg>Mark for Review</button><span class="rule"></span></div>
+        <p class="passage">The Japanese art of kintsugi repairs broken pottery with lacquer mixed with powdered gold. Rather than hiding the cracks, the repair highlights them as shining seams. <span class="blank" aria-label="blank"></span> a mended bowl is often considered more beautiful, and more valuable, than it was before it broke.</p>
+        <p class="stem">Which choice completes the text with the most logical transition?</p>
+        <div class="choices">
+          <button class="choice" aria-pressed="false"><span class="l">A</span>By comparison,</button>
+          <button class="choice" aria-pressed="true"><span class="l">B</span>Consequently,</button>
+          <button class="choice" aria-pressed="false"><span class="l">C</span>Alternatively,</button>
+          <button class="choice" aria-pressed="false"><span class="l">D</span>Nonetheless,</button>
+        </div>
+        <div class="nav">
+          <div class="strip" aria-label="Questions">
+            <button class="qb a">1</button><button class="qb a">2</button><button class="qb a">3</button><button class="qb a m" aria-label="4, marked for review">4</button><button class="qb a">5</button><button class="qb a">6</button><button class="qb c" aria-current="true">7</button><button class="qb">8</button><button class="qb">9</button>
+          </div>
+          <div class="navrow">
+            <button class="btn line">Back</button>
+            <button class="mid">Question 7 of 27<svg class="i s"><use href="#i-up"/></svg></button>
+            <button class="btn primary">Next</button>
+          </div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 3 EXPLANATION -->
+  <div class="phone-wrap" data-key="explain">
+    <p class="cap">3. Answer explanation</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="tbar">
+          <div class="sec"><b>Practice: Transitions</b>Question 4 of 10</div>
+          <div></div>
+          <div class="r"><button class="icon-btn" aria-label="Close practice"><svg class="i"><use href="#i-x"/></svg></button></div>
+        </div>
+        <div class="result" role="status"><svg class="i"><use href="#i-xc"/></svg><span><b>Incorrect.</b> You chose D. The answer is B.</span></div>
+        <div class="choices" style="margin-top:12px;gap:6px">
+          <div class="choice"><span class="l">A</span>By comparison,</div>
+          <div class="choice ok"><span class="l">B</span>Consequently,<span class="st"><svg class="i s"><use href="#i-check"/></svg>Answer</span></div>
+          <div class="choice"><span class="l">C</span>Alternatively,</div>
+          <div class="choice no"><span class="l">D</span>Nonetheless,<span class="st">Your choice</span></div>
+        </div>
+        <div class="expl">
+          <h3>Explanation</h3>
+          <p>The text explains that kintsugi turns cracks into shining gold seams. The last sentence gives the outcome: the mended bowl is valued more highly. “Consequently” signals that this outcome results from the repair method.</p>
+        </div>
+        <div class="expl">
+          <h3>Why the other choices are wrong</h3>
+          <dl class="why">
+            <dt>A</dt><dd>“By comparison” sets up a contrast between two things, but the sentence keeps describing the same bowl.</dd>
+            <dt>C</dt><dd>“Alternatively” introduces another option, but the sentence describes a result.</dd>
+            <dt>D</dt><dd>“Nonetheless” suggests the bowl's value is surprising, but it follows directly from the repair.</dd>
+          </dl>
+        </div>
+        <div class="dock"><button class="btn line">Report a problem</button><button class="btn primary" style="flex:1">Next question</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 4 RESULTS -->
+  <div class="phone-wrap" data-key="results">
+    <p class="cap">4. Full-test results</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="appbar"><button class="icon-btn" aria-label="Back to Home" style="margin-left:-8px"><svg class="i"><use href="#i-left"/></svg></button><span class="brand" style="font-size:16px">Practice test 3</span><span class="sp"></span><span class="label" style="padding-right:8px">Feb 19, 2 h 09 min</span></div>
+        <div class="est">
+          <span class="label">Estimated total score</span>
+          <div class="big tnum">1180-1260</div>
+          <p class="note">An estimate from this practice test. It is not an official SAT score.</p>
+          <div class="axis" role="img" aria-label="Range 1180 to 1260 on the 400 to 1600 scale. Previous test 1110.">
+            <div class="line"></div>
+            <div class="tick" style="left:0"></div><div class="tick" style="left:33.3%"></div><div class="tick" style="left:66.6%"></div><div class="tick" style="left:calc(100% - 1px)"></div>
+            <div class="band" style="left:65%;width:6.7%"></div>
+            <div class="prev" style="left:59.2%"></div>
+            <span class="tl" style="left:0;transform:none">400</span><span class="tl" style="left:33.3%">800</span><span class="tl" style="left:59.2%">Last: 1110</span><span class="tl" style="left:100%;transform:translateX(-100%)">1600</span>
+          </div>
+        </div>
+        <table class="t" style="border-top:1px solid var(--rule);background:var(--card)">
+          <thead><tr><th>Section</th><th>Range</th><th>Module 2</th></tr></thead>
+          <tbody>
+            <tr><td>Reading and Writing</td><td>600-640</td><td>Harder<small>71% on Module 1</small></td></tr>
+            <tr><td>Math</td><td>580-620</td><td>Easier<small>54% on Module 1</small></td></tr>
+          </tbody>
+        </table>
+        <p class="sechead">Most missed skills</p>
+        <div style="background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+          <div class="wrow" style="border-top:0"><span class="n">Transitions</span><div class="meterrow"><span class="meter"><i style="inset:0 33% 0 0"></i></span><span class="tnum">4 of 6</span></div><button class="btn line">Drill 10</button></div>
+          <div class="wrow"><span class="n">Nonlinear functions</span><div class="meterrow"><span class="meter"><i style="inset:0 40% 0 0"></i></span><span class="tnum">3 of 5</span></div><button class="btn line">Drill 10</button></div>
+          <div class="wrow"><span class="n">Boundaries</span><div class="meterrow"><span class="meter"><i style="inset:0 57% 0 0"></i></span><span class="tnum">3 of 7</span></div><button class="btn line">Drill 10</button></div>
+        </div>
+        <div class="dock"><button class="btn primary block">Review 19 mistakes</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- 5 PRICING -->
+  <div class="phone-wrap" data-key="pricing">
+    <p class="cap">5. What you get</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="batt"></span></div>
+      <div class="scr">
+        <div class="appbar"><button class="icon-btn" aria-label="Back" style="margin-left:-8px"><svg class="i"><use href="#i-left"/></svg></button><span class="brand" style="font-size:16px">What you get</span></div>
+        <div class="ph"><h2>Free covers daily practice. The pass adds full tests and a plan.</h2><p>The pass is one payment and ends the day after your test.</p></div>
+        <table class="cmp" style="margin-top:10px;background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+          <thead><tr><th></th><th><span class="pl">Free</span><span class="pr">$0</span><span class="pp">&nbsp;</span></th><th class="passcol"><span class="pl">Test-Date Pass</span><span class="pr">$19</span><span class="pp">example price</span></th></tr></thead>
+          <tbody>
+            <tr><td>Practice and Endless</td><td><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Wrong-answer explanations</td><td><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Cheatsheets and history</td><td><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Weak-skill drills</td><td><span class="no">3 a week</span></td><td class="passcol">Unlimited</td></tr>
+            <tr><td>Adaptive full tests</td><td><span class="no">No</span></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Estimated score range</td><td><span class="no">No</span></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Countdown study plan</td><td><span class="no">No</span></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Sync across devices</td><td><span class="no">No</span></td><td class="passcol"><svg class="i s" aria-label="Yes"><use href="#i-check"/></svg></td></tr>
+          </tbody>
+        </table>
+        <p class="fine" style="padding:12px 16px">No subscription and no renewal. If you book a later test date, buy a new pass then. Already paid? Restore it in Account.</p>
+        <div class="dock"><button class="btn primary block">Get the Test-Date Pass</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <p class="cap">6. Question on a laptop, Math</p>
+    <div class="desk">
+      <div class="d-top">
+        <div class="sec"><b>Math</b>Module 2</div>
+        <div class="clock"><b>18:42</b><button>Hide</button></div>
+        <div class="tools">
+          <button class="btn"><svg class="i"><use href="#i-calc"/></svg>Calculator</button>
+          <button class="btn"><svg class="i"><use href="#i-book"/></svg>Formulas</button>
+          <button class="btn"><svg class="i"><use href="#i-more"/></svg>More</button>
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-col">
+          <div class="qhead"><span class="qnum">12</span><button class="markbtn" aria-pressed="true"><svg class="i s"><use href="#i-flag"/></svg>Marked for Review</button><span class="rule"></span></div>
+          <p class="stem">Which system of equations has no solution?</p>
+          <div class="choices">
+            <button class="choice" aria-pressed="false"><span class="l">A</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 8</span></button>
+            <button class="choice" aria-pressed="true"><span class="l">B</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> + 4<i>y</i> = 6</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">C</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 4<i>x</i> + 2<i>y</i> = 4</span></button>
+            <button class="choice" aria-pressed="false"><span class="l">D</span><span class="m"><i>x</i> + 2<i>y</i> = 4 and 2<i>x</i> − 4<i>y</i> = 8</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="d-foot">
+        <span class="who">Maya Reyes</span>
+        <button class="mid">Question 12 of 22<svg class="i s"><use href="#i-up"/></svg></button>
+        <div class="r"><button class="btn line">Back</button><button class="btn primary">Next</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <div class="phone-wrap" data-key="worst">
+      <p class="cap">Worst case: a new student with no data</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="batt"></span></div>
+        <div class="scr">
+          <div class="appbar"><span class="brand"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>Daybreak</span><span class="sp"></span><button class="icon-btn" aria-label="Settings"><svg class="i"><use href="#i-more"/></svg></button></div>
+          <div class="pad">
+            <section class="panel empty">
+              <p class="h">When is your SAT?</p>
+              <p class="b">Add your test date and we'll split the work into a daily set. Until then, your plan assumes a test in 8 weeks.</p>
+              <button class="btn primary block">Add test date</button>
+            </section>
+            <section class="panel empty">
+              <p class="h">No weak skills yet</p>
+              <p class="b">After 5 answers in a skill, you'll see how often you miss it here. A 10-question warm-up covers four skills.</p>
+              <button class="btn line block">Start the warm-up</button>
+            </section>
+            <ul class="panel list">
+              <li><button><svg class="i"><use href="#i-pencil"/></svg><span class="t">Practice</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+              <li><button><svg class="i"><use href="#i-timer"/></svg><span class="t">Full Practice Test</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+              <li><button><svg class="i"><use href="#i-sheet"/></svg><span class="t">Cheatsheets</span><svg class="i s chev"><use href="#i-chev"/></svg></button></li>
+            </ul>
+          </div>
+          <nav class="tabs" aria-label="Main">
+            <button class="tab" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</button>
+            <button class="tab"><svg class="i"><use href="#i-cal"/></svg>Plan</button>
+            <button class="tab"><svg class="i"><use href="#i-target"/></svg>Weak spots</button>
+            <button class="tab"><svg class="i"><use href="#i-user"/></svg>Account</button>
+          </nav>
+        </div>
+        <div class="homebar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const side = document.getElementById('side');
+  const other = t => (t === 'light' ? 'dark' : 'light');
+  const copies = ['question', 'home'].map(k => {
+    const c = document.querySelector(`#phones [data-key="${k}"]`).cloneNode(true);
+    c.dataset.copy = '1';
+    side.prepend(c);
+    return c;
+  });
+  function apply(t) {
+    sheet.dataset.theme = t;
+    copies.forEach(c => {
+      c.dataset.theme = other(t);
+      const n = c.dataset.key === 'home' ? 'Home' : 'Question';
+      c.querySelector('.cap').textContent = `${n} in ${other(t)} mode`;
+    });
+    document.getElementById('toggle').textContent = `Show ${other(t)} mode`;
+  }
+  document.getElementById('toggle').addEventListener('click', () => apply(other(sheet.dataset.theme)));
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('button.choice');
+    if (ch) ch.parentElement.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b === ch)));
+    const mk = e.target.closest('.markbtn');
+    if (mk) mk.setAttribute('aria-pressed', String(mk.getAttribute('aria-pressed') !== 'true'));
+  });
+  apply(new URLSearchParams(location.search).get('theme') || 'light');
+</script>
+</body>
+</html>

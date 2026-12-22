@@ -240,20 +240,10 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "The graph of $y = x^2 - 6x + 5$ in the $xy$-plane is a parabola. What is the $x$-coordinate of its vertex?",
-   "choices": {
-    "A": "$6$",
-    "B": "$5$",
-    "C": "$3$",
-    "D": "$-3$"
-   },
-   "answer": "C",
-   "explanation": "For $y = ax^2 + bx + c$, the vertex has $x$-coordinate $-\\frac{b}{2a} = -\\frac{-6}{2(1)} = 3$. Alternatively, the zeros are 1 and 5, and the vertex lies halfway between them at $x = 3$.",
-   "rationales": {
-    "A": "This forgets to divide by $2a$, using $-b$ alone.",
-    "B": "This is one of the zeros of the function, where $y = 0$, not the vertex.",
-    "D": "This omits the negative sign in $-\\frac{b}{2a}$."
-   },
+   "prompt": "The function $f$ is defined by $f(x) = 2^x + k$, where $k$ is a constant. If $f(3) = 13$, what is the value of $f(5)$?",
+   "type": "free-response",
+   "answer": "37",
+   "explanation": "Use $f(3) = 13$ to find $k$: $2^3 + k = 13$, so $8 + k = 13$ and $k = 5$. Then $f(5) = 2^5 + 5 = 32 + 5 = 37$.",
    "source": "original"
   },
   {
@@ -263,10 +253,20 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "The function $f$ is defined by $f(x) = 2^x + k$, where $k$ is a constant. If $f(3) = 13$, what is the value of $f(5)$?",
-   "type": "free-response",
-   "answer": "37",
-   "explanation": "Use $f(3) = 13$ to find $k$: $2^3 + k = 13$, so $8 + k = 13$ and $k = 5$. Then $f(5) = 2^5 + 5 = 32 + 5 = 37$.",
+   "prompt": "A ball is thrown upward, and its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t + 4$. What is the maximum height of the ball?",
+   "choices": {
+    "A": "4 feet",
+    "B": "52 feet",
+    "C": "40 feet",
+    "D": "1.5 seconds"
+   },
+   "answer": "C",
+   "explanation": "The maximum occurs at $t = -\\frac{48}{2(-16)} = 1.5$ seconds. The height then is $h(1.5) = -16(2.25) + 48(1.5) + 4 = -36 + 72 + 4 = 40$ feet.",
+   "rationales": {
+    "A": "This is the starting height at $t = 0$, not the maximum.",
+    "B": "This adds $48 + 4$, ignoring the $-16t^2$ term when evaluating at the vertex.",
+    "D": "This is the time at which the maximum occurs, not the maximum height."
+   },
    "source": "original"
   },
   {
@@ -276,19 +276,19 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "A ball is thrown upward, and its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t + 4$. What is the maximum height of the ball?",
+   "prompt": "The function $f(x) = 500(1.04)^x$ models an account balance, in dollars, $x$ years after it was opened. Which statement is true?",
    "choices": {
-    "A": "52 feet",
-    "B": "40 feet",
-    "C": "1.5 seconds",
-    "D": "4 feet"
+    "A": "The balance increases by 104% each year.",
+    "B": "The balance increases by 4% each year.",
+    "C": "The balance increases by $\\$4$ each year.",
+    "D": "The balance increases by $\\$20$ each year."
    },
    "answer": "B",
-   "explanation": "The maximum occurs at $t = -\\frac{48}{2(-16)} = 1.5$ seconds. The height then is $h(1.5) = -16(2.25) + 48(1.5) + 4 = -36 + 72 + 4 = 40$ feet.",
+   "explanation": "The base 1.04 equals $1 + 0.04$, so each year the balance is multiplied by 1.04, which is an increase of 4% of the previous year's balance. Because the increase is a percentage of a growing amount, the dollar increase grows each year.",
    "rationales": {
-    "A": "This adds $48 + 4$, ignoring the $-16t^2$ term when evaluating at the vertex.",
-    "C": "This is the time at which the maximum occurs, not the maximum height.",
-    "D": "This is the starting height at $t = 0$, not the maximum."
+    "A": "A 104% increase would make the factor 2.04, more than doubling each year.",
+    "C": "The model multiplies by 1.04; it does not add a fixed number of dollars.",
+    "D": "The first year's increase is $\\$20$, but later increases are larger because the growth is exponential, not linear."
    },
    "source": "original"
   },
@@ -299,47 +299,24 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "The function $f(x) = 500(1.04)^x$ models an account balance, in dollars, $x$ years after it was opened. Which statement is true?",
+   "prompt": "Which function has zeros at $x = -3$ and $x = 5$ and passes through the point $(1, -32)$?",
    "choices": {
-    "A": "The balance increases by 4% each year.",
-    "B": "The balance increases by $\\$4$ each year.",
-    "C": "The balance increases by $\\$20$ each year.",
-    "D": "The balance increases by 104% each year."
+    "A": "$f(x) = 2(x + 3)(x - 5)$",
+    "B": "$f(x) = (x + 3)(x - 5)$",
+    "C": "$f(x) = -2(x + 3)(x - 5)$",
+    "D": "$f(x) = 2(x - 3)(x + 5)$"
    },
    "answer": "A",
-   "explanation": "The base 1.04 equals $1 + 0.04$, so each year the balance is multiplied by 1.04, which is an increase of 4% of the previous year's balance. Because the increase is a percentage of a growing amount, the dollar increase grows each year.",
+   "explanation": "Zeros at $-3$ and 5 mean $f(x) = a(x + 3)(x - 5)$. At $x = 1$: $a(4)(-4) = -16a = -32$, so $a = 2$. The function is $f(x) = 2(x + 3)(x - 5)$.",
    "rationales": {
-    "B": "The model multiplies by 1.04; it does not add a fixed number of dollars.",
-    "C": "The first year's increase is $\\$20$, but later increases are larger because the growth is exponential, not linear.",
-    "D": "A 104% increase would make the factor 2.04, more than doubling each year."
+    "B": "This has the right zeros but gives $f(1) = -16$, not $-32$.",
+    "C": "This gives $f(1) = +32$; the sign of $a$ is wrong.",
+    "D": "This has zeros at 3 and $-5$; each factor's sign is reversed."
    },
    "source": "original"
   },
   {
    "id": "c-nonlinear-functions-016",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 2,
-   "prompt": "Which function has zeros at $x = -3$ and $x = 5$ and passes through the point $(1, -32)$?",
-   "choices": {
-    "A": "$f(x) = 2(x - 3)(x + 5)$",
-    "B": "$f(x) = -2(x + 3)(x - 5)$",
-    "C": "$f(x) = 2(x + 3)(x - 5)$",
-    "D": "$f(x) = (x + 3)(x - 5)$"
-   },
-   "answer": "C",
-   "explanation": "Zeros at $-3$ and 5 mean $f(x) = a(x + 3)(x - 5)$. At $x = 1$: $a(4)(-4) = -16a = -32$, so $a = 2$. The function is $f(x) = 2(x + 3)(x - 5)$.",
-   "rationales": {
-    "A": "This has zeros at 3 and $-5$; each factor's sign is reversed.",
-    "B": "This gives $f(1) = +32$; the sign of $a$ is wrong.",
-    "D": "This has the right zeros but gives $f(1) = -16$, not $-32$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-017",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
@@ -352,7 +329,7 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-functions-018",
+   "id": "c-nonlinear-functions-017",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
@@ -360,22 +337,22 @@
    "difficulty": 2,
    "prompt": "The number of visitors to a website is modeled by $V(t) = 1200(1.5)^{t/3}$, where $t$ is the number of weeks after launch. By what factor does the number of visitors increase every 3 weeks?",
    "choices": {
-    "A": "$1.5$",
-    "B": "$0.5$",
-    "C": "$3.375$",
-    "D": "$4.5$"
+    "A": "$4.5$",
+    "B": "$3.375$",
+    "C": "$1.5$",
+    "D": "$0.5$"
    },
-   "answer": "A",
+   "answer": "C",
    "explanation": "When $t$ increases by 3, the exponent $\\frac{t}{3}$ increases by 1, so $V$ is multiplied by $1.5^1 = 1.5$. That is, the number of visitors grows by 50% every 3 weeks.",
    "rationales": {
-    "B": "This is the percent increase written as a decimal; the factor is $1 + 0.5 = 1.5$.",
-    "C": "This is $1.5^3$, the factor for 9 weeks, not 3 weeks.",
-    "D": "This multiplies 1.5 by 3 instead of noticing that the exponent rises by exactly 1 every 3 weeks."
+    "A": "This multiplies 1.5 by 3 instead of noticing that the exponent rises by exactly 1 every 3 weeks.",
+    "B": "This is $1.5^3$, the factor for 9 weeks, not 3 weeks.",
+    "D": "This is the percent increase written as a decimal; the factor is $1 + 0.5 = 1.5$."
    },
    "source": "original"
   },
   {
-   "id": "c-nonlinear-functions-019",
+   "id": "c-nonlinear-functions-018",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
@@ -385,15 +362,38 @@
    "choices": {
     "A": "$6$",
     "B": "$3$",
-    "C": "$9$",
-    "D": "$36$"
+    "C": "$36$",
+    "D": "$9$"
    },
    "answer": "A",
    "explanation": "A parabola touches the $x$-axis at exactly one point when the discriminant is zero: $b^2 - 4(1)(9) = 0$, so $b^2 = 36$ and $b = 6$ (since $b > 0$). Then $f(x) = (x + 3)^2$, which touches the axis only at $x = -3$.",
    "rationales": {
     "B": "This is the square root of 9, forgetting the factor $4ac$ in the discriminant; $x^2 + 3x + 9$ has no real zeros.",
-    "C": "With $b = 9$ the discriminant is $81 - 36 = 45 > 0$, giving two zeros.",
-    "D": "This is the value of $b^2$, not $b$; with $b = 36$ the discriminant is far above zero, giving two zeros."
+    "C": "This is the value of $b^2$, not $b$; with $b = 36$ the discriminant is far above zero, giving two zeros.",
+    "D": "With $b = 9$ the discriminant is $81 - 36 = 45 > 0$, giving two zeros."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-nonlinear-functions-019",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x) = a(x - 2)^2 - 18$, where $a$ is a constant. The graph of $y = f(x)$ passes through $(5, 0)$. What is the other $x$-intercept of the graph?",
+   "choices": {
+    "A": "$-1$",
+    "B": "$-5$",
+    "C": "$1$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "The vertex is at $x = 2$, and the parabola is symmetric about the line $x = 2$. The intercept $(5, 0)$ is 3 units to the right of the axis, so the other intercept is 3 units to the left, at $x = -1$. (Indeed $9a - 18 = 0$ gives $a = 2$, and $f(-1) = 2(9) - 18 = 0$.)",
+   "rationales": {
+    "B": "This reflects 5 across the $y$-axis instead of across the axis of symmetry $x = 2$.",
+    "C": "This is 1 unit from the axis instead of 3; $f(1) = 2(1) - 18 = -16$.",
+    "D": "This adds 3 to 5 instead of reflecting across $x = 2$."
    },
    "source": "original"
   },
@@ -404,20 +404,10 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "The function $f$ is defined by $f(x) = \\frac{12}{x - 4}$. For what value of $x$ is $f(x)$ undefined?",
-   "choices": {
-    "A": "$0$",
-    "B": "$-4$",
-    "C": "$12$",
-    "D": "$4$"
-   },
-   "answer": "D",
-   "explanation": "A rational expression is undefined when its denominator is 0. Setting $x - 4 = 0$ gives $x = 4$. At every other real number, the denominator is nonzero and $f(x)$ has a value.",
-   "rationales": {
-    "A": "At $x = 0$ the denominator is $-4$, so $f(0) = -3$ is defined.",
-    "B": "At $x = -4$ the denominator is $-8$, so $f(-4) = -1.5$ is defined; this is a sign error.",
-    "C": "At $x = 12$ the denominator is 8, so $f(12) = 1.5$ is defined."
-   },
+   "prompt": "The function $g$ is defined by $g(x) = x^2 - 10x + c$, where $c$ is a constant. The minimum value of $g(x)$ is $-7$. What is the value of $c$?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "The minimum occurs at $x = -\\frac{-10}{2} = 5$. Then $g(5) = 25 - 50 + c = c - 25$. Setting $c - 25 = -7$ gives $c = 18$. Completing the square confirms it: $g(x) = (x - 5)^2 - 7$.",
    "source": "original"
   },
   {
@@ -427,106 +417,24 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $f$ is defined by $f(x) = a(x - 2)^2 - 18$, where $a$ is a constant. The graph of $y = f(x)$ passes through $(5, 0)$. What is the other $x$-intercept of the graph?",
+   "prompt": "The function $f(x) = 80(0.9)^x$ and the function $g(x) = 80 - 8x$ both start at 80 when $x = 0$. Which statement is true for $x = 3$?",
    "choices": {
-    "A": "$-5$",
-    "B": "$-1$",
-    "C": "$8$",
-    "D": "$1$"
+    "A": "$f(3) = 0$",
+    "B": "$f(3) < g(3)$",
+    "C": "$f(3) = g(3)$",
+    "D": "$f(3) > g(3)$"
    },
-   "answer": "B",
-   "explanation": "The vertex is at $x = 2$, and the parabola is symmetric about the line $x = 2$. The intercept $(5, 0)$ is 3 units to the right of the axis, so the other intercept is 3 units to the left, at $x = -1$. (Indeed $9a - 18 = 0$ gives $a = 2$, and $f(-1) = 2(9) - 18 = 0$.)",
+   "answer": "D",
+   "explanation": "Compute each value. $f(3) = 80(0.9)^3 = 80(0.729) = 58.32$. $g(3) = 80 - 24 = 56$. So $f(3) > g(3)$. Both lose 8 in the first step, but the exponential loses 10% of a shrinking amount, so its later drops are smaller.",
    "rationales": {
-    "A": "This reflects 5 across the $y$-axis instead of across the axis of symmetry $x = 2$.",
-    "C": "This adds 3 to 5 instead of reflecting across $x = 2$.",
-    "D": "This is 1 unit from the axis instead of 3; $f(1) = 2(1) - 18 = -16$."
+    "A": "An exponential decay function never reaches 0; $f(3) = 58.32$.",
+    "B": "This assumes a 10% decrease always matches or exceeds the linear decrease, but after the first step the exponential loses less than 8 per step.",
+    "C": "The functions are equal at $x = 0$ and $x = 1$ ($72 = 72$), but not at $x = 3$."
    },
    "source": "original"
   },
   {
    "id": "c-nonlinear-functions-022",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The function $g$ is defined by $g(x) = x^2 - 10x + c$, where $c$ is a constant. The minimum value of $g(x)$ is $-7$. What is the value of $c$?",
-   "type": "free-response",
-   "answer": "18",
-   "explanation": "The minimum occurs at $x = -\\frac{-10}{2} = 5$. Then $g(5) = 25 - 50 + c = c - 25$. Setting $c - 25 = -7$ gives $c = 18$. Completing the square confirms it: $g(x) = (x - 5)^2 - 7$.",
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-023",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "A culture of cells grows so that its population triples every 4 days. The population was 2,000 on day 0. Which function gives the population $t$ days after day 0?",
-   "choices": {
-    "A": "$P(t) = 2000\\left(\\frac{3}{4}\\right)^t$",
-    "B": "$P(t) = 2000(4)^{t/3}$",
-    "C": "$P(t) = 2000(3)^{4t}$",
-    "D": "$P(t) = 2000(3)^{t/4}$"
-   },
-   "answer": "D",
-   "explanation": "Tripling every 4 days means the factor 3 is applied once for every 4 days, so the exponent counts 4-day periods: $\\frac{t}{4}$. Check: $P(4) = 2000(3)^1 = 6000$, triple the starting value, and $P(8) = 18{,}000$.",
-   "rationales": {
-    "A": "This multiplies by 0.75 each day, which is decay, not tripling.",
-    "B": "This swaps the roles of 3 and 4: it quadruples every 3 days.",
-    "C": "This applies the factor 3 four times every day, so $P(1) = 2000 \\cdot 81$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-024",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The functions $f(x) = x^2 - 4$ and $g(x) = 2x + 4$ are graphed in the $xy$-plane. What is the sum of the $x$-coordinates of the points where the graphs intersect?",
-   "choices": {
-    "A": "$8$",
-    "B": "$-2$",
-    "C": "$2$",
-    "D": "$4$"
-   },
-   "answer": "C",
-   "explanation": "Set $x^2 - 4 = 2x + 4$: $x^2 - 2x - 8 = 0$, which factors as $(x - 4)(x + 2) = 0$. The intersections are at $x = 4$ and $x = -2$, whose sum is 2. (The sum of roots of $x^2 + bx + c$ is $-b = 2$.)",
-   "rationales": {
-    "A": "This adds the constants $4 + 4$ rather than solving the equation.",
-    "B": "This uses $b$ instead of $-b$ for the sum of roots.",
-    "D": "This is only the larger $x$-coordinate; there are two intersection points."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-025",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The function $f(x) = 80(0.9)^x$ and the function $g(x) = 80 - 8x$ both start at 80 when $x = 0$. Which statement is true for $x = 3$?",
-   "choices": {
-    "A": "$f(3) < g(3)$",
-    "B": "$f(3) = 0$",
-    "C": "$f(3) > g(3)$",
-    "D": "$f(3) = g(3)$"
-   },
-   "answer": "C",
-   "explanation": "Compute each value. $f(3) = 80(0.9)^3 = 80(0.729) = 58.32$. $g(3) = 80 - 24 = 56$. So $f(3) > g(3)$. Both lose 8 in the first step, but the exponential loses 10% of a shrinking amount, so its later drops are smaller.",
-   "rationales": {
-    "A": "This assumes a 10% decrease always matches or exceeds the linear decrease, but after the first step the exponential loses less than 8 per step.",
-    "B": "An exponential decay function never reaches 0; $f(3) = 58.32$.",
-    "D": "The functions are equal at $x = 0$ and $x = 1$ ($72 = 72$), but not at $x = 3$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-026",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
@@ -539,25 +447,87 @@
    "source": "original"
   },
   {
+   "id": "c-nonlinear-functions-023",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A company's profit, in thousands of dollars, from selling an item at a price of $x$ dollars is $P(x) = -2x^2 + 64x - 350$. At what price, in dollars, is the profit greatest?",
+   "type": "free-response",
+   "answer": "16",
+   "explanation": "The profit function is a downward-opening parabola, so its maximum is at the vertex: $x = -\\frac{64}{2(-2)} = 16$. The maximum profit is $P(16) = -512 + 1024 - 350 = 162$ thousand dollars, but the question asks for the price, which is $\\$16$.",
+   "source": "original"
+  },
+  {
+   "id": "c-nonlinear-functions-024",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f(x) = 3(2)^x$ and $g(x) = f(x + 2)$. Which equation defines $g$?",
+   "choices": {
+    "A": "$g(x) = 6(2)^x$",
+    "B": "$g(x) = 12(2)^x$",
+    "C": "$g(x) = 3(4)^x$",
+    "D": "$g(x) = 3(2)^x + 2$"
+   },
+   "answer": "B",
+   "explanation": "Substitute $x + 2$: $g(x) = 3(2)^{x + 2} = 3 \\cdot 2^x \\cdot 2^2 = 3 \\cdot 4 \\cdot 2^x = 12(2)^x$. A horizontal shift of an exponential function is the same as multiplying it by a constant.",
+   "rationales": {
+    "A": "This multiplies by 2 only once; $2^{x+2}$ contains two extra factors of 2.",
+    "C": "This changes the base, but $2^{x+2}$ still has base 2; it is not $4^x$.",
+    "D": "This adds 2 to the output, which is a vertical shift, not $f(x + 2)$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "c-nonlinear-functions-025",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "For the function $f(x) = 4x^2 + bx + 1$, where $b$ is a constant, $f(-1) = f(3)$. What is the value of $b$?",
+   "type": "free-response",
+   "answer": "-8",
+   "explanation": "Since $f(-1) = f(3)$, the axis of symmetry is halfway between $-1$ and 3, at $x = 1$. The axis is also $x = -\\frac{b}{2 \\cdot 4} = -\\frac{b}{8}$. Setting $-\\frac{b}{8} = 1$ gives $b = -8$. Check: $f(-1) = 4 + 8 + 1 = 13$ and $f(3) = 36 - 24 + 1 = 13$.",
+   "source": "original"
+  },
+  {
+   "id": "c-nonlinear-functions-026",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "A quadratic function $f$ has its vertex at $(3, -4)$, and its graph in the $xy$-plane passes through $(0, 5)$. What is the value of $f(7)$?",
+   "type": "free-response",
+   "answer": "12",
+   "explanation": "Write $f(x) = a(x - 3)^2 - 4$. Since $f(0) = 5$, $9a - 4 = 5$, so $a = 1$. Then $f(7) = (7 - 3)^2 - 4 = 16 - 4 = 12$. A parabola is symmetric about $x = 3$, so $f(7)$ also equals $f(-1)$.",
+   "source": "original"
+  },
+  {
    "id": "c-nonlinear-functions-027",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "A rectangle has a perimeter of 40 meters. If one side has length $x$ meters, which function gives the area $A$ of the rectangle, and what is the maximum possible area?",
+   "prompt": "The function $P(t) = 800(0.64)^{\\frac{t}{2}}$ gives the mass, in milligrams, of a substance $t$ hours after an experiment begins. Which equivalent function shows, as a constant or coefficient, the percent by which the mass decreases each hour?",
    "choices": {
-    "A": "$A(x) = x(20 - x)$; 100 square meters",
-    "B": "$A(x) = 2x + 2(20 - x)$; 40 square meters",
-    "C": "$A(x) = x(40 - x)$; 400 square meters",
-    "D": "$A(x) = x(20 - x)$; 20 square meters"
+    "A": "$P(t) = 400(0.64)^t$",
+    "B": "$P(t) = 800(0.64)^{2t}$",
+    "C": "$P(t) = 800(0.32)^t$",
+    "D": "$P(t) = 800(0.8)^t$"
    },
-   "answer": "A",
-   "explanation": "If the perimeter is 40, the two side lengths add to 20, so the other side is $20 - x$ and $A(x) = x(20 - x) = -x^2 + 20x$. The vertex is at $x = 10$, giving $A(10) = 10 \\cdot 10 = 100$ square meters, a square.",
+   "answer": "D",
+   "explanation": "Since $(0.64)^{\\frac{t}{2}} = \\left((0.64)^{\\frac{1}{2}}\\right)^t = (0.8)^t$, $P(t) = 800(0.8)^t$. The base 0.8 shows that each hour the mass is 80% of the previous hour's mass, a 20% decrease per hour.",
    "rationales": {
-    "B": "This is the perimeter expression, which is constant at 40, not the area.",
-    "C": "This uses the full perimeter for the sum of two sides; two adjacent sides add to half the perimeter.",
-    "D": "The function is correct, but 20 is the sum of the sides, not the maximum area; $A(10) = 100$."
+    "A": "This halves the coefficient 800, but the exponent's $\\frac{1}{2}$ applies to the base, not to the initial amount.",
+    "B": "This moves the 2 from the denominator to the numerator of the exponent, which describes a much faster decay.",
+    "C": "This halves 0.64 instead of taking its square root; a power of $\\frac{1}{2}$ means a square root, not division by 2."
    },
    "source": "original"
   },
@@ -568,10 +538,20 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "A company's profit, in thousands of dollars, from selling an item at a price of $x$ dollars is $P(x) = -2x^2 + 64x - 350$. At what price, in dollars, is the profit greatest?",
-   "type": "free-response",
-   "answer": "16",
-   "explanation": "The profit function is a downward-opening parabola, so its maximum is at the vertex: $x = -\\frac{64}{2(-2)} = 16$. The maximum profit is $P(16) = -512 + 1024 - 350 = 162$ thousand dollars, but the question asks for the price, which is $\\$16$.",
+   "prompt": "The function $h$ is defined by $h(x) = -x^2 + 6x + k$, where $k$ is a constant. The maximum value of $h(x)$ is 20. What is the positive zero of $h$?",
+   "choices": {
+    "A": "$11$",
+    "B": "$3 + \\sqrt{11}$",
+    "C": "$3 + 2\\sqrt{5}$",
+    "D": "$6 + 2\\sqrt{5}$"
+   },
+   "answer": "C",
+   "explanation": "The vertex is at $x = -\\frac{6}{2(-1)} = 3$, so the maximum is $h(3) = -9 + 18 + k = 9 + k = 20$, giving $k = 11$. Solving $-x^2 + 6x + 11 = 0$, or $x^2 - 6x - 11 = 0$, gives $x = \\frac{6 \\pm \\sqrt{36 + 44}}{2} = 3 \\pm 2\\sqrt{5}$. The positive zero is $3 + 2\\sqrt{5}$.",
+   "rationales": {
+    "A": "This is the value of $k$, not a zero of the function.",
+    "B": "This takes the square root of $k$ instead of using the distance from the vertex, $\\sqrt{20}$.",
+    "D": "This forgets to divide $6 \\pm \\sqrt{80}$ by 2 in the quadratic formula for one of the terms."
+   },
    "source": "original"
   },
   {
@@ -581,19 +561,19 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $f(x) = 3(2)^x$ and $g(x) = f(x + 2)$. Which equation defines $g$?",
+   "prompt": "For the exponential function $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants, $f(1) = 6$ and $f(3) = 54$. What is the value of $f(0)$?",
    "choices": {
-    "A": "$g(x) = 12(2)^x$",
-    "B": "$g(x) = 3(2)^x + 2$",
-    "C": "$g(x) = 3(4)^x$",
-    "D": "$g(x) = 6(2)^x$"
+    "A": "$6$",
+    "B": "$-18$",
+    "C": "$2$",
+    "D": "$3$"
    },
-   "answer": "A",
-   "explanation": "Substitute $x + 2$: $g(x) = 3(2)^{x + 2} = 3 \\cdot 2^x \\cdot 2^2 = 3 \\cdot 4 \\cdot 2^x = 12(2)^x$. A horizontal shift of an exponential function is the same as multiplying it by a constant.",
+   "answer": "C",
+   "explanation": "Dividing, $\\frac{f(3)}{f(1)} = b^2 = \\frac{54}{6} = 9$, so $b = 3$. Then $3a = 6$ gives $a = 2$, and $f(0) = a \\cdot b^0 = 2$. Check: $2 \\cdot 3^3 = 54$.",
    "rationales": {
-    "B": "This adds 2 to the output, which is a vertical shift, not $f(x + 2)$.",
-    "C": "This changes the base, but $2^{x+2}$ still has base 2; it is not $4^x$.",
-    "D": "This multiplies by 2 only once; $2^{x+2}$ contains two extra factors of 2."
+    "A": "This is $f(1)$, the output at $x = 1$, not the initial value at $x = 0$.",
+    "B": "This treats the function as linear, using a constant change of 24 per unit; exponential functions change by a constant factor.",
+    "D": "This is the growth factor $b$, not the value of the function at $x = 0$."
    },
    "source": "original"
   },
@@ -604,10 +584,20 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "For the function $f(x) = 4x^2 + bx + 1$, where $b$ is a constant, $f(-1) = f(3)$. What is the value of $b$?",
-   "type": "free-response",
-   "answer": "-8",
-   "explanation": "Since $f(-1) = f(3)$, the axis of symmetry is halfway between $-1$ and 3, at $x = 1$. The axis is also $x = -\\frac{b}{2 \\cdot 4} = -\\frac{b}{8}$. Setting $-\\frac{b}{8} = 1$ gives $b = -8$. Check: $f(-1) = 4 + 8 + 1 = 13$ and $f(3) = 36 - 24 + 1 = 13$.",
+   "prompt": "The function $f$ is defined by $f(x) = x^2 - 4x$. The function $g$ is defined by $g(x) = f(x - 2) + 3$. What are the coordinates of the vertex of the graph of $y = g(x)$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(4, -1)$",
+    "B": "$(0, -7)$",
+    "C": "$(0, -1)$",
+    "D": "$(4, -7)$"
+   },
+   "answer": "A",
+   "explanation": "Completing the square, $f(x) = (x - 2)^2 - 4$, so the vertex of $f$ is $(2, -4)$. Replacing $x$ with $x - 2$ shifts the graph 2 units right, and adding 3 shifts it 3 units up, so the vertex of $g$ is $(2 + 2, -4 + 3) = (4, -1)$.",
+   "rationales": {
+    "B": "This shifts the graph left and down, reversing both shifts.",
+    "C": "This shifts the graph left; replacing $x$ with $x - 2$ moves a graph to the right.",
+    "D": "This shifts the graph down by 3 instead of up."
+   },
    "source": "original"
   }
  ]

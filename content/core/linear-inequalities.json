@@ -112,47 +112,24 @@
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 2,
-   "prompt": "Which inequality is equivalent to $\\frac{x}{4} - 3 \\ge \\frac{x}{2} + 1$?",
+   "prompt": "A student has scores of 82, 75, and 91 on three tests. What is the minimum score she needs on a fourth test for her mean score on the four tests to be at least 85?",
    "choices": {
-    "A": "$x \\le -4$",
-    "B": "$x \\le 16$",
-    "C": "$x \\ge -16$",
-    "D": "$x \\le -16$"
+    "A": "$340$",
+    "B": "$83$",
+    "C": "$85$",
+    "D": "$92$"
    },
    "answer": "D",
-   "explanation": "Multiply every term by 4: $x - 12 \\ge 2x + 4$. Subtract $x$ and 4: $-16 \\ge x$, which is $x \\le -16$. Check $x = -16$: $-4 - 3 = -7$ and $-8 + 1 = -7$, so equality holds at the boundary.",
+   "explanation": "The mean is at least 85 when the total is at least $4 \\times 85 = 340$. The three scores sum to $82 + 75 + 91 = 248$. So she needs $248 + s \\ge 340$, which gives $s \\ge 92$. The minimum score is 92.",
    "rationales": {
-    "A": "This multiplies the fractions by 4 but not the constants, giving $x - 3 \\ge 2x + 1$ and $x \\le -4$; at $x = -10$, which this allows, the left side is $-5.5$ and the right side is $-4$, so the inequality fails.",
-    "B": "This comes from a sign slip when moving $-12$ and $+4$; at $x = 16$ the left side is 1 and the right side is 9, so the inequality fails.",
-    "C": "This reverses the inequality when rewriting $-16 \\ge x$; the variable is on the smaller side, so $x \\le -16$."
+    "A": "This is the total of all four scores needed, not the score on the fourth test.",
+    "B": "This is roughly the current mean of the three tests, about 82.7, rounded; it does not account for the target.",
+    "C": "Scoring 85 only matches the target mean on one test; with 85 the total is 333 and the mean is 83.25."
    },
    "source": "original"
   },
   {
    "id": "c-linear-inequalities-007",
-   "tier": "core",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-inequalities",
-   "difficulty": 2,
-   "prompt": "A student has scores of 82, 75, and 91 on three tests. What is the minimum score she needs on a fourth test for her mean score on the four tests to be at least 85?",
-   "choices": {
-    "A": "$340$",
-    "B": "$83$",
-    "C": "$92$",
-    "D": "$85$"
-   },
-   "answer": "C",
-   "explanation": "The mean is at least 85 when the total is at least $4 \\times 85 = 340$. The three scores sum to $82 + 75 + 91 = 248$. So she needs $248 + s \\ge 340$, which gives $s \\ge 92$. The minimum score is 92.",
-   "rationales": {
-    "A": "This is the total of all four scores needed, not the score on the fourth test.",
-    "B": "This is roughly the current mean of the three tests, about 82.7, rounded; it does not account for the target.",
-    "D": "Scoring 85 only matches the target mean on one test; with 85 the total is 333 and the mean is 83.25."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-linear-inequalities-008",
    "tier": "core",
    "section": "math",
    "domain": "algebra",
@@ -165,7 +142,7 @@
    "source": "original"
   },
   {
-   "id": "c-linear-inequalities-009",
+   "id": "c-linear-inequalities-008",
    "tier": "core",
    "section": "math",
    "domain": "algebra",
@@ -188,25 +165,38 @@
    "source": "original"
   },
   {
+   "id": "c-linear-inequalities-009",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A gardener has $\\$120$ to spend on rose bushes that cost $\\$14$ each and bags of soil that cost $\\$6$ each. She must buy at least 5 bags of soil. What is the maximum number of rose bushes she can buy?",
+   "type": "free-response",
+   "answer": "6",
+   "explanation": "Let $r$ be rose bushes and $s$ bags of soil: $14r + 6s \\le 120$ with $s \\ge 5$. To maximize $r$, buy the minimum soil, $s = 5$, costing $\\$30$. Then $14r \\le 90$, so $r \\le 6.43$, and the maximum whole number is 6. Check: $14(6) + 30 = 114 \\le 120$; 7 bushes would cost $\\$128$.",
+   "source": "original"
+  },
+  {
    "id": "c-linear-inequalities-010",
    "tier": "core",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "A caterer charges $\\$350$ plus $\\$28$ per guest. A second caterer charges $\\$200$ plus $\\$32$ per guest. For which numbers of guests $g$ is the first caterer cheaper than the second?",
+   "prompt": "For which values of $k$ is every solution of $3x - k > 2$ also a solution of $x > 4$?",
    "choices": {
-    "A": "$g < 37.5$",
-    "B": "$g < 137.5$",
-    "C": "$g > 37.5$",
-    "D": "$g > 15$"
+    "A": "$k > 2$",
+    "B": "$k \\ge 14$",
+    "C": "$k \\ge 10$",
+    "D": "$k \\le 10$"
    },
    "answer": "C",
-   "explanation": "The first caterer is cheaper when $350 + 28g < 200 + 32g$. Subtract $28g$ and 200: $150 < 4g$, so $g > 37.5$. In practice that means 38 or more guests. At 40 guests, for example, the costs are $\\$1,470$ and $\\$1,480$.",
+   "explanation": "Solving $3x - k > 2$ gives $x > \\frac{k + 2}{3}$. Every such $x$ is greater than 4 exactly when the boundary $\\frac{k + 2}{3}$ is at least 4, so $k + 2 \\ge 12$ and $k \\ge 10$. For example, $k = 10$ gives $x > 4$, identical to the second inequality.",
    "rationales": {
-    "A": "This reverses the direction of the inequality; with 20 guests, the first caterer costs $\\$910$ and the second costs $\\$840$.",
-    "B": "This adds the fees, $550 \\div 4$, instead of finding their difference.",
-    "D": "This divides 150 by 10 instead of by the difference in per-guest rates, $32 - 28 = 4$."
+    "A": "With $k = 3$ the solutions are $x > \\frac{5}{3}$, which includes values such as 2 that are not greater than 4.",
+    "B": "This adds 2 instead of subtracting it when solving $k + 2 \\ge 12$; values such as $k = 11$, which this excludes, also work.",
+    "D": "This reverses the condition; with $k = 4$ the solutions are $x > 2$, which includes 3, a value that is not greater than 4."
    },
    "source": "original"
   },
@@ -217,20 +207,10 @@
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, which point lies in the solution region of the system $y \\le -x + 6$ and $y > 2x - 3$?",
-   "choices": {
-    "A": "$(5, 0)$",
-    "B": "$(2, 5)$",
-    "C": "$(1, 3)$",
-    "D": "$(4, 1)$"
-   },
-   "answer": "C",
-   "explanation": "A point must satisfy both inequalities. For $(1, 3)$: $3 \\le -1 + 6 = 5$ is true, and $3 > 2 - 3 = -1$ is true. So $(1, 3)$ is in the region.",
-   "rationales": {
-    "A": "This satisfies $0 \\le 1$ but fails $0 > 10 - 3 = 7$.",
-    "B": "This satisfies $5 > 1$ but fails $5 \\le -2 + 6 = 4$.",
-    "D": "This satisfies $1 \\le 2$ but fails $1 > 8 - 3 = 5$."
-   },
+   "prompt": "A farmer has at most 120 acres and at most $\\$9{,}000$ to plant corn and soybeans. Planting costs $\\$90$ per acre for corn and $\\$60$ per acre for soybeans. If she plants 40 acres of corn, what is the maximum number of acres of soybeans she can plant?",
+   "type": "free-response",
+   "answer": "80",
+   "explanation": "Let $s$ be the acres of soybeans. Land: $40 + s \\le 120$, so $s \\le 80$. Money: $90(40) + 60s \\le 9000$, so $60s \\le 5400$ and $s \\le 90$. Both conditions must hold, so $s \\le 80$. The land limit, not the budget, is the binding constraint, and the maximum is 80 acres.",
    "source": "original"
   },
   {
@@ -240,10 +220,20 @@
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "A gardener has $\\$120$ to spend on rose bushes that cost $\\$14$ each and bags of soil that cost $\\$6$ each. She must buy at least 5 bags of soil. What is the maximum number of rose bushes she can buy?",
-   "type": "free-response",
-   "answer": "6",
-   "explanation": "Let $r$ be rose bushes and $s$ bags of soil: $14r + 6s \\le 120$ with $s \\ge 5$. To maximize $r$, buy the minimum soil, $s = 5$, costing $\\$30$. Then $14r \\le 90$, so $r \\le 6.43$, and the maximum whole number is 6. Check: $14(6) + 30 = 114 \\le 120$; 7 bushes would cost $\\$128$.",
+   "prompt": "For which values of $x$ are both $3(x - 2)$ and $5 - 2x$ positive?",
+   "choices": {
+    "A": "$x > 2$",
+    "B": "$x < 2$ or $x > \\frac{5}{2}$",
+    "C": "$2 < x < \\frac{5}{2}$",
+    "D": "$x < \\frac{5}{2}$"
+   },
+   "answer": "C",
+   "explanation": "$3(x - 2) > 0$ requires $x > 2$. $5 - 2x > 0$ requires $2x < 5$, so $x < \\frac{5}{2}$. Both must hold at once, so $2 < x < \\frac{5}{2}$. For example, $x = 2.2$ gives $0.6$ and $0.6$, both positive.",
+   "rationales": {
+    "A": "This satisfies only the first condition; $x = 3$ makes $5 - 2x = -1$.",
+    "B": "These are the values where both expressions fail to be positive together, the opposite of what is asked.",
+    "D": "This satisfies only the second condition; $x = 0$ makes $3(x - 2) = -6$."
+   },
    "source": "original"
   },
   {
@@ -253,19 +243,19 @@
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "For which values of $k$ is every solution of $3x - k > 2$ also a solution of $x > 4$?",
+   "prompt": "The Basic plan for renting a van costs $\\$40$ plus $\\$0.20$ per mile. The Flex plan costs $\\$25$ plus $\\$0.35$ per mile. For which numbers of miles $m$ is the Basic plan cheaper than the Flex plan by more than $\\$9$?",
    "choices": {
-    "A": "$k \\ge 14$",
-    "B": "$k > 2$",
-    "C": "$k \\ge 10$",
-    "D": "$k \\le 10$"
+    "A": "$m < 160$",
+    "B": "$m > 40$",
+    "C": "$m > 160$",
+    "D": "$m > 100$"
    },
    "answer": "C",
-   "explanation": "Solving $3x - k > 2$ gives $x > \\frac{k + 2}{3}$. Every such $x$ is greater than 4 exactly when the boundary $\\frac{k + 2}{3}$ is at least 4, so $k + 2 \\ge 12$ and $k \\ge 10$. For example, $k = 10$ gives $x > 4$, identical to the second inequality.",
+   "explanation": "The Basic plan is cheaper by more than $\\$9$ when $(25 + 0.35m) - (40 + 0.20m) > 9$. Simplifying, $0.15m - 15 > 9$, so $0.15m > 24$ and $m > 160$. At 200 miles, for example, the Basic plan costs $\\$80$ and the Flex plan costs $\\$95$, a $\\$15$ difference.",
    "rationales": {
-    "A": "This adds 2 instead of subtracting it when solving $k + 2 \\ge 12$; values such as $k = 11$, which this excludes, also work.",
-    "B": "With $k = 3$ the solutions are $x > \\frac{5}{3}$, which includes values such as 2 that are not greater than 4.",
-    "D": "This reverses the condition; with $k = 4$ the solutions are $x > 2$, which includes 3, a value that is not greater than 4."
+    "A": "This reverses the inequality; for fewer than 160 miles the Basic plan is either more expensive or cheaper by less than $\\$9$.",
+    "B": "This subtracts 9 from 15 instead of adding it, solving $0.15m > 6$.",
+    "D": "This finds where the Basic plan becomes cheaper at all, $0.15m > 15$, and ignores the extra $\\$9$."
    },
    "source": "original"
   },
@@ -276,19 +266,19 @@
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "Which inequality has the same solutions as $-4(x - 2) \\ge 2x - 10$?",
+   "prompt": "The point $(x, y)$ satisfies both $y \\ge 2x - 1$ and $y \\le -x + 8$. What is the greatest possible value of $x$?",
    "choices": {
-    "A": "$x \\ge -1$",
-    "B": "$x \\ge 3$",
-    "C": "$x \\le 3$",
-    "D": "$x \\le \\frac{1}{3}$"
+    "A": "$5$",
+    "B": "$8$",
+    "C": "$3$",
+    "D": "$\\frac{9}{2}$"
    },
    "answer": "C",
-   "explanation": "Distribute: $-4x + 8 \\ge 2x - 10$. Add $4x$ and 10 to both sides: $18 \\ge 6x$, so $x \\le 3$. Check $x = 0$: $8 \\ge -10$ is true, consistent with $x \\le 3$.",
+   "explanation": "Both inequalities can hold only if $2x - 1 \\le y \\le -x + 8$, which requires $2x - 1 \\le -x + 8$. Then $3x \\le 9$ and $x \\le 3$. At $x = 3$, $y = 5$ satisfies both, so the greatest possible $x$ is 3, where the boundary lines meet.",
    "rationales": {
-    "A": "This adds 8 and $-10$ carelessly and reverses the sign; $x = 5$, which it allows, gives $-12 \\ge 0$, which is false.",
-    "B": "This reverses the sign unnecessarily; dividing $18 \\ge 6x$ by positive 6 keeps the direction.",
-    "D": "This distributes $-4$ to get $-4x - 8$, giving $2 \\ge 6x$ and $x \\le \\frac{1}{3}$."
+    "A": "This is the $y$-coordinate of the point where the boundary lines intersect, not the $x$-coordinate.",
+    "B": "This is the $x$-intercept of the line $y = -x + 8$; at $x = 8$, $y$ would need to be both at least 15 and at most 0.",
+    "D": "This drops the $-x$ term, solving $2x - 1 \\le 8$."
    },
    "source": "original"
   }
