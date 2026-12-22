@@ -328,7 +328,7 @@
 
   function startDailySet() {
     const set = getDailySet();
-    if (!set || !set.questions.length) { alert('Questions are still loading. Try again in a moment.'); return; }
+    if (!set || !set.questions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
     const { info } = set;
     const label = (info.phase === 'taper' ? 'Review set' : "Today's set") + ` · Day ${info.dayIdx} of ${info.total}`;
     const s = startQuestionSet(set.questions, { label, source: 'plan' });
@@ -396,6 +396,7 @@
 
   let _toastTimer = null;
   function toast(msg) {
+    if (typeof notify === 'function') { notify(msg); return; }
     let el = document.getElementById('plan-toast');
     if (!el) { el = document.createElement('div'); el.id = 'plan-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
     el.textContent = msg;

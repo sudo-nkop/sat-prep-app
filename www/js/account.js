@@ -721,7 +721,7 @@
   }
 
   async function logout() {
-    if (!confirm('Log out? Your progress stays on this device.')) return;
+    if (!await askConfirm({ title: 'Log out?', body: 'Your progress stays on this device.', ok: 'Log out', cancel: 'Cancel' })) return;
     if (meta.dirty) await syncNow('logout');
     await api('POST', '/api/logout', {});
     const a = getAuth();
@@ -738,7 +738,7 @@
   async function deleteAccount(form) {
     fieldError(form, 'password', '');
     if (!form.password.value) return fieldError(form, 'password', 'Enter your password to confirm.');
-    if (!confirm('Delete your account and the progress saved on the server? This can\'t be undone.')) return;
+    if (!await askConfirm({ title: 'Delete your account?', body: 'This deletes your account and the progress saved on the server. It can\'t be undone.', ok: 'Delete account', cancel: 'Cancel' })) return;
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = 'Deleting…';

@@ -222,7 +222,7 @@
     for (const q of pool) {
       const last = byId.get(q.id);
       let g;
-      if (last === 0 && !mastered.has(q.id)) g = 0;
+      if (last === 0) g = 0;   // latest attempt was a miss, even if it was right once before
       else if (last == null && !seen.has(q.id) && !mastered.has(q.id)) g = 1;
       else if (!mastered.has(q.id) && last !== 1) g = 2;
       else g = 3;
@@ -238,7 +238,7 @@
   }
   function startSkillDrill(topic) {
     const qs = buildSkillDrill(topic, DRILL_SIZE);
-    if (!qs.length) { alert('No questions for this skill in the bank yet.'); return null; }
+    if (!qs.length) { notify('No questions for this skill in the bank yet.'); return null; }
     return startQuestionSet(qs, { label: `${displayName(topic)} drill`, source: 'insights' });
   }
 

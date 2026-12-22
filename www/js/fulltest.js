@@ -147,10 +147,10 @@ function ftOrder(section, qs) {
 }
 
 // ---------- test flow ----------
-function startFullSat() {
-  if (!allQuestions.length) { alert('Questions are still loading. Try again in a moment.'); return; }
+async function startFullSat() {
+  if (!allQuestions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
   if (load(KEY.fullTestProgress, null) &&
-      !confirm('You have a practice test in progress. Start a new one and discard it?')) return;
+      !await askConfirm({ title: 'Start a new practice test?', body: 'You have a practice test in progress. Starting a new one discards it.', ok: 'Discard and start new', cancel: 'Keep it' })) return;
   ftClearProgress();
   const now = Date.now();
   fullSatState = {
@@ -166,7 +166,7 @@ function startFullSatModule(idx) {
   const mix = mod.no === 1 ? FT.mix.m1 : FT.mix[st.routes[mod.section] || 'easier'];
   const qs = ftBuildModule(mod.section, mix, st.usedIds).map(shuffleChoices);
   if (!qs.length) {
-    alert(`There aren't enough ${sectionName(mod.section)} questions left for this module.`);
+    notify(`There aren't enough ${sectionName(mod.section)} questions left for this module.`);
     showFullSatResults();
     return;
   }
@@ -457,7 +457,7 @@ function ftRetry(id) {
   const test = ftGetTest(id);
   if (!test) return;
   const missed = ftCounts(test).missed;
-  if (!missed.length) { alert('No mistakes to retry. Nice work!'); return; }
+  if (!missed.length) { notify('No mistakes to retry. Nice work!'); return; }
   startQuestionSet(missed, { label: 'Full test mistakes', source: 'fulltest' });
 }
 
@@ -466,7 +466,7 @@ let ftReview = { id: null, status: 'all', skill: 'all', diff: 'all' };
 
 function ftOpenReview(id, status = 'all') {
   const test = ftGetTest(id);
-  if (!test) { alert('This test review is no longer saved.'); return; }
+  if (!test) { notify('This test review is no longer saved.'); return; }
   ftReview = { id, status, skill: 'all', diff: 'all' };
   ftRenderReview(test);
   go('screen-test-review');
@@ -684,8 +684,8 @@ function ftRenderResumeCard() {
     <div class="ft-resume-btns"><button class="btn primary" id="ft-resume">Resume</button>
       <button class="btn small" id="ft-discard">Discard</button></div>`;
   document.getElementById('ft-resume').onclick = ftResumeFullSat;
-  document.getElementById('ft-discard').onclick = () => {
-    if (!confirm('Discard your practice test in progress? This cannot be undone.')) return;
+  document.getElementById('ft-discard').onclick = async () => {
+    if (!await askConfirm({ title: 'Discard this practice test?', body: 'Your answers so far are deleted. This can\'t be undone.', ok: 'Discard', cancel: 'Keep it' })) return;
     ftClearProgress();
     if (fullSatState && fullSatState.phase !== 'done') fullSatState = null;
     ftRenderResumeCard();

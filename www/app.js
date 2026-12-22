@@ -216,6 +216,13 @@ window.addEventListener('popstate', () => {
   syncBackGuard();
 });
 function back() {
+  // An open cheatsheet goes back to the list of cheatsheets first.
+  if (screenStack[screenStack.length - 1] === 'screen-cheatsheets' && !document.getElementById('cheatsheet-content').hidden) {
+    renderCheatsheets();
+    document.getElementById('page-title').textContent = SCREEN_TITLES['screen-cheatsheets'];
+    window.scrollTo(0, 0);
+    return;
+  }
   if (screenStack[screenStack.length - 1] === 'screen-pre-review' && currentSession) {
     document.getElementById('pre-review-back').click();
     return;
@@ -289,7 +296,8 @@ function populateTopicFilter() {
       [...topics].sort((a, b) => skillName(a).localeCompare(skillName(b))).map(t => `<option value="${escapeHtml(t)}">${escapeHtml(skillName(t))}</option>`).join('');
     updateUnseenLabel();
   }
-  sectionSel.addEventListener('change', refresh);
+  // Called again after imports/deletes: register the listener once, not once per call.
+  if (!sectionSel.dataset.wired) { sectionSel.dataset.wired = '1'; sectionSel.addEventListener('change', () => populateTopicFilter()); }
   refresh();
 }
 
@@ -432,15 +440,13 @@ function startPractice() {
     (difficulties === 'all' || difficulties.has(q.difficulty))
   );
   if (basePool.length === 0) {
-    alert('No questions match those filters. Try widening your criteria.');
+    notify('No questions match those filters. Try widening them.');
     return;
   }
   const availableCount = basePool.filter(q => !masteredIds.has(q.id)).length;
   if (availableCount === 0) {
-    if (confirm(`You've mastered all ${basePool.length} questions matching these filters!\n\nReset your progress to practice them again?`)) {
-      save(KEY.mastered, []);
-      startPractice();
-    }
+    askConfirm({ title: `You've mastered all ${basePool.length} questions here`, body: 'Reset your mastered questions to practice them again?', ok: 'Reset and start', cancel: 'Not now' })
+      .then(ok => { if (ok) { save(KEY.mastered, []); startPractice(); } });
     return;
   }
 
@@ -467,7 +473,7 @@ function startPractice() {
 //   opts.source -> tag stored on the history record (e.g. 'insights', 'plan')
 function startQuestionSet(questions, opts = {}) {
   const qs = (questions || []).filter(Boolean).map(shuffleChoices);
-  if (!qs.length) { alert('No questions available for this set yet.'); return null; }
+  if (!qs.length) { notify('No questions available for this set yet.'); return null; }
   addSeenIds(qs.map(q => q.id));
   currentSession = {
     mode: 'practice', questions: qs,
@@ -515,11 +521,11 @@ function populateEndlessTopicFilter() {
     allQuestions.forEach(q => {
       if (sec === 'all' || q.section === sec) topics.add(q.topic);
     });
+    // Same skill names as the Practice topic list (was the raw slug with only its first hyphen replaced).
     sel.innerHTML = '<option value="all">All topics</option>' +
-      [...topics].sort().map(t => `<option value="${t}">${t.replace('-', ' ')}</option>`).join('');
+      [...topics].sort((a, b) => skillName(a).localeCompare(skillName(b))).map(t => `<option value="${escapeHtml(t)}">${escapeHtml(skillName(t))}</option>`).join('');
     updateEndlessLabel();
   }
-  sectionSel.addEventListener('change', refresh);
   refresh();
 }
 
@@ -546,7 +552,7 @@ function startEndless() {
 
   const pool = buildEndlessPool(config);
   if (pool.length === 0) {
-    alert('No questions match those filters. Try widening your criteria.');
+    notify('No questions match those filters. Try widening them.');
     return;
   }
 
@@ -581,10 +587,8 @@ function startTest(kind) {
   const pool = allQuestions.filter(q => section === 'all' || q.section === section);
   const availableCount = pool.filter(q => !masteredIds.has(q.id)).length;
   if (availableCount === 0) {
-    if (confirm(`You've mastered all ${pool.length} questions in this section!\n\nReset your progress to start fresh?`)) {
-      save(KEY.mastered, []);
-      startTest(kind);
-    }
+    askConfirm({ title: `You've mastered all ${pool.length} questions in this section`, body: 'Reset your mastered questions to start fresh?', ok: 'Reset and start', cancel: 'Not now' })
+      .then(ok => { if (ok) { save(KEY.mastered, []); startTest(kind); } });
     return;
   }
 
@@ -937,7 +941,8 @@ function bumpStats(count, correctCount) {
 function submitAnswer() {
   const s = currentSession;
   if (s.answers[s.idx] == null) {
-    alert('Pick an answer first (or use Flag to skip).');
+    const q0 = s.questions[s.idx];
+    notify((isFreeResponse(q0) ? 'Enter an answer first' : 'Pick an answer first') + (s.mode === 'practice' ? ', or tap Skip.' : '.'));
     return;
   }
   recordElapsed();
@@ -1035,6 +1040,18 @@ function updateNavigator() {
     }
   }
 }
+// Short in-app message (a toast). Used instead of alert(), which some embeds (sandboxed
+// iframes) refuse, so the student would get no feedback at all.
+let _notifyTimer = null;
+function notify(msg, ms = 3800) {
+  let el = document.getElementById('app-toast');
+  if (!el) { el = document.createElement('div'); el.id = 'app-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_notifyTimer);
+  _notifyTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
 // In-app confirm sheet (a native <dialog>): resolves true for the confirm button.
 // The safe choice (cancel) is the primary button and has focus.
 function askConfirm({ title, body = '', ok = 'OK', cancel = 'Cancel' }) {
@@ -1093,7 +1110,7 @@ function finishQuiz(timeUp = false) {
   if (s.mode === 'endless') {
     const reviewedIdxs = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
     if (reviewedIdxs.length === 0) {
-      alert('Answer at least one question before ending the session.');
+      notify('Answer at least one question before ending the session.');
       return;
     }
     s.questions = reviewedIdxs.map(i => s.questions[i]);
@@ -1317,7 +1334,7 @@ function startSearchPractice() {
 function exportSessionCSV() {
   const s = currentSession;
   if (!s || !s.questions || s.questions.length === 0) {
-    alert('No session data to export. Complete a practice or test first.');
+    notify('No session to export yet. Finish a practice set or test first.');
     return;
   }
   const totalMs = s.durationMs ?? (s.times || []).reduce((a, b) => a + b, 0);
@@ -1345,7 +1362,7 @@ function exportSessionCSV() {
 function exportHistoryCSV() {
   const log = getQuestionLog();
   if (log.length === 0) {
-    alert('No question data to export yet. Complete a session first.');
+    notify('Nothing to export yet. Finish a session first.');
     return;
   }
   const header = ['Session_ID', 'DateTime', 'Mode', 'Question_ID', 'Section', 'Skill', 'Difficulty',
@@ -1488,9 +1505,8 @@ function renderHistory() {
 
   list.querySelectorAll('.delete-history-btn').forEach(btn => {
     btn.onclick = () => {
-      if (confirm('Delete this session from history? This cannot be undone.')) {
-        deleteHistorySession(Number(btn.dataset.when));
-      }
+      askConfirm({ title: 'Delete this session?', body: 'It is removed from your history and stats. This can\'t be undone.', ok: 'Delete', cancel: 'Keep it' })
+        .then(ok => { if (ok) deleteHistorySession(Number(btn.dataset.when)); });
     };
   });
 }
@@ -1673,9 +1689,8 @@ function renderManageList() {
 
   list.querySelectorAll('.delete-q-btn').forEach(btn => {
     btn.onclick = () => {
-      if (confirm('Delete this question? This cannot be undone.')) {
-        deleteQuestion(btn.dataset.id);
-      }
+      askConfirm({ title: 'Delete this question?', body: 'This can\'t be undone.', ok: 'Delete', cancel: 'Keep it' })
+        .then(ok => { if (ok) deleteQuestion(btn.dataset.id); });
     };
   });
 }
@@ -1730,7 +1745,7 @@ function initImportScreen() {
     document.getElementById('import-preview').hidden = true;
     document.getElementById('import-confirm-btn').hidden = true;
     parsedQuestions = [];
-    alert(`Added! Your bank now has ${allQuestions.length} questions.`);
+    notify(`Added. Your bank now has ${allQuestions.length} questions.`);
   };
 
   // manual add
@@ -2603,6 +2618,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const calcPanel = document.getElementById('calc-panel');
   const calcBackdrop = document.getElementById('calc-backdrop');
   function openCalc() {
+    const frame = document.getElementById('calc-frame');
+    if (frame && !frame.getAttribute('src') && frame.dataset.src) frame.src = frame.dataset.src;
     calcPanel.setAttribute('aria-hidden', 'false');
     calcBackdrop.hidden = false;
     document.body.classList.add('calc-open');
@@ -2780,13 +2797,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const s = getSettings(); s.reminderHours = Number(e.target.value); save(KEY.settings, s);
   };
   document.getElementById('enable-notifs').onclick = enableNotifications;
-  document.getElementById('reset-app').onclick = () => {
-    if (!confirm('Erase all stats, history, and settings?')) return;
+  document.getElementById('reset-app').onclick = async () => {
+    if (!await askConfirm({ title: 'Reset all data?', body: 'This erases your stats, history, plan and settings on this device and logs you out.', ok: 'Erase everything', cancel: 'Cancel' })) return;
     Object.values(KEY).forEach(k => localStorage.removeItem(k));
     location.reload();
   };
-  document.getElementById('clear-history').onclick = () => {
-    if (!confirm('Clear all history and reset mastered questions? You\'ll see all questions again.')) return;
+  document.getElementById('clear-history').onclick = async () => {
+    if (!await askConfirm({ title: 'Clear history?', body: 'This clears your history and mastered questions, so you\'ll see every question again.', ok: 'Clear history', cancel: 'Cancel' })) return;
     save(KEY.history, []);
     save(KEY.seen, []);
     save(KEY.mastered, []);
@@ -2795,8 +2812,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderHistory();
     refreshHome();
   };
-  document.getElementById('reset-seen').onclick = () => {
-    if (!confirm('Reset mastered questions? All questions will become available again.')) return;
+  document.getElementById('reset-seen').onclick = async () => {
+    if (!await askConfirm({ title: 'Reset mastered questions?', body: 'Every question becomes available again.', ok: 'Reset', cancel: 'Cancel' })) return;
     save(KEY.mastered, []);
     renderHistory();
   };
@@ -2805,7 +2822,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadQuestions();
     updateUnseenLabel();
   } catch (e) {
-    alert('Could not load questions: ' + e.message + '\nMake sure data/questions.json is reachable.');
+    notify('Could not load the questions. Check your connection and reload.', 15000);
+    console.error('[load] questions', e);
   }
 
   if ('Notification' in window) {
