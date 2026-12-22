@@ -23,7 +23,7 @@ lines first; variables already set in the environment are kept.
 | `ADMIN_TOKEN` | | empty | Bearer token for `/api/admin/reports`. Empty turns the admin API off. |
 | `TRUST_PROXY` | | `0` | `1` behind Cloudflare Tunnel / Tailscale: rate limits use `CF-Connecting-IP` or the last `X-Forwarded-For` hop. |
 | `TOKEN_TTL_DAYS` | | `90` | Login token lifetime. |
-| `MAX_PROGRESS_BYTES` | | `8388608` | Largest accepted progress upload. Other bodies are capped at 16 KB. |
+| `MAX_PROGRESS_BYTES` | | `1900000` | Largest accepted progress upload, the same as the Workers backend (D1 stores at most 2 MB per value). Other bodies are capped at 16 KB. |
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
@@ -47,7 +47,7 @@ All bodies are JSON. Authenticated calls send `Authorization: Bearer <token>`.
 
 `reason` is one of `wrong-answer`, `typo`, `unclear`, `explanation`, `other`, `app-bug`.
 
-`data` for progress is `{v: 1, keys: {"sat-app:...": "<raw localStorage string>"}, stamps: {key: ms}}`.
+`data` for progress is `{v: 1, keys: {"sat-app:...": "<raw localStorage string>"}, stamps: {key: ms}}`, or the same JSON gzipped and base64'd as `{v: 1, encoding: "gzip+base64", gz, rawBytes}`. The server stores it as is; see `API.md`.
 The server stores it as given; the merge happens in the browser (`www/js/account.js`), which
 downloads, merges and uploads with `baseUpdatedAt` so two devices can't overwrite each other.
 

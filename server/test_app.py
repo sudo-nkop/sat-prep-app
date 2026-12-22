@@ -191,6 +191,18 @@ class TestProgress(ServerCase):
             status, _, _ = self.request('PUT', '/api/progress', {'data': {'keys': {k: '1'}}}, token=token)
             self.assertEqual(status, 400, k)
 
+    def test_compressed_envelope_is_stored_as_is(self):
+        import base64, gzip
+        token = self.signup()
+        plain = {'v': 1, 'keys': {'sat-app:seen': '["q1"]'}, 'stamps': {}}
+        env = {'v': 1, 'encoding': 'gzip+base64', 'rawBytes': 10,
+               'gz': base64.b64encode(gzip.compress(json.dumps(plain).encode())).decode()}
+        status, body, _ = self.request('PUT', '/api/progress', {'data': env, 'baseUpdatedAt': 0}, token=token)
+        self.assertEqual(status, 200, body)
+        got = self.request('GET', '/api/progress', token=token)[1]['data']
+        self.assertEqual(got, env)
+        self.assertEqual(json.loads(gzip.decompress(base64.b64decode(got['gz']))), plain)
+
     def test_users_are_isolated(self):
         a = self.signup('a@example.com')
         b = self.signup('b@example.com')
@@ -375,6 +387,10 @@ class TestConfig(unittest.TestCase):
         finally:
             os.unlink(fh.name)
             os.environ.pop('DAYBREAK_TEST_X', None)
+
+    def test_progress_cap_matches_workers(self):
+        os.environ.pop('MAX_PROGRESS_BYTES', None)
+        self.assertEqual(app.Config().max_progress, 1_900_000)
 
     def test_iterations_fixed_for_portability(self):
         self.assertEqual(app.Config(iterations=1000).iterations, 100_000)
