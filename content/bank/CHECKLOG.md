@@ -112,3 +112,5 @@
 - evidence-textual-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
 - evidence-textual-04.json: 22 in, 21 passed, 1 fixed, 0 rejected; fixes: 0111 choice D repeated 'warmly'
 - inferences-03.json: 22 in, 22 passed, 0 fixed, 0 rejected
+- audit fixes (bad_ids.json bank items) + blank-substitution sweep: 22 verified items edited in 6 files; relabeled 14 (3->1 ×14); fixed 7; moved to rejected 1 (near-duplicate ×1); audit/bad_ids.json bank items + blank-substitution sweep
+- audit relabel correction: 14 verified items edited in 3 files; relabeled 13 (1->2 ×13); fixed 0; moved to rejected 0; correction: audit parenthetical is the target rating
