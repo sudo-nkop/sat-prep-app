@@ -1,0 +1,17 @@
+# Cloudflare Tunnel config for the Daybreak API.
+# deploy/mac-install.sh fills in the __PLACEHOLDERS__ and writes the result to
+# ~/.cloudflared/daybreak.yml on the Mac. To do it by hand, replace:
+#   __TUNNEL_ID__  the id printed by `cloudflared tunnel create daybreak`
+#   __HOME__       your home directory, e.g. /Users/you
+#   __API_HOST__   api.<your-domain>
+#   __PORT__       8765
+tunnel: __TUNNEL_ID__
+credentials-file: __HOME__/.cloudflared/__TUNNEL_ID__.json
+
+ingress:
+  # Only the API host is published. The server also serves the app's static
+  # files, but the public front end lives on GitHub Pages.
+  - hostname: __API_HOST__
+    service: http://localhost:__PORT__
+  # Anything else that reaches this tunnel gets a 404.
+  - service: http_status:404

@@ -1,0 +1,367 @@
+"""Tests for server/app.py. Run: python3 -m unittest discover -s server -v"""
+
+import http.client
+import io
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from contextlib import redirect_stdout
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import app  # noqa: E402
+
+
+class ServerCase(unittest.TestCase):
+    cfg_overrides = {}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.static = os.path.join(self.tmp.name, 'www')
+        os.makedirs(os.path.join(self.static, 'icons'))
+        os.makedirs(os.path.join(self.static, 'data'))
+        files = {
+            'index.html': '<!doctype html><title>Daybreak</title>',
+            'manifest.webmanifest': '{"name":"Daybreak"}',
+            'manifest.json': '{"name":"Daybreak"}',
+            'app.js': 'console.log(1)',
+            'styles.css': 'body{}',
+            'font.woff2': 'wOF2',
+            'icons/icon.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+            'data/questions.json': '{"questions":[]}',
+            '.secret': 'nope',
+        }
+        for name, body in files.items():
+            with open(os.path.join(self.static, name), 'w') as fh:
+                fh.write(body)
+        kw = dict(host='127.0.0.1', port=0, db_path=os.path.join(self.tmp.name, 'db.sqlite3'),
+                  static_dir=self.static, allowed_origins='https://example.github.io',
+                  admin_token='admin-secret', trust_proxy=False, iterations=200_000)
+        kw.update(self.cfg_overrides)
+        self.server = app.make_server(app.Config(**kw))
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.tmp.cleanup()
+
+    def request(self, method, path, body=None, token=None, headers=None, raw=None):
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=10)
+        h = dict(headers or {})
+        data = raw
+        if body is not None:
+            data = json.dumps(body).encode()
+            h['Content-Type'] = 'application/json'
+        if token:
+            h['Authorization'] = 'Bearer ' + token
+        conn.request(method, path, body=data, headers=h)
+        resp = conn.getresponse()
+        payload = resp.read()
+        conn.close()
+        try:
+            parsed = json.loads(payload.decode()) if payload else None
+        except ValueError:
+            parsed = payload
+        return resp.status, parsed, resp
+
+    def signup(self, email='student@example.com', password='correct horse'):
+        status, body, _ = self.request('POST', '/api/signup', {'email': email, 'password': password})
+        self.assertEqual(status, 201, body)
+        return body['token']
+
+
+class TestAccounts(ServerCase):
+    def test_health(self):
+        status, body, resp = self.request('GET', '/api/health')
+        self.assertEqual(status, 200)
+        self.assertTrue(body['ok'])
+        self.assertEqual(body['name'], 'Daybreak')
+        self.assertEqual(resp.getheader('Cache-Control'), 'no-store')
+
+    def test_signup_login_logout(self):
+        token = self.signup()
+        status, body, _ = self.request('GET', '/api/account', token=token)
+        self.assertEqual(status, 200)
+        self.assertEqual(body['user']['email'], 'student@example.com')
+        self.assertEqual(body['user']['entitlements']['plan'], 'free')
+
+        status, body, _ = self.request('POST', '/api/login', {'email': 'STUDENT@example.com', 'password': 'correct horse'})
+        self.assertEqual(status, 200)
+        token2 = body['token']
+        self.assertNotEqual(token, token2)
+
+        self.assertEqual(self.request('POST', '/api/logout', token=token2)[0], 200)
+        self.assertEqual(self.request('GET', '/api/account', token=token2)[0], 401)
+        self.assertEqual(self.request('GET', '/api/account', token=token)[0], 200)
+
+    def test_duplicate_and_validation(self):
+        self.signup()
+        status, body, _ = self.request('POST', '/api/signup', {'email': 'student@example.com', 'password': 'another one'})
+        self.assertEqual(status, 409)
+        self.assertEqual(body['code'], 'email_taken')
+        self.assertEqual(self.request('POST', '/api/signup', {'email': 'nope', 'password': 'long enough'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/signup', {'email': 'a@b.co', 'password': 'short'})[0], 400)
+
+    def test_bad_login(self):
+        self.signup()
+        status, body, _ = self.request('POST', '/api/login', {'email': 'student@example.com', 'password': 'wrong pass'})
+        self.assertEqual(status, 401)
+        status, body, _ = self.request('POST', '/api/login', {'email': 'ghost@example.com', 'password': 'wrong pass'})
+        self.assertEqual(status, 401)
+
+    def test_password_storage(self):
+        self.signup()
+        db = sqlite3.connect(self.server.cfg.db_path)
+        stored, = db.execute('SELECT password_hash FROM users').fetchone()
+        tok, = db.execute('SELECT token_hash FROM sessions').fetchone()
+        db.close()
+        algo, iters, salt, digest = stored.split('$')
+        self.assertEqual(algo, 'pbkdf2_sha256')
+        self.assertGreaterEqual(int(iters), 200_000)
+        self.assertNotIn('correct horse', stored)
+        self.assertEqual(len(tok), 64)           # sha256 hex, not the token itself
+        self.assertTrue(app.verify_password('correct horse', stored))
+        self.assertFalse(app.verify_password('correct horsf', stored))
+
+    def test_expired_token(self):
+        token = self.signup()
+        db = sqlite3.connect(self.server.cfg.db_path)
+        db.execute('UPDATE sessions SET expires_at = ?', (int(time.time()) - 1,))
+        db.commit()
+        db.close()
+        self.assertEqual(self.request('GET', '/api/progress', token=token)[0], 401)
+
+    def test_delete_account(self):
+        token = self.signup()
+        self.request('PUT', '/api/progress', {'data': {'keys': {'sat-app:history': '[]'}}}, token=token)
+        self.assertEqual(self.request('DELETE', '/api/account', {'password': 'wrong one'}, token=token)[0], 403)
+        self.assertEqual(self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=token)[0], 200)
+        self.assertEqual(self.request('GET', '/api/account', token=token)[0], 401)
+        db = sqlite3.connect(self.server.cfg.db_path)
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM progress').fetchone()[0], 0)
+        db.close()
+        # the email is free again
+        self.signup()
+
+
+class TestProgress(ServerCase):
+    cfg_overrides = {'max_progress_bytes': 4096}
+
+    def test_roundtrip(self):
+        token = self.signup()
+        status, body, _ = self.request('GET', '/api/progress', token=token)
+        self.assertEqual(body, {'data': None, 'updatedAt': 0})
+        blob = {'v': 1, 'keys': {'sat-app:history': '[{"when":"x"}]'}, 'stamps': {'sat-app:history': 5}}
+        status, body, _ = self.request('PUT', '/api/progress', {'data': blob, 'baseUpdatedAt': 0}, token=token)
+        self.assertEqual(status, 200, body)
+        updated = body['updatedAt']
+        status, body, _ = self.request('GET', '/api/progress', token=token)
+        self.assertEqual(body['data'], blob)
+        self.assertEqual(body['updatedAt'], updated)
+
+    def test_requires_auth(self):
+        self.assertEqual(self.request('GET', '/api/progress')[0], 401)
+        self.assertEqual(self.request('PUT', '/api/progress', {'data': {}})[0], 401)
+
+    def test_stale_base_is_rejected(self):
+        token = self.signup()
+        _, first, _ = self.request('PUT', '/api/progress', {'data': {'keys': {}}, 'baseUpdatedAt': 0}, token=token)
+        status, body, _ = self.request('PUT', '/api/progress', {'data': {'keys': {}}, 'baseUpdatedAt': 0}, token=token)
+        self.assertEqual(status, 409)
+        self.assertEqual(body['code'], 'stale')
+        status, _, _ = self.request('PUT', '/api/progress', {'data': {'keys': {}}, 'baseUpdatedAt': first['updatedAt']}, token=token)
+        self.assertEqual(status, 200)
+
+    def test_size_limit(self):
+        token = self.signup()
+        big = {'data': {'keys': {'sat-app:question-log': 'x' * 5000}}}
+        self.assertEqual(self.request('PUT', '/api/progress', big, token=token)[0], 413)
+
+    def test_rejects_foreign_and_excluded_keys(self):
+        token = self.signup()
+        for k in ('other:key', 'sat-app:auth', 'sat-app:report-queue'):
+            status, _, _ = self.request('PUT', '/api/progress', {'data': {'keys': {k: '1'}}}, token=token)
+            self.assertEqual(status, 400, k)
+
+    def test_users_are_isolated(self):
+        a = self.signup('a@example.com')
+        b = self.signup('b@example.com')
+        self.request('PUT', '/api/progress', {'data': {'keys': {'sat-app:seen': '["a"]'}}}, token=a)
+        self.assertIsNone(self.request('GET', '/api/progress', token=b)[1]['data'])
+
+
+class TestReports(ServerCase):
+    def test_report_and_admin_list(self):
+        report = {'questionId': 'm-alge-001', 'skill': 'linear-equations', 'section': 'math', 'reason': 'wrong-answer',
+                  'message': 'Key says B, should be C.', 'email': 'kid@example.com', 'clientId': 'abc123', 'appVersion': '2.0.0'}
+        status, body, _ = self.request('POST', '/api/report', report)
+        self.assertEqual(status, 201, body)
+        # retry from an offline queue with the same clientId doesn't duplicate
+        status, body2, _ = self.request('POST', '/api/report', report)
+        self.assertEqual(status, 200)
+        self.assertTrue(body2['duplicate'])
+        self.assertEqual(body2['id'], body['id'])
+
+        self.assertEqual(self.request('GET', '/api/admin/reports')[0], 401)
+        self.assertEqual(self.request('GET', '/api/admin/reports', token='wrong')[0], 401)
+        status, body, _ = self.request('GET', '/api/admin/reports', token='admin-secret')
+        self.assertEqual(status, 200)
+        self.assertEqual(body['count'], 1)
+        r = body['reports'][0]
+        self.assertEqual((r['questionId'], r['reason'], r['email']), ('m-alge-001', 'wrong-answer', 'kid@example.com'))
+
+    def test_report_validation(self):
+        self.assertEqual(self.request('POST', '/api/report', {'reason': 'spam'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/report', {'reason': 'typo', 'email': 'bad'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/report', {'reason': 'other'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/report', raw=b'not json', headers={'Content-Length': '8'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/report', {'reason': 'typo', 'message': 'x' * 20000})[0], 413)
+
+    def test_report_links_account(self):
+        token = self.signup('signed@example.com')
+        self.request('POST', '/api/report', {'reason': 'typo', 'questionId': 'q1'}, token=token)
+        _, body, _ = self.request('GET', '/api/admin/reports', token='admin-secret')
+        self.assertEqual(body['reports'][0]['email'], 'signed@example.com')
+
+    def test_cli_reports_and_resolve(self):
+        self.request('POST', '/api/report', {'reason': 'typo', 'questionId': 'q-cli', 'message': 'comma'})
+        out = io.StringIO()
+        with redirect_stdout(out):
+            app.main(['--db', self.server.cfg.db_path, 'reports'])
+        self.assertIn('q-cli', out.getvalue())
+        with redirect_stdout(io.StringIO()):
+            app.main(['--db', self.server.cfg.db_path, 'resolve', '1'])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            app.main(['--db', self.server.cfg.db_path, 'reports'])
+        self.assertIn('No open reports', out.getvalue())
+
+
+class TestAdminOff(ServerCase):
+    cfg_overrides = {'admin_token': ''}
+
+    def test_admin_disabled_without_token(self):
+        self.assertEqual(self.request('GET', '/api/admin/reports', token='')[0], 404)
+
+
+class TestRateLimits(ServerCase):
+    cfg_overrides = {'rate_login': (3, 60), 'rate_signup': (2, 60), 'rate_report': (2, 60)}
+
+    def test_login_limit(self):
+        for _ in range(3):
+            self.assertEqual(self.request('POST', '/api/login', {'email': 'x@example.com', 'password': 'wrong pass'})[0], 401)
+        status, body, resp = self.request('POST', '/api/login', {'email': 'x@example.com', 'password': 'wrong pass'})
+        self.assertEqual(status, 429)
+        self.assertTrue(int(resp.getheader('Retry-After')) > 0)
+
+    def test_signup_limit(self):
+        self.signup('one@example.com')
+        self.signup('two@example.com')
+        self.assertEqual(self.request('POST', '/api/signup', {'email': 'three@example.com', 'password': 'long enough'})[0], 429)
+
+    def test_report_limit(self):
+        for i in range(2):
+            self.assertEqual(self.request('POST', '/api/report', {'reason': 'typo', 'questionId': str(i)})[0], 201)
+        self.assertEqual(self.request('POST', '/api/report', {'reason': 'typo', 'questionId': 'z'})[0], 429)
+
+    def test_limiter_window(self):
+        rl = app.RateLimiter()
+        self.assertEqual(rl.hit('k', (1, 1)), 0)
+        self.assertGreater(rl.hit('k', (1, 1)), 0)
+
+
+class TestStaticAndHeaders(ServerCase):
+    def test_static_files_and_mime_types(self):
+        cases = {
+            '/': 'text/html', '/index.html': 'text/html', '/app.js': 'text/javascript', '/styles.css': 'text/css',
+            '/manifest.webmanifest': 'application/manifest+json', '/manifest.json': 'application/json',
+            '/font.woff2': 'font/woff2', '/icons/icon.svg': 'image/svg+xml', '/data/questions.json': 'application/json',
+        }
+        for path, ctype in cases.items():
+            status, _, resp = self.request('GET', path)
+            self.assertEqual(status, 200, path)
+            self.assertTrue(resp.getheader('Content-Type').startswith(ctype), (path, resp.getheader('Content-Type')))
+
+    def test_blocked_paths(self):
+        for path in ('/.secret', '/data/', '/../app.py', '/%2e%2e/app.py', '/nope.html'):
+            conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+            conn.putrequest('GET', path, skip_accept_encoding=True)
+            conn.endheaders()
+            resp = conn.getresponse()
+            resp.read()
+            conn.close()
+            self.assertEqual(resp.status, 404, path)
+
+    def test_security_headers(self):
+        _, _, resp = self.request('GET', '/')
+        self.assertEqual(resp.getheader('X-Content-Type-Options'), 'nosniff')
+        self.assertIn("frame-ancestors 'none'", resp.getheader('Content-Security-Policy'))
+        self.assertEqual(resp.getheader('Cache-Control'), 'no-cache')
+        self.assertNotIn('Python', resp.getheader('Server'))
+
+    def test_cors(self):
+        _, _, resp = self.request('GET', '/api/health', headers={'Origin': 'https://example.github.io'})
+        self.assertEqual(resp.getheader('Access-Control-Allow-Origin'), 'https://example.github.io')
+        _, _, resp = self.request('GET', '/api/health', headers={'Origin': 'https://evil.example'})
+        self.assertIsNone(resp.getheader('Access-Control-Allow-Origin'))
+        status, _, resp = self.request('OPTIONS', '/api/progress', headers={
+            'Origin': 'https://example.github.io', 'Access-Control-Request-Method': 'PUT'})
+        self.assertEqual(status, 204)
+        self.assertIn('PUT', resp.getheader('Access-Control-Allow-Methods'))
+        self.assertIn('Authorization', resp.getheader('Access-Control-Allow-Headers'))
+
+    def test_unknown_api_and_methods(self):
+        self.assertEqual(self.request('GET', '/api/nope')[0], 404)
+        self.assertEqual(self.request('GET', '/api/login')[0], 405)
+        self.assertEqual(self.request('POST', '/index.html', {})[0], 405)
+
+    def test_keepalive_after_rejected_body(self):
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        conn.request('POST', '/api/report', body=json.dumps({'reason': 'spam'}), headers={'Content-Type': 'application/json'})
+        r = conn.getresponse(); r.read()
+        self.assertEqual(r.status, 400)
+        conn.request('GET', '/api/health')
+        r = conn.getresponse()
+        self.assertEqual(json.loads(r.read())['ok'], True)
+        conn.close()
+
+
+class TestConfig(unittest.TestCase):
+    def test_parse_rate(self):
+        self.assertEqual(app.parse_rate('5/60', (1, 1)), (5, 60))
+        self.assertEqual(app.parse_rate('junk', (1, 1)), (1, 1))
+
+    def test_env_file(self):
+        with tempfile.NamedTemporaryFile('w', suffix='.env', delete=False) as fh:
+            fh.write('# comment\nDAYBREAK_TEST_X="hello"\n')
+        try:
+            os.environ.pop('DAYBREAK_TEST_X', None)
+            app.load_env_file(fh.name)
+            self.assertEqual(os.environ['DAYBREAK_TEST_X'], 'hello')
+        finally:
+            os.unlink(fh.name)
+            os.environ.pop('DAYBREAK_TEST_X', None)
+
+    def test_iterations_floor(self):
+        self.assertGreaterEqual(app.Config(iterations=1000).iterations, 200_000)
+
+    def test_backup(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, 'a.sqlite3')
+            app.Store(src)
+            with redirect_stdout(io.StringIO()):
+                app.main(['--db', src, 'backup', os.path.join(d, 'b', 'copy.sqlite3')])
+            db = sqlite3.connect(os.path.join(d, 'b', 'copy.sqlite3'))
+            self.assertIn('users', [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")])
+            db.close()
+
+
+if __name__ == '__main__':
+    unittest.main()
