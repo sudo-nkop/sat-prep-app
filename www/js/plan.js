@@ -510,7 +510,8 @@
           <span class="ob-check">${ICON_CHECK}</span>
           <span><strong>I haven't booked yet</strong><small>We'll plan for 8 weeks out. You can change it any time.</small></span>
         </button>
-        ${ob.testDate ? `<p class="ob-note" id="ob-date-note">${diffDays(t, ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}</p>` : '<p class="ob-note" id="ob-date-note">&nbsp;</p>'}`;
+        ${ob.testDate ? `<p class="ob-note" id="ob-date-note">${diffDays(t, ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}</p>` : '<p class="ob-note" id="ob-date-note">&nbsp;</p>'}
+        ${document.getElementById('screen-account') ? '<p class="ob-login">Used Daybreak on another device? <button type="button" class="btn-link" id="ob-login">Log in</button> to bring your plan and progress back.</p>' : ''}`;
     } else if (ob.step === 2) {
       body = `
         <h2 class="ob-title">Set your goal</h2>
@@ -562,7 +563,10 @@
     } else if (t.dataset.target) { ob.target = Number(t.dataset.target); renderOnboarding(); }
     else if (t.dataset.minutes) { ob.minutes = Number(t.dataset.minutes); renderOnboarding(); }
     else if (t.id === 'ob-back') { ob.step = Math.max(1, ob.step - 1); renderOnboarding(); }
-    else if (t.id === 'ob-skip') {
+    else if (t.id === 'ob-login') {
+      // Don't save a plan yet: logging in restores the one from the account.
+      go('screen-account');
+    } else if (t.id === 'ob-skip') {
       savePlan({ v: 1, skipped: true, at: today() });
       ob = null; go('screen-home', false);
     } else if (t.id === 'ob-next') {

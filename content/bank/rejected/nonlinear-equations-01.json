@@ -1,0 +1,52 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-0002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "What are the solutions to $x^2 + 2x - 15 = 0$?",
+   "choices": {
+    "A": "$x = 5$ and $x = -3$",
+    "B": "$x = 3$ and $x = 5$",
+    "C": "$x = -15$ and $x = 1$",
+    "D": "$x = -5$ and $x = 3$"
+   },
+   "answer": "D",
+   "explanation": "We need two numbers with product $-15$ and sum $2$: these are $5$ and $-3$. So $x^2 + 2x - 15 = (x + 5)(x - 3)$. Setting each factor equal to zero gives $x = -5$ and $x = 3$. Check: $25 - 10 - 15 = 0$ and $9 + 6 - 15 = 0$.",
+   "rationales": {
+    "A": "These have the signs reversed; they solve $(x - 5)(x + 3) = 0$, which expands to $x^2 - 2x - 15$, not $x^2 + 2x - 15$.",
+    "B": "This ignores the signs entirely; $(x - 3)(x - 5)$ expands to $x^2 - 8x + 15$, which has the wrong middle and constant terms.",
+    "C": "This pairs the constant term with 1, but $(x + 15)(x - 1)$ expands to $x^2 + 14x - 15$, so the middle term is wrong."
+   },
+   "reject_reason": "near-duplicate: same item as core c-nonlinear-equations-009 (same numbers/expression up to a sign or wording, same choice set)"
+  },
+  {
+   "id": "b-nonlinear-equations-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "If $2^{x+1} = 32$, what is the value of $x$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$6$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Write 32 as a power of 2: $32 = 2^5$. The equation becomes $2^{x+1} = 2^5$. Because the bases are equal, the exponents must be equal: $x + 1 = 5$, so $x = 4$. Check: $2^{4+1} = 2^5 = 32$.",
+   "rationales": {
+    "B": "This is the value of the exponent $x + 1$, not of $x$; the student stopped before subtracting 1 from both sides.",
+    "C": "This adds 1 to the exponent 5 instead of subtracting it; $2^{6+1} = 128$, not 32.",
+    "D": "This treats $2^{x+1}$ as multiplication, $2(x + 1) = 32$, instead of as a power of 2."
+   },
+   "reject_reason": "near-duplicate: same item as core c-nonlinear-equations-017 (same numbers/expression up to a sign or wording, same choice set)"
+  }
+ ]
+}
