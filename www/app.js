@@ -1,4 +1,4 @@
-// SAT Practice — single-file app logic
+// Daybreak (SAT prep) — single-file app logic
 // Data: data/questions.json
 // Storage: localStorage under namespace "sat-app:*"
 
@@ -13,6 +13,8 @@ const KEY = {
   deleted: 'sat-app:deleted',
   questionLog: 'sat-app:question-log',
 };
+
+const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'Daybreak';
 
 const DEFAULT_SETTINGS = { reminderHours: 24, theme: 'dark', accentColor: '' };
 
@@ -138,7 +140,7 @@ function addMasteredIds(ids) {
 const screens = ['home', 'practice-setup', 'test-setup', 'endless-setup', 'quiz', 'results', 'cheatsheets', 'history', 'settings', 'import', 'module-break', 'pre-review'];
 const screenStack = ['screen-home'];
 const SCREEN_TITLES = {
-  'screen-home': 'SAT Practice',
+  'screen-home': APP_NAME,
   'screen-practice-setup': 'Practice',
   'screen-test-setup': 'Timed Test',
   'screen-endless-setup': 'Endless Mode',
@@ -164,7 +166,7 @@ function go(id, push = true) {
   if (push) screenStack.push(id);
   document.getElementById('back-btn').hidden = screenStack.length <= 1;
   const quizTitle = currentSession?.mode === 'test' ? 'Test' : currentSession?.mode === 'endless' ? 'Endless' : 'Practice';
-  document.getElementById('page-title').textContent = id === 'screen-quiz' ? quizTitle : (SCREEN_TITLES[id] || 'SAT Practice');
+  document.getElementById('page-title').textContent = id === 'screen-quiz' ? quizTitle : (SCREEN_TITLES[id] || APP_NAME);
   if (id === 'screen-home') refreshHome();
   window.scrollTo(0, 0);
   emit('screen:shown', id);
@@ -2401,7 +2403,7 @@ async function enableNotifications() {
   const perm = await Notification.requestPermission();
   document.getElementById('notif-status').textContent = `Permission: ${perm}`;
   if (perm === 'granted') {
-    new Notification('SAT Practice', { body: 'Reminders enabled. Keep up the streak!' });
+    new Notification(APP_NAME, { body: 'Reminders are on. One set a day keeps your streak going.' });
     scheduleReminder();
   }
 }
@@ -2413,12 +2415,12 @@ function scheduleReminder() {
   const next = last + s.reminderHours * 3600 * 1000;
   const wait = next - Date.now();
   if (wait <= 0) {
-    new Notification('SAT Practice', { body: 'Time for some practice!' });
+    new Notification(APP_NAME, { body: 'Time for today\'s SAT practice.' });
     save(KEY.lastOpen, Date.now());
   } else {
     setTimeout(() => {
       if (document.hidden) {
-        new Notification('SAT Practice', { body: 'Time for some practice!' });
+        new Notification(APP_NAME, { body: 'Time for today\'s SAT practice.' });
       }
       scheduleReminder();
     }, Math.min(wait, 6 * 3600 * 1000));
@@ -2518,19 +2520,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('calc-close').onclick = closeCalc;
   calcBackdrop.addEventListener('click', closeCalc);
 
-  // report button
+  // report button: in-app report sheet (js/account.js)
   document.getElementById('quiz-report').onclick = () => {
     const q = currentSession?.questions[currentSession?.idx];
-    const title = encodeURIComponent('Bad question report');
-    const body = encodeURIComponent(
-      `**Question ID:** ${q?.id ?? 'unknown'}\n\n` +
-      `**Question:** ${q?.prompt ?? ''}\n\n` +
-      `**Issue:**\n<!-- Describe what's wrong: incorrect answer, bad wording, not SAT-relevant, etc. -->`
-    );
-    window.open(
-      `https://github.com/sudo-nkop/sat-prep-app/issues/new?labels=bad-question&title=${title}&body=${body}`,
-      '_blank', 'noopener'
-    );
+    if (typeof openReportSheet === 'function') openReportSheet(q);
   };
 
   // theme toggle inside calc panel
