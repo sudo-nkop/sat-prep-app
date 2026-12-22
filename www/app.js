@@ -2606,12 +2606,29 @@ function scheduleReminder() {
 }
 
 // ---------- service worker / PWA ----------
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    // Reading navigator.serviceWorker throws in an opaque-origin sandboxed frame.
-    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* no offline cache here */ }
-  });
-}
+// The service worker serves the cached copy first, so after a deploy the new version takes
+// control in the background. Reload into it as soon as that's harmless: right away on Home,
+// otherwise the next time the student comes back to Home (never mid-question).
+try {
+  // Reading navigator.serviceWorker throws in an opaque-origin sandboxed frame.
+  if ('serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker;
+    const hadController = !!sw.controller;   // false on the very first visit: nothing to replace
+    let reloading = false;
+    const reloadIntoUpdate = () => { if (!reloading) { reloading = true; location.reload(); } };
+    const onHome = () => { const cur = document.querySelector('.screen:not([hidden])'); return !cur || cur.id === 'screen-home'; };
+    sw.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      if (onHome()) reloadIntoUpdate();
+      else on('screen:shown', id => { if (id === 'screen-home') reloadIntoUpdate(); });
+    });
+    window.addEventListener('load', () => { sw.register('sw.js').catch(() => {}); });
+    // An installed app can stay open for days: look for a new version whenever it comes back.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) sw.getRegistration().then(r => r && r.update()).catch(() => {});
+    });
+  }
+} catch (e) { /* no offline cache here */ }
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
