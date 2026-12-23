@@ -3,9 +3,10 @@
 #
 #   bash deploy/mac-install.sh server
 #   bash deploy/mac-install.sh tunnel
+#   bash deploy/mac-install.sh offsite
 #
 # Installs system LaunchDaemons that run as the _daybreak role account. Safe to re-run:
-# it keeps the database, env file and tunnel token. See deploy/README.md.
+# it keeps the database, env file, tunnel token and recovery key. See deploy/README.md.
 set -euo pipefail
 
 APP_DIR="/usr/local/daybreak"
@@ -210,9 +211,20 @@ install_tunnel() {
   echo "  curl https://sat-api.constantinodev.com/api/health"
 }
 
+# Encrypted copies of the backups in Cloudflare R2. offsite.py asks for the settings itself, as the service
+# account, so no secret passes through this script or any command's arguments.
+install_offsite() {
+  preflight com.daybreak.server
+  [ -d "$DATA_DIR/backups" ] || die "Install the server first: bash deploy/mac-install.sh server"
+  [ -x /usr/bin/openssl ] || die "/usr/bin/openssl not found. Nothing changed."
+  as_svc /usr/bin/python3 "$APP_DIR/server/offsite.py" --data "$DATA_DIR" setup \
+    || die "Off-Mac copies were NOT set up or changed. The server and its local backups are unaffected. To try again: bash deploy/mac-install.sh offsite"
+}
+
 cd /
 case "$MODE" in
   server) install_server ;;
   tunnel) install_tunnel ;;
-  *) die "usage: mac-install.sh server|tunnel" ;;
+  offsite) install_offsite ;;
+  *) die "usage: mac-install.sh server|tunnel|offsite" ;;
 esac

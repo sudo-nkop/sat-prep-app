@@ -50,7 +50,7 @@ python3 server/app.py           # http://127.0.0.1:8765
 ## Deployment
 
 - `sat.constantinodev.com`: a Cloudflare Worker serves `www/`, static files only.
-- `sat-api.constantinodev.com`: the API and its SQLite database run on the owner's Mac behind a free Cloudflare Tunnel, so no ports are open and no user data is stored in Cloudflare.
+- `sat-api.constantinodev.com`: the API and its SQLite database run on the owner's Mac behind a free Cloudflare Tunnel, so no ports are open. Cloudflare stores no user data, except encrypted backup copies if you turn them on.
 - On the Mac, `deploy/mac-install.sh` installs the server and the tunnel as LaunchDaemons under an unprivileged account.
 
 If the Mac is off, the app still works. People can practice, and their progress and reports wait on the device until the API is back. Steps are in `deploy/README.md`.

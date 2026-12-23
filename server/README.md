@@ -71,5 +71,7 @@ python3 server/app.py reset-password <email>     # prompts; --password-stdin for
 python3 server/app.py backup <dest.sqlite3>      # consistent copy while the server runs
 ```
 
+`offsite.py` keeps encrypted copies of the backups in Cloudflare R2: see `deploy/README.md`.
+
 On the Mac, run these as the `_daybreak` account with the installed env file; the exact command is in `deploy/README.md`.
 Deployment: see `deploy/README.md`.

@@ -1,6 +1,7 @@
 # Deploying Daybreak
 
-User data (accounts, progress, error reports) lives on the owner's Mac, not in Cloudflare:
+User data (accounts, progress, error reports) lives on the owner's Mac. Cloudflare stores none of it, except
+encrypted backup copies if you turn on [off-Mac copies](#off-mac-copies-cloudflare-r2):
 
 ```
 students ──► https://sat.constantinodev.com       Cloudflare Worker "daybreak": static app only, no database
@@ -106,6 +107,103 @@ To restore: `launchctl bootout system/com.daybreak.server`, then
 `cd "/Library/Application Support/Daybreak" && rm -f daybreak.sqlite3-wal daybreak.sqlite3-shm && sudo -u _daybreak cp backups/<snapshot> daybreak.sqlite3`,
 then `bash /usr/local/daybreak/deploy/mac-install.sh server`.
 
+## Off-Mac copies (Cloudflare R2)
+
+Optional. Each finished backup is also compressed, encrypted on the Mac, and uploaded to a private R2 bucket,
+so losing the Mac doesn't lose the data. Cloudflare only ever gets encrypted files named by date.
+
+| Copies | Uploaded |
+|---|---|
+| `daily/` | every daily backup |
+| `login/` | the latest login or logout backup, at most one every 15 minutes |
+
+If an upload fails, it's tried 3 more times over about 13 minutes, then one line goes to the log and the next
+backup tries again. An upload is skipped, and logged, if it would leave less than 5 GB free on the disk. The
+server, logins and the backups on the Mac carry on as usual either way.
+
+### Set up
+
+In the Cloudflare dashboard:
+
+1. **R2 > Create bucket.** Keep it private: no public access, no custom domain, no jurisdiction.
+2. In the bucket's **Settings > Object lifecycle rules**, delete objects under `daily/` after 30 days and under
+   `login/` after 3 days. Nothing on the Mac deletes copies, so without these rules they pile up forever.
+3. **R2 > Manage API tokens > Create.** Permission **Object Read & Write**, applied to **this bucket only**.
+   Keep the page open: it shows the access key ID and the secret once.
+
+Then on the Mac:
+
+```bash
+bash /usr/local/daybreak/deploy/mac-install.sh offsite
+```
+
+It asks for the bucket name, account ID, access key ID and secret, shows your **recovery key**, then uploads a
+small test file, downloads it, decrypts it and compares it. Off-Mac copies are on only if it says `It works`.
+Run it again to change the settings: it keeps the recovery key.
+
+### The recovery key
+
+Save it in your password manager, with the R2 access key and secret beside it. **If the Mac is lost, the copies
+can't be opened without it, by you, Cloudflare or anyone else.** While the Mac still works, you can read it again
+(as root):
+
+```bash
+cat "/Library/Application Support/Daybreak/offsite/recovery-key"
+```
+
+### Check it
+
+```bash
+sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/offsite.py status
+grep -h "Off-Mac copy failed" /Library/Logs/Daybreak/*.err.log | tail -n 3
+```
+
+### Restore
+
+This works on any Mac or Linux computer with Python 3.9+ and `openssl`, from a clone of this repository. It asks
+for the R2 settings and the recovery key, never overwrites a file, and ends with SQLite's integrity check:
+
+```bash
+python3 server/offsite.py list
+python3 server/offsite.py restore daily/20261223-042003Z.enc ~/daybreak-restored.sqlite3
+```
+
+On a new Mac:
+
+1. Install the server (see [Install over SSH on the Mac](#install-over-ssh-on-the-mac)).
+2. Restore the newest copy into its data folder:
+
+   ```bash
+   sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/offsite.py list
+   sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/offsite.py restore daily/<name>.enc "/Library/Application Support/Daybreak/backups/from-r2.sqlite3"
+   ```
+
+3. Put `from-r2.sqlite3` in place as the backup section above describes.
+4. Run `mac-install.sh offsite` again. It makes a **new** recovery key. Save it, and keep the old one until the
+   old copies have expired.
+
+Try a restore now and then: a backup nobody has opened is only a hope.
+
+### Storage and cost
+
+R2's free allowance is 10 GB and 1 million uploads a month. This makes at most about 3,000 uploads a month. The
+table assumes the two rules above (which can run a day late) and that a copy is half the size of the database:
+
+| Database | Quiet: 5 login copies a day | Most possible: 96 a day |
+|---|---|---|
+| 1 MB | 0.03 GB | 0.2 GB |
+| 10 MB | 0.3 GB | 2 GB |
+| 50 MB | 1.3 GB | 10 GB |
+| 300 MB | 8 GB | 62 GB |
+
+Past 10 GB, R2 charges about $0.015 per GB a month. To use less, shorten the `login/` rule first. `status` shows
+the real size of a copy. One upload holds up to 4.9 GB.
+
+### Deleted accounts
+
+A deleted account stays inside the encrypted copies made before the deletion until they expire: up to about 31
+days with the rules above. If you restore an older copy, delete the account again.
+
 ## Uninstall
 
 ```bash
@@ -115,7 +213,8 @@ rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/
 rm -rf /usr/local/daybreak
 ```
 
-This keeps the data, logs and the `_daybreak` account that owns them. To delete those too, for good:
+This keeps the data, logs and the `_daybreak` account that owns them. Copies in R2 stay until they expire, or
+until you empty the bucket in the dashboard. To delete those too, for good:
 
 ```bash
 rm -rf "/Library/Application Support/Daybreak" /Library/Logs/Daybreak
