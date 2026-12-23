@@ -29,6 +29,7 @@ node tests/e2e/layout.js            # 4 viewports: overflow, overlap, tap target
 node tests/e2e/robustness.js        # storage full / blocked / corrupt, 20k log rows, Fast 3G load
 node tests/e2e/sandbox.js           # app in a sandboxed iframe (preview link): no modals, no API
 node tests/e2e/content_check.js     # render scan of every question + random sample to read
+QA_DB=/tmp/qa.db node tests/e2e/paywall.js  # paywall off/on: limits, Pay later, grant-pass restore, expiry
 ```
 
 ## Options (environment variables)
@@ -38,6 +39,8 @@ node tests/e2e/content_check.js     # render scan of every question + random sam
 - `SKIP_3G=1` — `robustness.js` skips the throttled load measurement (about a minute).
 - `SHOTS=/some/dir` — `layout.js` saves a screenshot per screen and viewport there.
 - `SAMPLE=60`, `SAMPLE_OUT=/tmp/sample.txt` — `content_check.js` sample size and output file.
+- `QA_DB` — the server's database file, for `paywall.js` (it runs `server/app.py grant-pass` against it; default `/tmp/qa.db`).
+- `SHOTS=docs/screenshots/paywall` — `paywall.js` also saves its screenshots there.
 
 Errors from `www.desmos.com` and other blocked third-party hosts are ignored (see `IGNORE` in
 `lib.js`). The scripts block the service worker so each run sees the current files.
