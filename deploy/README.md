@@ -327,9 +327,12 @@ server, logins and the backups on the Mac carry on as usual either way.
 In the Cloudflare dashboard:
 
 1. **R2 > Create bucket.** Keep it private: no public access, no custom domain, no jurisdiction.
-2. In the bucket's **Settings > Object lifecycle rules**, delete objects under `daily/` after 30 days and under
-   `login/` after 3 days. Nothing on the Mac deletes copies, so without these rules they pile up forever.
-3. **R2 > Manage API tokens > Create.** Permission **Object Read & Write**, applied to **this bucket only**.
+2. In the bucket's **Settings > Object lifecycle rules**, delete objects under `daily/` after 90 days and under
+   `login/` after 3 days. Nothing on the Mac deletes copies, so without these rules they pile up forever. The
+   rules also run if uploads stop: 90 days is your time to notice, so [check](#check-it) every month.
+3. Optional: under **Settings > Bucket lock rules**, lock `daily/` for 30 days. Until then nobody can delete or
+   replace a daily copy, not even someone who breaks into the Mac and steals its R2 key.
+4. **R2 > Manage API tokens > Create.** Permission **Object Read & Write**, applied to **this bucket only**.
    Keep the page open: it shows the access key ID and the secret once.
 
 Then on the Mac:
@@ -338,7 +341,8 @@ Then on the Mac:
 bash /usr/local/daybreak/deploy/mac-install.sh offsite
 ```
 
-It asks for the bucket name, account ID, access key ID and secret, shows your **recovery key**, then uploads a
+It asks for the bucket name, account ID, access key ID and secret. The first time, it shows your **recovery
+key** and has you copy it back from your password manager: until you do, the key isn't kept. Then it uploads a
 small test file, downloads it, decrypts it and compares it. Off-Mac copies are on only if it says `It works`.
 Run it again to change the settings: it keeps the recovery key.
 
@@ -354,6 +358,9 @@ cat "/Library/Application Support/Daybreak/offsite/recovery-key"
 
 ### Check it
 
+`status` lists what is in the bucket now, warns if there is no daily copy from the last 48 hours, and shows the
+latest upload of each kind that failed. Only a [restore](#restore-from-r2) proves that a copy opens.
+
 ```bash
 sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/offsite.py status
 grep -h "Off-Mac copy failed" /Library/Logs/Daybreak/*.err.log* | sort | tail -n 3
@@ -362,7 +369,10 @@ grep -h "Off-Mac copy failed" /Library/Logs/Daybreak/*.err.log* | sort | tail -n
 ### Restore from R2
 
 This works on any Mac or Linux computer with Python 3.9+ and `openssl`, from a clone of this repository. It asks
-for the R2 settings and the recovery key, never overwrites a file, and ends with SQLite's integrity check:
+for the R2 settings and the recovery key, never overwrites a file, and ends with SQLite's integrity check. Like
+uploads, it leaves at least 5 GB free on the disk. It refuses a copy that was changed or renamed, and shows when
+the copy was made. **Read that date**: someone with access to the bucket can't forge a copy, but could remove the
+newest ones.
 
 ```bash
 python3 server/offsite.py list
@@ -389,21 +399,21 @@ Try a restore now and then: a backup nobody has opened is only a hope.
 ### Storage and cost
 
 R2's free allowance is 10 GB and 1 million uploads a month. This makes at most about 3,000 uploads a month. The
-table assumes the two rules above (which can run a day late) and that a copy is half the size of the database:
+table assumes the two expiry rules above (they can run a day late) and that a copy is half the database's size:
 
 | Database | Quiet: 5 login copies a day | Most possible: 96 a day |
 |---|---|---|
-| 1 MB | 0.03 GB | 0.2 GB |
-| 10 MB | 0.3 GB | 2 GB |
-| 50 MB | 1.3 GB | 10 GB |
-| 300 MB | 8 GB | 62 GB |
+| 1 MB | 0.06 GB | 0.2 GB |
+| 10 MB | 0.6 GB | 2.4 GB |
+| 50 MB | 3 GB | 12 GB |
+| 300 MB | 17 GB | 71 GB |
 
-Past 10 GB, R2 charges about $0.015 per GB a month. To use less, shorten the `login/` rule first. `status` shows
-the real size of a copy. One upload holds up to 4.9 GB.
+Past 10 GB, R2 charges about $0.015 per GB a month. To use less, shorten the `login/` rule first. `list` shows
+the real size of each copy. One upload holds up to 4.9 GB.
 
 ### Deleted accounts
 
-A deleted account stays inside the encrypted copies made before the deletion until they expire: up to about 31
+A deleted account stays inside the encrypted copies made before the deletion until they expire: up to about 91
 days with the rules above. If you restore an older copy, delete the account again.
 
 ## Uninstall

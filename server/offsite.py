@@ -12,7 +12,8 @@ the bucket expire old copies.
 
 A copy is `openssl enc` output (AES-256-CBC) of the gzipped database, then an 8-byte marker, a 32-byte random
 salt and the HMAC-SHA256 of everything before it. The AES passphrase and the HMAC key are derived from the
-recovery key and that salt, so both, and the IV openssl derives, are new for every copy.
+recovery key, that salt and the copy's name in the bucket. So both, and the IV openssl derives, are new for
+every copy, and a copy that was renamed doesn't open.
 """
 
 import argparse
@@ -32,6 +33,7 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import socket
 import sqlite3
 import ssl
@@ -48,9 +50,11 @@ DATA_DIR = '/Library/Application Support/Daybreak'
 OPENSSL = '/usr/bin/openssl' if os.path.exists('/usr/bin/openssl') else 'openssl'
 RETRY_WAITS = (30, 120, 600)     # seconds before each new try
 LOGIN_EVERY = 15 * 60            # seconds between the starts of login uploads
-RESERVE = 5 * 1024 ** 3          # bytes an upload's temporary files must leave free on the disk
+RESERVE = 5 * 1024 ** 3          # bytes that uploads and restores must leave free on the disk
 MAX_UPLOAD = 4900 * 1024 ** 2    # R2 takes just under 5 GiB in one request
+DAILY_LATE = 48 * 3600           # seconds after which the newest daily copy is a warning
 CHUNK = 1 << 16
+NO_ROOM = 'not enough free disk space (it must leave %d GB free)'
 MAGIC = b'DBOFF01\n'
 TRAILER = len(MAGIC) + 32 + 32
 OBJECT = re.compile(r'(daily|login)/[0-9]{8}-[0-9]{6}Z\.enc')
@@ -89,11 +93,16 @@ def save_private(path, text):
 
 
 def load_settings(folder):
+    """The saved R2 settings, or None if there are none."""
     try:
         with open(os.path.join(folder, 'settings.json')) as f:
             r2 = json.load(f)
         if all(re.fullmatch(pattern, r2[name]) for name, pattern in SETTINGS.items()):
             return r2
+    except FileNotFoundError:
+        return None
+    except PermissionError:
+        raise OffsiteError("can't read the settings in %s: run this as root or _daybreak" % folder)
     except (ValueError, KeyError, TypeError):
         pass
     raise OffsiteError('the saved R2 settings are damaged; run mac-install.sh offsite again')
@@ -110,6 +119,13 @@ def load_status(folder):
 
 def configured(folder):
     return os.path.isfile(os.path.join(folder, 'settings.json'))
+
+
+def write(out, chunk):
+    """For files of unknown size: stops before the disk is nearly full."""
+    if shutil.disk_usage(out.fileno()).free < len(chunk) + RESERVE:
+        raise OffsiteError(NO_ROOM % (RESERVE // 1024 ** 3))
+    out.write(chunk)
 
 
 # ---------------------------------------------------------------- encryption
@@ -130,70 +146,80 @@ def parse_key(text):
     return raw
 
 
-def derive(key, salt):
+def derive(key, salt, name):
     """The AES passphrase and the HMAC key for one copy."""
-    raw = parse_key(key)
-    return (hmac.new(raw, b'daybreak offsite encrypt' + salt, 'sha256').hexdigest(),
-            hmac.new(raw, b'daybreak offsite authenticate' + salt, 'sha256').digest())
+    raw, context = parse_key(key), salt + name.encode()
+    return (hmac.new(raw, b'daybreak offsite encrypt' + context, 'sha256').hexdigest(),
+            hmac.new(raw, b'daybreak offsite authenticate' + context, 'sha256').digest())
 
 
 @contextlib.contextmanager
-def openssl(mode, passphrase, source, stdout):
-    """Runs `openssl enc` on a file. The passphrase goes through a pipe: never arguments or environment."""
-    command = [OPENSSL, 'enc', mode, '-aes-256-cbc', '-md', 'sha256', '-pbkdf2', '-iter', '10000',
-               '-pass', 'stdin', '-in', source]
+def openssl(mode, passphrase, stdin, stdout):
+    """Runs `openssl enc`. The passphrase goes through a pipe of its own: never arguments or environment."""
+    read_end, write_end = os.pipe()
+    with open(read_end, 'rb'):
+        with open(write_end, 'wb') as f:
+            f.write(passphrase.encode() + b'\n')
+        command = [OPENSSL, 'enc', mode, '-aes-256-cbc', '-md', 'sha256', '-pbkdf2', '-iter', '10000',
+                   '-pass', 'fd:%d' % read_end]
+        try:
+            p = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=subprocess.DEVNULL,
+                                 pass_fds=[read_end], env={'PATH': os.environ.get('PATH', os.defpath)})
+        except OSError as e:
+            raise OffsiteError("openssl didn't start (%s)" % reason(e))
     try:
-        p = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=subprocess.DEVNULL,
-                             env={'PATH': os.environ.get('PATH', os.defpath)})
-    except OSError as e:
-        raise OffsiteError("openssl didn't start (%s)" % reason(e))
-    try:
-        with contextlib.suppress(BrokenPipeError), p.stdin:
-            p.stdin.write(passphrase.encode() + b'\n')
         yield p
         if p.wait():
             raise OffsiteError('openssl failed')
+    except BrokenPipeError:
+        raise OffsiteError('openssl failed')
     finally:
         if p.poll() is None:
             p.kill()
             p.wait()
-        if p.stdout:
-            p.stdout.close()
+        for pipe in (p.stdin, p.stdout):
+            with contextlib.suppress(BrokenPipeError):
+                if pipe:
+                    pipe.close()
 
 
-def encrypt(source, dest, key):
-    """Write the encrypted copy of `source`. Returns its SHA-256 and size."""
+def packed(f):
+    """The file's contents in gzip format, piece by piece."""
+    z = zlib.compressobj(6, zlib.DEFLATED, 31)
+    for chunk in iter(lambda: f.read(CHUNK), b''):
+        yield z.compress(chunk)
+    yield z.flush()
+
+
+def encrypt(source, dest, key, name):
+    """Write the encrypted copy of `source`, to be stored as `name`. Returns its SHA-256 and size.
+    The compressed data goes straight to openssl, so nothing readable is left behind by a killed run."""
     salt = secrets.token_bytes(32)
-    passphrase, mac_key = derive(key, salt)
-    packed = dest + '.gz'
-    try:
-        with open(source, 'rb') as f, open(os.open(packed, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600), 'wb') as out:
-            with gzip.GzipFile(filename='', fileobj=out, mode='wb', compresslevel=6) as z:
-                shutil.copyfileobj(f, z, CHUNK)
-        with open(os.open(dest, os.O_CREAT | os.O_TRUNC | os.O_RDWR, 0o600), 'w+b') as out:
-            with openssl('-e', passphrase, packed, out):
-                pass
-            # LibreSSL exits 0 even when the disk filled up, so check the length: 16 bytes of header, then padding.
-            size = os.path.getsize(dest)
-            if size != 16 + (os.path.getsize(packed) // 16 + 1) * 16:
-                raise OffsiteError('openssl wrote an incomplete file (is the disk full?)')
-            mac, sha = hmac.new(mac_key, digestmod='sha256'), hashlib.sha256()
-            out.seek(0)
-            for chunk in iter(lambda: out.read(CHUNK), b''):
-                mac.update(chunk)
-                sha.update(chunk)
-            mac.update(MAGIC + salt)
-            trailer = MAGIC + salt + mac.digest()
-            out.write(trailer)
-            sha.update(trailer)
-        return sha.hexdigest(), size + TRAILER
-    finally:
-        with contextlib.suppress(FileNotFoundError):
-            os.remove(packed)
+    passphrase, mac_key = derive(key, salt, name)
+    size = 0
+    with open(os.open(dest, os.O_CREAT | os.O_TRUNC | os.O_RDWR, 0o600), 'w+b') as out:
+        with open(source, 'rb') as f, openssl('-e', passphrase, subprocess.PIPE, out) as p:
+            for piece in packed(f):
+                p.stdin.write(piece)
+                size += len(piece)
+            p.stdin.close()
+        # LibreSSL exits 0 even when the disk filled up, so check the length: 16 bytes of header, then padding.
+        if os.path.getsize(dest) != 16 + (size // 16 + 1) * 16:
+            raise OffsiteError('openssl wrote an incomplete file (is the disk full?)')
+        mac, sha = hmac.new(mac_key, digestmod='sha256'), hashlib.sha256()
+        out.seek(0)
+        for chunk in iter(lambda: out.read(CHUNK), b''):
+            mac.update(chunk)
+            sha.update(chunk)
+        mac.update(MAGIC + salt)
+        trailer = MAGIC + salt + mac.digest()
+        out.write(trailer)
+        sha.update(trailer)
+        return sha.hexdigest(), out.tell()
 
 
-def decrypt(source, dest, key):
-    """Check the downloaded file `source`, and only then decrypt it. Shortens `source`."""
+def decrypt(source, dest, key, name):
+    """Check that `source` is the copy that was stored as `name`, and only then decrypt it. Shortens `source`."""
     with open(source, 'r+b') as f:
         size = f.seek(0, os.SEEK_END) - TRAILER
         f.seek(max(size, 0))
@@ -201,7 +227,7 @@ def decrypt(source, dest, key):
         if size <= 0 or not trailer.startswith(MAGIC):
             raise OffsiteError("this isn't a complete Daybreak copy: it was changed or cut off")
         salt, tag = trailer[-64:-32], trailer[-32:]
-        passphrase, mac_key = derive(key, salt)
+        passphrase, mac_key = derive(key, salt, name)
         mac, left = hmac.new(mac_key, digestmod='sha256'), size
         f.seek(0)
         while left:
@@ -210,14 +236,17 @@ def decrypt(source, dest, key):
             mac.update(chunk)
         mac.update(MAGIC + salt)
         if not hmac.compare_digest(mac.digest(), tag):
-            raise OffsiteError('wrong recovery key, or the copy was changed. Nothing was decrypted')
+            raise OffsiteError('wrong recovery key, or the copy was changed or renamed. Nothing was decrypted')
         f.truncate(size)
-    try:
-        with openssl('-d', passphrase, source, subprocess.PIPE) as p, \
-                open(os.open(dest, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as out:
-            shutil.copyfileobj(gzip.GzipFile(fileobj=p.stdout), out, CHUNK)
-    except (EOFError, zlib.error, gzip.BadGzipFile):
-        raise OffsiteError("openssl couldn't decrypt the copy")
+        os.lseek(f.fileno(), 0, os.SEEK_SET)
+        try:
+            with openssl('-d', passphrase, f, subprocess.PIPE) as p, \
+                    open(os.open(dest, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as out:
+                z = gzip.GzipFile(fileobj=p.stdout)
+                for chunk in iter(lambda: z.read(CHUNK), b''):
+                    write(out, chunk)
+        except (EOFError, zlib.error, gzip.BadGzipFile):
+            raise OffsiteError("openssl couldn't decrypt the copy")
 
 
 # ---------------------------------------------------------------- R2 (S3 API, AWS Signature Version 4)
@@ -278,11 +307,13 @@ def request(r2, method, key='', query='', body=None, size=0, sha=hashlib.sha256(
             raise refusal(resp)
         if out is None:
             return resp.read()
-        got = 0
+        got, length = 0, resp.headers.get('Content-Length')
         for chunk in iter(lambda: resp.read(CHUNK), b''):
             got += len(chunk)
-            write(out, chunk)
-        if str(got) != resp.headers.get('Content-Length', str(got)):
+            if max(got, int(length or 0)) > MAX_UPLOAD:
+                raise OffsiteError('that file is too large to be a Daybreak copy')
+            save(out, chunk)
+        if str(got) != (length or str(got)):
             raise OffsiteError('the download was cut off; try again')
     except (OSError, http.client.HTTPException) as e:
         raise OffsiteError("couldn't reach R2 (%s)" % reason(e), retry=True)
@@ -291,9 +322,9 @@ def request(r2, method, key='', query='', body=None, size=0, sha=hashlib.sha256(
             conn.close()
 
 
-def write(out, chunk):
+def save(out, chunk):
     try:
-        out.write(chunk)
+        write(out, chunk)
     except OSError as e:
         raise OffsiteError("couldn't save the download (%s)" % reason(e))
 
@@ -324,6 +355,28 @@ def list_objects(r2, prefix):
 def object_name(path, kind):
     """Only the kind and the backup's own UTC time."""
     return '%s/%s.enc' % (kind, time.strftime('%Y%m%d-%H%M%SZ', time.gmtime(os.path.getmtime(path))))
+
+
+def made(name):
+    """When the copy with this name was made, or None if it isn't a name we give."""
+    if OBJECT.fullmatch(name):
+        with contextlib.suppress(ValueError):
+            when = datetime.datetime.strptime(name.split('/')[1], '%Y%m%d-%H%M%SZ.enc')
+            return when.replace(tzinfo=datetime.timezone.utc).timestamp()
+
+
+def is_recent(when):
+    return -3600 < time.time() - when < DAILY_LATE      # a future date is as suspect as an old one
+
+
+def ago(when):
+    seconds = time.time() - when
+    if seconds < -3600:
+        return 'in the future'
+    for size, unit in ((86400, 'day'), (3600, 'hour'), (60, 'minute')):
+        n = int(max(seconds, 0) // size)
+        if n or unit == 'minute':
+            return '%d %s%s ago' % (n, unit, '' if n == 1 else 's')
 
 
 def backup_finished(path, kind):
@@ -372,15 +425,16 @@ def send(folder, kind, take):
         with open(os.open(os.path.join(folder, 'lock'), os.O_CREAT | os.O_WRONLY, 0o600), 'w') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)         # the daily job and the server are separate processes
             status = load_status(folder)
+            failures = status.setdefault('failures', {})
             try:
                 if kind == 'login':
                     status['login_started'] = time.time()
                     save_private(os.path.join(folder, 'status.json'), json.dumps(status))
                 name, size = send_file(folder, kind, take())
                 status[kind] = {'object': name, 'bytes': size, 'time': time.time()}
-                status.pop('failure', None)
+                failures.pop(kind, None)
             except Exception as e:
-                status['failure'] = {'time': time.time(), 'reason': reason(e)}
+                failures[kind] = {'time': time.time(), 'reason': reason(e)}
                 raise
             finally:
                 save_private(os.path.join(folder, 'status.json'), json.dumps(status))
@@ -395,10 +449,10 @@ def send_file(folder, kind, path):
     # Fixed name: whatever a killed run leaves behind is overwritten by the next one.
     encrypted = os.path.join(folder, 'upload')
     try:
-        if shutil.disk_usage(folder).free < 2 * os.path.getsize(path) + RESERVE:
-            raise OffsiteError('not enough free disk space (it must leave %d GB free)' % (RESERVE // 1024 ** 3))
+        if shutil.disk_usage(folder).free < os.path.getsize(path) + RESERVE:
+            raise OffsiteError(NO_ROOM % (RESERVE // 1024 ** 3))
         name = object_name(path, kind)
-        sha, size = encrypt(path, encrypted, key)
+        sha, size = encrypt(path, encrypted, key, name)
         if size > MAX_UPLOAD:
             raise OffsiteError('the compressed backup is over the 4.9 GB that fits in one upload')
         for wait in RETRY_WAITS + (None,):
@@ -465,19 +519,33 @@ def ask_settings():
     return r2
 
 
+def show_key(key):
+    """Returns only once the owner has given the key back."""
+    print('\nYour recovery key, shown only this once:\n\n    %s\n\n'
+          'Save it in your password manager now. If this Mac is lost, the copies can only be opened with\n'
+          'this key: without it they are useless, and nobody can recover it.\n' % key, flush=True)
+    for _ in range(3):
+        back = getpass.getpass('Copy it back from your password manager (hidden): ')
+        with contextlib.suppress(OffsiteError):
+            if parse_key(back) == parse_key(key):
+                return
+        print("That isn't the key above.")
+    raise OffsiteError("the key wasn't confirmed, so it was thrown away. The next run shows a new one")
+
+
 def check_round_trip(folder, r2, key):
     """Upload, find, download, decrypt and compare a small random file."""
     with tempfile.TemporaryDirectory(prefix='check-', dir=folder) as tmp:
         sample, encrypted, back, opened = (os.path.join(tmp, n) for n in ('sample', 'encrypted', 'back', 'opened'))
         with open(sample, 'wb') as f:
             f.write(secrets.token_bytes(200000))
-        sha, size = encrypt(sample, encrypted, key)
+        sha, size = encrypt(sample, encrypted, key, 'check/setup.enc')
         upload(r2, 'check/setup.enc', encrypted, sha, size)
         if ('check/setup.enc', size) not in list_objects(r2, 'check/'):
             raise OffsiteError("the test copy was uploaded but isn't in the bucket's list")
         with open(back, 'wb') as f:
             request(r2, 'GET', 'check/setup.enc', out=f)
-        decrypt(back, opened, key)
+        decrypt(back, opened, key, 'check/setup.enc')
         with open(sample, 'rb') as a, open(opened, 'rb') as b:
             if a.read() != b.read():
                 raise OffsiteError('the test copy came back different')
@@ -494,11 +562,8 @@ def cmd_setup(folder):
         print('Keeping the existing recovery key.')
     else:
         key = new_key()
-        save_private(key_file, key + '\n')
-        print('\nYour recovery key, shown only this once:\n\n    %s\n\n'
-              'Save it in your password manager now. If this Mac is lost, the copies can only be opened with\n'
-              'this key: without it they are useless, and nobody can recover it.\n' % key, flush=True)
-        input("Press Return once it's saved: ")
+        show_key(key)
+        save_private(key_file, key + '\n')     # only now: a saved key is one the owner is known to have
     print('Checking: upload, download, decrypt, compare...', flush=True)
     check_round_trip(folder, r2, key)
     save_private(os.path.join(folder, 'settings.json'), json.dumps(r2))
@@ -510,25 +575,27 @@ def kb(size):
 
 
 def cmd_status(folder):
-    if not configured(folder):
+    r2 = load_settings(folder)
+    if not r2:
         print('Off-Mac copies are not set up.')
         return
     status = load_status(folder)
-
-    def when(t):
-        return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    for kind, failure in sorted(status.get('failures', {}).items()):
+        print('The latest %s upload failed %s: %s' % (kind, ago(failure['time']), failure['reason']))
     for kind in ('daily', 'login'):
-        last = status.get(kind)
-        print('Last %s copy uploaded: %s' % (kind, '%s, %s, %s' % (when(last['time']), last['object'], kb(last['bytes']))
-                                             if last else 'none yet'))
-    if 'failure' in status:
-        print('The latest try failed: %s, %s' % (when(status['failure']['time']), status['failure']['reason']))
+        name, size = max((c for c in list_objects(r2, kind + '/') if made(c[0])), default=('', 0))
+        print('Newest %s copy in R2: %s' % (kind, '%s (%s, %s)' % (name, ago(made(name)), kb(size)) if name else 'none'))
+        if kind == 'daily' and not (name and is_recent(made(name))):
+            print('WARNING: no daily copy from the last 48 hours.')
+        sent = status.get(kind, {}).get('object', '')
+        if name != sent and sent:
+            print("WARNING: that isn't the last one this Mac uploaded (%s)." % sent)
 
 
 def cmd_list(folder):
-    r2 = load_settings(folder) if configured(folder) else ask_settings()
+    r2 = load_settings(folder) or ask_settings()
     for name, size in list_objects(r2, 'daily/') + list_objects(r2, 'login/'):
-        if OBJECT.fullmatch(name):
+        if made(name):
             print('%s  %s' % (name, kb(size)))
 
 
@@ -547,20 +614,25 @@ def check_database(path):
 
 def cmd_restore(folder, name, dest):
     dest = os.path.abspath(os.path.expanduser(dest))
-    if not OBJECT.fullmatch(name):
+    if not made(name):
         raise OffsiteError('give a name exactly as `list` shows it')
     if os.path.lexists(dest):
         raise OffsiteError('the destination already exists; choose a new name')
     if not os.path.isdir(os.path.dirname(dest)):
         raise OffsiteError("the destination's folder doesn't exist")
-    r2 = load_settings(folder) if configured(folder) else ask_settings()
+    r2 = load_settings(folder) or ask_settings()
     key = getpass.getpass('Recovery key (hidden): ')
     parse_key(key)
     with tempfile.TemporaryDirectory(prefix='.daybreak-restore-', dir=os.path.dirname(dest)) as tmp:
         encrypted, opened = os.path.join(tmp, 'encrypted'), os.path.join(tmp, 'opened')
         with open(encrypted, 'wb') as f:
             request(r2, 'GET', name, out=f)
-        decrypt(encrypted, opened, key)
+        decrypt(encrypted, opened, key, name)
+        # The key vouches for this date. The bucket's list can't be trusted to show every copy.
+        print('This copy was made %s UTC, %s.' % (
+            time.strftime('%Y-%m-%d %H:%M', time.gmtime(made(name))), ago(made(name))), flush=True)
+        if not is_recent(made(name)):
+            print('WARNING: not from the last 48 hours. If newer copies should exist, find out why before you use it.')
         check_database(opened)
         try:
             os.close(os.open(dest, os.O_CREAT | os.O_EXCL, 0o600))      # claim the name, then fill it in one step
@@ -582,6 +654,8 @@ def main(argv=None):
     r.add_argument('destination')
     args = p.parse_args(argv)
     folder = os.path.join(args.data, 'offsite')
+    for name in (signal.SIGHUP, signal.SIGTERM):    # a dropped connection too removes temporary files
+        signal.signal(name, signal.default_int_handler)
     try:
         if args.cmd == 'setup':
             cmd_setup(folder)

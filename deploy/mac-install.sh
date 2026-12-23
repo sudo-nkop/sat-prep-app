@@ -405,6 +405,7 @@ install_offsite() {
   preflight com.daybreak.server
   [ -d "$DATA_DIR/backups" ] || die "Install the server first: bash deploy/mac-install.sh server"
   [ -x /usr/bin/openssl ] || die "/usr/bin/openssl not found. Nothing changed."
+  ensure_account   # as in the other modes: as_svc needs to know if macOS left the account in staff
   as_svc /usr/bin/python3 "$APP_DIR/server/offsite.py" --data "$DATA_DIR" setup \
     || die "Off-Mac copies were NOT set up or changed. The server and its local backups are unaffected. To try again: bash deploy/mac-install.sh offsite"
 }
