@@ -119,7 +119,7 @@ This keeps the data, logs and the `_daybreak` account that owns them. To delete 
 
 ```bash
 rm -rf "/Library/Application Support/Daybreak" /Library/Logs/Daybreak
-sysadminctl -deleteUser _daybreak
+sysadminctl -deleteUser _daybreak -keepHome   # its home is a shared system folder
 ```
 
 ## Domain and front end

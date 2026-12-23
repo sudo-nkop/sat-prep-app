@@ -59,16 +59,17 @@ ensure_account() {
   local uid used
   if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
     used="$(dscl . -list /Users UniqueID | awk '{print $2}')"
-    uid=300
+    uid=450
     while grep -qx "$uid" <<<"$used"; do uid=$((uid + 1)); done
-    # Role accounts need a name starting with _ and a UID in 200-400.
-    [ "$uid" -le 400 ] || die "No free UID between 300 and 400 for $SVC. Nothing installed."
+    # Role accounts need a name starting with _ and, on current macOS, a UID in 450-499.
+    [ "$uid" -le 499 ] || die "No free UID between 450 and 499 for $SVC. Nothing installed."
     sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
       -shell /usr/bin/false -home /var/empty -roleAccount || true
     uid="$(id -u "$SVC" 2>/dev/null)" || die "Couldn't create the $SVC account. Nothing installed."
   fi
-  [ "$uid" -ge 200 ] && [ "$uid" -le 400 ] \
-    || die "$SVC exists with UID $uid, which isn't a role account (200-400). Nothing installed."
+  # An existing account may also come from an older macOS, where the role range was 200-400.
+  { [ "$uid" -ge 450 ] && [ "$uid" -le 499 ]; } || { [ "$uid" -ge 200 ] && [ "$uid" -le 400 ]; } \
+    || die "$SVC exists with UID $uid, which isn't a role account (450-499, or 200-400 on older macOS). Nothing installed."
 }
 
 make_dirs() {
