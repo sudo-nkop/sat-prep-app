@@ -626,6 +626,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     sys_version = ''
     protocol_version = 'HTTP/1.1'
     timeout = 30            # seconds to wait for a request and its headers, and for each write
+    headers = None          # of the latest request
 
     extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map, **EXTRA_TYPES)
 
@@ -645,17 +646,38 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.rfile.raw.deadline = time.monotonic() + seconds
 
     def handle_one_request(self):
+        idle = self.headers is not None     # it has carried a request before this one
         self.headers = None
         self._body_read = False
         try:
-            self.server.track(self.connection)
+            self.server.track(self.connection, idle=idle)
             self.read_within(self.timeout)
             super().handle_one_request()
-            if self.headers and not self._body_read and (
-                    self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length', '0') not in ('', '0')):
+            if self.body_unread():
                 self.close_unread()
         except ConnectionError:     # the visitor left, or was dropped to make room
             self.close_connection = True
+
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        self.visitor = rate_key(self.client_ip())
+        self.server.track(self.connection, self.visitor)
+        if re.fullmatch('[0-9]*', self.headers.get('Content-Length', '').strip()):
+            return True
+        if self.path.startswith('/api/'):
+            self.send_json(400, {'error': 'Bad Content-Length.', 'code': 'bad_request'})
+        else:
+            self.send_error(400)
+        return False
+
+    def handle_expect_100(self):    # without end_headers(), which is for the answer itself
+        self.wfile.write(b'HTTP/1.1 100 Continue\r\n\r\n')
+        return True
+
+    def body_unread(self):
+        return self.headers is not None and not self._body_read and bool(
+            self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length', '0') not in ('', '0'))
 
     def close_unread(self):
         """Answered without reading the body: close, or it would be taken for the next request. Closing at once
@@ -708,6 +730,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if origin:
                 self.send_header('Access-Control-Allow-Origin', origin)
                 self.send_header('Vary', 'Origin')
+        if self.body_unread() and not self.close_connection:
+            self.send_header('Connection', 'close')     # or a proxy would send it another visitor's request
         super().end_headers()
 
     def send_json(self, status, obj, headers=None):
@@ -722,7 +746,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(body)
 
     def read_body(self, limit):
-        """The body's bytes, or the ApiError that read_json() will raise: a missing login is reported first."""
+        """The body's bytes, or the ApiError that read_json() will raise: logout works whatever the body."""
         if self.headers.get('Transfer-Encoding'):
             return ApiError(411, 'Send a Content-Length body, not chunked.')
         try:
@@ -779,6 +803,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             raise ApiError(401, 'Log in again to continue.')
         return None
 
+    def with_db(self, work):
+        """work(db). The database is never open while waiting for the visitor."""
+        self.server.track(self.connection, self.visitor, working=True)
+        try:
+            with self.server.store.connect() as db:
+                return work(db)
+        finally:
+            self.server.track(self.connection, self.visitor)
+
     # ---------- dispatch
     def do_OPTIONS(self):
         if self.path.startswith('/api/'):
@@ -820,19 +853,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if any(p == path for (_, p) in ROUTES):
                     raise ApiError(405, 'Method not allowed.', code='method_not_allowed')
                 raise ApiError(404, 'No such endpoint.')
-            address = rate_key(self.client_ip())
-            self.server.track(self.connection, address)
             if route in BODY_ROUTES:
                 if BODY_ROUTES[route]:
                     bucket, limit = BODY_ROUTES[route]
-                    self.rate(bucket, address, getattr(self.cfg, limit))
+                    self.rate(bucket, self.visitor, getattr(self.cfg, limit))
+                if route in (r_put_progress, r_delete_account):
+                    self.with_db(self.current_user)     # and again in the route: the body can take a while
                 self.body = self.read_body(self.cfg.max_progress if route is r_put_progress else MAX_JSON_BYTES)
-            self.server.track(self.connection, address, working=True)
-            try:
-                with self.server.store.connect() as db:     # never open while waiting for the visitor
-                    status, obj = route(self, db)
-            finally:
-                self.server.track(self.connection, address)
+            status, obj = self.with_db(lambda db: route(self, db))
             self.send_json(status, obj)
         except ApiError as e:
             self.send_json(e.status, {'error': e.message, 'code': e.code}, e.headers)
@@ -1129,6 +1157,7 @@ BODY_ROUTES = {
     r_signup: ('signup', 'rate_signup'),
     r_login: ('login-ip', 'rate_login'),
     r_report: ('report', 'rate_report'),
+    r_logout: None,
     r_delete_account: None,
     r_put_progress: None,
 }
@@ -1140,6 +1169,7 @@ class Connection:
     def __init__(self):
         self.address = None         # rate_key() of the visitor, once the headers are in
         self.working = False        # its request is in and being carried out
+        self.idle = False           # its last request is finished, and the next one isn't in
         self.since = time.monotonic()
         self.dropped = False
 
@@ -1179,12 +1209,14 @@ class Server(http.server.ThreadingHTTPServer):
         super().process_request(request, client_address)
 
     def drop_one(self):
-        """The longest-waiting connection of the address that holds the most. Call with the lock held."""
+        """An idle connection if there is one, else one of the address that holds the most; the longest-waiting first.
+        Call with the lock held."""
         waiting = [(sock, c) for sock, c in self.open.items() if not c.working and not c.dropped]
         if waiting:
             held = Counter(c.address for _, c in waiting)
-            held[None] = 1      # new and idle connections: different visitors, as far as we know
-            sock, c = max(waiting, key=lambda w: (held[w[1].address], -w[1].since))
+            if held[None] <= MAX_CONNECTIONS // 2:
+                held[None] = 1      # nothing received yet: different visitors, unless there are very many
+            sock, c = max(waiting, key=lambda w: (w[1].idle, held[w[1].address], -w[1].since))
             c.dropped = True
             log('Full: dropped a waiting connection from %s' % (c.address or 'an unknown address'))
             try:
@@ -1192,12 +1224,12 @@ class Server(http.server.ThreadingHTTPServer):
             except OSError:
                 pass
 
-    def track(self, sock, address=None, working=False):
+    def track(self, sock, address=None, working=False, idle=False):
         with self.changed:
             c = self.open[sock]
             if c.dropped:
                 raise ConnectionAbortedError('dropped to make room')
-            c.address, c.working, c.since = address, working, time.monotonic()
+            c.address, c.working, c.idle, c.since = address, working, idle, time.monotonic()
 
     def shutdown_request(self, request):
         with self.changed:

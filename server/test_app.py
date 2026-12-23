@@ -362,7 +362,7 @@ class TestRequestsOutlivingTheirAccount(ServerCase):
 
         def hook(handler, db, required=True):
             user = original(handler, db, required)
-            if handler.command == method:
+            if handler.command == method and handler._body_read:     # the lookup just before the write
                 self.replace_account()
             return user
         return mock.patch.object(app.Handler, 'current_user', hook)

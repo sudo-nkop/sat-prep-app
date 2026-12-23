@@ -10,7 +10,8 @@ behave identically so the front end only changes `apiBase` in `www/config.js`.
   string is ignored except where noted.
 * Requests with a body send `Content-Type: application/json` and a `Content-Length`. Chunked bodies
   (`Transfer-Encoding` present) get **411**. An empty body counts as `{}`. A body that isn't JSON, or
-  JSON that isn't an object, gets **400** (`bad_request`).
+  JSON that isn't an object, gets **400** (`bad_request`). So does a `Content-Length` that isn't only
+  digits, on any request (Workers check it only where the body is read).
 * Body size limits: **16 KiB** (16,384 bytes) for every endpoint except `PUT /api/progress`, which
   allows `MAX_PROGRESS_BYTES` (default **1,900,000** bytes, the same on both backends because
   Cloudflare D1 can't store a value over 2 MB). Over the limit: **413** (`too_large`),
@@ -18,7 +19,7 @@ behave identically so the front end only changes `apiBase` in `www/config.js`.
 * Time limit, `server/app.py` only (on Workers, Cloudflare handles slow connections): the body must arrive
   within 30 s plus 1 s per 32 KiB of `Content-Length`, else **408** (`timeout`) "The connection is too slow.
   Try again." That is 88 s for the largest progress upload, so 22 KB/s (180 kbit/s) is enough. Any answer
-  given without reading the whole body closes the connection.
+  given without reading the whole body says `Connection: close`, and the connection is closed.
 * Every response body is JSON: `Content-Type: application/json; charset=utf-8`.
 * Every API response carries `Cache-Control: no-store`.
 * Auth: `Authorization: Bearer <token>`. Missing, unknown or expired token on an endpoint that needs
@@ -70,6 +71,9 @@ hop of `X-Forwarded-For`. (On Workers use `CF-Connecting-IP`.)
 owner's tries: the owner can log in again and delete from there. A new session needs the password.
 `server/app.py` counts at most 100,000 keys per bucket, and forgets a key once its window has passed. While a
 bucket is full, keys it doesn't hold yet get **429** until one is forgotten; those it holds go on as usual.
+The cost: someone who can send from 100,000 addresses (at the default limits, 10,000 are enough to fill `login-email`;
+an IPv6 /48 holds 65,536 of them) can keep everyone else from logging in, signing up or reporting for as long as they
+go on, and for up to one window after that. Devices already logged in keep syncing.
 Rate limits count an IPv4 address (IPv4-mapped IPv6 included) or an IPv6 /64; values that don't parse share one limit.
 
 ### CORS
