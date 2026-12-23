@@ -58,13 +58,13 @@ What gets installed:
 | Code (root-owned, read-only to the service) | `/usr/local/daybreak` |
 | Database, `env`, `tunnel-token`, `backups/` (`_daybreak`, 700/600) | `/Library/Application Support/Daybreak` |
 | Logs (`_daybreak`, 700) | `/Library/Logs/Daybreak` |
-| LaunchDaemons (start at boot, nobody needs to log in) | `/Library/LaunchDaemons/com.daybreak.server.plist`, `com.daybreak.cloudflared.plist` |
+| LaunchDaemons (work with nobody logged in) | `/Library/LaunchDaemons/com.daybreak.server.plist`, `com.daybreak.backup.plist`, `com.daybreak.cloudflared.plist` |
 | `cloudflared`, only if none was found | `/usr/local/bin/cloudflared` |
 
 The server listens on `127.0.0.1:8765` only. The dashboard tunnel `daybreak` sends
 `sat-api.constantinodev.com` paths starting `/api/` to it; its DNS record already exists. `tunnel` needs
 `cloudflared` 2025.4.0 or later and stops if the installed one is older (it never upgrades it). The script
-only ever loads, stops or replaces the two `com.daybreak.*` services.
+only ever loads, stops or replaces the three `com.daybreak.*` services.
 
 Keep the Mac from sleeping. With FileVault on, nothing starts after a reboot until the disk is unlocked.
 
@@ -77,6 +77,7 @@ Keep the Mac from sleeping. With FileVault on, nothing starts after a reboot unt
 | Tunnel logs | `tail -f /Library/Logs/Daybreak/cloudflared.err.log` |
 | Read `ADMIN_TOKEN` | `grep ADMIN_TOKEN= "/Library/Application Support/Daybreak/env"` |
 | Restart server | `launchctl kickstart -k system/com.daybreak.server` |
+| Newest backups | `ls -lt "/Library/Application Support/Daybreak/backups" \| head` |
 | Restart tunnel | `launchctl kickstart -k system/com.daybreak.cloudflared` |
 | Replace the tunnel token | `rm "/Library/Application Support/Daybreak/tunnel-token" && bash /usr/local/daybreak/deploy/mac-install.sh tunnel` |
 
@@ -92,26 +93,86 @@ sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-fi
 In the same command, replace `reports` with `resolve <id>` or `reset-password <email>`. Over HTTPS from
 anywhere: `curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports`.
 
-## Back up the database
+## Backups
 
-All accounts, progress and reports are in `/Library/Application Support/Daybreak/daybreak.sqlite3`.
-This takes a consistent snapshot while the server runs:
+All accounts, progress and reports are in `/Library/Application Support/Daybreak/daybreak.sqlite3`. The
+installer sets up two kinds of automatic backup, both in `backups/` next to it and both run as `_daybreak`:
+
+| Kind | When | Kept | File name |
+|---|---|---|---|
+| Daily (`com.daybreak.backup`) | 04:20, the Mac's local time, and each time you run `mac-install.sh server` | newest 14 | `daybreak-daily-<UTC date and time>Z.sqlite3` |
+| Login | after each login, signup and logout, in the background; those that arrive during a backup share the next one | newest 20 | `daybreak-login-<UTC date and time>Z.sqlite3` |
+
+A file with one of these names is complete and has passed SQLite's integrity check. A failed run leaves the
+earlier backups alone and logs one line. Each kind deletes only its own oldest files, so your own copies stay.
+
+If the Mac is asleep at 04:20, macOS runs the daily backup when it wakes, once even if it slept through
+several days. If the Mac is off, that day's backup is skipped until the next 04:20
+([Apple's documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html)).
+
+**Limits:**
+
+- The backups are on the same disk as the database. They don't protect against losing the Mac or its disk:
+  for that, copy one off the Mac now and then (`scp`).
+- A deleted account stays in older backups until both kinds have been pruned. For the daily ones that is up
+  to 14 days with daily runs. For the login ones it depends on how often people log in: 20 more login
+  backups, which can take minutes or months.
+- All 34 copies together use about 34 times the size of the database: a 300 MB database needs about 10 GB,
+  and a backup of that size took half a second on a Linux test machine. An automatic backup is
+  skipped, and logged, if it would leave less than 5 GB free on the disk.
+
+To turn the login backups off, set `LOGIN_BACKUPS=0` in the `env` file and restart the server. Deleting the
+line doesn't work for long: the installer adds it back.
+
+### Check the last backup
+
+```bash
+ls -lt "/Library/Application Support/Daybreak/backups" | head              # newest first, local time
+tail -n 3 /Library/Logs/Daybreak/backup.log /Library/Logs/Daybreak/backup.err.log   # daily: successes, failures
+grep "Login backup failed" /Library/Logs/Daybreak/server.err.log | tail -n 3
+launchctl kickstart system/com.daybreak.backup                             # make a daily one now
+```
+
+### Make one yourself
+
+These are never deleted automatically. Good before risky changes:
 
 ```bash
 sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "/Library/Application Support/Daybreak/env" backup "/Library/Application Support/Daybreak/backups/daybreak-$(date +%Y%m%d-%H%M%S).sqlite3"
 ```
 
-Run it weekly, delete old snapshots when you like, and keep a copy off the Mac (Time Machine, or `scp`).
-To restore: `launchctl bootout system/com.daybreak.server`, then
-`cd "/Library/Application Support/Daybreak" && rm -f daybreak.sqlite3-wal daybreak.sqlite3-shm && sudo -u _daybreak cp backups/<snapshot> daybreak.sqlite3`,
-then `bash /usr/local/daybreak/deploy/mac-install.sh server`.
+### Restore
+
+This puts everything back as it was at that moment: later signups and progress on the server are gone,
+passwords changed since then are the old ones, and accounts deleted since then are back (delete them again).
+First set the backup's file name, and go on only if this lists it:
+
+```bash
+backup="daybreak-daily-....sqlite3"
+cd "/Library/Application Support/Daybreak" && ls -l "backups/$backup"
+```
+
+Then, in the same shell:
+
+```bash
+launchctl bootout system/com.daybreak.server
+while launchctl print system/com.daybreak.server >/dev/null 2>&1; do sleep 1; done   # wait until it has stopped
+old="before-restore-$(date +%Y%m%d-%H%M%S)"
+sudo -u _daybreak mkdir -m 700 "$old"
+sudo -u _daybreak mv daybreak.sqlite3* "$old/"                             # the current database, kept just in case
+sudo -u _daybreak cp "backups/$backup" daybreak.sqlite3
+bash /usr/local/daybreak/deploy/mac-install.sh server                      # starts it, checks it, makes a backup
+```
+
+Once the app works, delete the `before-restore-...` folder: it holds personal data and nothing prunes it.
 
 ## Uninstall
 
 ```bash
 launchctl bootout system/com.daybreak.cloudflared
 launchctl bootout system/com.daybreak.server
-rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/com.daybreak.server.plist
+launchctl bootout system/com.daybreak.backup
+rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/com.daybreak.server.plist /Library/LaunchDaemons/com.daybreak.backup.plist
 rm -rf /usr/local/daybreak
 ```
 

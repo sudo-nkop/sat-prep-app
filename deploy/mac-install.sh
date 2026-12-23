@@ -17,6 +17,7 @@ ENV_FILE="$DATA_DIR/env"
 TOKEN_FILE="$DATA_DIR/tunnel-token"
 PORT=8765   # the dashboard tunnel sends /api/ to this port
 ORIGIN="https://sat.constantinodev.com"
+LOGIN_BACKUPS_NOTE="# Back up the database after every login and logout. 0 turns it off."
 CLOUDFLARED=""
 MODE="${1:-}"
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -111,8 +112,36 @@ check_port() {
   done
 }
 
+# The server's own names only: finished, checked daily backups.
+daily_backups() { as_svc find "$DATA_DIR/backups" -type f -name 'daybreak-daily-*Z.sqlite3' | sort; }
+
+# Loads the daily backup job and waits for the run install_daemon starts, so this tests the real job.
+install_backup() {
+  local label="com.daybreak.backup" before new="" idle=0 waited=0
+  # The server is already up. Whatever stops this function, even `die`, must say what failed.
+  trap 'echo "The server is up, but the daily backup FAILED: no new backup was made. Earlier backups are untouched. Log: $LOG_DIR/backup.err.log" >&2' EXIT
+  before="$(daily_backups)"
+  install_daemon "$label" "$APP_DIR/deploy/$label.plist"
+  echo "Making a backup now..."
+  while [ -z "$new" ]; do
+    # Give up once the job has not been running for 5 seconds, or after 15 minutes.
+    if [ "$idle" -ge 5 ] || [ "$waited" -ge 900 ]; then
+      tail -n 1 "$LOG_DIR/backup.err.log" >&2 2>/dev/null || true
+      exit 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+    [ -n "$(launchctl print "system/$label" 2>/dev/null | awk '$1 == "pid"')" ] && idle=0 || idle=$((idle + 1))
+    new="$(comm -13 <(echo "$before") <(daily_backups) | tail -n 1)"
+  done
+  trap - EXIT
+  echo "Backup worked: $new"
+  echo "The next ones run every day at 04:20."
+}
+
 install_server() {
   preflight com.daybreak.server
+  check_plist "$DAEMONS/com.daybreak.backup.plist"
   check_port
   ensure_account
   as_svc test -r "$APP_DIR/server/app.py" || die "$SVC can't read $APP_DIR/server/app.py."
@@ -128,6 +157,13 @@ install_server() {
     as_svc sed -n 's/^[[:space:]]*ALLOWED_ORIGINS[[:space:]]*=//p' "$ENV_FILE" | sed -n 1p \
       | tr -d "\"' " | tr ',' '\n' | sed 's|/*$||' | grep -xF "$ORIGIN" >/dev/null \
       || echo "Note: ALLOWED_ORIGINS in $ENV_FILE doesn't include $ORIGIN, so the site can't call the API. Add it and re-run."
+    if ! as_svc grep -q '^[[:space:]]*LOGIN_BACKUPS[[:space:]]*=' "$ENV_FILE"; then
+      # Only appends, after ending a last line that has no newline.
+      # shellcheck disable=SC2016
+      as_svc sh -c '[ -z "$(tail -c 1 "$1")" ] || echo >> "$1"; printf "%s\n" "$2" "LOGIN_BACKUPS=1" >> "$1"' sh "$ENV_FILE" "$LOGIN_BACKUPS_NOTE" \
+        || die "Couldn't add LOGIN_BACKUPS to $ENV_FILE. The server wasn't restarted."
+      echo "Added LOGIN_BACKUPS=1 to $ENV_FILE."
+    fi
   else
     local token
     token="$(as_svc /usr/bin/python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
@@ -140,6 +176,8 @@ ADMIN_TOKEN=$token
 ALLOWED_ORIGINS=$ORIGIN
 # Same database the daemon uses, so the CLI (reports, backup...) finds it.
 DB_PATH=$DATA_DIR/daybreak.sqlite3
+$LOGIN_BACKUPS_NOTE
+LOGIN_BACKUPS=1
 EOT
     echo "Created $ENV_FILE with a new ADMIN_TOKEN."
   fi
@@ -150,6 +188,7 @@ EOT
   for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; then
       echo "Server is up: $(curl -fsS "http://127.0.0.1:$PORT/api/health")"
+      install_backup
       return 0
     fi
     sleep 1

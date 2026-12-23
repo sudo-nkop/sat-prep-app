@@ -27,6 +27,7 @@ lines first; variables already set in the environment are kept.
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
+| `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after each login, signup and logout, and keeps the newest 20. The Mac installer turns it on. |
 
 ## API
 
@@ -68,7 +69,8 @@ ready for a payment webhook to set a Test-Date Pass later.
 python3 server/app.py reports [--all] [--json]   # list open (or all) error reports
 python3 server/app.py resolve <id> [--reopen]
 python3 server/app.py reset-password <email>     # prompts; --password-stdin for scripts; logs out all devices
-python3 server/app.py backup <dest.sqlite3>      # consistent copy while the server runs
+python3 server/app.py backup <dest.sqlite3>      # consistent, checked copy while the server runs
+python3 server/app.py backup --daily             # the same, to backups/ next to the database; keeps the newest 14
 ```
 
 On the Mac, run these as the `_daybreak` account with the installed env file; the exact command is in `deploy/README.md`.
