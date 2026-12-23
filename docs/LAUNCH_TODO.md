@@ -10,7 +10,7 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 
 **Decided**
 - [x] Free/paid split: free = 25 practice questions a day (timed sections count), 1 full adaptive test, drills for the 3 weakest skills; the countdown plan, explanations, cheatsheets, sync and offline are free. Pass = unlimited everything. `freeLimits` in `www/config.js`; `PLAN_ROWS` in `www/js/account.js` reads it.
-- [x] Price: $9 per test date, $5 founding price until the 6 March 2027 SAT, 7-day refund (`HOW_TO_SELL.md` §2). Config: `passPrice`, `launchPrice`, `launchUntil` (left `null` until launch, so the app says "Price to be announced").
+- [x] Price: $2 per test date, no founding price, 7-day refund (`HOW_TO_SELL.md` §2). Config: `passPrice`, `launchPrice`, `launchUntil` (left `null` until launch, so the app says "Price to be announced").
 - [x] "Pay later" for the first 2 hours of practice (`trial.minutes`), with copy that asks a little more each time; after that the free limits are real.
 - [x] How strict: checked in the app only. No server-side question split for now.
 - [x] The student buys the pass from their own account. No "ask a parent to pay" flow.
@@ -34,7 +34,7 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 - [ ] Analytics events for paywall shown, Pay later used, grace finished, checkout started, purchase, refund; watch the Pay later → purchase rate and refunds (`HOW_TO_SELL.md` §2).
 
 **Launch day**
-- [ ] In `www/config.js`: `paywall: true`, `passPrice: '$9'`, `launchPrice: '$5'`, `launchUntil: '2027-03-06'`, `checkoutUrl`. Bump `CACHE` in `www/sw.js`.
+- [ ] In `www/config.js`: `paywall: true`, `passPrice: '$2'`, `checkoutUrl`. Bump `CACHE` in `www/sw.js`.
 - [ ] Turn off `earlyAccess` for new accounts (`DEFAULT_ENTITLEMENTS` in `server/app.py` and `workers/src/api.js`); decide what existing early-access accounts keep (suggested: a free pass for their next test date via `grant-pass`).
 
 ## 2. Run the API so accounts, sync and reports work on the live site

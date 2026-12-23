@@ -19,7 +19,7 @@ const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const BANK = JSON.parse(fs.readFileSync(path.join(ROOT, 'www/data/questions.json'), 'utf8')).questions;
 
-const ON = { paywall: true, passPrice: '$9', launchPrice: '$5', launchUntil: '2027-03-06' };
+const ON = { paywall: true, passPrice: '$2' };
 const PLAN = (testDate) => ({ 'sat-app:plan': { v: 1, testDate, booked: true, target: 1300, minutes: 30, startDate: '2026-12-01', createdAt: '2026-12-01' } });
 
 function cli(...args) {
@@ -152,7 +152,7 @@ async function shot(page, name) {
       check(/That's today's 25 free questions/.test(t) && /resets tomorrow/.test(t), 'sheet says which limit and when it resets', t.slice(0, 200));
       check(/Daybreak is free to try, and you can pay later\./.test(t), '1st showing: free to try, pay later');
       check(!/You have about/.test(t), '1st showing has no time-left line');
-      check(/\$5/.test(t) && /Founding price until Mar 6, 2027, then \$9/.test(t), 'founding price and full price shown');
+      check(/\$2/.test(t) && /Per test date/.test(t) && !/Founding price/.test(t), 'price shown, no founding price');
       check(/Valid until the end of Saturday, March 6, your test day/.test(t), 'valid until the end of the test date');
       check(/Payments open soon/.test(t) && !(await page.locator('#paywall-sheet a[href]').count()), 'no checkout URL: "Payments open soon", no buy link');
       check(!/parent/i.test(t), 'no ask-a-parent wording');
@@ -169,7 +169,7 @@ async function shot(page, name) {
       check(await sheetOpen(page), 'the sheet comes back at the next 25-question block');
       t = await sheetText(page);
       const left = await page.evaluate(() => Math.round(Paywall.trial().left));
-      check(/Back again\. That's a good sign\. A Test-Date Pass is \$9 \(\$5 founding price\)/.test(t), '2nd showing asks a bit more, with the price', t.slice(0, 300));
+      check(/Back again\. That's a good sign\. A Test-Date Pass is \$2 and covers everything/.test(t), '2nd showing asks a bit more, with the price', t.slice(0, 300));
       check(t.includes(`You have about ${Math.floor(left / 60) ? '' : ''}`) && new RegExp('Pay later stops after 2 hours of practice\\. You have about ').test(t), '2nd showing: time-left line');
       const shown = (t.match(/You have about ([^.]+) left/) || [])[1] || '';
       const mins = shown.includes('hour') ? 60 * Number(shown.split(' ')[0]) + Number((shown.match(/(\d+) minute/) || [0, 0])[1]) : Number(shown.split(' ')[0]);
@@ -519,7 +519,7 @@ async function shot(page, name) {
         await page.waitForTimeout(300);
         await shot(page, `landing-plans-${on ? 'on' : 'off'}`);
         const txt = await L.text(page, '#plans');
-        check(on ? /\$5/.test(txt) && /Start free/.test(txt) : /Price to be announced/.test(txt) && /Right now everything is free/.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
+        check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /Price to be announced/.test(txt) && /Right now everything is free/.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
         await ctx.close();
       }
     }

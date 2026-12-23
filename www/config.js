@@ -15,10 +15,10 @@ window.APP_CONFIG = {
   // The one switch. false: nothing is limited and no paywall shows (the live site today).
   // true: free accounts get freeLimits; a valid pass or early access on the account removes them.
   paywall: false,
-  // Display text. null = "Price to be announced". Planned: '$9' per test date.
+  // Display text. null = "Price to be announced". Planned: '$2' per test date.
   passPrice: null,
   // Founding price shown instead of passPrice through launchUntil (YYYY-MM-DD, local date),
-  // then it disappears by itself. Planned: '$5' until '2027-03-06' (the 6 March 2027 SAT).
+  // then it disappears by itself. Not planned at $2 (leave null).
   launchPrice: null,
   launchUntil: null,
   // Hosted checkout page (Paddle or Stripe). The app adds ?email=<account email>&test_date=<date>.

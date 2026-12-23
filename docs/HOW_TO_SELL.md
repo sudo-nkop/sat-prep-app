@@ -57,9 +57,9 @@ One honest caveat: a large question count alone does not set you apart. At least
 
 ---
 
-## 2. Pricing: $9 per test date, a real free tier, and two hours of "pay later"
+## 2. Pricing: $2 per test date, a real free tier, and two hours of "pay later"
 
-*Updated 23 December 2026: the price dropped from $19 to $9, and the free tier gained a pay-later grace period. Both are built into the app behind one switch (`APP_CONFIG.paywall` in `www/config.js`, off until launch).*
+*Updated 23 December 2026: the price dropped from $19 to $9 and then to $2, and the free tier gained a pay-later grace period. Both are built into the app behind one switch (`APP_CONFIG.paywall` in `www/config.js`, off until launch).*
 
 ### What competitors charge
 
@@ -83,7 +83,7 @@ Prices as seen on 22 December 2026. Most were in search results, not checked at 
 
 What this shows: the cheap end is weekly or monthly subscriptions at $6 to $20 a month; the middle is $99 to $199 passes; the top is $400 and up. A one-time payment around the price of one prep book sits in a gap.
 
-### Recommendation: a normal free tier, a $9 Test-Date Pass, and "pay later" for the first two hours
+### Recommendation: a normal free tier, a $2 Test-Date Pass, and "pay later" for the first two hours
 
 The model in one paragraph: the free plan has ordinary limits (25 practice questions a day, one full adaptive test, drills for the 3 weakest skills). When a student hits a limit they see a normal paywall. For their first **2 hours of practice**, that paywall also has a **Pay later** button that lets them keep going. Each time they use it, the paywall asks a little more directly. After 2 hours, Pay later goes away and the free limits apply for real. The free plan keeps working forever.
 
@@ -94,14 +94,14 @@ Why this shape:
 - **It still converts like a real paywall.** After the grace period the limits hold, so there's a reason to buy, unlike a pure honor model, where most people never pay.
 - **The free tier carries word of mouth.** 25 explained questions a day plus the plan is genuinely useful. Students recommend what their friends can use for free, and counselors can recommend it to everyone.
 
-Why **$9**, and **$5 founding price** until the 6 March 2027 SAT:
+Why **$2**, flat, with no founding price (there's no meaningful discount below $2):
 
-- An impulse price for a student. It's less than a month of any subscription in the table above and less than a third of one prep book [21].
-- The running cost is tiny (a home Mac or the Cloudflare Workers free plan, see section 3), so a low price still pays for the product.
-- The merchant-of-record fee is still fine: about **$0.95** of a $9 sale on Paddle (5% + 50¢), leaving about $8.05. On the $5 founding price it's about $0.75, leaving $4.25.
-- A low price means fewer refund requests and fewer chargebacks, and it makes "one payment, no renewal" easy to believe.
+- Cheaper than a snack. A student can pay it without asking anyone, and it's a tiny fraction of any subscription in the table above or of one prep book [21].
+- The running cost is tiny (a home Mac or the Cloudflare Workers free plan, see section 3), so even $2 pays for the product.
+- **The fixed fee bites at this price.** Paddle takes about **$0.60** of a $2 sale (5% + 50¢), so you keep about $1.40, a 30% fee. Stripe Managed Payments would take about $0.43 (if the standard 2.9% + 30¢ card rate applies, plus 3.5%), leaving about $1.57. At $2, Stripe is worth choosing if your business is in a supported country.
+- A price this low makes refunds and chargebacks rare and "one payment, no renewal" easy to believe.
 
-What a season could look like, as an *estimate* only: 1,000 free users × 5% buying (a guess) × $9 ≈ $450 before fees. The lower price and the trial should lift the buying rate above what $19 would get. I found no benchmark for this, so measure it.
+What a season could look like, as an *estimate* only: 1,000 free users × 10% buying (a guess; the low price should lift it) × $2 ≈ $200 before fees, about $140 after Paddle. That covers hosting and the domain many times over, but it isn't income. If you later want more per sale, raise the price for new test dates; don't change it for people who already bought. I found no benchmark for the buying rate, so measure it.
 
 ### The escalating copy (keep it respectful)
 
@@ -110,12 +110,12 @@ The paywall's words change with the number of times Pay later was used. All of i
 | Showing | Says |
 |---|---|
 | 1st | "Daybreak is free to try, and you can pay later." |
-| 2nd | "Back again. That's a good sign. A Test-Date Pass is $9 ($5 founding price) and covers everything until your test day." |
+| 2nd | "Back again. That's a good sign. A Test-Date Pass is $2 and covers everything until your test day." |
 | 3rd and later | "You've used Pay later N times. Daybreak is built by one person. If it's helping, the pass keeps it going." |
 | Last (under 15 minutes left) | "Last Pay later. After this, the free limits apply until you get the pass." |
 | After 2 hours | "Your 2 hours of extra practice are used. Free practice continues tomorrow (25 questions a day), or get the pass for unlimited practice until <test date>." |
 
-From the 2nd showing on, every paywall also says how much grace time is left ("You have about 47 minutes left"). There are no countdown timers, no guilt and no fake scarcity. The founding price shows its real end date and disappears by itself after it (`launchUntil`).
+From the 2nd showing on, every paywall also says how much grace time is left ("You have about 47 minutes left"). There are no countdown timers, no guilt and no fake scarcity. A founding price is supported (`launchPrice`, `launchUntil`) but not used at $2.
 
 **The risk:** escalating copy can tip into nagging. Rules: never insult, never imply the student is cheating the app, never show the paywall in the middle of a question or a timed section, and keep "Pay later" as visible as "Get the pass". If students complain about the tone in reports or reviews, soften the copy first, before touching the limits.
 
@@ -144,7 +144,7 @@ Why only one free full test is fine: Bluebook gives free official full tests [6]
 - Allow one free date change. Students switch dates, and College Board sometimes cancels sessions. Being generous here prevents refund requests.
 - Cap a single pass at 9 months so nobody enters a date two years away. *(9 months is my suggestion, not a market figure.)*
 - School Day students (about 1.36 million of the class of 2025 tested through SAT School Day [3]) don't choose the date. Let them type their school's date.
-- A retake add-on can come later. At $9 a second pass is already cheap.
+- No retake add-on: at $2 a second pass is already cheap.
 
 ### What to track
 
@@ -155,7 +155,7 @@ Count these weekly (first-party analytics, section 3 item 10): paywall shown, Pa
 
 ### Refunds
 
-**7 days, any reason, from the purchase date.** This matches Magoosh and Princeton Review's 7-day windows [16][17] and is close to PrepScholar's 5 days [15]. At $9, a refund costs you less than a chargeback, and with a merchant of record the refund is one click in their dashboard.
+**7 days, any reason, from the purchase date.** This matches Magoosh and Princeton Review's 7-day windows [16][17] and is close to PrepScholar's 5 days [15]. At $2, a refund costs you less than a chargeback, and with a merchant of record the refund is one click in their dashboard.
 
 **No score guarantee.** The big companies' guarantees come with completion conditions and need official score reports [15][17]. You can't verify any of that cheaply, and a guarantee invites the exact "guaranteed score increase" language you want to avoid.
 
@@ -178,10 +178,10 @@ The server already stores an `entitlements` JSON field on each user (`server/app
 
 A merchant of record (MoR) is the legal seller. They charge the card, collect and pay sales tax and VAT around the world, send the receipt, and handle refunds and disputes. For a solo seller, possibly outside the US, selling to buyers in many countries, this removes most of the tax work.
 
-| Option | Fee (as reported) | Fee on a $9 sale (*estimate*) | Notes |
+| Option | Fee (as reported) | Fee on a $2 sale (*estimate*) | Notes |
 |---|---|---|---|
-| **Paddle** | 5% + 50¢ per transaction, no monthly fee [33] | about $0.95 | Independent MoR. Good default if your business isn't in a Stripe Managed Payments country |
-| **Stripe Managed Payments** | 3.5% on top of normal Stripe processing fees, charged on the amount including tax [32] | about $0.90 if the standard US card rate of 2.9% + 30¢ applies (I didn't re-check that rate here) | Your business must be in a supported location: US, Canada, most of Europe including the UK, Australia, Hong Kong, Japan, Singapore [32]. Buyers from 195+ countries; local methods such as UPI in India at their own fee [32] |
+| **Paddle** | 5% + 50¢ per transaction, no monthly fee [33] | about $0.60 (30%) | Independent MoR. Good default if your business isn't in a Stripe Managed Payments country |
+| **Stripe Managed Payments** | 3.5% on top of normal Stripe processing fees, charged on the amount including tax [32] | about $0.43 if the standard US card rate of 2.9% + 30¢ applies (I didn't re-check that rate here) | Your business must be in a supported location: US, Canada, most of Europe including the UK, Australia, Hong Kong, Japan, Singapore [32]. Buyers from 195+ countries; local methods such as UPI in India at their own fee [32] |
 | Lemon Squeezy | n/a | n/a | **Don't use it.** It closed new sign-ups on 16 November 2026 and stops processing payments on 31 March 2027; it points sellers to Stripe Managed Payments [31] |
 
 Either Paddle or Stripe Managed Payments is fine. Pick by where your business is registered.
@@ -192,7 +192,7 @@ Effort is for one developer who knows this codebase. All figures are *estimates*
 
 | # | Task | Where | Effort |
 |---|---|---|---|
-| 1 | Create the MoR account and one product, "Test-Date Pass" at $9, plus a $5 founding price until 6 March 2027 | MoR dashboard | half a day, plus their review time |
+| 1 | Create the MoR account and one product, "Test-Date Pass" at $2 | MoR dashboard | half a day, plus their review time |
 | 2 | Hosted checkout link carrying the user's id and test date as custom data. **Done in the app:** set `checkoutUrl`; the buy button adds `email` and `test_date` | `www/config.js` | minutes, plus the provider's passthrough format |
 | 3 | Webhook endpoint: verify the signature; on payment call `with_pass(ent, test_date, order_id)` (writes `pass: {until, kind: 'test-date', orderId}` and `plan: 'pass'`); on refund or chargeback call `without_pass`. The helpers, the shape and a `grant-pass` admin command exist on both backends (`server/API.md`) | `server/app.py`, `workers/src/api.js` | 1 to 2 days |
 | 4 | ~~Gate the free limits from section 2~~ **Done** (`www/js/paywall.js`, behind `APP_CONFIG.paywall`). On launch day: set `paywall: true` and turn `earlyAccess` off for new sign-ups | `www/config.js`, `server/app.py` | minutes |
@@ -202,12 +202,12 @@ Effort is for one developer who knows this codebase. All figures are *estimates*
 | 8 | Privacy policy, terms of sale and refund policy pages, linked from checkout and sign-up. Your MoR will ask for these | `www/` | 1 day |
 | 9 | Age check at sign-up: "I am 13 or older." Under-13s can use the app without an account (everything stays on the device), but can't create one. See section 6 | `www/js/account.js` | half a day |
 | 10 | First-party analytics: a small `/api/event` table counting sign-ups, plan created, first 10 answers, paywall shown, checkout started, purchase, refund. No third-party trackers, which keeps consent simple. Ask for consent where your privacy policy says you will | `server/app.py` | 1 day |
-| 11 | Set `supportEmail`, `passPrice: '$9'`, `launchPrice: '$5'`, `launchUntil: '2027-03-06'` and `checkoutUrl` in `www/config.js` | `www/config.js` | minutes |
+| 11 | Set `supportEmail`, `passPrice: '$2'` and `checkoutUrl` in `www/config.js` | `www/config.js` | minutes |
 | 12 | Fix the landing page: it says "About 5,000 questions"; the bank has 6,678 | `www/landing.html` | minutes |
 
 Total: roughly two to three weeks of focused work (*estimate*). Payments can be switched on in early February 2027, before students start their final push for the 6 March test.
 
-A note on client-side gating: a determined student can bypass limits enforced in the browser. At $9 that's acceptable. Don't spend time on DRM.
+A note on client-side gating: a determined student can bypass limits enforced in the browser. At $2 that's acceptable. Don't spend time on DRM.
 
 ---
 
@@ -249,12 +249,12 @@ Payments stay off. The goal is 200 to 500 students using it and telling you what
 
 | When | Action |
 |---|---|
-| By 1 February | Payments live (`paywall: true`). Founding price $5 until 6 March. Early-access users get their free pass |
+| By 1 February | Payments live (`paywall: true`) at $2. Early-access users get their free pass |
 | 1 to 19 February | "Registered for March 6? Here's a 30-day plan" videos. Push the free countdown plan; the paywall appears naturally when practice passes 25 a day, and new students get two hours of pay later first |
 | 19 to 23 February (registration and late deadline) | Remind followers to register; this is a natural hook, and people who just registered are deciding how to prepare |
 | Ongoing | SEO pages (below). Tutor and counselor outreach (below) |
 | 5 March | Night-before video: "5 things to check before tomorrow" (calm, practical, no hard sell) |
-| 7 to 21 March | Retake push for 1 May (registration closes 16 April) and 5 June (closes 21 May). Offer the $9 retake extension to March buyers. Ask buyers for an honest one-line review, with permission to quote them by first name |
+| 7 to 21 March | Retake push for 1 May (registration closes 16 April) and 5 June (closes 21 May). Remind March buyers that a new pass for the retake date is $2. Ask buyers for an honest one-line review, with permission to quote them by first name |
 
 **SEO pages, one per skill.** Make 33 static pages (for example `/skills/transitions`), each with one original sample question, the full wrong-answer explanation, a short "how this skill is tested" note and a "practice 10 of these" button that opens the drill. They're plain HTML in `www/`, so hosting stays free. Expect them to take months to rank. Larry Learns already runs many SAT landing pages of this kind [23], so this channel is competitive and slow. Start it now because it compounds.
 
@@ -264,7 +264,7 @@ Payments stay off. The goal is 200 to 500 students using it and telling you what
 
 **International students.** The PWA works offline and on slow connections, which matters in many countries. Stripe Managed Payments supports local methods such as UPI in India [32]. Post in study-abroad communities and WhatsApp and Telegram groups where allowed. A GRE prep site got about 1,000 Telegram group members in a week by sharing the group link in Facebook groups (self-reported, 2019) [27]. Consider a lower regional price later, once you see where buyers come from.
 
-**Paid ads: not yet.** Don't spend on ads until you know your free-to-paid rate. A $9 sale can't carry any real ad cost.
+**Paid ads: not yet.** Don't spend on ads until you know your free-to-paid rate. A $2 sale can't carry any ad cost.
 
 ### 90-day budget
 
@@ -311,7 +311,7 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 
 **Pricing line**
 
-> Practice free every day. Add the Test-Date Pass for $9 ($5 until 6 March): everything, until the end of your test day. One payment, no renewal. 7-day refund, no questions asked.
+> Practice free every day. Add the Test-Date Pass for $2: everything, until the end of your test day. One payment, no renewal. 7-day refund, no questions asked.
 
 **App Store–style short description** (80 characters or fewer, for Google Play or a PWA directory)
 
@@ -369,7 +369,7 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 
 1. **Fix the landing page number.** Change "About 5,000" to the real count in `www/landing.html`. (10 minutes)
 2. **Set `supportEmail`** in `www/config.js` to a real address you check. (5 minutes)
-3. **Decide the price.** Decided: $9 per test date, $5 founding price until 6 March 2027, 7-day refund, 2 hours of pay later. Don't revisit it until you have a month of data.
+3. **Decide the price.** Decided: $2 per test date (no founding price), 7-day refund, 2 hours of pay later. Don't revisit it until you have a month of data.
 4. ~~**Edit `PLAN_ROWS`** so the countdown plan is free.~~ Done, along with the paywall itself (off until launch).
 5. **Open a Paddle account, or Stripe Managed Payments if your business is in a supported country.** Not Lemon Squeezy. Start their verification now; it can take days.
 6. **Write the privacy policy and terms** in plain language: what you store, how to delete it, refund rule, 13+ for accounts, not affiliated with College Board.
