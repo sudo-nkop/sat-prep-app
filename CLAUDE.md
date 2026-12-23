@@ -1,8 +1,8 @@
 # SAT Prep App — Agent Notes
 
 ## Deployment
-The app runs at **constantinodev.com** on Cloudflare Workers (`workers/`), which serves `www/` and `/api` together.
-Cloudflare builds and deploys it on every push to `main`; feature branches do NOT update the live site.
+The app runs at **sat.constantinodev.com** on Cloudflare Workers (`workers/`), which serves `www/` and `/api` together.
+Once Cloudflare Workers Builds is connected to this repo, it builds and deploys on every push to `main`; feature branches do NOT update the live site. Until it is connected, nothing deploys automatically.
 GitHub Pages is retired.
 
 ## Project Structure

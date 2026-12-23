@@ -67,7 +67,7 @@ curl -s https://api.example.com/api/login -H 'Content-Type: application/json' \
   -d '{"email":"cpu-test@example.com","password":"long test password"}'
 ```
 
-## Automatic deploys (constantinodev.com)
+## Automatic deploys (sat.constantinodev.com)
 
 Cloudflare Workers Builds deploys the `daybreak` Worker on every push to `main`. Its settings are in
 the dashboard (Workers & Pages → daybreak → Settings → Builds): root directory `workers`, build
