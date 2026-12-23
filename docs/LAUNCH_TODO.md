@@ -1,6 +1,6 @@
 # Before launch: to-do list
 
-The app is live on GitHub Pages for free. This is what has to happen before Daybreak takes money or is promoted to students. Tick items off here as they land.
+The app is live for free at https://sat.constantinodev.com (Cloudflare Worker `daybreak`, static files only). Accounts, sync and reports are at https://sat-api.constantinodev.com, answered for now by the `daybreak-api` Worker and its D1 database. This is what has to happen before Daybreak takes money or is promoted to students. Tick items off here as they land.
 
 Sources: `docs/HOW_TO_SELL.md` (sections 2, 3 and 7), `docs/QA_REPORT.md` ("Still open"), `deploy/README.md`.
 
@@ -37,10 +37,11 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 - [ ] In `www/config.js`: `paywall: true`, `passPrice: '$2'`, `checkoutUrl`. Bump `CACHE` in `www/sw.js`.
 - [ ] Turn off `earlyAccess` for new accounts (`DEFAULT_ENTITLEMENTS` in `server/app.py` and `workers/src/api.js`); decide what existing early-access accounts keep (suggested: a free pass for their next test date via `grant-pass`).
 
-## 2. Run the API so accounts, sync and reports work on the live site
-- [ ] Start the server on the Mac (`deploy/README.md`). No domain needed: Tailscale Funnel gives a free `https://<mac>.<tailnet>.ts.net` address. Alternatively deploy `workers/` to a free `*.workers.dev` address.
-- [ ] Set `apiBase` in `www/config.js` to that address and add the Pages origin to the server's allowed origins; merge to redeploy.
-- [ ] Backups of the database, and a check that the Mac stays up (sleep settings, restart on boot).
+## 2. Accounts API
+Checked in Cloudflare on 23 Dec 2026: the route `sat-api.constantinodev.com/api/*` goes to the `daybreak-api` Worker, not to the Mac.
+- [x] API on its own address, and `apiBase` in `www/config.js` pointing at it.
+- [ ] Move it to the Mac when you're ready: "Switch from Cloudflare to the Mac" in `deploy/README.md`. `apiBase` stays the same. Follow the order there, because a sync that lands in D1 after the export gets deleted from the student's device.
+- [ ] With the switch: turn on the backups (local, and off-Mac to R2), and check that the Mac stays up (sleep settings, restart on boot).
 
 ## 3. Accounts and trust
 - [ ] Password reset by email (today the app tells users to send a report).
@@ -49,11 +50,10 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 - [ ] Simple, consent-based analytics on your own server (activation, day-7 return, free to paid, refunds); no third-party trackers.
 
 ## 4. Smaller fixes from QA (`docs/QA_REPORT.md`)
-- [ ] "Answered" totals drop once history passes 50 sessions.
-- [ ] Final review screen: the timer display stops until you return to the test (the limit is still enforced).
-- [ ] Decide whether to accept repeating decimals like −0.666 for −2/3.
-- [ ] One-file backup and restore of progress.
-- [ ] Fractions in answer choices render small; at 360 px the test Report flag wraps.
-
-## 5. Optional
-- [ ] Domain (about $10–11/yr) for a nicer address and `api.<domain>`; not required to launch.
+- [x] "Answered" totals no longer drop once history passes 50 sessions.
+- [x] Final review screen: the timer keeps showing, and the section is submitted when it reaches zero.
+- [x] Repeating decimals follow the SAT's rule: −0.666 and −0.667 count for −2/3, −0.66 doesn't.
+- [x] One-file backup and restore of progress (Settings > Backup).
+- [x] Fractions in answer choices are full size; at 360 px the test Report flag stays on its line.
+- [x] Paywall copy: the setup screens mention Pay later while it's offered, and the landing page's free-test count follows `freeLimits`.
+- [ ] Saved full tests: once 50 newer sessions push a full test out of History, its mistake review is deleted and it stops counting toward the free full test.

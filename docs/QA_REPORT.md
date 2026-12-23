@@ -95,11 +95,11 @@ Desmos is blocked if outside iframes are blocked (the built-in calculator panel 
 | Severity | Issue | Why it's left |
 |---|---|---|
 | ~~Major (if the Mac server hosts the app)~~ Fixed after QA | `server/app.py` now gzips text files over 1 KB (cached in memory until the file changes, `Vary: Accept-Encoding`, 304 revalidation kept). Re-measured: bank ready in **17.5 s** on Fast 3G (2.26 MB transferred), down from 59 s. Regression test `test_gzip_large_text`. | Done. |
-| Minor | History keeps only 50 sessions, but Home "answered in all" and the History scoreboard sum the history, so after 50 sessions the totals drop. | Changing retention or the source of the totals is a design decision. |
-| Minor | On the pre-submit review screen the module timer display stops, and expiry doesn't auto-submit until the student goes back (the deadline is still enforced). | Behaviour change to the test engine; needs a decision on what expiry should do mid-review. |
-| Minor | Repeating-decimal answers depend on each question's accept list (for example −2/3 doesn't accept −0.666, while 10/3 accepts 3.33). | Grading rules were out of scope; fix per question in `content/` or add a rule in `isCorrectAnswer`. |
-| Minor | No full backup/restore of progress as a file (CSV export of history only; Advanced import/export covers questions). | Feature request. |
-| Minor | Fractions inside answer choices render small (inline `\frac`). | Cosmetic; would need a content or KaTeX display-style decision. |
-| Minor | At 360 px the Report flag on a test question wraps onto its own line. | Cosmetic. |
+| ~~Minor~~ Fixed after QA | History keeps only 50 sessions, but Home "answered in all" and the History scoreboard sum the history, so after 50 sessions the totals drop. | The totals add the logged answers of sessions that dropped off the list. |
+| ~~Minor~~ Fixed after QA | On the pre-submit review screen the module timer display stops, and expiry doesn't auto-submit until the student goes back (the deadline is still enforced). | The clock keeps showing there, and the section is submitted at zero. |
+| ~~Minor~~ Fixed after QA | Repeating-decimal answers depend on each question's accept list (for example −2/3 doesn't accept −0.666, while 10/3 accepts 3.33). | `isCorrectAnswer` applies the SAT's rule to fraction keys: cut or rounded, filling the 5-character box. |
+| ~~Minor~~ Fixed after QA | No full backup/restore of progress as a file (CSV export of history only; Advanced import/export covers questions). | Settings > Backup (`js/backup.js`); restoring merges and never deletes. |
+| ~~Minor~~ Fixed after QA | Fractions inside answer choices render small (inline `\frac`). | Drawn in display style. |
+| ~~Minor~~ Fixed after QA | At 360 px the Report flag on a test question wraps onto its own line. | Tighter spacing on narrow phones. |
 | Minor | Custom accent #808080 gives 4.29:1 button text. | Could clamp accent lightness; borderline. |
 | Note | Existing users' streak may be off by one day once, at the switch from UTC to local dates. | One-time and harmless. |

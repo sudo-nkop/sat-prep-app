@@ -176,6 +176,14 @@ async function shot(page, name) {
       check(Math.abs(mins - left) <= 1, 'remaining time is right', { shown, left });
       await page.click('[data-pw="later"]');
       check(await page.evaluate(() => currentSession && currentSession.mode === 'practice'), 'Pay later at the start gate starts the session');
+      const line = await page.evaluate(() => {
+        const s = load(KEY.paywall, {});
+        save(KEY.paywall, { ...s, days: {} });   // today's 25 used, nothing unlocked yet
+        const line = Paywall.usageLine();
+        save(KEY.paywall, s);
+        return line;
+      });
+      check(/free questions are done\. You can keep going with Pay later\./.test(line) && !/More tomorrow/.test(line), 'setup line mentions Pay later while it is offered', line);
 
       // 3rd showing
       await page.evaluate(() => { currentSession = null; });
@@ -205,6 +213,7 @@ async function shot(page, name) {
       await startPractice(page);
       t = await sheetText(page);
       check(/Your 2 hours of extra practice are used/.test(t) && /Free practice continues tomorrow \(25 questions a day\)/.test(t) && /until Sat, Mar 6/.test(t), 'post-trial copy', t.slice(0, 300));
+      check(/free questions are done\. More tomorrow\./.test(await page.evaluate(() => Paywall.usageLine())), 'setup line says tomorrow once Pay later has ended');
       check(!(await page.locator('[data-pw="later"]').count()) && (await L.text(page, '[data-pw="leave"]')) === 'Back to Home', 'no Pay later; Back to Home instead');
       await shot(page, 'sheet-after-trial-phone-light');
       await page.click('[data-pw="leave"]');
@@ -522,6 +531,10 @@ async function shot(page, name) {
         check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /Daybreak is free/.test(txt) && !/Test-Date Pass|early access|to be announced/i.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
         await ctx.close();
       }
+      const { page, ctx } = await open(browser, { cfg: { ...ON, freeLimits: { questionsPerDay: 25, fullTests: 2, skills: 3 } } });
+      await page.goto(L.BASE + '/landing.html#plans');
+      check(/2 full practice tests and drills/.test(await L.text(page, '#plans')), 'landing.html free tests follow config.js');
+      await ctx.close();
     }
   } catch (e) {
     check(false, 'script crashed', String(e && e.stack || e));

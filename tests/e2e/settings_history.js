@@ -124,6 +124,90 @@ const { check, section } = L;
       check((await L.ls(page, 'sat-app:question-log')).length === 5, 'its log rows removed');
       await ctx.close();
     }
+
+    section('Totals keep growing past 50 sessions');
+    {
+      const { page, ctx } = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
+      await page.evaluate(() => {
+        for (let n = 0; n < 53; n++) {
+          startQuestionSet(allQuestions.slice(n * 2, n * 2 + 2));
+          currentSession.answers = currentSession.questions.map((q, i) => (i ? '999999' : q.answer));
+          const now = Date.now; Date.now = () => now() + n * 1000;   // one id per session
+          finishQuiz();
+          Date.now = now;
+        }
+        while (screenStack.length > 1) screenStack.pop(); go('screen-home', false);
+      });
+      check((await L.ls(page, 'sat-app:history')).length === 50, 'history lists the newest 50');
+      check((await L.text(page, '#stat-questions')) === '106', 'Home counts all 53 sessions', await L.text(page, '#stat-questions'));
+      await page.click('[data-go="screen-history"]');
+      check((await L.text(page, '#scoreboard-questions')) === '106' && (await L.text(page, '#scoreboard-accuracy')) === '50%', 'History counts all 53 sessions');
+      await page.locator('.delete-history-btn').first().click();
+      await page.click('#confirm-ok'); await page.waitForTimeout(250);
+      check((await L.text(page, '#scoreboard-questions')) === '104', 'deleting a session takes off only its answers');
+      await page.click('#clear-history');
+      await page.click('#confirm-ok'); await page.waitForTimeout(250);
+      check((await L.text(page, '#scoreboard-questions')) === '0', 'clearing history resets the totals');
+      await ctx.close();
+    }
+
+    section('Backup file: save, restore on another device, bad files');
+    {
+      const finish = (page, from) => page.evaluate(n => {
+        startQuestionSet(allQuestions.slice(n, n + 3));
+        currentSession.answers = currentSession.questions.map(q => q.answer);
+        finishQuiz();
+        while (screenStack.length > 1) screenStack.pop(); go('screen-home', false);
+      }, from);
+      const a = await L.openApp(browser, { storage: { ...L.SKIPPED_PLAN, 'sat-app:auth': { token: 'secret-token', email: 'a@example.com' } }, context: { acceptDownloads: true } });
+      await finish(a.page, 0);
+      await a.page.evaluate(() => save(KEY.settings, { ...getSettings(), theme: 'dark' }));
+      await a.page.click('#settings-btn');
+      const [dl] = await Promise.all([a.page.waitForEvent('download'), a.page.click('#backup-save')]);
+      const raw = fs.readFileSync(await dl.path(), 'utf8');
+      check(/^daybreak-backup-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()) && !raw.includes('secret-token'), 'backup saved, without the login', dl.suggestedFilename());
+      await a.ctx.close();
+
+      const b = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
+      const { page, errors } = b;
+      await finish(page, 10);
+      await page.click('#settings-btn');
+      const pick = body => page.setInputFiles('#backup-file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+      const before = await page.evaluate(() => JSON.stringify(localStorage));
+      for (const body of ['not json', '{}', '[]', JSON.stringify({ app: 'daybreak', type: 'progress-backup', v: 1, keys: { other: '1', 'sat-app:auth': '{"token":"x"}' } })]) {
+        await page.evaluate(() => { const t = document.getElementById('app-toast'); if (t) t.textContent = ''; });
+        await pick(body);
+        await page.waitForFunction(() => /isn't a Daybreak backup/.test(document.getElementById('app-toast')?.textContent || ''), null, { timeout: 3000 });
+      }
+      check(await page.evaluate(() => JSON.stringify(localStorage)) === before, 'bad files are refused and change nothing');
+      const evil = JSON.parse(raw);
+      evil.keys['sat-app:history'] = evil.keys['sat-app:history'].replace('"score":3', '"score":"<img src=x onerror=window.__pwned=1>"');
+      await pick(JSON.stringify(evil));
+      check(/1 session and 3 answers/.test(await L.text(page, '#confirm-body')), 'restore says what is in the file', await L.text(page, '#confirm-body'));
+      await page.click('#confirm-cancel'); await page.waitForTimeout(200);
+      check(await page.evaluate(() => JSON.stringify(localStorage)) === before, 'Cancel changes nothing');
+      const restore = async body => {
+        await pick(body);
+        await Promise.all([page.waitForEvent('load'), page.click('#confirm-ok')]);
+        await L.waitReady(page);
+      };
+      await restore(raw);
+      check(/Backup restored/.test(await L.text(page, '#app-toast')), 'says it was restored');
+      check((await L.text(page, '#stat-questions')) === '6', 'both devices\' sessions are kept', await L.text(page, '#stat-questions'));
+      check(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'settings restored');
+      check(await L.ls(page, 'sat-app:auth') === null, 'no login restored');
+      await page.click('#settings-btn');
+      await restore(raw);
+      check((await L.text(page, '#stat-questions')) === '6', 'restoring twice adds nothing twice');
+      await page.evaluate(() => { save(KEY.history, []); save(KEY.questionLog, []); });
+      await page.click('#settings-btn');
+      await restore(JSON.stringify(evil));
+      await page.click('[data-go="screen-history"]');
+      await page.waitForTimeout(300);
+      check(await page.locator('#history-list img').count() === 0 && !(await page.evaluate(() => window.__pwned)), 'markup in a file never reaches the page');
+      check(!errors.length, 'no errors', errors);
+      await b.ctx.close();
+    }
   } finally {
     await browser.close();
     L.done();

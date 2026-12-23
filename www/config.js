@@ -3,8 +3,9 @@
 // apiBase: where the account / sync / report server lives.
 //   ''                                  -> same origin as the page (local use: server/app.py
 //                                          serves the app and /api)
-//   'https://sat-api.constantinodev.com' -> production: the app is static on Cloudflare, the API is
-//                                          server/app.py on the Mac through a Cloudflare Tunnel
+//   'https://sat-api.constantinodev.com' -> production: the app is static on Cloudflare; the API is
+//                                          the daybreak-api Worker + D1 for now, and later
+//                                          server/app.py on the Mac (same address, no change here)
 // When the API can't be reached the app still works fully offline; only account sync
 // and error reports wait (reports queue on the device). See deploy/README.md.
 window.APP_CONFIG = {

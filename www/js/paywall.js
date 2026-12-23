@@ -431,6 +431,7 @@
     let text;
     if (u.used < u.free) text = `${u.used} of ${u.free} free questions today`;
     else if (u.left > 0 && t.inGrace) text = `${u.used} questions today, past the free ${u.free} with Pay later`;
+    else if (t.inGrace) text = `Today's ${u.free} free questions are done. You can keep going with Pay later.`;
     else text = `Today's ${u.free} free questions are done. More tomorrow.`;
     const pctUsed = Math.min(100, Math.round(Math.min(u.used, u.free) / u.free * 100));
     return `<div class="pw-usage" role="status"><span>${esc(text)}</span>
