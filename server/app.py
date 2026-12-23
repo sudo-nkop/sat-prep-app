@@ -321,7 +321,7 @@ class Store:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
         db.execute('PRAGMA busy_timeout=10000')
-        db.execute('PRAGMA secure_delete=ON')   # overwrite deleted data, or every later backup would copy it too
+        db.execute('PRAGMA secure_delete=ON')   # overwrite deleted data in this file (backups leave it out by themselves)
         return _Closing(db)
 
 
@@ -380,6 +380,7 @@ BACKUP_RESERVE = 5 * 1024 ** 3   # bytes an automatic backup must leave free on 
 BACKUP_DB_WAIT = 30              # seconds to wait for a locked database
 BACKUP_LOCK_WAIT = 600           # seconds to wait for another automatic backup
 LOGIN_BACKUP_PAUSE = 300         # seconds from the end of a login backup to the next: each copies the whole database
+LOGIN_BACKUP_LOG_EVERY = 86400   # seconds between log lines while login backups keep failing
 
 
 class BackupError(Exception):
@@ -387,37 +388,41 @@ class BackupError(Exception):
 
 
 def copy_database(db_path, dest, check=lambda needed: None):
-    """Consistent copy of a live database. `dest` appears only once the copy is complete and has passed
-    SQLite's integrity check. `check(bytes still to write)` is called throughout and may raise to stop."""
+    """Consistent copy of a live database, without the deleted data its file can still hold. `dest` appears only
+    once the copy is complete and has passed SQLite's integrity check. `check(bytes still to write)` is called
+    throughout and may raise to stop."""
     if os.path.exists(dest) and os.path.samefile(db_path, dest):
         raise BackupError('the destination is the live database')
     tmp = dest + '.partial'
     uri = 'file:%s?mode=rw' % urllib.parse.quote(os.path.abspath(db_path))    # rw: never create a missing database
     src = sqlite3.connect(uri, uri=True, timeout=BACKUP_DB_WAIT, isolation_level=None)
     try:
-        # Reading first fixes one snapshot, so writes during the copy can't restart it (WAL: they aren't blocked
-        # either), and a locked database gives an error here: backup() itself would retry forever.
-        src.execute('BEGIN')
+        # A locked or missing database gives its error here, before anything is written.
         src.execute('SELECT 1 FROM users LIMIT 1').fetchone()
-        page_size = src.execute('PRAGMA page_size').fetchone()[0]
-        check(src.execute('PRAGMA page_count').fetchone()[0] * page_size)
+        check(src.execute('PRAGMA page_count').fetchone()[0] * src.execute('PRAGMA page_size').fetchone()[0])
         os.close(os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
         try:
+            # Writes one snapshot's live rows straight to tmp: no other temporary copy, and (WAL) no writer waits.
+            src.set_progress_handler(lambda: check(0), 100)
+            src.execute('VACUUM INTO ?', (tmp,))
+            src.close()
+            check(0)
             out = sqlite3.connect(tmp, isolation_level=None)
             try:
-                src.backup(out, pages=2048, progress=lambda status, remaining, total: check(remaining * page_size))
-                src.close()
-                out.execute('PRAGMA journal_mode=DELETE')       # a single file, with no -wal or -shm beside it
                 out.set_progress_handler(lambda: check(0), 10_000)
                 if out.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
                     raise BackupError("the copy failed SQLite's integrity check")
             finally:
                 out.close()
+            with open(tmp, 'rb') as f:
+                os.fsync(f.fileno())        # VACUUM INTO may leave this to us
             os.replace(tmp, dest)
-        except BaseException:
+        except BaseException as e:
             for suffix in ('', '-journal', '-wal', '-shm'):
                 if os.path.exists(tmp + suffix):
                     os.remove(tmp + suffix)
+            if isinstance(e, sqlite3.OperationalError):
+                check(0)        # if check() stopped it, SQLite only says "interrupted": give the real reason
             raise
     finally:
         src.close()
@@ -467,7 +472,10 @@ def auto_backup(db_path, kind, cancelled=lambda: False):
             copy_database(db_path, os.path.join(folder, new), check)
             others = [name for name in backup_files(folder, kind) if name != new]
             for name in others[:-(BACKUP_KEEP[kind] - 1)]:
-                os.remove(os.path.join(folder, name))
+                try:
+                    os.remove(os.path.join(folder, name))
+                except OSError as e:        # the new backup is fine, so this isn't a failed run
+                    log("Old backup %s couldn't be deleted: %s" % (name, e.strerror))
     except sqlite3.Error as e:
         raise BackupError('stopped because the server is shutting down' if cancelled() else str(e))
     except OSError as e:
@@ -500,7 +508,8 @@ def rotate_log(path):
 
 class LoginBackups:
     """One background thread that backs up after logins and logouts. Requests that arrive during a backup
-    or the pause after it share the next one, so each is covered by a backup that started after it."""
+    or the pause after it share the next one, so each is covered by a backup that started after it. A failed
+    one is tried again after the pause."""
     def __init__(self, db_path):
         self.db_path = db_path
         # On disk while a backup is due, so that one cut off by a stop or a crash is made at the next start.
@@ -527,19 +536,25 @@ class LoginBackups:
         self.thread.join(4)     # normally far less; launchd soon kills a job that doesn't stop
 
     def _run(self):
+        log_again = 0
         while True:
             self.wanted.wait()
             if self.stopping.is_set():
                 return
             self.wanted.clear()
             try:
-                offsite.backup_finished(auto_backup(self.db_path, 'login', self.stopping.is_set), 'login')
-                with self.lock:
-                    if not self.wanted.is_set() and os.path.exists(self.due):
-                        os.remove(self.due)
+                path = auto_backup(self.db_path, 'login', self.stopping.is_set)
             except Exception as e:
-                reason = e if isinstance(e, BackupError) else type(e).__name__
-                log('Login backup failed: %s' % reason)
+                self.wanted.set()
+                if time.monotonic() >= log_again:
+                    log('Login backup failed: %s' % (e if isinstance(e, BackupError) else type(e).__name__))
+                    log_again = time.monotonic() + LOGIN_BACKUP_LOG_EVERY
+            else:
+                log_again = 0
+                offsite.backup_finished(path, 'login')
+                with self.lock, contextlib.suppress(OSError):
+                    if not self.wanted.is_set():
+                        os.remove(self.due)
             self.stopping.wait(LOGIN_BACKUP_PAUSE)
 
 
