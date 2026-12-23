@@ -166,7 +166,7 @@ address. Once you're sure you won't go back, delete both: D1 still holds student
 | Task | Command (root, on the Mac) |
 |---|---|
 | Update | `cd /usr/local/daybreak && umask 022 && git pull && bash deploy/mac-install.sh server` |
-| Server logs | `tail -f /Library/Logs/Daybreak/server.err.log` |
+| Server logs | `tail -F /Library/Logs/Daybreak/server.err.log` (at 5 MB it becomes `server.err.log.1` and a new one starts) |
 | Tunnel logs | `tail -f /Library/Logs/Daybreak/cloudflared.err.log` |
 | Read `ADMIN_TOKEN` | `grep ADMIN_TOKEN= "/Library/Application Support/Daybreak/env"` |
 | Restart server | `launchctl kickstart -k system/com.daybreak.server` |

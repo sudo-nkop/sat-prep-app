@@ -27,6 +27,7 @@ lines first; variables already set in the environment are kept.
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
+| `LOG_FILE` | | empty | The file that standard error already goes to (launchd's `StandardErrorPath`). At 5 MB it becomes `<name>.1`, replacing the previous one, and a new file starts. Empty: no limit. |
 | `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |
 
 ## API
@@ -61,6 +62,9 @@ ready for a payment webhook to set a Test-Date Pass later.
   stored as `pbkdf2_sha256$iterations$salt$hash`. Unknown emails still run a hash, so timing doesn't reveal accounts.
 - Tokens: 32 random bytes; only their SHA-256 is stored; expire after `TOKEN_TTL_DAYS`.
 - Responses carry a CSP, `nosniff`, `frame-ancestors 'none'`, `Referrer-Policy`, and `no-store` on the API.
+- At most 128 connections at once. When full, a new one replaces one that is waiting for its visitor (the address
+  holding the most first, then the longest wait), so holding connections open can't lock others out.
+- Log lines about requests are cut to 500 characters, without control characters.
 - Static serving refuses dotfiles, directory listings and paths outside `STATIC_DIR`.
 
 ## CLI

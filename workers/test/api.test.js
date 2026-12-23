@@ -459,6 +459,13 @@ describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () =
     expect(r.body.error).toMatch(/^Too many attempts\. Try again in \d+ seconds\.$/);
   });
 
+  it('login: checked before the body is read', async () => {
+    const ip = freshIp();
+    const statuses = [];
+    for (let i = 0; i < 4; i++) statuses.push((await request('POST', '/api/login', { raw: 'not json', ip })).status);
+    expect(statuses).toEqual([400, 400, 400, 429]);
+  });
+
   it('login: per email (twice the IP limit) across IPs', async () => {
     const email = freshEmail();
     for (let i = 0; i < 6; i++) {
@@ -491,6 +498,25 @@ describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () =
     // weight = 1 - elapsed/60; with 3 old events it's only allowed late in the window.
     const weight = 1 - (now - start) / 60;
     expect(r.status).toBe(weight * 3 + 1 <= 3 ? 201 : 429);
+  });
+});
+
+describe('password guesses on account deletion (3/60 in the test config)', () => {
+  it('are limited, without blocking the owner or anyone else', async () => {
+    const email = freshEmail();
+    const token = await signup(email);
+    const other = await signup();
+    const remove = (t, password) => request('DELETE', '/api/account', { body: { password }, token: t }); // a new address each time
+    const statuses = [];
+    for (let i = 0; i < 4; i++) statuses.push((await remove(token, `wrong ${i}`)).status);
+    expect(statuses).toEqual([403, 403, 403, 429]);
+    const r = await remove(token, 'correct horse');
+    expect([r.status, r.body.code]).toEqual([429, 'rate_limited']);
+    expect(Number(r.headers.get('Retry-After'))).toBeGreaterThan(0);
+    const login = await request('POST', '/api/login', { body: { email, password: 'correct horse' } });
+    expect(login.status).toBe(200);
+    expect((await remove(login.body.token, 'correct horse')).status).toBe(200);
+    expect((await remove(other, 'correct horse')).status).toBe(200);
   });
 });
 
