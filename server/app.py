@@ -46,7 +46,7 @@ import sys
 import threading
 import time
 import urllib.parse
-from collections import Counter, defaultdict, deque
+from collections import Counter, OrderedDict, defaultdict
 
 APP_NAME = 'Daybreak'
 VERSION = '2.0.0'
@@ -65,6 +65,7 @@ MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
 BODY_SECONDS = 30
 BODY_BYTES_PER_SECOND = 32 * 1024
 MAX_CONNECTIONS = 128                # each needs up to 4 open files; the limit is set in deploy/com.daybreak.server.plist
+MAX_LIMIT_ENTRIES = 100_000          # addresses or emails counted at once by each rate limit; see RateLimiter
 LOG_MAX_BYTES = 5 * 1024 * 1024      # then LOG_FILE becomes LOG_FILE.1, replacing the last one
 REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
 EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
@@ -537,25 +538,30 @@ def rate_key(ip):
 
 
 class RateLimiter:
+    """Entries go once their window has passed. If a bucket fills up all the same, keys it doesn't hold yet are
+    refused until one goes: forgetting an entry instead would give whoever sent the flood fresh guesses."""
     def __init__(self):
-        self.events = defaultdict(deque)
+        self.buckets = defaultdict(OrderedDict)     # bucket -> key -> times of its events; oldest last event first
         self.lock = threading.Lock()
 
-    def hit(self, key, limit):
-        """Record an event; return seconds to wait if over the limit, else 0."""
+    def hit(self, bucket, key, limit):
+        """Record an event; return seconds to wait if over the limit, else 0. A bucket has one limit."""
         n, per = limit
         t = time.monotonic()
         with self.lock:
-            q = self.events[key]
-            while q and q[0] <= t - per:
-                q.popleft()
-            if len(q) >= n:
-                return max(1, int(q[0] + per - t) + 1)
-            q.append(t)
-            if len(self.events) > 50_000:   # crude memory cap
-                for k in [k for k, v in self.events.items() if not v][:10_000]:
-                    del self.events[k]
-            return 0
+            entries = self.buckets[bucket]
+            while entries and next(iter(entries.values()))[-1] <= t - per:
+                entries.popitem(last=False)
+            times = [x for x in entries.get(key, ()) if x > t - per]
+            if len(times) >= n:
+                free = times[0]
+            elif not times and len(entries) >= MAX_LIMIT_ENTRIES:
+                free = next(iter(entries.values()))[-1]
+            else:
+                entries[key] = times + [t]
+                entries.move_to_end(key)
+                return 0
+            return max(1, int(free + per - t) + 1)
 
 
 # ---------------------------------------------------------------- HTTP
@@ -727,7 +733,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return data
 
     def rate(self, bucket, key, limit):
-        wait = self.server.limiter.hit(bucket + ':' + key, limit)
+        wait = self.server.limiter.hit(bucket, key, limit)
         if wait:
             raise ApiError(429, 'Too many attempts. Try again in %d seconds.' % wait,
                            headers={'Retry-After': str(wait)})
@@ -926,7 +932,9 @@ def r_signup(h, db):
 def r_login(h, db):
     data = h.read_json()
     email = str(data.get('email') or '').strip().lower()
-    h.rate('login-email', email, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
+    # Hashed: a short key whatever was sent, and never the same for two emails.
+    email_key = hashlib.sha256(email.encode('utf-8', 'surrogatepass')).hexdigest()
+    h.rate('login-email', email_key, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
     pw = data.get('password') if isinstance(data.get('password'), str) else ''
     row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
     ok = verify_password(pw[:MAX_PASSWORD], row['password_hash'] if row else dummy_hash(h.cfg.iterations))
