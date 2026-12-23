@@ -54,12 +54,17 @@ What gets installed:
 
 | What | Where |
 |---|---|
-| Role account that runs both processes | `_daybreak` |
+| Hidden role account that runs both processes, and its own group | `_daybreak` |
 | Code (root-owned, read-only to the service) | `/usr/local/daybreak` |
 | Database, `env`, `tunnel-token`, `backups/` (`_daybreak`, 700/600) | `/Library/Application Support/Daybreak` |
 | Logs (`_daybreak`, 700) | `/Library/Logs/Daybreak` |
 | LaunchDaemons (start at boot, nobody needs to log in) | `/Library/LaunchDaemons/com.daybreak.server.plist`, `com.daybreak.cloudflared.plist` |
 | `cloudflared`, only if none was found | `/usr/local/bin/cloudflared` |
+
+`_daybreak` has no shell, an empty home, a random password nobody keeps, and is in neither `admin` nor
+`staff`, so it can't read files that are shared with `staff`. Its user ID can be any unused one. Over SSH,
+`sysadminctl` may report `Error:-14120` while still creating the account; the script checks what was made
+and carries on if it is safe, or stops and says which check failed.
 
 The server listens on `127.0.0.1:8765` only. The dashboard tunnel `daybreak` sends
 `sat-api.constantinodev.com` paths starting `/api/` to it; its DNS record already exists. `tunnel` needs
@@ -115,12 +120,16 @@ rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/
 rm -rf /usr/local/daybreak
 ```
 
-This keeps the data, logs and the `_daybreak` account that owns them. To delete those too, for good:
+This keeps the data, logs, and the `_daybreak` account and group that own them. To delete those too, for good:
 
 ```bash
 rm -rf "/Library/Application Support/Daybreak" /Library/Logs/Daybreak
 sysadminctl -deleteUser _daybreak -keepHome   # its home is a shared system folder
+dscl . -read /Users/_daybreak >/dev/null 2>&1 || dseditgroup -q -o delete -n . _daybreak   # group, once the account is gone
 ```
+
+macOS may refuse to delete the account over SSH, which lacks Full Disk Access. Leaving the account and
+its group is harmless.
 
 ## Domain and front end
 

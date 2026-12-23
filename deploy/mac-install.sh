@@ -55,21 +55,73 @@ preflight() {
   check_plist "$DAEMONS/$1.plist"
 }
 
+# Ends a command that sits waiting for input: macOS has no `timeout`.
+limit() { /usr/bin/perl -e 'alarm 30; exec @ARGV or die' "$@" </dev/null; }
+
+# One value of a local record, empty if missing. dscl wraps some values onto the next line.
+ds_value() {
+  local v
+  v="$(dscl . -read "$1" "$2" 2>/dev/null | tr '\n' ' ' | sed -e "s/^.*$2://" -e 's/^ *//' -e 's/ *$//')" || v=""
+  case "$v" in "No such key"*) v="" ;; esac
+  printf '%s' "$v"
+}
+has_group() { case " $(id -G "$SVC") " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+account_fail() { die "Stopped: $*. The $SVC account exists; nothing was installed or updated."; }
+
 ensure_account() {
-  local uid used
+  local uid used out create_error=""
   if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
     used="$(dscl . -list /Users UniqueID | awk '{print $2}')"
     uid=450
     while grep -qx "$uid" <<<"$used"; do uid=$((uid + 1)); done
     # Role accounts need a name starting with _ and, on current macOS, a UID in 450-499.
     [ "$uid" -le 499 ] || die "No free UID between 450 and 499 for $SVC. Nothing installed."
-    sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
-      -shell /usr/bin/false -home /var/empty -roleAccount || true
-    uid="$(id -u "$SVC" 2>/dev/null)" || die "Couldn't create the $SVC account. Nothing installed."
+    out="$(sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
+      -shell /usr/bin/false -home /var/empty -roleAccount 2>&1)" || create_error=1
+    echo "$out"
+    case "$out" in *"### Error"*) create_error=1 ;; esac
+    # Without Full Disk Access (SSH) macOS can report an error and still create the account, with another UID.
+    if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
+      [ -z "$(ds_value "/Users/$SVC" RecordName)" ] \
+        || die "Stopped: a half-made $SVC account record exists, with no usable UID. Nothing was installed or updated."
+      die "Couldn't create the $SVC account. Nothing installed."
+    fi
   fi
-  # An existing account may also come from an older macOS, where the role range was 200-400.
-  { [ "$uid" -ge 450 ] && [ "$uid" -le 499 ]; } || { [ "$uid" -ge 200 ] && [ "$uid" -le 400 ]; } \
-    || die "$SVC exists with UID $uid, which isn't a role account (450-499, or 200-400 on older macOS). Nothing installed."
+
+  [ "$uid" != 0 ] || account_fail "its UID is 0"
+  [ -z "$(dscl . -list /Users UniqueID | awk -v u="$uid" -v s="$SVC" '$2 == u && $1 != s')" ] \
+    || account_fail "its UID $uid is also used by another account"
+  [ "$(ds_value "/Users/$SVC" UserShell)" = /usr/bin/false ] || account_fail "its shell isn't /usr/bin/false"
+  [ "$(ds_value "/Users/$SVC" NFSHomeDirectory)" = /var/empty ] || account_fail "its home isn't /var/empty"
+  ! has_group 80 || account_fail "it is in the admin group"
+  [ -z "$create_error" ] || echo "sysadminctl reported an error, but the account passes the checks, so carrying on."
+
+  ensure_group
+  # The account was created without a password, which may mean a blank one. Nobody keeps this one.
+  local password
+  password="$(openssl rand -base64 32)"
+  limit dscl . -passwd "/Users/$SVC" "$password" || account_fail "couldn't set a random password"
+}
+
+# Its own group instead of `staff`, which can read other people's home folders.
+ensure_group() {
+  local gid members member
+  gid="$(ds_value "/Groups/$SVC" PrimaryGroupID)"
+  if [ -z "$gid" ]; then
+    limit dseditgroup -q -o create -n . "$SVC" || true
+    gid="$(ds_value "/Groups/$SVC" PrimaryGroupID)"
+    [ -n "$gid" ] || account_fail "couldn't create the $SVC group"
+  fi
+  members="$(ds_value "/Groups/$SVC" GroupMembership) $(ds_value "/Groups/$SVC" NestedGroups)
+    $(dscl . -list /Users PrimaryGroupID | awk -v g="$gid" '$2 == g {print $1}')"
+  for member in $members; do
+    [ "$member" = "$SVC" ] || account_fail "the $SVC group has another member ($member)"
+  done
+  if [ "$(id -g "$SVC")" != "$gid" ]; then
+    limit dscl . -create "/Users/$SVC" PrimaryGroupID "$gid" || account_fail "couldn't change its primary group"
+    dsmemberutil flushcache || true
+  fi
+  { [ "$(id -g "$SVC")" = "$gid" ] && ! has_group 20; } || account_fail "it is still in the staff group"
 }
 
 make_dirs() {
@@ -171,7 +223,7 @@ check_cloudflared_version() {
 
 download_cloudflared() {
   local dest="/usr/local/bin/cloudflared" arch tmp
-  [ ! -e "$dest" ] && [ ! -L "$dest" ] || die "$dest exists but can't be run. Nothing changed."
+  [ ! -e "$dest" ] && [ ! -L "$dest" ] || die "Stopped: $dest exists but can't be run. Nothing was downloaded or loaded."
   case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=amd64 ;; esac
   echo "Downloading the official cloudflared binary (darwin-$arch) to $dest..."
   tmp="$(mktemp -d)"
