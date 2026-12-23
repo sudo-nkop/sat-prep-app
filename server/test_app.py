@@ -570,8 +570,8 @@ class TestRateLimits(ServerCase):
 
     def test_limiter_window(self):
         rl = app.RateLimiter()
-        self.assertEqual(rl.hit('k', (1, 1)), 0)
-        self.assertGreater(rl.hit('k', (1, 1)), 0)
+        self.assertEqual(rl.hit('login', 'k', (1, 1)), 0)
+        self.assertGreater(rl.hit('login', 'k', (1, 1)), 0)
 
 
 # (address as received, rate-limit key); workers/test/api.test.js holds rateKey() to the same table
