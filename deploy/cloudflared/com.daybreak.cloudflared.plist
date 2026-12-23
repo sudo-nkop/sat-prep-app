@@ -16,6 +16,9 @@
     <string>--config</string>
     <string>/usr/local/daybreak/deploy/cloudflared/empty-config.yml</string>
     <string>--no-autoupdate</string>
+    <!-- Writes cloudflared.log here and rotates it: 1 MB, and 5 older ones. -->
+    <string>--log-directory</string>
+    <string>/Library/Logs/Daybreak</string>
     <string>run</string>
     <string>--token-file</string>
     <string>/Library/Application Support/Daybreak/tunnel-token</string>
@@ -31,9 +34,10 @@
   <true/>
   <key>ThrottleInterval</key>
   <integer>10</integer>
+  <!-- The same lines go here too, and launchd has no size limit. -->
   <key>StandardOutPath</key>
-  <string>/Library/Logs/Daybreak/cloudflared.log</string>
+  <string>/dev/null</string>
   <key>StandardErrorPath</key>
-  <string>/Library/Logs/Daybreak/cloudflared.err.log</string>
+  <string>/dev/null</string>
 </dict>
 </plist>

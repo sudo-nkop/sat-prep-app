@@ -14,11 +14,13 @@
   <key>Umask</key>
   <integer>63</integer>
 
+  <!-- At most 1024 open files (the default is 256). Not with SoftResourceLimits or HardResourceLimits: in a
+       LaunchDaemon, NumberOfFiles also changes the whole Mac's limit (man launchd.plist). -->
   <key>ProgramArguments</key>
   <array>
-    <string>/usr/bin/python3</string>
-    <string>/usr/local/daybreak/server/app.py</string>
-    <string>serve</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>ulimit -n 1024; exec /usr/bin/python3 /usr/local/daybreak/server/app.py serve</string>
   </array>
 
   <key>WorkingDirectory</key>
@@ -40,6 +42,9 @@
     <string>1</string>
     <key>DAYBREAK_ENV_FILE</key>
     <string>/Library/Application Support/Daybreak/env</string>
+    <!-- The same file as StandardErrorPath: the server starts a new one at 5 MB. -->
+    <key>LOG_FILE</key>
+    <string>/Library/Logs/Daybreak/server.err.log</string>
     <key>PYTHONUNBUFFERED</key>
     <string>1</string>
   </dict>

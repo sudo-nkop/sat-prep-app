@@ -52,6 +52,6 @@ CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
 CREATE TABLE IF NOT EXISTS rate_limits (
   key          TEXT PRIMARY KEY,               -- bucket:subject:window-start
   count        INTEGER NOT NULL,
-  window_end   INTEGER NOT NULL                -- seconds since epoch
+  window_end   INTEGER NOT NULL                -- when the row stops counting, seconds since epoch
 );
 CREATE INDEX IF NOT EXISTS rate_limits_end ON rate_limits(window_end);

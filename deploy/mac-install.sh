@@ -3,9 +3,10 @@
 #
 #   bash deploy/mac-install.sh server
 #   bash deploy/mac-install.sh tunnel
+#   bash deploy/mac-install.sh offsite
 #
 # Installs system LaunchDaemons that run as the _daybreak role account. Safe to re-run:
-# it keeps the database, env file and tunnel token. See deploy/README.md.
+# it keeps the database, env file, tunnel token and recovery key. See deploy/README.md.
 set -euo pipefail
 
 APP_DIR="/usr/local/daybreak"
@@ -19,13 +20,25 @@ PORT=8765   # the dashboard tunnel sends /api/ to this port
 ORIGIN="https://sat.constantinodev.com"
 LOGIN_BACKUPS_NOTE="# Back up the database after every login and logout. 0 turns it off."
 CLOUDFLARED=""
+RUN_GID=""      # set only if macOS won't take the account out of its groups (see run_without_groups)
+GROUP_KEYS=""   # the launchd keys that go with it
 MODE="${1:-}"
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd -P)"
 export PATH="$PATH:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
 
 die() { echo "$*" >&2; exit 1; }
 # Root never writes inside the service account's directories: it does that as the account.
-as_svc() { sudo -u "$SVC" -H "$@"; }
+as_svc() {
+  if [ -z "$RUN_GID" ]; then sudo -u "$SVC" -H "$@"; return; fi
+  # sudo would give the process every group of the account, so set the one group by hand.
+  /usr/bin/python3 -I -c 'import os, sys
+uid, gid = int(sys.argv[1]), int(sys.argv[2])
+env = {"HOME": "/var/empty", "USER": sys.argv[3], "PATH": os.environ["PATH"]}
+os.setgroups([gid])
+os.setgid(gid)
+os.setuid(uid)
+os.execvpe(sys.argv[4], sys.argv[4:], env)' "$(id -u "$SVC")" "$RUN_GID" "$SVC" "$@"
+}
 
 # The code must be root's, and not writable by anyone else.
 check_code() {
@@ -101,7 +114,75 @@ ensure_account() {
   # The account was created without a password, which may mean a blank one. Nobody keeps this one.
   local password
   password="$(openssl rand -base64 32)"
-  limit dscl . -passwd "/Users/$SVC" "$password" || account_fail "couldn't set a random password"
+  limit dscl . -passwd "/Users/$SVC" "$password" || check_no_blank_password
+}
+
+# The password couldn't be set. Carry on only if macOS itself refuses a blank one.
+check_no_blank_password() {
+  local reply
+  if reply="$(limit dscl . -authonly "$SVC" "" 2>&1)"; then reply="accepted"; fi
+  case "$reply" in
+    *eDSAuthFailed* | *eDSAuthAccountDisabled*) echo "Couldn't change the password of $SVC, but a blank one is refused, so carrying on." ;;
+    *) account_fail "couldn't set a password, and a blank one isn't shown to be refused. Run 'passwd $SVC', type a long random password twice, then run this again" ;;
+  esac
+}
+
+# Fallback that leaves the account as it is: start everything with one group and without initgroups.
+run_without_groups() {
+  local group="$1" gid="$2"
+  RUN_GID=$((gid & 0xffffffff))
+  GROUP_KEYS="<key>GroupName</key><string>$group</string><key>InitGroups</key><false/>"
+  echo "macOS didn't let this take $SVC out of the staff group. Its processes will run with only the group '$group' instead."
+  check_no_access
+}
+
+# launchd's documentation doesn't promise that this removes the other groups, so try it on this Mac:
+# neither a command nor a launchd job may read files that only wheel, staff or admin can read.
+check_no_access() {
+  local dir g script want got="" waited=0 label="com.daybreak.probe"
+  dir="$(mktemp -d /tmp/daybreak-probe.XXXXXX)"
+  chmod 755 "$dir"
+  for g in 0 20 80; do
+    mkdir "$dir/g$g"
+    echo "readable-by-group-$g" > "$dir/g$g/file"
+    chown -R "0:$g" "$dir/g$g"
+    chmod 750 "$dir/g$g"
+    chmod 640 "$dir/g$g/file"
+  done
+  # shellcheck disable=SC2016
+  script='id -u; cat "$0"/g*/file 2>/dev/null; echo done'
+  want="$(id -u "$SVC")"$'\n'"done"
+  got="$(as_svc /bin/sh -c "$script" "$dir")" || true
+  if [ "$got" = "$want" ]; then
+    : > "$dir/out"
+    chown "$SVC" "$dir/out"
+    cat > "$dir/probe.plist" <<EOT
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$label</string>
+  <key>UserName</key><string>$SVC</string>
+  $GROUP_KEYS
+  <key>ProgramArguments</key>
+  <array><string>/bin/sh</string><string>-c</string><string>$script</string><string>$dir</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>$dir/out</string>
+</dict>
+</plist>
+EOT
+    unload "$label"
+    launchctl bootstrap system "$dir/probe.plist" || true
+    while ! grep -qx 'done' "$dir/out" && [ "$waited" -lt 30 ]; do
+      sleep 1
+      waited=$((waited + 1))
+    done
+    got="$(cat "$dir/out")"
+    launchctl bootout "system/$label" >/dev/null 2>&1 || true
+  fi
+  rm -rf "$dir"
+  [ "$got" = "$want" ] \
+    || account_fail "started that way, it still reads files of the wheel, staff or admin group, or the test didn't run"
 }
 
 # Its own group instead of `staff`, which can read other people's home folders.
@@ -111,7 +192,13 @@ ensure_group() {
   if [ -z "$gid" ]; then
     limit dseditgroup -q -o create -n . "$SVC" || true
     gid="$(ds_value "/Groups/$SVC" PrimaryGroupID)"
-    [ -n "$gid" ] || account_fail "couldn't create the $SVC group"
+  fi
+  if [ -z "$gid" ]; then
+    # macOS's own group for processes that should own nothing.
+    gid="$(ds_value /Groups/nobody PrimaryGroupID)"
+    [ -n "$gid" ] || account_fail "couldn't create the $SVC group, and there is no 'nobody' group to use instead"
+    run_without_groups nobody "$gid"
+    return
   fi
   members="$(ds_value "/Groups/$SVC" GroupMembership) $(ds_value "/Groups/$SVC" NestedGroups)
     $(dscl . -list /Users PrimaryGroupID | awk -v g="$gid" '$2 == g {print $1}')"
@@ -119,10 +206,10 @@ ensure_group() {
     [ "$member" = "$SVC" ] || account_fail "the $SVC group has another member ($member)"
   done
   if [ "$(id -g "$SVC")" != "$gid" ]; then
-    limit dscl . -create "/Users/$SVC" PrimaryGroupID "$gid" || account_fail "couldn't change its primary group"
+    limit dscl . -create "/Users/$SVC" PrimaryGroupID "$gid" || true
     dsmemberutil flushcache || true
   fi
-  { [ "$(id -g "$SVC")" = "$gid" ] && ! has_group 20; } || account_fail "it is still in the staff group"
+  { [ "$(id -g "$SVC")" = "$gid" ] && ! has_group 20; } || run_without_groups "$SVC" "$gid"
 }
 
 make_dirs() {
@@ -133,21 +220,26 @@ make_dirs() {
   done
 }
 
-# install_daemon <label> <template>
-install_daemon() {
-  local label="$1" plist="$DAEMONS/$1.plist" tmp waited=0
-  tmp="$(mktemp)"
-  sed -e "s|__CLOUDFLARED__|$CLOUDFLARED|g" "$2" > "$tmp"
-  plutil -lint "$tmp" >/dev/null
-  install -o root -g wheel -m 644 "$tmp" "$plist"
-  rm -f "$tmp"
+# bootout can return while the job is still draining (cloudflared: up to 30s), and bootstrap fails until it's gone.
+unload() {
+  local label="$1" waited=0
   launchctl bootout "system/$label" >/dev/null 2>&1 || true
-  # bootout can return while the job is still draining (cloudflared: up to 30s), and bootstrap fails until it's gone.
   while launchctl print "system/$label" >/dev/null 2>&1; do
     [ "$waited" -lt 45 ] || die "$label is still stopping after 45s. Wait a moment, then run again: bash deploy/mac-install.sh $MODE"
     sleep 1
     waited=$((waited + 1))
   done
+}
+
+# install_daemon <label> <template>
+install_daemon() {
+  local label="$1" plist="$DAEMONS/$1.plist" tmp
+  tmp="$(mktemp)"
+  sed -e "s|__CLOUDFLARED__|$CLOUDFLARED|g" -e "s|<string>$SVC</string>|&$GROUP_KEYS|" "$2" > "$tmp"
+  plutil -lint "$tmp" >/dev/null
+  install -o root -g wheel -m 644 "$tmp" "$plist"
+  rm -f "$tmp"
+  unload "$label"
   launchctl enable "system/$label"
   launchctl bootstrap system "$plist"
   launchctl kickstart -k "system/$label" >/dev/null 2>&1 || true
@@ -164,6 +256,9 @@ check_port() {
   done
 }
 
+# Logs are in a folder the account controls, so read them as the account, never as root.
+log_tail() { as_svc /bin/sh -c '[ -f "$1" ] && [ ! -L "$1" ] && tail -n "$2" "$1"' sh "$1" "$2" >&2 || true; }
+
 # The server's own names only: finished, checked daily backups.
 daily_backups() { as_svc find "$DATA_DIR/backups" -type f -name 'daybreak-daily-*Z.sqlite3' | sort; }
 
@@ -178,7 +273,7 @@ install_backup() {
   while [ -z "$new" ]; do
     # Give up once the job has not been running for 5 seconds, or after 15 minutes.
     if [ "$idle" -ge 5 ] || [ "$waited" -ge 900 ]; then
-      tail -n 1 "$LOG_DIR/backup.err.log" >&2 2>/dev/null || true
+      log_tail "$LOG_DIR/backup.err.log" 1
       exit 1
     fi
     sleep 1
@@ -246,7 +341,7 @@ EOT
     sleep 1
   done
   echo "The server didn't answer on port $PORT. Last log lines:" >&2
-  tail -n 30 "$LOG_DIR/server.err.log" >&2 || true
+  log_tail "$LOG_DIR/server.err.log" 30
   exit 1
 }
 
@@ -298,15 +393,27 @@ install_tunnel() {
 
   install_daemon com.daybreak.cloudflared "$APP_DIR/deploy/cloudflared/com.daybreak.cloudflared.plist"
   echo "Tunnel daemon loaded ($CLOUDFLARED). Within a minute it should log 'Registered tunnel connection':"
-  echo "  grep 'Registered tunnel connection' $LOG_DIR/cloudflared.err.log | tail -n 1"
+  echo "  grep 'Registered tunnel connection' $LOG_DIR/cloudflared.log | tail -n 1"
   echo "Then try the public address:"
   echo "  curl https://sat-api.constantinodev.com/api/health"
   echo "If the answer has \"backend\": \"workers\", it came from Cloudflare, not this Mac (deploy/README.md)."
+}
+
+# Encrypted copies of the backups in Cloudflare R2. offsite.py asks for the settings itself, as the service
+# account, so no secret passes through this script or any command's arguments.
+install_offsite() {
+  preflight com.daybreak.server
+  [ -d "$DATA_DIR/backups" ] || die "Install the server first: bash deploy/mac-install.sh server"
+  [ -x /usr/bin/openssl ] || die "/usr/bin/openssl not found. Nothing changed."
+  ensure_account   # as in the other modes: as_svc needs to know if macOS left the account in staff
+  as_svc /usr/bin/python3 "$APP_DIR/server/offsite.py" --data "$DATA_DIR" setup \
+    || die "Off-Mac copies were NOT set up or changed. The server and its local backups are unaffected. To try again: bash deploy/mac-install.sh offsite"
 }
 
 cd /
 case "$MODE" in
   server) install_server ;;
   tunnel) install_tunnel ;;
-  *) die "usage: mac-install.sh server|tunnel" ;;
+  offsite) install_offsite ;;
+  *) die "usage: mac-install.sh server|tunnel|offsite" ;;
 esac

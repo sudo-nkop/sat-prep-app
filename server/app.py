@@ -18,19 +18,21 @@ Configuration comes from flags or environment variables (flags win):
     HOST, PORT, DB_PATH, STATIC_DIR, ALLOWED_ORIGINS, ADMIN_TOKEN,
     TRUST_PROXY, TOKEN_TTL_DAYS, MAX_PROGRESS_BYTES,
     RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, LOGIN_BACKUPS,
-    DAYBREAK_ENV_FILE
+    LOG_FILE, DAYBREAK_ENV_FILE
 
 See server/README.md for what each one does.
 """
 
 import argparse
 import base64
+import contextlib
 import datetime
 import getpass
 import gzip
 import hashlib
 import hmac
 import http.server
+import io
 import ipaddress
 import json
 import mimetypes
@@ -39,12 +41,15 @@ import re
 import secrets
 import shutil
 import signal
+import socket
 import sqlite3
 import sys
 import threading
 import time
 import urllib.parse
-from collections import defaultdict, deque
+from collections import Counter, OrderedDict, defaultdict
+
+import offsite
 
 APP_NAME = 'Daybreak'
 VERSION = '2.0.0'
@@ -58,6 +63,13 @@ PBKDF2_ITERATIONS = 100_000
 MIN_PASSWORD = 8
 MAX_PASSWORD = 256
 MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
+# A body has 30 s plus 1 s per 32 KB to arrive: 88 s for the largest progress upload, so about 22 KB/s (180 kbit/s)
+# is enough. Keep this above the app's own timeouts (www/js/account.js), or it would drop a report that got a 408.
+BODY_SECONDS = 30
+BODY_BYTES_PER_SECOND = 32 * 1024
+MAX_CONNECTIONS = 128                # each needs up to 4 open files; the limit is set in deploy/com.daybreak.server.plist
+MAX_LIMIT_ENTRIES = 100_000          # addresses or emails counted at once by each rate limit; see RateLimiter
+LOG_MAX_BYTES = 5 * 1024 * 1024      # then LOG_FILE becomes LOG_FILE.1, replacing the last one
 REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
 EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
 EXCLUDED_SYNC_PREFIX = 'sat-app:sync-'      # client-side sync bookkeeping
@@ -172,6 +184,7 @@ class Config:
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
         lb = kw.get('login_backups')
         self.login_backups = (env('LOGIN_BACKUPS', '').lower() in ('1', 'true', 'yes')) if lb is None else bool(lb)
+        self.log_file = env('LOG_FILE', '')
         self.iterations = PBKDF2_ITERATIONS   # fixed: see PBKDF2_ITERATIONS
 
 
@@ -308,6 +321,7 @@ class Store:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
         db.execute('PRAGMA busy_timeout=10000')
+        db.execute('PRAGMA secure_delete=ON')   # overwrite deleted data in this file (backups leave it out by themselves)
         return _Closing(db)
 
 
@@ -365,7 +379,8 @@ BACKUP_KEEP = {'daily': 14, 'login': 20}   # newest copies kept of each automati
 BACKUP_RESERVE = 5 * 1024 ** 3   # bytes an automatic backup must leave free on the disk
 BACKUP_DB_WAIT = 30              # seconds to wait for a locked database
 BACKUP_LOCK_WAIT = 600           # seconds to wait for another automatic backup
-LOGIN_BACKUP_PAUSE = 1           # seconds between login backups, so a waiting daily one gets its turn
+LOGIN_BACKUP_PAUSE = 300         # seconds from the end of a login backup to the next: each copies the whole database
+LOGIN_BACKUP_LOG_EVERY = 86400   # seconds between log lines while login backups keep failing
 
 
 class BackupError(Exception):
@@ -373,37 +388,41 @@ class BackupError(Exception):
 
 
 def copy_database(db_path, dest, check=lambda needed: None):
-    """Consistent copy of a live database. `dest` appears only once the copy is complete and has passed
-    SQLite's integrity check. `check(bytes still to write)` is called throughout and may raise to stop."""
+    """Consistent copy of a live database, without the deleted data its file can still hold. `dest` appears only
+    once the copy is complete and has passed SQLite's integrity check. `check(bytes still to write)` is called
+    throughout and may raise to stop."""
     if os.path.exists(dest) and os.path.samefile(db_path, dest):
         raise BackupError('the destination is the live database')
     tmp = dest + '.partial'
     uri = 'file:%s?mode=rw' % urllib.parse.quote(os.path.abspath(db_path))    # rw: never create a missing database
     src = sqlite3.connect(uri, uri=True, timeout=BACKUP_DB_WAIT, isolation_level=None)
     try:
-        # Reading first fixes one snapshot, so writes during the copy can't restart it (WAL: they aren't blocked
-        # either), and a locked database gives an error here: backup() itself would retry forever.
-        src.execute('BEGIN')
+        # A locked or missing database gives its error here, before anything is written.
         src.execute('SELECT 1 FROM users LIMIT 1').fetchone()
-        page_size = src.execute('PRAGMA page_size').fetchone()[0]
-        check(src.execute('PRAGMA page_count').fetchone()[0] * page_size)
+        check(src.execute('PRAGMA page_count').fetchone()[0] * src.execute('PRAGMA page_size').fetchone()[0])
         os.close(os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
         try:
+            # Writes one snapshot's live rows straight to tmp: no other temporary copy, and (WAL) no writer waits.
+            src.set_progress_handler(lambda: check(0), 100)
+            src.execute('VACUUM INTO ?', (tmp,))
+            src.close()
+            check(0)
             out = sqlite3.connect(tmp, isolation_level=None)
             try:
-                src.backup(out, pages=2048, progress=lambda status, remaining, total: check(remaining * page_size))
-                src.close()
-                out.execute('PRAGMA journal_mode=DELETE')       # a single file, with no -wal or -shm beside it
                 out.set_progress_handler(lambda: check(0), 10_000)
                 if out.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
                     raise BackupError("the copy failed SQLite's integrity check")
             finally:
                 out.close()
+            with open(tmp, 'rb') as f:
+                os.fsync(f.fileno())        # VACUUM INTO may leave this to us
             os.replace(tmp, dest)
-        except BaseException:
+        except BaseException as e:
             for suffix in ('', '-journal', '-wal', '-shm'):
                 if os.path.exists(tmp + suffix):
                     os.remove(tmp + suffix)
+            if isinstance(e, sqlite3.OperationalError):
+                check(0)        # if check() stopped it, SQLite only says "interrupted": give the real reason
             raise
     finally:
         src.close()
@@ -453,7 +472,10 @@ def auto_backup(db_path, kind, cancelled=lambda: False):
             copy_database(db_path, os.path.join(folder, new), check)
             others = [name for name in backup_files(folder, kind) if name != new]
             for name in others[:-(BACKUP_KEEP[kind] - 1)]:
-                os.remove(os.path.join(folder, name))
+                try:
+                    os.remove(os.path.join(folder, name))
+                except OSError as e:        # the new backup is fine, so this isn't a failed run
+                    log("Old backup %s couldn't be deleted: %s" % (name, e.strerror))
     except sqlite3.Error as e:
         raise BackupError('stopped because the server is shutting down' if cancelled() else str(e))
     except OSError as e:
@@ -465,18 +487,48 @@ def log_line(text):
     return '%s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), text)
 
 
+def log(text):
+    with contextlib.suppress(Exception):    # on a full disk the log can't be written: carry on without it
+        sys.stderr.write(log_line(text + '\n'))
+
+
+def rotate_log(path):
+    """Cap the log. launchd opens it only when it starts us, so we swap the file under stderr ourselves."""
+    try:
+        if not path or os.fstat(2).st_size < LOG_MAX_BYTES:
+            return
+        if os.path.exists(path):
+            os.replace(path, path + '.1')
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        os.dup2(fd, 2)
+        os.close(fd)
+    except OSError:
+        pass        # tried again in half a second
+
+
 class LoginBackups:
     """One background thread that backs up after logins and logouts. Requests that arrive during a backup
-    share the next one, so each is covered by a backup that started after it."""
+    or the pause after it share the next one, so each is covered by a backup that started after it. A failed
+    one is tried again after the pause."""
     def __init__(self, db_path):
         self.db_path = db_path
+        # On disk while a backup is due, so that one cut off by a stop or a crash is made at the next start.
+        self.due = os.path.join(os.path.dirname(os.path.abspath(db_path)), 'backups', '.login-backup-due')
+        self.lock = threading.Lock()    # keeps `due` and `wanted` in step
         self.wanted = threading.Event()
         self.stopping = threading.Event()
+        if os.path.exists(self.due):
+            self.wanted.set()
         self.thread = threading.Thread(target=self._run, name='login-backups', daemon=True)
         self.thread.start()
+        offsite.resume(db_path)     # `due` is about backups to make; this is about one still to upload
 
     def request(self):
-        self.wanted.set()
+        with self.lock:
+            with contextlib.suppress(OSError):      # a login must never fail because of this
+                os.makedirs(os.path.dirname(self.due), 0o700, exist_ok=True)
+                open(self.due, 'a').close()
+            self.wanted.set()
 
     def stop(self):
         self.stopping.set()
@@ -484,16 +536,25 @@ class LoginBackups:
         self.thread.join(4)     # normally far less; launchd soon kills a job that doesn't stop
 
     def _run(self):
+        log_again = 0
         while True:
             self.wanted.wait()
             if self.stopping.is_set():
                 return
             self.wanted.clear()
             try:
-                auto_backup(self.db_path, 'login', self.stopping.is_set)
+                path = auto_backup(self.db_path, 'login', self.stopping.is_set)
             except Exception as e:
-                reason = e if isinstance(e, BackupError) else type(e).__name__
-                sys.stderr.write(log_line('Login backup failed: %s\n' % reason))
+                self.wanted.set()
+                if time.monotonic() >= log_again:
+                    log('Login backup failed: %s' % (e if isinstance(e, BackupError) else type(e).__name__))
+                    log_again = time.monotonic() + LOGIN_BACKUP_LOG_EVERY
+            else:
+                log_again = 0
+                offsite.backup_finished(path, 'login')
+                with self.lock, contextlib.suppress(OSError):
+                    if not self.wanted.is_set():
+                        os.remove(self.due)
             self.stopping.wait(LOGIN_BACKUP_PAUSE)
 
 
@@ -514,25 +575,30 @@ def rate_key(ip):
 
 
 class RateLimiter:
+    """Entries go once their window has passed. If a bucket fills up all the same, keys it doesn't hold yet are
+    refused until one goes: forgetting an entry instead would give whoever sent the flood fresh guesses."""
     def __init__(self):
-        self.events = defaultdict(deque)
+        self.buckets = defaultdict(OrderedDict)     # bucket -> key -> times of its events; oldest last event first
         self.lock = threading.Lock()
 
-    def hit(self, key, limit):
-        """Record an event; return seconds to wait if over the limit, else 0."""
+    def hit(self, bucket, key, limit):
+        """Record an event; return seconds to wait if over the limit, else 0. A bucket has one limit."""
         n, per = limit
         t = time.monotonic()
         with self.lock:
-            q = self.events[key]
-            while q and q[0] <= t - per:
-                q.popleft()
-            if len(q) >= n:
-                return max(1, int(q[0] + per - t) + 1)
-            q.append(t)
-            if len(self.events) > 50_000:   # crude memory cap
-                for k in [k for k, v in self.events.items() if not v][:10_000]:
-                    del self.events[k]
-            return 0
+            entries = self.buckets[bucket]
+            while entries and next(iter(entries.values()))[-1] <= t - per:
+                entries.popitem(last=False)
+            times = [x for x in entries.get(key, ()) if x > t - per]
+            if len(times) >= n:
+                free = times[0]
+            elif not times and len(entries) >= MAX_LIMIT_ENTRIES:
+                free = next(iter(entries.values()))[-1]
+            else:
+                entries[key] = times + [t]
+                entries.move_to_end(key)
+                return 0
+            return max(1, int(free + per - t) + 1)
 
 
 # ---------------------------------------------------------------- HTTP
@@ -542,17 +608,41 @@ class ApiError(Exception):
         super().__init__(message)
         self.status = status
         self.message = message
-        self.code = code or {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found',
+        self.code = code or {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found', 408: 'timeout',
                              409: 'conflict', 411: 'length_required', 413: 'too_large',
                              429: 'rate_limited'}.get(status, 'error')
         self.headers = headers or {}
+
+
+class RequestReader(io.RawIOBase):
+    """Reads a socket until `deadline`, however slowly the bytes come. (A socket timeout restarts with each byte.)"""
+    deadline = 0
+
+    def __init__(self, sock):
+        self.sock = sock
+
+    def readable(self):
+        return True
+
+    def readinto(self, buf):
+        left = self.deadline - time.monotonic()
+        if left <= 0:
+            raise socket.timeout('timed out')
+        usual = self.sock.gettimeout()
+        self.sock.settimeout(left)
+        try:
+            return self.sock.recv_into(buf)
+        finally:
+            self.sock.settimeout(usual)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     server_version = 'Daybreak/' + VERSION
     sys_version = ''
     protocol_version = 'HTTP/1.1'
-    timeout = 30            # seconds of socket inactivity before the connection is dropped
+    timeout = 30            # seconds to wait for a request and its headers, and for each write
+    headers = None          # of the latest request
+    disable_nagle_algorithm = True      # headers and body are two writes: without this, 40 ms more on a reused connection
 
     extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map, **EXTRA_TYPES)
 
@@ -563,8 +653,64 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def cfg(self):
         return self.server.cfg
 
+    def setup(self):
+        super().setup()
+        self.rfile.close()      # the socket stays open
+        self.rfile = io.BufferedReader(RequestReader(self.connection))
+
+    def read_within(self, seconds):
+        self.rfile.raw.deadline = time.monotonic() + seconds
+
+    def handle_one_request(self):
+        idle = self.headers is not None     # it has carried a request before this one
+        self.headers = None
+        self._body_read = False
+        try:
+            self.server.track(self.connection, idle=idle)
+            self.read_within(self.timeout)
+            super().handle_one_request()
+            if self.body_unread():
+                self.close_unread()
+        except ConnectionError:     # the visitor left, or was dropped to make room
+            self.close_connection = True
+
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        self.visitor = rate_key(self.client_ip())
+        self.server.track(self.connection, self.visitor)
+        if re.fullmatch('[0-9]*', self.headers.get('Content-Length', '').strip()):
+            return True
+        if self.path.startswith('/api/'):
+            self.send_json(400, {'error': 'Bad Content-Length.', 'code': 'bad_request'})
+        else:
+            self.send_error(400)
+        return False
+
+    def handle_expect_100(self):    # without end_headers(), which is for the answer itself
+        self.wfile.write(b'HTTP/1.1 100 Continue\r\n\r\n')
+        return True
+
+    def body_unread(self):
+        return self.headers is not None and not self._body_read and bool(
+            self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length', '0') not in ('', '0'))
+
+    def close_unread(self):
+        """Answered without reading the body: close, or it would be taken for the next request. Closing at once
+        would reset the connection, and the visitor could lose the answer."""
+        self.close_connection = True
+        try:
+            self.connection.shutdown(socket.SHUT_WR)
+            self.read_within(2)
+            while self.rfile.read1(65536):
+                pass
+        except OSError:
+            pass
+
     def log_message(self, fmt, *args):
-        sys.stderr.write('%s %s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), self.client_ip(), fmt % args))
+        args = tuple(a[:300] if isinstance(a, str) else a for a in args)    # keeps the status after a long address
+        text = '%s %s' % (self.client_ip(), (fmt % args)[:500])
+        log(''.join(c for c in text if c.isprintable()))
 
     def client_ip(self):
         headers = getattr(self, 'headers', None)
@@ -600,6 +746,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if origin:
                 self.send_header('Access-Control-Allow-Origin', origin)
                 self.send_header('Vary', 'Origin')
+        if self.body_unread() and not self.close_connection:
+            self.send_header('Connection', 'close')     # or a proxy would send it another visitor's request
         super().end_headers()
 
     def send_json(self, status, obj, headers=None):
@@ -613,22 +761,33 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.command != 'HEAD':
             self.wfile.write(body)
 
-    def read_json(self, limit=MAX_JSON_BYTES):
+    def read_body(self, limit):
+        """The body's bytes, or the ApiError that read_json() will raise: logout works whatever the body."""
         if self.headers.get('Transfer-Encoding'):
-            raise ApiError(411, 'Send a Content-Length body, not chunked.')
+            return ApiError(411, 'Send a Content-Length body, not chunked.')
         try:
             length = int(self.headers.get('Content-Length') or 0)
         except ValueError:
-            raise ApiError(400, 'Bad Content-Length.')
+            return ApiError(400, 'Bad Content-Length.')
         if length > limit:
-            self.close_connection = True   # don't read a huge body we're rejecting
-            raise ApiError(413, 'Request body is too large (limit %d bytes).' % limit)
-        raw = self.rfile.read(length) if length > 0 else b''
+            return ApiError(413, 'Request body is too large (limit %d bytes).' % limit)
+        self.read_within(BODY_SECONDS + length / BODY_BYTES_PER_SECOND)
+        try:
+            raw = self.rfile.read(length) if length > 0 else b''
+        except socket.timeout:
+            return ApiError(408, 'The connection is too slow. Try again.')
+        if len(raw) < length:
+            raise ConnectionAbortedError('the visitor left before sending all of it')
         self._body_read = True
-        if not raw:
+        return raw
+
+    def read_json(self):
+        if isinstance(self.body, ApiError):
+            raise self.body
+        if not self.body:
             return {}
         try:
-            data = json.loads(raw.decode('utf-8'))
+            data = json.loads(self.body.decode('utf-8'))
         except (ValueError, UnicodeDecodeError):
             raise ApiError(400, 'Body must be JSON.')
         if not isinstance(data, dict):
@@ -636,7 +795,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return data
 
     def rate(self, bucket, key, limit):
-        wait = self.server.limiter.hit(bucket + ':' + key, limit)
+        wait = self.server.limiter.hit(bucket, key, limit)
         if wait:
             raise ApiError(429, 'Too many attempts. Try again in %d seconds.' % wait,
                            headers={'Retry-After': str(wait)})
@@ -659,6 +818,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if required:
             raise ApiError(401, 'Log in again to continue.')
         return None
+
+    def with_db(self, work):
+        """work(db). The database is never open while waiting for the visitor."""
+        self.server.track(self.connection, self.visitor, working=True)
+        try:
+            with self.server.store.connect() as db:
+                return work(db)
+        finally:
+            self.server.track(self.connection, self.visitor)
 
     # ---------- dispatch
     def do_OPTIONS(self):
@@ -696,27 +864,27 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path.rstrip('/')
         route = ROUTES.get((method, path))
         self._cache = None
-        self._body_read = False
-        keep = self.close_connection
-        if self.headers.get('Content-Length', '0') not in ('', '0'):
-            # If a route answers without reading the body (an error, a rate limit),
-            # the leftover bytes would corrupt the next keep-alive request.
-            self.close_connection = True
         try:
             if route is None:
                 if any(p == path for (_, p) in ROUTES):
                     raise ApiError(405, 'Method not allowed.', code='method_not_allowed')
                 raise ApiError(404, 'No such endpoint.')
-            with self.server.store.connect() as db:
-                status, obj = route(self, db)
+            if route in BODY_ROUTES:
+                if BODY_ROUTES[route]:
+                    bucket, limit = BODY_ROUTES[route]
+                    self.rate(bucket, self.visitor, getattr(self.cfg, limit))
+                if route in (r_put_progress, r_delete_account):
+                    self.with_db(self.current_user)     # and again in the route: the body can take a while
+                self.body = self.read_body(self.cfg.max_progress if route is r_put_progress else MAX_JSON_BYTES)
+            status, obj = self.with_db(lambda db: route(self, db))
             self.send_json(status, obj)
         except ApiError as e:
             self.send_json(e.status, {'error': e.message, 'code': e.code}, e.headers)
+        except (ConnectionError, socket.timeout):   # nobody to answer
+            raise
         except Exception as e:  # pragma: no cover - logged, generic message to client
             self.log_error('API error on %s %s: %r', method, path, e)
             self.send_json(500, {'error': 'Server error.', 'code': 'server_error'})
-        if self._body_read:
-            self.close_connection = keep
 
     # ---------- static
     def static(self, head):
@@ -813,7 +981,6 @@ def r_health(h, db):
 
 
 def r_signup(h, db):
-    h.rate('signup', rate_key(h.client_ip()), h.cfg.rate_signup)
     data = h.read_json()
     email, pw = clean_email(data), clean_password(data)
     pw_hash = hash_password(pw, h.cfg.iterations)
@@ -831,8 +998,9 @@ def r_signup(h, db):
 def r_login(h, db):
     data = h.read_json()
     email = str(data.get('email') or '').strip().lower()
-    h.rate('login-ip', rate_key(h.client_ip()), h.cfg.rate_login)
-    h.rate('login-email', email, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
+    # Hashed: a short key whatever was sent, and never the same for two emails.
+    email_key = hashlib.sha256(email.encode('utf-8', 'surrogatepass')).hexdigest()
+    h.rate('login-email', email_key, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
     pw = data.get('password') if isinstance(data.get('password'), str) else ''
     row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
     ok = verify_password(pw[:MAX_PASSWORD], row['password_hash'] if row else dummy_hash(h.cfg.iterations))
@@ -872,7 +1040,7 @@ def r_get_progress(h, db):
 
 def r_put_progress(h, db):
     user = h.current_user(db)
-    body = h.read_json(limit=h.cfg.max_progress)
+    body = h.read_json()
     data = body.get('data')
     if not isinstance(data, dict):
         raise ApiError(400, '"data" must be an object.')
@@ -907,6 +1075,8 @@ def r_put_progress(h, db):
 def r_delete_account(h, db):
     user = h.current_user(db)
     data = h.read_json()
+    # Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
+    h.rate('delete', user['token_hash'], h.cfg.rate_login)
     if not verify_password(str(data.get('password') or '')[:MAX_PASSWORD], user['password_hash']):
         raise ApiError(403, 'Password is incorrect.', code='bad_credentials')
     db.execute('BEGIN IMMEDIATE')
@@ -926,7 +1096,6 @@ def _text(v, n):
 
 
 def r_report(h, db):
-    h.rate('report', rate_key(h.client_ip()), h.cfg.rate_report)
     data = h.read_json()
     reason = str(data.get('reason') or '')
     if reason not in REPORT_REASONS:
@@ -999,18 +1168,39 @@ ROUTES = {
     ('POST', '/api/report'): r_report,
     ('GET', '/api/admin/reports'): r_admin_reports,
 }
+# Routes that read a body -> the limit per address checked before that: (bucket, Config attribute).
+BODY_ROUTES = {
+    r_signup: ('signup', 'rate_signup'),
+    r_login: ('login-ip', 'rate_login'),
+    r_report: ('report', 'rate_report'),
+    r_logout: None,
+    r_delete_account: None,
+    r_put_progress: None,
+}
 
 
 # ---------------------------------------------------------------- server
 
+class Connection:
+    def __init__(self):
+        self.address = None         # rate_key() of the visitor, once the headers are in
+        self.working = False        # its request is in and being carried out
+        self.idle = False           # its last request is finished, and the next one isn't in
+        self.since = time.monotonic()
+        self.dropped = False
+
+
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    request_queue_size = MAX_CONNECTIONS
 
     def __init__(self, cfg):
         self.cfg = cfg
         self.store = Store(cfg.db_path)
         self.limiter = RateLimiter()
+        self.open = {}                  # socket -> Connection
+        self.changed = threading.Condition()
         self.login_backups = None       # server_close() also runs when the port is taken
         static_dir = cfg.static_dir
 
@@ -1021,6 +1211,51 @@ class Server(http.server.ThreadingHTTPServer):
         super().__init__((cfg.host, cfg.port), BoundHandler)
         if cfg.login_backups:
             self.login_backups = LoginBackups(cfg.db_path)
+
+    # At most MAX_CONNECTIONS at once. When full, a new one takes the place of one that is waiting for its visitor
+    # (unfinished, idle or slow to read the answer), so nobody can lock others out by holding connections open.
+    def process_request(self, request, client_address):
+        with self.changed:
+            if len(self.open) >= MAX_CONNECTIONS:
+                self.drop_one()
+                if not self.changed.wait_for(lambda: len(self.open) < MAX_CONNECTIONS, 1):
+                    super().shutdown_request(request)
+                    return
+            self.open[request] = Connection()
+        super().process_request(request, client_address)
+
+    def drop_one(self):
+        """An idle connection if there is one, else one of the address that holds the most; the longest-waiting first.
+        Call with the lock held."""
+        waiting = [(sock, c) for sock, c in self.open.items() if not c.working and not c.dropped]
+        if waiting:
+            held = Counter(c.address for _, c in waiting)
+            if held[None] <= MAX_CONNECTIONS // 2:
+                held[None] = 1      # nothing received yet: different visitors, unless there are very many
+            sock, c = max(waiting, key=lambda w: (w[1].idle, held[w[1].address], -w[1].since))
+            c.dropped = True
+            log('Full: dropped a waiting connection from %s' % (c.address or 'an unknown address'))
+            try:
+                sock.shutdown(socket.SHUT_RDWR)     # wakes its thread, which closes it
+            except OSError:
+                pass
+
+    def track(self, sock, address=None, working=False, idle=False):
+        with self.changed:
+            c = self.open[sock]
+            if c.dropped:
+                raise ConnectionAbortedError('dropped to make room')
+            c.address, c.working, c.idle, c.since = address, working, idle, time.monotonic()
+
+    def shutdown_request(self, request):
+        with self.changed:
+            self.open.pop(request, None)
+            self.changed.notify()
+        super().shutdown_request(request)
+
+    def service_actions(self):      # about twice a second
+        super().service_actions()
+        rotate_log(self.cfg.log_file)
 
     def request_backup(self):
         """After a login, signup or logout is committed. Returns at once."""
@@ -1044,6 +1279,7 @@ def make_server(cfg=None, **kw):
 def cmd_serve(cfg):
     if not os.path.isfile(os.path.join(cfg.static_dir, 'index.html')):
         sys.exit('No index.html in %s (set STATIC_DIR or --static).' % cfg.static_dir)
+    rotate_log(cfg.log_file)        # here too, for a server that keeps failing to start
     srv = make_server(cfg)
     host, port = srv.server_address[:2]
     print('%s %s serving %s on http://%s:%d/' % (APP_NAME, VERSION, cfg.static_dir, host, port), flush=True)
@@ -1157,7 +1393,9 @@ def cmd_backup(cfg, args):
             copy_database(cfg.db_path, dest)
     except (BackupError, sqlite3.Error, OSError) as e:
         sys.exit(log_line('Backup failed: %s' % e))
-    print(log_line('Backed up %s -> %s' % (cfg.db_path, dest)))
+    print(log_line('Backed up %s -> %s' % (cfg.db_path, dest)), flush=True)
+    if args.daily:
+        offsite.backup_finished(dest, 'daily')
 
 
 EXPORT_FORMAT = 'daybreak-export'
