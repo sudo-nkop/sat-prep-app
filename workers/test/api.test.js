@@ -387,3 +387,32 @@ describe('HTTP: CORS, headers, routing', () => {
     expect((await request('HEAD', '/api/health')).status).toBe(200);
   });
 });
+
+describe('entitlements (same shape as server/app.py)', () => {
+  it('fills defaults and ignores bad stored values', async () => {
+    const { entitlementsOf, DEFAULT_ENTITLEMENTS } = await import('../src/api.js');
+    expect(entitlementsOf('')).toEqual({ plan: 'free', earlyAccess: true, pass: null });
+    expect(entitlementsOf('[1,2]')).toEqual(DEFAULT_ENTITLEMENTS);
+    expect(entitlementsOf('nope')).toEqual(DEFAULT_ENTITLEMENTS);
+  });
+
+  it('grants and revokes a pass like grant-pass / revoke-pass', async () => {
+    const { withPass, withoutPass, cleanPassDate } = await import('../src/api.js');
+    const ent = withPass({ plan: 'free', earlyAccess: true, pass: null }, '2027-03-06', 'ord_123');
+    expect(ent).toEqual({ plan: 'pass', earlyAccess: true, pass: { until: '2027-03-06', kind: 'test-date', orderId: 'ord_123' } });
+    expect(withPass(ent, '2027-05-01').pass.orderId).toBe('manual-2027-05-01');
+    expect(withoutPass(ent)).toEqual({ plan: 'free', earlyAccess: true, pass: null });
+    for (const bad of ['2027-3-6', '2027-02-30', 'soon', '']) expect(() => cleanPassDate(bad)).toThrow();
+  });
+
+  it('login returns a stored pass, so a new device restores it', async () => {
+    const email = freshEmail();
+    await signup(email);
+    const pass = { until: '2027-03-06', kind: 'test-date', orderId: 'ord_9' };
+    await env.DB.prepare('UPDATE users SET entitlements = ? WHERE email = ?')
+      .bind(JSON.stringify({ plan: 'pass', earlyAccess: false, pass }), email).run();
+    const r = await request('POST', '/api/login', { body: { email, password: 'correct horse' } });
+    expect(r.status).toBe(200);
+    expect(r.body.user.entitlements).toEqual({ plan: 'pass', earlyAccess: false, pass });
+  });
+});

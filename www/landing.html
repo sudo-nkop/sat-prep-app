@@ -14,6 +14,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="css/product.css">
+<script src="config.js"></script>
+<script defer src="js/landing.js"></script>
 </head>
 <body class="lp">
 
@@ -38,7 +40,7 @@
         <a class="btn primary" href="index.html#account">Create free account</a>
         <a class="btn" href="index.html">Try it without an account</a>
       </div>
-      <p class="lp-fact">6,600+ original questions across every Reading and Writing and Math skill. Free during early access, and you won't be asked for a card.</p>
+      <p class="lp-fact">6,600+ original questions across every Reading and Writing and Math skill. <span data-lp-off>Free during early access, and you won't be asked for a card.</span><span data-lp-on hidden>Free to start, no card needed.</span></p>
     </div>
 
     <figure class="lp-sample" aria-label="A sample Daybreak question answered with C, showing why C is wrong">
@@ -58,7 +60,7 @@
 
     <section class="db-section" id="included" aria-labelledby="lp-included">
       <h2 id="lp-included">What's included</h2>
-      <p class="muted">All of this is in the app today, and all of it is free during early access.</p>
+      <p class="muted"><span data-lp-off>All of this is in the app today, and all of it is free during early access.</span><span data-lp-on hidden>All of this is in the app today. The free plan covers daily practice; the Test-Date Pass removes the limits.</span></p>
       <ul class="db-features">
         <li class="db-feature"><span class="db-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/></svg></span>
           <div><strong>Original questions</strong><p>6,600+ questions written for the Digital SAT, across every Reading and Writing and Math skill at three difficulty levels. Each wrong answer choice has its own explanation of the mistake that leads to it.</p></div></li>
@@ -77,22 +79,22 @@
 
     <section class="db-section" id="plans" aria-labelledby="lp-plans">
       <h2 id="lp-plans">Free and Test-Date Pass</h2>
-      <p class="muted">Right now everything is free. When paid plans start, this is the planned split. The Test-Date Pass is one payment for one test date; it stays active through the end of your test day and doesn't renew.</p>
+      <p class="muted"><span data-lp-off>Right now everything is free. When payments start, this is the planned split.</span><span data-lp-on hidden>Start free. Add the pass for the run-up to your test day.</span> The Test-Date Pass is one payment for one test date; it stays active through the end of your test day and doesn't renew.</p>
       <div class="db-plan-cards">
-        <div class="db-plan-card"><h3>Free</h3><p class="db-plan-price">No card needed</p><p>Daily practice with explanations, timed sections and your history.</p></div>
-        <div class="db-plan-card is-pass"><h3>Test-Date Pass</h3><p class="db-plan-price">Price to be announced</p><p>Everything, until the end of your test day. One payment, no renewal.</p></div>
+        <div class="db-plan-card"><h3>Free</h3><p class="db-plan-price">$0</p><p><span data-lp-limit="questionsPerDay">25</span> questions a day with explanations, your countdown plan, one full practice test and drills for your <span data-lp-limit="skills">3</span> weakest skills.</p></div>
+        <div class="db-plan-card is-pass"><h3>Test-Date Pass</h3><p class="db-plan-price" data-lp-price>Price to be announced</p><p class="db-plan-note" data-lp-price-note hidden></p><p>Everything, unlimited, until the end of your test day. One payment, no renewal.</p></div>
       </div>
       <div class="db-plans-wrap">
         <table class="db-plans">
           <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>
             <th scope="col">Free<small>$0</small></th>
-            <th scope="col" class="db-plan-pass">Test-Date Pass<small>Price to be announced</small></th></tr></thead>
+            <th scope="col" class="db-plan-pass">Test-Date Pass<small data-lp-price>Price to be announced</small></th></tr></thead>
           <tbody>
-            <tr><th scope="row">Practice questions with explanations</th><td>25 a day</td><td class="db-plan-pass">Unlimited, the whole bank</td></tr>
-            <tr><th scope="row">Timed Reading and Writing and Math sections</th><td>Included</td><td class="db-plan-pass">Included</td></tr>
-            <tr><th scope="row">Full-length adaptive tests with a score range</th><td>1</td><td class="db-plan-pass">Unlimited</td></tr>
-            <tr><th scope="row">Weak-topic report</th><td>Your 3 weakest skills</td><td class="db-plan-pass">Every skill, with drills</td></tr>
-            <tr><th scope="row">Countdown plan to your test date</th><td class="db-no">Not included</td><td class="db-plan-pass">Included</td></tr>
+            <tr><th scope="row">Practice questions with explanations</th><td><span data-lp-limit="questionsPerDay">25</span> a day</td><td class="db-plan-pass">Unlimited</td></tr>
+            <tr><th scope="row">Countdown plan to your test date</th><td>Included</td><td class="db-plan-pass">Included</td></tr>
+            <tr><th scope="row">Timed Reading and Writing and Math sections</th><td>Included, counted in the <span data-lp-limit="questionsPerDay">25</span> a day</td><td class="db-plan-pass">Unlimited</td></tr>
+            <tr><th scope="row">Full adaptive tests with a score range and mistake review</th><td data-lp-limit="fullTests">1</td><td class="db-plan-pass">Unlimited</td></tr>
+            <tr><th scope="row">Weak-topic report and drills</th><td>Your <span data-lp-limit="skills">3</span> weakest skills</td><td class="db-plan-pass">Every skill</td></tr>
             <tr><th scope="row">Progress saved to your account</th><td>Included</td><td class="db-plan-pass">Included</td></tr>
             <tr><th scope="row">Offline use and cheatsheets</th><td>Included</td><td class="db-plan-pass">Included</td></tr>
           </tbody>
@@ -105,8 +107,10 @@
       <div class="db-faq">
         <details><summary>Are these real SAT questions?</summary><p>No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. Daybreak isn't made by College Board and isn't connected to it.</p></details>
         <details><summary>How accurate is the estimated score?</summary><p>It's a rough range. It's based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.</p></details>
-        <details><summary>What does "valid until your test day" mean?</summary><p>You enter the date of the SAT you're registered for, and the pass covers everything through the end of that day. If you sit the test again later, you'd buy a pass for the new date.</p></details>
-        <details><summary>What does it cost right now?</summary><p>Nothing. Payments aren't switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.</p></details>
+        <details><summary>What does "valid until your test day" mean?</summary><p>You enter the date of the SAT you're registered for, and the pass covers everything through the end of that day. It doesn't renew. If you sit the test again later, you'd buy a pass for the new date.</p></details>
+        <details data-lp-on hidden><summary>I got a new phone. Is my pass gone?</summary><p>No. The pass is saved to your account. Log in on the new device and it comes back, along with your progress.</p></details>
+        <details><summary>What does it cost?</summary><p><span data-lp-off>Nothing. Payments aren't switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.</span><span data-lp-on hidden>The free plan costs nothing. The Test-Date Pass is <span data-lp-price-inline>priced soon</span>, one payment that ends after your test day, with nothing to cancel. You pay on the payment provider's page; Daybreak never sees your card.</span></p></details>
+        <details><summary>Can I try everything first?</summary><p><span data-lp-off>Yes. Right now everything is unlocked. When payments start, your first <span data-lp-trial>2 hours</span> of practice can still go past the free limits, and you pay later only if you want to keep going.</span><span data-lp-on hidden>Yes: for your first <span data-lp-trial>2 hours</span> of practice you can go past the free limits and pay later. After that the free plan keeps working, and the pass removes the limits.</span></p></details>
         <details><summary>Do I need an account?</summary><p>No. Without one, your progress is stored only on your device. With one, a copy is kept on the Daybreak server, so switching phones or clearing your browser doesn't lose it.</p></details>
         <details><summary>What do you store about me?</summary><p>Your email address, a salted hash of your password, your practice progress and any error reports you send. You can delete your account and that data from the Account page in the app.</p></details>
         <details><summary>I found a mistake in a question.</summary><p>Tap Report above the question. The report includes the question's ID, so you only need to say what's wrong. Add your email if you want a reply.</p></details>

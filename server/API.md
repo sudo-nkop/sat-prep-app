@@ -117,6 +117,39 @@ New users get `entitlements = {"plan":"free","earlyAccess":true,"pass":null}`.
 
 `createdAt` = `users.created_at * 1000`. `entitlements` = defaults above overlaid with the stored JSON.
 
+#### Entitlements
+
+```json
+{ "plan": "pass", "earlyAccess": false,
+  "pass": { "until": "2027-03-06", "kind": "test-date", "orderId": "ord_123" } }
+```
+
+| Field | Type | Meaning |
+|---|---|---|
+| `plan` | `"free"` \| `"pass"` | Informational; the app decides from `pass` and `earlyAccess`. |
+| `earlyAccess` | bool | `true` while early access lasts: the app applies no free limits. Default `true` until launch day (see `docs/LAUNCH_TODO.md`). |
+| `pass` | `null` or object | A Test-Date Pass. `until` is the last day it covers (`YYYY-MM-DD`, the test date); the app treats it as active while `until` ≥ the device's local date. `kind` is always `"test-date"`. `orderId` is the payment provider's order id, or `manual-<until>` for an admin grant. |
+
+Stored JSON that isn't an object counts as `{}`; missing fields take the defaults. Both backends
+build these with the same helpers (`entitlements_of` / `with_pass` / `without_pass` in `server/app.py`,
+`entitlementsOf` / `withPass` / `withoutPass` in `workers/src/api.js`). No endpoint changes them yet;
+a payment webhook will call `with_pass` on purchase and `without_pass` on refund or chargeback.
+
+Admin commands (no HTTP endpoint):
+
+```sh
+python3 server/app.py grant-pass kid@example.com 2027-03-06 [--order ord_123]   # pass through the end of that day
+python3 server/app.py revoke-pass kid@example.com                               # back to free
+python3 server/app.py early-access kid@example.com off                          # free limits apply to this account
+# Workers + D1:
+cd workers && node scripts/grant-pass.mjs --remote kid@example.com 2027-03-06 [--order ord_123]
+cd workers && node scripts/grant-pass.mjs --remote --revoke kid@example.com
+cd workers && node scripts/grant-pass.mjs --remote --early-access off kid@example.com
+```
+
+The app reads entitlements from the login response and refreshes them from `GET /api/account` when
+it opens while logged in and when the Account page is shown.
+
 ### `POST /api/login`
 
 Body `{"email", "password"}` (email lower-cased/trimmed; no format check; password truncated to 256).

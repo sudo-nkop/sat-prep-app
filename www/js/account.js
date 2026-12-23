@@ -84,6 +84,9 @@
 
   const getAuth = () => readJSON(AK.auth, null);
   const signedIn = () => !!(getAuth() || {}).token;
+  // Login, logout and new entitlements: js/paywall.js and the screens update without a reload.
+  const authChanged = () => { if (typeof emit === 'function') emit('auth:changed', { auth: getAuth() }); };
+  const paywallOn = () => !!(window.Paywall && Paywall.enabled());
 
   // ---------------------------------------------------------------- merge
   // Pure: merge(local, remote, base) -> { data, base }.
@@ -256,6 +259,21 @@
     notice = 'You were logged out' + (a && a.email ? ' of ' + a.email : '') + '. Log in again to keep syncing.';
     lastEmail = a && a.email || lastEmail;
     renderAccountIfVisible();
+    authChanged();
+  }
+
+  // A pass bought (or granted) after login reaches this device here: on open and on the Account page.
+  async function refreshEntitlements() {
+    if (!signedIn()) return false;
+    const r = await api('GET', '/api/account');
+    const a = getAuth();
+    if (!r.ok || !r.data || !r.data.user || !a || !a.token) return false;
+    const next = r.data.user.entitlements || {};
+    if (JSON.stringify(next) === JSON.stringify(a.entitlements || {})) return false;
+    writeJSON(AK.auth, { ...a, entitlements: next });
+    authChanged();
+    renderAccountIfVisible();
+    return true;
   }
 
   // ---------------------------------------------------------------- sync
@@ -605,8 +623,9 @@
         <div class="db-card db-sync-card">
           <p class="db-label">Signed in as</p>
           <p class="db-email" translate="no">${esc(auth.email)}</p>
-          <p class="muted small">${ent.pass ? 'Test-Date Pass' : 'Free plan'}${ent.earlyAccess ? ', early access: every feature is unlocked.' : ''}</p>
+          ${paywallOn() ? '' : `<p class="muted small">${ent.pass ? 'Test-Date Pass' : 'Free plan'}${ent.earlyAccess ? ', early access: every feature is unlocked.' : ''}</p>`}
         </div>
+        ${paywallOn() ? `<div class="db-card">${Paywall.statusHtml('account')}</div>` : ''}
         <div class="db-card db-sync-card">
           <div class="db-sync-row">
             <p class="db-sync-status ${syncing ? 'is-busy' : ''}" id="db-sync-status" role="status" aria-live="polite">${syncHeadline()}</p>
@@ -641,7 +660,8 @@
         <h2>${signup ? 'Create your account' : 'Log in'}</h2>
         ${noticeHtml}
         <p class="muted">${signup
-          ? 'Save your progress to an account so a new phone or a cleared browser doesn\'t lose it. It\'s free during early access, and you won\'t be asked for a card.'
+          ? 'Save your progress to an account so a new phone or a cleared browser doesn\'t lose it. ' +
+            (paywallOn() ? 'An account is free, and a Test-Date Pass you buy is saved to it.' : 'It\'s free during early access, and you won\'t be asked for a card.')
           : 'Log in to bring back your saved progress. Anything you did here while logged out is kept and combined with it.'}</p>
         <div class="db-tabs" role="group" aria-label="Account options">
           <button type="button" class="db-tab ${signup ? 'active' : ''}" aria-pressed="${signup}" data-acct="mode-signup">Create account</button>
@@ -734,6 +754,7 @@
       return;
     }
     writeJSON(AK.auth, { token: r.data.token, email: r.data.user.email, entitlements: r.data.user.entitlements, since: Date.now() });
+    authChanged();
     notice = signup ? 'Account created. Saving this device\'s progress to it…' : 'Logged in. Bringing in your saved progress…';
     renderAccount();
     updateBadges();
@@ -755,6 +776,7 @@
     accountMode = 'login';
     renderAccount();
     updateBadges();
+    authChanged();
   }
 
   async function deleteAccount(form) {
@@ -776,6 +798,7 @@
     accountMode = 'signup';
     renderAccount();
     updateBadges();
+    authChanged();
   }
 
   // ---------------------------------------------------------------- about page
@@ -788,25 +811,45 @@
     ['cloud', 'Progress saved to your account', 'Your history, answers and plan are copied to your account, so a new phone or a cleared browser doesn\'t erase them. Practice on two devices and both sets of work are kept.'],
     ['offline', 'Works offline', 'After the first visit the whole question bank is stored on your device. You can practice with no signal, and it syncs once you\'re back online.'],
   ];
-  // The planned split once early access ends. Edit freely; nothing enforces it yet.
+  // Free vs Test-Date Pass. js/paywall.js enforces this split when APP_CONFIG.paywall is true;
+  // the numbers come from APP_CONFIG.freeLimits so the table and the limits can't disagree.
+  const LIM = Object.assign({ questionsPerDay: 25, fullTests: 1, skills: 3 }, CFG.freeLimits || {});
+  const TRIAL_HOURS = (() => { const m = Number((CFG.trial || {}).minutes ?? 120); return m % 60 ? m + ' minutes' : (m / 60) + ' hour' + (m === 60 ? '' : 's'); })();
   const PLAN_ROWS = [
-    ['Practice questions with explanations', '25 a day', 'Unlimited, the whole bank'],
-    ['Timed Reading and Writing and Math sections', 'Included', 'Included'],
-    ['Full-length adaptive tests with a score range', '1', 'Unlimited'],
-    ['Weak-topic report', 'Your 3 weakest skills', 'Every skill, with drills'],
-    ['Countdown plan to your test date', null, 'Included'],
+    ['Practice questions with explanations', `${LIM.questionsPerDay} a day`, 'Unlimited'],
+    ['Countdown plan to your test date', 'Included', 'Included'],
+    ['Timed Reading and Writing and Math sections', `Included, counted in the ${LIM.questionsPerDay} a day`, 'Unlimited'],
+    ['Full adaptive tests with a score range and mistake review', String(LIM.fullTests), 'Unlimited'],
+    ['Weak-topic report and drills', `Your ${LIM.skills} weakest skills`, 'Every skill'],
     ['Progress saved to your account', 'Included', 'Included'],
     ['Offline use and cheatsheets', 'Included', 'Included'],
   ];
-  const FAQ = [
-    ['Are these real SAT questions?', 'No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. ' + APP_NAME + ' isn\'t made by College Board and isn\'t connected to it.'],
-    ['How accurate is the estimated score?', 'It\'s a rough range. It\'s based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.'],
-    ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. If you sit the test again later, you\'d buy a pass for the new date.'],
-    ['What does it cost right now?', 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'],
-    ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.'],
-    ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress and any error reports you send. You can delete your account and that data from the Account page.'],
-    ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
-  ];
+  function priceText() {
+    if (window.Paywall) return Paywall.price();
+    return { now: CFG.passPrice || null, line: CFG.passPrice ? 'Per test date' : 'Price to be announced' };
+  }
+  function faq() {
+    const on = paywallOn();
+    const p = priceText();
+    const cost = !on
+      ? 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'
+      : 'The free plan costs nothing. The Test-Date Pass is ' + (p.now ? p.now + (p.line && p.line !== 'Per test date' ? ' (' + p.line.toLowerCase() + ')' : ' per test date') : 'priced soon') +
+        ': one payment that ends after your test day, with nothing to cancel. ' +
+        (CFG.checkoutUrl ? 'You pay on the payment provider\'s page; ' + APP_NAME + ' never sees your card.' : 'Payments aren\'t open yet.');
+    return [
+      ['Are these real SAT questions?', 'No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. ' + APP_NAME + ' isn\'t made by College Board and isn\'t connected to it.'],
+      ['How accurate is the estimated score?', 'It\'s a rough range. It\'s based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.'],
+      ['What does it cost?', cost],
+      ['Can I try everything first?', on
+        ? `Yes: for your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later. After that the free plan keeps working (${LIM.questionsPerDay} questions a day, your plan and your ${LIM.skills} weakest skills), and the pass removes the limits.`
+        : `Yes. Right now everything is unlocked. When payments start, your first ${TRIAL_HOURS} of practice can still go past the free limits, and you pay later only if you want to keep going.`],
+      ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. It doesn\'t renew. If you sit the test again later, you\'d buy a pass for the new date.'],
+      on && ['I got a new phone. Is my pass gone?', 'No. The pass is saved to your account. Log in on the new device and it comes back, along with your progress.'],
+      ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it. To buy a pass you need an account, so it can follow you.'],
+      ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress, your plan (free or pass) and any error reports you send. You can delete your account and that data from the Account page.'],
+      ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
+    ].filter(Boolean);
+  }
   const ICONS = {
     questions: '<path d="M4 5h16v12H8l-4 4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/>',
     test: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
@@ -820,7 +863,9 @@
   function renderAbout() {
     const el = document.getElementById('screen-about');
     if (!el) return;
-    const price = CFG.passPrice ? esc(CFG.passPrice) : 'Price to be announced';
+    const on = paywallOn();
+    const p = priceText();
+    const price = esc(p.now || 'Price to be announced');
     const cell = v => (v == null ? '<td class="db-no">Not included</td>' : `<td>${esc(v)}</td>`);
     el.innerHTML = `
       <div class="db-about">
@@ -830,7 +875,7 @@
           <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
           <div class="db-cta-row">
             <button class="btn primary" data-about="account">${signedIn() ? 'Open your account' : 'Create free account'}</button>
-            <span class="muted">Free during early access. You won't be asked for a card.</span>
+            <span class="muted">${on ? 'Free to start. No card needed.' : 'Free during early access. You won\'t be asked for a card.'}</span>
           </div>
         </header>
 
@@ -843,10 +888,11 @@
 
         <section class="db-section" aria-labelledby="db-plans">
           <h3 id="db-plans">Free and Test-Date Pass</h3>
-          <p class="muted">Right now everything is free. When paid plans start, this is the planned split.</p>
+          <p class="muted">${on ? 'Start free. Add the pass for the run-up to your test day: one payment, and it ends after your test, so there\'s nothing to cancel.'
+            : 'Right now everything is free. When payments start, this is the planned split.'}</p>
           <div class="db-plan-cards">
-            <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">No card needed</p><p>Daily practice with explanations, timed sections and your history.</p></div>
-            <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p><p>Everything, until the end of your test day. One payment, no renewal.</p></div>
+            <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">$0</p><p>${LIM.questionsPerDay} questions a day with explanations, your countdown plan, ${LIM.fullTests === 1 ? 'one full practice test' : LIM.fullTests + ' full practice tests'} and drills for your ${LIM.skills} weakest skills.</p></div>
+            <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p>${p.now && p.line ? `<p class="db-plan-note">${esc(p.line)}</p>` : ''}<p>Everything, unlimited, until the end of your test day. One payment, no renewal.</p></div>
           </div>
           <div class="db-plans-wrap">
             <table class="db-plans">
@@ -856,13 +902,14 @@
               <tbody>${PLAN_ROWS.map(([f, a, b]) => `<tr><th scope="row">${esc(f)}</th>${cell(a)}${cell(b).replace('<td', '<td class="db-plan-pass"').replace('class="db-plan-pass" class="db-no"', 'class="db-plan-pass db-no"')}</tr>`).join('')}</tbody>
             </table>
           </div>
-          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew.</p>
+          ${on && window.Paywall && !Paywall.hasPass() ? '<div class="db-cta-row db-plan-buy"><button class="btn primary" data-pw-open="info">Get the Test-Date Pass</button></div>' : ''}
+          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew.${on ? ` For your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later.` : ''}</p>
         </section>
 
         <section class="db-section" aria-labelledby="db-faq">
           <h3 id="db-faq">Questions</h3>
           <div class="db-faq">
-            ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+            ${faq().map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
             ${CFG.supportEmail ? `<details><summary>How do I contact you?</summary><p>Email <a href="mailto:${esc(CFG.supportEmail)}">${esc(CFG.supportEmail)}</a>.</p></details>` : ''}
           </div>
         </section>
@@ -913,6 +960,7 @@
       if (id === 'screen-account') {
         renderAccount();
         checkApi().then(renderAccountIfVisible);
+        refreshEntitlements();
       } else {
         if (id === 'screen-about') renderAbout();
         notice = '';
@@ -921,6 +969,7 @@
     });
     on('session:finished', () => scheduleSync(1500));
     on('questions:loaded', updateBankCount);
+    on('auth:changed', () => { const el = document.getElementById('screen-about'); if (el && !el.hidden) renderAbout(); });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -942,7 +991,7 @@
     setTimeout(async () => {
       if (readJSON(AK.reportQueue, []).length || signedIn()) {
         await checkApi(true);
-        if (apiState === 'up') { flushReportQueue(); if (signedIn()) syncNow('open'); }
+        if (apiState === 'up') { flushReportQueue(); if (signedIn()) { refreshEntitlements(); syncNow('open'); } }
       }
     }, 1200);
   });
@@ -962,5 +1011,5 @@
 
   // Public surface for app.js (quiz ⚑ Report) and other modules / tests.
   window.openReportSheet = openReportSheet;
-  window.Daybreak = { packForUpload, unpackRemote, syncNow, mergeProgress, flushReportQueue, checkApi, openReportSheet, apiUrl, TRADEMARK };
+  window.Daybreak = { packForUpload, unpackRemote, syncNow, mergeProgress, flushReportQueue, checkApi, openReportSheet, apiUrl, TRADEMARK, refreshEntitlements };
 })();

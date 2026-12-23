@@ -1,7 +1,7 @@
 # v2 architecture (for contributors and agents)
 
 No build step. `www/index.html` loads, in order: `config.js`, `app.js` (core), then the feature
-modules `js/insights.js`, `js/fulltest.js`, `js/plan.js`, `js/account.js`. All are classic scripts,
+modules `js/insights.js`, `js/fulltest.js`, `js/plan.js`, `js/account.js`, `js/paywall.js`. All are classic scripts,
 so the modules can use `app.js` globals directly (`allQuestions`, `questionById`, `currentSession`,
 `fullSatState`, `go()`, `back()`, `load()`, `save()`, `KEY`, `shuffle()`, `shuffleChoices()`,
 `isCorrectAnswer()`, `renderQuiz()`, `startTimer()`, `renderMath()`, `escapeHtml()`, `renderRichText()`,
@@ -16,6 +16,7 @@ so the modules can use `app.js` globals directly (`allQuestions`, `questionById`
 | Full test v2 (issue 2) | `js/fulltest.js` | `css/fulltest.css` | `#results-estimate`, `#results-review-tools`, `#screen-test-review`, module-break screen |
 | Countdown plan (issue 3) | `js/plan.js` | `css/plan.css` | `#home-plan-card`, `#screen-onboarding`, `#screen-plan` |
 | Product/account/report (issue 5) | `js/account.js` | `css/product.css` | `#screen-account`, `#screen-about`, `#report-overlay`, home tiles, settings, branding |
+| Paywall and Test-Date Pass | `js/paywall.js` | `css/paywall.css` | `#home-pass-card`, `#paywall-sheet` (created on demand), the usage line on the setup screens |
 
 Register a screen with `registerScreen('insights', 'Title')` and fill its `<section>` from JS.
 
@@ -29,6 +30,21 @@ Register a screen with `registerScreen('insights', 'Title')` and fill its `<sect
 | `session:finished` | `{ session, record, rows }`: `rows` are the question-log rows just written |
 | `results:shown` | `{ session }` |
 | `question:rendered` | `{ session, question }` |
+| `sync:applied` | `{ changed }`: keys a sync changed (js/account.js) |
+| `auth:changed` | `{ auth }`: login, logout, account deleted, or new entitlements (js/account.js) |
+| `paywall:changed` | none: Pay later used, login, sync (js/paywall.js) |
+| `paywall:shown` / `paywall:checkout` | `{ kind }`: the sheet opened / the buy link was tapped (js/paywall.js) |
+
+## Paywall (`js/paywall.js`)
+
+Off unless `APP_CONFIG.paywall === true`. Every limit goes through `Paywall.check(kind, ctx)` (`'question'`,
+`'fullTest'`, `'skill'`): it returns true to go ahead, or opens the sheet and returns false; `ctx.proceed()` runs
+if the student picks Pay later and `ctx.onClose()` if they close it. The entry points are one line each:
+`startPractice`, `startQuestionSet`, `startEndless`, `startTest`, `nextQuestion`, `skipQuestion` (app.js),
+`startFullSat` (fulltest.js), `startSkillDrill` (insights.js), `startDailySet` (plan.js). Usage is counted from the
+question log (local date; `Test_full` rows don't count toward the daily limit) plus the open session. State lives in
+`sat-app:paywall` (synced like other progress). `Paywall.hasPass()` is true for a valid `entitlements.pass` or
+`earlyAccess` on the logged-in account.
 
 ## Data
 

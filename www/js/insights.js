@@ -236,7 +236,9 @@
     }
     return shuffle(out);
   }
-  function startSkillDrill(topic) {
+  function startSkillDrill(topic, force) {
+    // js/paywall.js: with the paywall on, a free plan drills only its weakest skills
+    if (!force && window.Paywall && !Paywall.check('skill', { topic, skillName: displayName(topic), proceed: () => startSkillDrill(topic, true) })) return null;
     const qs = buildSkillDrill(topic, DRILL_SIZE);
     if (!qs.length) { notify('No questions for this skill in the bank yet.'); return null; }
     return startQuestionSet(qs, { label: `${displayName(topic)} drill`, source: 'insights' });
@@ -282,6 +284,26 @@
     return `<li><span>You spend <strong>${fmtSec(s.paceSec)}</strong> on ${esc(s.name)} questions, about ${fmtSec(s.overPaceSec)} over pace.</span>
       ${drillBtn(s.topic, 'btn small')}</li>`;
   }
+  // ---------- paywall (js/paywall.js): skills past the free ones ----------
+  const lockIcon = '<svg class="pw-lock" aria-hidden="true"><use href="#i-lock"/></svg>';
+  function lockState() {
+    const free = window.Paywall && Paywall.active() ? Paywall.freeSkills() : null;
+    return { free, locked: t => !!free && !free.has(t) };
+  }
+  function unlockBtn(topic) {
+    return `<button type="button" class="pw-unlock" data-ins-drill="${esc(topic)}" aria-label="Unlock ${esc(displayName(topic))} with the pass">${lockIcon}Unlock with the pass</button>`;
+  }
+  function lockedRows(list, ls, shown, max = 3) {
+    if (!ls.free) return '';
+    const ranked = weakFrom(list, 99).filter(s => ls.locked(s.topic));
+    if (!ranked.length) return '';
+    const rows = ranked.slice(0, max).map((s, i) => `
+      <li class="pw-locked-row"><span class="pw-rank">${shown + i + 1}</span><span class="pw-name">${esc(s.name)}</span>${unlockBtn(s.topic)}</li>`).join('');
+    const more = ranked.length - max;
+    return `<ul class="pw-locked-list" aria-label="More weak skills, in the full report">${rows}</ul>
+      ${more > 0 ? `<p class="pw-more">${more} more weak skill${more > 1 ? 's' : ''} in the full report.</p>` : ''}`;
+  }
+
   function unlockHtml(total) {
     const left = Math.max(0, UNLOCK_ANSWERS - total);
     return `
@@ -322,6 +344,10 @@
           </div>`;
       }
     }
+    const ls = lockState();
+    const lockedCount = ls.free ? weakFrom(list, 99).filter(s => ls.locked(s.topic)).length : 0;
+    const lockLine = lockedCount
+      ? `<p class="pw-more ins-home-locked">${lockIcon} ${lockedCount} more weak skill${lockedCount > 1 ? 's' : ''} in the full report · <button type="button" class="pw-unlock" data-pw-open="info">Unlock with the pass</button></p>` : '';
     el.innerHTML = `
       <div class="ins-card ins-home">
         <div class="ins-card-head">
@@ -329,6 +355,7 @@
           ${total >= UNLOCK_ANSWERS ? '<button class="ins-link" data-ins-open>All skills</button>' : ''}
         </div>
         ${body}
+        ${lockLine}
       </div>`;
   }
 
@@ -413,15 +440,24 @@
     const answeredSkills = list.length;
     const overallAcc = total ? list.reduce((x, s) => x + s.correct, 0) / total : null;
 
+    const ls = lockState();
     const focus = total < UNLOCK_ANSWERS
       ? unlockHtml(total)
-      : weak.length
+      : (weak.length
         ? weak.map(s => weakCard(s)).join('')
-        : '<p class="ins-sub">No skill below 80% with enough answers. Strong work. Use the list below to keep every skill fresh.</p>';
+        : '<p class="ins-sub">No skill below 80% with enough answers. Strong work. Use the list below to keep every skill fresh.</p>') +
+        lockedRows(list, ls, ls.free ? ls.free.size : 0);
 
     const skillRow = t => {
       const s = stats.get(t);
       const name = s ? s.name : displayName(t);
+      if (ls.locked(t)) {
+        return `<li class="ins-skill is-locked">
+          <div class="ins-skill-top"><span class="ins-skill-name">${esc(name)}</span><span class="ins-skill-pct">${lockIcon}</span></div>
+          ${bar(null)}
+          <div class="ins-skill-meta"><span>${s ? s.attempts + ' answered' : 'Not tried yet'}</span>${unlockBtn(t)}</div>
+        </li>`;
+      }
       if (!s) {
         return `<li class="ins-skill ins-skill-new">
           <div class="ins-skill-top"><span class="ins-skill-name">${esc(name)}</span><span class="ins-skill-pct ins-muted">—</span></div>
@@ -515,6 +551,11 @@
     lastRows = null;
   });
   on('screen:shown', id => { if (id === 'screen-insights') renderScreen(); });
+  on('paywall:changed', () => {   // login / pass / Pay later: locked rows change
+    renderHome();
+    const scr = document.getElementById('screen-insights');
+    if (scr && !scr.hidden) renderScreen();
+  });
 
   window.getSkillStats = getSkillStats;
   window.getWeakSkills = getWeakSkills;

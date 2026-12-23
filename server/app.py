@@ -24,6 +24,7 @@ See server/README.md for what each one does.
 
 import argparse
 import base64
+import datetime
 import getpass
 import gzip
 import hashlib
@@ -177,7 +178,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   created_at    INTEGER NOT NULL,
   last_login_at INTEGER,
-  entitlements  TEXT NOT NULL DEFAULT '{}'   -- JSON; Stripe webhooks will write here
+  entitlements  TEXT NOT NULL DEFAULT '{}'   -- JSON (see DEFAULT_ENTITLEMENTS); a payment webhook will write here
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash   TEXT PRIMARY KEY,
@@ -211,7 +212,46 @@ CREATE TABLE IF NOT EXISTS reports (
 CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
 """
 
+# Entitlements shape (server/API.md, "Entitlements"); workers/src/api.js uses the same one.
+#   plan         'free' | 'pass'
+#   earlyAccess  true during early access: no pass reminders (turned off for new accounts on launch day)
+#   pass         null | {'until': 'YYYY-MM-DD', 'kind': 'test-date', 'orderId': str}
+#                active through the end of `until` in the student's local time; the app checks the date.
+# Nothing in the app is locked: the pass turns off the reminders and marks the account as a supporter.
 DEFAULT_ENTITLEMENTS = {'plan': 'free', 'earlyAccess': True, 'pass': None}
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def entitlements_of(raw):
+    """Stored JSON text -> entitlements with the defaults filled in. Bad JSON or a non-object counts as {}."""
+    try:
+        ent = json.loads(raw or '{}')
+    except ValueError:
+        ent = {}
+    if not isinstance(ent, dict):
+        ent = {}
+    return {**DEFAULT_ENTITLEMENTS, **ent}
+
+
+def clean_pass_date(value):
+    """'YYYY-MM-DD' that is a real calendar date, else ValueError."""
+    value = str(value or '').strip()
+    if not DATE_RE.match(value):
+        raise ValueError('use a date like 2027-03-06')
+    datetime.date.fromisoformat(value)
+    return value
+
+
+def with_pass(ent, until, order_id=None):
+    """Entitlements with a Test-Date Pass through the end of `until`. A payment webhook will call this."""
+    until = clean_pass_date(until)
+    order_id = str(order_id or ('manual-' + until)).strip()[:120]
+    return {**ent, 'plan': 'pass', 'pass': {'until': until, 'kind': 'test-date', 'orderId': order_id}}
+
+
+def without_pass(ent):
+    """Entitlements with the pass removed (refund, chargeback, admin revoke)."""
+    return {**ent, 'plan': 'free', 'pass': None}
 
 
 class Store:
@@ -552,11 +592,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 # ---------------------------------------------------------------- routes
 
 def user_json(row):
-    try:
-        ent = json.loads(row['entitlements'] or '{}')
-    except ValueError:
-        ent = {}
-    return {'email': row['email'], 'createdAt': row['created_at'] * 1000, 'entitlements': {**DEFAULT_ENTITLEMENTS, **ent}}
+    return {'email': row['email'], 'createdAt': row['created_at'] * 1000, 'entitlements': entitlements_of(row['entitlements'])}
 
 
 def issue_token(h, db, user_id):
@@ -857,6 +893,41 @@ def cmd_reset_password(cfg, args):
     print('Password for %s changed; all their devices are logged out.' % email)
 
 
+def _set_entitlements(cfg, email, change):
+    store = Store(cfg.db_path)
+    email = email.strip().lower()
+    with store.connect() as db:
+        row = db.execute('SELECT id, entitlements FROM users WHERE email = ?', (email,)).fetchone()
+        if not row:
+            sys.exit('No account for %s.' % email)
+        ent = change(entitlements_of(row['entitlements']))
+        db.execute('UPDATE users SET entitlements = ? WHERE id = ?', (json.dumps(ent), row['id']))
+    return email, ent
+
+
+def cmd_grant_pass(cfg, args):
+    try:
+        until = clean_pass_date(args.until)
+    except ValueError as e:
+        sys.exit('Bad date %r: %s.' % (args.until, e))
+    email, ent = _set_entitlements(cfg, args.email, lambda e: with_pass(e, until, args.order))
+    print('%s has a Test-Date Pass through the end of %s (order %s). The app picks it up at their next '
+          'login, or when they open the app or the Account page while logged in.' % (email, until, ent['pass']['orderId']))
+    if datetime.date.fromisoformat(until) > datetime.date.today() + datetime.timedelta(days=275):
+        print('Note: that is more than 9 months away.')
+
+
+def cmd_revoke_pass(cfg, args):
+    email, _ = _set_entitlements(cfg, args.email, without_pass)
+    print('%s is back on the free plan (pass removed).' % email)
+
+
+def cmd_early_access(cfg, args):
+    on = args.state == 'on'
+    email, _ = _set_entitlements(cfg, args.email, lambda e: {**e, 'earlyAccess': on})
+    print('Early access for %s is %s.' % (email, 'on (no pass reminders)' if on else 'off'))
+
+
 def cmd_backup(cfg, args):
     store = Store(cfg.db_path)
     dest = os.path.expanduser(args.dest)
@@ -992,6 +1063,15 @@ def main(argv=None):
     pw = sub.add_parser('reset-password', help='set a new password for an account')
     pw.add_argument('email')
     pw.add_argument('--password-stdin', action='store_true', help='read the new password from stdin')
+    gp = sub.add_parser('grant-pass', help='give an account a Test-Date Pass (testing, or a manual sale)')
+    gp.add_argument('email')
+    gp.add_argument('until', help='last day of the pass, YYYY-MM-DD (the test date)')
+    gp.add_argument('--order', help='order id to store (default manual-<date>)')
+    rv = sub.add_parser('revoke-pass', help='remove an account\'s pass (refund, chargeback)')
+    rv.add_argument('email')
+    ea = sub.add_parser('early-access', help='turn early access on or off for an account')
+    ea.add_argument('email')
+    ea.add_argument('state', choices=['on', 'off'])
     bk = sub.add_parser('backup', help='write a consistent copy of the database')
     bk.add_argument('dest')
     ex = sub.add_parser('export', help='dump users, progress and reports to JSON (see API.md)')
@@ -1013,6 +1093,12 @@ def main(argv=None):
         cmd_resolve(cfg, args)
     elif cmd == 'reset-password':
         cmd_reset_password(cfg, args)
+    elif cmd == 'grant-pass':
+        cmd_grant_pass(cfg, args)
+    elif cmd == 'revoke-pass':
+        cmd_revoke_pass(cfg, args)
+    elif cmd == 'early-access':
+        cmd_early_access(cfg, args)
     elif cmd == 'backup':
         cmd_backup(cfg, args)
     elif cmd == 'export':

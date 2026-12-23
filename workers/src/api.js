@@ -22,7 +22,45 @@ const REPORT_REASONS = ['wrong-answer', 'typo', 'unclear', 'explanation', 'other
 const EXCLUDED_SYNC_KEYS = ['sat-app:report-queue', 'sat-app:auth'];
 const EXCLUDED_SYNC_PREFIX = 'sat-app:sync-';
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,63}$/;
-const DEFAULT_ENTITLEMENTS = { plan: 'free', earlyAccess: true, pass: null };
+// Entitlements: the same shape as server/app.py (server/API.md, "Entitlements").
+//   plan 'free' | 'pass'; earlyAccess bool (no pass reminders); pass null | {until: 'YYYY-MM-DD', kind: 'test-date', orderId}
+export const DEFAULT_ENTITLEMENTS = Object.freeze({ plan: 'free', earlyAccess: true, pass: null });
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Stored JSON text -> entitlements with the defaults filled in (bad JSON or a non-object counts as {}). */
+export function entitlementsOf(raw) {
+  let ent = {};
+  try {
+    ent = JSON.parse(raw || '{}');
+    if (!ent || typeof ent !== 'object' || Array.isArray(ent)) ent = {};
+  } catch {
+    ent = {};
+  }
+  return { ...DEFAULT_ENTITLEMENTS, ...ent };
+}
+
+/** 'YYYY-MM-DD' that is a real calendar date, else throws. */
+export function cleanPassDate(value) {
+  const v = String(value ?? '').trim();
+  const [y, m, d] = v.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (!DATE_RE.test(v) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    throw new Error('use a date like 2027-03-06');
+  }
+  return v;
+}
+
+/** Entitlements with a Test-Date Pass through the end of `until` (what a payment webhook will write). */
+export function withPass(ent, until, orderId) {
+  const day = cleanPassDate(until);
+  const order = String(orderId || `manual-${day}`).trim().slice(0, 120);
+  return { ...ent, plan: 'pass', pass: { until: day, kind: 'test-date', orderId: order } };
+}
+
+/** Entitlements with the pass removed (refund, chargeback, admin revoke). */
+export function withoutPass(ent) {
+  return { ...ent, plan: 'free', pass: null };
+}
 
 export const CSP = [
   "default-src 'self'",
@@ -129,14 +167,7 @@ export function pyDumps(obj) {
 }
 
 function userJson(row) {
-  let ent = {};
-  try {
-    ent = JSON.parse(row.entitlements || '{}');
-    if (!ent || typeof ent !== 'object' || Array.isArray(ent)) ent = {};
-  } catch {
-    ent = {};
-  }
-  return { email: row.email, createdAt: row.created_at * 1000, entitlements: { ...DEFAULT_ENTITLEMENTS, ...ent } };
+  return { email: row.email, createdAt: row.created_at * 1000, entitlements: entitlementsOf(row.entitlements) };
 }
 
 function cleanEmail(data) {

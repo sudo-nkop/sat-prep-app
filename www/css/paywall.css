@@ -1,0 +1,156 @@
+/* v2 feature styles: paywall sheet, usage line, pass status, locked skills (js/paywall.js).
+   Tokens only (styles.css). The pass card uses --night, which stays dark in both themes,
+   like the Test-Date Pass card on the "What you get" page. */
+
+/* ── upgrade sheet ───────────────────────────────────────── */
+.pw-sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 94dvh;
+  margin: auto 0 0;               /* bottom sheet on phones */
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 -20px 60px -24px rgba(8, 11, 32, 0.55);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pw-sheet::backdrop { background: rgba(8, 11, 32, 0.5); }
+body.pw-open { overflow: hidden; }
+.pw-inner { padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
+.pw-head { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 4px 0; }
+.pw-mark { width: 30px; height: 30px; color: var(--accent-ink); stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.pw-close {
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.pw-close:focus-visible { outline: none; box-shadow: var(--focus); }
+.pw-sheet h2 {
+  margin: 0 0 8px;
+  font: 600 25px/1.18 var(--serif);
+  color: var(--text-strong);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+#pw-desc p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; max-width: 52ch; }
+#pw-desc .pw-ask { font-weight: 600; color: var(--text-strong); }
+.pw-grace {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin: 10px 0 0; padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  font-size: 14px; line-height: 1.45; color: var(--text-strong);
+}
+.pw-grace svg { margin-top: 2px; color: var(--muted); }
+
+.pw-pass {
+  margin: 16px 0 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #ffffff;
+}
+.pw-pass-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pw-pass-name { font-weight: 600; font-size: 16px; }
+.pw-price { font: 600 30px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--sun-btn); }
+.pw-price.is-tba { font: 600 17px/1.3 var(--serif); letter-spacing: 0; }
+.pw-price-note { margin: 4px 0 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.84); text-align: right; }
+.pw-adds { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.pw-adds li { display: flex; gap: 10px; align-items: center; }
+.pw-adds svg { color: var(--sun-btn); }
+.pw-valid { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.84); }
+
+.pw-actions { display: grid; gap: 10px; }
+.pw-actions .btn.block { width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.pw-fine { margin: -2px 0 2px; font-size: 13px; color: var(--muted); text-align: center; }
+.pw-soon {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong);
+  font-size: 14.5px; line-height: 1.45;
+}
+.pw-soon p { margin: 0; }
+.pw-soon strong { color: var(--text-strong); }
+.pw-notify { min-height: 44px; padding: 0; margin-top: 2px; font-weight: 600; color: var(--accent-ink); }
+.pw-noted { margin-top: 6px !important; color: var(--muted); font-size: 13.5px; }
+
+@media (min-width: 700px) {
+  .pw-sheet { max-width: 480px; margin: auto; border-radius: var(--radius); box-shadow: 0 30px 70px -24px rgba(8, 11, 32, 0.6); }
+  .pw-inner { padding: 12px 24px 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pw-sheet[open] { animation: pw-rise 260ms var(--ease-rise); }
+  .pw-sheet[open]::backdrop { animation: pw-fade 200ms var(--ease-out); }
+  @media (min-width: 700px) { .pw-sheet[open] { animation: confirm-in 200ms var(--ease-out); } }
+}
+@keyframes pw-rise { from { transform: translateY(32px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes pw-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  .pw-close:hover { background: var(--bg-2); color: var(--text-strong); }
+}
+
+/* ── usage line ("18 of 25 free questions today") ────────── */
+.pw-usage { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pw-usage > span:first-child { flex: 1 1 auto; min-width: 0; }
+.pw-meter { flex: 0 0 72px; height: 6px; border-radius: 3px; background: var(--ember-soft); overflow: hidden; }
+.pw-meter i { display: block; height: 100%; background: var(--data); border-radius: 3px; }
+.pw-usage-slot:not(:empty) { margin: -4px 0 16px; }
+
+/* ── home: plan status ───────────────────────────────────── */
+#home-pass-card:empty { display: none; }
+#home-pass-card { margin: 0 0 14px; }
+.pw-status {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 8px 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+.pw-status .pw-usage { flex: 1 1 auto; flex-direction: column; align-items: stretch; gap: 8px; color: var(--text); }
+.pw-status .pw-meter { flex: none; width: 100%; }
+.pw-status.is-pass { padding: 12px 16px; color: var(--text); }
+.pw-status.is-pass svg { color: var(--accent-ink); }
+.pw-status strong { color: var(--text-strong); font-weight: 600; }
+.pw-see { flex: none; min-height: 44px; padding: 0 10px; white-space: nowrap; font-weight: 600; font-size: 14px; color: var(--accent-ink); }
+.pw-status-note { margin: 8px 4px 0; font-size: 13.5px; color: var(--muted); }
+
+/* ── account: plan card ──────────────────────────────────── */
+.pw-acct p { margin: 0 0 6px; line-height: 1.5; }
+.pw-acct .pw-acct-title { font: 600 22px/1.2 var(--serif); color: var(--text-strong); margin-bottom: 6px; }
+.pw-acct .btn { margin-top: 8px; }
+.pw-acct.is-pass .pw-acct-title::after {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: 4px;
+  border-radius: 50%; background: var(--good);
+}
+
+/* ── locked skills (weak-topic card and the skills list) ─── */
+.pw-locked-list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.pw-locked-row {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px; color: var(--muted);
+}
+.pw-locked-row:last-child { border-bottom: 0; }
+.pw-locked-row .pw-rank { flex: none; width: 18px; font-variant-numeric: tabular-nums; }
+.pw-locked-row .pw-name { flex: 1 1 auto; min-width: 0; color: var(--text); }
+.pw-lock { width: 15px; height: 15px; flex: none; color: var(--muted); stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pw-unlock {
+  flex: none; white-space: nowrap;
+  min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--accent-ink);
+}
+.pw-unlock:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
+.pw-more { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.ins-skill.is-locked .ins-skill-pct { color: var(--muted); }
+.ins-skill.is-locked .ins-bar span { background: var(--border-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .pw-unlock:hover, .pw-see:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+.ins-skill-meta .pw-unlock { margin-left: auto; }
+.ins-home-locked { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
