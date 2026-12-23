@@ -194,6 +194,27 @@ async function getDummyHash(iterations) {
   return dummyHash;
 }
 
+const IPV4 = /^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
+
+/** What a per-client rate limit counts (app.py's rate_key): an IPv4 address, or an IPv6 /64,
+ *  since one connection holds a whole /64. Unreadable values all share one limit. */
+export function rateKey(ip) {
+  const addr = ip.split('%')[0]; // drop a zone id
+  if (IPV4.test(addr)) return addr;
+  if (!/^[0-9a-f:.]+$/i.test(addr)) return 'unknown';
+  let host;
+  try {
+    host = new URL(`http://[${addr}]`).hostname.slice(1, -1); // parses, lowercases and compresses IPv6
+  } catch {
+    return 'unknown';
+  }
+  const [head, tail] = host.split('::').map((part) => (part ? part.split(':') : []));
+  const groups = tail ? [...head, ...Array(8 - head.length - tail.length).fill('0'), ...tail] : head;
+  const n = groups.map((g) => parseInt(g, 16));
+  if (n.slice(0, 5).every((g) => g === 0) && n[5] === 0xffff) return [n[6] >> 8, n[6] & 255, n[7] >> 8, n[7] & 255].join('.');
+  return `${new URL(`http://[${groups.slice(0, 4).join(':')}::]`).hostname.slice(1, -1)}/64`;
+}
+
 // ---------------------------------------------------------------- request context
 
 class Ctx {
@@ -328,7 +349,7 @@ async function rHealth() {
 }
 
 async function rSignup(c) {
-  await c.rate('signup', c.clientIp(), c.cfg.rateSignup);
+  await c.rate('signup', rateKey(c.clientIp()), c.cfg.rateSignup);
   const data = await c.readJson();
   const email = cleanEmail(data);
   const pw = cleanPassword(data);
@@ -343,9 +364,9 @@ async function rSignup(c) {
 }
 
 async function rLogin(c) {
+  await c.rate('login-ip', rateKey(c.clientIp()), c.cfg.rateLogin);
   const data = await c.readJson();
   const email = pyStr(truthy(data.email) ? data.email : '').trim().toLowerCase();
-  await c.rate('login-ip', c.clientIp(), c.cfg.rateLogin);
   await c.rate('login-email', email, [c.cfg.rateLogin[0] * 2, c.cfg.rateLogin[1]]);
   const pw = cut(typeof data.password === 'string' ? data.password : '', MAX_PASSWORD);
   const row = email ? await c.db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
@@ -429,20 +450,23 @@ async function rPutProgress(c) {
 async function rDeleteAccount(c) {
   const user = await c.currentUser();
   const data = await c.readJson();
+  // Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
+  await c.rate('delete', user.token_hash, c.cfg.rateLogin);
   const pw = cut(pyStr(truthy(data.password) ? data.password : ''), MAX_PASSWORD);
   if (!(await verifyPassword(pw, user.password_hash))) throw new ApiError(403, 'Password is incorrect.', 'bad_credentials');
   // D1 enforces foreign keys, so the cascade would do this too. Spelled out to be safe.
   await c.db.batch([
     c.db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     c.db.prepare('DELETE FROM progress WHERE user_id = ?').bind(user.id),
-    c.db.prepare('UPDATE reports SET user_id = NULL WHERE user_id = ?').bind(user.id),
+    // Their reports, plus logged-out ones carrying the same (already normalised) address.
+    c.db.prepare('DELETE FROM reports WHERE user_id = ? OR (user_id IS NULL AND email = ?)').bind(user.id, user.email),
     c.db.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
   ]);
   return [200, { ok: true }];
 }
 
 async function rReport(c) {
-  await c.rate('report', c.clientIp(), c.cfg.rateReport);
+  await c.rate('report', rateKey(c.clientIp()), c.cfg.rateReport);
   const data = await c.readJson();
   const reason = pyStr(truthy(data.reason) ? data.reason : '');
   if (!REPORT_REASONS.includes(reason)) throw new ApiError(400, 'Pick a reason.', 'bad_reason');
@@ -454,11 +478,12 @@ async function rReport(c) {
   if (reason === 'other' && !message && !truthy(data.questionId)) throw new ApiError(400, 'Tell us what went wrong.', 'empty');
   const user = await c.currentUser(false);
   const clientId = text(data.clientId, 64);
+  // user_id is read as the row is written: an account deleted a moment ago has no session left.
   const res = await c.db.prepare(
     `INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, email,
-       user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+       user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,(SELECT user_id FROM sessions WHERE token_hash = ?),?,?)`,
   ).bind(clientId, nowS(), text(data.questionId, 80), text(data.skill, 80), text(data.section, 20), reason, message,
-    email || null, user ? user.id : null, text(data.appVersion, 20), text(c.request.headers.get('User-Agent'), 300)).run();
+    email || null, user ? user.token_hash : null, text(data.appVersion, 20), text(c.request.headers.get('User-Agent'), 300)).run();
   if (res.meta.changes === 0 && clientId) {
     const row = await c.db.prepare('SELECT id FROM reports WHERE client_id = ?').bind(clientId).first();
     return [200, { ok: true, id: row.id, duplicate: true }];
@@ -472,7 +497,7 @@ async function rAdminReports(c) {
   // Compare digests so neither the length nor the content leaks through timing.
   const ok = token && constantTimeEqual(await sha256hex(token), await sha256hex(c.cfg.adminToken));
   if (!ok) {
-    await c.rate('admin', c.clientIp(), [20, 300]);
+    await c.rate('admin', rateKey(c.clientIp()), [20, 300]);
     throw new ApiError(401, 'Bad admin token.');
   }
   const status = c.url.searchParams.get('status') || 'open';

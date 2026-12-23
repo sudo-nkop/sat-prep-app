@@ -15,6 +15,10 @@ behave identically so the front end only changes `apiBase` in `www/config.js`.
   allows `MAX_PROGRESS_BYTES` (default **1,900,000** bytes, the same on both backends because
   Cloudflare D1 can't store a value over 2 MB). Over the limit: **413** (`too_large`),
   checked against `Content-Length` before reading.
+* Time limit, `server/app.py` only (on Workers, Cloudflare handles slow connections): the body must arrive
+  within 30 s plus 1 s per 32 KiB of `Content-Length`, else **408** (`timeout`) "The connection is too slow.
+  Try again." That is 88 s for the largest progress upload, so 22 KB/s (180 kbit/s) is enough. Any answer
+  given without reading the whole body closes the connection.
 * Every response body is JSON: `Content-Type: application/json; charset=utf-8`.
 * Every API response carries `Cache-Control: no-store`.
 * Auth: `Authorization: Bearer <token>`. Missing, unknown or expired token on an endpoint that needs
@@ -36,6 +40,7 @@ Every non-2xx response:
 | 403 | `bad_credentials` (wrong password on account deletion) |
 | 404 | `not_found` (unknown endpoint, or admin API disabled) |
 | 405 | `method_not_allowed` (known path, wrong method) |
+| 408 | `timeout` (`server/app.py` only) |
 | 409 | `email_taken`, `stale` |
 | 411 | `length_required` |
 | 413 | `too_large` |
@@ -53,13 +58,17 @@ body `{"error":"Too many attempts. Try again in <s> seconds.","code":"rate_limit
 | Bucket | Key | Default limit | Env var | When counted |
 |---|---|---|---|---|
 | signup | client IP | 5 per 3600 s | `RATE_LIMIT_SIGNUP` (`count/seconds`) | every `POST /api/signup`, before the body is read |
-| login-ip | client IP | 10 per 300 s | `RATE_LIMIT_LOGIN` | every `POST /api/login`, after the body is read |
-| login-email | lower-cased email | 2× login count per same window (20 per 300 s) | — | right after login-ip |
+| login-ip | client IP | 10 per 300 s | `RATE_LIMIT_LOGIN` | every `POST /api/login`, before the body is read |
+| login-email | lower-cased email | 2× login count per same window (20 per 300 s) | — | after the body is read |
 | report | client IP | 20 per 3600 s | `RATE_LIMIT_REPORT` | every `POST /api/report`, before the body is read |
+| delete | login session | same as login-ip | `RATE_LIMIT_LOGIN` | every `DELETE /api/account` with a valid token and JSON body, before the password is checked |
 | admin | client IP | 20 per 300 s | — | only failed admin-token attempts |
 
 Client IP: the socket address, or with `TRUST_PROXY=1` the `CF-Connecting-IP` header, else the last
 hop of `X-Forwarded-For`. (On Workers use `CF-Connecting-IP`.)
+`delete` counts per login session, not per account, so that someone holding a stolen token can't use up the
+owner's tries: the owner can log in again and delete from there. A new session needs the password.
+Rate limits count an IPv4 address (IPv4-mapped IPv6 included) or an IPv6 /64; values that don't parse share one limit.
 
 ### CORS
 
@@ -168,10 +177,12 @@ Optional bearer token; deletes that session if present. Always **200** `{"ok": t
 
 ### `DELETE /api/account`  (auth)
 
-Body `{"password": "..."}`.
+Body `{"password": "..."}`. Rate limit `delete`: past it, even the right password gets **429**.
 
-* **200** `{"ok": true}`: deletes the user; sessions and progress cascade; their reports keep
-  `user_id = NULL`.
+* **200** `{"ok": true}`: deletes the user, their sessions and progress, the reports linked to them,
+  and the reports with `user_id = NULL` whose `email` equals the account's (both are stored trimmed
+  and lower-cased). Reports linked to another account stay. All in one transaction: if any part
+  fails, nothing is deleted (**500**).
 * **403** `bad_credentials` "Password is incorrect."
 
 ### `GET /api/progress`  (auth)
@@ -247,6 +258,8 @@ Rate limit `report` first. Body:
 * Stored, cut to length: `questionId` 80, `skill` 80, `section` 20, `clientId` 64, `appVersion` 20, and
   the request's `User-Agent` header 300. Empty strings are stored as NULL. `createdAt` and `difficulty`
   from the client are ignored; `created_at` is the server time.
+* The link to the account is read in the same statement that stores the report. If the account is
+  deleted while the request is in flight, the report is stored with `user_id = NULL`.
 * **201** `{"ok": true, "id": <int>}`
 * Same `clientId` already stored (offline queue retry): nothing is inserted;
   **200** `{"ok": true, "id": <existing id>, "duplicate": true}`
@@ -280,7 +293,7 @@ Seconds for `users.*_at`, `sessions.*`, `reports.created_at`; milliseconds for `
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (
-  id            INTEGER PRIMARY KEY,
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   password_hash TEXT NOT NULL,
   created_at    INTEGER NOT NULL,
@@ -320,8 +333,13 @@ CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
 ```
 
 The Python server opens connections with `PRAGMA foreign_keys=ON` (D1 enforces foreign keys by default).
-Account deletion relies on the cascades; a backend without them must delete sessions and progress and
-null `reports.user_id` itself.
+Account deletion relies on the cascades for sessions and progress (a backend without them must
+delete those itself) and deletes the reports explicitly: `ON DELETE SET NULL` alone would keep them.
+
+A user id is never reused, not even after `import --replace`, so a request that was authorised before
+an account was deleted can't write into a newer one. `server/app.py` upgrades an older database in
+place when it first opens it. A D1 database can't be upgraded by re-running `schema.sql`; see
+`workers/README.md`.
 
 ## Export / import format
 

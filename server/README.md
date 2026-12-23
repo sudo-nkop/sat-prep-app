@@ -27,6 +27,8 @@ lines first; variables already set in the environment are kept.
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
+| `LOG_FILE` | | empty | The file that standard error already goes to (launchd's `StandardErrorPath`). At 5 MB it becomes `<name>.1`, replacing the previous one, and a new file starts. Empty: no limit. |
+| `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |
 
 ## API
 
@@ -39,7 +41,7 @@ All bodies are JSON. Authenticated calls send `Authorization: Bearer <token>`.
 | `POST /api/login` | `{email, password}` | `{token, user}`; `401` on a bad match |
 | `POST /api/logout` | | revokes the token |
 | `GET /api/account` | | `{user: {email, createdAt, entitlements, progress}}` |
-| `DELETE /api/account` | `{password}` | deletes the user, tokens and progress |
+| `DELETE /api/account` | `{password}` | deletes the user, tokens, progress and their error reports (also logged-out ones with the same email) |
 | `GET /api/progress` | | `{data, updatedAt}` (`data` is `null` before the first upload) |
 | `PUT /api/progress` | `{data, baseUpdatedAt}` | `{updatedAt}`; `409 stale` if `baseUpdatedAt` isn't the stored version |
 | `POST /api/report` | `{reason, questionId?, skill?, section?, message?, email?, clientId?, appVersion?}` | `201 {id}`; a repeated `clientId` returns the first id |
@@ -60,6 +62,9 @@ ready for a payment webhook to set a Test-Date Pass later.
   stored as `pbkdf2_sha256$iterations$salt$hash`. Unknown emails still run a hash, so timing doesn't reveal accounts.
 - Tokens: 32 random bytes; only their SHA-256 is stored; expire after `TOKEN_TTL_DAYS`.
 - Responses carry a CSP, `nosniff`, `frame-ancestors 'none'`, `Referrer-Policy`, and `no-store` on the API.
+- At most 128 connections at once. When full, a new one replaces one that is waiting for its visitor (the address
+  holding the most first, then the longest wait), so holding connections open can't lock others out.
+- Log lines about requests are cut to 500 characters, without control characters.
 - Static serving refuses dotfiles, directory listings and paths outside `STATIC_DIR`.
 
 ## CLI
@@ -68,7 +73,8 @@ ready for a payment webhook to set a Test-Date Pass later.
 python3 server/app.py reports [--all] [--json]   # list open (or all) error reports
 python3 server/app.py resolve <id> [--reopen]
 python3 server/app.py reset-password <email>     # prompts; --password-stdin for scripts; logs out all devices
-python3 server/app.py backup <dest.sqlite3>      # consistent copy while the server runs
+python3 server/app.py backup <dest.sqlite3>      # consistent, checked copy while the server runs
+python3 server/app.py backup --daily             # the same, to backups/ next to the database; keeps the newest 14
 ```
 
 `offsite.py` keeps encrypted copies of the backups in Cloudflare R2: see `deploy/README.md`.

@@ -25,6 +25,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import app  # noqa: E402
 import offsite  # noqa: E402
 
 offsite.OPENSSL = os.environ.get('OFFSITE_TEST_OPENSSL', offsite.OPENSSL)
@@ -522,16 +523,63 @@ class LoginTest(OffsiteCase):
         time.sleep(0.2)
         self.assertEqual(self.objects(), [])         # already uploaded
         newer = self.backup('login', now + 5)
-        with open(newer + '.partial', 'w'):
-            pass
+        for name in (newer + '.partial', os.path.join(self.backups, 'restored-20991231-235959.sqlite3')):
+            shutil.copy(newer, name)                 # never uploaded: unfinished, or the owner's own
         offsite.resume(db)
         self.wait_for(lambda: self.objects() == [offsite.object_name(newer, 'login')])
+
+    def test_log_that_cannot_be_written_does_not_end_the_uploads(self):
+        class FullDisk:
+            def write(self, text):
+                raise OSError(28, 'No space left on device')
+        self.patch('LOGIN_EVERY', 0.2)
+        self.server.failures = [(403, 'AccessDenied')]
+        now = int(time.time()) - 100
+        with redirect_stderr(FullDisk()):
+            offsite.backup_finished(self.backup('login', now), 'login')
+            self.wait_for(lambda: 'failure' in offsite.load_status(self.folder))
+            offsite.backup_finished(os.path.join(self.backups, 'gone.sqlite3'), 'daily')
+            time.sleep(0.2)
+        offsite.backup_finished(self.backup('login', now + 5), 'login')
+        self.wait_for(lambda: len(self.objects()) == 1)
 
     def test_daily_and_login_do_not_block_each_other(self):
         offsite.backup_finished(self.backup('login'), 'login')
         self.quiet(offsite.backup_finished, self.backup('daily'), 'daily')
         self.wait_for(lambda: len(self.objects()) == 2)
         self.wait_for(lambda: {'daily', 'login'} <= set(offsite.load_status(self.folder)))
+
+
+class JoinTest(OffsiteCase):
+    """app.py hands over its own finished backups, and nothing else."""
+    def setUp(self):
+        super().setUp()
+        self.configure()
+        self.addCleanup(offsite._login_copies.clear)
+        for name, value in (('BACKUP_RESERVE', 0), ('LOGIN_BACKUP_PAUSE', 0)):
+            p = mock.patch.object(app, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.db = os.path.join(self.data, 'daybreak.sqlite3')
+        app.Store(self.db)
+
+    def test_daily(self):
+        self.quiet(app.main, ['--db', self.db, 'backup', '--daily'])
+        self.assertEqual([o[:6] for o in self.objects()], ['daily/'])
+
+    def test_own_backup_stays_on_the_mac(self):
+        self.quiet(app.main, ['--db', self.db, 'backup', os.path.join(self.backups, 'mine.sqlite3')])
+        self.assertEqual(self.server.seen, [])
+
+    def test_login_and_one_left_waiting_by_the_last_run(self):
+        self.backup('login', time.time() - 100)
+        backups = app.LoginBackups(self.db)
+        self.addCleanup(backups.stop)
+        self.wait_for(lambda: len(self.objects()) == 1)
+        self.patch('LOGIN_EVERY', 0)
+        backups.request()
+        self.wait_for(lambda: len(self.objects()) == 2)
+        self.assertEqual({o[:6] for o in self.objects()}, {'login/'})
 
 
 class RestoreTest(OffsiteCase):

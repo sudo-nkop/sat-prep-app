@@ -11,6 +11,7 @@ import threading
 import time
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import app  # noqa: E402
@@ -257,6 +258,198 @@ class TestReports(ServerCase):
         self.assertIn('No open reports', out.getvalue())
 
 
+class TestDeleteAccountReports(ServerCase):
+    def report(self, question, token=None, email=None):
+        body = {'reason': 'typo', 'questionId': question}
+        if email:
+            body['email'] = email
+        status, out, _ = self.request('POST', '/api/report', body, token=token)
+        self.assertEqual(status, 201, out)
+
+    def delete(self, token):
+        return self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=token)
+
+    def rows(self, sql):
+        db = sqlite3.connect(self.server.cfg.db_path)
+        try:
+            return db.execute(sql).fetchall()
+        finally:
+            db.close()
+
+    def questions(self):
+        return sorted(r[0] for r in self.rows('SELECT question_id FROM reports'))
+
+    def test_deletes_own_reports_only(self):
+        me = self.signup('me@example.com')
+        other = self.signup('other@example.com')
+        self.report('mine-linked', token=me)
+        self.report('mine-linked-other-address', token=me, email='parent@example.com')
+        self.report('mine-logged-out', email='  ME@Example.COM ')
+        self.report('theirs-linked', token=other)
+        self.report('theirs-linked-with-my-address', token=other, email='me@example.com')
+        self.report('theirs-logged-out', email='other@example.com')
+        self.report('anonymous')
+        self.assertEqual(self.delete(me)[0], 200)
+        self.assertEqual(self.questions(), ['anonymous', 'theirs-linked', 'theirs-linked-with-my-address', 'theirs-logged-out'])
+
+    def test_failed_deletion_deletes_nothing(self):
+        me = self.signup('me@example.com')
+        self.request('PUT', '/api/progress', {'data': {'keys': {'sat-app:history': '[]'}}}, token=me)
+        self.report('linked', token=me)
+        self.report('logged-out', email='me@example.com')
+        db = sqlite3.connect(self.server.cfg.db_path)
+        db.execute("CREATE TRIGGER fail_delete BEFORE DELETE ON users BEGIN SELECT RAISE(ABORT, 'boom'); END")
+        db.commit()
+        db.close()
+        status, body, _ = self.delete(me)
+        self.assertEqual((status, body), (500, {'error': 'Server error.', 'code': 'server_error'}))
+        self.assertEqual(self.questions(), ['linked', 'logged-out'])
+        self.assertEqual(self.rows('SELECT COUNT(*) FROM reports WHERE user_id IS NOT NULL'), [(1,)])
+        self.assertEqual(self.rows('SELECT COUNT(*) FROM progress'), [(1,)])
+        self.assertEqual(self.request('GET', '/api/account', token=me)[0], 200)
+
+    def test_report_arriving_during_deletion_is_not_linked(self):
+        me = self.signup('me@example.com')
+        original = app.Handler.current_user
+        deleted = []
+
+        def delete_after_lookup(handler, db, required=True):
+            user = original(handler, db, required)
+            if handler.command == 'POST':   # the report has its user; the account goes before the insert
+                deleted.append(self.delete(me)[0])
+                # the next signup must not inherit the report
+                self.signup('next@example.com')
+            return user
+
+        with mock.patch.object(app.Handler, 'current_user', delete_after_lookup):
+            self.report('late', token=me)
+        self.assertEqual(deleted, [200])
+        self.assertEqual(self.rows('SELECT question_id, user_id FROM reports'), [('late', None)])
+
+
+# The schema before user ids stopped being reused.
+OLD_SCHEMA = app.SCHEMA.replace(' AUTOINCREMENT', '')
+
+
+class TestRequestsOutlivingTheirAccount(ServerCase):
+    """A request authorised before a deletion must not touch whoever signs up next."""
+
+    def setUp(self):
+        super().setUp()
+        self.token = self.signup('gone@example.com')
+        self.after_replace = None
+
+    def rows(self):
+        db = sqlite3.connect(self.server.cfg.db_path)
+        try:
+            return {q: db.execute(q).fetchall() for q in (
+                'SELECT * FROM users ORDER BY id', 'SELECT token_hash, user_id FROM sessions ORDER BY token_hash',
+                'SELECT * FROM progress ORDER BY user_id', 'SELECT * FROM reports ORDER BY id')}
+        finally:
+            db.close()
+
+    def replace_account(self):
+        """Delete the account and sign someone else up, once."""
+        if self.after_replace is not None:
+            return
+        self.after_replace = {}
+        self.assertEqual(self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=self.token)[0], 200)
+        self.signup('next@example.com', 'their own password')
+        self.after_replace = self.rows()
+
+    def after_lookup(self, method):
+        original = app.Handler.current_user
+
+        def hook(handler, db, required=True):
+            user = original(handler, db, required)
+            if handler.command == method:
+                self.replace_account()
+            return user
+        return mock.patch.object(app.Handler, 'current_user', hook)
+
+    def assert_new_account_untouched(self):
+        self.assertTrue(self.after_replace, 'the account was never replaced')
+        self.assertEqual(self.rows(), self.after_replace)
+
+    def test_progress_upload(self):
+        with self.after_lookup('PUT'):
+            status = self.request('PUT', '/api/progress', {'data': {'keys': {'sat-app:seen': '["mine"]'}}}, token=self.token)[0]
+        self.assert_new_account_untouched()
+        self.assertNotEqual(status, 200)
+
+    def test_second_deletion(self):
+        with self.after_lookup('DELETE'):
+            self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=self.token)
+        self.assert_new_account_untouched()
+
+    def test_login_gets_no_session_and_writes_no_last_login(self):
+        original = app.verify_password
+
+        def hook(password, stored):
+            ok = original(password, stored)
+            self.replace_account()
+            return ok
+        with mock.patch.object(app, 'verify_password', hook):
+            status, body, _ = self.request('POST', '/api/login', {'email': 'gone@example.com', 'password': 'correct horse'})
+        self.assert_new_account_untouched()
+        self.assertNotIn('token', body, status)
+
+    def test_password_reset_typed_during_the_deletion(self):
+        def typed():
+            self.replace_account()
+            return 'a brand new password\n'
+        with mock.patch.object(sys, 'stdin', mock.Mock(readline=typed)), redirect_stdout(io.StringIO()):
+            app.main(['--db', self.server.cfg.db_path, 'reset-password', 'gone@example.com', '--password-stdin'])
+        self.assert_new_account_untouched()
+
+
+class TestUserIdsAreNeverReused(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.tmp.name, 'db.sqlite3')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def add(self, db, email):
+        return db.execute('INSERT INTO users (email, password_hash, created_at) VALUES (?,?,?)',
+                          (email, app.hash_password('correct horse'), 1)).lastrowid
+
+    def test_after_deletion_and_import_replace(self):
+        with app.Store(self.path).connect() as db:
+            first = self.add(db, 'a@example.com')
+            dump = app.export_data(db)
+            db.execute('DELETE FROM users')
+            second = self.add(db, 'a@example.com')
+            app.import_data(db, dump, replace=True)
+            third, = db.execute('SELECT id FROM users').fetchone()
+        self.assertTrue(first < second < third, (first, second, third))
+
+    def test_existing_database_is_upgraded_in_place(self):
+        db = sqlite3.connect(self.path)
+        db.executescript(OLD_SCHEMA)
+        uid = self.add(db, 'kept@example.com')
+        db.execute("UPDATE users SET last_login_at = 2, entitlements = '{\"plan\":\"pass\"}'")
+        db.execute("INSERT INTO sessions VALUES ('t', ?, 1, 2, 1)", (uid,))
+        db.execute("INSERT INTO progress VALUES (?, '{}', 3, 2)", (uid,))
+        db.execute("INSERT INTO reports (created_at, reason, user_id) VALUES (1, 'typo', ?)", (uid,))
+        db.commit()
+        tables = ('users', 'sessions', 'progress', 'reports')
+        before = [db.execute('SELECT * FROM ' + t).fetchall() for t in tables]
+        db.close()
+
+        app.Store(self.path)
+        with app.Store(self.path).connect() as db:     # opening again changes nothing
+            self.assertEqual([[tuple(r) for r in db.execute('SELECT * FROM ' + t)] for t in tables], before)
+            self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(), [])
+            with self.assertRaises(sqlite3.IntegrityError):
+                self.add(db, 'KEPT@example.com')
+            db.execute('DELETE FROM users WHERE id = ?', (uid,))     # the cascades still point at users
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM sessions').fetchone()[0], 0)
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM progress').fetchone()[0], 0)
+            self.assertGreater(self.add(db, 'next@example.com'), uid)
+
+
 class TestEntitlements(ServerCase):
     def cli(self, *args):
         out = io.StringIO()
@@ -379,6 +572,83 @@ class TestRateLimits(ServerCase):
         rl = app.RateLimiter()
         self.assertEqual(rl.hit('k', (1, 1)), 0)
         self.assertGreater(rl.hit('k', (1, 1)), 0)
+
+
+# (address as received, rate-limit key); workers/test/api.test.js holds rateKey() to the same table
+RATE_KEYS = [
+    ('203.0.113.7', '203.0.113.7'),
+    ('::ffff:1.2.3.4', '1.2.3.4'),
+    ('::FFFF:0102:0304', '1.2.3.4'),
+    ('0:0:0:0:0:ffff:1.2.3.4%en0', '1.2.3.4'),
+    ('2001:db8:1:2:aaaa:bbbb:cccc:dddd', '2001:db8:1:2::/64'),
+    ('2001:0DB8:0001:0002:0000:0000:0000:0001', '2001:db8:1:2::/64'),
+    ('2001:db8:1:2::', '2001:db8:1:2::/64'),
+    ('2001:db8::1', '2001:db8::/64'),
+    ('fe80::1%en0', 'fe80::/64'),
+    ('::1', '::/64'),
+    ('', 'unknown'),
+    ('unknown', 'unknown'),
+    ('999.1.1.1', 'unknown'),
+    ('01.2.3.4', 'unknown'),
+    ('1.2.3', 'unknown'),
+    ('1.2.3.4:80', 'unknown'),
+    ('[2001:db8::1]', 'unknown'),
+    ('2001:db8::1]/x', 'unknown'),
+    ('2001:db8::1::2', 'unknown'),
+    ('2001:db8::12345', 'unknown'),
+    ('1.2.3.4, 5.6.7.8', 'unknown'),
+    ('%en0', 'unknown'),
+]
+
+
+class TestRateKey(unittest.TestCase):
+    def test_table(self):
+        for given, key in RATE_KEYS:
+            self.assertEqual(app.rate_key(given), key, given)
+
+
+class TestRateLimitsByNetwork(ServerCase):
+    cfg_overrides = {'trust_proxy': True, 'rate_login': (2, 60), 'rate_signup': (2, 60), 'rate_report': (2, 60)}
+
+    def statuses(self, addresses, path='/api/report', token=None, header='CF-Connecting-IP'):
+        out = []
+        for i, address in enumerate(addresses):
+            body = {'email': 's%d-%s@example.com' % (i, path[5:]), 'password': 'long enough',
+                    'reason': 'typo', 'questionId': str(i)}
+            method = 'GET' if path.startswith('/api/admin') else 'POST'
+            out.append(self.request(method, path, None if method == 'GET' else body, token=token,
+                                    headers={header: address})[0])
+        return out
+
+    ROTATING = ['2001:db8:1:2::1', '2001:DB8:1:2:ffff::2', '2001:0db8:0001:0002:0:0:0:3']
+
+    def test_each_limit_counts_an_ipv6_64(self):
+        self.assertEqual(self.statuses(self.ROTATING, '/api/signup'), [201, 201, 429])
+        self.assertEqual(self.statuses(self.ROTATING, '/api/login'), [401, 401, 429])
+        self.assertEqual(self.statuses(self.ROTATING, '/api/report'), [201, 201, 429])
+        many = ['2001:db8:1:2::%x' % i for i in range(21)]
+        self.assertEqual(self.statuses(many, '/api/admin/reports', token='wrong'), [401] * 20 + [429])
+
+    def test_other_networks_and_ipv4_stay_separate(self):
+        self.assertEqual(self.statuses(['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:db8:1:3::1']), [201] * 3)
+        self.assertEqual(self.statuses(['203.0.113.1', '203.0.113.1', '203.0.113.2', '203.0.113.1']),
+                         [201, 201, 201, 429])
+
+    def test_mapped_ipv4_is_that_ipv4(self):
+        self.assertEqual(self.statuses(['198.51.100.9', '::ffff:198.51.100.9', '::FFFF:c633:6409']), [201, 201, 429])
+
+    def test_unreadable_addresses_share_one_limit(self):
+        self.assertEqual(self.statuses(['junk-1', 'junk-2', 'junk-3']), [201, 201, 429])
+
+    def test_forwarded_for_is_grouped_too(self):
+        hops = ['9.9.9.%d, %s' % (i, a) for i, a in enumerate(self.ROTATING)]
+        self.assertEqual(self.statuses(hops, header='X-Forwarded-For'), [201, 201, 429])
+
+    def test_cf_header_wins_over_forwarded_for(self):
+        # Cloudflare sets CF-Connecting-IP; a visitor's own X-Forwarded-For must not count.
+        out = [self.request('POST', '/api/report', {'reason': 'typo', 'questionId': str(i)}, headers={
+            'CF-Connecting-IP': '203.0.113.5', 'X-Forwarded-For': '10.0.0.%d' % i})[0] for i in range(3)]
+        self.assertEqual(out, [201, 201, 429])
 
 
 class TestStaticAndHeaders(ServerCase):

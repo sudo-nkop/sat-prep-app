@@ -27,7 +27,7 @@ content/        question sources and CONTENT_SPEC.md
 scripts/        build_bank.py and check_questions.py
 server/         optional Python API (accounts, sync, reports), stdlib only
 deploy/         running the API on a Mac behind a Cloudflare Tunnel
-workers/        static hosting on Cloudflare; a fallback API on Workers + D1
+workers/        static hosting on Cloudflare; the accounts API on Workers + D1
 docs/           V2_ARCHITECTURE.md
 ```
 
@@ -50,7 +50,7 @@ python3 server/app.py           # http://127.0.0.1:8765
 ## Deployment
 
 - `sat.constantinodev.com`: a Cloudflare Worker serves `www/`, static files only.
-- `sat-api.constantinodev.com`: the API and its SQLite database run on the owner's Mac behind a free Cloudflare Tunnel, so no ports are open. Cloudflare stores no user data, except encrypted backup copies if you turn them on.
+- `sat-api.constantinodev.com`: for now the API is a second Cloudflare Worker with a D1 database (`workers/README.md`). Later it moves to the owner's Mac behind a free Cloudflare Tunnel (`deploy/README.md`). On the Mac, encrypted backup copies can also go to Cloudflare R2; that is off until you set it up.
 - On the Mac, `deploy/mac-install.sh` installs the server and the tunnel as LaunchDaemons under an unprivileged account.
 
 If the Mac is off, the app still works. People can practice, and their progress and reports wait on the device until the API is back. Steps are in `deploy/README.md`.

@@ -360,8 +360,9 @@ def resume(db_path):
 
 
 def log_failure(kind, e):
-    sys.stderr.write('%s Off-Mac copy failed (%s): %s. The next backup tries again.\n'
-                     % (time.strftime('%Y-%m-%d %H:%M:%S'), kind, reason(e)))
+    with contextlib.suppress(Exception):    # on a full disk the log can't be written either
+        sys.stderr.write('%s Off-Mac copy failed (%s): %s. The next backup tries again.\n'
+                         % (time.strftime('%Y-%m-%d %H:%M:%S'), kind, reason(e)))
 
 
 def send(folder, kind, take):

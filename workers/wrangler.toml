@@ -1,6 +1,5 @@
-# Production: the static app on sat.constantinodev.com. No API code and no database here, so no
-# user data can land in Cloudflare; accounts, sync and reports go to server/app.py on the Mac
-# (../deploy/README.md). The Workers + D1 API fallback is wrangler.api.toml.
+# Production: the static app on sat.constantinodev.com. No API code and no database here: accounts,
+# sync and reports are the separate daybreak-api Worker (wrangler.api.toml) for now.
 name = "daybreak"
 compatibility_date = "2026-12-01"
 workers_dev = true          # also reachable at https://daybreak.<your-subdomain>.workers.dev
