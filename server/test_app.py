@@ -574,6 +574,83 @@ class TestRateLimits(ServerCase):
         self.assertGreater(rl.hit('k', (1, 1)), 0)
 
 
+# (address as received, rate-limit key); workers/test/api.test.js holds rateKey() to the same table
+RATE_KEYS = [
+    ('203.0.113.7', '203.0.113.7'),
+    ('::ffff:1.2.3.4', '1.2.3.4'),
+    ('::FFFF:0102:0304', '1.2.3.4'),
+    ('0:0:0:0:0:ffff:1.2.3.4%en0', '1.2.3.4'),
+    ('2001:db8:1:2:aaaa:bbbb:cccc:dddd', '2001:db8:1:2::/64'),
+    ('2001:0DB8:0001:0002:0000:0000:0000:0001', '2001:db8:1:2::/64'),
+    ('2001:db8:1:2::', '2001:db8:1:2::/64'),
+    ('2001:db8::1', '2001:db8::/64'),
+    ('fe80::1%en0', 'fe80::/64'),
+    ('::1', '::/64'),
+    ('', 'unknown'),
+    ('unknown', 'unknown'),
+    ('999.1.1.1', 'unknown'),
+    ('01.2.3.4', 'unknown'),
+    ('1.2.3', 'unknown'),
+    ('1.2.3.4:80', 'unknown'),
+    ('[2001:db8::1]', 'unknown'),
+    ('2001:db8::1]/x', 'unknown'),
+    ('2001:db8::1::2', 'unknown'),
+    ('2001:db8::12345', 'unknown'),
+    ('1.2.3.4, 5.6.7.8', 'unknown'),
+    ('%en0', 'unknown'),
+]
+
+
+class TestRateKey(unittest.TestCase):
+    def test_table(self):
+        for given, key in RATE_KEYS:
+            self.assertEqual(app.rate_key(given), key, given)
+
+
+class TestRateLimitsByNetwork(ServerCase):
+    cfg_overrides = {'trust_proxy': True, 'rate_login': (2, 60), 'rate_signup': (2, 60), 'rate_report': (2, 60)}
+
+    def statuses(self, addresses, path='/api/report', token=None, header='CF-Connecting-IP'):
+        out = []
+        for i, address in enumerate(addresses):
+            body = {'email': 's%d-%s@example.com' % (i, path[5:]), 'password': 'long enough',
+                    'reason': 'typo', 'questionId': str(i)}
+            method = 'GET' if path.startswith('/api/admin') else 'POST'
+            out.append(self.request(method, path, None if method == 'GET' else body, token=token,
+                                    headers={header: address})[0])
+        return out
+
+    ROTATING = ['2001:db8:1:2::1', '2001:DB8:1:2:ffff::2', '2001:0db8:0001:0002:0:0:0:3']
+
+    def test_each_limit_counts_an_ipv6_64(self):
+        self.assertEqual(self.statuses(self.ROTATING, '/api/signup'), [201, 201, 429])
+        self.assertEqual(self.statuses(self.ROTATING, '/api/login'), [401, 401, 429])
+        self.assertEqual(self.statuses(self.ROTATING, '/api/report'), [201, 201, 429])
+        many = ['2001:db8:1:2::%x' % i for i in range(21)]
+        self.assertEqual(self.statuses(many, '/api/admin/reports', token='wrong'), [401] * 20 + [429])
+
+    def test_other_networks_and_ipv4_stay_separate(self):
+        self.assertEqual(self.statuses(['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:db8:1:3::1']), [201] * 3)
+        self.assertEqual(self.statuses(['203.0.113.1', '203.0.113.1', '203.0.113.2', '203.0.113.1']),
+                         [201, 201, 201, 429])
+
+    def test_mapped_ipv4_is_that_ipv4(self):
+        self.assertEqual(self.statuses(['198.51.100.9', '::ffff:198.51.100.9', '::FFFF:c633:6409']), [201, 201, 429])
+
+    def test_unreadable_addresses_share_one_limit(self):
+        self.assertEqual(self.statuses(['junk-1', 'junk-2', 'junk-3']), [201, 201, 429])
+
+    def test_forwarded_for_is_grouped_too(self):
+        hops = ['9.9.9.%d, %s' % (i, a) for i, a in enumerate(self.ROTATING)]
+        self.assertEqual(self.statuses(hops, header='X-Forwarded-For'), [201, 201, 429])
+
+    def test_cf_header_wins_over_forwarded_for(self):
+        # Cloudflare sets CF-Connecting-IP; a visitor's own X-Forwarded-For must not count.
+        out = [self.request('POST', '/api/report', {'reason': 'typo', 'questionId': str(i)}, headers={
+            'CF-Connecting-IP': '203.0.113.5', 'X-Forwarded-For': '10.0.0.%d' % i})[0] for i in range(3)]
+        self.assertEqual(out, [201, 201, 429])
+
+
 class TestStaticAndHeaders(ServerCase):
     def test_static_files_and_mime_types(self):
         cases = {

@@ -30,6 +30,7 @@ import gzip
 import hashlib
 import hmac
 import http.server
+import ipaddress
 import json
 import mimetypes
 import os
@@ -355,6 +356,20 @@ def token_digest(token):
 
 # ---------------------------------------------------------------- rate limit
 
+def rate_key(ip):
+    """What a per-client rate limit counts: an IPv4 address, or an IPv6 /64, since one
+    connection holds a whole /64. Unreadable values all share one limit."""
+    try:
+        addr = ipaddress.ip_address(ip.split('%', 1)[0])     # drop a zone id
+    except ValueError:
+        return 'unknown'
+    if addr.version == 4:
+        return str(addr)
+    if addr.ipv4_mapped:
+        return str(addr.ipv4_mapped)
+    return str(ipaddress.IPv6Address(addr.packed[:8] + bytes(8))) + '/64'
+
+
 class RateLimiter:
     def __init__(self):
         self.events = defaultdict(deque)
@@ -655,7 +670,7 @@ def r_health(h, db):
 
 
 def r_signup(h, db):
-    h.rate('signup', h.client_ip(), h.cfg.rate_signup)
+    h.rate('signup', rate_key(h.client_ip()), h.cfg.rate_signup)
     data = h.read_json()
     email, pw = clean_email(data), clean_password(data)
     pw_hash = hash_password(pw, h.cfg.iterations)
@@ -672,7 +687,7 @@ def r_signup(h, db):
 def r_login(h, db):
     data = h.read_json()
     email = str(data.get('email') or '').strip().lower()
-    h.rate('login-ip', h.client_ip(), h.cfg.rate_login)
+    h.rate('login-ip', rate_key(h.client_ip()), h.cfg.rate_login)
     h.rate('login-email', email, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
     pw = data.get('password') if isinstance(data.get('password'), str) else ''
     row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
@@ -762,7 +777,7 @@ def _text(v, n):
 
 
 def r_report(h, db):
-    h.rate('report', h.client_ip(), h.cfg.rate_report)
+    h.rate('report', rate_key(h.client_ip()), h.cfg.rate_report)
     data = h.read_json()
     reason = str(data.get('reason') or '')
     if reason not in REPORT_REASONS:
@@ -811,7 +826,7 @@ def r_admin_reports(h, db):
     if not h.cfg.admin_token:
         raise ApiError(404, 'Admin API is off. Set ADMIN_TOKEN to enable it.')
     if not token or not hmac.compare_digest(token.encode(), h.cfg.admin_token.encode()):
-        h.rate('admin', h.client_ip(), (20, 300))
+        h.rate('admin', rate_key(h.client_ip()), (20, 300))
         raise ApiError(401, 'Bad admin token.')
     qs = urllib.parse.parse_qs(urllib.parse.urlsplit(h.path).query)
     status = (qs.get('status') or ['open'])[0]

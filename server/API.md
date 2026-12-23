@@ -60,6 +60,7 @@ body `{"error":"Too many attempts. Try again in <s> seconds.","code":"rate_limit
 
 Client IP: the socket address, or with `TRUST_PROXY=1` the `CF-Connecting-IP` header, else the last
 hop of `X-Forwarded-For`. (On Workers use `CF-Connecting-IP`.)
+Rate limits count an IPv4 address (IPv4-mapped IPv6 included) or an IPv6 /64; values that don't parse share one limit.
 
 ### CORS
 
