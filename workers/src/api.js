@@ -292,9 +292,9 @@ class Ctx {
        ON CONFLICT(key) DO UPDATE SET count = rate_limits.count + 1
          WHERE ?4 * IFNULL((SELECT p.count FROM rate_limits p WHERE p.key = ?5), 0) + rate_limits.count + 1 <= ?3
        RETURNING count`,
-    ).bind(key, start + per, n, weight, prevKey).first();
+    ).bind(key, start + 2 * per, n, weight, prevKey).first(); // counts, with less and less weight, for another window
     if (Math.random() < 0.02) {
-      this.exec.waitUntil(this.db.prepare('DELETE FROM rate_limits WHERE window_end < ?').bind(now - 2 * per - 60).run());
+      this.exec.waitUntil(this.db.prepare('DELETE FROM rate_limits WHERE window_end <= ?').bind(now).run());
     }
     if (row) return;
     const counts = await this.db.prepare(
@@ -367,7 +367,8 @@ async function rLogin(c) {
   await c.rate('login-ip', rateKey(c.clientIp()), c.cfg.rateLogin);
   const data = await c.readJson();
   const email = pyStr(truthy(data.email) ? data.email : '').trim().toLowerCase();
-  await c.rate('login-email', email, [c.cfg.rateLogin[0] * 2, c.cfg.rateLogin[1]]);
+  // Hashed: a short key whatever was sent, and never the same for two emails.
+  await c.rate('login-email', await sha256hex(email), [c.cfg.rateLogin[0] * 2, c.cfg.rateLogin[1]]);
   const pw = cut(typeof data.password === 'string' ? data.password : '', MAX_PASSWORD);
   const row = email ? await c.db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
   const ok = await verifyPassword(pw, row ? row.password_hash : await getDummyHash(c.cfg.iterations));

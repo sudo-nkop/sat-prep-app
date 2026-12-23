@@ -47,7 +47,7 @@ cd /usr/local/daybreak
 bash deploy/mac-install.sh server
 bash deploy/mac-install.sh tunnel
 curl http://127.0.0.1:8765/api/health                   # {"ok": true, ...}: the server itself
-grep "Registered tunnel connection" /Library/Logs/Daybreak/cloudflared.err.log | tail -n 1
+grep "Registered tunnel connection" /Library/Logs/Daybreak/cloudflared.log | tail -n 1
 ```
 
 Until the switch, `https://sat-api.constantinodev.com` is answered by Cloudflare, not by this Mac
@@ -55,6 +55,13 @@ Until the switch, `https://sat-api.constantinodev.com` is answered by Cloudflare
 
 `tunnel` asks for the token and hides what you paste. Copy it from the Cloudflare dashboard >
 **Networking > Tunnels > daybreak > Overview > Tunnel token**. Paste only the token.
+
+If the last command prints nothing after a minute, run the tunnel by hand to see why. Problems such as a
+mistyped token are shown only there, not in the log. Ctrl-C ends it:
+
+```bash
+sudo -u _daybreak -H "$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:0" /Library/LaunchDaemons/com.daybreak.cloudflared.plist)" tunnel --config /usr/local/daybreak/deploy/cloudflared/empty-config.yml --no-autoupdate run --token-file "/Library/Application Support/Daybreak/tunnel-token"
+```
 
 > **Do not run the dashboard's `cloudflared service install` command on this Mac.** It manages the
 > `com.cloudflare.cloudflared` service, which is the tunnel your other system already uses.
@@ -170,7 +177,7 @@ address. Once you're sure you won't go back, delete both: D1 still holds student
 |---|---|
 | Update | `cd /usr/local/daybreak && umask 022 && git pull && bash deploy/mac-install.sh server` |
 | Server logs | `tail -F /Library/Logs/Daybreak/server.err.log` (at 5 MB it becomes `server.err.log.1` and a new one starts) |
-| Tunnel logs | `tail -f /Library/Logs/Daybreak/cloudflared.err.log` |
+| Tunnel logs | `tail -F /Library/Logs/Daybreak/cloudflared.log` (JSON lines; at 1 MB a new file starts, and 5 older ones are kept) |
 | Read `ADMIN_TOKEN` | `grep ADMIN_TOKEN= "/Library/Application Support/Daybreak/env"` |
 | Restart server | `launchctl kickstart -k system/com.daybreak.server` |
 | Newest backups | `ls -lt "/Library/Application Support/Daybreak/backups" \| head` |

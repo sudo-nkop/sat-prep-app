@@ -299,7 +299,7 @@ install_tunnel() {
 
   install_daemon com.daybreak.cloudflared "$APP_DIR/deploy/cloudflared/com.daybreak.cloudflared.plist"
   echo "Tunnel daemon loaded ($CLOUDFLARED). Within a minute it should log 'Registered tunnel connection':"
-  echo "  grep 'Registered tunnel connection' $LOG_DIR/cloudflared.err.log | tail -n 1"
+  echo "  grep 'Registered tunnel connection' $LOG_DIR/cloudflared.log | tail -n 1"
   echo "Then try the public address:"
   echo "  curl https://sat-api.constantinodev.com/api/health"
   echo "If the answer has \"backend\": \"workers\", it came from Cloudflare, not this Mac (deploy/README.md)."

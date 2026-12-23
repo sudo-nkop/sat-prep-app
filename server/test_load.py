@@ -291,6 +291,85 @@ class TestLog(LoadCase):
         self.assertTrue(write.called)
 
 
+class TestLimiterMemory(unittest.TestCase):
+    def setUp(self):
+        self.now = 1000.0
+        patch = mock.patch.object(app.time, 'monotonic', lambda: self.now)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.limiter = app.RateLimiter()
+
+    def count(self):
+        return sum(len(entries) for entries in self.limiter.buckets.values())
+
+    def test_entries_go_once_their_window_has_passed(self):
+        for i in range(5000):
+            self.limiter.hit('login-ip', str(i), (2, 60))
+        self.now += 30
+        self.limiter.hit('login-ip', '7', (2, 60))
+        self.now += 31
+        self.limiter.hit('login-ip', 'new', (2, 60))
+        self.assertEqual(self.count(), 2)       # 7 still has an event in its window
+        self.assertEqual(self.limiter.hit('login-ip', '7', (2, 60)), 0)
+        self.assertGreater(self.limiter.hit('login-ip', '7', (2, 60)), 0)
+
+    def test_when_full_nobody_gets_fresh_guesses(self):
+        with mock.patch.object(app, 'MAX_LIMIT_ENTRIES', 3, create=True):
+            self.assertEqual([self.limiter.hit('login-email', 'victim', (2, 60)) for _ in range(2)], [0, 0])
+            self.now += 10
+            waits = [self.limiter.hit('login-email', 'flood %d' % i, (2, 60)) for i in range(50)]
+            self.assertEqual(waits, [0, 0] + [51] * 48)                                 # until the first entry goes
+            self.assertEqual(self.limiter.hit('login-email', 'victim', (2, 60)), 51)    # still over its limit
+            self.assertEqual(self.limiter.hit('login-email', 'flood 0', (2, 60)), 0)    # known: goes on as usual
+            self.assertEqual(self.count(), 3)
+            self.assertEqual(self.limiter.hit('signup', 'someone', (2, 60)), 0)         # other limits have room of their own
+            self.now += 51
+            self.assertEqual(self.limiter.hit('login-email', 'someone', (2, 60)), 0)
+
+    def test_a_hit_is_fast_with_many_entries(self):
+        started = time.perf_counter()
+        for i in range(app.MAX_LIMIT_ENTRIES + 50_000):
+            self.now += 0.001
+            self.limiter.hit('login-ip', str(i), (10, 60))
+        self.assertLess(time.perf_counter() - started, 5)
+        self.assertLess(self.count(), 60_100)
+
+
+class TestLimiterKeys(LoadCase):
+    cfg_overrides = {'trust_proxy': True, 'rate_login': (1, 60)}      # and 2 per email
+
+    def login(self, email):
+        self.logins = getattr(self, 'logins', 0) + 1
+        return self.request('POST', '/api/login', {'email': email, 'password': 'wrong pass'},
+                            headers={'CF-Connecting-IP': '203.0.113.%d' % self.logins})[0]
+
+    def test_long_emails_make_short_keys_and_never_share_one(self):
+        for start, end in (('x' * 12_000, '@example.com'), ('', '@example.com')):
+            emails = [start + name + end for name in ('jos\u00e9', 'jos\u00e8', 'jos')]
+            self.assertEqual([self.login(e) for e in emails * 2], [401] * 6)
+            self.assertEqual(self.login(emails[0]), 429)
+        keys = [key for entries in self.server.limiter.buckets.values() for key in entries]
+        self.assertGreater(len(keys), 6)
+        self.assertLessEqual(max(map(len, keys)), 64)
+
+
+class TestTunnelLog(unittest.TestCase):
+    def test_cloudflared_rotates_its_own_log_and_launchd_keeps_no_second_copy(self):
+        deploy = os.path.join(app.REPO, 'deploy')
+        with open(os.path.join(deploy, 'cloudflared', 'com.daybreak.cloudflared.plist'), 'rb') as fh:
+            plist = plistlib.load(fh)
+        args = plist['ProgramArguments']
+        folder = args[args.index('--log-directory') + 1]        # cloudflared.log: 1 MB, and 5 older ones
+        self.assertLess(args.index('--log-directory'), args.index('run'))
+        self.assertNotIn('--logfile', args)                     # would win, and never rotates
+        # cloudflared also writes everything to stderr, whatever its options.
+        self.assertEqual((plist['StandardOutPath'], plist['StandardErrorPath']), ('/dev/null', '/dev/null'))
+        with open(os.path.join(deploy, 'mac-install.sh')) as fh:
+            script = fh.read()
+        self.assertIn('LOG_DIR="%s"\n' % folder, script)
+        self.assertIn("grep 'Registered tunnel connection' $LOG_DIR/cloudflared.log", script)
+
+
 class TestServerPlist(unittest.TestCase):
     def setUp(self):
         with open(PLIST, 'rb') as fh:
