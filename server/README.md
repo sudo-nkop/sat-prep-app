@@ -62,8 +62,8 @@ ready for a payment webhook to set a Test-Date Pass later.
   stored as `pbkdf2_sha256$iterations$salt$hash`. Unknown emails still run a hash, so timing doesn't reveal accounts.
 - Tokens: 32 random bytes; only their SHA-256 is stored; expire after `TOKEN_TTL_DAYS`.
 - Responses carry a CSP, `nosniff`, `frame-ancestors 'none'`, `Referrer-Policy`, and `no-store` on the API.
-- At most 128 connections at once. When full, a new one replaces one that is waiting for its visitor (the address
-  holding the most first, then the longest wait), so holding connections open can't lock others out.
+- At most 128 connections at once. When full, a new one replaces one that is waiting for its visitor (idle ones first,
+  then the address holding the most, then the longest wait), so holding connections open can't lock others out.
 - Log lines about requests are cut to 500 characters, without control characters.
 - Static serving refuses dotfiles, directory listings and paths outside `STATIC_DIR`.
 

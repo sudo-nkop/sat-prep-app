@@ -104,13 +104,19 @@ class TestSlowRequests(LoadCase):
 
     def test_the_database_is_closed_while_a_body_arrives(self):
         token = self.signup()
-        store = self.server.store
-        with mock.patch.object(store, 'connect', side_effect=store.connect) as connect:
-            for method, path in (('POST', '/api/signup'), ('POST', '/api/login'), ('POST', '/api/report'),
-                                 ('PUT', '/api/progress'), ('DELETE', '/api/account')):
+        store, close, closed = self.server.store, app._Closing.__exit__, []
+
+        def count(*args):
+            close(*args)
+            closed.append(1)
+        with mock.patch.object(store, 'connect', side_effect=store.connect) as connect, \
+                mock.patch.object(app._Closing, '__exit__', count):
+            for method, path in (('POST', '/api/signup'), ('POST', '/api/login'), ('POST', '/api/logout'),
+                                 ('POST', '/api/report'), ('PUT', '/api/progress'), ('DELETE', '/api/account')):
                 self.open(head(path, 100, '203.0.113.1', method, token))
             time.sleep(0.5)
-            connect.assert_not_called()
+            # Only the last two look the login up first.
+            self.assertEqual((connect.call_count, len(closed)), (2, 2))
 
 
 class TestAnswersBeforeTheBody(LoadCase):
@@ -145,6 +151,82 @@ class TestAnswersBeforeTheBody(LoadCase):
                 got += part
             self.assertEqual(got.count(b'HTTP/1.1 '), 1, request)
 
+    def connection_headers(self, request):
+        """The Connection headers of the answer to `request`."""
+        resp = http.client.HTTPResponse(self.open(request), method=request.split()[0].decode())
+        self.addCleanup(resp.close)
+        resp.begin()
+        return resp.status, resp.headers.get_all('Connection')
+
+    def test_an_unread_body_is_answered_with_connection_close(self):
+        # Without it, a proxy sends the next visitor's request down a connection that is about to close.
+        body = b'{"password": "x"}'
+        for method, path, status in (
+            ('POST', '/api/nosuch', 404), ('PUT', '/api/health', 405), ('GET', '/api/health', 200),
+            ('PUT', '/api/progress', 401), ('DELETE', '/api/account', 401), ('OPTIONS', '/api/report', 204),
+            ('GET', '/app.js', 200), ('HEAD', '/app.js', 200), ('GET', '/nosuch.js', 404), ('POST', '/app.js', 405),
+        ):
+            with self.subTest(method=method, path=path):
+                self.assertEqual(self.connection_headers(head(path, len(body), '203.0.113.1', method) + body), (status, ['close']))
+        for _ in range(3):
+            got = self.connection_headers(head('/api/login', len(body), '203.0.113.1') + body)
+        self.assertEqual(got, (429, ['close']))
+
+    def test_a_connection_stays_open_when_the_body_was_read(self):
+        for method, path, body in (('POST', '/api/logout', b'{}'), ('POST', '/api/login', b'{}'), ('POST', '/api/report', b'nonsense'),
+                                   ('GET', '/api/health', b''), ('GET', '/app.js', b'')):
+            with self.subTest(path=path):
+                sock = self.open(head(path, len(body), '203.0.113.1', method) + body)
+                resp = http.client.HTTPResponse(sock)
+                self.addCleanup(resp.close)
+                resp.begin()
+                resp.read()
+                self.assertIsNone(resp.getheader('Connection'))
+                sock.sendall(head('/api/health', 0, '203.0.113.1', 'GET'))
+                self.assertEqual(answer(sock)[0], 200)
+
+    def test_100_continue_does_not_announce_a_close(self):
+        request = head('/api/logout', 2, '203.0.113.1').replace(b'Host: x', b'Host: x\r\nExpect: 100-continue')
+        sock = self.open(request)
+        got = sock.recv(65536)
+        self.assertIn(b' 100 ', got)
+        self.assertNotIn(b'Connection', got)
+        sock.sendall(b'{}')
+        self.assertEqual(answer(sock)[0], 200)
+
+    def test_logout_works_whatever_the_body(self):
+        for body, length in ((b'nonsense', 8), (b'', 0), (b'', 50_000)):
+            token = self.request('POST', '/api/signup', {'email': 'a%d@example.com' % length, 'password': 'correct horse'})[1]['token']
+            self.assertEqual(answer(self.open(head('/api/logout', length, '203.0.113.1', token=token) + body))[0], 200)
+            self.assertEqual(self.request('GET', '/api/account', token=token)[0], 401)
+
+    def test_the_login_is_checked_before_the_body_arrives(self):
+        for method, path in (('PUT', '/api/progress'), ('DELETE', '/api/account')):
+            sock = self.open(head(path, 10_000, '203.0.113.1', method, 'no such token'))
+            sock.settimeout(3)
+            status, body = answer(sock)
+            self.assertEqual((status, body['code']), (401, 'unauthorized'))
+
+    def test_an_account_deleted_while_the_body_arrives(self):
+        token = self.signup()
+        body = json.dumps({'data': {'keys': {}}}).encode()
+        sock = self.open(head('/api/progress', len(body), '203.0.113.1', 'PUT', token))
+        time.sleep(0.3)
+        self.assertEqual(self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=token)[0], 200)
+        sock.sendall(body)
+        self.assertEqual(answer(sock)[0], 401)
+
+    def test_a_content_length_that_is_not_only_digits_is_refused(self):
+        for value in ('-5', '+5', '1_0', '5, 5', '0x5', 'five', '\xb2'):
+            for method, path in (('POST', '/api/login'), ('POST', '/api/logout'), ('PUT', '/api/progress'), ('GET', '/api/health')):
+                with self.subTest(value=value, path=path):
+                    sock = self.open(('%s %s HTTP/1.1\r\nHost: x\r\nContent-Length: %s\r\n\r\nhello' % (method, path, value)).encode('latin-1'))
+                    status, body = answer(sock)
+                    self.assertEqual((status, body['code']), (400, 'bad_request'))
+                    self.assertEqual(sock.recv(1), b'')
+            self.assertEqual(self.connection_headers(
+                ('GET /app.js HTTP/1.1\r\nHost: x\r\nContent-Length: %s\r\n\r\n' % value).encode('latin-1')), (400, ['close']))
+
 
 class TestConnectionCap(LoadCase):
     def setUp(self):
@@ -156,17 +238,48 @@ class TestConnectionCap(LoadCase):
     def health(self):
         self.assertEqual(self.request('GET', '/api/health', headers={'CF-Connecting-IP': '198.51.100.1'})[0], 200)
 
-    def test_one_address_cannot_push_out_a_slow_upload(self):
+    @contextlib.contextmanager
+    def slow_upload(self):
+        """An honest upload that must get through whatever happens meanwhile."""
         token = self.signup()
         body = json.dumps({'data': {'keys': {}}}).encode()
         slow = self.open(head('/api/progress', len(body), '198.51.100.7', 'PUT', token) + body[:5])
         time.sleep(0.2)
-        for _ in range(20):
-            self.open(head('/api/progress', 100, '203.0.113.1', 'PUT'))
-            self.health()
-            self.assertLessEqual(len(self.server.open), 6)
+        yield token
         slow.sendall(body[5:])
-        self.assertEqual(answer(slow)[0], 200)
+        self.assertEqual((answer(slow) or [None])[0], 200)
+
+    def test_one_address_cannot_push_out_a_slow_upload(self):
+        for method, path in (('PUT', '/api/progress'), ('POST', '/api/nosuch'), ('PUT', '/api/health'), ('GET', '/app.js')):
+            with self.subTest(path=path), self.slow_upload() as token:
+                for _ in range(20):
+                    self.open(head(path, 100, '203.0.113.1', method, token))
+                    self.health()
+                    self.assertLessEqual(len(self.server.open), 6)
+            self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=token)
+
+    def test_idle_connections_go_before_an_upload(self):
+        with self.slow_upload():
+            for i in range(20):
+                sock = self.open(head('/api/health', 0, '203.0.113.%d' % i, 'GET'))
+                self.assertEqual(answer(sock)[0], 200)
+
+    def test_silent_connections_cannot_push_out_an_upload(self):
+        with self.slow_upload():
+            for _ in range(20):
+                self.open()
+            time.sleep(0.2)
+            self.health()
+
+    def test_visitors_arriving_together_are_not_dropped_for_being_new(self):
+        for i in range(6):
+            self.open(head('/api/login', 100, '203.0.113.%d' % i))
+        time.sleep(0.2)
+        new = [self.open() for _ in range(3)]
+        time.sleep(0.2)
+        for sock in new:
+            sock.sendall(head('/api/health', 0, '198.51.100.1', 'GET'))
+            self.assertEqual((answer(sock) or [None])[0], 200)
 
     def test_many_addresses_cannot_lock_others_out(self):
         for i in range(20):
