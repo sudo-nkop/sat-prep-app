@@ -328,6 +328,7 @@
   }
 
   function startDailySet() {
+    if (window.Paywall && !Paywall.check('question', { proceed: startDailySet })) return;   // js/paywall.js
     const set = getDailySet();
     if (!set || !set.questions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
     const { info } = set;
@@ -497,6 +498,10 @@
       const acc = rec.done && rec.answered ? `, ${Math.round((rec.correct || 0) / rec.answered * 100)}% correct` : '';
       body = `<p class="dawn-set dawn-done"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>${info.practiceTest && rec.test && !rec.done ? 'Practice test done' : "Today's set is done"}${acc}. See you tomorrow.</span></p>`;
       action = `<button class="btn onsky block" data-plan="open">View your plan</button>`;
+    } else if (info.practiceTest && window.Paywall && Paywall.active() && Paywall.fullTestsTaken() >= Paywall.limits().fullTests) {
+      // free plan with its one full test used: point to the free official tests instead of a locked button
+      body = `<p class="dawn-set"><b>Practice test day.</b> Your free Daybreak test is used. A free official test in Bluebook works just as well, or do today's set (${info.size.total} questions).</p>`;
+      action = `<button class="btn sunbtn block" data-plan="start">${count ? "Continue today's set" : "Start today's set"}${ARROW}</button>`;
     } else if (info.practiceTest) {
       body = `<p class="dawn-set"><b>Practice test day.</b> A full timed test takes about 2 h 15 min. Short on time? <button type="button" class="dawn-link" data-plan="start">Do today's set</button> instead (${info.size.total} questions).</p>`;
       action = `<button class="btn sunbtn block" data-plan="test">Start the practice test${ARROW}</button>`;

@@ -242,8 +242,8 @@ function syncBackGuard() {
 }
 function handleBrowserBack() {
   const shown = sel => { const el = document.querySelector(sel); return el && !el.hidden; };
-  const dlg = document.getElementById('confirm-dialog');
-  if (dlg && dlg.open) { dlg.close('cancel'); return; }
+  const dlg = document.querySelector('dialog[open]');   // confirm sheet, paywall sheet
+  if (dlg) { dlg.dispatchEvent(new Event('cancel', { cancelable: true })) && dlg.close('cancel'); return; }
   if (shown('#report-overlay')) { document.querySelector('#report-overlay [data-report-close]')?.click(); return; }
   if (shown('#search-overlay')) { closeSearch(); return; }
   if (shown('#nav-overlay')) { hideNavigator(); return; }
@@ -473,6 +473,7 @@ function pickQuestions({ section, topic, difficulties, count }) {
 }
 
 function startPractice() {
+  if (window.Paywall && !Paywall.check('question', { proceed: () => startPractice() })) return;   // js/paywall.js: free daily limit
   const section = document.getElementById('practice-section').value;
   const topic = document.getElementById('practice-topic').value;
   const difficulties = getSelectedDifficulties();
@@ -517,6 +518,7 @@ function startPractice() {
 //   opts.label  -> shown in the quiz header (e.g. "Transitions drill")
 //   opts.source -> tag stored on the history record (e.g. 'insights', 'plan')
 function startQuestionSet(questions, opts = {}) {
+  if (window.Paywall && !Paywall.check('question', { proceed: () => startQuestionSet(questions, opts) })) return null;   // js/paywall.js: free daily limit
   const qs = (questions || []).filter(Boolean).map(shuffleChoices);
   if (!qs.length) { notify('No questions available for this set yet.'); return null; }
   addSeenIds(qs.map(q => q.id));
@@ -590,6 +592,7 @@ function buildEndlessPool(config, excludeIds = new Set()) {
 }
 
 function startEndless() {
+  if (window.Paywall && !Paywall.check('question', { proceed: () => startEndless() })) return;   // js/paywall.js: free daily limit
   const section = document.getElementById('endless-section').value;
   const topic = document.getElementById('endless-topic').value;
   const difficulties = getSelectedEndlessDifficulties();
@@ -619,6 +622,7 @@ function startEndless() {
 }
 
 function startTest(kind) {
+  if (window.Paywall && !Paywall.check('question', { proceed: () => startTest(kind) })) return;   // js/paywall.js: free daily limit
   let section, targetCount, secPerQ;
   if (kind === 'rw') {
     section = 'rw'; targetCount = 27; secPerQ = (32 * 60) / 27;
@@ -1013,6 +1017,7 @@ function submitAnswer() {
 
 function nextQuestion() {
   const s = currentSession;
+  if (window.Paywall && !Paywall.checkNext(nextQuestion)) return;   // the limit shows between questions, never mid-question
   recordElapsed();
   if (s.mode === 'endless') {
     if (s.idx < s.questions.length - 1) {
@@ -1044,6 +1049,7 @@ function prevQuestion() {
 }
 function skipQuestion() {
   const s = currentSession;
+  if (window.Paywall && s.idx < s.questions.length - 1 && !Paywall.checkNext(skipQuestion)) return;
   recordElapsed();
   if (s.idx < s.questions.length - 1) {
     s.idx += 1;

@@ -10,8 +10,25 @@ window.APP_CONFIG = {
   appName: 'Daybreak',
   tagline: 'SAT prep, one day at a time',
   version: '2.0.0',
-  // Test-Date Pass price shown on the "What you get" page. null = "Price to be announced".
-  // Payments are not wired up; this is display text only.
-  passPrice: null,                // e.g. '$19 per test date'
+
+  // ---- Paywall and Test-Date Pass (js/paywall.js). See docs/LAUNCH_TODO.md, section 1.
+  // The one switch. false: nothing is limited and no paywall shows (the live site today).
+  // true: free accounts get freeLimits; a valid pass or early access on the account removes them.
+  paywall: false,
+  // Display text. null = "Price to be announced". Planned: '$9' per test date.
+  passPrice: null,
+  // Founding price shown instead of passPrice through launchUntil (YYYY-MM-DD, local date),
+  // then it disappears by itself. Planned: '$5' until '2027-03-06' (the 6 March 2027 SAT).
+  launchPrice: null,
+  launchUntil: null,
+  // Hosted checkout page (Paddle or Stripe). The app adds ?email=<account email>&test_date=<date>.
+  // null = the buy button reads "Payments open soon". The app never takes card details itself.
+  checkoutUrl: null,
+  // Free plan: practice questions a day (timed sections count; full tests don't), full adaptive
+  // tests in total, and how many of the weakest skills get drills.
+  freeLimits: { questionsPerDay: 25, fullTests: 1, skills: 3 },
+  // Grace period: until this many minutes of practice, the paywall also offers "Pay later".
+  trial: { minutes: 120 },
+
   supportEmail: '',               // optional, shown in the FAQ if set
 };

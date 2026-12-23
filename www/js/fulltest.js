@@ -149,6 +149,7 @@ function ftOrder(section, qs) {
 // ---------- test flow ----------
 async function startFullSat() {
   if (!allQuestions.length) { notify('Questions are still loading. Try again in a moment.'); return; }
+  if (window.Paywall && !Paywall.check('fullTest', { proceed: startFullSat })) return;   // js/paywall.js (resuming is never gated)
   if (load(KEY.fullTestProgress, null) &&
       !await askConfirm({ title: 'Start a new practice test?', body: 'You have a practice test in progress. Starting a new one discards it.', ok: 'Discard and start new', cancel: 'Keep it' })) return;
   ftClearProgress();
