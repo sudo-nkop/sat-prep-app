@@ -15,7 +15,6 @@ Today there is no paywall: every feature is free, the "What you get" page only d
 
 **Design (Sunrise style, light and dark)**
 - [ ] Upgrade screen shown at each limit (26th question of the day, second full test, skills beyond the top 3), saying what was reached and what the pass adds, with "Not now".
-- [ ] "Ask a parent to pay" flow: a shareable link that opens checkout for the student's account.
 - [ ] Pass status on Home and Account: days left until the test date, what happens after it, retake add-on.
 - [ ] Rework "What you get" and `www/landing.html` around the real offer, with the real price and no "early access" wording once payments start.
 - [ ] Restore purchase / log in on a new device; receipt and refund pages.

@@ -20,7 +20,7 @@ Daybreak is Digital SAT practice for the weeks before a test date. A student ent
 | The parent | Pays | "Is it a scam, a subscription trap, or a waste? Is it cheaper than a tutor?" |
 | Tutors and school counselors | Recommend it | "Is the content correct? Is it free or cheap enough to recommend to everyone?" |
 
-Plan for a student-finds, parent-pays funnel. Prepmedians, an SAT/ACT course that grew on TikTok, describes exactly this: teens find the videos, try a free module, and then ask a parent to buy [25]. Daybreak should make that hand-off easy (see the "Ask a parent" link in section 3).
+Plan for a student-finds, parent-pays funnel. Prepmedians, an SAT/ACT course that grew on TikTok, describes exactly this: teens find the videos, try a free module, and then ask a parent to buy [25]. Daybreak doesn't build a special parent-payment flow: the student buys the pass from their own account, and the landing page and receipt make clear to whoever pays that it is one payment with no renewal.
 
 ### The core promise
 
@@ -170,17 +170,16 @@ Effort is for one developer who knows this codebase. All figures are *estimates*
 |---|---|---|---|
 | 1 | Create the MoR account and one product, "Test-Date Pass", plus a $12 launch coupon | MoR dashboard | half a day, plus their review time |
 | 2 | Hosted checkout link carrying the user's id and test date as custom data | `www/js/account.js`, About screen and paywall | half a day |
-| 3 | "Ask a parent to pay" button: copies or shares the checkout link with a short message. Parents pay; the student doesn't need a card | `www/js/account.js` | half a day |
-| 4 | Webhook endpoint: verify the signature; on payment write `entitlements.pass = {testDate, expiresAt, orderId}` and `plan: 'pass'`; on refund or chargeback, clear it. Add tests next to `server/test_app.py` | `server/app.py` | 1 to 2 days |
-| 5 | Gate the free limits from section 2 (25 a day, 1 full test, top-3 insights) using `entitlements`; turn `earlyAccess` off for new sign-ups | `app.js`, `js/fulltest.js`, `js/insights.js`, `js/plan.js` | 2 to 3 days |
-| 6 | Pass expiry at end of test day, one free date change | server and `js/plan.js` | half a day |
-| 7 | **Real password reset by email.** Today the app says "send a report with your email and we'll reset it." A paying customer locked out will ask for a refund | `server/app.py` plus an email sender | 1 to 2 days |
-| 8 | Server reliability. The API runs on a Mac at home behind a Cloudflare Tunnel. Practice works offline when it's down, but webhooks and logins don't. Check how long your MoR retries webhooks, or move the API to an always-on free host first (the brief mentions the Cloudflare Workers free plan) | `deploy/` | varies, 1 to 3 days |
-| 9 | Privacy policy, terms of sale and refund policy pages, linked from checkout and sign-up. Your MoR will ask for these | `www/` | 1 day |
-| 10 | Age check at sign-up: "I am 13 or older." Under-13s can use the app without an account (everything stays on the device), but can't create one. See section 6 | `www/js/account.js` | half a day |
-| 11 | First-party analytics: a small `/api/event` table counting sign-ups, plan created, first 10 answers, paywall shown, checkout started, purchase, refund. No third-party trackers, which keeps consent simple. Ask for consent where your privacy policy says you will | `server/app.py` | 1 day |
-| 12 | Set `supportEmail` and `passPrice` in `www/config.js` | `www/config.js` | minutes |
-| 13 | Fix the landing page: it says "About 5,000 questions"; the bank has 6,678 | `www/landing.html` | minutes |
+| 3 | Webhook endpoint: verify the signature; on payment write `entitlements.pass = {testDate, expiresAt, orderId}` and `plan: 'pass'`; on refund or chargeback, clear it. Add tests next to `server/test_app.py` | `server/app.py` | 1 to 2 days |
+| 4 | Gate the free limits from section 2 (25 a day, 1 full test, top-3 insights) using `entitlements`; turn `earlyAccess` off for new sign-ups | `app.js`, `js/fulltest.js`, `js/insights.js`, `js/plan.js` | 2 to 3 days |
+| 5 | Pass expiry at end of test day, one free date change | server and `js/plan.js` | half a day |
+| 6 | **Real password reset by email.** Today the app says "send a report with your email and we'll reset it." A paying customer locked out will ask for a refund | `server/app.py` plus an email sender | 1 to 2 days |
+| 7 | Server reliability. The API runs on a Mac at home behind a Cloudflare Tunnel. Practice works offline when it's down, but webhooks and logins don't. Check how long your MoR retries webhooks, or move the API to an always-on free host first (the brief mentions the Cloudflare Workers free plan) | `deploy/` | varies, 1 to 3 days |
+| 8 | Privacy policy, terms of sale and refund policy pages, linked from checkout and sign-up. Your MoR will ask for these | `www/` | 1 day |
+| 9 | Age check at sign-up: "I am 13 or older." Under-13s can use the app without an account (everything stays on the device), but can't create one. See section 6 | `www/js/account.js` | half a day |
+| 10 | First-party analytics: a small `/api/event` table counting sign-ups, plan created, first 10 answers, paywall shown, checkout started, purchase, refund. No third-party trackers, which keeps consent simple. Ask for consent where your privacy policy says you will | `server/app.py` | 1 day |
+| 11 | Set `supportEmail` and `passPrice` in `www/config.js` | `www/config.js` | minutes |
+| 12 | Fix the landing page: it says "About 5,000 questions"; the bank has 6,678 | `www/landing.html` | minutes |
 
 Total: roughly two to three weeks of focused work (*estimate*). Payments can be switched on in early February 2027, before students start their final push for the 6 March test.
 
@@ -331,12 +330,12 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 | Free official tools are good enough | Students use Bluebook, Khan and the Question Bank and never pay | Don't fight them; recommend them. Sell the daily plan, the explained mistakes and the convenience. Keep the free tier useful so people stay long enough to see the value |
 | College Board trademark | A complaint about how "SAT" is used | Follow College Board's guidelines: refer to the SAT as fair use, use their template disclaimer, don't combine the SAT mark with your brand or logo ("Daybreak for the SAT®" style is fine; their example of acceptable phrasing is "Smith's App for the SAT® Exam"), and never reproduce official test material in a commercial product [29]. Big competitors carry similar lines; Kaplan's says College Board "was not involved in the production of, and does not endorse, this product" [30]. Keep "Daybreak" as the brand, never "SAT Daybreak" |
 | Content errors | A wrong answer key gets posted on Reddit; trust drops | The in-app Report flow already queues reports offline with the question ID. Read reports daily, fix within 48 hours, run `scripts/check_questions.py` on every change, bump `CACHE` in `www/sw.js`, and say publicly that you fix reported errors fast. Reward reporters with a free pass |
-| Under-13 users | COPPA applies to children under 13. The FTC's amended COPPA Rule took effect on 23 June 2025, with most compliance due by 22 April 2026 [34] | Accounts only for 13+ (checklist item 10). Under-13s can still use the app with everything stored on their device and nothing sent to your server. Don't run third-party ad trackers |
+| Under-13 users | COPPA applies to children under 13. The FTC's amended COPPA Rule took effect on 23 June 2025, with most compliance due by 22 April 2026 [34] | Accounts only for 13+ (checklist item 9). Under-13s can still use the app with everything stored on their device and nothing sent to your server. Don't run third-party ad trackers |
 | Student data in general | Teens' email addresses and practice data on your server | Collect only what's needed (email, password hash, progress; already the case). Account deletion already exists. Write a plain privacy policy. I did not research state laws (for example California's rules for minors); check them, or have a lawyer review once revenue allows |
-| Minors and payments | A teen buys with a parent's card without asking; the parent disputes it | Make parents the buyer ("Ask a parent to pay" link). Terms say the buyer must be an adult or have a parent's permission. Easy 7-day refunds so parents ask you instead of their bank |
+| Minors and payments | A teen buys with a parent's card without asking; the parent disputes it | Terms say the buyer must be an adult or have a parent's permission, and the receipt names Daybreak clearly. Easy 7-day refunds so parents ask you instead of their bank |
 | Chargebacks | Disputes cost fees and can get an account reviewed | The MoR handles disputes, but keep the rate near zero: clear receipt name, no subscription, fast refunds. Card networks track dispute ratios [37] |
 | Seasonality | Sales cluster in the weeks before each date and drop after | Expected. Plan content around the calendar in section 4. *My assumption, not sourced:* fall dates are mostly seniors' last attempts and spring mostly juniors; check it against the test dates users enter. Use quiet weeks to write questions and SEO pages |
-| Server at home goes down | Webhooks fail during a sales spike; buyers don't get their pass | Checklist item 8. Also offer a manual "I paid but nothing unlocked" path through the Report sheet |
+| Server at home goes down | Webhooks fail during a sales spike; buyers don't get their pass | Checklist item 7. Also offer a manual "I paid but nothing unlocked" path through the Report sheet |
 | Payment provider changes | Your MoR changes terms or closes, as Lemon Squeezy did [31] | Keep the entitlement logic provider-neutral: store `orderId` and `provider` in `entitlements`, so switching is a new webhook, not a rewrite |
 | App stores | You may want an App Store listing later | Not needed: the PWA installs from the browser. If you list later, Apple takes 15% under its Small Business Program for developers under $1 million [36] |
 
@@ -354,7 +353,7 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 8. **Join r/SAT and two SAT Discord servers.** Read the rules. Answer 10 questions with no links.
 9. **Message 10 students and 5 tutors or counselors** you know with the template above. Ask for feedback, not money.
 10. **Start a metrics spreadsheet** with the seven rows from section 4 and fill it in every Sunday.
-11. **Plan the build.** Put checklist items 1 to 9 into two weeks of January so payments are live by 1 February.
+11. **Plan the build.** Put checklist items 1 to 8 into two weeks of January so payments are live by 1 February.
 
 ---
 
