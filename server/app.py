@@ -25,6 +25,7 @@ See server/README.md for what each one does.
 
 import argparse
 import base64
+import contextlib
 import datetime
 import getpass
 import gzip
@@ -308,6 +309,7 @@ class Store:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
         db.execute('PRAGMA busy_timeout=10000')
+        db.execute('PRAGMA secure_delete=ON')   # overwrite deleted data, or every later backup would copy it too
         return _Closing(db)
 
 
@@ -365,7 +367,7 @@ BACKUP_KEEP = {'daily': 14, 'login': 20}   # newest copies kept of each automati
 BACKUP_RESERVE = 5 * 1024 ** 3   # bytes an automatic backup must leave free on the disk
 BACKUP_DB_WAIT = 30              # seconds to wait for a locked database
 BACKUP_LOCK_WAIT = 600           # seconds to wait for another automatic backup
-LOGIN_BACKUP_PAUSE = 1           # seconds between login backups, so a waiting daily one gets its turn
+LOGIN_BACKUP_PAUSE = 300         # seconds from the end of a login backup to the next: each copies the whole database
 
 
 class BackupError(Exception):
@@ -467,16 +469,25 @@ def log_line(text):
 
 class LoginBackups:
     """One background thread that backs up after logins and logouts. Requests that arrive during a backup
-    share the next one, so each is covered by a backup that started after it."""
+    or the pause after it share the next one, so each is covered by a backup that started after it."""
     def __init__(self, db_path):
         self.db_path = db_path
+        # On disk while a backup is due, so that one cut off by a stop or a crash is made at the next start.
+        self.due = os.path.join(os.path.dirname(os.path.abspath(db_path)), 'backups', '.login-backup-due')
+        self.lock = threading.Lock()    # keeps `due` and `wanted` in step
         self.wanted = threading.Event()
         self.stopping = threading.Event()
+        if os.path.exists(self.due):
+            self.wanted.set()
         self.thread = threading.Thread(target=self._run, name='login-backups', daemon=True)
         self.thread.start()
 
     def request(self):
-        self.wanted.set()
+        with self.lock:
+            with contextlib.suppress(OSError):      # a login must never fail because of this
+                os.makedirs(os.path.dirname(self.due), 0o700, exist_ok=True)
+                open(self.due, 'a').close()
+            self.wanted.set()
 
     def stop(self):
         self.stopping.set()
@@ -491,9 +502,13 @@ class LoginBackups:
             self.wanted.clear()
             try:
                 auto_backup(self.db_path, 'login', self.stopping.is_set)
+                with self.lock:
+                    if not self.wanted.is_set() and os.path.exists(self.due):
+                        os.remove(self.due)
             except Exception as e:
                 reason = e if isinstance(e, BackupError) else type(e).__name__
-                sys.stderr.write(log_line('Login backup failed: %s\n' % reason))
+                with contextlib.suppress(Exception):    # on a full disk the log can't be written either
+                    sys.stderr.write(log_line('Login backup failed: %s\n' % reason))
             self.stopping.wait(LOGIN_BACKUP_PAUSE)
 
 

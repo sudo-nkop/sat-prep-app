@@ -195,7 +195,7 @@ installer sets up two kinds of automatic backup, both in `backups/` next to it a
 | Kind | When | Kept | File name |
 |---|---|---|---|
 | Daily (`com.daybreak.backup`) | 04:20, the Mac's local time, and each time you run `mac-install.sh server` | newest 14 | `daybreak-daily-<UTC date and time>Z.sqlite3` |
-| Login | after each login, signup and logout, in the background; those that arrive during a backup share the next one | newest 20 | `daybreak-login-<UTC date and time>Z.sqlite3` |
+| Login | after a login, signup or logout, in the background; those within 5 minutes of the last login backup share one at the end of that time | newest 20 | `daybreak-login-<UTC date and time>Z.sqlite3` |
 
 A file with one of these names is complete and has passed SQLite's integrity check. A failed run leaves the
 earlier backups alone and logs one line. Each kind deletes only its own oldest files, so your own copies stay.
@@ -209,8 +209,8 @@ several days. If the Mac is off, that day's backup is skipped until the next 04:
 - The backups are on the same disk as the database. They don't protect against losing the Mac or its disk:
   for that, copy one off the Mac now and then (`scp`).
 - A deleted account stays in older backups until both kinds have been pruned. For the daily ones that is up
-  to 14 days with daily runs. For the login ones it depends on how often people log in: 20 more login
-  backups, which can take minutes or months.
+  to 14 days with daily runs. For the login ones it takes 20 more login backups: at least an hour and
+  a half, or months if few people log in. New backups don't contain it: the server overwrites deleted data.
 - All 34 copies together use about 34 times the size of the database: a 300 MB database needs about 10 GB,
   and a backup of that size took half a second on a Linux test machine. An automatic backup is
   skipped, and logged, if it would leave less than 5 GB free on the disk.
@@ -239,26 +239,42 @@ sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-fi
 
 This puts everything back as it was at that moment: later signups and progress on the server are gone,
 passwords changed since then are the old ones, and accounts deleted since then are back (delete them again).
-First set the backup's file name, and go on only if this lists it:
+
+> **It can also remove newer progress from students' own devices.** At its next sync, the app takes anything
+> that was synced before and is now missing on the server as deleted, and deletes it on the device too. Use
+> the newest backup that is good.
+
+Set the backup's file name:
 
 ```bash
 backup="daybreak-daily-....sqlite3"
-cd "/Library/Application Support/Daybreak" && ls -l "backups/$backup"
 ```
 
-Then, in the same shell:
+Then, in the same shell, paste all of this. It is one command: if a step fails, the rest is skipped.
 
 ```bash
-launchctl bootout system/com.daybreak.server
-while launchctl print system/com.daybreak.server >/dev/null 2>&1; do sleep 1; done   # wait until it has stopped
-old="before-restore-$(date +%Y%m%d-%H%M%S)"
-sudo -u _daybreak mkdir -m 700 "$old"
-sudo -u _daybreak mv daybreak.sqlite3* "$old/"                             # the current database, kept just in case
-sudo -u _daybreak cp "backups/$backup" daybreak.sqlite3
-bash /usr/local/daybreak/deploy/mac-install.sh server                      # starts it, checks it, makes a backup
+now="$(date +%Y%m%d-%H%M%S)" &&
+cd "/Library/Application Support/Daybreak" &&
+test -f "backups/$backup" &&
+sudo -u _daybreak cp "backups/$backup" "backups/restored-$now.sqlite3" &&
+sudo -u _daybreak cp "backups/restored-$now.sqlite3" restore.tmp &&
+sudo -u _daybreak mkdir -m 700 "before-restore-$now" &&
+{ launchctl bootout system/com.daybreak.server || true; } &&
+while launchctl print system/com.daybreak.server >/dev/null 2>&1; do sleep 1; done &&
+sudo -u _daybreak mv daybreak.sqlite3* "before-restore-$now/" &&
+sudo -u _daybreak mv restore.tmp daybreak.sqlite3 &&
+bash /usr/local/daybreak/deploy/mac-install.sh server ||
+echo "STOPPED: the restore did not finish. See the message above."
 ```
 
-Once the app works, delete the `before-restore-...` folder: it holds personal data and nothing prunes it.
+It works on copies and stops the server only once they are complete. It ends with `Server is up` and
+`Backup worked`. After `STOPPED`, check whether `daybreak.sqlite3` is still there. If it is, fix the cause
+and paste the command again, or run `bash /usr/local/daybreak/deploy/mac-install.sh server` to go on with the
+data that is there. If it isn't, move the files in the newest `before-restore-...` folder back first: without
+them, the server would start empty.
+
+Once the app works, delete the `before-restore-...` folders and `backups/restored-...` files: they hold
+personal data and nothing prunes them.
 
 ## Uninstall
 

@@ -27,7 +27,7 @@ lines first; variables already set in the environment are kept.
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
-| `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after each login, signup and logout, and keeps the newest 20. The Mac installer turns it on. |
+| `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |
 
 ## API
 
