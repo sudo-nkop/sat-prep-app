@@ -1,8 +1,9 @@
 # SAT Prep App — Agent Notes
 
 ## Deployment
-GitHub Pages is retired: merging to `main` no longer publishes the app anywhere.
-The planned host is Cloudflare Workers, serving `www/` and `/api` together; see `workers/README.md`.
+The app runs at **constantinodev.com** on Cloudflare Workers (`workers/`), which serves `www/` and `/api` together.
+Cloudflare builds and deploys it on every push to `main`; feature branches do NOT update the live site.
+GitHub Pages is retired.
 
 ## Project Structure
 - `www/` — all front-end files (served as-is, no build step)
