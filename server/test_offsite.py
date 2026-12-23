@@ -392,9 +392,9 @@ os._exit(1)
         self.assertEqual(len(self.quiet(offsite.backup_finished, self.backup(), 'daily').splitlines()), 1)
 
     def test_refusals_are_not_retried_and_leak_nothing(self):
-        for status, code in ((403, 'SignatureDoesNotMatch'), (403, 'AccessDenied'), (404, 'NoSuchBucket')):
+        for n, (status, code) in enumerate(((403, 'SignatureDoesNotMatch'), (403, 'AccessDenied'), (404, 'NoSuchBucket'))):
             self.server.failures, self.server.seen[:] = [(status, code)], []
-            log = self.quiet(offsite.backup_finished, self.backup(when=time.time() - status - len(code)), 'daily')
+            log = self.quiet(offsite.backup_finished, self.backup(when=time.time() - 100 * n), 'daily')
             self.assertIn(code, log)
             self.assertEqual(len(log.splitlines()), 1)
             self.assertEqual(len(self.server.seen), 1)
@@ -447,7 +447,7 @@ os._exit(1)
             self.configure()
             with open(os.path.join(self.folder, name), 'w') as f:
                 f.write('SECRETGARBAGE')
-            log = self.quiet(offsite.backup_finished, self.backup(when=time.time() - len(name)), 'daily')
+            log = self.quiet(offsite.backup_finished, self.backup(when=time.time() - 100 * len(name)), 'daily')
             self.assertEqual(len(log.splitlines()), 1)
             self.assertNotIn('SECRETGARBAGE', log)
 
