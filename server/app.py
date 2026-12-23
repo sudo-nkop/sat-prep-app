@@ -627,6 +627,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     timeout = 30            # seconds to wait for a request and its headers, and for each write
     headers = None          # of the latest request
+    disable_nagle_algorithm = True      # headers and body are two writes: without this, 40 ms more on a reused connection
 
     extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map, **EXTRA_TYPES)
 
