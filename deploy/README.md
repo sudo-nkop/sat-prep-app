@@ -144,3 +144,6 @@ a question and list the reports.
 `tailscale funnel --bg 8765` gives the Mac a public `https://<mac-name>.<tailnet>.ts.net` address for $0
 (run `tailscale funnel status` first if the Mac already uses Funnel or Serve). Set `apiBase` in
 `www/config.js` to that address.
+
+Don't invite students this way without a code change first: `TRUST_PROXY=1` trusts the `CF-Connecting-IP`
+header, which Cloudflare sets but Funnel may pass through from the visitor, so the login limits could be dodged.
