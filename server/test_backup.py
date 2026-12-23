@@ -1,7 +1,9 @@
 """Tests for the automatic database backups. Run: python3 -m unittest discover -s server -v"""
 
 import contextlib
+import http.client
 import io
+import json
 import os
 import re
 import signal
@@ -23,6 +25,7 @@ from test_app import ServerCase  # noqa: E402
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.py')
 EMAIL = 'private.person@example.com'
 Usage = namedtuple('Usage', 'total used free')
+REAL_PAUSE = app.LOGIN_BACKUP_PAUSE
 PLENTY = Usage(1 << 50, 0, 1 << 50)
 
 
@@ -392,6 +395,63 @@ class TestLoginBackups(LoginBackupCase):
         self.assertEqual(db.execute('SELECT count(*) FROM sessions').fetchone()[0], 42)
         db.close()
 
+    def test_pause_between_login_backups(self):
+        self.assertEqual(REAL_PAUSE, 300)
+        with mock.patch.object(app, 'LOGIN_BACKUP_PAUSE', 1.5):
+            self.signup(EMAIL)                             # first after a quiet time: at once
+            self.assertTrue(wait_for(lambda: self.count() == 1, 1))
+            for _ in range(4):
+                token = self.login()[1]['token']
+                self.request('POST', '/api/logout', token=token)
+            self.login()
+            time.sleep(0.3)
+            self.assertEqual(self.count(), 1)
+            self.assertTrue(wait_for(lambda: self.count() == 2, 3))
+            time.sleep(2)
+            self.assertEqual(self.count(), 2)              # one for all of them
+            db = sqlite3.connect(os.path.join(self.folder, backups(self.folder, 'login')[-1]))
+            self.assertEqual(db.execute('SELECT count(*) FROM sessions').fetchone()[0], 2)
+            db.close()
+            t = time.monotonic()
+            self.login()                                   # quiet again since then: at once
+            self.assertTrue(wait_for(lambda: self.count() == 3, 1))
+            self.assertLess(time.monotonic() - t, 1)
+
+    def restart_backups(self):
+        """What the next start of the server does."""
+        again = app.LoginBackups(self.server.cfg.db_path)
+        self.addCleanup(again.stop)
+
+    def test_stop_during_the_pause_leaves_it_for_the_next_start(self):
+        with mock.patch.object(app, 'LOGIN_BACKUP_PAUSE', 60):
+            self.signup(EMAIL)
+            self.assertTrue(wait_for(lambda: self.count() == 1))
+            self.login()
+            t = time.monotonic()
+            self.server.shutdown()
+            self.server.server_close()
+            self.assertLess(time.monotonic() - t, 2)
+            self.assertEqual(self.count(), 1)
+            self.restart_backups()
+            self.assertTrue(wait_for(lambda: self.count() == 2))
+            db = sqlite3.connect(os.path.join(self.folder, backups(self.folder, 'login')[-1]))
+            self.assertEqual(db.execute('SELECT count(*) FROM sessions').fetchone()[0], 2)
+            db.close()
+            time.sleep(0.3)
+            self.restart_backups()                         # nothing due: a restart alone makes none
+            time.sleep(0.5)
+            self.assertEqual(self.count(), 2)
+
+    def test_failing_to_log_a_failure_does_not_stop_later_backups(self):
+        full = mock.Mock(side_effect=OSError(28, 'No space left on device'))
+        with mock.patch.object(app, 'copy_database', side_effect=app.BackupError('x')), \
+                mock.patch.object(app, 'log_line', full):
+            self.signup(EMAIL)
+            self.assertTrue(wait_for(lambda: full.called))
+            time.sleep(0.2)
+        self.assertEqual(self.login()[0], 200)
+        self.assertTrue(wait_for(lambda: self.count() == 1))
+
     def test_login_while_the_daily_backup_runs(self):
         self.signup(EMAIL)
         self.assertTrue(wait_for(lambda: self.count() == 1))
@@ -481,6 +541,8 @@ class TestLoginBackups(LoginBackupCase):
         self.assertLess(time.monotonic() - t, 5)
         self.assertFalse(self.server.login_backups.thread.is_alive())
         self.assertEqual((self.count(), partials(self.folder)), (1, []))
+        self.restart_backups()                             # the one that was cut off is made at the next start
+        self.assertTrue(wait_for(lambda: self.count() == 2))
         self.assertEqual(check(self.server.cfg.db_path), ('ok', 1))
 
 
@@ -504,7 +566,63 @@ class TestLoginBackupsOff(ServerCase):
             self.assertIs(app.Config().login_backups, False)
 
 
+class TestDeletedAccounts(ServerCase):
+    def test_nothing_of_them_is_left_in_the_files_or_a_new_backup(self):
+        token = self.signup('deleted.person@example.com')
+        for i in range(4):
+            self.signup('other%d@example.com' % i)
+
+        def put(size):
+            data = {'keys': {'sat-app:x': 'ERASEME-%d-' % size * size}}
+            self.assertEqual(self.request('PUT', '/api/progress', {'data': data}, token=token)[0], 200)
+        for size in (20, 9000, 300, 30000, 5):             # on one page, on many, and replaced by shorter ones
+            put(size)
+        self.request('POST', '/api/report', {'reason': 'typo', 'message': 'ERASEME-report'}, token=token)
+        status, body, _ = self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=token)
+        self.assertEqual(status, 200, body)
+        path = self.server.cfg.db_path
+        db = sqlite3.connect(path)
+        db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        with mock.patch('shutil.disk_usage', return_value=PLENTY):
+            copy = app.auto_backup(path, 'daily')
+        for name in (path, path + '-wal', path + '-shm', copy):
+            if os.path.exists(name):
+                with open(name, 'rb') as fh:
+                    raw = fh.read()
+                self.assertFalse(b'ERASEME' in raw, name)
+                self.assertFalse(b'deleted.person' in raw, name)
+        self.assertEqual(db.execute('SELECT count(*) FROM users').fetchone()[0], 4)
+        db.close()
+
+
 class TestSigterm(unittest.TestCase):
+    def test_login_backup_still_due_when_killed_is_made_at_the_next_start(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'index.html'), 'w').close()
+            folder = os.path.join(d, 'backups')
+            env = dict(os.environ, LOGIN_BACKUPS='1', PYTHONUNBUFFERED='1')
+
+            def start():
+                p = subprocess.Popen([sys.executable, APP, '--port', '0', '--db', os.path.join(d, 'db.sqlite3'), '--static', d],
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
+                self.addCleanup(p.stdout.close)
+                self.addCleanup(p.wait)
+                self.addCleanup(p.kill)
+                return p, int(re.search(r':(\d+)/', p.stdout.readline()).group(1))
+            p, port = start()
+            for path, seen in (('/api/signup', 1), ('/api/login', 1)):       # the second falls in the pause
+                c = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+                c.request('POST', path, json.dumps({'email': EMAIL, 'password': 'correct horse'}))
+                self.assertLess(c.getresponse().status, 300)
+                c.close()
+                self.assertTrue(wait_for(lambda: len(backups(folder, 'login')) == seen))
+                time.sleep(0.3)
+            self.assertEqual(len(backups(folder, 'login')), 1)
+            p.kill()
+            p.wait()
+            start()
+            self.assertTrue(wait_for(lambda: len(backups(folder, 'login')) == 2))
+
     def test_sigterm_stops_the_server_cleanly(self):
         with tempfile.TemporaryDirectory() as d:
             open(os.path.join(d, 'index.html'), 'w').close()
