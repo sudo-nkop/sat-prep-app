@@ -1,6 +1,8 @@
 # Deploying Daybreak
 
-User data (accounts, progress, error reports) lives on the owner's Mac, not in Cloudflare:
+**The Mac is the later home, not the current one.** For now accounts, progress and error reports are
+on Cloudflare (the `daybreak-api` Worker and its D1 database, `workers/README.md`). This is how it
+looks after [the switch](#switch-from-cloudflare-to-the-mac):
 
 ```
 students ──► https://sat.constantinodev.com       Cloudflare Worker "daybreak": static app only, no database
@@ -41,8 +43,12 @@ git clone https://github.com/sudo-nkop/sat-prep-app /usr/local/daybreak
 cd /usr/local/daybreak
 bash deploy/mac-install.sh server
 bash deploy/mac-install.sh tunnel
-curl https://sat-api.constantinodev.com/api/health      # {"ok": true, ...}
+curl http://127.0.0.1:8765/api/health                   # {"ok": true, ...}: the server itself
+grep "Registered tunnel connection" /Library/Logs/Daybreak/cloudflared.err.log | tail -n 1
 ```
+
+Until the switch, `https://sat-api.constantinodev.com` is answered by Cloudflare, not by this Mac
+(its health answer has `"backend": "workers"`), so it says nothing about the Mac.
 
 `tunnel` asks for the token and hides what you paste. Copy it from the Cloudflare dashboard >
 **Networking > Tunnels > daybreak > Overview > Tunnel token**. Paste only the token.
@@ -73,6 +79,88 @@ only ever loads, stops or replaces the three `com.daybreak.*` services.
 
 Keep the Mac from sleeping. With FileVault on, nothing starts after a reboot until the disk is unlocked.
 
+## Switch from Cloudflare to the Mac
+
+While the route `sat-api.constantinodev.com/api/*` exists, Cloudflare's `daybreak-api` Worker answers
+that address. Deleting the route sends it through the tunnel to the Mac. `www/config.js` doesn't change.
+
+**Block all writes before exporting, and keep them blocked until the route is gone.** A sync that
+reaches D1 after the export is not only missing on the Mac: the app has recorded it as synced, so at the
+next sync with the Mac it reads it as deleted and **removes it from the student's device too**.
+
+What students get during the switch:
+
+| What they do | What happens |
+|---|---|
+| Practise | Works. Progress stays on the device and syncs after they log in again |
+| Sync, sign up, log in, delete an account | Fails with "can't reach the server" or similar. Nothing is stored or lost; they try again later |
+| Send a report | Waits on the device and sends itself later (the newest 50) |
+| After the switch | They are logged out once (sessions aren't moved) and log in with the same password |
+
+1. **Mac ready.** [Install](#install-over-ssh-on-the-mac) `server` and `tunnel`, and run both checks there.
+2. **Block writes.** Cloudflare dashboard > `constantinodev.com` > **Security rules** > create a custom
+   rule with expression `(http.host eq "sat-api.constantinodev.com")` and action **Block**. It applies to
+   everyone, you included. Wait a minute, then this must print `403`:
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://sat-api.constantinodev.com/api/health
+   ```
+   If it doesn't, stop here.
+3. **Export from D1**, on a computer with a browser and Node 22.19 or later, in your own clone of the
+   repository (not `/usr/local/daybreak`, and not as root):
+   ```bash
+   cd workers && npm ci && npx wrangler login
+   node scripts/export-to-mac.mjs --remote ~/daybreak-export.json
+   scp ~/daybreak-export.json root@<mac-name>:/var/root/     # it holds password hashes
+   rm ~/daybreak-export.json
+   ```
+   Note the three counts it prints.
+4. **Import on the Mac**, in a root shell:
+   ```bash
+   D="/Library/Application Support/Daybreak"
+   app() { sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "$D/env" "$@"; }
+   app backup "$D/backups/before-switch.sqlite3"
+   sudo -u _daybreak tee "$D/backups/export.json" < /var/root/daybreak-export.json >/dev/null
+   app import "$D/backups/export.json"
+   ```
+   The counts must match the export's, with `0 already existed`. An account that already existed on the
+   Mac (a test sign-up, say) keeps the Mac's password and progress and **drops D1's**. If the Mac holds
+   only test data, run the import again with `--replace`, which wipes the Mac's database first. If not,
+   stop and sort out those accounts before going on. When the counts are right:
+   ```bash
+   rm "$D/backups/export.json" /var/root/daybreak-export.json
+   ```
+5. **Delete the route.** Workers & Pages > `daybreak-api` > Settings > Domains & Routes. Delete the route
+   only. Leave the DNS record for `sat-api`: it points at the tunnel.
+6. **Check** with only your own address let through: edit the rule to
+   `(http.host eq "sat-api.constantinodev.com" and ip.src ne <your public IP>)`
+   (`curl https://cloudflare.com/cdn-cgi/trace` shows it on the `ip=` line; be on a network no student shares).
+   Then, from that address:
+   ```bash
+   curl https://sat-api.constantinodev.com/api/health     # "ok": true and no "backend"
+   ```
+   Log in on the site with a student-type test account made before the switch, and sync.
+7. **Open.** Delete the block rule.
+
+The Mac has its own `ADMIN_TOKEN`. The `daybreak-api` Worker and D1 stay as they were, with no public
+address. Once you're sure you won't go back, delete both: D1 still holds students' data.
+
+### Go back to Cloudflare
+
+* **Before step 7** (nothing but your own tests reached the Mac): add the route again (Workers & Pages >
+  `daybreak-api` > Settings > Domains & Routes > Add > Route, zone `constantinodev.com`, route
+  `sat-api.constantinodev.com/api/*`), then delete the block rule.
+* **After step 7** the Mac has newer data than D1, so move it back first, the same way round: block
+  writes (step 2); on the Mac `app export "$D/backups/export.json"` and copy that file to your computer;
+  there, in `workers/`:
+  ```bash
+  node scripts/import-from-mac.mjs export.json --replace --out import.sql
+  npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file import.sql
+  rm export.json import.sql     # they hold password hashes; delete the Mac's copy too
+  ```
+  Read every `warning:` line before running the second command. Then add the route, check that health
+  says `"backend": "workers"`, and delete the block rule. **Don't leave out `--replace`**: without it D1
+  keeps its old copy of each account, and students' devices then delete the newer progress.
+
 ## Day-to-day
 
 | Task | Command (root, on the Mac) |
@@ -96,7 +184,8 @@ sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-fi
 ```
 
 In the same command, replace `reports` with `resolve <id>` or `reset-password <email>`. Over HTTPS from
-anywhere: `curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports`.
+anywhere: `curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports`
+(after the switch; before it, that address is Cloudflare's).
 
 ## Backups
 
