@@ -298,3 +298,11 @@
 - A second agent solved every replacement without seeing the answer: no wrong keys.
 - Replaced questions that were already live have new ids, so a student's old answers never point at a different question. Small wording and number fixes keep their id.
 - "No match found" is not proof. Easy math questions were read but not searched, and reading and writing was only sampled.
+
+- words-in-context-09.json: 22 in, 18 passed, 4 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- inferences-09.json: 22 in, 16 passed, 6 fixed, 0 rejected; reasons: rewritten as near-duplicates ×2; relabeled 5 (3->2 ×5)
+- agreement-09.json: 22 in, 19 passed, 3 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- rhetorical-synthesis-09.json: 22 in, 17 passed, 5 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- nonlinear-equations-09.json: 22 in, 8 passed, 13 fixed, 1 rejected; reasons: rewritten as published or stock exercises or near-duplicates ×12, rationale corrected ×1, matched a published problem ×1 (text not kept); relabeled 1 (3->2 ×1)
+- b-ratios-rates-units-0243 removed: same structure as that published problem
+- equivalent-expressions-09.json: 22 in, 11 passed, 11 fixed, 0 rejected; reasons: rewritten as published or stock exercises, near-duplicates or outside the SAT ×11; relabeled 4 (3->2 ×4)
