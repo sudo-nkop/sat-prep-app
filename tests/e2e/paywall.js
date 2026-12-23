@@ -120,7 +120,7 @@ async function shot(page, name) {
       check((await page.locator('.pw-unlock, .pw-locked-row').count()) === 0, 'every skill is open on the Weak Spots screen');
       await page.evaluate(() => go('screen-about'));
       const about = await L.text(page, '#screen-about');
-      check(/Free during early access/.test(about) && /Right now everything is free/.test(about), 'What you get keeps the early-access wording', about.slice(0, 300));
+      check(/Daybreak is free/.test(about) && !/Test-Date Pass|early access|to be announced/i.test(about), 'What you get says free, with no pass or planned plans', about.slice(0, 300));
       check(/not affiliated with/.test(about), 'College Board line kept');
       check(!/Get the Test-Date Pass/.test(about), 'no buy button while off');
       check(L.filterErrors(errors).length === 0, 'no console errors', L.filterErrors(errors));
@@ -518,8 +518,8 @@ async function shot(page, name) {
         await page.goto(L.BASE + '/landing.html#plans');
         await page.waitForTimeout(300);
         await shot(page, `landing-plans-${on ? 'on' : 'off'}`);
-        const txt = await L.text(page, '#plans');
-        check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /Price to be announced/.test(txt) && /Right now everything is free/.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
+        const txt = await L.text(page, on ? '#plans' : 'body');
+        check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /Daybreak is free/.test(txt) && !/Test-Date Pass|early access|to be announced/i.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
         await ctx.close();
       }
     }

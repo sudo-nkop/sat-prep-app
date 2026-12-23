@@ -1,5 +1,5 @@
 // landing.html: fills in the price and the free limits from config.js, and swaps the
-// early-access wording for the paid-plan wording once APP_CONFIG.paywall is true.
+// "Daybreak is free" wording for the paid-plan wording once APP_CONFIG.paywall is true.
 // The HTML as written is the paywall-off version, so the page reads right without this script.
 'use strict';
 (function () {

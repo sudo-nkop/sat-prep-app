@@ -616,14 +616,13 @@
       </div>`;
 
     if (auth && auth.token) {
-      const ent = auth.entitlements || {};
       el.innerHTML = `
         <h2>Account</h2>
         ${noticeHtml}
         <div class="db-card db-sync-card">
           <p class="db-label">Signed in as</p>
           <p class="db-email" translate="no">${esc(auth.email)}</p>
-          ${paywallOn() ? '' : `<p class="muted small">${ent.pass ? 'Test-Date Pass' : 'Free plan'}${ent.earlyAccess ? ', early access: every feature is unlocked.' : ''}</p>`}
+          ${paywallOn() ? '' : `<p class="muted small">${esc(APP_NAME)} is free. Every feature is included.</p>`}
         </div>
         ${paywallOn() ? `<div class="db-card">${Paywall.statusHtml('account')}</div>` : ''}
         <div class="db-card db-sync-card">
@@ -661,7 +660,7 @@
         ${noticeHtml}
         <p class="muted">${signup
           ? 'Save your progress to an account so a new phone or a cleared browser doesn\'t lose it. ' +
-            (paywallOn() ? 'An account is free, and a Test-Date Pass you buy is saved to it.' : 'It\'s free during early access, and you won\'t be asked for a card.')
+            (paywallOn() ? 'An account is free, and a Test-Date Pass you buy is saved to it.' : 'It\'s free, and you won\'t be asked for a card.')
           : 'Log in to bring back your saved progress. Anything you did here while logged out is kept and combined with it.'}</p>
         <div class="db-tabs" role="group" aria-label="Account options">
           <button type="button" class="db-tab ${signup ? 'active' : ''}" aria-pressed="${signup}" data-acct="mode-signup">Create account</button>
@@ -832,7 +831,7 @@
     const on = paywallOn();
     const p = priceText();
     const cost = !on
-      ? 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'
+      ? 'Nothing. ' + APP_NAME + ' is free, and it never asks for card details.'
       : 'The free plan costs nothing. The Test-Date Pass is ' + (p.now ? p.now + (p.line && p.line !== 'Per test date' ? ' (' + p.line.toLowerCase() + ')' : ' per test date') : 'priced soon') +
         ': one payment that ends after your test day, with nothing to cancel. ' +
         (CFG.checkoutUrl ? 'You pay on the payment provider\'s page; ' + APP_NAME + ' never sees your card.' : 'Payments aren\'t open yet.');
@@ -840,13 +839,12 @@
       ['Are these real SAT questions?', 'No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. ' + APP_NAME + ' isn\'t made by College Board and isn\'t connected to it.'],
       ['How accurate is the estimated score?', 'It\'s a rough range. It\'s based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.'],
       ['What does it cost?', cost],
-      ['Can I try everything first?', on
-        ? `Yes: for your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later. After that the free plan keeps working (${LIM.questionsPerDay} questions a day, your plan and your ${LIM.skills} weakest skills), and the pass removes the limits.`
-        : `Yes. Right now everything is unlocked. When payments start, your first ${TRIAL_HOURS} of practice can still go past the free limits, and you pay later only if you want to keep going.`],
-      ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. It doesn\'t renew. If you sit the test again later, you\'d buy a pass for the new date.'],
+      on && ['Can I try everything first?',
+        `Yes: for your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later. After that the free plan keeps working (${LIM.questionsPerDay} questions a day, your plan and your ${LIM.skills} weakest skills), and the pass removes the limits.`],
+      on && ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. It doesn\'t renew. If you sit the test again later, you\'d buy a pass for the new date.'],
       on && ['I got a new phone. Is my pass gone?', 'No. The pass is saved to your account. Log in on the new device and it comes back, along with your progress.'],
-      ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it. To buy a pass you need an account, so it can follow you.'],
-      ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress, your plan (free or pass) and any error reports you send. You can delete your account and that data from the Account page.'],
+      ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.' + (on ? ' To buy a pass you need an account, so it can follow you.' : '')],
+      ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress' + (on ? ', your plan (free or pass)' : '') + ' and any error reports you send. You can delete your account and that data from the Account page.'],
       ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
     ].filter(Boolean);
   }
@@ -875,21 +873,21 @@
           <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
           <div class="db-cta-row">
             <button class="btn primary" data-about="account">${signedIn() ? 'Open your account' : 'Create free account'}</button>
-            <span class="muted">${on ? 'Free to start. No card needed.' : 'Free during early access. You won\'t be asked for a card.'}</span>
+            <span class="muted">${on ? 'Free to start. No card needed.' : 'Free, and you won\'t be asked for a card.'}</span>
           </div>
         </header>
 
         <section class="db-section" aria-labelledby="db-included">
-          <h3 id="db-included">What's included</h3>
+          <h3 id="db-included">${on ? 'What\'s included' : esc(APP_NAME) + ' is free'}</h3>
+          ${on ? '' : '<p class="muted">All of this is in the app today.</p>'}
           <ul class="db-features">
             ${INCLUDED.map(([ic, t, d]) => `<li class="db-feature"><span class="db-feature-icon">${icon(ic)}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}
           </ul>
         </section>
 
-        <section class="db-section" aria-labelledby="db-plans">
+        ${!on ? '' : `<section class="db-section" aria-labelledby="db-plans">
           <h3 id="db-plans">Free and Test-Date Pass</h3>
-          <p class="muted">${on ? 'Start free. Add the pass for the run-up to your test day: one payment, and it ends after your test, so there\'s nothing to cancel.'
-            : 'Right now everything is free. When payments start, this is the planned split.'}</p>
+          <p class="muted">Start free. Add the pass for the run-up to your test day: one payment, and it ends after your test, so there's nothing to cancel.</p>
           <div class="db-plan-cards">
             <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">$0</p><p>${LIM.questionsPerDay} questions a day with explanations, your countdown plan, ${LIM.fullTests === 1 ? 'one full practice test' : LIM.fullTests + ' full practice tests'} and drills for your ${LIM.skills} weakest skills.</p></div>
             <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p>${p.now && p.line ? `<p class="db-plan-note">${esc(p.line)}</p>` : ''}<p>Everything, unlimited, until the end of your test day. One payment, no renewal.</p></div>
@@ -902,9 +900,9 @@
               <tbody>${PLAN_ROWS.map(([f, a, b]) => `<tr><th scope="row">${esc(f)}</th>${cell(a)}${cell(b).replace('<td', '<td class="db-plan-pass"').replace('class="db-plan-pass" class="db-no"', 'class="db-plan-pass db-no"')}</tr>`).join('')}</tbody>
             </table>
           </div>
-          ${on && window.Paywall && !Paywall.hasPass() ? '<div class="db-cta-row db-plan-buy"><button class="btn primary" data-pw-open="info">Get the Test-Date Pass</button></div>' : ''}
-          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew.${on ? ` For your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later.` : ''}</p>
-        </section>
+          ${window.Paywall && !Paywall.hasPass() ? '<div class="db-cta-row db-plan-buy"><button class="btn primary" data-pw-open="info">Get the Test-Date Pass</button></div>' : ''}
+          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew. For your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later.</p>
+        </section>`}
 
         <section class="db-section" aria-labelledby="db-faq">
           <h3 id="db-faq">Questions</h3>
