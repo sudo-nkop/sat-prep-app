@@ -423,26 +423,26 @@
    }
   },
   {
-   "id": "b-one-variable-data-0141",
+   "id": "b-one-variable-data-0500",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
-   "difficulty": 2,
    "source": "original",
-   "prompt": "An engineering student's mean score on her first several lab reports was 82. If she scores 100 on her next lab report, her mean for all the reports will be 85. If she instead scores 70 on her next lab report, what will her mean score for all the reports be?",
+   "difficulty": 2,
+   "prompt": "A baker weighed 20 loaves of bread. The table shows how the mass of each loaf compared with the target mass of 500 grams. A negative difference means that the loaf had less mass than the target.\n\n| Difference from target (grams) | Number of loaves |\n| $-8$ | 2 |\n| $-3$ | 4 |\n| 0 | 5 |\n| 4 | 6 |\n| 8 | 3 |\n\nWhat was the mean mass, in grams, of the 20 loaves?",
    "choices": {
-    "A": "76",
-    "B": "77.5",
-    "C": "79",
-    "D": "80"
+    "A": "500",
+    "B": "500.2",
+    "C": "501",
+    "D": "503.8"
    },
-   "answer": "D",
-   "explanation": "Let $n$ be the number of reports so far. Scoring 100 gives $\\frac{82n + 100}{n + 1} = 85$, so $82n + 100 = 85n + 85$ and $n = 5$. Her first 5 reports total $82 \\times 5 = 410$. With a score of 70, the 6 reports total $480$, so the mean is $\\frac{480}{6} = 80$.",
+   "answer": "C",
+   "explanation": "The mean mass equals 500 grams plus the mean of the differences. The differences add up to $2(-8) + 4(-3) + 5(0) + 6(4) + 3(8) = -16 - 12 + 0 + 24 + 24 = 20$ grams. The mean difference is $\\frac{20}{20} = 1$ gram, so the mean mass is $500 + 1 = 501$ grams.",
    "rationales": {
-    "A": "This averages 82 and 70 as if each counted equally, ignoring that 82 represents several reports and 70 is just one.",
-    "B": "This averages the score of 70 with the hypothetical mean of 85, mixing the two scenarios without accounting for the number of reports.",
-    "C": "This finds the 30-point difference but divides it by 5 instead of by 6, the total number of reports once the next one is included."
+    "A": "This gives the median: the 10th and 11th differences in order are both 0. The mean also depends on how far the loaves were from the target.",
+    "B": "This averages the five differences in the table, $\\frac{-8 - 3 + 0 + 4 + 8}{5} = 0.2$, without using the number of loaves for each difference.",
+    "D": "This treats the negative differences as positive, which gives a total of 76 grams and a mean difference of 3.8 grams."
    }
   },
   {

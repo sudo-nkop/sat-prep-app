@@ -1,7 +1,7 @@
 {
  "questions": [
   {
-   "id": "b-nonlinear-equations-0151",
+   "id": "b-nonlinear-equations-0513",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -9,31 +9,31 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "What is the solution to the equation $\\sqrt{x + 5} - \\sqrt{x} = 1$?",
-   "answer": "4",
-   "explanation": "Isolate one radical: $\\sqrt{x + 5} = 1 + \\sqrt{x}$. Square both sides: $x + 5 = 1 + 2\\sqrt{x} + x$. The $x$ terms cancel, leaving $4 = 2\\sqrt{x}$, so $\\sqrt{x} = 2$ and $x = 4$. Because squaring can introduce false solutions, check in the original equation: $\\sqrt{9} - \\sqrt{4} = 3 - 2 = 1$. The solution is 4."
+   "prompt": "In the $xy$-plane, the point $(a, b)$ lies on the graph of $y = \\sqrt{x}$, and the distance between $(a, b)$ and the point $(6, 0)$ is $3\\sqrt{2}$. If $a > 6$, what is the value of $a$?",
+   "answer": "9",
+   "explanation": "Since $(a, b)$ is on the graph, $b = \\sqrt{a}$. The square of the distance to $(6, 0)$ is $(a - 6)^2 + b^2 = (a - 6)^2 + a$, and it equals $(3\\sqrt{2})^2 = 18$. So $a^2 - 12a + 36 + a = 18$, which simplifies to $a^2 - 11a + 18 = 0$, or $(a - 2)(a - 9) = 0$. The solutions are $2$ and $9$, and only $9$ is greater than $6$. Check: the distance from $(9, 3)$ to $(6, 0)$ is $\\sqrt{9 + 9} = 3\\sqrt{2}$."
   },
   {
-   "id": "b-nonlinear-equations-0152",
+   "id": "b-nonlinear-equations-0514",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "Which of the following gives all the solutions to $\\sqrt{3x + 1} - \\sqrt{x - 1} = 2$?",
+   "prompt": "Which of the following gives all the real solutions to $(x + 8)\\sqrt{x + 5} = 3(x + 8)$?",
    "choices": {
-    "A": "$1$ and $5$",
-    "B": "$5$ only",
-    "C": "$1$ only",
-    "D": "There are no solutions."
+    "A": "$-8$ and $4$",
+    "B": "$-8$ and $-2$",
+    "C": "$4$ only",
+    "D": "$-2$ only"
    },
-   "answer": "A",
-   "explanation": "Isolate a radical: $\\sqrt{3x + 1} = 2 + \\sqrt{x - 1}$. Squaring gives $3x + 1 = 4 + 4\\sqrt{x - 1} + (x - 1)$, so $2x - 2 = 4\\sqrt{x - 1}$, or $x - 1 = 2\\sqrt{x - 1}$. Let $u = \\sqrt{x - 1}$, so $u^2 = 2u$ and $u(u - 2) = 0$, giving $u = 0$ or $u = 2$. Then $x = 1$ or $x = 5$. Check: $x = 1$ gives $\\sqrt{4} - 0 = 2$, and $x = 5$ gives $4 - 2 = 2$. Both are solutions.",
+   "answer": "C",
+   "explanation": "Move everything to one side and factor: $(x + 8)(\\sqrt{x + 5} - 3) = 0$. The first factor is 0 when $x = -8$, but then $\\sqrt{x + 5} = \\sqrt{-3}$ is not a real number, so $-8$ is not a solution. The second factor is 0 when $\\sqrt{x + 5} = 3$, so $x + 5 = 9$ and $x = 4$. Check: at $x = 4$, the left side is $12 \\cdot 3 = 36$ and the right side is $3 \\cdot 12 = 36$. The only real solution is $4$.",
    "rationales": {
-    "B": "This divides both sides of $x - 1 = 2\\sqrt{x - 1}$ by $\\sqrt{x - 1}$, which loses the case $\\sqrt{x - 1} = 0$, that is, $x = 1$.",
-    "C": "This drops $x = 5$, but checking it gives $\\sqrt{16} - \\sqrt{4} = 4 - 2 = 2$, so it is a valid solution.",
-    "D": "This assumes both candidates from squaring are extraneous, but each one satisfies the original equation when checked."
+    "A": "This keeps $-8$ because it makes $x + 8$ equal 0, but $\\sqrt{-8 + 5}$ is not a real number, so $-8$ cannot be a solution.",
+    "B": "This keeps $-8$, where the square root is not real, and solves $x + 5 = 3$ without squaring the $3$.",
+    "D": "This solves $x + 5 = 3$ instead of $x + 5 = 9$; at $x = -2$, the left side is $6\\sqrt{3}$ and the right side is $18$."
    }
   },
   {
@@ -83,30 +83,30 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0155",
+   "id": "b-nonlinear-equations-0515",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "What is the sum of all the solutions to $x^3 - 3x^2 - 4x + 12 = 0$?",
+   "prompt": "In the equation $x^3 + kx^2 - 18x = 0$, $k$ is a constant. If $3$ is a solution to the equation, what is the least solution?",
    "choices": {
-    "A": "$-3$",
-    "B": "$7$",
-    "C": "$12$",
-    "D": "$3$"
+    "A": "$-18$",
+    "B": "$-3$",
+    "C": "$0$",
+    "D": "$-6$"
    },
    "answer": "D",
-   "explanation": "Factor by grouping: $x^3 - 3x^2 - 4x + 12 = x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4) = (x - 3)(x - 2)(x + 2)$. The solutions are $3$, $2$, and $-2$, so their sum is $3 + 2 + (-2) = 3$. Check $x = -2$: $-8 - 12 + 8 + 12 = 0$.",
+   "explanation": "Substitute $x = 3$: $27 + 9k - 54 = 0$, so $9k = 27$ and $k = 3$. The equation is $x^3 + 3x^2 - 18x = 0$. Factor out $x$ and then factor the quadratic: $x(x^2 + 3x - 18) = x(x - 3)(x + 6) = 0$. The solutions are $0$, $3$, and $-6$, so the least solution is $-6$. Check: $-216 + 108 + 108 = 0$.",
    "rationales": {
-    "A": "This has the wrong sign; the solutions are 3, 2, and $-2$, and their sum is positive.",
-    "B": "This uses 2 twice in place of 2 and $-2$, forgetting that $x^2 = 4$ has a negative solution as well.",
-    "C": "This reads the constant term as the sum; for a cubic, the constant term is related to the product of the solutions."
+    "A": "This is the product of the two nonzero solutions, $3 \\cdot (-6)$, not one of the solutions.",
+    "B": "This is the opposite of $3$, but $-3$ is not a solution; at $x = -3$, the left side is $-27 + 27 + 54 = 54$.",
+    "C": "This is a solution, but it is not the least one, because the factor $x + 6$ gives the negative solution $-6$."
    }
   },
   {
-   "id": "b-nonlinear-equations-0156",
+   "id": "b-nonlinear-equations-0516",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -114,34 +114,31 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "What is the product of all the solutions to $2x^3 + x^2 - 18x - 9 = 0$?",
-   "answer": "9/2",
-   "explanation": "Factor by grouping: $2x^3 + x^2 - 18x - 9 = x^2(2x + 1) - 9(2x + 1) = (2x + 1)(x^2 - 9) = (2x + 1)(x - 3)(x + 3)$. The solutions are $-\\frac{1}{2}$, $3$, and $-3$. Their product is $\\left(-\\frac{1}{2}\\right)(3)(-3) = \\frac{9}{2}$. Check $x = -\\frac{1}{2}$: $2\\left(-\\frac{1}{8}\\right) + \\frac{1}{4} + 9 - 9 = 0$.",
-   "accept": [
-    "4.5"
-   ]
+   "prompt": "In the equation $x^3 - kx^2 = 16x - 16k$, $k$ is a constant greater than 4. If the greatest solution to the equation is 15 more than the least solution, what is the value of $k$?",
+   "answer": "11",
+   "explanation": "Factor each side: $x^2(x - k) = 16(x - k)$, so $(x - k)(x^2 - 16) = 0$. The solutions are $k$, $4$, and $-4$. Because $k > 4$, the greatest solution is $k$ and the least is $-4$. Their difference is $k - (-4) = k + 4 = 15$, so $k = 11$. Check: with $k = 11$ the solutions are $-4$, $4$, and $11$, and $11$ is 15 more than $-4$."
   },
   {
-   "id": "b-nonlinear-equations-0157",
+   "id": "b-nonlinear-equations-0517",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "What is the sum of the negative solutions to $x^3 + 5x^2 = 9x + 45$?",
+   "prompt": "A storage crate is a rectangular box. Its length is 5 feet greater than its width, and its height is 3 feet less than its width. The volume of the crate, in cubic feet, is 20 times its width, in feet. What is the volume, in cubic feet, of the crate?",
    "choices": {
-    "A": "$-2$",
-    "B": "$-5$",
-    "C": "$-8$",
-    "D": "$-3$"
+    "A": "$100$",
+    "B": "$10$",
+    "C": "$50$",
+    "D": "$140$"
    },
-   "answer": "C",
-   "explanation": "Move all terms to one side: $x^3 + 5x^2 - 9x - 45 = 0$. Group: $x^2(x + 5) - 9(x + 5) = (x + 5)(x^2 - 9) = (x + 5)(x - 3)(x + 3) = 0$. The solutions are $-5$, $3$, and $-3$. The negative solutions are $-5$ and $-3$, and their sum is $-8$. Check $x = -3$: the left side is $-27 + 45 = 18$ and the right side is $-27 + 45 = 18$.",
+   "answer": "A",
+   "explanation": "Let $w$ be the width in feet. The volume is $w(w + 5)(w - 3)$, so $w(w + 5)(w - 3) = 20w$. Since $w$ is not 0, divide by $w$: $(w + 5)(w - 3) = 20$, or $w^2 + 2w - 35 = 0$. This factors as $(w - 5)(w + 7) = 0$, and the width must be positive, so $w = 5$. The crate is 10 feet long, 5 feet wide, and 2 feet tall, and its volume is $10 \\cdot 5 \\cdot 2 = 100$ cubic feet, which is 20 times 5.",
    "rationales": {
-    "A": "This adds $-5$ and the positive solution 3 instead of the two negative solutions, $-5$ and $-3$.",
-    "B": "This keeps only $x = -5$ and misses $x = -3$, forgetting that $x^2 = 9$ has two solutions.",
-    "D": "This keeps only the negative solution of $x^2 - 9 = 0$ and overlooks the factor $x + 5$, which gives $-5$."
+    "B": "This is the length of the crate in feet, $5 + 5$, not its volume.",
+    "C": "This is the area of the base, $10 \\cdot 5$ square feet; it must still be multiplied by the height, 2 feet.",
+    "D": "This uses a width of 7, which comes from a sign error in solving $(w - 5)(w + 7) = 0$, and then multiplies $20 \\cdot 7$."
    }
   },
   {
@@ -191,7 +188,7 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0160",
+   "id": "b-nonlinear-equations-0518",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -199,31 +196,31 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "Working alone, one hose takes 5 hours longer to fill a tank than a second hose does. Working together, the two hoses fill the tank in 6 hours. How many hours does the slower hose take to fill the tank alone?",
-   "answer": "15",
-   "explanation": "Let $t$ be the number of hours the faster hose takes, so the slower hose takes $t + 5$ hours. Their combined rate is $\\frac{1}{t} + \\frac{1}{t + 5} = \\frac{1}{6}$ tank per hour. Multiply by $6t(t + 5)$: $6(t + 5) + 6t = t(t + 5)$, so $t^2 - 7t - 30 = 0$ and $(t - 10)(t + 3) = 0$. Time is positive, so $t = 10$, and the slower hose takes $10 + 5 = 15$ hours. Check: $\\frac{1}{10} + \\frac{1}{15} = \\frac{3 + 2}{30} = \\frac{1}{6}$."
+   "prompt": "In the $xy$-plane, the graphs of $y = 2x - 10$ and $y = \\frac{60}{x + 2}$ intersect at two points. These two points are opposite vertices of a rectangle whose sides are parallel to the $x$- and $y$-axes. What is the area of the rectangle?",
+   "answer": "338",
+   "explanation": "Set the expressions for $y$ equal: $2x - 10 = \\frac{60}{x + 2}$. Multiplying by $x + 2$ gives $2x^2 - 6x - 20 = 60$, so $x^2 - 3x - 40 = 0$ and $(x - 8)(x + 5) = 0$. At $x = 8$, $y = 6$, and at $x = -5$, $y = -20$. The rectangle has opposite vertices $(8, 6)$ and $(-5, -20)$, so its width is $8 - (-5) = 13$ and its height is $6 - (-20) = 26$. Its area is $13 \\cdot 26 = 338$."
   },
   {
-   "id": "b-nonlinear-equations-0161",
+   "id": "b-nonlinear-equations-0519",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "A cyclist rides 60 miles at a constant speed. If the cyclist had ridden 5 miles per hour faster, the trip would have taken 1 hour less. What was the cyclist's speed, in miles per hour?",
+   "prompt": "The time $T$, in seconds, that a robot needs to sort a tray of $n$ tiles is modeled by $T = 0.1n^2 + 2n$. According to the model, how many more tiles than a 30-tile tray does a tray hold if the robot needs 200 seconds longer to sort it than to sort the 30-tile tray?",
    "choices": {
-    "A": "$4$",
-    "B": "$12$",
-    "C": "$15$",
-    "D": "$20$"
+    "A": "$50$",
+    "B": "$40$",
+    "C": "$20$",
+    "D": "$70$"
    },
    "answer": "C",
-   "explanation": "Let $v$ be the speed. The actual time is $\\frac{60}{v}$ and the faster time is $\\frac{60}{v + 5}$, so $\\frac{60}{v} - \\frac{60}{v + 5} = 1$. Multiply by $v(v + 5)$: $60(v + 5) - 60v = v(v + 5)$, so $300 = v^2 + 5v$ and $v^2 + 5v - 300 = 0$. This factors as $(v + 20)(v - 15) = 0$, and speed is positive, so $v = 15$. Check: $\\frac{60}{15} = 4$ hours and $\\frac{60}{20} = 3$ hours, which differ by 1 hour.",
+   "explanation": "For 30 tiles, $T = 0.1(900) + 2(30) = 150$ seconds, so the larger tray takes $150 + 200 = 350$ seconds. Solve $0.1n^2 + 2n = 350$: multiplying by 10 gives $n^2 + 20n - 3{,}500 = 0$, which factors as $(n - 50)(n + 70) = 0$. The number of tiles must be positive, so $n = 50$. The larger tray holds $50 - 30 = 20$ more tiles.",
    "rationales": {
-    "A": "This is the time of the trip in hours at the actual speed, $\\frac{60}{15}$, not the speed.",
-    "B": "This divides the distance by the 5 mile-per-hour change, which does not use the fact that the trip is 1 hour shorter.",
-    "D": "This is the faster, hypothetical speed $v + 5$, not the speed the cyclist actually rode."
+    "A": "This is the total number of tiles on the larger tray, not how many more tiles it holds than the 30-tile tray.",
+    "B": "This assumes a constant rate, $\\frac{150}{30} = 5$ seconds per tile, and divides $200$ by $5$; in the model, the time per tile grows with $n$.",
+    "D": "This drops the negative sign from the solution $n = -70$ of the quadratic equation; a tray cannot hold $-70$ tiles."
    }
   },
   {
@@ -332,7 +329,7 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0167",
+   "id": "b-nonlinear-equations-0520",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -340,77 +337,77 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "What is the sum of the solutions to $2^{2x} - 6 \\cdot 2^x + 8 = 0$?",
-   "answer": "3",
-   "explanation": "Since $2^{2x} = (2^x)^2$, let $u = 2^x$. The equation becomes $u^2 - 6u + 8 = 0$, which factors as $(u - 2)(u - 4) = 0$, so $u = 2$ or $u = 4$. Then $2^x = 2$ gives $x = 1$, and $2^x = 4$ gives $x = 2$. The sum of the solutions is $1 + 2 = 3$. (Adding the $u$-values, $2 + 4 = 6$, would answer a different question.)"
+   "prompt": "If $3^a \\cdot 3^b = 27^5$ and $(3^a)^b = 81^{11}$, where $a > b$, what is the value of $a - b$?",
+   "answer": "7",
+   "explanation": "Write everything as a power of 3. The first equation is $3^{a + b} = 3^{15}$, so $a + b = 15$. The second is $3^{ab} = (3^4)^{11} = 3^{44}$, so $ab = 44$. Substituting $b = 15 - a$ gives $a(15 - a) = 44$, or $a^2 - 15a + 44 = 0$, which factors as $(a - 11)(a - 4) = 0$. Since $a > b$, $a = 11$ and $b = 4$, so $a - b = 7$."
   },
   {
-   "id": "b-nonlinear-equations-0168",
+   "id": "b-nonlinear-equations-0521",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "What are all the solutions to $9^x - 10 \\cdot 3^x + 9 = 0$?",
+   "prompt": "What are all the solutions to $x^2 \\cdot 3^x = x \\cdot 3^{x + 1} + 10 \\cdot 3^x$?",
    "choices": {
-    "A": "$0$ and $2$",
-    "B": "$1$ and $9$",
-    "C": "$2$ only",
-    "D": "$1$ and $2$"
-   },
-   "answer": "A",
-   "explanation": "Write $9^x = (3^2)^x = (3^x)^2$ and let $u = 3^x$. The equation becomes $u^2 - 10u + 9 = 0$, so $(u - 1)(u - 9) = 0$ and $u = 1$ or $u = 9$. Then $3^x = 1$ gives $x = 0$, and $3^x = 9$ gives $x = 2$. Check $x = 0$: $1 - 10 + 9 = 0$; check $x = 2$: $81 - 90 + 9 = 0$.",
-   "rationales": {
-    "B": "These are the values of $3^x$, not of $x$; the last step of rewriting $3^x = 1$ and $3^x = 9$ as exponents is missing.",
-    "C": "This drops $3^x = 1$, but $3^0 = 1$, so $x = 0$ is a valid solution.",
-    "D": "This solves $3^x = 1$ as $x = 1$; any nonzero base raised to the power 0, not 1, equals 1."
-   }
-  },
-  {
-   "id": "b-nonlinear-equations-0169",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 3,
-   "prompt": "What is the greatest solution to $(2x - 1)^2 - 3(2x - 1) - 10 = 0$?",
-   "choices": {
-    "A": "$5$",
-    "B": "$3$",
-    "C": "$-\\frac{1}{2}$",
-    "D": "$2$"
+    "A": "$-5$ and $2$",
+    "B": "$-2$ and $5$",
+    "C": "$5$ only",
+    "D": "$-2$, $0$, and $5$"
    },
    "answer": "B",
-   "explanation": "Let $u = 2x - 1$. The equation becomes $u^2 - 3u - 10 = 0$, which factors as $(u - 5)(u + 2) = 0$, so $u = 5$ or $u = -2$. Then $2x - 1 = 5$ gives $x = 3$, and $2x - 1 = -2$ gives $x = -\\frac{1}{2}$. The greatest solution is 3. Check: $5^2 - 3(5) - 10 = 0$.",
+   "explanation": "Since $3^{x + 1} = 3 \\cdot 3^x$, the equation is $x^2 \\cdot 3^x = 3x \\cdot 3^x + 10 \\cdot 3^x$. Moving everything to one side and factoring gives $3^x(x^2 - 3x - 10) = 0$. The factor $3^x$ is positive for every real $x$, so $x^2 - 3x - 10 = 0$, or $(x - 5)(x + 2) = 0$. The solutions are $-2$ and $5$. Check $x = -2$: the left side is $\\frac{4}{9}$ and the right side is $-\\frac{2}{3} + \\frac{10}{9} = \\frac{4}{9}$.",
    "rationales": {
-    "A": "This is the value of $2x - 1$, not of $x$; the substitution must be undone by solving $2x - 1 = 5$.",
-    "C": "This is the other solution, from $2x - 1 = -2$, and it is less than 3, not the greatest.",
-    "D": "This solves $2x - 1 = 5$ by subtracting 1 instead of adding it, getting $2x = 4$."
+    "A": "This reverses the signs of the solutions; the factors $(x - 5)(x + 2)$ equal 0 at $5$ and $-2$.",
+    "C": "This rejects $-2$ as if a negative exponent were not allowed, but $3^{-2} = \\frac{1}{9}$ is defined and $-2$ satisfies the equation.",
+    "D": "This includes $0$ as if $3^x$ were 0 when $x = 0$, but $3^0 = 1$; at $x = 0$ the two sides are $0$ and $10$."
    }
   },
   {
-   "id": "b-nonlinear-equations-0170",
+   "id": "b-nonlinear-equations-0522",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "What are all the solutions to $4^x - 2^{x+1} = 8$?",
+   "prompt": "What is the sum of the solutions to $\\left(\\frac{30}{x}\\right)^2 - 3\\left(\\frac{30}{x}\\right) = 10$?",
    "choices": {
-    "A": "$4$",
-    "B": "$-1$ and $2$",
-    "C": "$3$",
-    "D": "$2$"
+    "A": "$-9$",
+    "B": "$3$",
+    "C": "$21$",
+    "D": "$90$"
+   },
+   "answer": "A",
+   "explanation": "Let $u = \\frac{30}{x}$. The equation becomes $u^2 - 3u - 10 = 0$, or $(u - 5)(u + 2) = 0$, so $u = 5$ or $u = -2$. If $\\frac{30}{x} = 5$, then $x = 6$. If $\\frac{30}{x} = -2$, then $x = -15$. The sum of the solutions is $6 + (-15) = -9$. Check $x = -15$: $(-2)^2 - 3(-2) = 4 + 6 = 10$.",
+   "rationales": {
+    "B": "This is the sum of the two values of $\\frac{30}{x}$, $5 + (-2)$, rather than the sum of the values of $x$.",
+    "C": "This drops the negative sign from $-15$ and adds $6 + 15$; the solution that comes from $\\frac{30}{x} = -2$ is negative.",
+    "D": "This multiplies the values $5$ and $-2$ by $30$ to get $150$ and $-60$, but $\\frac{30}{x} = u$ gives $x = \\frac{30}{u}$, not $x = 30u$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0523",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = 4^x$ and $y = 3 \\cdot 2^x + k$, where $k$ is a constant, intersect at a point whose $x$-coordinate is 3. Which statement is true?",
+   "choices": {
+    "A": "$k = 40$, and the graphs intersect at exactly two points.",
+    "B": "$k = -152$, and the graphs intersect at exactly one point.",
+    "C": "$k = -6$, and the graphs intersect at exactly two points.",
+    "D": "$k = 40$, and the graphs intersect at exactly one point."
    },
    "answer": "D",
-   "explanation": "Write $4^x = (2^x)^2$ and $2^{x+1} = 2 \\cdot 2^x$, and let $u = 2^x$. The equation becomes $u^2 - 2u - 8 = 0$, so $(u - 4)(u + 2) = 0$ and $u = 4$ or $u = -2$. Since $2^x > 0$ for every $x$, $u = -2$ is impossible. So $2^x = 4$ and $x = 2$. Check: $16 - 8 = 8$.",
+   "explanation": "At $x = 3$, the $y$-values are equal, so $4^3 = 3 \\cdot 2^3 + k$. This is $64 = 24 + k$, so $k = 40$. To find every intersection point, solve $4^x = 3 \\cdot 2^x + 40$. With $u = 2^x$, $4^x = u^2$, so $u^2 - 3u - 40 = 0$ and $(u - 8)(u + 5) = 0$. Since $2^x$ is always positive, $u = -5$ is impossible, and $u = 8$ gives only $x = 3$. The graphs intersect at exactly one point.",
    "rationales": {
-    "A": "This is the value of $2^x$, not of $x$; since $2^x = 4$, the exponent is $x = 2$.",
-    "B": "This keeps $2^x = -2$ and turns it into $x = -1$, but $2^x$ is always positive and $2^{-1} = \\frac{1}{2}$.",
-    "C": "This treats the difference of powers as a quotient, setting $2x - (x + 1) = 3$; subtracting powers does not subtract exponents."
+    "A": "The value of $k$ is right, but the second value from the quadratic is $2^x = -5$, which is impossible because $2^x$ is always positive.",
+    "B": "This computes $3 \\cdot 2^3$ as $6^3 = 216$ and gets $64 - 216$; the exponent applies only to the 2, so the product is $24$.",
+    "C": "This treats the exponents as multiplication, using $4 \\cdot 3 = 12$ and $3 \\cdot 2 \\cdot 3 = 18$ in place of $4^3 = 64$ and $3 \\cdot 2^3 = 24$."
    }
   }
  ]

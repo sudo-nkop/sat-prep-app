@@ -73,25 +73,25 @@
    "source": "original"
   },
   {
-   "id": "b-equivalent-expressions-0185",
+   "id": "b-equivalent-expressions-0521",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "Which of the following is a factor of $x^6 - 64$?",
+   "prompt": "The expression $(x^2 - 9)(x + 1) - (x + 3)(x^2 + px - 6)$, where $p$ is a constant, is equivalent to $k(x + 1)(x + 3)$, where $k$ is a constant. What is the value of $k$?",
    "choices": {
-    "A": "$x^2 - 2x + 4$",
-    "B": "$x^2 + 4$",
-    "C": "$x^2 + 4x + 16$",
-    "D": "$x^2 + 2x - 4$"
+    "A": "$3$",
+    "B": "$-9$",
+    "C": "$-5$",
+    "D": "$-2$"
    },
    "answer": "A",
-   "explanation": "Treat $x^6 - 64$ as a difference of squares first: $x^6 - 64 = (x^3 - 8)(x^3 + 8)$. Then use the difference and sum of cubes: $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$ and $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$. So $x^6 - 64 = (x - 2)(x^2 + 2x + 4)(x + 2)(x^2 - 2x + 4)$, and $x^2 - 2x + 4$ is a factor.",
+   "explanation": "Since $x^2 - 9 = (x - 3)(x + 3)$, both terms contain the factor $x + 3$. Factoring it out gives $(x + 3)[(x - 3)(x + 1) - (x^2 + px - 6)]$. The bracket is $x^2 - 2x - 3 - x^2 - px + 6 = (-2 - p)x + 3$. For the expression to be equivalent to $k(x + 1)(x + 3)$, the bracket must be equivalent to $k(x + 1) = kx + k$. Matching the constants gives $k = 3$. (Matching the $x$-coefficients then gives $-2 - p = 3$, so $p = -5$.)",
    "rationales": {
-    "B": "This would come from the sum-of-cubes pattern with $x^2$ and $4$, but $(x^2 + 4)(x^4 - 4x^2 + 16)$ equals $x^6 + 64$, not $x^6 - 64$.",
-    "C": "This uses the cube pattern with $x$ and $4$, which factors $x^3 - 64$; it does not divide $x^6 - 64$.",
-    "D": "This changes the sign of the constant in the cube-factor; the trinomials from cubes always end in $+4$ here, so $x^2 + 2x - 4$ leaves a remainder."
+    "B": "This does not distribute the subtraction to the $-6$, so the constant in the bracket becomes $-3 - 6 = -9$ instead of $-3 + 6 = 3$.",
+    "C": "This is the value of $p$, found from $-2 - p = 3$, not the value of $k$.",
+    "D": "This matches $k$ with the $x$-coefficient of $(x - 3)(x + 1)$ alone and leaves out the $-px$ term."
    },
    "source": "original"
   },
@@ -119,16 +119,16 @@
    "source": "original"
   },
   {
-   "id": "b-equivalent-expressions-0187",
+   "id": "b-equivalent-expressions-0522",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "If $(x^2 + ax + b)^2 = x^4 + 6x^3 + cx^2 + 12x + 4$ for all values of $x$, where $a$, $b$, and $c$ are constants, what is the value of $c$?",
+   "prompt": "The expression $(x + 5)^2 + (2x - k)^2$, where $k$ is a positive constant, is equivalent to $5(x - h)^2 + 45$, where $h$ is a constant. What is the value of $h + k$?",
    "type": "free-response",
-   "answer": "13",
-   "explanation": "Square the trinomial: $(x^2 + ax + b)^2 = x^4 + 2ax^3 + (a^2 + 2b)x^2 + 2abx + b^2$. Matching the $x^3$-coefficients gives $2a = 6$, so $a = 3$. Matching constants gives $b^2 = 4$, so $b = 2$ or $b = -2$. The $x$-coefficient decides the sign: $2ab = 6b = 12$, so $b = 2$ (with $b = -2$ the $x$-term would be $-12x$). Then $c = a^2 + 2b = 9 + 4 = 13$.",
+   "answer": "6",
+   "explanation": "Expand both forms. The first is $x^2 + 10x + 25 + 4x^2 - 4kx + k^2 = 5x^2 + (10 - 4k)x + 25 + k^2$. The second is $5x^2 - 10hx + 5h^2 + 45$. Matching the $x$-coefficients gives $-10h = 10 - 4k$, so $k = \\frac{5h + 5}{2}$. Matching the constants gives $25 + k^2 = 5h^2 + 45$, so $k^2 = 5h^2 + 20$. Substituting, $\\frac{25(h + 1)^2}{4} = 5h^2 + 20$, which simplifies to $h^2 + 10h - 11 = 0$, or $(h + 11)(h - 1) = 0$. If $h = -11$, then $k = -25$, which is not positive. So $h = 1$, $k = 5$, and $h + k = 6$.",
    "source": "original"
   },
   {
@@ -205,25 +205,25 @@
    "source": "original"
   },
   {
-   "id": "b-equivalent-expressions-0192",
+   "id": "b-equivalent-expressions-0523",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 2,
-   "prompt": "Which of the following is a factor of $x^2 - 4y^2 + 6x + 9$?",
+   "prompt": "Which of the following is a factor of $(2x + y)^2 - 3(2x + y) - 10$?",
    "choices": {
-    "A": "$x - 2y - 3$",
-    "B": "$x - 2y + 3$",
-    "C": "$x + 2y - 3$",
-    "D": "$x - 4y + 3$"
+    "A": "$2x + y + 5$",
+    "B": "$2x + y - 5$",
+    "C": "$2x + y - 2$",
+    "D": "$2x + y - 10$"
    },
    "answer": "B",
-   "explanation": "Group the terms in $x$ with the constant: $x^2 + 6x + 9 = (x + 3)^2$. The expression becomes $(x + 3)^2 - (2y)^2$, a difference of squares, which factors as $(x + 3 - 2y)(x + 3 + 2y)$. So $x - 2y + 3$ is a factor.",
+   "explanation": "Treat $2x + y$ as a single quantity, $u$. The expression is $u^2 - 3u - 10$, and the numbers $-5$ and $2$ have product $-10$ and sum $-3$, so it factors as $(u - 5)(u + 2)$. Replacing $u$ gives $(2x + y - 5)(2x + y + 2)$, so $2x + y - 5$ is a factor. Check with $x = 2$ and $y = 1$, where $2x + y = 5$: $25 - 15 - 10 = 0$.",
    "rationales": {
-    "A": "This writes $x^2 + 6x + 9$ as $(x - 3)^2$, a sign error, and then takes the factor $x - 3 - 2y$.",
-    "C": "This is the other factor produced by the same sign error, $(x - 3 + 2y)$; the correct factors contain $x + 3$.",
-    "D": "This uses $4y$ instead of $2y$ as the square root of $4y^2$, so it is not a factor of the difference of squares."
+    "A": "This has the wrong sign: $2x + y + 5$ would come from $(u + 5)(u - 2) = u^2 + 3u - 10$, whose middle term is positive.",
+    "C": "The factor that contains 2 is $2x + y + 2$; with $-2$ the other factor would be $u + 5$ and the middle term would be $+3u$.",
+    "D": "The factors $u - 10$ and $u + 1$ do have $-10$ as the product of their constants, but their middle term is $-9u$, not $-3u$."
    },
    "source": "original"
   },
@@ -310,25 +310,25 @@
    "source": "original"
   },
   {
-   "id": "b-equivalent-expressions-0197",
+   "id": "b-equivalent-expressions-0524",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 3,
-   "prompt": "Which of the following is a factor of $(x^2 + 3x)(x^2 + 3x + 2) - 24$?",
+   "prompt": "Working alone at a constant rate, a newer pump can empty a full tank in $t$ hours, where $t > 5$, and an older pump can empty the same tank in $t + 6$ hours. Starting with a full tank, both pumps run together for $2$ hours. Then the older pump is turned off, and the newer pump runs alone for $1$ more hour. Which expression represents the fraction of the tank that is still full?",
    "choices": {
-    "A": "$x + 4$",
-    "B": "$x - 4$",
-    "C": "$x + 1$",
-    "D": "$x + 6$"
+    "A": "$\\dfrac{t^2 + t - 18}{t(t + 6)}$",
+    "B": "$\\dfrac{5t + 18}{t(t + 6)}$",
+    "C": "$\\dfrac{t^2 + t + 18}{t(t + 6)}$",
+    "D": "$\\dfrac{2t + 1}{2t + 6}$"
    },
    "answer": "A",
-   "explanation": "Let $u = x^2 + 3x$. The expression becomes $u(u + 2) - 24 = u^2 + 2u - 24 = (u + 6)(u - 4)$. Substituting back: $(x^2 + 3x + 6)(x^2 + 3x - 4)$, and $x^2 + 3x - 4 = (x + 4)(x - 1)$. So the full factorization is $(x^2 + 3x + 6)(x + 4)(x - 1)$, and $x + 4$ is a factor.",
+   "explanation": "The newer pump runs for $2 + 1 = 3$ hours and empties $\\frac{3}{t}$ of the tank. The older pump runs for $2$ hours and empties $\\frac{2}{t + 6}$ of the tank. The fraction still full is $1 - \\frac{3}{t} - \\frac{2}{t + 6}$. With the common denominator $t(t + 6)$, the numerator is $t(t + 6) - 3(t + 6) - 2t = t^2 + 6t - 3t - 18 - 2t = t^2 + t - 18$. So the fraction still full is $\\frac{t^2 + t - 18}{t(t + 6)}$.",
    "rationales": {
-    "B": "This replaces $u$ with $x$ in the factor $u - 4$, but $u$ stands for $x^2 + 3x$, so $x - 4$ is not a factor.",
-    "C": "This factors $x^2 + 3x - 4$ as $(x - 4)(x + 1)$, which expands to $x^2 - 3x - 4$, a sign error.",
-    "D": "This replaces $u$ with $x$ in the factor $u + 6$; the factor is actually $x^2 + 3x + 6$, which has no linear factors."
+    "B": "This is $\\frac{3}{t} + \\frac{2}{t + 6}$, the fraction of the tank that has been emptied, not the fraction that is still full.",
+    "C": "This has a sign error in the numerator: $-3(t + 6)$ is expanded as $-3t + 18$ instead of $-3t - 18$.",
+    "D": "This adds $\\frac{3}{t}$ and $\\frac{2}{t + 6}$ by adding numerators and denominators to get $\\frac{5}{2t + 6}$, which is not how fractions are added."
    },
    "source": "original"
   },
@@ -429,25 +429,25 @@
    "source": "original"
   },
   {
-   "id": "b-equivalent-expressions-0203",
+   "id": "b-equivalent-expressions-0525",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
    "difficulty": 2,
-   "prompt": "If $(x^2 + ax + 5)(x^2 - ax + 5) = x^4 + x^2 + 25$ for all values of $x$, where $a$ is a positive constant, what is the value of $a$?",
+   "prompt": "If $\\dfrac{\\left(x^a\\right)^4}{x^6} = x^9 \\cdot x^a$ for all $x > 1$, where $a$ is a constant, what is the value of $a$?",
    "choices": {
-    "A": "$9$",
-    "B": "$3$",
-    "C": "$1$",
-    "D": "$\\sqrt{11}$"
+    "A": "$1$",
+    "B": "$5$",
+    "C": "$3$",
+    "D": "$\\dfrac{15}{4}$"
    },
    "answer": "B",
-   "explanation": "Group the product as $\\left((x^2 + 5) + ax\\right)\\left((x^2 + 5) - ax\\right)$, a difference of squares: $(x^2 + 5)^2 - a^2x^2 = x^4 + 10x^2 + 25 - a^2x^2 = x^4 + (10 - a^2)x^2 + 25$. Matching the $x^2$-coefficient, $10 - a^2 = 1$, so $a^2 = 9$. Since $a > 0$, $a = 3$.",
+   "explanation": "Write each side as a single power of $x$. On the left, $\\left(x^a\\right)^4 = x^{4a}$, and dividing by $x^6$ gives $x^{4a - 6}$. On the right, $x^9 \\cdot x^a = x^{9 + a}$. The exponents must be equal, so $4a - 6 = 9 + a$, which gives $3a = 15$ and $a = 5$. Check: the left side is $x^{20 - 6} = x^{14}$, and the right side is $x^{9 + 5} = x^{14}$.",
    "rationales": {
-    "A": "This is $a^2$, not $a$; after finding $a^2 = 9$, you still need to take the positive square root.",
-    "C": "This matches $a$ directly with the $x^2$-coefficient $1$, ignoring the $10x^2$ from $(x^2 + 5)^2$ and the square on $a$.",
-    "D": "This treats the cross term as $+a^2x^2$ when moving it across, getting $a^2 = 10 + 1$; the product $(ax)(-ax)$ is $-a^2x^2$."
+    "A": "This adds 6 to the exponent when dividing by $x^6$, solving $4a + 6 = 9 + a$ instead of $4a - 6 = 9 + a$.",
+    "C": "This adds $a$ to $4a$ instead of subtracting it when collecting terms, solving $5a = 15$ instead of $3a = 15$.",
+    "D": "This leaves out the factor $x^a$ on the right side, solving $4a - 6 = 9$ instead of $4a - 6 = 9 + a$."
    },
    "source": "original"
   },

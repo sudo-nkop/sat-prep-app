@@ -201,53 +201,54 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0131",
+   "id": "b-nonlinear-equations-0510",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "In the equation $x^2 - 12x + c = 0$, $c$ is a constant. If one solution of the equation is twice the other solution, what is the value of $c$?",
+   "passage": "| $x$ | $x^2 + bx + c$ |\n| $1$ | $-24$ |\n| $4$ | $-30$ |",
+   "prompt": "The table shows two values of $x$ and the corresponding values of the expression $x^2 + bx + c$, where $b$ and $c$ are constants. What is the greatest solution to the equation $x^2 + bx + c = 0$?",
    "choices": {
-    "A": "$8$",
-    "B": "$16$",
-    "C": "$32$",
-    "D": "$36$"
+    "A": "$2$",
+    "B": "$7$",
+    "C": "$18$",
+    "D": "$9$"
    },
-   "answer": "C",
-   "explanation": "Call the solutions $r$ and $2r$. The sum of the solutions is $-\\frac{-12}{1} = 12$, so $r + 2r = 12$ and $r = 4$; the solutions are 4 and 8. The product of the solutions equals the constant term, so $c = 4 \\cdot 8 = 32$. Check: $x^2 - 12x + 32 = (x - 4)(x - 8)$, whose solutions are 4 and 8, and 8 is twice 4.",
+   "answer": "D",
+   "explanation": "The first row gives $1 + b + c = -24$, so $b + c = -25$. The second row gives $16 + 4b + c = -30$, so $4b + c = -46$. Subtracting the first result from the second gives $3b = -21$, so $b = -7$ and $c = -18$. The equation is $x^2 - 7x - 18 = 0$, which factors as $(x - 9)(x + 2) = 0$. The solutions are $9$ and $-2$, and the greatest is $9$.",
    "rationales": {
-    "A": "This is the larger solution, not $c$; the constant term equals the product of the two solutions, $4 \\cdot 8$.",
-    "B": "This squares the smaller solution, $4^2$, instead of multiplying the two different solutions 4 and 8.",
-    "D": "This assumes the two solutions are equal, $6$ and $6$, which would make one solution equal to the other rather than twice it."
+    "A": "This comes from reversing the signs when reading solutions from the factors $(x - 9)(x + 2)$, which gives $-9$ and $2$ instead of $9$ and $-2$.",
+    "B": "This is the sum of the two solutions, $9 + (-2)$, which equals $-b$; it is not itself a solution.",
+    "C": "This is the size of the constant term, $c = -18$, which is the product of the solutions rather than a solution."
    }
   },
   {
-   "id": "b-nonlinear-equations-0132",
+   "id": "b-nonlinear-equations-0511",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "In the equation $x^2 + bx + 21 = 0$, $b$ is a negative constant. If the two solutions of the equation differ by 4, what is the value of $b$?",
+   "prompt": "The cross section of a drainage channel is modeled by the equation $y = \\frac{1}{12}x^2$, where $y$ is the height, in feet, above the lowest point of the channel and $x$ is the horizontal distance, in feet, from that point. One morning, the level surface of the water in the channel is 12 feet wide. By evening, the water level has risen 3.75 feet. According to the model, by how many feet did the width of the water's surface increase?",
    "choices": {
-    "A": "$-10$",
-    "B": "$-4$",
-    "C": "$10$",
-    "D": "$-5$"
+    "A": "$3$",
+    "B": "$6$",
+    "C": "$15$",
+    "D": "$18$"
    },
-   "answer": "A",
-   "explanation": "Let the solutions be $r$ and $r + 4$. Their product is the constant term: $r(r + 4) = 21$, so $r^2 + 4r - 21 = 0$ and $(r + 7)(r - 3) = 0$. Then the solutions are 3 and 7, or $-7$ and $-3$. The sum of the solutions is $-b$. Since $b < 0$, the sum must be positive, so the solutions are 3 and 7 and $-b = 10$, giving $b = -10$. Check: $x^2 - 10x + 21 = (x - 3)(x - 7)$.",
+   "answer": "B",
+   "explanation": "The channel is symmetric, so a surface 12 feet wide reaches $x = 6$ on one side, where the height is $y = \\frac{36}{12} = 3$ feet. In the evening the water is $3 + 3.75 = 6.75$ feet deep, so $\\frac{1}{12}x^2 = 6.75$ and $x^2 = 81$. The surface then reaches from $x = -9$ to $x = 9$, a width of 18 feet. The width increased by $18 - 12 = 6$ feet.",
    "rationales": {
-    "B": "This uses the difference of the solutions as $b$; the coefficient $b$ is tied to the sum of the solutions, not their difference.",
-    "C": "This is the value for the solutions $-3$ and $-7$, which also differ by 4, but it ignores the condition that $b$ is negative.",
-    "D": "This uses the average of the solutions 3 and 7 instead of their sum; $b$ is the opposite of the sum, which is 10."
+    "A": "This is the increase on one side only, from $x = 6$ to $x = 9$; the surface widens by the same amount on the other side too.",
+    "C": "This assumes the width grows in proportion to the depth, $12 \\cdot \\frac{6.75}{3} = 27$, but the depth is proportional to the square of the width.",
+    "D": "This is the new width of the water's surface, not the amount by which the width increased from 12 feet."
    }
   },
   {
-   "id": "b-nonlinear-equations-0133",
+   "id": "b-nonlinear-equations-0512",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -255,9 +256,12 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "If $r$ and $s$ are the two solutions to $x^2 - 5x + 3 = 0$, what is the value of $r^2 + s^2$?",
-   "answer": "19",
-   "explanation": "For $x^2 - 5x + 3 = 0$, the sum of the solutions is $r + s = 5$ and the product is $rs = 3$ (the discriminant $25 - 12 = 13$ is positive, so both solutions are real). Since $(r + s)^2 = r^2 + 2rs + s^2$, we get $r^2 + s^2 = (r + s)^2 - 2rs = 25 - 6 = 19$. The same result comes from the quadratic formula: the solutions are $\\frac{5 \\pm \\sqrt{13}}{2}$, and their squares add to $\\frac{(25 + 13) \\cdot 2}{4} = 19$."
+   "prompt": "The expression $x^2 - 13x + 20$ has the same value when $x = t$ as it does when $x = 3t - 1$, where $t$ is a constant and $t > 1$. What is the value of $t$?",
+   "answer": "7/2",
+   "accept": [
+    "3.5"
+   ],
+   "explanation": "Set the two values equal: $t^2 - 13t + 20 = (3t - 1)^2 - 13(3t - 1) + 20$. The right side simplifies to $9t^2 - 45t + 34$, so $8t^2 - 32t + 14 = 0$, or $4t^2 - 16t + 7 = 0$. This factors as $(2t - 7)(2t - 1) = 0$, so $t = \\frac{7}{2}$ or $t = \\frac{1}{2}$. Since $t > 1$, $t = \\frac{7}{2}$. Check: the inputs are $3.5$ and $9.5$, and the expression equals $-13.25$ at both."
   },
   {
    "id": "b-nonlinear-equations-0134",

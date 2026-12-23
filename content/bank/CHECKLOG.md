@@ -280,3 +280,21 @@
 - verb-forms-10.json: 20 in, 19 passed, 1 fixed, 0 rejected; relabeled 12 (3->2 ×11, 3->1 ×1)
 - possessives-plurals-10.json: 20 in, 18 passed, 2 fixed, 0 rejected; relabeled 10 (3->2 ×10)
 - text-structure-purpose-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- lines-angles-triangles-08.json: 20 in, 11 passed, 9 fixed, 0 rejected; reasons: rewritten for originality ×8 (old text not kept); relabeled 5 (3->2 ×2, 1->2 ×2, 2->3 ×1)
+- linear-functions-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; reasons: rewritten for originality ×4 (old text not kept); relabeled 3 (3->2 ×3)
+- nonlinear-equations-08.json: 20 in, 14 passed, 5 fixed, 1 rejected; reasons: matched a published test question ×1 (text not kept); relabeled 4 (3->2 ×4)
+- equivalent-expressions-08.json: 20 in, 11 passed, 8 fixed, 1 rejected; reasons: matched a published test question ×1 (text not kept); relabeled 5 (3->2 ×5)
+- cross-text-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- central-ideas-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- evidence-quantitative-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- evidence-textual-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- inferences-08.json: 20 in, 17 passed, 3 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- boundaries-08.json: 20 in, 15 passed, 5 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+
+## Originality audit of the math bank (23 Dec 2026)
+
+- Read all hard and medium math questions; searched the web for every hard one and for the medium ones that looked familiar.
+- Replaced 326 that matched or closely followed published problems (contests, exam-prep and homework sites, textbooks, official forms), and about 30 more that were contest-style, outside the Digital SAT or near-duplicates. The old text is not kept here.
+- A second agent solved every replacement without seeing the answer: no wrong keys.
+- Replaced questions that were already live have new ids, so a student's old answers never point at a different question. Small wording and number fixes keep their id.
+- "No match found" is not proof. Easy math questions were read but not searched, and reading and writing was only sampled.

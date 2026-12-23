@@ -67,16 +67,22 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0184",
+   "id": "b-probability-0506",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 2,
+   "prompt": "A bag contains 6 tiles, numbered 1 through 6. A student draws two tiles at random, one after the other, without replacement. The number on the first tile is the tens digit of a two-digit number, and the number on the second tile is the units digit. What is the probability that the two-digit number is greater than 45?",
    "type": "free-response",
-   "prompt": "A box contains $n$ green tea bags and 6 black tea bags, and there are more green tea bags than black tea bags. Two tea bags are selected from the box at random, one after the other, without replacement. If the probability that the two tea bags are the same type of tea is $\\frac{1}{2}$, what is the value of $n$?",
-   "answer": "10",
-   "explanation": "The box holds $n+6$ bags. The probability that both are green is $\\frac{n(n-1)}{(n+6)(n+5)}$ and the probability that both are black is $\\frac{6\\cdot5}{(n+6)(n+5)}$. So $\\frac{n^2-n+30}{(n+6)(n+5)}=\\frac{1}{2}$, giving $2n^2-2n+60=n^2+11n+30$, or $n^2-13n+30=0$. This factors as $(n-3)(n-10)=0$, so $n=3$ or $n=10$. Both work in the equation, but there are more green bags than black bags, so $n>6$ and $n=10$.",
+   "answer": "11/30",
+   "accept": [
+    "0.366",
+    "0.367",
+    ".3666",
+    ".3667"
+   ],
+   "explanation": "There are 6 possible first tiles and then 5 possible second tiles, so there are $6 \\times 5 = 30$ equally likely two-digit numbers. If the first tile is 5 or 6, the number is greater than 45 for all 5 possible second tiles, which gives $2 \\times 5 = 10$ numbers. If the first tile is 4, only 46 is greater than 45, which gives 1 more. If the first tile is 1, 2, or 3, the number is less than 45. The probability is $\\frac{10 + 1}{30} = \\frac{11}{30}$.",
    "source": "original"
   },
   {

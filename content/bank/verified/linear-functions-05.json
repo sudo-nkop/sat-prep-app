@@ -1,25 +1,25 @@
 {
  "questions": [
   {
-   "id": "b-linear-functions-0121",
+   "id": "b-linear-functions-0500",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-functions",
    "difficulty": 3,
-   "prompt": "For the linear function $f$, $f(1) + f(3) = 20$ and $f(5) - f(2) = 9$. What is the value of $f(-2)$?",
+   "prompt": "The total charge, in dollars, for hiring a boat trailer is a linear function of the distance, in kilometers, that the trailer is towed. Each additional 20 kilometers adds $\\$13$ to the charge. The charge for towing the trailer 84 kilometers is $\\$27.90$ more than half the charge for towing it 156 kilometers. What is the charge for towing the trailer 84 kilometers?",
    "choices": {
-    "A": "$-26$",
-    "B": "$-2$",
-    "C": "$4$",
-    "D": "$10$"
+    "A": "$\\$54.60$",
+    "B": "$\\$78.60$",
+    "C": "$\\$102.60$",
+    "D": "$\\$204.00$"
    },
-   "answer": "B",
-   "explanation": "Write $f(x) = ax + b$. Then $f(5) - f(2) = (5a + b) - (2a + b) = 3a = 9$, so $a = 3$. Next, $f(1) + f(3) = (a + b) + (3a + b) = 4a + 2b = 20$, so $12 + 2b = 20$ and $b = 4$. Therefore $f(x) = 3x + 4$ and $f(-2) = 3(-2) + 4 = -2$.",
+   "answer": "C",
+   "explanation": "The charge rises by $\\frac{13}{20} = 0.65$ dollar per kilometer, so it is $T(d) = 0.65d + b$ for some constant $b$. Then $T(84) = 54.60 + b$ and $T(156) = 101.40 + b$, so half the second charge is $50.70 + \\frac{b}{2}$. The given relationship is $54.60 + b = 50.70 + \\frac{b}{2} + 27.90$, which gives $\\frac{b}{2} = 24$ and $b = 48$. The charge for 84 kilometers is $54.60 + 48 = 102.60$ dollars. Check: $T(156) = 149.40$, half of that is $74.70$, and $74.70 + 27.90 = 102.60$.",
    "rationales": {
-    "A": "This treats $f(5) - f(2) = 9$ as a slope of 9, forgetting to divide by the change in $x$ of 3; then $b = -8$ and $f(-2) = -26$.",
-    "C": "This is $b = f(0)$, an intermediate value; the question asks for $f(-2)$, which still requires subtracting $2a = 6$.",
-    "D": "This is $f(2) = 3(2) + 4$; it comes from dropping the negative sign of the input $-2$."
+    "A": "This is only the distance part of the charge, $0.65 \\cdot 84$; it leaves out the constant part, $48$ dollars.",
+    "B": "This adds $24$ to $54.60$, but $24$ is half of the constant part of the charge; the whole constant part is $48$ dollars.",
+    "D": "This comes from halving only the constant part of the 156-kilometer charge and not the distance part, which makes the constant $149.40$ instead of $48$."
    },
    "source": "original"
   },
@@ -231,16 +231,16 @@
    "source": "original"
   },
   {
-   "id": "b-linear-functions-0132",
+   "id": "b-linear-functions-0501",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-functions",
    "difficulty": 3,
-   "prompt": "A student builds a thermometer with an uncalibrated scale. Its reading is a linear function of the temperature in degrees Celsius. The thermometer reads 12 in ice water at $0^\\circ$C and 87 in boiling water at $100^\\circ$C. At what temperature, in degrees Celsius, is the thermometer's reading equal to the Celsius temperature?",
+   "prompt": "A 3D printer uses plastic filament from a spool at a constant rate. The combined mass of the spool and the filament left on it is 890 grams after 6 hours of printing and 710 grams after 15 hours of printing. The empty spool has a mass of 210 grams. After how many hours of printing is exactly $35\\%$ of the original filament left on the spool?",
    "type": "free-response",
-   "answer": "48",
-   "explanation": "The reading increases by $87 - 12 = 75$ while the temperature rises 100 degrees, so the slope is $0.75$ and the reading is $R = 0.75C + 12$. Setting $R = C$ gives $C = 0.75C + 12$, so $0.25C = 12$ and $C = 48$. Check: $0.75(48) + 12 = 36 + 12 = 48$.",
+   "answer": "26",
+   "explanation": "The combined mass falls by $\\frac{890 - 710}{15 - 6} = 20$ grams per hour, so it was $890 + 6 \\cdot 20 = 1{,}010$ grams at the start. Subtracting the 210-gram spool leaves $1{,}010 - 210 = 800$ grams of original filament. When $35\\%$ of the filament is left, $65\\%$ has been used, which is $0.65 \\cdot 800 = 520$ grams. At 20 grams per hour, that takes $\\frac{520}{20} = 26$ hours. Check: after 26 hours the combined mass is $1{,}010 - 520 = 490$ grams, and $490 - 210 = 280$ is $35\\%$ of $800$.",
    "source": "original"
   },
   {

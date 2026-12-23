@@ -24,7 +24,7 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0182",
+   "id": "b-nonlinear-equations-0524",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -32,9 +32,9 @@
    "source": "original",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "In the $xy$-plane, the line $y = mx + 10$, where $m$ is a positive constant, intersects the circle $x^2 + y^2 = 20$ at exactly one point. What is the $x$-coordinate of that point?",
-   "answer": "-4",
-   "explanation": "Substitute $y = mx + 10$ into the circle: $x^2 + (mx + 10)^2 = 20$, so $(1 + m^2)x^2 + 20mx + 80 = 0$. Exactly one intersection point means the discriminant is zero: $(20m)^2 - 4(1 + m^2)(80) = 0$, so $400m^2 - 320 - 320m^2 = 0$, giving $80m^2 = 320$ and $m^2 = 4$. Since $m > 0$, $m = 2$. The equation becomes $5x^2 + 40x + 80 = 0$, or $5(x + 4)^2 = 0$, so $x = -4$. Check: the point $(-4, 2)$ satisfies $16 + 4 = 20$."
+   "prompt": "In the $xy$-plane, the graphs of $x^2 + y^2 = 85$ and $y = x - 7$ intersect at the point $(a, b)$, where $a > 0$. What is the value of $a + b$?",
+   "answer": "11",
+   "explanation": "Substitute $x - 7$ for $y$: $x^2 + (x - 7)^2 = 85$, so $2x^2 - 14x + 49 = 85$. This simplifies to $x^2 - 7x - 18 = 0$, which factors as $(x - 9)(x + 2) = 0$. Since $a > 0$, $a = 9$, and $b = 9 - 7 = 2$. Therefore $a + b = 11$. Check: $9^2 + 2^2 = 81 + 4 = 85$."
   },
   {
    "id": "b-nonlinear-equations-0183",
@@ -155,26 +155,26 @@
    "explanation": "The solutions are $x = 1$ together with the solutions of $x^2 - 4x + k = 0$. If the quadratic has two distinct roots, neither equal to 1, there are three solutions; if it has no real roots, only $x = 1$ remains. Exactly two distinct solutions happens in two ways. Case 1: the quadratic has a double root, $16 - 4k = 0$, so $k = 4$; the root is $x = 2$, and the solutions are $1$ and $2$. Case 2: the quadratic has 1 as a root, $1 - 4 + k = 0$, so $k = 3$; then $x^2 - 4x + 3 = (x - 1)(x - 3)$, and the solutions are $1$ and $3$. The sum is $4 + 3 = 7$."
   },
   {
-   "id": "b-nonlinear-equations-0189",
+   "id": "b-nonlinear-equations-0525",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "What is the sum of all the distinct real solutions to $|x^2 - 2x - 3| = x + 1$?",
+   "prompt": "Which of the following gives all the solutions to $\\frac{x^2 - 9}{|x - 3|} = 2x - 9$?",
    "choices": {
-    "A": "$3$",
-    "B": "$4$",
-    "C": "$5$",
-    "D": "$6$"
+    "A": "$12$ only",
+    "B": "$2$ only",
+    "C": "$2$ and $12$",
+    "D": "$2$, $3$, and $12$"
    },
    "answer": "C",
-   "explanation": "The right side must be nonnegative, so $x \\ge -1$. Case 1: $x^2 - 2x - 3 = x + 1$ gives $x^2 - 3x - 4 = 0$, so $(x - 4)(x + 1) = 0$ and $x = 4$ or $x = -1$. Case 2: $-(x^2 - 2x - 3) = x + 1$ gives $x^2 - x - 2 = 0$, so $(x - 2)(x + 1) = 0$ and $x = 2$ or $x = -1$. All three values satisfy $x \\ge -1$ and check: $|5| = 5$, $|-3| = 3$, $|0| = 0$. The distinct solutions are $-1$, $2$, and $4$, with sum $5$.",
+   "explanation": "The denominator is 0 when $x = 3$, so $x \\ne 3$. Factor the numerator as $(x - 3)(x + 3)$. If $x > 3$, then $|x - 3| = x - 3$, and the equation becomes $x + 3 = 2x - 9$, so $x = 12$, which is greater than 3. If $x < 3$, then $|x - 3| = -(x - 3)$, and the equation becomes $-(x + 3) = 2x - 9$, so $3x = 6$ and $x = 2$, which is less than 3. Check: $\\frac{135}{9} = 15 = 2(12) - 9$, and $\\frac{-5}{1} = -5 = 2(2) - 9$. The solutions are 2 and 12.",
    "rationales": {
-    "A": "This uses only the case $x^2 - 2x - 3 = x + 1$ (solutions $4$ and $-1$) and misses the solution $x = 2$ from the negative case.",
-    "B": "This counts $x = -1$ twice because it appears in both cases, but the question asks for distinct solutions.",
-    "D": "This rejects $x = -1$, but it makes both sides equal 0, so it is a valid solution."
+    "A": "This replaces $|x - 3|$ with $x - 3$, which is valid only when $x > 3$. When $x < 3$, the equation becomes $-(x + 3) = 2x - 9$, which gives another solution.",
+    "B": "This replaces $|x - 3|$ with $-(x - 3)$, which is valid only when $x < 3$. When $x > 3$, the equation becomes $x + 3 = 2x - 9$, which gives another solution.",
+    "D": "Multiplying both sides by $|x - 3|$ gives an equation that $x = 3$ satisfies, but 3 makes the original denominator 0, so it is extraneous."
    }
   },
   {
@@ -214,7 +214,7 @@
    "explanation": "The $x$-coordinates of the intersection points solve $x^2 = 2x + k$, or $x^2 - 2x - k = 0$, so they add to 2, and the midpoint's $x$-coordinate is $1$. Both points lie on the line, and the midpoint of two points on a line also lies on that line, so the midpoint's $y$-coordinate is $2(1) + k = 2 + k$. (Note that the midpoint is not on the parabola.) Setting $2 + k = 10$ gives $k = 8$. Check: $x^2 - 2x - 8 = 0$ gives $x = 4$ and $x = -2$, so the points are $(4, 16)$ and $(-2, 4)$, whose midpoint is $(1, 10)$."
   },
   {
-   "id": "b-nonlinear-equations-0192",
+   "id": "b-nonlinear-equations-0526",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -222,9 +222,12 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In the equation $x^2 + bx + 2b = 0$, $b$ is an integer. For some values of $b$, the equation has at least one real solution and every real solution is an integer. What is the sum of all such values of $b$?",
-   "answer": "16",
-   "explanation": "Let the solutions be integers $r$ and $s$ (equal if there is a double root). Then $r + s = -b$ and $rs = 2b$, so $rs = -2(r + s)$, or $rs + 2r + 2s = 0$. Adding 4 to both sides gives $(r + 2)(s + 2) = 4$. The integer factor pairs of 4 are $1 \\cdot 4$, $2 \\cdot 2$, $(-1)(-4)$, and $(-2)(-2)$. These give $(r, s) = (-1, 2)$, $(0, 0)$, $(-3, -6)$, and $(-4, -4)$, and $b = -(r + s) = -1, 0, 9, 8$. Conversely, each of these values works. For example, $b = 0$ gives $x^2 = 0$, and $b = 8$ gives $(x + 4)^2 = 0$. (Equivalently, the discriminant $b^2 - 8b$ must be a perfect square, which happens only for these four integers.) The sum is $-1 + 0 + 9 + 8 = 16$."
+   "prompt": "In the equation $4^{x^2} = 8^x \\cdot 2^k$, $k$ is a constant. If the equation has exactly one real solution, what is the value of $k$?",
+   "answer": "-9/8",
+   "explanation": "Write each side as a power of 2: $4^{x^2} = 2^{2x^2}$ and $8^x \\cdot 2^k = 2^{3x + k}$. Equal powers of 2 have equal exponents, so $2x^2 = 3x + k$, or $2x^2 - 3x - k = 0$. This quadratic equation has exactly one real solution when its discriminant is 0: $(-3)^2 - 4(2)(-k) = 9 + 8k = 0$, so $k = -\\frac{9}{8}$. The one solution is then $x = \\frac{3}{4}$.",
+   "accept": [
+    "-1.125"
+   ]
   },
   {
    "id": "b-nonlinear-equations-0193",
@@ -273,26 +276,26 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0195",
+   "id": "b-nonlinear-equations-0527",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, the graphs of $x^2 + y^2 = r^2$, where $r$ is a positive constant, and $y = x^2 - 4$ intersect at exactly three points. What is the value of $r$?",
+   "prompt": "In the $xy$-plane, the graphs of $y = x + 3$ and $y = x^2 - 3x + k$, where $k$ is a constant, intersect at points $P$ and $Q$. Segment $PQ$ is a diagonal of a square that has an area of 36 and sides parallel to the axes. What is the value of $k$?",
    "choices": {
-    "A": "$2$",
-    "B": "$\\frac{\\sqrt{15}}{2}$",
-    "C": "$4$",
-    "D": "$16$"
+    "A": "$-8$",
+    "B": "$-5$",
+    "C": "$-2$",
+    "D": "$\\frac{5}{2}$"
    },
    "answer": "C",
-   "explanation": "Since $x^2 = y + 4$, substitute into the circle: $y + 4 + y^2 = r^2$, so $y^2 + y + 4 - r^2 = 0$. Each root with $y > -4$ gives two points ($x = \\pm\\sqrt{y + 4}$), a root $y = -4$ gives one point ($x = 0$), and a root $y < -4$ gives none. An odd number of points requires $y = -4$ to be a root: $16 - 4 + 4 - r^2 = 0$, so $r^2 = 16$ and $r = 4$. The other root is $-1 - (-4) = 3 > -4$, giving two more points, $(\\pm\\sqrt{7}, 3)$. Total: three points.",
+   "explanation": "The square has side length $\\sqrt{36} = 6$, and its sides are parallel to the axes, so the $x$-coordinates of the opposite vertices $P$ and $Q$ differ by 6. At the intersection points, $x^2 - 3x + k = x + 3$, so $x^2 - 4x + (k - 3) = 0$. The solutions have a sum of 4 and a difference of 6, so they are $5$ and $-1$. Their product is $k - 3 = -5$, so $k = -2$. Check: the points are $(5, 8)$ and $(-1, 2)$, which differ by 6 in both coordinates.",
    "rationales": {
-    "A": "With $r = 2$, the equation $y^2 + y = 0$ gives $y = 0$ and $y = -1$, both greater than $-4$, so there are four intersection points.",
-    "B": "This sets the discriminant of $y^2 + y + 4 - r^2 = 0$ to zero, but the single value $y = -\\frac{1}{2}$ gives two points, not three.",
-    "D": "This is the value of $r^2$, not $r$."
+    "A": "This writes the constant term as $k + 3$ after moving all terms to one side, so $k + 3 = -5$. Subtracting $x + 3$ gives $k - 3$ instead.",
+    "B": "This is the product of the two $x$-coordinates, which equals the constant term $k - 3$ of the combined equation, not $k$ itself.",
+    "D": "This takes 6 to be the length of the diagonal $PQ$. The side length is 6, so the $x$-coordinates of $P$ and $Q$ differ by 6, not by $\\frac{6}{\\sqrt{2}}$."
    }
   },
   {
@@ -355,7 +358,7 @@
    "explanation": "Let the diagonal be $d$ inches. Then the length is $d - 2$ and the width is $d - 9$. By the Pythagorean theorem, $(d - 2)^2 + (d - 9)^2 = d^2$, so $2d^2 - 22d + 85 = d^2$, or $d^2 - 22d + 85 = 0$. This factors as $(d - 5)(d - 17) = 0$. If $d = 5$, the width would be $5 - 9 = -4$, which is impossible, so $d = 17$. The length is 15 and the width is 8, so the area is $15 \\cdot 8 = 120$ square inches."
   },
   {
-   "id": "b-nonlinear-equations-0200",
+   "id": "b-nonlinear-equations-0528",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -363,77 +366,77 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In the equations $x^2 + ax + b = 0$ and $x^2 + bx + a = 0$, $a$ and $b$ are constants with $a \\neq b$. If the two equations have a common real solution, what is the value of $a + b$?",
-   "answer": "-1",
-   "explanation": "Let $t$ be the common solution. Then $t^2 + at + b = 0$ and $t^2 + bt + a = 0$. Subtracting gives $(a - b)t - (a - b) = 0$, or $(a - b)(t - 1) = 0$. Since $a \\neq b$, $t = 1$. Substituting $t = 1$ into the first equation gives $1 + a + b = 0$, so $a + b = -1$. (For example, $a = 2$, $b = -3$: $x^2 + 2x - 3 = 0$ and $x^2 - 3x + 2 = 0$ share the solution 1.)"
+   "prompt": "In the equation $\\frac{a}{x} + \\frac{a}{x + 10} = 1$, $a$ is a constant. The equation has two real solutions, and the product of these solutions is $-120$. What is the positive solution to the equation?",
+   "answer": "20",
+   "explanation": "Multiply both sides by $x(x + 10)$: $a(x + 10) + ax = x(x + 10)$. Collecting terms gives $x^2 + (10 - 2a)x - 10a = 0$. The product of the solutions is the constant term, so $-10a = -120$ and $a = 12$. The equation becomes $x^2 - 14x - 120 = 0$, or $(x - 20)(x + 6) = 0$, so the solutions are $20$ and $-6$. Neither makes a denominator 0, and $\\frac{12}{20} + \\frac{12}{30} = 1$. The positive solution is 20."
   },
   {
-   "id": "b-nonlinear-equations-0201",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 2,
-   "prompt": "What is the sum of all the distinct real solutions to $(x^2 - 4x)^2 + 7(x^2 - 4x) + 12 = 0$?",
-   "choices": {
-    "A": "$4$",
-    "B": "$-7$",
-    "C": "$8$",
-    "D": "$6$"
-   },
-   "answer": "D",
-   "explanation": "Let $u = x^2 - 4x$. Then $u^2 + 7u + 12 = 0$, so $(u + 3)(u + 4) = 0$ and $u = -3$ or $u = -4$. If $x^2 - 4x = -3$, then $x^2 - 4x + 3 = 0$, giving $x = 1$ or $x = 3$. If $x^2 - 4x = -4$, then $(x - 2)^2 = 0$, giving only $x = 2$. The distinct solutions are 1, 2, and 3, and their sum is 6.",
-   "rationales": {
-    "A": "This uses only the case $u = -3$ (solutions 1 and 3), or treats the two cases as having the same solutions. It misses the distinct solution $x = 2$ from $u = -4$.",
-    "B": "This is the sum of the two values of $u = x^2 - 4x$, not of the values of $x$.",
-    "C": "This adds the sum 4 from each quadratic. But $x^2 - 4x + 4 = 0$ has a double root, so 2 is counted twice."
-   }
-  },
-  {
-   "id": "b-nonlinear-equations-0202",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 2,
-   "prompt": "How many ordered pairs of positive integers $(x, y)$ satisfy the equation $x^2 - y^2 = 24$?",
-   "choices": {
-    "A": "$2$",
-    "B": "$4$",
-    "C": "$1$",
-    "D": "$8$"
-   },
-   "answer": "A",
-   "explanation": "Factor: $(x - y)(x + y) = 24$. Because $x$ and $y$ are positive, $x + y > x - y > 0$. Also, $x - y$ and $x + y$ differ by $2y$, an even number, so they are both even or both odd. Their product, 24, is even, so both must be even. The factor pairs of 24 with the smaller factor first are $1 \\cdot 24$, $2 \\cdot 12$, $3 \\cdot 8$, and $4 \\cdot 6$. Only $2 \\cdot 12$ and $4 \\cdot 6$ have both factors even. These give $x = 7, y = 5$ and $x = 5, y = 1$. Check: $49 - 25 = 24$ and $25 - 1 = 24$. There are 2 ordered pairs.",
-   "rationales": {
-    "B": "This counts all four factor pairs of 24. Pairs such as $1 \\cdot 24$ give non-integer values, $x = 12.5$ and $y = 11.5$.",
-    "C": "This finds only one pair, such as $(5, 1)$, and misses $(7, 5)$ from the factor pair $2 \\cdot 12$.",
-    "D": "This counts the valid factor pairs with both orders and both signs, but $x$ and $y$ must be positive with $x + y > x - y$."
-   }
-  },
-  {
-   "id": "b-nonlinear-equations-0203",
+   "id": "b-nonlinear-equations-0529",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 3,
-   "prompt": "In the equation $x^2 - 6x + k = 0$, $k$ is a constant. One solution of the equation is the square of the other solution. Which of the following gives all possible values of $k$?",
+   "prompt": "For a certain real number $x$, the value of $x^2 - 6x + 14$ is a solution to the equation $n^2 - 23n + 42 = 0$. What is the greatest possible value of $x$?",
    "choices": {
-    "A": "$8$ only",
-    "B": "$-27$ only",
-    "C": "$8$ and $-27$",
-    "D": "$-8$ and $27$"
+    "A": "$1$",
+    "B": "$6$",
+    "C": "$7$",
+    "D": "$21$"
    },
    "answer": "C",
-   "explanation": "Let the solutions be $s$ and $s^2$. Their sum is 6, so $s + s^2 = 6$, or $s^2 + s - 6 = 0$, which gives $(s + 3)(s - 2) = 0$. If $s = 2$, the solutions are 2 and 4, and $k = 2 \\cdot 4 = 8$. If $s = -3$, the solutions are $-3$ and 9, which also add to 6, and $k = -3 \\cdot 9 = -27$. Both cases are valid: $x^2 - 6x + 8 = 0$ has solutions 2 and 4, and $x^2 - 6x - 27 = 0$ has solutions 9 and $-3$. The possible values are 8 and $-27$.",
+   "explanation": "Factor the equation in $n$: $(n - 2)(n - 21) = 0$, so $n = 2$ or $n = 21$. If $x^2 - 6x + 14 = 2$, then $x^2 - 6x + 12 = 0$, whose discriminant is $36 - 48 = -12$, so there is no real value of $x$. If $x^2 - 6x + 14 = 21$, then $x^2 - 6x - 7 = 0$, or $(x - 7)(x + 1) = 0$, so $x = 7$ or $x = -1$. The greatest possible value of $x$ is $7$.",
    "rationales": {
-    "A": "This keeps only $s = 2$. The negative root $s = -3$ also works: $-3$ and $(-3)^2 = 9$ add to 6.",
-    "B": "This keeps only the negative case and misses that 2 and 4 also add to 6 with $4 = 2^2$.",
-    "D": "This uses the product of the solutions with the wrong sign. In $x^2 - 6x + k = 0$ the product of the solutions is $+k$."
+    "A": "This reverses the signs of the solutions from $(x - 7)(x + 1) = 0$, which are $7$ and $-1$, not $-7$ and $1$.",
+    "B": "This is the sum of the two possible values of $x$, $7 + (-1)$, not the greatest one.",
+    "D": "This is the greatest possible value of the expression $x^2 - 6x + 14$, not of $x$ itself."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0530",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The positive numbers $x$ and $y$ satisfy $x^2 + 2xy = 72$ and $y^2 = 49$. What is the value of $x + y$?",
+   "choices": {
+    "A": "$11$",
+    "B": "$4$",
+    "C": "$7$",
+    "D": "$121$"
+   },
+   "answer": "A",
+   "explanation": "Since $y$ is positive and $y^2 = 49$, $y = 7$. Substituting into the first equation gives $x^2 + 14x = 72$, so $x^2 + 14x - 72 = 0$, which factors as $(x - 4)(x + 18) = 0$. Since $x$ is positive, $x = 4$, and $x + y = 4 + 7 = 11$. As another check, adding the two given equations gives $x^2 + 2xy + y^2 = 121$, which is $(x + y)^2 = 11^2$.",
+   "rationales": {
+    "B": "This is the value of $x$ alone; the question asks for the sum $x + y$, so $7$ still has to be added.",
+    "C": "This is the value of $y$ alone, the positive square root of $49$; the value of $x$ still has to be added.",
+    "D": "This is the value of $(x + y)^2$, found by adding the two equations; its positive square root is the value of $x + y$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0531",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $\\sqrt{x^2 - kx + 16} = x - 2$, $k$ is a constant. Which of the following describes all values of $k$ for which the equation has a real solution?",
+   "choices": {
+    "A": "$k > 4$",
+    "B": "$k \\ne 4$",
+    "C": "$4 < k \\le 10$",
+    "D": "$k \\ge 10$"
+   },
+   "answer": "C",
+   "explanation": "A square root is never negative, so a solution must satisfy $x \\ge 2$. Squaring both sides gives $x^2 - kx + 16 = x^2 - 4x + 4$, so $(k - 4)x = 12$. If $k = 4$, this has no solution. Otherwise $x = \\frac{12}{k - 4}$. If $k < 4$, this value is negative, so it is extraneous. If $k > 4$, the condition $\\frac{12}{k - 4} \\ge 2$ gives $12 \\ge 2(k - 4)$, so $k \\le 10$. The equation has a real solution exactly when $4 < k \\le 10$.",
+   "rationales": {
+    "A": "This requires only that $x = \\frac{12}{k - 4}$ be positive. The right side $x - 2$ must also be at least 0, so $x \\ge 2$, which rules out $k > 10$.",
+    "B": "This finds where the squared equation $(k - 4)x = 12$ has a solution but does not check for extraneous solutions, for which $x - 2$ is negative.",
+    "D": "This reverses the inequality when solving $\\frac{12}{k - 4} \\ge 2$. For example, $k = 16$ gives $x = 1$, and then $x - 2$ is negative."
    }
   },
   {

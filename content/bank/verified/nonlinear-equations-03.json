@@ -329,26 +329,26 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0077",
+   "id": "b-nonlinear-equations-0500",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "A rectangular patio has a perimeter of 34 meters and an area of 60 square meters. What is the length, in meters, of the longer side of the patio?",
+   "prompt": "A strip 4 inches wide is cut from one side of a square piece of fabric, and then a strip 1 inch wide is cut from an adjacent side. The remaining rectangular piece has an area of 70 square inches. What was the area, in square inches, of the original square piece?",
    "choices": {
-    "A": "$5$",
-    "B": "$17$",
-    "C": "$30$",
-    "D": "$12$"
+    "A": "$121$",
+    "B": "$11$",
+    "C": "$36$",
+    "D": "$74$"
    },
-   "answer": "D",
-   "explanation": "Let the sides be $L$ and $W$. The perimeter gives $2L + 2W = 34$, so $W = 17 - L$. The area gives $L(17 - L) = 60$, or $L^2 - 17L + 60 = 0$. Factor: $(L - 5)(L - 12) = 0$, so the sides are 5 and 12 meters. The longer side is 12 meters; check: $2(12 + 5) = 34$ and $12 \\cdot 5 = 60$.",
+   "answer": "A",
+   "explanation": "Let $s$ be the side length of the square, in inches. The remaining rectangle measures $s - 4$ by $s - 1$, so $(s - 4)(s - 1) = 70$. This gives $s^2 - 5s + 4 = 70$, or $s^2 - 5s - 66 = 0$, which factors as $(s - 11)(s + 6) = 0$. A length must be positive, so $s = 11$, and the original area was $11^2 = 121$ square inches. Check: $7 \\cdot 10 = 70$.",
    "rationales": {
-    "A": "This is the shorter side; the two sides are 5 and 12 meters, and the question asks for the longer one.",
-    "B": "This is half the perimeter, which equals the sum of the length and the width, not the length alone.",
-    "C": "This halves the area; a $30$ by $2$ rectangle has area 60, but its perimeter is 64 meters, not 34."
+    "B": "This is the side length of the original square, in inches; the question asks for its area, $11^2$.",
+    "C": "This squares $6$, which comes from dropping the negative sign of the solution $s = -6$; the positive solution is $11$.",
+    "D": "This adds $4 \\cdot 1$ to the remaining area, but the strips cover much more than the small corner that measures 4 inches by 1 inch."
    }
   },
   {
@@ -365,53 +365,53 @@
    "explanation": "The walkway adds $x$ to each side, so the outer rectangle measures $(10 + 2x)$ by $(6 + 2x)$. Then $(10 + 2x)(6 + 2x) = 140$, which expands to $4x^2 + 32x + 60 = 140$, or $x^2 + 8x - 20 = 0$. Factor: $(x + 10)(x - 2) = 0$. A width must be positive, so $x = 2$; check: $14 \\cdot 10 = 140$."
   },
   {
-   "id": "b-nonlinear-equations-0079",
+   "id": "b-nonlinear-equations-0501",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "A ball is thrown upward, and its height $h$, in feet, $t$ seconds after it is thrown is given by $h = -16t^2 + 48t + 4$. At what time $t$ is the ball at a height of 36 feet for the second time?",
+   "prompt": "A stream of water from a fountain follows a path modeled by $h = -0.5x^2 + 4x$, where $h$ is the height of the water, in feet, above the basin and $x$ is the horizontal distance, in feet, from the nozzle. According to the model, what is the horizontal distance, in feet, between the two points on the path where the water is 6 feet above the basin?",
    "choices": {
-    "A": "$1$",
-    "B": "$\\frac{3}{2}$",
-    "C": "$2$",
-    "D": "$3$"
+    "A": "$2$",
+    "B": "$8$",
+    "C": "$6$",
+    "D": "$4$"
+   },
+   "answer": "D",
+   "explanation": "Set the height equal to 6: $-0.5x^2 + 4x = 6$. Multiplying by $-2$ gives $x^2 - 8x = -12$, so $x^2 - 8x + 12 = 0$, which factors as $(x - 2)(x - 6) = 0$. The water is 6 feet above the basin at horizontal distances of 2 feet and 6 feet from the nozzle. The distance between these points is $6 - 2 = 4$ feet.",
+   "rationales": {
+    "A": "This is the distance from the nozzle to the first point at a height of 6 feet, not the distance between the two points.",
+    "B": "This is the distance between the points where the height is 0 feet, $x = 0$ and $x = 8$, not where it is 6 feet.",
+    "C": "This is the distance from the nozzle to the second point at a height of 6 feet; the first point is 2 feet from the nozzle."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-0502",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In a school auditorium, the number of seats in each row was 6 more than the number of rows. During a renovation, 2 rows were removed and 1 seat was added to each remaining row. The auditorium then had 136 seats. How many seats did it have before the renovation?",
+   "choices": {
+    "A": "$10$",
+    "B": "$16$",
+    "C": "$160$",
+    "D": "$315$"
    },
    "answer": "C",
-   "explanation": "Set $h = 36$: $-16t^2 + 48t + 4 = 36$, so $-16t^2 + 48t - 32 = 0$. Divide by $-16$: $t^2 - 3t + 2 = 0$, which factors as $(t - 1)(t - 2) = 0$. The ball is at 36 feet at $t = 1$ (rising) and $t = 2$ (falling), so the second time is $t = 2$; check: $-64 + 96 + 4 = 36$.",
+   "explanation": "Let $r$ be the original number of rows, so each row had $r + 6$ seats. After the renovation there were $r - 2$ rows with $r + 7$ seats each, so $(r - 2)(r + 7) = 136$. This gives $r^2 + 5r - 14 = 136$, or $r^2 + 5r - 150 = 0$, which factors as $(r - 10)(r + 15) = 0$. The number of rows is positive, so $r = 10$. The auditorium had $10 \\cdot 16 = 160$ seats. Check: $8 \\cdot 17 = 136$.",
    "rationales": {
-    "A": "This is the first time the ball reaches 36 feet, on the way up; it passes that height again on the way down.",
-    "B": "This is the time of the maximum height, $\\frac{48}{32}$, when the ball is at 40 feet, not 36.",
-    "D": "This is the sum of the two times, 1 and 2, not the second time itself; at $t = 3$ the height is 4 feet."
+    "A": "This is the original number of rows; the question asks for the original number of seats, $10 \\cdot 16$.",
+    "B": "This is the original number of seats in each row, $10 + 6$, not the total number of seats.",
+    "D": "This uses 15 rows, which comes from dropping the negative sign of the solution $r = -15$, and then multiplies $15 \\cdot 21$."
    }
   },
   {
-   "id": "b-nonlinear-equations-0080",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 2,
-   "prompt": "The sum of a positive number and its square is 72. What is the number?",
-   "choices": {
-    "A": "$8$",
-    "B": "$9$",
-    "C": "$-9$",
-    "D": "$36$"
-   },
-   "answer": "A",
-   "explanation": "Let the number be $x$. Then $x + x^2 = 72$, so $x^2 + x - 72 = 0$. Look for two numbers with product $-72$ and sum 1: they are 9 and $-8$, so $(x + 9)(x - 8) = 0$ and $x = -9$ or $x = 8$. The number is positive, so it is 8; check: $8 + 64 = 72$.",
-   "rationales": {
-    "B": "This comes from factoring $x^2 + x - 72$ as $(x - 9)(x + 8)$, a sign error; $9 + 81 = 90$, not 72.",
-    "C": "This solves the equation but is not positive; the problem states that the number is positive.",
-    "D": "This halves 72 as if the number and its square were equal; $36 + 1{,}296$ is far greater than 72."
-   }
-  },
-  {
-   "id": "b-nonlinear-equations-0081",
+   "id": "b-nonlinear-equations-0503",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -419,9 +419,9 @@
    "source": "original",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "The sum of the squares of two consecutive positive even integers is 340. What is the lesser of the two integers?",
-   "answer": "12",
-   "explanation": "Let the integers be $n$ and $n + 2$. Then $n^2 + (n + 2)^2 = 340$, so $2n^2 + 4n + 4 = 340$, or $n^2 + 2n - 168 = 0$. Factor: $(n + 14)(n - 12) = 0$. The integers are positive, so $n = 12$ and the pair is 12 and 14; check: $144 + 196 = 340$."
+   "prompt": "A computer program takes a number as its input, adds 3 to it, squares the result, and then subtracts 9 times the input to produce its output. If the input is positive and the output is 37, what is the input?",
+   "answer": "7",
+   "explanation": "Let $n$ be the input. The program computes $(n + 3)^2 - 9n$, which must equal 37. Expanding gives $n^2 + 6n + 9 - 9n = 37$, so $n^2 - 3n - 28 = 0$. This factors as $(n - 7)(n + 4) = 0$, and the input is positive, so $n = 7$. Check: $(7 + 3)^2 - 9(7) = 100 - 63 = 37$."
   }
  ]
 }

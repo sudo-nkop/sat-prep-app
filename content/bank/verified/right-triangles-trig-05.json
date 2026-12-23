@@ -1,42 +1,39 @@
 {
  "questions": [
   {
-   "id": "b-right-triangles-trig-0121",
+   "id": "b-right-triangles-trig-0502",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "The side lengths of a right triangle are $x$, $x+7$, and $x+8$. What is the sine of the triangle's smallest angle?",
+   "prompt": "A drone flies $14$ kilometers due east from its launch point. It then turns and flies $16$ kilometers in a straight line in the direction $60^\\circ$ north of east. How far, in kilometers, is the drone from its launch point?",
    "choices": {
-    "A": "$\\frac{12}{13}$",
-    "B": "$\\frac{5}{12}$",
-    "C": "$\\frac{5}{13}$",
-    "D": "$\\frac{3}{11}$"
+    "A": "$30$",
+    "B": "$2\\sqrt{113}$",
+    "C": "$2\\sqrt{57}$",
+    "D": "$26$"
    },
-   "answer": "C",
-   "explanation": "The longest side, $x+8$, is the hypotenuse, so $x^2+(x+7)^2=(x+8)^2$. Expanding gives $2x^2+14x+49=x^2+16x+64$, so $x^2-2x-15=0$ and $(x-5)(x+3)=0$. Since $x>0$, $x=5$ and the sides are $5$, $12$, $13$. The smallest angle is opposite the side of length $5$, so its sine is $\\frac{5}{13}$.",
+   "answer": "D",
+   "explanation": "Split the second part of the flight into an east part and a north part. The east part is $16\\cos60^\\circ=8$ kilometers and the north part is $16\\sin60^\\circ=8\\sqrt{3}$ kilometers. In total the drone is $14+8=22$ kilometers east and $8\\sqrt{3}$ kilometers north of its launch point. The distance is $\\sqrt{22^2+(8\\sqrt{3})^2}=\\sqrt{484+192}=\\sqrt{676}=26$ kilometers.",
    "rationales": {
-    "A": "This is the sine of the larger acute angle (equivalently the cosine of the smallest angle); the smallest angle is opposite the shortest side, $5$.",
-    "B": "This is the tangent of the smallest angle, opposite over adjacent, rather than opposite over the hypotenuse $13$.",
-    "D": "This comes from a sign slip that gives $x^2+2x-15=0$ and $x=3$; the sides $3$, $10$, $11$ do not even form a right triangle."
+    "A": "This adds the two flight lengths, $14+16$, which would be the distance only if the drone had not turned.",
+    "B": "This treats the turn as a right angle, $\\sqrt{14^2+16^2}=\\sqrt{452}$, but the second part of the flight also carries the drone farther east.",
+    "C": "This subtracts the east part of the second flight, $14-8=6$, as if the drone had turned back toward the west."
    },
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0122",
+   "id": "b-right-triangles-trig-0503",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A shelf bracket is shaped like a right triangle. Its legs have lengths $x$ inches and $(x+1)$ inches, and its hypotenuse has length $(x+9)$ inches. What is the tangent of the angle opposite the longer leg?",
-   "answer": "21/20",
-   "accept": [
-    "1.05"
-   ],
-   "explanation": "By the Pythagorean theorem, $x^2+(x+1)^2=(x+9)^2$, so $2x^2+2x+1=x^2+18x+81$, which simplifies to $x^2-16x-80=0$, or $(x-20)(x+4)=0$. A length must be positive, so $x=20$: the legs are $20$ and $21$ and the hypotenuse is $29$. The angle opposite the longer leg ($21$) has adjacent leg $20$, so its tangent is $\\frac{21}{20}=1.05$.",
+   "prompt": "Two rectangular signs have diagonals of the same length. On the first sign, the diagonal makes an angle with the bottom edge whose sine is $\\frac{3}{5}$, and the bottom edge is $52$ inches long. On the second sign, the diagonal makes an angle with the bottom edge whose sine is $\\frac{5}{13}$. How long, in inches, is the bottom edge of the second sign?",
+   "answer": "60",
+   "explanation": "The bottom edge is the leg next to the angle, so the cosine is needed. On the first sign the cosine is $\\sqrt{1-\\left(\\frac{3}{5}\\right)^2}=\\frac{4}{5}$, so the diagonal is $52\\div\\frac{4}{5}=65$ inches. On the second sign the cosine is $\\sqrt{1-\\left(\\frac{5}{13}\\right)^2}=\\frac{12}{13}$. Its diagonal is also $65$ inches, so its bottom edge is $65\\cdot\\frac{12}{13}=60$ inches.",
    "source": "original"
   },
   {
@@ -86,25 +83,25 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0125",
+   "id": "b-right-triangles-trig-0504",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Point $D$ lies on hypotenuse $AB$ so that segment $CD$ is perpendicular to $AB$. If $AD=9$ and $DB=16$, what is the value of $\\sin A$?",
+   "prompt": "In triangle $PQR$, angles $Q$ and $R$ are acute, $\\tan Q=\\frac{3}{2}$, and $\\tan R=\\frac{3}{4}$. The area of triangle $PQR$ is $36$. What is the length of $\\overline{PR}$?",
    "choices": {
-    "A": "$\\frac{3}{5}$",
-    "B": "$\\frac{4}{5}$",
-    "C": "$\\frac{3}{4}$",
-    "D": "$\\frac{9}{16}$"
+    "A": "$6$",
+    "B": "$10$",
+    "C": "$12$",
+    "D": "$2\\sqrt{13}$"
    },
    "answer": "B",
-   "explanation": "The altitude to the hypotenuse creates similar triangles, so $CD^2=AD\\cdot DB=9\\cdot 16=144$ and $CD=12$. In right triangle $ACD$, $AC=\\sqrt{9^2+12^2}=15$; also $AB=25$ and $BC=\\sqrt{25^2-15^2}=20$. Then $\\sin A=\\frac{BC}{AB}=\\frac{20}{25}=\\frac{4}{5}$ (the same as $\\frac{CD}{AC}=\\frac{12}{15}$ in the smaller triangle).",
+   "explanation": "Draw the altitude $\\overline{PS}$ to side $\\overline{QR}$ and let its length be $h$. From the tangents, $QS=h\\div\\frac{3}{2}=\\frac{2h}{3}$ and $SR=h\\div\\frac{3}{4}=\\frac{4h}{3}$, so $QR=2h$. The area is $\\frac{1}{2}(2h)(h)=h^2=36$, so $h=6$ and $SR=8$. In right triangle $PSR$, $PR=\\sqrt{6^2+8^2}=10$.",
    "rationales": {
-    "A": "This is $\\cos A=\\frac{AC}{AB}=\\frac{15}{25}$; the sine of $A$ uses the opposite side $BC$, not the adjacent side.",
-    "C": "This is $\\frac{AC}{BC}=\\frac{15}{20}$, which is $\\tan B$; the ratio is inverted and has no hypotenuse in it.",
-    "D": "This is just the ratio of the two hypotenuse segments, $\\frac{AD}{DB}$, which is not a trigonometric ratio of angle $A$."
+    "A": "This is the length of the altitude from $P$ to $\\overline{QR}$, not the length of a side of the triangle.",
+    "C": "This is the length of side $\\overline{QR}$, the base on which the altitude stands, not side $\\overline{PR}$.",
+    "D": "This is the length of side $\\overline{PQ}$, the side next to angle $Q$: $\\sqrt{4^2+6^2}=\\sqrt{52}$."
    },
    "source": "original"
   },
@@ -122,25 +119,25 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0127",
+   "id": "b-right-triangles-trig-0505",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "In right triangle $JKL$, angle $K$ is the right angle, and $KM$ is the altitude from $K$ to hypotenuse $JL$. If $KM=6$ and $\\tan J=\\frac{2}{3}$, what is the length of $JL$?",
+   "prompt": "In trapezoid $ABCD$, $\\overline{AB}$ is parallel to $\\overline{CD}$, and angles $A$ and $D$ are right angles. If $AB=17$, $CD=10$, and $\\sin B=\\frac{24}{25}$, what is the length of diagonal $\\overline{AC}$?",
    "choices": {
-    "A": "$18$",
-    "B": "$13$",
-    "C": "$15$",
-    "D": "$9$"
+    "A": "$26$",
+    "B": "$25$",
+    "C": "$\\sqrt{865}$",
+    "D": "$24$"
    },
-   "answer": "B",
-   "explanation": "In right triangle $JMK$, $\\tan J=\\frac{KM}{JM}$, so $JM=6\\div\\frac{2}{3}=9$. In right triangle $KML$, angle $MKL=90^\\circ-\\angle L=\\angle J$, so $\\tan(\\angle MKL)=\\frac{ML}{KM}=\\frac{2}{3}$ and $ML=6\\cdot\\frac{2}{3}=4$. Therefore $JL=JM+ML=9+4=13$. (Check: $KM^2=JM\\cdot ML=36$.)",
+   "answer": "A",
+   "explanation": "Draw a perpendicular from $C$ to $\\overline{AB}$, meeting it at $E$. Then $AECD$ is a rectangle, so $AE=CD=10$ and $EB=17-10=7$. In right triangle $CEB$, $\\sin B=\\frac{24}{25}$ means the sides $CE$, $EB$, and $CB$ are in the ratio $24:7:25$. Since $EB=7$, the height $CE$ is $24$. In right triangle $AEC$, $AC=\\sqrt{10^2+24^2}=\\sqrt{676}=26$.",
    "rationales": {
-    "A": "This assumes the altitude meets $JL$ at its midpoint so that $ML=JM=9$; that only happens when the legs are equal.",
-    "C": "This adds $JM=9$ and the altitude $KM=6$, but the altitude is not part of the hypotenuse $JL$.",
-    "D": "This is only segment $JM$; the hypotenuse also includes segment $ML=4$ on the other side of $M$."
+    "B": "This is the length of the slanted side $\\overline{BC}$, the hypotenuse of the triangle with legs $7$ and $24$.",
+    "C": "This is the length of the other diagonal, $\\overline{BD}$, which spans the full base: $\\sqrt{17^2+24^2}$.",
+    "D": "This is the height of the trapezoid, the length of $\\overline{AD}$, which is only one leg of the right triangle that has $\\overline{AC}$ as its hypotenuse."
    },
    "source": "original"
   },
@@ -375,25 +372,25 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0139",
+   "id": "b-right-triangles-trig-0506",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "For an acute angle $\\theta$, $\\sin\\theta=\\frac{x-1}{x+1}$, where $x>1$. Which expression is equal to $\\cos\\theta$?",
+   "prompt": "A straight cable $L$ meters long runs from the top of a vertical pole to a point on level ground, where $L>1$. The pole is $1$ meter shorter than the cable. If the cable makes an angle of measure $\\theta$ with the ground, which expression is equal to $\\cos\\theta$?",
    "choices": {
-    "A": "$\\frac{x-1}{2\\sqrt{x}}$",
-    "B": "$\\frac{2x}{x+1}$",
-    "C": "$\\frac{\\sqrt{2x}}{x+1}$",
-    "D": "$\\frac{2\\sqrt{x}}{x+1}$"
+    "A": "$\\frac{L-1}{L}$",
+    "B": "$\\frac{\\sqrt{2L+1}}{L}$",
+    "C": "$\\frac{\\sqrt{2L-1}}{L}$",
+    "D": "$\\frac{\\sqrt{2L-1}}{L-1}$"
    },
-   "answer": "D",
-   "explanation": "Model $\\theta$ in a right triangle with opposite side $x-1$ and hypotenuse $x+1$. The adjacent side is $\\sqrt{(x+1)^2-(x-1)^2}=\\sqrt{(x^2+2x+1)-(x^2-2x+1)}=\\sqrt{4x}=2\\sqrt{x}$. So $\\cos\\theta=\\frac{2\\sqrt{x}}{x+1}$. Check with $x=4$: $\\sin\\theta=\\frac{3}{5}$ and $\\cos\\theta=\\frac{4}{5}$.",
+   "answer": "C",
+   "explanation": "The cable is the hypotenuse, with length $L$, and the pole is the leg opposite $\\theta$, with length $L-1$. The leg along the ground is $\\sqrt{L^2-(L-1)^2}=\\sqrt{L^2-(L^2-2L+1)}=\\sqrt{2L-1}$. Cosine is the adjacent leg over the hypotenuse, so $\\cos\\theta=\\frac{\\sqrt{2L-1}}{L}$. Check with $L=5$: the pole is $4$, the ground distance is $3$, and $\\cos\\theta=\\frac{3}{5}$.",
    "rationales": {
-    "A": "This is $\\tan\\theta$, opposite over adjacent; cosine needs the adjacent side over the hypotenuse $x+1$.",
-    "B": "This uses $4x$ as the adjacent side length instead of its square root; $4x$ is the square of the adjacent side.",
-    "C": "This comes from a subtraction error, $(x+1)^2-(x-1)^2=2x$; the difference is actually $4x$."
+    "A": "This is $\\sin\\theta$, the height of the pole over the length of the cable, not the ground distance over the length of the cable.",
+    "B": "This comes from a sign error: subtracting $L^2-2L+1$ from $L^2$ gives $2L-1$, not $2L+1$.",
+    "D": "This divides the ground distance by the height of the pole; cosine divides it by the hypotenuse, which is the cable."
    },
    "source": "original"
   },
@@ -457,25 +454,25 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0143",
+   "id": "b-right-triangles-trig-0507",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "A sail is shaped like a right triangle with a perimeter of $60$ feet and a hypotenuse of $26$ feet. What is the tangent of the larger acute angle of the sail?",
+   "prompt": "Triangle $ABC$ is equilateral with sides of length $12$. Point $P$ lies on side $\\overline{BC}$ so that $BP=4$. What is the value of $\\tan(\\angle PAB)$?",
    "choices": {
-    "A": "$\\frac{12}{5}$",
-    "B": "$\\frac{5}{12}$",
-    "C": "$\\frac{12}{13}$",
-    "D": "$\\frac{5}{13}$"
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{\\sqrt{3}}{3}$",
+    "C": "$\\frac{\\sqrt{3}}{6}$",
+    "D": "$\\frac{\\sqrt{3}}{5}$"
    },
-   "answer": "A",
-   "explanation": "Let the legs be $a$ and $b$. Then $a+b=60-26=34$ and $a^2+b^2=26^2=676$. Since $(a+b)^2=a^2+b^2+2ab$, $1156=676+2ab$, so $ab=240$. Two numbers with sum $34$ and product $240$ are $10$ and $24$. The larger acute angle is opposite the leg $24$, so its tangent is $\\frac{24}{10}=\\frac{12}{5}$.",
+   "answer": "D",
+   "explanation": "Draw a perpendicular from $P$ to $\\overline{AB}$, meeting it at $F$. Angle $B$ measures $60^\\circ$, so in right triangle $PFB$, $BF=4\\cos60^\\circ=2$ and $PF=4\\sin60^\\circ=2\\sqrt{3}$. Then $AF=12-2=10$. In right triangle $AFP$, $\\tan(\\angle PAB)=\\frac{PF}{AF}=\\frac{2\\sqrt{3}}{10}=\\frac{\\sqrt{3}}{5}$.",
    "rationales": {
-    "B": "This is the tangent of the smaller acute angle; the larger angle is opposite the longer leg, $24$.",
-    "C": "This is the sine of the larger acute angle, $\\frac{24}{26}$, not the tangent.",
-    "D": "This is the cosine of the larger angle, adjacent leg $10$ over hypotenuse $26$, not opposite over adjacent."
+    "A": "This is $\\frac{BP}{AB}=\\frac{4}{12}$, which would be the tangent only if angle $B$ were a right angle.",
+    "B": "This is $\\tan30^\\circ$, which assumes that $\\overline{AP}$ cuts the $60^\\circ$ angle in half; that happens only when $P$ is the midpoint of $\\overline{BC}$.",
+    "C": "This divides the height $2\\sqrt{3}$ by the whole side, $12$, instead of by $AF=10$."
    },
    "source": "original"
   }

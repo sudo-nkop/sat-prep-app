@@ -24,42 +24,39 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0182",
+   "id": "b-lines-angles-triangles-0505",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
-   "prompt": "Two rays start at point $O$ and form an angle of $x^\\circ$, where $0<x<30$. Points $P$ and $R$ lie on the first ray, with $P$ between $O$ and $R$, and points $Q$ and $S$ lie on the second ray, with $Q$ between $O$ and $S$. The four segments $\\overline{OP}$, $\\overline{PQ}$, $\\overline{QR}$, and $\\overline{RS}$ all have the same length. Which expression represents the measure, in degrees, of $\\angle QRS$?",
+   "prompt": "In triangle $ABC$, $\\angle C$ is a right angle and the measure of $\\angle A$ is $a^\\circ$, where $a < 45$. Point $D$ lies on $\\overline{AB}$ so that $CD = CB$, and $D$ is not the same point as $B$. Which expression represents the measure, in degrees, of $\\angle ACD$?",
    "choices": {
-    "A": "$6x$",
-    "B": "$3x$",
-    "C": "$180-4x$",
-    "D": "$180-6x$"
+    "A": "$2a$",
+    "B": "$90 - a$",
+    "C": "$90 - 2a$",
+    "D": "$90 + a$"
    },
-   "answer": "D",
-   "explanation": "Work outward one isosceles triangle at a time, using the exterior angle theorem at each step. In triangle $OPQ$, $OP=PQ$, so $\\angle PQO=\\angle O=x$, and the exterior angle at $P$ is $\\angle QPR=x+x=2x$. In triangle $PQR$, $PQ=QR$, so $\\angle QRP=\\angle QPR=2x$. Now $\\angle RQS$ is an exterior angle of triangle $OQR$, so $\\angle RQS=\\angle O+\\angle ORQ=x+2x=3x$. In triangle $QRS$, $QR=RS$, so $\\angle RSQ=\\angle RQS=3x$, and the apex angle is $\\angle QRS=180-3x-3x=180-6x$.",
+   "answer": "C",
+   "explanation": "Since $\\angle C$ is a right angle, $\\angle B$ measures $90 - a$ degrees. In triangle $BCD$, $CD = CB$, so the angles opposite those sides are equal, and $\\angle CDB$ also measures $90 - a$ degrees. The third angle of that triangle is $\\angle BCD = 180 - 2(90 - a) = 2a$ degrees. Because $D$ lies on $\\overline{AB}$, $\\angle BCD$ and $\\angle ACD$ together form the right angle at $C$. So $\\angle ACD$ measures $90 - 2a$ degrees.",
    "rationales": {
-    "A": "This adds the two base angles of triangle $QRS$ ($3x+3x$) instead of subtracting their sum from $180^\\circ$ to get the third angle.",
-    "B": "This is $\\angle RQS$, a base angle of triangle $QRS$; the question asks for the apex angle at $R$, which is opposite the base $\\overline{QS}$.",
-    "C": "This is $\\angle PQR$, the apex angle of the second triangle $PQR$; the chain needs one more isosceles triangle, $QRS$, to reach the requested angle."
+    "A": "This is the measure of $\\angle BCD$, the other part of the right angle at $C$, not $\\angle ACD$.",
+    "B": "This is the measure of $\\angle B$, which also equals $\\angle CDB$, not $\\angle ACD$.",
+    "D": "This is the measure of $\\angle ADC$, the supplement of $\\angle CDB$, not $\\angle ACD$."
    },
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0183",
+   "id": "b-lines-angles-triangles-0506",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In trapezoid $ABCD$, side $\\overline{AB}$ is parallel to side $\\overline{CD}$, $AB=12$, and $CD=18$. Diagonals $\\overline{AC}$ and $\\overline{BD}$ intersect at point $E$. A segment through $E$, parallel to $\\overline{AB}$, has one endpoint $P$ on leg $\\overline{AD}$ and the other endpoint $Q$ on leg $\\overline{BC}$. What is the length of $\\overline{PQ}$?",
-   "answer": "72/5",
-   "accept": [
-    "14.4"
-   ],
-   "explanation": "Because $\\overline{AB}\\parallel\\overline{CD}$, triangles $ABE$ and $CDE$ are similar by AA (vertical angles at $E$ and alternate interior angles), so $\\frac{AE}{EC}=\\frac{AB}{CD}=\\frac{12}{18}=\\frac{2}{3}$, which means $\\frac{AE}{AC}=\\frac{2}{5}$. In triangle $ACD$, $\\overline{PE}\\parallel\\overline{DC}$, so triangle $APE$ is similar to triangle $ADC$ and $PE=\\frac{2}{5}\\cdot18=\\frac{36}{5}$. In the same way, $\\frac{BE}{BD}=\\frac{2}{5}$, and triangle $BQE$ is similar to triangle $BCD$, so $EQ=\\frac{2}{5}\\cdot18=\\frac{36}{5}$. Therefore $PQ=\\frac{36}{5}+\\frac{36}{5}=\\frac{72}{5}=14.4$.",
+   "prompt": "In triangle $ABC$, $\\angle C$ is a right angle, $AC = 10$, and $BC = 24$. Point $D$ lies on $\\overline{BC}$, and point $E$ lies on $\\overline{AB}$ so that $\\overline{DE}$ is perpendicular to $\\overline{AB}$. The length of $\\overline{BD}$ is $13$. What is the perimeter of quadrilateral $ACDE$?",
+   "answer": "40",
+   "explanation": "By the Pythagorean theorem, $AB = \\sqrt{10^2 + 24^2} = 26$. Triangles $BDE$ and $BAC$ share $\\angle B$, and each has a right angle (at $E$ and at $C$), so they are similar. The hypotenuses are $BD = 13$ and $BA = 26$, so each side of triangle $BDE$ is half the corresponding side of triangle $BAC$: $DE = \\frac{1}{2}(10) = 5$ and $BE = \\frac{1}{2}(24) = 12$. Then $CD = 24 - 13 = 11$ and $EA = 26 - 12 = 14$. The perimeter is $AC + CD + DE + EA = 10 + 11 + 5 + 14 = 40$.",
    "source": "original"
   },
   {
@@ -109,25 +106,25 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0186",
+   "id": "b-lines-angles-triangles-0507",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
-   "difficulty": 3,
-   "prompt": "The interior angles of a convex polygon form an arithmetic sequence. The smallest interior angle measures $120^\\circ$, and each angle in the sequence is $5^\\circ$ greater than the one before it. How many sides does the polygon have?",
+   "difficulty": 2,
+   "prompt": "Polygons $P$ and $Q$ are convex. Polygon $P$ has $8$ more sides than polygon $Q$, and the sum of the measures of the interior angles of polygon $P$ is $3$ times the sum of the measures of the interior angles of polygon $Q$. How many sides does polygon $P$ have?",
    "choices": {
-    "A": "$9$",
-    "B": "$16$",
-    "C": "$12$",
-    "D": "$25$"
+    "A": "$6$",
+    "B": "$12$",
+    "C": "$14$",
+    "D": "$15$"
    },
-   "answer": "A",
-   "explanation": "With $n$ sides, the angles are $120, 125, \\ldots, 120+5(n-1)$, whose sum is $\\frac{n}{2}\\left(240+5(n-1)\\right)$. This must equal $180(n-2)$: $240n+5n^2-5n=360n-720$, so $5n^2-125n+720=0$, or $n^2-25n+144=0$, giving $(n-9)(n-16)=0$. If $n=16$, the largest angle would be $120+5\\cdot15=195^\\circ$, which is impossible in a convex polygon (every interior angle must be less than $180^\\circ$). If $n=9$, the largest angle is $160^\\circ$, which works. The polygon has $9$ sides.",
+   "answer": "C",
+   "explanation": "The interior angles of a convex polygon with $n$ sides have a sum of $180(n - 2)$ degrees. If polygon $Q$ has $q$ sides, then polygon $P$ has $q + 8$ sides, so $180(q + 8 - 2) = 3 \\cdot 180(q - 2)$. Dividing by $180$ gives $q + 6 = 3q - 6$, so $2q = 12$ and $q = 6$. Polygon $P$ has $6 + 8 = 14$ sides. This checks: the sums are $180(12) = 2{,}160$ degrees and $180(4) = 720$ degrees, and $2{,}160 = 3(720)$.",
    "rationales": {
-    "B": "This root of the quadratic gives a largest angle of $195^\\circ$, which cannot occur in a convex polygon, so it must be rejected.",
-    "C": "This results from writing the largest angle as $120+5n$ instead of $120+5(n-1)$, which turns the equation into $(n-12)^2=0$.",
-    "D": "This is the sum of the two roots of $n^2-25n+144=0$, not a root; a polygon's side count must satisfy the equation itself."
+    "A": "This is the number of sides of polygon $Q$, not the number of sides of polygon $P$.",
+    "B": "This treats the angle sum as $180^\\circ$ times the number of sides, so that $q + 8 = 3q$, without subtracting $2$ from each number of sides.",
+    "D": "This subtracts $2$ from the number of sides of polygon $Q$ but not from that of polygon $P$, using $q + 8 = 3(q - 2)$."
    },
    "source": "original"
   },
@@ -155,41 +152,38 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0188",
+   "id": "b-lines-angles-triangles-0508",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
+   "prompt": "In triangle $ABC$, the measure of an exterior angle at vertex $A$ is $40^\\circ$ greater than the measure of an exterior angle at vertex $B$. The measure of the exterior angle at vertex $A$ is also $3$ times the measure of interior angle $C$. What is the measure, in degrees, of interior angle $A$?",
    "type": "free-response",
-   "prompt": "In triangle $ABC$, the bisectors of $\\angle ABC$ and $\\angle ACB$ intersect at point $I$. The measure of $\\angle BIC$ is $4$ times the measure of $\\angle BAC$. What is the measure, in degrees, of $\\angle BAC$?",
-   "answer": "180/7",
-   "accept": [
-    "25.71"
-   ],
-   "explanation": "Let $\\angle BAC=a$. Then $\\angle ABC+\\angle ACB=180-a$, and in triangle $BIC$ the angles at $B$ and $C$ are half of these, totaling $\\frac{180-a}{2}=90-\\frac{a}{2}$. So $\\angle BIC=180-\\left(90-\\frac{a}{2}\\right)=90+\\frac{a}{2}$. Setting $90+\\frac{a}{2}=4a$ gives $90=\\frac{7a}{2}$, so $a=\\frac{180}{7}\\approx25.71$ degrees.",
+   "answer": "48",
+   "explanation": "Let $a$, $b$, and $c$ be the degree measures of the interior angles at $A$, $B$, and $C$. An exterior angle at $A$ measures $b+c$, so $b+c=3c$ and $b=2c$. The exterior angles at $A$ and $B$ measure $180-a$ and $180-b$, so $180-a=(180-b)+40$ and $a=b-40=2c-40$. Then $(2c-40)+2c+c=180$, so $5c=220$ and $c=44$. The measure of interior angle $A$ is $2(44)-40=48$ degrees.",
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0189",
+   "id": "b-lines-angles-triangles-0509",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
-   "prompt": "In triangle $ABC$, the measure of $\\angle BAC$ is $52^\\circ$. Side $\\overline{BC}$ is extended past $C$ to point $X$. The bisector of $\\angle ABC$ and the bisector of $\\angle ACX$ intersect at point $E$. What is the measure, in degrees, of $\\angle BEC$?",
+   "prompt": "Canal Street and River Street are straight and parallel. Two other straight streets, Mill Street and Grove Street, each cross both of them. The acute angle between Mill Street and Canal Street measures $58^\\circ$, and the acute angle between Grove Street and Canal Street measures $47^\\circ$. Mill Street, Grove Street, and River Street form the three sides of a triangular park. Which of the following could be the measure of the park's angle at the corner where Mill Street and Grove Street meet?",
    "choices": {
-    "A": "$52$",
-    "B": "$64$",
-    "C": "$116$",
-    "D": "$26$"
+    "A": "$11^\\circ$",
+    "B": "$32^\\circ$",
+    "C": "$43^\\circ$",
+    "D": "$105^\\circ$"
    },
-   "answer": "D",
-   "explanation": "Let $\\angle ABC=b$. The exterior angle $\\angle ACX$ equals the sum of the remote interior angles, $52+b$, so its bisector makes $\\angle ECX=\\frac{52+b}{2}=26+\\frac{b}{2}$. In triangle $EBC$, $\\angle ECX$ is an exterior angle at $C$, so it equals $\\angle EBC+\\angle BEC$. Since $\\angle EBC=\\frac{b}{2}$, we get $26+\\frac{b}{2}=\\frac{b}{2}+\\angle BEC$, so $\\angle BEC=26^\\circ$, no matter what $b$ is.",
+   "answer": "A",
+   "explanation": "Because the streets are parallel, Mill Street and Grove Street also make acute angles of $58^\\circ$ and $47^\\circ$ with River Street. The park's angle at each corner on River Street is either that acute angle or its supplement. If both are acute, the third angle is $180 - 58 - 47 = 75$ degrees. If the angle at Mill Street is the supplement, $122^\\circ$, the third angle is $180 - 122 - 47 = 11$ degrees. If the angle at Grove Street were $133^\\circ$, the sum $133 + 58$ would already be more than $180$, which is impossible. So the angle is $75^\\circ$ or $11^\\circ$, and only $11^\\circ$ is listed.",
    "rationales": {
-    "A": "This is the full angle at $A$; both bisected angles contribute half-angles, so the result is half of $52^\\circ$.",
-    "B": "This is $90-\\frac{52}{2}$, the angle formed when both bisectors are of exterior angles; here the bisector at $B$ is of an interior angle.",
-    "C": "This is $90+\\frac{52}{2}$, the angle formed by two interior angle bisectors; the bisector at $C$ here is of the exterior angle $\\angle ACX$."
+    "B": "This is $90^\\circ - 58^\\circ$, which would require Grove Street to be perpendicular to River Street.",
+    "C": "This is $90^\\circ - 47^\\circ$, which would require Mill Street to be perpendicular to River Street.",
+    "D": "This is the sum of the two acute angles. The park's third angle would be $180^\\circ - 105^\\circ$, not $105^\\circ$."
    },
    "source": "original"
   },
@@ -322,16 +316,16 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0196",
+   "id": "b-lines-angles-triangles-0510",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
-   "difficulty": 3,
+   "difficulty": 2,
    "type": "free-response",
-   "prompt": "In an isosceles triangle, one angle measures $x^\\circ$ and another angle measures $(2x-20)^\\circ$. What is the sum of all possible values of $x$?",
-   "answer": "114",
-   "explanation": "An isosceles triangle has two equal angles, so there are three cases. (1) The two given angles are the equal pair: $x=2x-20$, so $x=20$, giving angles $20^\\circ$, $20^\\circ$, and $140^\\circ$. (2) The third angle equals $x$: $2x+(2x-20)=180$, so $x=50$, giving $50^\\circ$, $50^\\circ$, and $80^\\circ$. (3) The third angle equals $2x-20$: $x+2(2x-20)=180$, so $5x=220$ and $x=44$, giving $44^\\circ$, $68^\\circ$, and $68^\\circ$. All three triangles are valid, so the sum is $20+50+44=114$.",
+   "prompt": "Lines $\\ell$ and $m$ are parallel and are cut by a transversal. One pair of corresponding angles has measures $(5x + y)^\\circ$ and $(3x + 4y)^\\circ$. An angle that forms a linear pair with one of these two angles measures $(3x + 5y)^\\circ$. What is the value of $x + y$?",
+   "answer": "25",
+   "explanation": "Corresponding angles formed by parallel lines are equal, so $5x + y = 3x + 4y$, which gives $2x = 3y$, or $x = 1.5y$. Angles in a linear pair add up to $180^\\circ$, so $(5x + y) + (3x + 5y) = 180$, or $8x + 6y = 180$. Substituting $x = 1.5y$ gives $12y + 6y = 180$, so $y = 10$ and $x = 15$. As a check, the corresponding angles are both $85^\\circ$ and the other angle is $95^\\circ$. The value of $x + y$ is $25$.",
    "source": "original"
   },
   {
@@ -371,85 +365,85 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0199",
+   "id": "b-lines-angles-triangles-0511",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
-   "prompt": "In convex pentagon $ABCDE$, all five diagonals are drawn, forming a five-pointed star. The angle at each point of the star is the angle between the two diagonals drawn from that vertex: $\\angle CAD$, $\\angle DBE$, $\\angle ECA$, $\\angle ADB$, and $\\angle BEC$. If $\\angle CAD=31^\\circ$, $\\angle DBE=35^\\circ$, $\\angle ECA=39^\\circ$, and $\\angle ADB=42^\\circ$, what is the measure, in degrees, of $\\angle BEC$?",
+   "prompt": "In triangle $ABC$, side $\\overline{BC}$ is extended past $C$ to point $D$. Ray $CE$ bisects $\\angle ACD$ and is parallel to $\\overline{AB}$. The measure of $\\angle ABC$ is $(3x)^\\circ$, and the measure of $\\angle ACB$ is $(5x-18)^\\circ$. What is the measure, in degrees, of $\\angle BAC$?",
    "choices": {
-    "A": "$33$",
-    "B": "$36$",
-    "C": "$213$",
-    "D": "$72$"
+    "A": "$54$",
+    "B": "$72$",
+    "C": "$27$",
+    "D": "$108$"
    },
    "answer": "A",
-   "explanation": "Let diagonal $\\overline{BE}$ cross $\\overline{AC}$ at $G$ and $\\overline{AD}$ at $H$, forming small triangle $AGH$ at the star point $A$. Its angle at $A$ is $\\angle CAD$. Since $A$, $H$, $D$ are collinear, $\\angle AHG$ is an exterior angle of triangle $BHD$, so $\\angle AHG=\\angle DBE+\\angle ADB$. Since $A$, $G$, $C$ are collinear, $\\angle AGH$ is an exterior angle of triangle $CGE$, so $\\angle AGH=\\angle ECA+\\angle BEC$. The angles of triangle $AGH$ sum to $180^\\circ$, so all five star-point angles sum to $180^\\circ$. Therefore $\\angle BEC=180-(31+35+39+42)=180-147=33^\\circ$.",
    "rationales": {
-    "B": "This is the point angle of a regular pentagon's star ($\\frac{180}{5}$); this pentagon is not regular, so its point angles are not all equal.",
-    "C": "This assumes the five point angles add to $360^\\circ$; the exterior-angle argument collects them into a single triangle, so they add to $180^\\circ$.",
-    "D": "This uses $\\frac{360}{5}$, the exterior angle of a regular pentagon, as if each star point had a fixed measure; the four given angles already rule that out."
+    "B": "This is the measure of $\\angle ACB$, found by substituting $x=18$ into $5x-18$, not the measure of $\\angle BAC$.",
+    "C": "This sets $3x$ equal to $5x-18$, but $\\angle ABC$ is equal to $\\angle ECD$, not to $\\angle ACB$.",
+    "D": "This is the measure of the exterior angle $\\angle ACD$, which is twice the measure of $\\angle BAC$."
    },
+   "explanation": "Since ray $CE$ is parallel to $\\overline{AB}$, $\\angle ABC$ and $\\angle ECD$ are corresponding angles, and $\\angle BAC$ and $\\angle ACE$ are alternate interior angles. Ray $CE$ bisects $\\angle ACD$, so $\\angle ACE$ and $\\angle ECD$ have equal measures. That means $\\angle BAC$ and $\\angle ABC$ each measure $(3x)^\\circ$. The angles of the triangle add up to $180^\\circ$, so $3x+3x+(5x-18)=180$. Then $11x=198$ and $x=18$, so $\\angle BAC$ measures $3(18)=54$ degrees.",
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0200",
+   "id": "b-lines-angles-triangles-0512",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
-   "prompt": "A long strip of paper has straight, parallel edges $\\ell$ and $m$. The strip is folded along a straight crease $\\overline{PQ}$, with $P$ on edge $\\ell$ and $Q$ on edge $m$, and the crease makes an acute angle of $35^\\circ$ with edge $m$. After the fold, the flipped portion of edge $m$ is a straight edge that starts at $Q$ and crosses edge $\\ell$ at point $R$. What is the measure, in degrees, of $\\angle PRQ$?",
+   "prompt": "In triangle $ABC$, the measure of $\\angle B$ is $b^\\circ$ and the measure of $\\angle C$ is $c^\\circ$, where $b<c<90$. Point $D$ lies on side $\\overline{BC}$, between $B$ and $C$, so that $AD=AC$. Which expression represents the measure, in degrees, of $\\angle BAD$?",
    "choices": {
-    "A": "$70$",
-    "B": "$145$",
-    "C": "$110$",
-    "D": "$35$"
+    "A": "$180-b-c$",
+    "B": "$180-2c$",
+    "C": "$c-b$",
+    "D": "$b+c$"
    },
    "answer": "C",
-   "explanation": "Folding reflects the flipped part across the crease, so the folded edge $\\overline{QR}$ makes the same $35^\\circ$ angle with the crease that edge $m$ did: $\\angle PQR=35^\\circ$. Because $\\ell\\parallel m$, the crease makes alternate interior angles of $35^\\circ$ with the two edges, so $\\angle QPR=35^\\circ$. Triangle $PQR$ therefore has two $35^\\circ$ angles, and $\\angle PRQ=180-35-35=110^\\circ$.",
    "rationales": {
-    "A": "This is the angle between the folded edge and edge $m$ (twice $35^\\circ$), which also equals the acute angle at $R$ outside the triangle; $\\angle PRQ$ is its supplement.",
-    "B": "This is $180-35$, the obtuse angle between the crease and an edge; it uses only one of the two $35^\\circ$ angles of triangle $PQR$.",
-    "D": "This is the angle at $P$ or at $Q$ in triangle $PQR$, not the angle at $R$, which is opposite the crease."
+    "A": "This is the measure of the whole angle $\\angle BAC$, and $\\angle DAC$ still has to be subtracted from it.",
+    "B": "This is the measure of $\\angle DAC$ in the isosceles triangle $ADC$, not the measure of $\\angle BAD$.",
+    "D": "This adds the two measures, but the exterior angle at $D$ equals $b^\\circ$ plus the measure of $\\angle BAD$, so $b$ must be subtracted."
    },
+   "explanation": "Since $AD=AC$, triangle $ADC$ is isosceles, and $\\angle ADC$ has the same measure as $\\angle C$, which is $c^\\circ$. Angle $ADC$ is an exterior angle of triangle $ABD$, so its measure equals the sum of the measures of $\\angle B$ and $\\angle BAD$. So $c$ equals $b$ plus the measure of $\\angle BAD$, and the measure of $\\angle BAD$ is $(c-b)^\\circ$.",
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0201",
+   "id": "b-lines-angles-triangles-0513",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
-   "prompt": "Point $P$ lies inside acute triangle $ABC$ and is the same distance from all three vertices, so $PA=PB=PC$. The measure of $\\angle BAC$ is $64^\\circ$. What is the measure, in degrees, of $\\angle PBC$?",
+   "prompt": "In triangle $ABC$, $AB=AC$. Point $E$ lies on the line that passes through $C$ and is parallel to $\\overline{AB}$, and points $A$ and $E$ are on the same side of line $BC$. The measure of $\\angle ACE$ is $48^\\circ$. What is the measure, in degrees, of $\\angle BCE$?",
    "choices": {
-    "A": "$32$",
-    "B": "$58$",
-    "C": "$128$",
-    "D": "$26$"
+    "A": "$66$",
+    "B": "$96$",
+    "C": "$132$",
+    "D": "$114$"
    },
    "answer": "D",
-   "explanation": "Segments $\\overline{PA}$, $\\overline{PB}$, and $\\overline{PC}$ split triangle $ABC$ into three isosceles triangles. Let their base angles be $u$ in triangle $PAB$ (at $A$ and $B$), $v$ in triangle $PBC$ (at $B$ and $C$), and $w$ in triangle $PCA$ (at $C$ and $A$). The angles of triangle $ABC$ are $\\angle A=u+w$, $\\angle B=u+v$, and $\\angle C=v+w$, and they sum to $180^\\circ$, so $2(u+v+w)=180$ and $u+v+w=90$. Since $u+w=\\angle A=64$, $v=90-64=26$. So $\\angle PBC=26^\\circ$, whatever the other two angles of the triangle are.",
    "rationales": {
-    "A": "This is half of $\\angle BAC$; it assumes $\\overline{BP}$ splits an angle in half, but $P$ equidistant from the vertices makes base angles equal, not angles bisected.",
-    "B": "This is $\\frac{180-64}{2}$, the base angle of a triangle with a $64^\\circ$ apex at $A$; it treats triangle $ABC$ as isosceles, which is not given.",
-    "C": "This is $\\angle BPC$, the apex angle of isosceles triangle $PBC$; the question asks for the base angle $\\angle PBC=\\frac{180-128}{2}$."
+    "A": "This is the measure of $\\angle ACB$ alone, and the $48^\\circ$ angle between $\\overline{AC}$ and $\\overline{CE}$ still has to be added.",
+    "B": "This uses $48^\\circ$ as the measure of $\\angle ACB$, but $48^\\circ$ is the measure of $\\angle BAC$, the angle between the equal sides.",
+    "C": "This subtracts $48^\\circ$ from $180^\\circ$, which gives the sum of $\\angle ABC$ and $\\angle ACB$ instead of $\\angle BCE$."
    },
+   "explanation": "Since $\\overline{AB}$ is parallel to line $CE$, $\\angle BAC$ and $\\angle ACE$ are alternate interior angles, so $\\angle BAC$ measures $48^\\circ$. Because $AB=AC$, $\\angle ABC$ and $\\angle ACB$ each measure $\\frac{180^\\circ-48^\\circ}{2}=66^\\circ$. Then $\\angle BCE$ is made up of $\\angle ACB$ and $\\angle ACE$, so it measures $66^\\circ+48^\\circ=114^\\circ$.",
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0202",
+   "id": "b-lines-angles-triangles-0514",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In triangle $ABC$, $\\angle ABC$ and $\\angle ACB$ are both acute, and the measure of $\\angle ABC$ is $30^\\circ$ greater than the measure of $\\angle ACB$. Points $H$ and $D$ lie on $\\overline{BC}$ so that $\\overline{AH}$ is perpendicular to $\\overline{BC}$ and $\\overline{AD}$ bisects $\\angle BAC$. What is the measure, in degrees, of $\\angle HAD$?",
-   "answer": "15",
-   "explanation": "Let $\\angle ACB=c$, so $\\angle ABC=c+30$ and $\\angle BAC=180-c-(c+30)=150-2c$. The bisector gives $\\angle BAD=\\frac{150-2c}{2}=75-c$. In right triangle $ABH$, $\\angle BAH=90-(c+30)=60-c$. Both rays $AH$ and $AD$ lie inside $\\angle BAC$, and $\\angle BAH<\\angle BAD$, so $H$ lies between $B$ and $D$ and $\\angle HAD=(75-c)-(60-c)=15^\\circ$. The value of $c$ cancels: the angle between the altitude and the bisector from $A$ is always half the difference of the angles at $B$ and $C$, here $\\frac{30}{2}=15$. (For example, $c=40$ gives angles $70^\\circ$, $70^\\circ$, $40^\\circ$, and $35-20=15$.)",
+   "prompt": "Seen from the side, a folding table has two straight legs, each $50$ inches long, that cross each other. Each leg runs from the floor to the tabletop, and the tabletop is parallel to the floor. The point where the legs cross is $20$ inches from the top end of each leg, measured along the leg. The bottom ends of the two legs are $36$ inches apart on the floor. What is the height, in inches, of the top ends of the legs above the floor?",
+   "answer": "40",
+   "explanation": "Below the crossing point, each leg is $50 - 20 = 30$ inches long. These two pieces and the floor form an isosceles triangle with sides $30$, $30$, and $36$. The height of this triangle splits its base into two $18$-inch halves, so the height is $\\sqrt{30^2 - 18^2} = \\sqrt{576} = 24$ inches. Because the tabletop is parallel to the floor, the triangle above the crossing point is similar to the one below, and the ratio of their sides is $\\frac{20}{30} = \\frac{2}{3}$. Its height is $\\frac{2}{3}(24) = 16$ inches. The total height is $24 + 16 = 40$ inches.",
    "source": "original"
   },
   {
@@ -489,25 +483,25 @@
    "source": "original"
   },
   {
-   "id": "b-lines-angles-triangles-0205",
+   "id": "b-lines-angles-triangles-0515",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "lines-angles-triangles",
-   "difficulty": 3,
-   "prompt": "Square $ABCD$ has its vertices labeled in order around the square. Equilateral triangle $BCE$ is drawn outside the square, sharing side $\\overline{BC}$ with the square. What is the measure, in degrees, of $\\angle AED$?",
+   "difficulty": 2,
+   "prompt": "In triangle $ABC$, point $D$ is the midpoint of $\\overline{AB}$ and point $E$ is the midpoint of $\\overline{AC}$. The measure of $\\angle BAC$ is $(2x + 20)^\\circ$, the measure of $\\angle ADE$ is $(3x + 8)^\\circ$, and the measure of $\\angle DEC$ is $(7x - 18)^\\circ$. What is the measure, in degrees, of $\\angle ACB$?",
    "choices": {
-    "A": "$15$",
-    "B": "$45$",
-    "C": "$30$",
-    "D": "$60$"
+    "A": "$37$",
+    "B": "$66$",
+    "C": "$77$",
+    "D": "$143$"
    },
-   "answer": "C",
-   "explanation": "Since $BE=BC=AB$, triangle $ABE$ is isosceles. Its apex angle is $\\angle ABE=\\angle ABC+\\angle CBE=90+60=150^\\circ$, so $\\angle BEA=\\frac{180-150}{2}=15^\\circ$. By symmetry, triangle $DCE$ is congruent to triangle $ABE$, so $\\angle CED=15^\\circ$. Point $E$ lies outside the square beyond side $\\overline{BC}$, so rays $EA$ and $ED$ lie inside $\\angle BEC$, and $\\angle AED=\\angle BEC-\\angle BEA-\\angle CED=60-15-15=30^\\circ$.",
+   "answer": "A",
+   "explanation": "In triangle $ADE$, $\\angle DEC$ is the exterior angle at $E$, so it equals the sum of the angles at $A$ and $D$: $7x - 18 = (2x + 20) + (3x + 8)$. This gives $2x = 46$, so $x = 23$ and $\\angle DEC = 7(23) - 18 = 143$ degrees. Because $D$ and $E$ are midpoints of two sides, $\\overline{DE}$ is parallel to $\\overline{BC}$. Then $\\angle DEC$ and $\\angle ACB$ are same-side interior angles, so $\\angle ACB = 180 - 143 = 37$ degrees.",
    "rationales": {
-    "A": "This is $\\angle BEA$ (or $\\angle CED$), one of the base angles of the isosceles triangles; it still has to be subtracted twice from $\\angle BEC$.",
-    "B": "This treats $\\overline{EA}$ as if it met side $\\overline{AB}$ at $45^\\circ$, like a square's diagonal; the isosceles triangle with a $150^\\circ$ apex actually gives $15^\\circ$ angles.",
-    "D": "This is the full angle $\\angle BEC$ of the equilateral triangle; it forgets to subtract the two $15^\\circ$ angles cut off by $\\overline{EA}$ and $\\overline{ED}$."
+    "B": "This is the measure of $\\angle BAC$, found by substituting $x = 23$ into $2x + 20$.",
+    "C": "This is the measure of $\\angle ADE$, which equals $\\angle ABC$, not $\\angle ACB$.",
+    "D": "This is the measure of $\\angle DEC$, which is supplementary to $\\angle ACB$ because $\\overline{DE}$ is parallel to $\\overline{BC}$."
    },
    "source": "original"
   }

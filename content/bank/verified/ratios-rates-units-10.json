@@ -99,10 +99,10 @@
    "domain": "psda",
    "topic": "ratios-rates-units",
    "difficulty": 3,
-   "prompt": "A train travels at a constant speed along a straight track. It takes the train $10$ seconds to completely pass a person who is walking beside the track at $1.5$ meters per second in the same direction as the train. It takes the train $9$ seconds to completely pass a person who is walking beside the track at $1.5$ meters per second in the opposite direction. What is the length of the train, in meters?",
+   "prompt": "Each solar panel in a certain design has an area of $1.6$ square meters and receives $5$ kilowatt-hours of solar energy per square meter each day. A panel converts $20\\%$ of the energy it receives into electricity, and $10\\%$ of that electricity is lost before it reaches the house. The house uses $900$ kilowatt-hours of electricity every $30$ days. What is the minimum number of these panels needed to supply at least as much electricity as the house uses?",
    "type": "free-response",
-   "answer": "270",
-   "explanation": "Let the train's speed be $v$ meters per second. Relative to the person walking in the same direction, the train moves at $v - 1.5$ meters per second. Relative to the person walking in the opposite direction, it moves at $v + 1.5$ meters per second. In each case the train's full length goes past the person, so the length is $10(v - 1.5) = 9(v + 1.5)$. Then $10v - 15 = 9v + 13.5$, so $v = 28.5$. The length is $10(28.5 - 1.5) = 270$ meters. Check: $9(28.5 + 1.5) = 270$.",
+   "answer": "21",
+   "explanation": "Each panel receives $1.6(5) = 8$ kilowatt-hours of solar energy per day and converts $20\\%$ of it, or $1.6$ kilowatt-hours, into electricity. After the $10\\%$ loss, $0.9(1.6) = 1.44$ kilowatt-hours per panel reach the house each day. The house uses $\\frac{900}{30} = 30$ kilowatt-hours per day, and $\\frac{30}{1.44} \\approx 20.8$. Since $20$ panels supply only $28.8$ kilowatt-hours per day, at least $21$ panels are needed.",
    "source": "original"
   },
   {
@@ -293,20 +293,20 @@
    "domain": "psda",
    "topic": "ratios-rates-units",
    "difficulty": 2,
-   "prompt": "Lena, Mira, and Nora each run at their own constant speed in every race. In a $200$-meter race, Lena finishes when Mira still has $20$ meters left to run. In another $200$-meter race, Mira finishes when Nora still has $30$ meters left to run. If Lena and Nora run a $200$-meter race, how many meters will Nora have left to run when Lena finishes?",
+   "prompt": "A student listens to a recorded lecture that is $63$ minutes long at normal speed. The student plays the first $45$ minutes of the recording at $1.5$ times normal speed and the rest of the recording at $1.2$ times normal speed. How many minutes does it take the student to listen to the whole recording?",
    "choices": {
-    "A": "$50$",
-    "B": "$47$",
-    "C": "$10$",
-    "D": "$153$"
+    "A": "$42$",
+    "B": "$45$",
+    "C": "$46\\frac{2}{3}$",
+    "D": "$52.5$"
    },
    "answer": "B",
-   "explanation": "While Lena runs $200$ meters, Mira runs $180$ meters, so Mira's speed is $\\frac{180}{200} = 0.9$ of Lena's. While Mira runs $200$ meters, Nora runs $170$ meters, so Nora's speed is $\\frac{170}{200} = 0.85$ of Mira's. Nora's speed is then $0.85(0.9) = 0.765$ of Lena's. When Lena finishes $200$ meters, Nora has run $0.765(200) = 153$ meters and has $200 - 153 = 47$ meters left.",
    "rationales": {
-    "A": "This adds $20$ and $30$ meters, but Nora's $30$-meter gap builds up while Mira runs all $200$ meters, not just $180$.",
-    "C": "This subtracts the two gaps, but Nora is slower than Mira, so she must be farther behind Lena than Mira is.",
-    "D": "This is how far Nora has run when Lena finishes, not how far she has left to run."
+    "A": "This divides all $63$ minutes by $1.5$, but the last $18$ minutes of the recording are played at only $1.2$ times normal speed.",
+    "C": "This divides $63$ by $1.35$, the average of the two speeds, but the two speeds are not used for equal amounts of time.",
+    "D": "This divides all $63$ minutes by $1.2$, but the first $45$ minutes of the recording are played at $1.5$ times normal speed."
    },
+   "explanation": "At $1.5$ times normal speed, the first $45$ minutes of the recording take $\\frac{45}{1.5}=30$ minutes. The other $63-45=18$ minutes of the recording, played at $1.2$ times normal speed, take $\\frac{18}{1.2}=15$ minutes. The total listening time is $30+15=45$ minutes.",
    "source": "original"
   },
   {
@@ -332,19 +332,19 @@
    "domain": "psda",
    "topic": "ratios-rates-units",
    "difficulty": 3,
-   "prompt": "Ana, Ben, and Cy have $\\$240$ altogether. The ratio of the amount Ana and Ben have together, to the amount Ben and Cy have together, to the amount Ana and Cy have together is $5:7:8$. How much money does Cy have?",
+   "prompt": "The water in a storage tank exerts a pressure of $2.4$ newtons per square centimeter on the bottom of the tank. What is this pressure in kilopascals? ($1$ kilopascal $= 1{,}000$ newtons per square meter and $1$ meter $= 100$ centimeters)",
    "choices": {
-    "A": "$\\$72$",
-    "B": "$\\$96$",
-    "C": "$\\$120$",
-    "D": "$\\$84$"
+    "A": "$0.24$",
+    "B": "$24$",
+    "C": "$240$",
+    "D": "$24{,}000$"
    },
-   "answer": "C",
-   "explanation": "Let the three pair totals be $5k$, $7k$, and $8k$ dollars. Adding them counts each person's money twice, so $20k = 2(240)$ and $k = 24$. Ana and Ben together have $5(24) = 120$ dollars. Cy has the rest of the $240$ dollars, which is $240 - 120 = 120$ dollars. Check: Ben and Cy have $168$ dollars, so Ana has $72$ and Ben has $48$; Ana and Cy have $192 = 8(24)$ dollars.",
+   "answer": "B",
+   "explanation": "One square meter is $100^2=10{,}000$ square centimeters. A force of $2.4$ newtons on each square centimeter is therefore $2.4(10{,}000)=24{,}000$ newtons on each square meter. Since $1$ kilopascal is $1{,}000$ newtons per square meter, the pressure is $\\frac{24{,}000}{1{,}000}=24$ kilopascals.",
    "rationales": {
-    "A": "This is the amount Ana has, found by subtracting Ben and Cy's total of $\\$168$ from $\\$240$.",
-    "B": "This takes $\\frac{8}{20}$ of $\\$240$, treating the pair totals as if they were three separate people's amounts.",
-    "D": "This takes $\\frac{7}{20}$ of $\\$240$, using a pair total as one person's share and missing that each person is counted twice."
+    "A": "This uses $100$ square centimeters in a square meter, but one square meter is $100^2=10{,}000$ square centimeters.",
+    "C": "This only multiplies $2.4$ by $100$. It does not square the length conversion or change newtons per square meter to kilopascals.",
+    "D": "This is the pressure in newtons per square meter. It still has to be divided by $1{,}000$ to give kilopascals."
    },
    "source": "original"
   },
@@ -354,20 +354,20 @@
    "section": "math",
    "domain": "psda",
    "topic": "ratios-rates-units",
-   "difficulty": 3,
-   "prompt": "The ratio of Dana's monthly income to Eli's monthly income is $7:5$. The ratio of Dana's monthly spending to Eli's monthly spending is $8:5$. Each month, Dana and Eli each have $\\$400$ of income left after their spending. What is Dana's monthly income?",
+   "difficulty": 2,
+   "prompt": "At a certain school, the ratio of students who ride the bus to students who do not ride the bus is $5:3$. Of the students who ride the bus, $\\frac{2}{5}$ have a ride longer than $30$ minutes. If $84$ students have a bus ride longer than $30$ minutes, how many students are at the school?",
    "choices": {
-    "A": "$\\$1{,}680$",
-    "B": "$\\$1{,}200$",
-    "C": "$\\$1{,}280$",
-    "D": "$\\$2{,}800$"
+    "A": "$126$",
+    "B": "$210$",
+    "C": "$336$",
+    "D": "$350$"
    },
-   "answer": "A",
-   "explanation": "Let the incomes be $7x$ and $5x$ dollars, and let the spending amounts be $8y$ and $5y$ dollars. The two ratios have parts of different sizes, so two variables are needed. Then $7x - 8y = 400$ and $5x - 5y = 400$, so $x - y = 80$ and $y = x - 80$. Substituting, $7x - 8(x - 80) = 400$, so $640 - x = 400$ and $x = 240$. Dana's income is $7(240) = 1{,}680$ dollars. Check: $y = 160$, and $1{,}680 - 8(160) = 400$.",
+   "answer": "C",
+   "explanation": "The $84$ students are $\\frac{2}{5}$ of the bus riders, so there are $84\\div\\frac{2}{5}=210$ bus riders. In the ratio $5:3$, bus riders make up $5$ of every $5+3=8$ students. If $s$ is the number of students at the school, $\\frac{5}{8}s=210$, so $s=210\\cdot\\frac{8}{5}=336$.",
    "rationales": {
-    "B": "This is Eli's monthly income, $5(240)$ dollars, rather than Dana's.",
-    "C": "This is Dana's monthly spending, $8(160)$ dollars; adding the $\\$400$ left over gives the income.",
-    "D": "This treats one part of the income ratio as $\\$400$, but $\\$400$ is the difference between income and spending."
+    "A": "This is the number of students who do not ride the bus, $\\frac{3}{5}$ of $210$, not the number at the school.",
+    "B": "This is the number of students who ride the bus. The students who do not ride it must be added.",
+    "D": "This treats $5:3$ as if $\\frac{3}{5}$ of all students ride the bus, but bus riders are $\\frac{5}{8}$ of the school."
    },
    "source": "original"
   }

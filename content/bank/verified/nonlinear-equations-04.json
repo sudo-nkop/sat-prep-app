@@ -1,26 +1,26 @@
 {
  "questions": [
   {
-   "id": "b-nonlinear-equations-0091",
+   "id": "b-nonlinear-equations-0504",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "What are all the solutions to $\\frac{x^2}{x - 2} = \\frac{4}{x - 2}$?",
+   "prompt": "What are all the solutions to $\\frac{x^2 + 2x - 15}{x - 3} = 2x + 1$?",
    "choices": {
-    "A": "$-2$ and $2$",
-    "B": "$2$ only",
-    "C": "$-2$ only",
-    "D": "There are no solutions."
+    "A": "$3$ and $4$",
+    "B": "$4$ only",
+    "C": "$3$ only",
+    "D": "$-4$ only"
    },
-   "answer": "C",
-   "explanation": "The denominators are zero when $x = 2$, so $x \\ne 2$. Multiplying both sides by $x - 2$ gives $x^2 = 4$, so $x = 2$ or $x = -2$. Because $x = 2$ is excluded, the only solution is $-2$. Check: $\\frac{(-2)^2}{-4} = -1$ and $\\frac{4}{-4} = -1$.",
+   "answer": "B",
+   "explanation": "The left side is undefined at $x = 3$, so $3$ cannot be a solution. For every other value of $x$, factor and simplify: $\\frac{(x - 3)(x + 5)}{x - 3} = x + 5$. The equation becomes $x + 5 = 2x + 1$, so $x = 4$. Check: at $x = 4$, the left side is $\\frac{16 + 8 - 15}{1} = 9$ and the right side is $2(4) + 1 = 9$. The only solution is $4$.",
    "rationales": {
-    "A": "This keeps $x = 2$, but that value makes both denominators zero, so the original equation is undefined there.",
-    "B": "This keeps exactly the value that must be excluded; $x = 2$ makes $x - 2 = 0$ and both sides undefined.",
-    "D": "This throws out $x = -2$ as well, but $\\frac{4}{-4} = -1$ on both sides, so $-2$ is a solution."
+    "A": "Multiplying both sides by $x - 3$ gives a quadratic equation with solutions $3$ and $4$, but $3$ makes the original denominator 0.",
+    "C": "This is the value that makes the denominator $x - 3$ equal to 0, so the left side is undefined there.",
+    "D": "This is a sign error in solving $x + 5 = 2x + 1$; at $x = -4$, the left side is $1$ and the right side is $-7$."
    }
   },
   {
@@ -214,26 +214,26 @@
    "explanation": "Divide both sides by 3: $|x + 4| = 4$. Then $x + 4 = 4$ or $x + 4 = -4$, which give $x = 0$ and $x = -8$. Zero is not negative, so the negative solution is $-8$. Check: $3|-8 + 4| = 3 \\cdot 4 = 12$."
   },
   {
-   "id": "b-nonlinear-equations-0102",
+   "id": "b-nonlinear-equations-0505",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "How many real solutions does the equation $|x^2 - 5| = 4$ have?",
+   "prompt": "How many distinct real solutions does the equation $(x^2 + 9)(x^2 - 10x + 25)(x + 1) = 0$ have?",
    "choices": {
-    "A": "$1$",
-    "B": "$2$",
-    "C": "$3$",
-    "D": "$4$"
+    "A": "$2$",
+    "B": "$3$",
+    "C": "$4$",
+    "D": "$5$"
    },
-   "answer": "D",
-   "explanation": "An absolute value equals 4 when the inside equals 4 or $-4$. Case 1: $x^2 - 5 = 4$, so $x^2 = 9$ and $x = \\pm 3$. Case 2: $x^2 - 5 = -4$, so $x^2 = 1$ and $x = \\pm 1$. The four values $-3$, $-1$, $1$, and $3$ all check, so there are 4 real solutions.",
+   "answer": "A",
+   "explanation": "The product is 0 when at least one factor is 0. The equation $x^2 + 9 = 0$ gives $x^2 = -9$, which has no real solutions. The equation $x^2 - 10x + 25 = 0$ is $(x - 5)^2 = 0$, which has only the solution $x = 5$. The equation $x + 1 = 0$ gives $x = -1$. The distinct real solutions are $5$ and $-1$, so there are 2.",
    "rationales": {
-    "A": "This uses only the positive case and only the positive square root, keeping $x = 3$ alone.",
-    "B": "This uses only the case $x^2 - 5 = 4$, missing the case $x^2 - 5 = -4$, which gives $x = 1$ and $x = -1$.",
-    "C": "This forgets that $x^2 = 1$ has the negative solution $-1$ as well as the positive solution 1."
+    "B": "This counts $x = 5$ twice because $(x - 5)$ is a repeated factor, but it is only one distinct solution.",
+    "C": "This treats $x^2 + 9$ as if it were $x^2 - 9$ and adds the solutions $3$ and $-3$, but $x^2 + 9$ is never 0 for a real $x$.",
+    "D": "This is the degree of the polynomial, the greatest possible number of real solutions, not the number this equation has."
    }
   },
   {
@@ -260,30 +260,30 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0104",
+   "id": "b-nonlinear-equations-0506",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "Which of the following gives all the real solutions to $x^4 - 3x^2 - 4 = 0$?",
+   "prompt": "Which of the following gives all the real solutions to $x^2(x^2 - 2) = 5x^2 + 18$?",
    "choices": {
-    "A": "$-1$ and $1$",
-    "B": "$-2$ and $2$",
-    "C": "$-1$ and $4$",
-    "D": "$-2$, $-1$, $1$, and $2$"
+    "A": "$3$ only",
+    "B": "$-2$ and $9$",
+    "C": "$-3$ and $3$",
+    "D": "$-3$, $-\\sqrt{2}$, $\\sqrt{2}$, and $3$"
    },
-   "answer": "B",
-   "explanation": "Let $u = x^2$. Then $u^2 - 3u - 4 = 0$, which factors as $(u - 4)(u + 1) = 0$, so $u = 4$ or $u = -1$. Then $x^2 = 4$ gives $x = \\pm 2$, while $x^2 = -1$ has no real solutions. So the real solutions are $-2$ and $2$; check: $16 - 12 - 4 = 0$.",
+   "answer": "C",
+   "explanation": "Expand and move every term to one side: $x^4 - 2x^2 - 5x^2 - 18 = 0$, so $x^4 - 7x^2 - 18 = 0$. Let $u = x^2$. Then $u^2 - 7u - 18 = 0$, or $(u - 9)(u + 2) = 0$, so $u = 9$ or $u = -2$. The equation $x^2 = 9$ gives $x = 3$ or $x = -3$, and $x^2 = -2$ has no real solutions. Check $x = 3$ or $x = -3$: the left side is $9(7) = 63$ and the right side is $45 + 18 = 63$.",
    "rationales": {
-    "A": "This comes from factoring with the signs reversed, as $(x^2 + 4)(x^2 - 1)$, whose expansion has middle term $+3x^2$.",
-    "C": "These are the values of $x^2$ from the factored form, not values of $x$; also $x = 4$ gives $256 - 48 - 4 \\ne 0$.",
-    "D": "This treats $x^2 = -1$ as if it had the real solutions $\\pm 1$, but no real number squares to $-1$."
+    "A": "This leaves out the negative square root; $x^2 = 9$ is true for both $3$ and $-3$.",
+    "B": "These are the values of $x^2$ that satisfy the quadratic equation $u^2 - 7u - 18 = 0$, not the values of $x$.",
+    "D": "This takes square roots of $2$ instead of $-2$; $x^2 = -2$ has no real solutions, so $\\sqrt{2}$ and $-\\sqrt{2}$ do not belong."
    }
   },
   {
-   "id": "b-nonlinear-equations-0105",
+   "id": "b-nonlinear-equations-0507",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
@@ -291,9 +291,9 @@
    "source": "original",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "What is the greatest solution to $x^4 - 17x^2 + 16 = 0$?",
-   "answer": "4",
-   "explanation": "Treat the equation as a quadratic in $x^2$: $(x^2 - 16)(x^2 - 1) = 0$. So $x^2 = 16$ or $x^2 = 1$, giving $x = \\pm 4$ or $x = \\pm 1$. The greatest solution is 4 (not 16, which is the value of $x^2$). Check: $256 - 272 + 16 = 0$."
+   "prompt": "What is the greatest solution to the equation $(x + 3)(x - 2)^2 = 49(x + 3)$?",
+   "answer": "9",
+   "explanation": "Move everything to one side and factor out $x + 3$: $(x + 3)\\left((x - 2)^2 - 49\\right) = 0$. Either $x + 3 = 0$, which gives $x = -3$, or $(x - 2)^2 = 49$. The second equation gives $x - 2 = 7$ or $x - 2 = -7$, so $x = 9$ or $x = -5$. The solutions are $-5$, $-3$, and $9$, and the greatest is $9$. Check: $12 \\cdot 49 = 49 \\cdot 12$."
   },
   {
    "id": "b-nonlinear-equations-0106",
@@ -319,26 +319,26 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0107",
+   "id": "b-nonlinear-equations-0508",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "What are all the solutions to $x - 5\\sqrt{x} + 6 = 0$?",
+   "prompt": "The total cost $C$, in dollars, to make $n$ bracelets is modeled by $C = n + 14\\sqrt{n}$. According to the model, how many bracelets can be made for a total cost of $\\$120$?",
    "choices": {
-    "A": "$2$ and $3$",
-    "B": "$\\sqrt{2}$ and $\\sqrt{3}$",
-    "C": "$4$ and $9$",
-    "D": "$-3$ and $-2$"
+    "A": "$6$",
+    "B": "$36$",
+    "C": "$400$",
+    "D": "$8$"
    },
-   "answer": "C",
-   "explanation": "Let $u = \\sqrt{x}$, so $x = u^2$. The equation becomes $u^2 - 5u + 6 = 0$, or $(u - 2)(u - 3) = 0$, so $\\sqrt{x} = 2$ or $\\sqrt{x} = 3$. Squaring gives $x = 4$ or $x = 9$. Check: $4 - 5(2) + 6 = 0$ and $9 - 5(3) + 6 = 0$.",
+   "answer": "B",
+   "explanation": "Set the cost equal to 120: $n + 14\\sqrt{n} = 120$. Let $u = \\sqrt{n}$, so $n = u^2$ and $u^2 + 14u - 120 = 0$. This factors as $(u - 6)(u + 20) = 0$, so $u = 6$ or $u = -20$. A square root cannot be negative, so $\\sqrt{n} = 6$ and $n = 36$. Check: $36 + 14(6) = 36 + 84 = 120$.",
    "rationales": {
-    "A": "These are the values of $\\sqrt{x}$; the student forgot to square them to get $x$, and $2 - 5\\sqrt{2} + 6 \\ne 0$.",
-    "B": "This takes square roots of 2 and 3 instead of squaring them, reversing the last step of the substitution.",
-    "D": "This factors $u^2 - 5u + 6$ as $(u + 2)(u + 3)$, a sign error; also, $\\sqrt{x}$ is undefined for negative $x$."
+    "A": "This is the value of $\\sqrt{n}$, not $n$; it still has to be squared to find the number of bracelets.",
+    "C": "This squares $-20$, but $\\sqrt{n}$ cannot be negative; making 400 bracelets would cost $400 + 14(20) = 680$ dollars.",
+    "D": "This ignores the square root and solves $n + 14n = 120$; the actual cost of 8 bracelets is less than $\\$50$."
    }
   },
   {
@@ -381,26 +381,26 @@
    ]
   },
   {
-   "id": "b-nonlinear-equations-0110",
+   "id": "b-nonlinear-equations-0509",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "If $r$ and $s$ are the two solutions to $x^2 + 6x + 4 = 0$, what is the value of $(r - s)^2$?",
+   "prompt": "The solutions to $4x^2 - 28x + 37 = 0$ can be written in the form $p \\pm \\sqrt{q}$, where $p$ and $q$ are rational numbers. What is the value of $p + q$?",
    "choices": {
-    "A": "$2\\sqrt{5}$",
-    "B": "$20$",
-    "C": "$32$",
-    "D": "$52$"
+    "A": "$10$",
+    "B": "$\\frac{51}{4}$",
+    "C": "$\\frac{31}{2}$",
+    "D": "$\\frac{13}{2}$"
    },
-   "answer": "B",
-   "explanation": "For this equation, $r + s = -6$ and $rs = 4$. Since $(r - s)^2 = (r + s)^2 - 4rs$, the value is $36 - 16 = 20$. Check with the quadratic formula: the solutions are $-3 + \\sqrt{5}$ and $-3 - \\sqrt{5}$, which differ by $2\\sqrt{5}$, and $(2\\sqrt{5})^2 = 20$.",
+   "answer": "D",
+   "explanation": "Divide by 4 to get $x^2 - 7x + \\frac{37}{4} = 0$, so $x^2 - 7x = -\\frac{37}{4}$. Complete the square by adding $\\left(\\frac{7}{2}\\right)^2 = \\frac{49}{4}$ to both sides: $\\left(x - \\frac{7}{2}\\right)^2 = \\frac{12}{4} = 3$. The solutions are $\\frac{7}{2} \\pm \\sqrt{3}$, so $p = \\frac{7}{2}$ and $q = 3$. Therefore $p + q = \\frac{7}{2} + 3 = \\frac{13}{2}$.",
    "rationales": {
-    "A": "This is the value of $|r - s|$; the question asks for the square of the difference, which is 20.",
-    "C": "This subtracts $rs = 4$ instead of $4rs = 16$; the identity is $(r - s)^2 = (r + s)^2 - 4rs$.",
-    "D": "This adds $4rs$ instead of subtracting it; $(r + s)^2 + 4rs$ is not equal to $(r - s)^2$."
+    "A": "This uses $p = 7$, the sum of the two solutions; $p$ is halfway between the solutions, which is $\\frac{7}{2}$.",
+    "B": "This uses $\\frac{37}{4}$, the constant term after dividing by 4, as $q$ without completing the square.",
+    "C": "This uses $q = 12$, which leaves out the division by 4 in $\\frac{49}{4} - \\frac{37}{4} = \\frac{12}{4}$."
    }
   },
   {

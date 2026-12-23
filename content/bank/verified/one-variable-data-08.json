@@ -83,26 +83,26 @@
    }
   },
   {
-   "id": "b-one-variable-data-0215",
+   "id": "b-one-variable-data-0509",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
-   "difficulty": 3,
+   "difficulty": 2,
    "source": "original",
-   "prompt": "A data set consists of 7 positive integers. The median of the data set is 10, the mean is 11, and the range is 12. Which of the following could be the greatest number in the data set?",
+   "prompt": "Each of 25 runners ran the same course before and after a training program. The table summarizes the 25 times, in minutes.\n\n| Time | Mean | Median | Maximum |\n| Before | 52.4 | 51 | 70 |\n| After | 49.9 | 48 | 66 |\n\nFor each runner, the improvement is the runner's time before the program minus the runner's time after it. Which of the following must be true?",
    "choices": {
-    "A": "13",
-    "B": "14",
-    "C": "17",
-    "D": "21"
+    "A": "The median of the 25 improvements is 3 minutes.",
+    "B": "The greatest of the 25 improvements is 4 minutes.",
+    "C": "The mean of the 25 improvements is 2.5 minutes.",
+    "D": "More than half of the 25 runners had a lesser time after the program than before it."
    },
    "answer": "C",
-   "explanation": "Order the numbers $a_1 \\le a_2 \\le \\cdots \\le a_7$, and let $g = a_7$. Then $a_4 = 10$, the sum is $7(11) = 77$, and $a_1 = g - 12$. The sum is as large as possible when $a_2 = a_3 = 10$ and $a_5 = a_6 = g$, giving $(g - 12) + 30 + 3g = 4g + 18$; this must be at least 77, so $g \\ge 14.75$. The sum is as small as possible when $a_2 = a_3 = g - 12$ and $a_5 = a_6 = 10$, giving $3(g - 12) + 30 + g = 4g - 6$; this must be at most 77, so $g \\le 20.75$. So $g$ is an integer from 15 to 20, and only 17 is among the choices. For example, 5, 10, 10, 10, 10, 15, 17 has median 10, sum 77, and range 12.",
+   "explanation": "The improvements add up to the sum of the before times minus the sum of the after times, no matter how the individual runners changed. That is $25(52.4) - 25(49.9) = 1{,}310 - 1{,}247.5 = 62.5$ minutes, so the mean improvement is $\\frac{62.5}{25} = 2.5$ minutes. Medians and maximums do not work this way, because the runner with the median or maximum time before the program need not be the runner with the median or maximum time after it. For example, 13 runners could have become slightly slower while the other 12 became much faster, and all six numbers in the table could still occur.",
    "rationales": {
-    "A": "With a greatest number of 13, the sum is at most $4(13) + 18 = 70$, which is less than the required 77, even though the least number, 1, is positive.",
-    "B": "This rounds the bound $g \\ge 14.75$ down instead of up; with $g = 14$ the sum is at most $4(14) + 18 = 74$, which is too small.",
-    "D": "This checks only that the least number, $21 - 12 = 9$, is at most the median; the smallest possible sum would then be $4(21) - 6 = 78$, which exceeds 77."
+    "A": "This subtracts the medians, $51 - 48 = 3$, but the median of the differences does not have to equal the difference of the medians, because runners can change places in the order.",
+    "B": "This subtracts the maximums, $70 - 66 = 4$. The runner who took 70 minutes improved by at least 4 minutes, but any runner could have improved by more than that.",
+    "D": "A lower median does not show that most runners improved; 13 of the 25 could have slowed slightly while the other 12 improved enough to lower the mean and the median."
    }
   },
   {
@@ -191,7 +191,7 @@
    "explanation": "Combined, the counts for 0 through 4 books are 3, 8, $6 + k$, 11 and 8, a total of $36 + k$ students, and $17 + k$ of them read 2 or fewer books. Only 11 read fewer than 2, so the median is 2 exactly when every middle position is at most $17 + k$. If $k$ is odd, the total is odd and the single middle position is $\\frac{37 + k}{2}$; requiring $\\frac{37 + k}{2} \\le 17 + k$ gives $k \\ge 3$. If $k$ is even, the middle positions are $\\frac{36 + k}{2}$ and $\\frac{36 + k}{2} + 1$; requiring $\\frac{38 + k}{2} \\le 17 + k$ gives $k \\ge 4$. Checking small values: $k = 1$ gives a median of 3, $k = 2$ gives 2.5, and $k = 3$ gives 39 students whose 20th value is 2. The least value is 3."
   },
   {
-   "id": "b-one-variable-data-0221",
+   "id": "b-one-variable-data-0510",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
@@ -199,12 +199,9 @@
    "difficulty": 3,
    "source": "original",
    "type": "free-response",
-   "prompt": "A data set consists of 8 integers. Five of the integers are 12, 15, 19, 22, and 30, and the mean of all 8 integers is 20. What is the greatest possible value of the median of the data set?",
-   "answer": "20.5",
-   "explanation": "The 8 integers total $8(20) = 160$, so the three unknown integers $u \\le v \\le w$ total $160 - 98 = 62$. The median is the mean of the 4th and 5th values. The 4th value cannot be 22 or more, because that would require all three unknowns to be at least 22, a total of at least 66. If $u \\le 19$, the 4th value is at most 19 and the 5th at most 22, so the median is at most 20.5. If $u > 19$, the 4th value is $u$ and the 5th is at most $v$, and since $w \\ge v$, $u + 2v \\le 62$; with $u \\le v$ this forces $u + v \\le 41$ for integers, so again the median is at most 20.5. The value 20.5 is reached, for example, with 20, 21, 21: the list 12, 15, 19, 20, 21, 21, 22, 30 has total 160 and median 20.5. (Without the integer condition, $\\frac{62}{3}$ three times would give a larger median.)",
-   "accept": [
-    "41/2"
-   ]
+   "prompt": "A data file should contain 24 temperature readings, one for each hour of a day. By mistake, the 6 afternoon readings were each entered twice, so the file has 30 entries. The mean of the 30 entries is 1.2 degrees Celsius greater than the mean of the 24 readings. How many degrees Celsius greater is the mean of the 6 afternoon readings than the mean of the other 18 readings?",
+   "answer": "8",
+   "explanation": "Let $m$ be the mean of the 24 readings, $a$ the mean of the 6 afternoon readings, and $b$ the mean of the other 18 readings. The 24 readings total $24m$, and the extra copies of the afternoon readings add $6a$, so the 30 entries total $24m + 6a$. Their mean is $m + 1.2$, so $24m + 6a = 30(m + 1.2) = 30m + 36$. This gives $6a = 6m + 36$, so $a = m + 6$. The other 18 readings total $24m - 6a = 24m - 6m - 36 = 18m - 36$, so $b = m - 2$. The difference is $a - b = (m + 6) - (m - 2) = 8$ degrees Celsius."
   },
   {
    "id": "b-one-variable-data-0222",

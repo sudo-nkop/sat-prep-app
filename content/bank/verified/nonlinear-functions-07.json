@@ -63,25 +63,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0185",
+   "id": "b-nonlinear-functions-0507",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "Each year, an investment fund first gains a fraction $r$ of its value and then charges a fee equal to a fraction $s$ of its new value, where $0<r<1$ and $0<s<1$. If this pattern is repeated every year, the value of the fund decreases over time. Which of the following must be true?",
+   "prompt": "An ecologist counted $240$ snails of an invasive species in a lake at the start of a study and $1{,}500$ snails $8$ weeks later. The ecologist fits two models to these two counts: a linear model and an exponential model. Both models match both counts exactly. How many more snails does the exponential model predict than the linear model $12$ weeks after the start of the study?",
    "choices": {
-    "A": "$s>r$",
-    "B": "$s<r$",
-    "C": "$s>\\dfrac{r}{1-r}$",
-    "D": "$s>\\dfrac{r}{1+r}$"
+    "A": "$120$",
+    "B": "$1{,}500$",
+    "C": "$7{,}245$",
+    "D": "$1{,}620$"
    },
    "answer": "D",
-   "explanation": "After one year a value $V$ becomes $V(1+r)$ and then $V(1+r)(1-s)$, so the value after $t$ years is $V\\left[(1+r)(1-s)\\right]^t$. This decreases over time exactly when the yearly factor is less than $1$: $(1+r)(1-s)<1$. Dividing by $1+r>0$ gives $1-s<\\frac{1}{1+r}$, so $s>1-\\frac{1}{1+r}=\\frac{r}{1+r}$. This is the condition that must hold. The fee is taken from a larger amount than the original, so it can be slightly smaller than $r$ and still win: for example, $r=0.1$ and $s=0.095$ give $1.1\\times0.905=0.9955<1$.",
+   "explanation": "The linear model grows by $\\frac{1{,}500 - 240}{8} = 157.5$ snails per week, so at week $12$ it predicts $240 + 157.5(12) = 2{,}130$. The exponential model multiplies by $\\frac{1{,}500}{240} = 6.25$ every $8$ weeks, so it multiplies by $\\sqrt{6.25} = 2.5$ every $4$ weeks. Week $12$ is $4$ weeks after week $8$, so the exponential model predicts $1{,}500(2.5) = 3{,}750$. The difference is $3{,}750 - 2{,}130 = 1{,}620$.",
    "rationales": {
-    "A": "This assumes a gain and a fee of equal size cancel, but the fee applies to the already increased value; $r=0.1$, $s=0.095$ gives a decreasing fund with $s<r$, so $s>r$ need not hold.",
-    "B": "Some decreasing funds have $s<r$, but others, such as $r=0.1$ and $s=0.5$, have $s>r$, so this is not forced.",
-    "C": "This swaps the roles of the gain and the fee, solving $(1-r)(1+s)>1$, which gives the larger threshold $\\frac{r}{1-r}$; $r=0.1$, $s=0.1$ decreases the fund even though $0.1<\\frac{0.1}{0.9}$."
+    "A": "This multiplies the $8$-week growth factor by $1.5$, using $240(6.25)(1.5) = 2{,}250$; for $1.5$ periods the factor must be raised to the power $1.5$.",
+    "B": "This finds the weekly change in the linear model as $\\frac{1{,}500}{8}$ and predicts $2{,}250$, ignoring the $240$ snails present at the start.",
+    "C": "This applies the $8$-week factor $6.25$ twice, which gives the exponential prediction for week $16$, not for week $12$."
    },
    "source": "original"
   },
@@ -155,25 +155,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0189",
+   "id": "b-nonlinear-functions-0508",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $h$ is defined by $h(x)=\\left(\\dfrac{1}{3}\\right)^{x^2-6x+k}$, where $k$ is a constant. The maximum value of $h(x)$ is $9$. What is the value of $k$?",
+   "prompt": "The graph of the quadratic function $q$ in the $xy$-plane passes through the points $(-1, k+9)$, $(1, k-3)$, and $(3, k+1)$, where $k$ is a constant. Which expression is equal to the minimum value of $q(x)$?",
    "choices": {
-    "A": "$11$",
-    "B": "$7$",
-    "C": "$-2$",
-    "D": "$9$"
+    "A": "$k-3$",
+    "B": "$k-\\dfrac{7}{2}$",
+    "C": "$k-\\dfrac{5}{2}$",
+    "D": "$k-\\dfrac{13}{4}$"
    },
    "answer": "B",
-   "explanation": "Because the base $\\frac{1}{3}$ is less than $1$, $h(x)$ is largest when the exponent is smallest. The exponent is $x^2-6x+k=(x-3)^2+k-9$, whose minimum value is $k-9$ (at $x=3$). So the maximum of $h$ is $\\left(\\frac{1}{3}\\right)^{k-9}=9=\\left(\\frac{1}{3}\\right)^{-2}$. Then $k-9=-2$ and $k=7$.",
+   "explanation": "Let $q(x)=ax^2+bx+c$. Then $a-b+c=k+9$, $a+b+c=k-3$, and $9a+3b+c=k+1$. Subtracting the first equation from the second gives $2b=-12$, so $b=-6$. Subtracting the second from the third gives $8a+2b=4$, so $8a=16$ and $a=2$. Then $c=k-3-2+6=k+1$. So $q(x)=2x^2-6x+k+1$, and its minimum occurs at $x=\\frac{6}{4}=\\frac{3}{2}$. The minimum value is $2\\left(\\frac{9}{4}\\right)-9+k+1=k-\\frac{7}{2}$.",
    "rationales": {
-    "A": "This sets the smallest exponent equal to $2$, which gives $\\left(\\frac{1}{3}\\right)^2=\\frac{1}{9}$, the reciprocal of the stated maximum.",
-    "C": "This is the minimum value of the exponent, $k-9$, not the value of $k$ itself.",
-    "D": "This sets $k$ equal to the maximum value $9$, but the maximum of $h$ is $\\left(\\frac{1}{3}\\right)^{k-9}$, so $9$ must first be written as a power of $\\frac{1}{3}$."
+    "A": "This takes the lowest of the three given points as the vertex, but the vertex is at $x=\\frac{3}{2}$, between two of the given points.",
+    "C": "The vertex is $2\\left(\\frac{1}{2}\\right)^2=\\frac{1}{2}$ below the point $(1, k-3)$, but this adds $\\frac{1}{2}$ to $k-3$ instead of subtracting it.",
+    "D": "This subtracts the second equation from the third as $4a+2b=4$ instead of $8a+2b=4$, which gives $a=4$, $c=k-1$, and a minimum value of $k-1-\\frac{9}{4}$."
    },
    "source": "original"
   },
@@ -410,25 +410,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0202",
+   "id": "b-nonlinear-functions-0509",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "For a quadratic function $f$ of the form $f(x)=ax^2+bx+c$, with unknown constants $a$, $b$, and $c$, it is known only that $f(-2)=7$ and $f(2)=19$. What is the value of $f(5)-f(-5)$?",
+   "prompt": "During one day, the temperature in a greenhouse, in degrees Fahrenheit, is modeled by a quadratic function of time. According to the model, the greatest temperature was $73.5$ degrees, and the temperature was $61$ degrees at exactly two times that were $10$ hours apart. According to the model, for how many hours was the temperature at least $65.5$ degrees?",
    "choices": {
-    "A": "$12$",
-    "B": "$15$",
-    "C": "$75$",
-    "D": "$30$"
+    "A": "$4$",
+    "B": "$6.4$",
+    "C": "$2$",
+    "D": "$8$"
    },
    "answer": "D",
-   "explanation": "For any $t$, $f(t)-f(-t)=(at^2+bt+c)-(at^2-bt+c)=2bt$, because the $ax^2$ and $c$ terms cancel. So $f(2)-f(-2)=4b=19-7=12$ and $b=3$. Although $a$ and $c$ cannot be found, they are not needed: $f(5)-f(-5)=2b(5)=10b=30$.",
+   "explanation": "Let $x$ be the number of hours after the time of the greatest temperature, so the model is $T(x)=73.5-ax^2$ for a positive constant $a$. By symmetry, the two times when the temperature was $61$ degrees are $x=-5$ and $x=5$. So $73.5-25a=61$, which gives $a=0.5$. The temperature is at least $65.5$ when $73.5-0.5x^2\\ge 65.5$, or $x^2\\le 16$. This is true for $-4\\le x\\le 4$, an interval of $8$ hours.",
    "rationales": {
-    "A": "This is $f(2)-f(-2)$, the difference at the given points; at $t=5$ the difference $2bt$ is larger.",
-    "B": "This uses $f(t)-f(-t)=bt$, forgetting that the $bx$ term contributes $+bt$ and $-(-bt)$, which doubles it.",
-    "C": "This scales the difference by $t^2$, as if it came from the $ax^2$ term, but that term cancels; the difference grows in proportion to $t$."
+    "A": "This counts only the time from the greatest temperature until $65.5$ degrees; the graph is symmetric, so the same amount of time before it also counts.",
+    "B": "This assumes the length of time is proportional to the drop from the maximum, $10\\cdot\\frac{8}{12.5}$, but in a quadratic model the drop is proportional to the square of the time.",
+    "C": "This is $10-8$, the time during which the temperature was between $61$ and $65.5$ degrees, not at least $65.5$ degrees."
    },
    "source": "original"
   },

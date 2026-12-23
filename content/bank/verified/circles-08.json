@@ -1,56 +1,52 @@
 {
  "questions": [
   {
-   "id": "b-circles-0211",
+   "id": "b-circles-0511",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A sector of a circle has a perimeter of $20$ centimeters, where the perimeter is the sum of the two radii and the arc length. The area of the sector is $21$ square centimeters, and the sector's central angle is less than $\\pi$ radians. What is the measure, in radians, of the central angle?",
-   "answer": "6/7",
-   "accept": [
-    ".8571",
-    "0.857"
-   ],
-   "explanation": "Let the radius be $r$ and the central angle be $\\theta$ radians. The arc length is $r\\theta$, so $2r+r\\theta=20$, which gives $r\\theta=20-2r$. The area is $\\frac{1}{2}r^2\\theta=\\frac{1}{2}r(r\\theta)=\\frac{1}{2}r(20-2r)=10r-r^2$. Setting $10r-r^2=21$ gives $r^2-10r+21=0$, so $(r-3)(r-7)=0$. If $r=3$, then $\\theta=\\frac{20-6}{3}=\\frac{14}{3}$, which is greater than $\\pi\\approx3.14$, so this case is ruled out by the given condition. If $r=7$, then $\\theta=\\frac{20-14}{7}=\\frac{6}{7}$, which is less than $\\pi$. Check: $\\frac{1}{2}(49)\\left(\\frac{6}{7}\\right)=21$. The central angle is $\\frac{6}{7}$ radian.",
+   "prompt": "Triangle $ABC$ is inscribed in a circle with a circumference of $90$ centimeters. The measure of angle $A$ is $64^\\circ$, and the arc from $A$ to $B$ that does not contain $C$ has a length of $22$ centimeters. What is the length, in centimeters, of the arc from $A$ to $C$ that does not contain $B$?",
+   "answer": "36",
+   "explanation": "Angle $A$ is an inscribed angle that intercepts the arc from $B$ to $C$ not containing $A$, so that arc measures $2(64^\\circ)=128^\\circ$. Its length is $\\frac{128}{360}(90)=32$ centimeters. The three arcs between the vertices make up the whole circle, so the remaining arc, from $A$ to $C$, has length $90-32-22=36$ centimeters.",
    "source": "original"
   },
   {
-   "id": "b-circles-0212",
+   "id": "b-circles-0512",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, what is the area of the region bounded by the graph of $y=\\sqrt{8x-x^2}$ and the line $y=x$?",
+   "prompt": "A sector of a circle with radius $r$ has a central angle of $\\theta$ radians, where $0<\\theta<2\\pi$. A second circle has the same area as this sector. Which expression gives the radius of the second circle in terms of $r$ and $\\theta$?",
    "choices": {
-    "A": "$4\\pi$",
-    "B": "$4\\pi-8$",
-    "C": "$8\\pi-8$",
-    "D": "$8\\pi-16$"
+    "A": "$r\\sqrt{\\frac{\\theta}{2\\pi}}$",
+    "B": "$\\frac{r\\theta}{2\\pi}$",
+    "C": "$r\\sqrt{\\frac{\\theta}{\\pi}}$",
+    "D": "$r\\sqrt{\\frac{2\\pi}{\\theta}}$"
    },
-   "answer": "B",
-   "explanation": "Squaring $y=\\sqrt{8x-x^2}$ gives $x^2-8x+y^2=0$, or $(x-4)^2+y^2=16$ with $y\\geq0$: the upper half of a circle with center $(4, 0)$ and radius $4$. Substituting $y=x$ gives $x^2=8x-x^2$, so $x=0$ or $x=4$, and the graphs meet at $(0, 0)$ and $(4, 4)$. The region lies between the chord from $(0, 0)$ to $(4, 4)$ and the arc above it. The radii from $(4, 0)$ to these points point in the directions $(-4, 0)$ and $(0, 4)$, which are perpendicular, so the arc is a quarter of the circle. The region is the quarter-circle sector, with area $\\frac{1}{4}\\pi(4^2)=4\\pi$, minus the triangle with vertices $(4, 0)$, $(0, 0)$, and $(4, 4)$, with area $\\frac{1}{2}(4)(4)=8$. The area is $4\\pi-8$.",
+   "answer": "A",
+   "explanation": "The sector is the fraction $\\frac{\\theta}{2\\pi}$ of its circle, so its area is $\\frac{\\theta}{2\\pi}\\cdot\\pi r^2=\\frac{1}{2}r^2\\theta$. Let the second circle have radius $R$. Then $\\pi R^2=\\frac{1}{2}r^2\\theta$, so $R^2=\\frac{r^2\\theta}{2\\pi}$ and $R=r\\sqrt{\\frac{\\theta}{2\\pi}}$. As a check, a half circle has $\\theta=\\pi$, which gives $R=\\frac{r}{\\sqrt{2}}$ and area $\\pi R^2=\\frac{\\pi r^2}{2}$, as expected.",
    "rationales": {
-    "A": "This is the area of the quarter-circle sector; it forgets to remove the triangle between the chord and the center $(4, 0)$.",
-    "C": "This subtracts the triangle from the whole upper semicircle, but the line $y=x$ meets the graph at $x=4$, so only a quarter of the circle is involved.",
-    "D": "This is the area between the whole semicircle and the triangle with vertices $(0, 0)$, $(8, 0)$, and $(4, 4)$, which is not the region bounded by the line $y=x$."
+    "B": "This makes the second circle's circumference equal to the sector's arc length, $2\\pi R=r\\theta$, instead of making the areas equal.",
+    "C": "This leaves out the factor of $\\frac{1}{2}$ in the sector's area, using $r^2\\theta$ instead of $\\frac{1}{2}r^2\\theta$.",
+    "D": "This turns the fraction upside down. It would make the second circle larger than the original circle, although the sector is only part of the original circle."
    },
    "source": "original"
   },
   {
-   "id": "b-circles-0213",
+   "id": "b-circles-0513",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In the $xy$-plane, point $M$ is at $(0, 0)$ and point $N$ is at $(6, 0)$. The set of all points $P$ for which the distance from $P$ to $M$ is twice the distance from $P$ to $N$ is a circle. What is the $x$-coordinate of the center of this circle?",
-   "answer": "8",
-   "explanation": "For $P=(x, y)$, the condition $PM=2PN$ means $PM^2=4PN^2$: $x^2+y^2=4\\left[(x-6)^2+y^2\\right]=4x^2-48x+144+4y^2$. Rearranging, $3x^2+3y^2-48x+144=0$, so $x^2+y^2-16x+48=0$. Completing the square gives $(x-8)^2+y^2=16$, a circle with center $(8, 0)$ and radius $4$. (Check: the point $(4, 0)$ is $4$ from $M$ and $2$ from $N$, and $(12, 0)$ is $12$ from $M$ and $6$ from $N$; both lie on this circle.) The $x$-coordinate of the center is $8$.",
+   "prompt": "In the $xy$-plane, the graphs of $x^2+y^2-2x+6y=6$ and $x^2+y^2+10x-4y=c$, where $c$ is a constant, are both circles. The radius of the circle that is the graph of the second equation is $3$ times the radius of the circle that is the graph of the first equation. What is the value of $c$?",
+   "answer": "115",
+   "explanation": "Completing the square in the first equation gives $(x-1)^2+(y+3)^2=6+1+9=16$, so the first circle has radius $4$. The second circle therefore has radius $3(4)=12$. Completing the square in the second equation gives $(x+5)^2+(y-2)^2=c+25+4=c+29$. This must equal $12^2=144$, so $c=144-29=115$.",
    "source": "original"
   },
   {
@@ -120,16 +116,16 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0218",
+   "id": "b-circles-0514",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In the $xy$-plane, the graph of $x^2+y^2+kx-6y+k=0$ is a circle for every value of the constant $k$. The least possible area of such a circle is $a\\pi$. What is the value of $a$?",
-   "answer": "8",
-   "explanation": "Completing the square: $\\left(x+\\frac{k}{2}\\right)^2+(y-3)^2=\\frac{k^2}{4}+9-k$. The radius squared is $r^2=\\frac{k^2}{4}-k+9$, which can be rewritten as $\\left(\\frac{k}{2}-1\\right)^2+8$. This is always positive, so the graph is always a circle, and it is smallest when $\\frac{k}{2}-1=0$, that is, $k=2$, where $r^2=8$. The area is $\\pi r^2$, so the least possible area is $8\\pi$ and $a=8$.",
+   "prompt": "In the $xy$-plane, the graph of $x^2+y^2-10x+4y=140$ is a circle. The line $y=b$, where $b$ is a positive constant, intersects the circle at two points that are $24$ units apart. What is the value of $b$?",
+   "answer": "3",
+   "explanation": "Completing the square gives $(x-5)^2+(y+2)^2=140+25+4=169$, so the center is $(5,-2)$ and the radius is $13$. The line $y=b$ is horizontal, so the segment between the two points is a chord of length $24$, and the perpendicular from the center divides it into two parts of length $12$. The distance from the center to the line is therefore $\\sqrt{13^2-12^2}=5$. So the line is $5$ units above or below the center, and $b=-2+5=3$ or $b=-2-5=-7$. Since $b$ is positive, $b=3$.",
    "source": "original"
   },
   {
@@ -156,25 +152,25 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0220",
+   "id": "b-circles-0515",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
-   "prompt": "A right triangle has legs of length $6$ and $8$. A semicircle lies inside the triangle with its diameter along the leg of length $8$. The semicircle is tangent to the hypotenuse and to the leg of length $6$. What is the area of the semicircle?",
+   "prompt": "In the $xy$-plane, the graph of $x^2+y^2+4x-2y-164=0$ is a circle. The points $(10,6)$ and $(-7,13)$ lie on the circle and divide it into two arcs. What is the length of the longer arc?",
    "choices": {
-    "A": "$9\\pi$",
-    "B": "$\\frac{9\\pi}{2}$",
-    "C": "$2\\pi$",
-    "D": "$8\\pi$"
+    "A": "$\\frac{13\\pi}{2}$",
+    "B": "$\\frac{39\\pi}{2}$",
+    "C": "$\\frac{39\\pi}{4}$",
+    "D": "$\\frac{507\\pi}{4}$"
    },
    "answer": "B",
-   "explanation": "Place the right angle at $C$, with $CB=8$ and $CA=6$; the hypotenuse is $AB=10$. Let $O$ be the center of the semicircle, on $\\overline{CB}$, with radius $r$. The semicircle touches leg $\\overline{CA}$ at $C$, so $OC=r$, and it touches $\\overline{AB}$, so the distance from $O$ to $\\overline{AB}$ is $r$. Split triangle $ABC$ by segment $\\overline{AO}$: triangle $ACO$ has area $\\frac{1}{2}(6)(r)=3r$, and triangle $AOB$ has base $AB=10$ and height $r$, so its area is $5r$. Then $3r+5r=\\frac{1}{2}(6)(8)=24$, so $r=3$. The semicircle's area is $\\frac{1}{2}\\pi(3^2)=\\frac{9\\pi}{2}$.",
+   "explanation": "Completing the square gives $(x+2)^2+(y-1)^2=164+4+1=169$, so the center is $(-2,1)$ and the radius is $13$. The radius to $(10,6)$ has slope $\\frac{6-1}{10+2}=\\frac{5}{12}$, and the radius to $(-7,13)$ has slope $\\frac{13-1}{-7+2}=-\\frac{12}{5}$. The product of these slopes is $-1$, so the two radii are perpendicular and the shorter arc has a central angle of $90^\\circ$. The longer arc has a central angle of $360^\\circ-90^\\circ=270^\\circ$, so its length is $\\frac{270}{360}(2\\pi)(13)=\\frac{39\\pi}{2}$.",
    "rationales": {
-    "A": "This finds the radius $3$ correctly but gives the area of the full circle instead of half of it.",
-    "C": "This uses the radius $2$ of the circle tangent to all three sides, $\\frac{6+8-10}{2}$, which is a different circle from this semicircle.",
-    "D": "This takes the semicircle's diameter to be the whole leg of length $8$, but then it could not be tangent to the hypotenuse."
+    "A": "This is the length of the shorter arc, which has a central angle of $90^\\circ$; the question asks for the longer arc.",
+    "C": "This halves the $270^\\circ$ central angle to $135^\\circ$, as if it were an inscribed angle; arc length uses the full central angle.",
+    "D": "This is the area of the sector bounded by the longer arc, $\\frac{3}{4}\\pi(13)^2$, not the length of the arc itself."
    },
    "source": "original"
   },
@@ -251,48 +247,48 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0225",
+   "id": "b-circles-0516",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, circle $C$ has equation $x^2+y^2=36$ and circle $D$ has equation $x^2+y^2-12x=0$. What is the area of the region that lies inside both circles?",
+   "prompt": "On a map in the $xy$-plane, where each unit represents $1$ kilometer, the shore of a lake is the graph of $x^2+y^2-4x+2y+1=0$, and a straight road is the graph of $3x+4y=27$. What is the shortest distance, in kilometers, from a point on the shore of the lake to a point on the road?",
    "choices": {
-    "A": "$24\\pi-18\\sqrt{3}$",
-    "B": "$12\\pi-9\\sqrt{3}$",
-    "C": "$24\\pi-36\\sqrt{3}$",
-    "D": "$12\\pi-18\\sqrt{3}$"
+    "A": "$3$",
+    "B": "$5$",
+    "C": "$7$",
+    "D": "$1$"
    },
    "answer": "A",
-   "explanation": "Circle $D$ is $(x-6)^2+y^2=36$: center $(6, 0)$, radius $6$. Subtracting the equations gives $12x=36$, so the circles meet where $x=3$, at $(3, \\pm3\\sqrt{3})$. From the origin, these points make angles of $\\pm60^\\circ$ with the positive $x$-axis, so the common chord subtends $120^\\circ$ at the center of $C$, and by symmetry also at the center of $D$. The part of each circle on the far side of the chord is a segment: a $120^\\circ$ sector, $\\frac{1}{3}(36\\pi)=12\\pi$, minus a triangle with two sides $6$ and base $6\\sqrt{3}$, height $3$, area $9\\sqrt{3}$. The shared region is two such segments: $2(12\\pi-9\\sqrt{3})=24\\pi-18\\sqrt{3}$.",
+   "explanation": "Completing the square gives $(x-2)^2+(y+1)^2=4$, so the shore is a circle with center $(2,-1)$ and radius $2$. The road has slope $-\\frac{3}{4}$, so the line through the center perpendicular to the road has slope $\\frac{4}{3}$. Moving $3$ units right and $4$ units up from $(2,-1)$ gives $(5,3)$, which is on the road because $3(5)+4(3)=27$. So the distance from the center to the road is $\\sqrt{3^2+4^2}=5$. The segment from the center to the road crosses the shore $2$ kilometers from the center, so the shortest distance from the shore to the road is $5-2=3$ kilometers.",
    "rationales": {
-    "B": "This is the area of only one of the two congruent segments; the shared region is made of one segment from each circle.",
-    "C": "This drops the $\\frac{1}{2}$ from each triangle's area, computing $6\\sqrt{3}\\cdot3=18\\sqrt{3}$ per triangle instead of $9\\sqrt{3}$.",
-    "D": "This uses $60^\\circ$ sectors, taking the angle from the $x$-axis to one intersection point instead of the full $120^\\circ$ angle between them."
+    "B": "This is the distance from the center of the lake to the road; the radius, $2$, still has to be subtracted to start from the shore.",
+    "C": "This adds the radius to the distance from the center, which gives the distance to the road from the point of the shore farthest from it.",
+    "D": "This subtracts $4$ instead of $2$ from the distance $5$, using the value of $r^2$ in the circle's equation as if it were the radius."
    },
    "source": "original"
   },
   {
-   "id": "b-circles-0226",
+   "id": "b-circles-0517",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 2,
-   "prompt": "In the $xy$-plane, how many points do the graphs of $y=x^2-4$ and $x^2+y^2=16$ have in common?",
+   "prompt": "In the $xy$-plane, the graph of $(x-4)^2+(y-3)^2=k$, where $k$ is a constant, is a circle. The circle intersects the $x$-axis at two points and does not intersect the $y$-axis. Which of the following could be the value of $k$?",
    "choices": {
-    "A": "$1$",
-    "B": "$2$",
-    "C": "$3$",
-    "D": "$4$"
+    "A": "$3.5$",
+    "B": "$9$",
+    "C": "$12$",
+    "D": "$18$"
    },
    "answer": "C",
-   "explanation": "From the parabola, $x^2=y+4$. Substituting into the circle gives $y+4+y^2=16$, so $y^2+y-12=0$ and $(y+4)(y-3)=0$, so $y=3$ or $y=-4$. For $y=3$, $x^2=7$, so $x=\\pm\\sqrt{7}$: two points. For $y=-4$, $x^2=0$, so $x=0$: only one point, the vertex $(0, -4)$, where the parabola touches the bottom of the circle. In total the graphs share $3$ points.",
+   "explanation": "The center is $(4,3)$ and the radius is $\\sqrt{k}$. The center is $3$ units from the $x$-axis, so the circle crosses the $x$-axis at two points when $\\sqrt{k}>3$. The center is $4$ units from the $y$-axis, so the circle does not reach the $y$-axis when $\\sqrt{k}<4$. Squaring, $9<k<16$. Of the choices, only $12$ is in this range.",
    "rationales": {
-    "A": "This finds only the vertex $(0, -4)$ and overlooks the two points with $y=3$ where the parabola crosses the circle.",
-    "B": "This counts the two $y$-values that solve the quadratic, but one $y$-value gives two points and the other gives one.",
-    "D": "This assumes each $y$-value gives two $x$-values, but $y=-4$ gives $x^2=0$, which has only one solution."
+    "A": "This would work as the radius, since $3<3.5<4$, but $k$ is the square of the radius.",
+    "B": "This makes the radius exactly $3$, so the circle touches the $x$-axis at only one point.",
+    "D": "This makes the radius $\\sqrt{18}$, about $4.24$, which is greater than $4$, so the circle also crosses the $y$-axis."
    },
    "source": "original"
   },
@@ -320,25 +316,25 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0228",
+   "id": "b-circles-0518",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
-   "difficulty": 3,
-   "prompt": "In the $xy$-plane, circle $C$ has equation $x^2+y^2=r^2$, where $r$ is a positive integer, and circle $D$ has equation $x^2+y^2-12x-16y+75=0$. For how many values of $r$ do circles $C$ and $D$ intersect at exactly two points?",
+   "difficulty": 2,
+   "prompt": "A circle in the $xy$-plane has radius $5$ and passes through the points $(1,2)$ and $(9,2)$. The center of the circle is below the line $y=2$. Which equation represents the circle?",
    "choices": {
-    "A": "$9$",
-    "B": "$10$",
-    "C": "$11$",
-    "D": "$14$"
+    "A": "$(x-5)^2+(y+1)^2=25$",
+    "B": "$(x-5)^2+(y-2)^2=25$",
+    "C": "$(x-5)^2+(y-5)^2=25$",
+    "D": "$(x+5)^2+(y-1)^2=25$"
    },
    "answer": "A",
-   "explanation": "Completing the square for $D$: $(x-6)^2+(y-8)^2=-75+36+64=25$, so $D$ has center $(6, 8)$ and radius $5$. Circle $C$ has center $(0, 0)$ and radius $r$, and the centers are $\\sqrt{36+64}=10$ apart. Two circles meet at exactly two points when the distance between centers is strictly between the difference and the sum of the radii: $|r-5|<10<r+5$. The right inequality gives $r>5$, and the left gives $-5<r<15$. So $5<r<15$, and the integers $6, 7, \\ldots, 14$ work: $9$ values. (At $r=5$ and $r=15$ the circles are tangent and share only one point.)",
+   "explanation": "The points $(1,2)$ and $(9,2)$ are the endpoints of a horizontal chord with length $8$ and midpoint $(5,2)$. The center is on the vertical line through the midpoint, so its $x$-coordinate is $5$. The radius to $(9,2)$ is the hypotenuse of a right triangle with one leg equal to half of the chord, $4$, so the center is $\\sqrt{5^2-4^2}=3$ units from the chord. Because the center is below the line $y=2$, its $y$-coordinate is $2-3=-1$. The equation is $(x-5)^2+(y+1)^2=25$.",
    "rationales": {
-    "B": "This includes one of the endpoints $r=5$ or $r=15$, but at each endpoint the circles are tangent and meet at only one point.",
-    "C": "This includes both endpoints, $5$ through $15$, where the circles are tangent and share only one point instead of two.",
-    "D": "This counts every $r$ from $1$ to $14$, ignoring that for $r\\leq5$ circle $C$ is too small to reach circle $D$."
+    "B": "This uses the midpoint of the chord, $(5,2)$, as the center, but that point is only $4$ units from $(1,2)$ and $(9,2)$, not $5$.",
+    "C": "This circle passes through both points, but its center, $(5,5)$, is $3$ units above the line $y=2$ instead of below it.",
+    "D": "This reverses the signs of the center's coordinates; the center of this circle is $(-5,1)$ instead of $(5,-1)$."
    },
    "source": "original"
   },
@@ -366,71 +362,71 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0230",
+   "id": "b-circles-0519",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, $k$ is a constant, and the graphs of $y=|x|+k$ and $x^2+y^2=8$ intersect at exactly three points. What is the value of $k$?",
+   "prompt": "In the $xy$-plane, the graph of $x^2+y^2-4x-2y-31=0$ is a circle that passes through the point $A(8,1)$. A point moves counterclockwise along the circle from $A$ to point $B$, traveling a distance of $4\\pi$ units. What are the coordinates of point $B$?",
    "choices": {
-    "A": "$-4$",
-    "B": "$-2\\sqrt{2}$",
-    "C": "$2\\sqrt{2}$",
-    "D": "$4$"
+    "A": "$(-3,\\ 3\\sqrt{3})$",
+    "B": "$(2-3\\sqrt{3},\\ 4)$",
+    "C": "$(5,\\ 1+3\\sqrt{3})$",
+    "D": "$(-1,\\ 1+3\\sqrt{3})$"
    },
-   "answer": "B",
-   "explanation": "The circle has center $(0, 0)$ and radius $2\\sqrt{2}$, and the graph of $y=|x|+k$ is a V with vertex $(0, k)$ and arms of slope $\\pm1$ opening upward. By symmetry about the $y$-axis, intersection points off the $y$-axis come in pairs, so an odd number of points requires the vertex $(0, k)$ to be on the circle: $k=2\\sqrt{2}$ or $k=-2\\sqrt{2}$. If $k=2\\sqrt{2}$, the vertex is the top of the circle and the arms rise outside it, so there is only $1$ point. If $k=-2\\sqrt{2}$, for $x\\geq0$, $x^2+(x-2\\sqrt{2})^2=8$ gives $2x^2-4\\sqrt{2}x=0$, so $x=0$ or $x=2\\sqrt{2}$; with the mirror point, the graphs share $(0, -2\\sqrt{2})$, $(2\\sqrt{2}, 0)$, and $(-2\\sqrt{2}, 0)$: exactly $3$ points. So $k=-2\\sqrt{2}$.",
+   "answer": "D",
+   "explanation": "Completing the square gives $(x-2)^2+(y-1)^2=31+4+1=36$, so the center is $(2,1)$ and the radius is $6$. Point $A(8,1)$ is directly to the right of the center. An arc of length $4\\pi$ has a central angle of $\\frac{4\\pi}{6}=\\frac{2\\pi}{3}$ radians, or $120^\\circ$. Point $B$ is therefore $6\\cos120^\\circ=-3$ units horizontally and $6\\sin120^\\circ=3\\sqrt{3}$ units vertically from the center. Its coordinates are $(2-3,\\ 1+3\\sqrt{3})=(-1,\\ 1+3\\sqrt{3})$.",
    "rationales": {
-    "A": "For $k=-4$, $x^2+(x-4)^2=8$ gives $(x-2)^2=0$, so each arm is tangent to the circle and there are only $2$ points.",
-    "C": "For $k=2\\sqrt{2}$, the vertex is the top of the circle, but the arms rise above the circle, so the graphs meet at only $1$ point.",
-    "D": "For $k=4$, the vertex is above the circle and the arms rise away from it, so the graphs do not intersect at all."
+    "A": "This gives the position of $B$ relative to the center; the coordinates of the center, $(2,1)$, still have to be added.",
+    "B": "This switches the sine and the cosine: it moves $3\\sqrt{3}$ units left and $3$ units up, which is a turn of $150^\\circ$ instead of $120^\\circ$.",
+    "C": "This moves right instead of left from the center, as for a central angle of $60^\\circ$; after a turn of $120^\\circ$ the point is to the left of the center."
    },
    "source": "original"
   },
   {
-   "id": "b-circles-0231",
+   "id": "b-circles-0520",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 2,
-   "prompt": "In the $xy$-plane, a circle is tangent to both of the lines $y=\\frac{3}{4}x+2$ and $y=\\frac{3}{4}x-8$. What is the area of the circle?",
+   "prompt": "In the $xy$-plane, a circle is tangent to the line $x=-3$, the line $x=9$, and the $x$-axis. The center of the circle is above the $x$-axis. Which equation represents the circle?",
    "choices": {
-    "A": "$16\\pi$",
-    "B": "$25\\pi$",
-    "C": "$64\\pi$",
-    "D": "$100\\pi$"
+    "A": "$(x-3)^2+(y-6)^2=36$",
+    "B": "$(x+3)^2+(y-6)^2=36$",
+    "C": "$(x-3)^2+(y-6)^2=144$",
+    "D": "$(x-3)^2+(y-12)^2=144$"
    },
    "answer": "A",
-   "explanation": "The lines are parallel (both have slope $\\frac{3}{4}$), so a circle tangent to both has a diameter equal to the perpendicular distance between them. On the $y$-axis the lines are at $y=2$ and $y=-8$, so a vertical segment between them has length $10$. Draw a perpendicular segment from the top of that vertical segment to the lower line; the vertical segment is the hypotenuse of the resulting right triangle. Its angle with the perpendicular equals the angle the lines make with the horizontal, and a slope of $\\frac{3}{4}$ means a $3$-$4$-$5$ slope triangle, so the cosine of that angle is $\\frac{4}{5}$. The perpendicular distance is $10\\cdot\\frac{4}{5}=8$, so the diameter is $8$, the radius is $4$, and the area is $16\\pi$.",
+   "explanation": "The lines $x=-3$ and $x=9$ are parallel and $12$ units apart. A circle tangent to both has a diameter of $12$, so its radius is $6$, and its center is halfway between them, at $x=\\frac{-3+9}{2}=3$. The circle is also tangent to the $x$-axis and its center is above that axis, so the center is $6$ units above it. The center is $(3,6)$, and the equation is $(x-3)^2+(y-6)^2=36$.",
    "rationales": {
-    "B": "This uses the vertical gap of $10$ as the diameter, but the vertical segment between slanted lines is longer than the perpendicular distance.",
-    "C": "This finds the correct perpendicular distance of $8$ but uses it as the radius instead of the diameter.",
-    "D": "This uses the vertical gap of $10$ as the radius, making two errors: wrong distance and radius confused with diameter."
+    "B": "This has center $(-3,6)$, which is on the line $x=-3$, so that line would cut through the circle instead of touching it.",
+    "C": "This has the correct center, but it uses the diameter, $12$, as the radius.",
+    "D": "This uses the distance between the lines, $12$, as the radius, both in the equation and to place the center above the $x$-axis."
    },
    "source": "original"
   },
   {
-   "id": "b-circles-0232",
+   "id": "b-circles-0521",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 2,
-   "prompt": "A circle has radius $25$. Two parallel chords of the circle have lengths $30$ and $48$. Which of the following could be the distance between the two chords?",
+   "prompt": "Points $P$ and $Q$ lie on a circle with center $O$ and radius $12$, and the measure of $\\angle POQ$ is $90^\\circ$. What is the perimeter of the region bounded by chord $\\overline{PQ}$ and minor arc $PQ$?",
    "choices": {
-    "A": "$9$",
-    "B": "$18$",
-    "C": "$27$",
-    "D": "$39$"
+    "A": "$24+6\\pi$",
+    "B": "$12\\sqrt{2}+36\\pi$",
+    "C": "$12\\sqrt{2}+6\\pi$",
+    "D": "$12\\sqrt{2}+3\\pi$"
    },
    "answer": "C",
-   "explanation": "The perpendicular from the center bisects each chord. For the chord of length $30$, the half-chord is $15$, so its distance from the center is $\\sqrt{25^2-15^2}=20$. For the chord of length $48$, the half-chord is $24$, so its distance is $\\sqrt{25^2-24^2}=7$. If the chords are on the same side of the center, they are $20-7=13$ apart; if they are on opposite sides, they are $20+7=27$ apart. Of the choices, only $27$ is possible.",
+   "explanation": "The boundary of the region has two parts. The chord is the hypotenuse of a right triangle whose legs are the radii $\\overline{OP}$ and $\\overline{OQ}$, so its length is $\\sqrt{12^2+12^2}=12\\sqrt{2}$. The minor arc is $\\frac{90}{360}=\\frac{1}{4}$ of the circumference $24\\pi$, so its length is $6\\pi$. The perimeter is $12\\sqrt{2}+6\\pi$.",
    "rationales": {
-    "A": "This is the difference of the half-chord lengths, $24-15$, not the difference of the chords' distances from the center.",
-    "B": "This is the difference of the chord lengths, $48-30$, which is not related to how far apart the chords are.",
-    "D": "This is the sum of the half-chord lengths, $15+24$, instead of the sum of the distances from the center."
+    "A": "This is the perimeter of the sector, which is bounded by the two radii and the arc instead of the chord and the arc.",
+    "B": "This adds the area of the quarter-circle sector, $\\frac{1}{4}\\pi(12^2)=36\\pi$, instead of the length of the arc.",
+    "D": "This takes the arc as $\\frac{1}{4}$ of $12\\pi$, using $\\pi r$ for the circumference instead of $2\\pi r$."
    },
    "source": "original"
   },
@@ -481,25 +477,25 @@
    "source": "original"
   },
   {
-   "id": "b-circles-0235",
+   "id": "b-circles-0522",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "circles",
    "difficulty": 3,
-   "prompt": "Square $P$ is inscribed in a semicircle so that one side of the square lies along the diameter of the semicircle and the other two vertices lie on the arc. Square $Q$ is inscribed in the full circle that contains this semicircle, so that all four vertices of square $Q$ lie on the circle. The area of square $Q$ is how many times the area of square $P$?",
+   "prompt": "A straight irrigation arm is fixed at one end and rotates about that end at ground level, watering all of the ground it sweeps over. So far today, the outer end of the arm has traveled $480$ meters along its circular path, and the arm has watered an area of $72{,}000$ square meters. The arm has not yet completed one full rotation. How many more meters must the outer end travel to complete one full rotation?",
    "choices": {
-    "A": "$\\frac{5}{2}$",
-    "B": "$2$",
-    "C": "$4$",
-    "D": "$\\frac{2}{5}$"
+    "A": "$600\\pi-480$",
+    "B": "$600\\pi$",
+    "C": "$300\\pi-480$",
+    "D": "$600\\pi-1.6$"
    },
    "answer": "A",
-   "explanation": "Let the circle have radius $r$ and center $O$. For square $P$ with side $s$, symmetry puts the midpoint of its base at $O$, so a top vertex is $\\frac{s}{2}$ units horizontally and $s$ units vertically from $O$. Since that vertex is on the arc, $\\left(\\frac{s}{2}\\right)^2+s^2=r^2$, so $\\frac{5}{4}s^2=r^2$ and the area of square $P$ is $s^2=\\frac{4r^2}{5}$. Square $Q$ has a diagonal equal to the diameter $2r$, so its area is $\\frac{(2r)^2}{2}=2r^2$. The ratio is $2r^2\\div\\frac{4r^2}{5}=\\frac{10}{4}=\\frac{5}{2}$. (Check with $r=\\sqrt{5}$: square $P$ has side $2$ and area $4$, square $Q$ has area $10$.)",
+   "explanation": "The watered region is a sector whose radius $r$ is the length of the arm and whose arc length is $s=480$. Since the central angle in radians is $\\frac{s}{r}$, the sector's area is $\\frac{1}{2}r^2\\cdot\\frac{s}{r}=\\frac{1}{2}rs$. So $\\frac{1}{2}r(480)=72{,}000$, which gives $240r=72{,}000$ and $r=300$ meters. In one full rotation the outer end travels the circumference, $2\\pi(300)=600\\pi$ meters. It has already traveled $480$ meters, so $600\\pi-480$ meters remain (about $1{,}405$ meters).",
    "rationales": {
-    "B": "This treats the side of square $P$ as equal to the radius, giving area $r^2$, but the top vertices are then too far from the center to lie on the arc.",
-    "C": "This places a corner of square $P$'s base at the center instead of centering the base, giving $s^2+s^2=r^2$ and area $\\frac{r^2}{2}$.",
-    "D": "This correctly finds both areas but divides them in the wrong order, giving how many times square $Q$ fits into square $P$."
+    "B": "This is the distance the outer end travels in one full rotation; it leaves out the $480$ meters that have already been traveled.",
+    "C": "This takes the sector's area to be $rs$ instead of $\\frac{1}{2}rs$, which makes the arm $150$ meters long instead of $300$ meters.",
+    "D": "This subtracts the angle already turned, $\\frac{480}{300}=1.6$ radians, from a distance in meters; the distance already traveled, $480$, must be subtracted."
    },
    "source": "original"
   }

@@ -42,7 +42,6 @@ The two `section` values (`math`, `rw`) are baked into the test setup screen. To
 ## Larger question banks
 For very large banks, you can split into multiple files and load them all in `loadQuestions()` in `app.js` — for now a single JSON file is the simplest source of truth.
 
-## Free official sources you can crib from (and convert into this format)
-- College Board's **SAT Suite Question Bank** — official released questions, free.
-- Khan Academy's official Digital SAT prep — partnered with College Board.
-- The **Bluebook** app from College Board — full-length practice tests.
+## Write original questions only
+Don't copy or lightly rework questions from the College Board, Bluebook, Khan Academy, contests or prep books.
+The rules are in `content/CONTENT_SPEC.md`.

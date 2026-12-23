@@ -255,19 +255,19 @@
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "Box $1$ contains $3$ red cards and $5$ white cards. Box $2$ contains $4$ red cards and $5$ white cards. One card is selected at random from box $1$ and placed in box $2$ without anyone seeing its color. Then one card is selected at random from box $2$. What is the probability that the card selected from box $2$ is red?",
+   "prompt": "In a certain town, $40\\%$ of the households have a garden. The probability that a randomly selected household with a garden composts food scraps is $0.3$ greater than the probability that a randomly selected household without a garden composts food scraps. Overall, $27\\%$ of the town's households compost food scraps. If one of the households that compost food scraps is selected at random, what is the probability that it has a garden?",
    "choices": {
-    "A": "$\\frac{4}{9}$",
-    "B": "$\\frac{7}{17}$",
-    "C": "$\\frac{7}{16}$",
-    "D": "$\\frac{3}{16}$"
+    "A": "$\\frac{9}{20}$",
+    "B": "$\\frac{2}{5}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{3}{4}$"
    },
    "answer": "C",
-   "explanation": "After the move, box $2$ holds $10$ cards. With probability $\\frac{3}{8}$, the moved card is red and box $2$ has $5$ red cards, so a red card is then selected with probability $\\frac{5}{10}$. With probability $\\frac{5}{8}$, the moved card is white and box $2$ has $4$ red cards, so a red card is then selected with probability $\\frac{4}{10}$. The total probability is $\\frac{3}{8} \\cdot \\frac{5}{10} + \\frac{5}{8} \\cdot \\frac{4}{10} = \\frac{15 + 20}{80} = \\frac{7}{16}$.",
+   "explanation": "Let $x$ be the probability that a household without a garden composts. Then a household with a garden composts with probability $x + 0.3$, and overall $0.4(x + 0.3) + 0.6x = 0.27$. This simplifies to $x + 0.12 = 0.27$, so $x = 0.15$, and households with a garden compost with probability $0.45$. Out of $100$ households, $0.45(40) = 18$ have a garden and compost, and $27$ compost in all. The probability is $\\frac{18}{27} = \\frac{2}{3}$.",
    "rationales": {
-    "A": "This uses the original contents of box $2$, $4$ red out of $9$, and ignores the card moved from box $1$.",
-    "B": "This combines all the cards from both boxes, $7$ red out of $17$, but only one card is moved to box $2$.",
-    "D": "This includes only the case in which the moved card is red and leaves out the case in which it is white."
+    "A": "This is $0.45$, the probability that a household with a garden composts, which reverses the given condition.",
+    "B": "This is the share of all households that have a garden, but composting is more common among those households.",
+    "D": "This compares the rates directly, $\\frac{0.45}{0.45 + 0.15}$, as if equal numbers of households had and did not have a garden."
    },
    "source": "original"
   },
@@ -301,19 +301,19 @@
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "A box contains $n$ cards numbered from $1$ through $n$, where $n$ is an even integer greater than $2$. Two cards are selected at random from the box, without replacement. Which expression represents the probability that the sum of the numbers on the two cards is odd?",
+   "prompt": "A restaurant had $3$ times as many dine-in customers as takeout customers one evening. The probability that a randomly selected dine-in customer ordered dessert is $p$, where $0 < p < 1$, and the probability that a randomly selected takeout customer ordered dessert is $\\frac{p}{2}$. If one of the customers who did not order dessert is selected at random, which expression represents the probability that the customer was a takeout customer?",
    "choices": {
-    "A": "$\\frac{n}{2(n - 1)}$",
-    "B": "$\\frac{1}{2}$",
-    "C": "$\\frac{n - 2}{2(n - 1)}$",
-    "D": "$\\frac{n}{4(n - 1)}$"
+    "A": "$\\frac{2 - p}{8 - 7p}$",
+    "B": "$\\frac{2 - p}{4 - 3p}$",
+    "C": "$\\frac{2 - p}{8}$",
+    "D": "$\\frac{1}{7}$"
    },
    "answer": "A",
-   "explanation": "The sum is odd exactly when one number is odd and the other is even. Because $n$ is even, the box has $\\frac{n}{2}$ odd cards and $\\frac{n}{2}$ even cards. Whatever the first card is, $n - 1$ cards remain, and all $\\frac{n}{2}$ cards of the opposite type are still in the box. So the probability that the second card is of the opposite type is $\\frac{n}{2} \\div (n - 1) = \\frac{n}{2(n - 1)}$. Check with $n = 4$: $4$ of the $6$ pairs have an odd sum, and $\\frac{4}{2(3)} = \\frac{2}{3}$.",
+   "explanation": "Let there be $n$ takeout customers and $3n$ dine-in customers. The number of takeout customers who did not order dessert is $n\\left(1 - \\frac{p}{2}\\right)$, and the number of dine-in customers who did not is $3n(1 - p)$. The probability is $\\frac{1 - \\frac{p}{2}}{1 - \\frac{p}{2} + 3(1 - p)} = \\frac{1 - \\frac{p}{2}}{4 - \\frac{7p}{2}}$. Multiplying the numerator and the denominator by $2$ gives $\\frac{2 - p}{8 - 7p}$. Check with $p = 0.4$ and $n = 10$: $8$ takeout and $18$ dine-in customers did not order dessert, and $\\frac{8}{26} = \\frac{1.6}{5.2}$.",
    "rationales": {
-    "B": "This would be right with replacement, but after the first card is removed, the two types are no longer equally numerous.",
-    "C": "This is the probability that the sum is even, since only $\\frac{n}{2} - 1$ cards of the first card's type remain.",
-    "D": "This counts only one order, such as odd first and even second, and leaves out the other order."
+    "B": "This leaves out the factor of $3$, as if there were equal numbers of dine-in and takeout customers.",
+    "C": "This is the probability that a customer selected from all the customers was a takeout customer who did not order dessert.",
+    "D": "This is the probability that a customer who did order dessert was a takeout customer, $\\frac{0.5p}{0.5p + 3p}$."
    },
    "source": "original"
   },

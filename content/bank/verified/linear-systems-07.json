@@ -1,30 +1,30 @@
 {
  "questions": [
   {
-   "id": "b-linear-systems-0181",
+   "id": "b-linear-systems-0506",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "source": "original",
    "difficulty": 3,
-   "prompt": "$ax + 3y = 6$\n$12x + ay = b$\n\nIn the given system of equations, $a$ and $b$ are constants, and $a < 0$. If the system has infinitely many solutions, what is the value of $b$?",
+   "prompt": "$3x - 2y = c$\n$ax + 4y = d$\n\nIn the given system of equations, $a$, $c$, and $d$ are constants. The points $(2, 5)$ and $(t, 11)$, where $t$ is a constant, are both solutions to the system. What is the value of $a + d$?",
    "choices": {
-    "A": "$12$",
-    "B": "$-12$",
-    "C": "$-3$",
-    "D": "$3$"
+    "A": "$-2$",
+    "B": "$14$",
+    "C": "$-14$",
+    "D": "$2$"
    },
-   "answer": "B",
-   "explanation": "For infinitely many solutions the second equation must be a constant multiple $r$ of the first: $12 = ra$, $a = 3r$, and $b = 6r$. From the first two, $12 = (3r)r$, so $r^2 = 4$ and $r = \\pm 2$, giving $a = 3r = \\pm 6$. Since $a < 0$, $r = -2$ and $a = -6$. Then $b = 6r = -12$. Check: multiplying $-6x + 3y = 6$ by $-2$ gives $12x - 6y = -12$, which matches the second equation with $a = -6$.",
+   "answer": "D",
+   "explanation": "Two different lines share at most one point, so a system with two different solutions must consist of two equations for the same line. Multiplying the first equation by $-2$ makes the $y$-coefficients match: $-6x + 4y = -2c$. So $a = -6$ and $d = -2c$. Since $(2, 5)$ satisfies the first equation, $c = 3(2) - 2(5) = -4$, and $d = -2(-4) = 8$. Then $a + d = -6 + 8 = 2$. The value of $t$ is not needed.",
    "rationales": {
-    "A": "This uses $a = 6$, the positive solution of $a^2 = 36$; the problem requires $a < 0$, which changes the sign of the scale factor.",
-    "C": "This divides the constant 6 by the scale factor $-2$ instead of multiplying, so the second equation would not be a multiple of the first.",
-    "D": "This uses $a = 6$ and also divides by the scale factor instead of multiplying, combining a sign trap with an inverted ratio."
-   }
+    "A": "This multiplies the first equation by 2 instead of $-2$, giving $a = 6$ and $d = -8$, but then the $y$-coefficient would be $-4$, not 4.",
+    "B": "This uses the correct $d = 8$ but takes $a = 6$, missing that $3x$ must also be multiplied by $-2$.",
+    "C": "This uses the correct $a = -6$ but takes $d = 2c = -8$, multiplying the constant by 2 instead of $-2$."
+   },
+   "source": "original"
   },
   {
-   "id": "b-linear-systems-0182",
+   "id": "b-linear-systems-0507",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
@@ -32,32 +32,32 @@
    "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "$(k - 1)x + 4y = 8$\n$3x + (k + 3)y = 12$\n\nIn the given system of equations, $k$ is a constant. For what value of $k$ does the system have infinitely many solutions?",
-   "answer": "3",
-   "explanation": "Infinitely many solutions requires the lines to be identical, so first the coefficients must be proportional: $(k - 1)(k + 3) = 4 \\cdot 3$, which gives $k^2 + 2k - 15 = 0$, so $k = 3$ or $k = -5$. Now check the constants. If $k = 3$, the equations are $2x + 4y = 8$ and $3x + 6y = 12$, both equivalent to $x + 2y = 4$, so the lines are the same. If $k = -5$, the equations are $-6x + 4y = 8$ and $3x - 2y = 12$, which simplify to $3x - 2y = -4$ and $3x - 2y = 12$: parallel, distinct lines with no solution. So only $k = 3$ works."
+   "prompt": "In the $xy$-plane, the graphs of $y = 5x + c$ and $y = 2x + d$, where $c$ and $d$ are constants, intersect at a point whose $x$-coordinate is 4. What is the $x$-coordinate of the point where the graphs of $y = 3x + d$ and $y = -x + c$ intersect?",
+   "answer": "-3",
+   "explanation": "At the first intersection point, $x = 4$ and the $y$-values are equal, so $5(4) + c = 2(4) + d$. This gives $d - c = 12$. At the second intersection point, $3x + d = -x + c$, so $4x = c - d = -12$ and $x = -3$. The separate values of $c$ and $d$ are not needed. Check with $c = 0$ and $d = 12$: $5(4) = 20 = 2(4) + 12$, and at $x = -3$ both $3x + 12$ and $-x$ equal 3."
   },
   {
-   "id": "b-linear-systems-0183",
+   "id": "b-linear-systems-0508",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "source": "original",
-   "difficulty": 3,
-   "prompt": "$(2k + 1)x + (k - 1)y = 3k + 3$\n\nIn the given equation, $k$ is a constant. For every value of $k$, the graph of the equation in the $xy$-plane passes through the same point. Which point is it?",
+   "difficulty": 2,
+   "prompt": "A system consists of two linear equations in $x$ and $y$. When the corresponding sides of the two equations are added, the result is $5x + 4y = 23$. When the sides of the second equation are subtracted from the corresponding sides of the first equation, the result is $x - 2y = 1$. Which of the following is the second equation in the system?",
    "choices": {
-    "A": "$(0, 3)$",
-    "B": "$(2, -1)$",
-    "C": "$(3, 0)$",
-    "D": "$(-1, 2)$"
+    "A": "$3x + y = 12$",
+    "B": "$2x + 3y = 11$",
+    "C": "$2x + y = 11$",
+    "D": "$4x + 6y = 11$"
    },
    "answer": "B",
-   "explanation": "Collect the terms that contain $k$: $k(2x + y - 3) + (x - y - 3) = 0$. A point lies on every line in the family exactly when both groups are zero, so $2x + y = 3$ and $x - y = 3$. Adding these gives $3x = 6$, so $x = 2$ and $y = -1$. Check: $(2k + 1)(2) + (k - 1)(-1) = 4k + 2 - k + 1 = 3k + 3$ for every $k$.",
+   "explanation": "The sum of the equations is (first) + (second), and the difference is (first) − (second). Subtracting the difference from the sum leaves twice the second equation: $(5x + 4y) - (x - 2y) = 23 - 1$, so $4x + 6y = 22$. Dividing both sides by 2 gives the second equation, $2x + 3y = 11$. Check: the first equation is then $(5x + 4y) - (2x + 3y) = 23 - 11$, or $3x + y = 12$, and subtracting the second from it gives $x - 2y = 1$.",
    "rationales": {
-    "A": "This regroups the equation as $k(2x + y - 3) + (x - y + 3) = 0$, flipping the sign of the constant in the second group, so it solves $x - y = -3$ instead of $x - y = 3$.",
-    "C": "This lies on the line for $k = 0$, which is $x - y = 3$, but for $k = 1$ the line is $3x = 6$, which does not contain $(3, 0)$.",
-    "D": "This finds the correct coordinates but reverses them; substituting $x = -1$ and $y = 2$ gives $-3$, not $3k + 3$."
-   }
+    "A": "This is the first equation, not the second. Adding the two results gives $6x + 2y = 24$, which is twice the first equation.",
+    "C": "This makes a sign error with the $y$-terms, computing $4y - (-2y)$ as $2y$ instead of $6y$ before dividing by 2.",
+    "D": "This divides only the right side of $4x + 6y = 22$ by 2, so the left side is still twice what it should be."
+   },
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0184",
@@ -135,17 +135,17 @@
    }
   },
   {
-   "id": "b-linear-systems-0188",
+   "id": "b-linear-systems-0509",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "source": "original",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A courier charges a fixed fee per delivery, plus a fixed amount per mile driven, plus a fixed amount per package delivered. A delivery of 3 packages driven 8 miles costs $\\$29$, and a delivery of 6 packages driven 14 miles costs $\\$47$. What is the cost, in dollars, of a delivery of 1 package driven 4 miles?",
-   "answer": "17",
-   "explanation": "Let $f$, $m$, and $p$ be the fixed fee, cost per mile, and cost per package: $f + 8m + 3p = 29$ and $f + 14m + 6p = 47$. Three unknowns cannot all be found, but the needed combination $f + 4m + p$ can be built from the equations. Try $r(f + 8m + 3p) + s(f + 14m + 6p)$ with $r + s = 1$ (for $f$) and $3r + 6s = 1$ (for $p$): this gives $s = -\\frac{2}{3}$ and $r = \\frac{5}{3}$, and the miles coefficient is $\\frac{5}{3}(8) - \\frac{2}{3}(14) = 4$, as needed. So $f + 4m + p = \\frac{5}{3}(29) - \\frac{2}{3}(47) = \\frac{145 - 94}{3} = 17$. For example, $f = 7$, $m = 2$, $p = 2$ fits both deliveries and gives $7 + 8 + 2 = 17$."
+   "prompt": "A film festival gives each film a technical rating, $T$, and a story rating, $S$, and computes the film's score as $aT + bS$, where $a$ and $b$ are constants. A film with $T = 7$ and $S = 4$ has a score of 47, and a film with $T = 5$ and $S = 9$ has a score of 52. A third film has a score of 54, and its story rating is 2 greater than its technical rating. What is the technical rating of the third film?",
+   "answer": "6",
+   "explanation": "The first two films give the system $7a + 4b = 47$ and $5a + 9b = 52$. Multiply the first equation by 9 and the second by 4: $63a + 36b = 423$ and $20a + 36b = 208$. Subtracting gives $43a = 215$, so $a = 5$. Then $7(5) + 4b = 47$ gives $b = 3$. For the third film, $S = T + 2$, so $5T + 3(T + 2) = 54$, which gives $8T + 6 = 54$ and $T = 6$. Check: with $T = 6$ and $S = 8$, the score is $30 + 24 = 54$.",
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0189",
@@ -276,26 +276,26 @@
    }
   },
   {
-   "id": "b-linear-systems-0196",
+   "id": "b-linear-systems-0510",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "source": "original",
    "difficulty": 3,
-   "prompt": "A scientist defines a new temperature scale, $N$, on which water freezes at $40°N$ and boils at $260°N$. The $N$-reading is a linear function of the Celsius temperature. On the Fahrenheit scale, water freezes at $32°F$ and boils at $212°F$. At one temperature, the $N$-scale and the Fahrenheit scale show the same numerical reading. What is that reading?",
+   "prompt": "A school has identical rectangular tables. When 4 tables are placed in a row with their shorter sides touching, they form a rectangle with a perimeter of 70 feet. When 3 tables are placed in a row with their longer sides touching, they form a rectangle with a perimeter of 34 feet. What is the length, in feet, of the longer side of one table?",
    "choices": {
-    "A": "$-20$",
-    "B": "$-40$",
-    "C": "$14$",
-    "D": "$-4$"
+    "A": "$3$",
+    "B": "$8$",
+    "C": "$11$",
+    "D": "$16$"
    },
-   "answer": "D",
-   "explanation": "Write both scales in terms of the Celsius temperature $C$. Over the 100 Celsius degrees from freezing to boiling, $N$ rises 220 and $F$ rises 180, so $N = 2.2C + 40$ and $F = 1.8C + 32$. Setting them equal: $2.2C + 40 = 1.8C + 32$, so $0.4C = -8$ and $C = -20$. At that temperature $F = 1.8(-20) + 32 = -4$ and $N = 2.2(-20) + 40 = -4$, so both scales read $-4$.",
+   "answer": "B",
+   "explanation": "Let $a$ be the longer side and $b$ the shorter side of a table, in feet. With 4 tables touching along their shorter sides, the rectangle measures $4a$ by $b$, so $2(4a + b) = 70$ and $4a + b = 35$. With 3 tables touching along their longer sides, the rectangle measures $a$ by $3b$, so $2(a + 3b) = 34$ and $a + 3b = 17$. Substitute $b = 35 - 4a$: $a + 105 - 12a = 17$, so $11a = 88$ and $a = 8$. Check: $b = 3$, $2(32 + 3) = 70$, and $2(8 + 9) = 34$.",
    "rationales": {
-    "A": "This is the Celsius temperature at which the two readings match, but the question asks for the shared reading on the $N$ and Fahrenheit scales.",
-    "B": "This is the well-known temperature where the Celsius and Fahrenheit readings match, not where the $N$ and Fahrenheit readings match.",
-    "C": "This takes the slope of the $N$-scale as $\\frac{260}{100} = 2.6$, forgetting to subtract the freezing reading of 40, which leads to $C = -10$ and a shared reading of 14."
+    "A": "This is the length of the shorter side of a table, not the longer side.",
+    "C": "This is the sum of the longer side and the shorter side of a table, $8 + 3$.",
+    "D": "This uses length plus width as the perimeter without doubling, solving $4a + b = 70$ and $a + 3b = 34$."
    }
   },
   {
@@ -322,26 +322,26 @@
    }
   },
   {
-   "id": "b-linear-systems-0198",
+   "id": "b-linear-systems-0511",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "source": "original",
    "difficulty": 3,
-   "prompt": "$ax + by = 1$\n$bx + ay = 1$\n\nIn the given system of equations, $a$ and $b$ are constants with $a \\neq b$ and $a \\neq -b$. If $(x, y)$ is the solution to the system, which expression is equal to $x$?",
+   "prompt": "$y - 6 = n(x - 1)$\n$y = 2x + n$\n\nIn the given system of equations, $n$ is a constant and $n \\ne 2$. If $(x, y)$ is the solution to the system, which expression is equal to $x$?",
    "choices": {
-    "A": "$\\frac{1}{a - b}$",
-    "B": "$\\frac{2}{a + b}$",
-    "C": "$\\frac{1}{a^2 - b^2}$",
-    "D": "$\\frac{1}{a + b}$"
+    "A": "$\\frac{2n - 6}{n - 2}$",
+    "B": "$\\frac{n - 5}{n - 2}$",
+    "C": "$-\\frac{6}{n - 2}$",
+    "D": "$\\frac{2n - 6}{n + 2}$"
    },
-   "answer": "D",
-   "explanation": "Subtracting the second equation from the first gives $(a - b)x - (a - b)y = 0$, that is, $(a - b)(x - y) = 0$. Since $a \\neq b$, $x = y$. Substituting into the first equation, $(a + b)x = 1$, so $x = \\frac{1}{a + b}$ (allowed because $a \\neq -b$). Check with $a = 2$, $b = 3$: $2x + 3y = 1$ and $3x + 2y = 1$ give $x = y = \\frac{1}{5}$.",
+   "answer": "A",
+   "explanation": "Substitute $2x + n$ for $y$ in the first equation: $2x + n - 6 = n(x - 1) = nx - n$. Collect the terms with $x$ on one side and the other terms on the other side: $2n - 6 = nx - 2x$. Factor out $x$: $2n - 6 = x(n - 2)$. Since $n \\ne 2$, $x = \\frac{2n - 6}{n - 2}$. Check with $n = 4$: $x = 1$ and $y = 2(1) + 4 = 6$, and both sides of $y - 6 = 4(x - 1)$ equal 0.",
    "rationales": {
-    "A": "This divides by the factor $a - b$ that comes from subtracting the equations; that step only shows $x = y$, and the value of $x$ comes from adding.",
-    "B": "This is the value of $x + y$, found by adding the equations; since $x = y$, the value of $x$ is half of it.",
-    "C": "This divides by $a^2 - b^2$ after eliminating $y$ but drops the factor $a - b$ from the numerator; the correct result $\\frac{a - b}{a^2 - b^2}$ simplifies to $\\frac{1}{a + b}$."
+    "B": "This multiplies only $x$ by $n$, writing $n(x - 1)$ as $nx - 1$ instead of $nx - n$.",
+    "C": "This moves $-n$ across the equal sign without changing its sign, so the two $n$ terms cancel instead of adding to $2n$.",
+    "D": "This moves $2x$ across the equal sign without changing its sign, so $x$ is multiplied by $n + 2$ instead of $n - 2$."
    }
   },
   {
@@ -391,26 +391,26 @@
    }
   },
   {
-   "id": "b-linear-systems-0201",
+   "id": "b-linear-systems-0512",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "source": "original",
    "difficulty": 3,
-   "prompt": "$x + y = 10$\n$x - 2y = k$\n\nIn the given system of equations, $k$ is a constant. For which values of $k$ are both $x$ and $y$ positive in the solution $(x, y)$ of the system?",
+   "prompt": "In the $xy$-plane, lines $p$ and $q$ intersect at the point $(4, 3)$. The slope of line $q$ is $-2$ times the slope of line $p$. The $y$-intercept of line $q$ is 18 units above the $y$-intercept of line $p$. What is the $x$-coordinate of the $x$-intercept of line $q$?",
    "choices": {
-    "A": "$-20 < k < 10$",
-    "B": "$-10 < k < 20$",
-    "C": "$k < 10$",
-    "D": "$k > -20$"
+    "A": "$2$",
+    "B": "$\\frac{13}{3}$",
+    "C": "$15$",
+    "D": "$5$"
    },
-   "answer": "A",
-   "explanation": "Subtracting the second equation from the first gives $3y = 10 - k$, so $y = \\frac{10 - k}{3}$. Then $x = 10 - y = \\frac{20 + k}{3}$. For $y > 0$ we need $k < 10$, and for $x > 0$ we need $k > -20$. Both hold exactly when $-20 < k < 10$.",
+   "answer": "D",
+   "explanation": "Let $m$ be the slope of line $p$. Line $p$ passes through $(4, 3)$, so its $y$-intercept is $3 - 4m$. Line $q$ has slope $-2m$, so its $y$-intercept is $3 + 8m$. The difference is $(3 + 8m) - (3 - 4m) = 12m = 18$, so $m = 1.5$. Line $q$ has slope $-3$ and $y$-intercept $3 + 12 = 15$, so its equation is $y = -3x + 15$. Setting $y = 0$ gives $x = 5$. Check: $-3(4) + 15 = 3$, so line $q$ passes through $(4, 3)$.",
    "rationales": {
-    "B": "This reverses the signs of both endpoints, which happens when $x$ and $y$ are found with sign errors.",
-    "C": "This uses only the condition $y > 0$ and ignores the requirement that $x$ is also positive.",
-    "D": "This uses only the condition $x > 0$ and ignores the requirement that $y$ is also positive."
+    "A": "This is the $x$-coordinate of the $x$-intercept of line $p$, whose equation is $y = 1.5x - 3$, not of line $q$.",
+    "B": "This subtracts the $y$-intercepts incorrectly, using $8m - 4m = 18$ instead of $8m + 4m = 18$, which makes the slope of line $q$ equal to $-9$.",
+    "C": "This is the $y$-coordinate of the $y$-intercept of line $q$, not the $x$-coordinate of its $x$-intercept."
    }
   },
   {

@@ -247,25 +247,25 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-functions-013",
+   "id": "c-nonlinear-functions-031",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 2,
-   "prompt": "A ball is thrown upward, and its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t + 4$. What is the maximum height of the ball?",
+   "prompt": "The temperature at a mountain campsite, in degrees Fahrenheit, $h$ hours after midnight is modeled by $T(h) = 0.5(h - 6)^2 + 54$ for $0 \\le h \\le 10$. According to the model, by how many degrees Fahrenheit does the temperature fall from midnight to the time when it is lowest?",
    "choices": {
-    "A": "4 feet",
-    "B": "52 feet",
-    "C": "40 feet",
-    "D": "1.5 seconds"
+    "A": "6",
+    "B": "36",
+    "C": "18",
+    "D": "54"
    },
    "answer": "C",
-   "explanation": "The maximum occurs at $t = -\\frac{48}{2(-16)} = 1.5$ seconds. The height then is $h(1.5) = -16(2.25) + 48(1.5) + 4 = -36 + 72 + 4 = 40$ feet.",
+   "explanation": "At midnight, $h = 0$, so $T(0) = 0.5(0 - 6)^2 + 54 = 0.5(36) + 54 = 72$ degrees. The squared term is never negative, so the lowest temperature occurs when $h = 6$, and it is $T(6) = 54$ degrees. The temperature falls by $72 - 54 = 18$ degrees.",
    "rationales": {
-    "A": "This is the starting height at $t = 0$, not the maximum.",
-    "B": "This adds $48 + 4$, ignoring the $-16t^2$ term when evaluating at the vertex.",
-    "D": "This is the time at which the maximum occurs, not the maximum height."
+    "A": "This is the number of hours after midnight at which the temperature is lowest, not the number of degrees that it falls.",
+    "B": "This squares 6 but does not multiply the result by 0.5 when finding the temperature at midnight.",
+    "D": "This is the lowest temperature itself, not the difference between the temperature at midnight and the lowest temperature."
    },
    "source": "original"
   },
@@ -416,7 +416,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 3,
+   "difficulty": 2,
    "prompt": "The function $f(x) = 80(0.9)^x$ and the function $g(x) = 80 - 8x$ both start at 80 when $x = 0$. Which statement is true for $x = 3$?",
    "choices": {
     "A": "$f(3) = 0$",
@@ -460,25 +460,25 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-functions-024",
+   "id": "c-nonlinear-functions-032",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $f(x) = 3(2)^x$ and $g(x) = f(x + 2)$. Which equation defines $g$?",
+   "prompt": "The function $f$ is defined by $f(x) = ab^x$, where $a$ and $b$ are positive constants. For every value of $x$, $f(x + 3) - f(x) = 7f(x)$. If $f(1) = 10$, what is the value of $f(6)$?",
    "choices": {
-    "A": "$g(x) = 6(2)^x$",
-    "B": "$g(x) = 12(2)^x$",
-    "C": "$g(x) = 3(4)^x$",
-    "D": "$g(x) = 3(2)^x + 2$"
+    "A": "$80$",
+    "B": "$640$",
+    "C": "$320$",
+    "D": "$100$"
    },
-   "answer": "B",
-   "explanation": "Substitute $x + 2$: $g(x) = 3(2)^{x + 2} = 3 \\cdot 2^x \\cdot 2^2 = 3 \\cdot 4 \\cdot 2^x = 12(2)^x$. A horizontal shift of an exponential function is the same as multiplying it by a constant.",
+   "answer": "C",
+   "explanation": "Adding $f(x)$ to both sides gives $f(x + 3) = 8f(x)$. Because $f(x + 3) = ab^{x + 3} = b^3 \\cdot f(x)$, $b^3 = 8$ and $b = 2$. So the value of $f$ doubles each time $x$ increases by 1. From $x = 1$ to $x = 6$ there are 5 such increases, so $f(6) = 10 \\cdot 2^5 = 10 \\cdot 32 = 320$.",
    "rationales": {
-    "A": "This multiplies by 2 only once; $2^{x+2}$ contains two extra factors of 2.",
-    "C": "This changes the base, but $2^{x+2}$ still has base 2; it is not $4^x$.",
-    "D": "This adds 2 to the output, which is a vertical shift, not $f(x + 2)$."
+    "A": "This is $f(4)$, the value after one increase of 3 in $x$; the function still doubles twice more to reach $x = 6$.",
+    "B": "This multiplies by 8 twice, but two increases of 3 from $x = 1$ lead to $x = 7$, not $x = 6$.",
+    "D": "This multiplies 10 by $2 \\cdot 5$ instead of by $2^5$, treating five doublings as repeated addition."
    },
    "source": "original"
   },
@@ -555,25 +555,25 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-functions-029",
+   "id": "c-nonlinear-functions-033",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "For the exponential function $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants, $f(1) = 6$ and $f(3) = 54$. What is the value of $f(0)$?",
+   "prompt": "The number of times a new song is streamed in week $t$ after its release is modeled by $S(t) = ab^t$, where $a$ and $b$ are positive constants. According to the model, the song is streamed a total of $4{,}000$ times in weeks $1$ and $2$ combined and a total of $9{,}000$ times in weeks $3$ and $4$ combined. According to the model, how many times is the song streamed in week $5$?",
    "choices": {
-    "A": "$6$",
-    "B": "$-18$",
-    "C": "$2$",
-    "D": "$3$"
+    "A": "$5{,}400$",
+    "B": "$13{,}500$",
+    "C": "$8{,}100$",
+    "D": "$20{,}250$"
    },
    "answer": "C",
-   "explanation": "Dividing, $\\frac{f(3)}{f(1)} = b^2 = \\frac{54}{6} = 9$, so $b = 3$. Then $3a = 6$ gives $a = 2$, and $f(0) = a \\cdot b^0 = 2$. Check: $2 \\cdot 3^3 = 54$.",
+   "explanation": "The total for weeks 1 and 2 is $ab + ab^2 = 4{,}000$. The total for weeks 3 and 4 is $ab^3 + ab^4 = b^2(ab + ab^2)$, so $b^2 = \\frac{9{,}000}{4{,}000} = 2.25$ and $b = 1.5$. Let $s$ be the number of streams in week 1. Then $s + 1.5s = 4{,}000$, so $s = 1{,}600$. Week 5 is 4 weeks after week 1, so $S(5) = 1{,}600(1.5)^4 = 8{,}100$. Check: weeks 1 to 4 have $1{,}600$, $2{,}400$, $3{,}600$, and $5{,}400$ streams, and the last two add to $9{,}000$.",
    "rationales": {
-    "A": "This is $f(1)$, the output at $x = 1$, not the initial value at $x = 0$.",
-    "B": "This treats the function as linear, using a constant change of 24 per unit; exponential functions change by a constant factor.",
-    "D": "This is the growth factor $b$, not the value of the function at $x = 0$."
+    "A": "This is the number of streams in week 4, $1{,}600(1.5)^3$; the number for week 5 is 1.5 times as great.",
+    "B": "This multiplies $9{,}000$ by the weekly factor 1.5, but $9{,}000$ is the total for two weeks, not the number for week 4.",
+    "D": "This multiplies $9{,}000$ by 2.25, which gives the total for weeks 5 and 6 combined, not the number for week 5 alone."
    },
    "source": "original"
   },

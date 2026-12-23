@@ -1,16 +1,16 @@
 {
  "questions": [
   {
-   "id": "b-linear-equations-two-var-0181",
+   "id": "b-linear-equations-two-var-0506",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A line in the $xy$-plane passes through the point $(4, 3)$. It crosses the $x$-axis at $(p, 0)$ and the $y$-axis at $(0, q)$, where $p$ and $q$ are both positive and $p$ is 2 greater than $q$. What is the value of $pq$?",
-   "answer": "48",
-   "explanation": "In intercept form the line is $\\frac{x}{p} + \\frac{y}{q} = 1$. With $p = q + 2$ and the point $(4, 3)$: $\\frac{4}{q + 2} + \\frac{3}{q} = 1$. Multiplying by $q(q + 2)$ gives $4q + 3(q + 2) = q^2 + 2q$, so $q^2 - 5q - 6 = 0$ and $(q - 6)(q + 1) = 0$. The root $q = -1$ (the line $x - y = 1$) is ruled out because the intercepts must be positive, so $q = 6$ and $p = 8$. The line is $3x + 4y = 24$, which does contain $(4, 3)$, and $pq = 48$.",
+   "prompt": "For a food truck, the relationship between the weekly revenue $x$, in dollars, and the weekly profit $y$, in dollars, is linear. When the weekly revenue is $\\$2{,}500$, the profit is 12% of the revenue. When the weekly revenue is $\\$4{,}000$, the profit is 30% of the revenue. For what weekly revenue, in dollars, is the profit 40% of the revenue?",
+   "answer": "6000",
+   "explanation": "The profit is $0.12(2{,}500) = 300$ dollars when the revenue is 2,500 dollars, and $0.30(4{,}000) = 1{,}200$ dollars when the revenue is 4,000 dollars. The line through $(2{,}500, 300)$ and $(4{,}000, 1{,}200)$ has slope $\\frac{1{,}200 - 300}{4{,}000 - 2{,}500} = \\frac{900}{1{,}500} = 0.6$. Then $300 = 0.6(2{,}500) + b$ gives $b = -1{,}200$, so $y = 0.6x - 1{,}200$. The profit is 40% of the revenue when $0.6x - 1{,}200 = 0.4x$, so $0.2x = 1{,}200$ and $x = 6{,}000$. Check: $0.6(6{,}000) - 1{,}200 = 2{,}400$, which is 40% of 6,000.",
    "source": "original"
   },
   {
@@ -132,29 +132,33 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0188",
+   "id": "b-linear-equations-two-var-0507",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "How many points with integer coordinates lie on the graph of $2x - 3y = -5$ in the $xy$-plane strictly between the points $(2, 3)$ and $(14, 11)$?",
-   "answer": "3",
-   "explanation": "Both endpoints satisfy $2x - 3y = -5$. Solving for $y$, $y = \\frac{2x + 5}{3}$, which is an integer exactly when $2x + 5$ is a multiple of 3, that is, when $x$ is 2 more than a multiple of 3. Strictly between $x = 2$ and $x = 14$, those values are $x = 5, 8, 11$, giving $(5, 5)$, $(8, 7)$ and $(11, 9)$. So there are 3 such points. (Equivalently, the line steps from lattice point to lattice point by $(3, 2)$.)",
+   "prompt": "The graph of $y = mx + 7$ in the $xy$-plane, where $m$ is a constant, passes through the point $(t, 1)$. The graph of $y = (m + 0.5)x + 7$ passes through the point $(t, 7)$. What is the value of $m$?",
+   "answer": "-1/2",
+   "accept": [
+    "-0.5",
+    "-.5"
+   ],
+   "explanation": "The two given points have the same $x$-coordinate, $t$. At $x = t$, the first equation gives $mt + 7 = 1$, so $mt = -6$. The second equation gives $(m + 0.5)t + 7 = 7$, so $mt + 0.5t = 0$. Substituting $mt = -6$ gives $0.5t = 6$, so $t = 12$. Then $12m = -6$ and $m = -\\frac{1}{2}$. Note that $t = 0$ is impossible, because both graphs have a $y$-coordinate of 7 there.",
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0189",
+   "id": "b-linear-equations-two-var-0508",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "Point $P$ lies on the graph of $3x + 4y = 24$ in the $xy$-plane. Point $P$ is the same distance from the $x$-axis as from the $y$-axis, and $P$ is not in Quadrant I. What is the $x$-coordinate of $P$?",
-   "answer": "-24",
-   "explanation": "Equal distances from the axes means $|y| = |x|$, so $y = x$ or $y = -x$. If $y = x$, then $7x = 24$ and $P = \\left(\\frac{24}{7}, \\frac{24}{7}\\right)$, which is in Quadrant I and is excluded. If $y = -x$, then $3x - 4x = 24$, so $x = -24$ and $P = (-24, 24)$, in Quadrant II. Check: $3(-24) + 4(24) = 24$.",
+   "prompt": "A theater uses a linear model to predict the number of tickets it will sell at a given ticket price. The model predicts that 336 tickets will be sold at a price of $\\$12$ each, and that for every $\\$5$ increase in the price, 60 fewer tickets will be sold. At what ticket price, in dollars, does the model predict that no tickets will be sold?",
+   "answer": "40",
+   "explanation": "The predicted number of tickets decreases by $\\frac{60}{5} = 12$ for each $\\$1$ increase in the price. With $p$ the price in dollars and $n$ the number of tickets, $n = 336 - 12(p - 12)$. Set $n = 0$: $12(p - 12) = 336$, so $p - 12 = 28$ and $p = 40$. Check: the price increases by $\\$28$, and $28(12) = 336$ fewer tickets are sold.",
    "source": "original"
   },
   {
@@ -244,16 +248,16 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0194",
+   "id": "b-linear-equations-two-var-0509",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
-   "difficulty": 3,
+   "difficulty": 2,
    "type": "free-response",
-   "prompt": "For how many integer values of $k$ does the graph of $y = kx - 20$ in the $xy$-plane intersect the line segment with endpoints $(2, 4)$ and $(8, 4)$?",
-   "answer": "10",
-   "explanation": "The segment is the part of $y = 4$ with $2 \\le x \\le 8$. Setting $kx - 20 = 4$ gives $x = \\frac{24}{k}$ (for $k = 0$ the graph is $y = -20$, which misses the segment). We need $2 \\le \\frac{24}{k} \\le 8$, which forces $k > 0$, and then $3 \\le k \\le 12$. The integers 3 through 12 give 10 values.",
+   "prompt": "The graph of $y = mx + b$ in the $xy$-plane, where $m$ and $b$ are constants, has an $x$-intercept of $(6, 0)$. The graph of $y = mx + b + 10$ has an $x$-intercept of $(10, 0)$. What is the value of $b$?",
+   "answer": "15",
+   "explanation": "The first graph passes through $(6, 0)$, so $6m + b = 0$. The second graph passes through $(10, 0)$, so $10m + b + 10 = 0$. Subtract the first equation from the second: $4m + 10 = 0$, so $m = -2.5$. Then $b = -6m = 15$. Check: $y = -2.5x + 15$ equals 0 when $x = 6$, and $y = -2.5x + 25$ equals 0 when $x = 10$.",
    "source": "original"
   },
   {
@@ -270,25 +274,25 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0196",
+   "id": "b-linear-equations-two-var-0510",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
-   "prompt": "In the equation $ax + by = c$, $a$, $b$ and $c$ are nonzero constants. The graph of the equation in the $xy$-plane passes through Quadrants I, III and IV but not Quadrant II. Which of the following must be true?",
+   "prompt": "In the $xy$-plane, the graphs of $3x - 4y = 12$ and $3x - 4y = k$, where $k$ is a constant, are parallel lines. Every vertical line in the $xy$-plane intersects the two graphs at points that are exactly 5 units apart. Which of the following gives all possible values of $k$?",
    "choices": {
-    "A": "$ab > 0$",
-    "B": "$ac > 0$",
-    "C": "$bc > 0$",
-    "D": "$ac < 0$"
+    "A": "$7$ and $17$",
+    "B": "$-3$ and $27$",
+    "C": "$-8$ and $32$",
+    "D": "$-13$ and $37$"
    },
-   "answer": "B",
-   "explanation": "A line through Quadrants I, III and IV but not II is not vertical or horizontal, rises from left to right and crosses the $y$-axis below the origin. In slope-intercept form, $y = -\\frac{a}{b}x + \\frac{c}{b}$. Positive slope means $-\\frac{a}{b} > 0$, so $a$ and $b$ have opposite signs. A negative $y$-intercept means $\\frac{c}{b} < 0$, so $c$ and $b$ have opposite signs. Therefore $a$ and $c$ both have the sign opposite to $b$, so $ac > 0$.",
+   "answer": "C",
+   "explanation": "Solve each equation for $y$: $y = \\frac{3}{4}x - 3$ and $y = \\frac{3}{4}x - \\frac{k}{4}$. For any given $x$-value, the $y$-values on the two graphs differ by $\\left|\\frac{k}{4} - 3\\right|$, and this difference is 5. So $\\frac{k}{4} - 3 = 5$ or $\\frac{k}{4} - 3 = -5$, which gives $k = 32$ or $k = -8$. Check at $x = 0$: the $y$-intercepts are $-3$ for the first graph and $-8$ or $2$ for the second, each 5 units from $-3$.",
    "rationales": {
-    "A": "This treats the slope as $\\frac{a}{b}$ instead of $-\\frac{a}{b}$; a positive slope actually requires $a$ and $b$ to have opposite signs.",
-    "C": "This assumes the $y$-intercept $\\frac{c}{b}$ is positive, but a line missing Quadrant II while rising must cross below the origin.",
-    "D": "This combines the two sign facts incorrectly; $a$ and $c$ are each opposite in sign to $b$, so they share a sign."
+    "A": "This adds 5 to and subtracts 5 from the constant 12, but a change of 5 in the constant moves the graph vertically by only $\\frac{5}{4}$ units.",
+    "B": "This multiplies 5 by the $x$-coefficient, 3, instead of by 4; these values make the lines 5 units apart horizontally, not vertically.",
+    "D": "This makes the perpendicular distance between the lines 5 units, but the points on a vertical line are then $\\frac{25}{4}$ units apart."
    },
    "source": "original"
   },

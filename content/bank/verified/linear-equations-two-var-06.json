@@ -60,25 +60,25 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0154",
+   "id": "b-linear-equations-two-var-0502",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, a line passes through the points $(p, q)$ and $(q, p)$, where $p$ and $q$ are different numbers whose sum is 7. Which of the following is an equation of the line?",
+   "prompt": "A repair company's charge $y$, in dollars, for a job is a linear function of the number of hours $x$ that the job takes. The charge for a 5-hour job is twice the charge for a 2-hour job, and the charge for an 8-hour job is $\\$252$. Which equation gives the relationship between $x$ and $y$?",
    "choices": {
-    "A": "$x - y = 7$",
-    "B": "$y = x$",
-    "C": "$2x + y = 7$",
-    "D": "$x + y = 7$"
+    "A": "$y = 28x$",
+    "B": "$y = 31.5x$",
+    "C": "$y = 36x - 36$",
+    "D": "$y = 28x + 28$"
    },
    "answer": "D",
-   "explanation": "The slope through $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$, so the line has the form $x + y = c$. Both points give $c = p + q = 7$. So the equation is $x + y = 7$.",
+   "explanation": "Let $y = mx + b$. The charges for 5 hours and 2 hours give $5m + b = 2(2m + b)$, so $5m + b = 4m + 2b$ and $m = b$. The 8-hour job gives $8m + b = 252$. Substitute $m$ for $b$: $9m = 252$, so $m = 28$ and $b = 28$. The equation is $y = 28x + 28$. Check: 2 hours cost $\\$84$, 5 hours cost $\\$168$, which is twice as much, and 8 hours cost $\\$252$.",
    "rationales": {
-    "A": "This line has slope 1; switching the coordinates of a point gives a line of slope $-1$, not 1.",
-    "B": "Points $(p, q)$ and $(q, p)$ are mirror images across $y = x$, so the line through them is perpendicular to $y = x$, not equal to it.",
-    "C": "This line has slope $-2$; the slope between $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$."
+    "A": "This has the correct hourly rate but leaves out the fixed charge of $\\$28$; it gives $\\$224$ for an 8-hour job.",
+    "B": "This divides $\\$252$ by 8 hours and assumes there is no fixed charge, but then a 5-hour job would cost 2.5 times as much as a 2-hour job.",
+    "C": "This makes a sign error when simplifying $5m + b = 4m + 2b$, getting $b = -m$ instead of $b = m$; it fits only the 8-hour charge."
    },
    "source": "original"
   },
@@ -234,16 +234,16 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0162",
+   "id": "b-linear-equations-two-var-0503",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "How many points $(x, y)$ in the $xy$-plane, where $x$ and $y$ are both positive integers, lie on the graph of $7x + 4y = 100$?",
-   "answer": "3",
-   "explanation": "Solve for $y$: $y = \\frac{100 - 7x}{4}$. For $y$ to be an integer, $7x$ must be a multiple of 4, so $x$ is a multiple of 4. For $y > 0$, $7x < 100$, so $x \\le 14$. Then $x = 4, 8, 12$ give $y = 18, 11, 4$. There are 3 such points.",
+   "prompt": "A van is full when it carries $x$ large crates and $y$ small crates and $8x + 5y = 400$. The van is full and is carrying 20 large crates and some small crates. A worker then removes some of the large crates and replaces them with small crates so that the van is full again. The van now carries 74 crates in all. How many large crates did the worker remove?",
+   "answer": "10",
+   "explanation": "When $x = 20$, $8(20) + 5y = 400$, so $y = 48$ and the van carries $20 + 48 = 68$ crates. Suppose the worker removes $r$ large crates. The van then carries $20 - r$ large crates and $74 - (20 - r) = 54 + r$ small crates, and it is full, so $8(20 - r) + 5(54 + r) = 400$. This simplifies to $430 - 3r = 400$, so $r = 10$. Check: 10 large crates and 64 small crates give $8(10) + 5(64) = 80 + 320 = 400$, and $10 + 64 = 74$.",
    "source": "original"
   },
   {
@@ -260,30 +260,33 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0164",
+   "id": "b-linear-equations-two-var-0504",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "In the $xy$-plane, a line passes through the points $(p, q)$ and $(q, p)$, where $p \\ne q$. The line also passes through the point $(-3, 17)$. What is the value of $p + q$?",
-   "answer": "14",
-   "explanation": "The slope between $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$, so the line is $x + y = c$ for some constant $c$. The point $(-3, 17)$ gives $c = -3 + 17 = 14$, and the point $(p, q)$ gives $c = p + q$. Therefore $p + q = 14$.",
+   "prompt": "In the $xy$-plane, the point $(p, q)$ lies on the graph of $7x - 4y = 18$, and the point $(p + n, q - 2n)$ lies on the graph of $7x - 4y = 78$, where $p$, $q$, and $n$ are constants. What is the value of $n$?",
+   "answer": "4",
+   "explanation": "Since $(p, q)$ lies on the first graph, $7p - 4q = 18$. Substitute the coordinates of the second point into the second equation: $7(p + n) - 4(q - 2n) = 78$. Distribute and regroup: $(7p - 4q) + 7n + 8n = 78$. Replace $7p - 4q$ with 18: $18 + 15n = 78$, so $15n = 60$ and $n = 4$. Check with the point $(2, -1)$ on the first graph: the second point is $(6, -9)$, and $7(6) - 4(-9) = 42 + 36 = 78$.",
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0165",
+   "id": "b-linear-equations-two-var-0505",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-two-var",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "The graph of $3x - 4y = 24$ in the $xy$-plane and the two coordinate axes form a triangle. What is the area of the triangle?",
-   "answer": "24",
-   "explanation": "Setting $y = 0$ gives the $x$-intercept $(8, 0)$; setting $x = 0$ gives $-4y = 24$, so the $y$-intercept is $(0, -6)$. The triangle with vertices at the origin, $(8, 0)$ and $(0, -6)$ is a right triangle with legs 8 and 6, so its area is $\\frac{1}{2}(8)(6) = 24$.",
-   "source": "original"
+   "prompt": "In the $xy$-plane, the graph of $kx + 6y = 30$, where $k$ is a constant, passes through the midpoint of the segment with endpoints $(1, 4)$ and $(7, 0)$. What is the value of $k$?",
+   "answer": "4.5",
+   "explanation": "The midpoint of the segment is $\\left(\\frac{1 + 7}{2}, \\frac{4 + 0}{2}\\right) = (4, 2)$. This point lies on the graph, so substitute $x = 4$ and $y = 2$ into the equation: $4k + 6(2) = 30$. Then $4k = 18$ and $k = 4.5$. Check: $4.5(4) + 6(2) = 18 + 12 = 30$.",
+   "source": "original",
+   "accept": [
+    "9/2"
+   ]
   },
   {
    "id": "b-linear-equations-two-var-0166",
