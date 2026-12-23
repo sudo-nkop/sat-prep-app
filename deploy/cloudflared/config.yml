@@ -3,14 +3,15 @@
 # ~/.cloudflared/daybreak.yml on the Mac. To do it by hand, replace:
 #   __TUNNEL_ID__  the id printed by `cloudflared tunnel create daybreak`
 #   __HOME__       your home directory, e.g. /Users/you
-#   __API_HOST__   api.<your-domain>
+#   __API_HOST__   sat-api.constantinodev.com
+# This is Daybreak's own tunnel and config file; other tunnels on the Mac are not touched.
 #   __PORT__       8765
 tunnel: __TUNNEL_ID__
 credentials-file: __HOME__/.cloudflared/__TUNNEL_ID__.json
 
 ingress:
   # Only the API host is published. The server also serves the app's static
-  # files, but the public front end lives on GitHub Pages.
+  # files, but the public front end is the Cloudflare Worker (sat.constantinodev.com).
   - hostname: __API_HOST__
     service: http://localhost:__PORT__
   # Anything else that reaches this tunnel gets a 404.

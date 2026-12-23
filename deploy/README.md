@@ -1,23 +1,26 @@
 # Deploying Daybreak
 
-The cheap setup, with nothing to pay for except the domain:
+User data (accounts, progress, error reports) lives on the owner's Mac, not in Cloudflare:
 
 ```
-students ──► https://<domain>          GitHub Pages (free): the app, works offline
-         └─► https://api.<domain>      Cloudflare Tunnel (free) ──► Mac at home: server/app.py + SQLite
-you ──ssh over Tailscale──► Mac         deploys and admin (deploy-mac.sh)
+students ──► https://sat.constantinodev.com       Cloudflare Worker "daybreak": static app only, no database
+         └─► https://sat-api.constantinodev.com   Cloudflare Tunnel ──► Mac: server/app.py + SQLite
+you ──ssh over Tailscale──► Mac                    deploys and admin (deploy-mac.sh)
 ```
 
 The app is static and caches itself for offline use, so it keeps working when the Mac
 is off or asleep. Only account sync and error reports need the server: reports wait in
 a queue on the student's device and send themselves once the API answers again.
 
+The API name is one label deep on purpose: Cloudflare's free certificate doesn't cover
+`api.sat.constantinodev.com`.
+
 ## Cost
 
 | Item | Cost |
 |---|---|
 | Domain (a `.com` at Cloudflare Registrar, sold at cost) | about $10 to $11 a year |
-| GitHub Pages hosting and HTTPS | $0 |
+| Cloudflare Worker static hosting and HTTPS | $0 |
 | Cloudflare DNS and Cloudflare Tunnel | $0 |
 | Tailscale (Personal plan) for SSH | $0 |
 | The server (Python standard library + SQLite on your Mac) | $0 |
@@ -37,48 +40,23 @@ The Mac's electricity is the only other cost.
 - [ ] Keep it awake: System Settings > Energy (or Battery > Options) > "Prevent automatic sleeping when the display is off"; for a desktop also turn on "Start up automatically after a power failure".
 - [ ] For a Mac with no one logged in at the screen: Users & Groups > **Automatically log in as** your user. LaunchAgents start at login, so without this the server won't come back after a reboot until someone logs in.
 
-### 1. Buy the domain
+### 1. Domain
 
-- [ ] Create a free Cloudflare account and buy the domain under **Domain Registration > Register Domains**. Cloudflare sells at cost (a `.com` is roughly $10 to $11 a year) and its DNS is then already set up for the tunnel.
-- [ ] (A domain bought elsewhere also works: add it to Cloudflare as a site on the Free plan and change the nameservers at your registrar.)
+`constantinodev.com` must be a zone in your Cloudflare account, so the tunnel can add its DNS record.
 
-### 2. Front end on GitHub Pages with your domain
+### 2. Front end on Cloudflare
 
-The `deploy-pages.yml` workflow publishes `www/` to the `gh-pages` branch on every merge to `main`.
-
-- [ ] Tell Pages the domain. Either add the `cname` input to the peaceiris step in `.github/workflows/deploy-pages.yml`:
-
-  ```yaml
-      - name: Deploy www/ to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./www
-          force_orphan: false
-          # cname: example.com        # <- your domain, uncomment
-  ```
-
-  or commit a file `www/CNAME` whose only line is your domain. Use one, not both.
-- [ ] Repo **Settings > Pages**: set the custom domain to the same name; tick **Enforce HTTPS** once the certificate is issued (can take up to an hour).
-- [ ] In Cloudflare **DNS** for the domain, add (Proxy status **DNS only**, grey cloud, so GitHub can issue the certificate):
-
-  | Type | Name | Content |
-  |---|---|---|
-  | A | `@` | `185.199.108.153` |
-  | A | `@` | `185.199.109.153` |
-  | A | `@` | `185.199.110.153` |
-  | A | `@` | `185.199.111.153` |
-  | CNAME | `www` | `<github-user>.github.io` |
-
-  (These are GitHub's published Pages addresses; check GitHub's "Managing a custom domain" page if they've changed.)
-- [ ] Optional: verify the domain under your GitHub account's Settings > Pages to stop anyone else claiming it.
+Cloudflare Workers Builds deploys the `daybreak` Worker from `workers/` on every push to `main`
+(`npx wrangler deploy`, settings in `workers/wrangler.toml`). It serves `www/` only; `/api/*` is a 404.
+The custom domain `sat.constantinodev.com` is attached to the Worker in the dashboard. See
+`workers/README.md`.
 
 ### 3. API on the Mac
 
 From your laptop, in this repo:
 
 ```bash
-deploy/deploy-mac.sh <you>@<mac-name> --tunnel api.<your-domain>
+deploy/deploy-mac.sh <you>@<mac-name> --tunnel sat-api.constantinodev.com
 ```
 
 That:
@@ -89,8 +67,8 @@ That:
 4. installs and (re)loads the LaunchAgent `~/Library/LaunchAgents/com.daybreak.server.plist`
    (KeepAlive, logs in `~/Library/Logs/daybreak/`) and waits for `/api/health`;
 5. with `--tunnel`: installs `cloudflared` (Homebrew if present, otherwise the official binary into `~/bin`),
-   runs `cloudflared tunnel login` (open the printed link, pick your domain),
-   `cloudflared tunnel create daybreak`, `cloudflared tunnel route dns daybreak api.<your-domain>`,
+   runs `cloudflared tunnel login` (open the printed link, pick `constantinodev.com`),
+   `cloudflared tunnel create daybreak`, `cloudflared tunnel route dns daybreak sat-api.constantinodev.com`,
    writes `~/.cloudflared/daybreak.yml` from `deploy/cloudflared/config.yml`, and loads a second
    LaunchAgent `com.daybreak.cloudflared` next to the server.
 
@@ -100,7 +78,17 @@ Later deploys don't need `--tunnel`; they re-sync the code and reload both agent
 deploy/deploy-mac.sh <you>@<mac-name>
 ```
 
-- [ ] `curl https://api.<your-domain>/api/health` from your laptop returns `{"ok":true,...}`.
+- [ ] `curl https://sat-api.constantinodev.com/api/health` from your laptop returns `{"ok":true,...}`.
+
+**Check the DNS record.** If the Mac's `~/.cloudflared/cert.pem` was issued for another domain,
+`cloudflared tunnel route dns` creates the record in that other domain (as
+`sat-api.constantinodev.com.<other-domain>`). Afterwards, in Cloudflare **DNS** for `constantinodev.com`,
+check that `sat-api` is a proxied CNAME to `<tunnel-id>.cfargotunnel.com`.
+
+**Other tunnels on this Mac.** Daybreak uses its own tunnel (`daybreak`), config file
+(`~/.cloudflared/daybreak.yml`) and LaunchAgents (`com.daybreak.*`); leave other tunnels and
+`cloudflared` services as they are. The script reuses `cert.pem` and an existing tunnel named
+`daybreak`, and stops if `sat-api` already has a DNS record pointing elsewhere.
 
 Setting up the tunnel by hand instead (on the Mac):
 
@@ -108,28 +96,29 @@ Setting up the tunnel by hand instead (on the Mac):
 brew install cloudflared                 # or the official binary from Cloudflare's GitHub releases
 cloudflared tunnel login
 cloudflared tunnel create daybreak       # prints the tunnel id, writes ~/.cloudflared/<id>.json
-cloudflared tunnel route dns daybreak api.<your-domain>
+cloudflared tunnel route dns daybreak sat-api.constantinodev.com
 # copy deploy/cloudflared/config.yml to ~/.cloudflared/daybreak.yml and fill in the placeholders
 cloudflared tunnel --config ~/.cloudflared/daybreak.yml run    # test; then use the LaunchAgent
 ```
 
 ### 4. Connect the two
 
-- [ ] `www/config.js`: `apiBase: 'https://api.<your-domain>'`. Merge to `main`.
+- [ ] `www/config.js` already has `apiBase: 'https://sat-api.constantinodev.com'`.
 - [ ] On the Mac, in `~/.config/daybreak/env`:
 
   ```
-  ALLOWED_ORIGINS=https://<your-domain>,https://www.<your-domain>
+  ALLOWED_ORIGINS=https://sat.constantinodev.com
   ```
 
   then re-run `deploy/deploy-mac.sh <you>@<mac-name>` (or `launchctl kickstart -k gui/$(id -u)/com.daybreak.server` on the Mac).
-- [ ] On your phone: open `https://<your-domain>`, Settings > Account, create an account, answer a question, Sync now.
+  The LaunchAgent already sets `TRUST_PROXY=1`, so rate limits see each student's own address.
+- [ ] On your phone: open `https://sat.constantinodev.com`, Settings > Account, create an account, answer a question, Sync now.
 - [ ] Report a question (⚑ Report in a quiz), then list reports:
 
   ```bash
   ssh <you>@<mac-name> '/usr/bin/python3 ~/daybreak/server/app.py --env-file ~/.config/daybreak/env reports'
   # or over HTTPS from anywhere:
-  curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://api.<your-domain>/api/admin/reports
+  curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports
   ```
 
 ### 5. Back up the database
@@ -160,9 +149,8 @@ deploy/deploy-mac.sh <you>@<mac-name> --funnel
 
 or on the Mac: `tailscale funnel --bg 8765` (allow Funnel for the machine in the Tailscale admin
 console first; with the App Store app the CLI is `/Applications/Tailscale.app/Contents/MacOS/Tailscale`).
-The Mac server also serves the app itself, so students can use that address directly
-(`apiBase: ''` works there), or keep the front end on GitHub Pages with
-`apiBase: 'https://<mac-name>.<tailnet>.ts.net'` and that origin's Pages URL in `ALLOWED_ORIGINS`.
+If the Mac already uses Funnel or Serve for something else, check `tailscale funnel status` first.
+Set `apiBase` to `'https://<mac-name>.<tailnet>.ts.net'` and keep the app's origin in `ALLOWED_ORIGINS`.
 For testing inside your tailnet only, `tailscale serve --bg 8765` gives HTTPS without making it public.
 
 ## Day-to-day

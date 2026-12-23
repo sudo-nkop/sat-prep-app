@@ -27,6 +27,7 @@ content/        question sources and CONTENT_SPEC.md
 scripts/        build_bank.py and check_questions.py
 server/         optional Python API (accounts, sync, reports), stdlib only
 deploy/         running the API on a Mac behind a Cloudflare Tunnel
+workers/        static hosting on Cloudflare; a fallback API on Workers + D1
 docs/           V2_ARCHITECTURE.md
 ```
 
@@ -44,18 +45,15 @@ App plus the API, so accounts, sync and reports work:
 python3 server/app.py           # http://127.0.0.1:8765
 ```
 
-Leave `apiBase` empty in `www/config.js` when the app and the API share an origin, as they do here. Run the server tests with `python3 -m unittest discover -s server`. The server needs Python 3.8 or newer and nothing from pip. See `server/README.md` for settings and `server/API.md` for the full HTTP contract.
+`www/config.js` points at the production API; to use accounts locally, set `apiBase` to `''` while you work (don't commit that). Run the server tests with `python3 -m unittest discover -s server`. The server needs Python 3.8 or newer and nothing from pip. See `server/README.md` for settings and `server/API.md` for the full HTTP contract.
 
-## Deploy cheaply
+## Deployment
 
-The setup in `deploy/README.md` costs about the price of a domain, roughly $10 to $11 a year for a `.com`:
+- `sat.constantinodev.com`: a Cloudflare Worker serves `www/`, static files only.
+- `sat-api.constantinodev.com`: the API and its SQLite database run on the owner's Mac behind a free Cloudflare Tunnel, so no ports are open and no user data is stored in Cloudflare.
+- Tailscale is used for SSH when deploying to the Mac (`deploy/deploy-mac.sh`).
 
-- GitHub Pages serves `www/` from `main` on your domain, free.
-- The API runs on a Mac you already own, started by launchd.
-- A free Cloudflare Tunnel publishes it at `api.<your domain>`, so you open no ports.
-- Tailscale is used for SSH when you deploy (`deploy/deploy-mac.sh`).
-
-If the Mac is off, the app still works. People can practice, and their progress and reports wait on the device until the API is back.
+If the Mac is off, the app still works. People can practice, and their progress and reports wait on the device until the API is back. Steps are in `deploy/README.md`.
 
 ## Questions
 

@@ -2,7 +2,7 @@
 # Runs ON THE MAC (deploy-mac.sh calls it over SSH). Bash 3.2 compatible.
 #
 #   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh server
-#   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh tunnel api.example.com
+#   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh tunnel sat-api.constantinodev.com
 #   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh tunnel-reload
 set -euo pipefail
 
@@ -61,8 +61,8 @@ install_server() {
 #   launchctl kickstart -k gui/\$(id -u)/com.daybreak.server ).
 # Bearer token for GET /api/admin/reports. Keep it secret.
 ADMIN_TOKEN=$token
-# Sites allowed to call the API from the browser. For GitHub Pages on your domain:
-#   ALLOWED_ORIGINS=https://example.com,https://www.example.com
+# Sites allowed to call the API from the browser:
+#   ALLOWED_ORIGINS=https://sat.constantinodev.com
 ALLOWED_ORIGINS=
 # Same database the LaunchAgent uses, so the CLI (reports, backup...) finds it.
 DB_PATH=$DATA_DIR/daybreak.sqlite3
@@ -150,8 +150,9 @@ install_tunnel() {
   fi
   [ -n "$TUNNEL_ID" ] || { echo "Couldn't find or create the '$TUNNEL_NAME' tunnel." >&2; exit 1; }
   echo "Tunnel $TUNNEL_NAME: $TUNNEL_ID"
-  # Creates (or repoints) the proxied CNAME  api.<domain> -> <id>.cfargotunnel.com
-  "$CLOUDFLARED" tunnel route dns --overwrite-dns "$TUNNEL_NAME" "$API_HOST"
+  # Creates the proxied CNAME  <API_HOST> -> <id>.cfargotunnel.com. No --overwrite-dns: a record that
+  # already points elsewhere (perhaps another tunnel) is left alone and the script stops here.
+  "$CLOUDFLARED" tunnel route dns "$TUNNEL_NAME" "$API_HOST"
   printf 'API_HOST=%s\nTUNNEL_ID=%s\nCLOUDFLARED=%s\n' "$API_HOST" "$TUNNEL_ID" "$CLOUDFLARED" > "$ENV_DIR/tunnel"
   write_tunnel_agent
   echo "Tunnel agent loaded. https://$API_HOST should answer within a minute:"

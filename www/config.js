@@ -1,12 +1,14 @@
 // Deployment config. Edit per deployment; no build step.
 //
 // apiBase: where the account / sync / report server lives.
-//   ''                          -> same origin as the page (the Mac server serves the app and /api)
-//   'https://api.example.com'   -> app on GitHub Pages, API on the Mac through Cloudflare Tunnel
+//   ''                                  -> same origin as the page (local use: server/app.py
+//                                          serves the app and /api)
+//   'https://sat-api.constantinodev.com' -> production: the app is static on Cloudflare, the API is
+//                                          server/app.py on the Mac through a Cloudflare Tunnel
 // When the API can't be reached the app still works fully offline; only account sync
 // and error reports wait (reports queue on the device). See deploy/README.md.
 window.APP_CONFIG = {
-  apiBase: '',                    // e.g. 'https://api.<your-domain>'
+  apiBase: 'https://sat-api.constantinodev.com',
   appName: 'Daybreak',
   tagline: 'SAT prep, one day at a time',
   version: '2.0.0',

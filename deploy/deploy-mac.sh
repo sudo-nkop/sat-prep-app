@@ -94,7 +94,7 @@ if [ "$DO_FUNNEL" = 1 ]; then
   echo "Public URL: https://${TS_NAME:-<mac-name>.<tailnet>.ts.net}"
 fi
 
-API_URL="https://${TUNNEL_HOST:-api.<your-domain>}"
+API_URL="https://${TUNNEL_HOST:-sat-api.constantinodev.com}"
 cat <<EOF
 
 Deployed. The server listens on the Mac at http://127.0.0.1:$PORT only; the public
@@ -103,9 +103,9 @@ address comes from the Cloudflare Tunnel (or Tailscale Funnel).
 Next steps
   1. Check the API from anywhere:   curl $API_URL/api/health
   2. Point the front end at it: in www/config.js set  apiBase: '$API_URL'
-     and merge to main (GitHub Pages redeploys).
+     and merge to main (Cloudflare redeploys the app).
   3. Allow the site to call the API: on the Mac, edit ~/.config/daybreak/env
-       ALLOWED_ORIGINS=https://<your-domain>,https://www.<your-domain>
+       ALLOWED_ORIGINS=https://sat.constantinodev.com
      then re-run this script (it reloads the server).
   4. Admin token for the reports API:
        ssh $HOST 'grep ADMIN_TOKEN ~/.config/daybreak/env'
