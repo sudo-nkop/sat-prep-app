@@ -478,6 +478,11 @@ def log_line(text):
     return '%s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), text)
 
 
+def log(text):
+    with contextlib.suppress(Exception):    # on a full disk the log can't be written: carry on without it
+        sys.stderr.write(log_line(text + '\n'))
+
+
 def rotate_log(path):
     """Cap the log. launchd opens it only when it starts us, so we swap the file under stderr ourselves."""
     try:
@@ -533,8 +538,7 @@ class LoginBackups:
                         os.remove(self.due)
             except Exception as e:
                 reason = e if isinstance(e, BackupError) else type(e).__name__
-                with contextlib.suppress(Exception):    # on a full disk the log can't be written either
-                    sys.stderr.write(log_line('Login backup failed: %s\n' % reason))
+                log('Login backup failed: %s' % reason)
             self.stopping.wait(LOGIN_BACKUP_PAUSE)
 
 
@@ -662,7 +666,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         args = tuple(a[:300] if isinstance(a, str) else a for a in args)    # keeps the status after a long address
         text = '%s %s' % (self.client_ip(), (fmt % args)[:500])
-        sys.stderr.write(log_line(''.join(c for c in text if c.isprintable()) + '\n'))
+        log(''.join(c for c in text if c.isprintable()))
 
     def client_ip(self):
         headers = getattr(self, 'headers', None)
@@ -1174,7 +1178,7 @@ class Server(http.server.ThreadingHTTPServer):
             held[None] = 1      # new and idle connections: different visitors, as far as we know
             sock, c = max(waiting, key=lambda w: (held[w[1].address], -w[1].since))
             c.dropped = True
-            sys.stderr.write(log_line('Full: dropped a waiting connection from %s\n' % (c.address or 'an unknown address')))
+            log('Full: dropped a waiting connection from %s' % (c.address or 'an unknown address'))
             try:
                 sock.shutdown(socket.SHUT_RDWR)     # wakes its thread, which closes it
             except OSError:
