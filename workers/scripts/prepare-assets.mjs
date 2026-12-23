@@ -31,6 +31,8 @@ ${headers}
   ! Cache-Control
   Cache-Control: public, max-age=604800
 `);
+// wrangler.toml sets html_handling = "none" (no redirects away from *.html), so "/" needs a rewrite.
+writeFileSync(join(out, '_redirects'), '/ /index.html 200\n');
 // Optional: DAYBREAK_API_BASE='' (or a URL) rewrites apiBase in the copied config.js, e.g.
 // to make a Worker-hosted copy of the app use its own /api while www/config.js points at the Mac.
 if (process.env.DAYBREAK_API_BASE !== undefined) {

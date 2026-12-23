@@ -67,6 +67,15 @@ curl -s https://api.example.com/api/login -H 'Content-Type: application/json' \
   -d '{"email":"cpu-test@example.com","password":"long test password"}'
 ```
 
+## Automatic deploys (constantinodev.com)
+
+Cloudflare Workers Builds deploys the `daybreak` Worker on every push to `main`. Its settings are in
+the dashboard (Workers & Pages → daybreak → Settings → Builds): root directory `workers`, build
+command empty, deploy command `npx wrangler deploy`, production branch `main`. The database exists already
+and its id is in `wrangler.toml`. If `schema.sql` changes, apply it by hand (step 2 below); builds don't.
+
+The next section is for setting up a new copy from scratch.
+
 ## Deploy, step by step
 
 You need Node 20+ and a free Cloudflare account. Every command runs in `workers/`.
@@ -98,13 +107,12 @@ npx wrangler d1 create daybreak          # prints a database_id
    It prints `https://daybreak.<your-subdomain>.workers.dev`. Check it:
    `curl https://daybreak.<your-subdomain>.workers.dev/api/health` → `{"ok":true,...}`.
 6. Do the CPU check above.
-7. Custom domain, once the domain's DNS is on Cloudflare: uncomment one `routes` line in
-   `wrangler.toml` and deploy again.
+7. Custom domain, once the domain's DNS is on Cloudflare: use the dashboard (Workers & Pages →
+   daybreak → Settings → Domains & Routes → Add → Custom domain). Not a `routes` line in
+   `wrangler.toml`: in CI, wrangler replaces conflicting DNS records without asking.
    * `api.example.com`: API only. The app stays wherever it is (GitHub Pages or the Mac).
    * `example.com`: app and API on one hostname. `wrangler deploy` uploads `www/` (copied into
      `public/` by `scripts/prepare-assets.mjs`, which also writes the security headers).
-
-   Or use the dashboard: Workers & Pages → daybreak → Settings → Domains & Routes → Add → Custom domain.
 
 Logs: `npx wrangler tail`, or the dashboard (observability is on in `wrangler.toml`).
 

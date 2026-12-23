@@ -1,8 +1,9 @@
 # SAT Prep App — Agent Notes
 
 ## Deployment
-The app is deployed via **GitHub Pages** from the `main` branch, serving the `www/` directory.
-Changes only go live after a PR is merged into `main` — pushing to a feature branch does NOT update the live site.
+The app runs at **constantinodev.com** on Cloudflare Workers (`workers/`), which serves `www/` and `/api` together.
+Cloudflare builds and deploys it on every push to `main`; feature branches do NOT update the live site.
+GitHub Pages is retired.
 
 ## Project Structure
 - `www/` — all front-end files (served as-is, no build step)
