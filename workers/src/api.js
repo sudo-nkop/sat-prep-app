@@ -435,7 +435,8 @@ async function rDeleteAccount(c) {
   await c.db.batch([
     c.db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     c.db.prepare('DELETE FROM progress WHERE user_id = ?').bind(user.id),
-    c.db.prepare('UPDATE reports SET user_id = NULL WHERE user_id = ?').bind(user.id),
+    // Their reports, plus logged-out ones carrying the same (already normalised) address.
+    c.db.prepare('DELETE FROM reports WHERE user_id = ? OR (user_id IS NULL AND email = ?)').bind(user.id, user.email),
     c.db.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
   ]);
   return [200, { ok: true }];
@@ -454,11 +455,12 @@ async function rReport(c) {
   if (reason === 'other' && !message && !truthy(data.questionId)) throw new ApiError(400, 'Tell us what went wrong.', 'empty');
   const user = await c.currentUser(false);
   const clientId = text(data.clientId, 64);
+  // user_id is read as the row is written: an account deleted a moment ago has no session left.
   const res = await c.db.prepare(
     `INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, email,
-       user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+       user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,(SELECT user_id FROM sessions WHERE token_hash = ?),?,?)`,
   ).bind(clientId, nowS(), text(data.questionId, 80), text(data.skill, 80), text(data.section, 20), reason, message,
-    email || null, user ? user.id : null, text(data.appVersion, 20), text(c.request.headers.get('User-Agent'), 300)).run();
+    email || null, user ? user.token_hash : null, text(data.appVersion, 20), text(c.request.headers.get('User-Agent'), 300)).run();
   if (res.meta.changes === 0 && clientId) {
     const row = await c.db.prepare('SELECT id FROM reports WHERE client_id = ?').bind(clientId).first();
     return [200, { ok: true, id: row.id, duplicate: true }];

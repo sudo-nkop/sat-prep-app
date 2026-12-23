@@ -39,7 +39,7 @@ All bodies are JSON. Authenticated calls send `Authorization: Bearer <token>`.
 | `POST /api/login` | `{email, password}` | `{token, user}`; `401` on a bad match |
 | `POST /api/logout` | | revokes the token |
 | `GET /api/account` | | `{user: {email, createdAt, entitlements, progress}}` |
-| `DELETE /api/account` | `{password}` | deletes the user, tokens and progress |
+| `DELETE /api/account` | `{password}` | deletes the user, tokens, progress and their error reports (also logged-out ones with the same email) |
 | `GET /api/progress` | | `{data, updatedAt}` (`data` is `null` before the first upload) |
 | `PUT /api/progress` | `{data, baseUpdatedAt}` | `{updatedAt}`; `409 stale` if `baseUpdatedAt` isn't the stored version |
 | `POST /api/report` | `{reason, questionId?, skill?, section?, message?, email?, clientId?, appVersion?}` | `201 {id}`; a repeated `clientId` returns the first id |

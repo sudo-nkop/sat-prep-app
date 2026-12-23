@@ -171,15 +171,20 @@ class Config:
 
 # ---------------------------------------------------------------- storage
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS users (
-  id            INTEGER PRIMARY KEY,
+# AUTOINCREMENT: a deleted account's id is never given to another one, so a request that was
+# already under way can't write into someone else's account.
+USERS_TABLE = """
+CREATE TABLE IF NOT EXISTS %s (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   password_hash TEXT NOT NULL,
   created_at    INTEGER NOT NULL,
   last_login_at INTEGER,
   entitlements  TEXT NOT NULL DEFAULT '{}'   -- JSON (see DEFAULT_ENTITLEMENTS); a payment webhook will write here
 );
+"""
+
+SCHEMA = USERS_TABLE % 'users' + """
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash   TEXT PRIMARY KEY,
   user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -262,10 +267,35 @@ class Store:
         with self.connect() as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript(SCHEMA)
+            self._stop_reusing_user_ids(db)
         try:
             os.chmod(path, 0o600)
         except OSError:
             pass
+
+    @staticmethod
+    def _stop_reusing_user_ids(db):
+        """Rebuild a users table made without AUTOINCREMENT, keeping every row and id."""
+        def outdated():
+            sql, = db.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'users'").fetchone()
+            return 'AUTOINCREMENT' not in sql.upper()
+        if not outdated():
+            return
+        db.execute('PRAGMA foreign_keys=OFF')   # or dropping the old table would cascade
+        db.execute('BEGIN IMMEDIATE')
+        try:
+            if outdated():                      # another process may have done it while we waited
+                columns = ', '.join(r['name'] for r in db.execute('PRAGMA table_info(users)'))
+                db.execute(USERS_TABLE % 'users_new')
+                db.execute('INSERT INTO users_new (%s) SELECT %s FROM users' % (columns, columns))
+                db.execute('DROP TABLE users')
+                db.execute('ALTER TABLE users_new RENAME TO users')
+            db.execute('COMMIT')
+        except BaseException:
+            db.execute('ROLLBACK')
+            raise
+        finally:
+            db.execute('PRAGMA foreign_keys=ON')
 
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
@@ -715,7 +745,15 @@ def r_delete_account(h, db):
     data = h.read_json()
     if not verify_password(str(data.get('password') or '')[:MAX_PASSWORD], user['password_hash']):
         raise ApiError(403, 'Password is incorrect.', code='bad_credentials')
-    db.execute('DELETE FROM users WHERE id = ?', (user['id'],))   # cascades to sessions + progress
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        # Their reports, plus logged-out ones carrying the same (already normalised) address.
+        db.execute('DELETE FROM reports WHERE user_id = ? OR (user_id IS NULL AND email = ?)', (user['id'], user['email']))
+        db.execute('DELETE FROM users WHERE id = ?', (user['id'],))   # cascades to sessions + progress
+        db.execute('COMMIT')
+    except BaseException:
+        db.execute('ROLLBACK')
+        raise
     return 200, {'ok': True}
 
 
@@ -736,12 +774,14 @@ def r_report(h, db):
     if reason == 'other' and not message and not data.get('questionId'):
         raise ApiError(400, 'Tell us what went wrong.', code='empty')
     user = h.current_user(db, required=False)
+    session = user['token_hash'] if user else None
     client_id = _text(data.get('clientId'), 64)
     cur = db.execute(
         'INSERT OR IGNORE INTO reports (client_id, created_at, question_id, skill, section, reason, message, email, '
-        'user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+        # user_id is read as the row is written: an account deleted a moment ago has no session left.
+        'user_id, app_version, user_agent) VALUES (?,?,?,?,?,?,?,?,(SELECT user_id FROM sessions WHERE token_hash = ?),?,?)',
         (client_id, int(time.time()), _text(data.get('questionId'), 80), _text(data.get('skill'), 80),
-         _text(data.get('section'), 20), reason, message, email or None, user['id'] if user else None,
+         _text(data.get('section'), 20), reason, message, email or None, session,
          _text(data.get('appVersion'), 20), _text(h.headers.get('User-Agent'), 300)))
     if cur.rowcount == 0 and client_id:
         row = db.execute('SELECT id FROM reports WHERE client_id = ?', (client_id,)).fetchone()
