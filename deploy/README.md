@@ -226,7 +226,8 @@ installer sets up two kinds of automatic backup, both in `backups/` next to it a
 | Login | after a login, signup or logout, in the background; those within 5 minutes of the last login backup share one at the end of that time | newest 20 | `daybreak-login-<UTC date and time>Z.sqlite3` |
 
 A file with one of these names is complete and has passed SQLite's integrity check. A failed run leaves the
-earlier backups alone and logs one line. Each kind deletes only its own oldest files, so your own copies stay.
+earlier backups alone and logs one line. A failed login backup is tried again every 5 minutes until one works,
+and logs one line a day meanwhile. Each kind deletes only its own oldest files, so your own copies stay.
 
 If the Mac is asleep at 04:20, macOS runs the daily backup when it wakes, once even if it slept through
 several days. If the Mac is off, that day's backup is skipped until the next 04:20
@@ -238,7 +239,8 @@ several days. If the Mac is off, that day's backup is skipped until the next 04:
   for that, set up [Off-Mac copies](#off-mac-copies-cloudflare-r2).
 - A deleted account stays in older backups until both kinds have been pruned. For the daily ones that is up
   to 14 days with daily runs. For the login ones it takes 20 more login backups: at least an hour and
-  a half, or months if few people log in. New backups don't contain it: the server overwrites deleted data.
+  a half, or months if few people log in. New backups don't contain it: they are written from the current rows
+  only. In the database file itself the server overwrites deleted data, but traces can remain for a while.
 - All 34 copies together use about 34 times the size of the database: a 300 MB database needs about 10 GB,
   and a backup of that size took half a second on a Linux test machine. An automatic backup is
   skipped, and logged, if it would leave less than 5 GB free on the disk.
@@ -288,15 +290,16 @@ sudo -u _daybreak cp "backups/$backup" "backups/restored-$now.sqlite3" &&
 sudo -u _daybreak cp "backups/restored-$now.sqlite3" restore.tmp &&
 sudo -u _daybreak mkdir -m 700 "before-restore-$now" &&
 { launchctl bootout system/com.daybreak.server || true; } &&
-while launchctl print system/com.daybreak.server >/dev/null 2>&1; do sleep 1; done &&
+for i in $(seq 60); do launchctl print system/com.daybreak.server >/dev/null 2>&1 || break; sleep 1; done &&
+! launchctl print system/com.daybreak.server >/dev/null 2>&1 &&
 sudo -u _daybreak mv daybreak.sqlite3* "before-restore-$now/" &&
 sudo -u _daybreak mv restore.tmp daybreak.sqlite3 &&
 bash /usr/local/daybreak/deploy/mac-install.sh server ||
 echo "STOPPED: the restore did not finish. See the message above."
 ```
 
-It works on copies and stops the server only once they are complete. It ends with `Server is up` and
-`Backup worked`. After `STOPPED`, check whether `daybreak.sqlite3` is still there. If it is, fix the cause
+It works on copies and stops the server only once they are complete. If the server hasn't stopped after about a
+minute, the restore gives up. It ends with `Server is up` and `Backup worked`. After `STOPPED`, check whether `daybreak.sqlite3` is still there. If it is, fix the cause
 and paste the command again, or run `bash /usr/local/daybreak/deploy/mac-install.sh server` to go on with the
 data that is there. If it isn't, move the files in the newest `before-restore-...` folder back first: without
 them, the server would start empty.

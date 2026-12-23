@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import resource
 import signal
 import sqlite3
 import subprocess
@@ -223,15 +224,56 @@ class TestDaily(BackupCase):
 
     def test_disk_full_error_from_sqlite(self):
         make_db(self.db, users=20, blob=100_000)
-        real = sqlite3.connect
+        limits = resource.getrlimit(resource.RLIMIT_FSIZE)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (500_000, limits[1]))        # writing past this fails
+        try:
+            self.fails_cleanly('full|disk I/O')
+        finally:
+            resource.setrlimit(resource.RLIMIT_FSIZE, limits)
 
-        def small(path, *a, **kw):
-            con = real(path, *a, **kw)
-            if str(path).endswith('.partial'):
-                con.execute('PRAGMA max_page_count=20')
-            return con
-        with mock.patch('sqlite3.connect', side_effect=small):
-            self.fails_cleanly('full')
+    def test_data_deleted_before_secure_delete_is_not_copied(self):
+        make_db(self.db)
+        db = sqlite3.connect(self.db)
+        db.execute('PRAGMA secure_delete=OFF')
+        for i in range(2, 300):
+            db.execute("INSERT INTO users (id, email, password_hash, created_at) VALUES (?, ?, 'x', 0)", (i, 'gone%d@example.com' % i))
+            db.execute('INSERT INTO progress VALUES (?, ?, 0, 0)', (i, 'ERASEME' * 1000))
+        db.commit()
+        db.execute('DELETE FROM users WHERE id > 1')
+        db.execute('DELETE FROM progress WHERE user_id > 1')
+        db.commit()
+        db.close()
+        with open(self.db, 'rb') as fh:
+            self.assertTrue(b'ERASEME' in fh.read())                   # the live file still has it
+        manual = os.path.join(self.dir, 'manual.sqlite3')
+        with contextlib.redirect_stdout(io.StringIO()):
+            app.main(['--db', self.db, 'backup', manual])
+        self.assertEqual(self.daily()[0], 0)
+        for path in (manual, os.path.join(self.folder, backups(self.folder, 'daily')[0])):
+            with open(path, 'rb') as fh:
+                raw = fh.read()
+            self.assertFalse(b'ERASEME' in raw or b'gone' in raw, path)
+            self.assertEqual(check(path), ('ok', 1))
+            with app.Store(path).connect() as db:                      # restored: a deleted id is still never reused
+                self.assertEqual(db.execute("INSERT INTO users (email, password_hash, created_at) VALUES ('n', 'x', 0)").lastrowid, 300)
+
+    def test_one_old_backup_that_cannot_be_deleted(self):
+        make_db(self.db)
+        os.makedirs(self.folder)
+        for d in range(1, 21):
+            open(os.path.join(self.folder, 'daybreak-daily-202501%02d-030000-000000Z.sqlite3' % d), 'w').close()
+        real = os.remove
+
+        def remove(path):
+            if '20250101' in path:
+                raise PermissionError(1, 'Operation not permitted', path)
+            real(path)
+        with mock.patch('os.remove', remove):
+            code, out, err = self.daily()
+        self.assertEqual(code, 0)                                      # the new backup is there, so the run worked
+        self.assertIn('Backed up', out)
+        self.assert_one_line(err)
+        self.assertEqual(len(backups(self.folder, 'daily')), 15)       # the others were still deleted
 
     def test_leftovers_of_a_killed_run_are_removed(self):
         make_db(self.db)
@@ -484,11 +526,56 @@ class TestLoginBackups(LoginBackupCase):
         self.signup(EMAIL)
         self.assertTrue(wait_for(self.failures))
         self.assertEqual(self.login()[0], 200)
-        self.assertTrue(wait_for(lambda: len(self.failures()) == 2))
         self.assertNotIn(EMAIL, self.err.getvalue())
         os.remove(self.folder)
-        self.assertEqual(self.login()[0], 200)             # recovers by itself
-        self.assertTrue(wait_for(lambda: self.count() == 1))
+        self.assertTrue(wait_for(lambda: self.count() == 1))           # recovers by itself
+
+    def test_failed_backup_is_retried_until_it_works(self):
+        real, tries = app.auto_backup, []
+
+        def failing(*a):
+            tries.append(time.monotonic())
+            if len(tries) in (1, 2, 3, 4, 5, 7):
+                raise app.BackupError('not enough free disk space')
+            return real(*a)
+        due = os.path.join(self.folder, '.login-backup-due')
+        with mock.patch.object(app, 'auto_backup', failing), mock.patch.object(app, 'LOGIN_BACKUP_PAUSE', 0.2), \
+                mock.patch.object(app.offsite, 'backup_finished') as finished:
+            self.signup(EMAIL)
+            self.assertTrue(wait_for(lambda: len(tries) == 3))
+            self.assertTrue(os.path.exists(due))
+            self.assertTrue(wait_for(lambda: self.count() == 1))       # with no other login
+            time.sleep(0.7)
+            self.assertEqual(len(tries), 6)                            # and then it stops
+            self.assertFalse(os.path.exists(due))
+            self.assertEqual(finished.call_count, 1)                   # offered for upload once
+            self.assertTrue(os.path.exists(finished.call_args[0][0]))
+            self.assertGreater(min(b - a for a, b in zip(tries, tries[1:])), 0.15)
+            self.assertEqual(len(self.failures()), 1)                  # five failures in a row, one line
+            self.login()
+            self.assertTrue(wait_for(lambda: self.count() == 2))
+            self.assertEqual(len(self.failures()), 2)                  # a new failure after a success: a new line
+
+    def test_lasting_failure_is_logged_once_a_day(self):
+        self.disk.return_value = Usage(1 << 40, 0, 1000)
+        with mock.patch.object(app, 'LOGIN_BACKUP_LOG_EVERY', 0.5):
+            self.signup(EMAIL)
+            time.sleep(1.8)                                            # about 30 tries
+        self.assertIn(len(self.failures()), (3, 4))
+        self.assertEqual(app.LOGIN_BACKUP_LOG_EVERY, 86400)
+
+    def test_marker_that_cannot_be_removed_does_not_repeat_the_backup(self):
+        real = os.remove
+
+        def remove(path):
+            if path.endswith('due'):
+                raise PermissionError(1, 'Operation not permitted', path)
+            real(path)
+        with mock.patch('os.remove', remove):
+            self.signup(EMAIL)
+            self.assertTrue(wait_for(lambda: self.count() == 1))
+            time.sleep(0.5)
+            self.assertEqual(self.count(), 1)
 
     def test_unexpected_error_does_not_stop_later_backups(self):
         with mock.patch.object(app, 'copy_database', side_effect=RuntimeError('about ' + EMAIL)):
@@ -496,7 +583,6 @@ class TestLoginBackups(LoginBackupCase):
             self.assertTrue(wait_for(self.failures))
         self.assertEqual(len(self.failures()), 1)
         self.assertNotIn(EMAIL, self.err.getvalue())
-        self.login()
         self.assertTrue(wait_for(lambda: self.count() == 1))
 
     def test_low_disk_space(self):
