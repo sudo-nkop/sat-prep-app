@@ -10,14 +10,15 @@ Xcode command-line tools, Python 3.9+). One SQLite file holds everything.
     python3 server/app.py reports [--all] [--json]
     python3 server/app.py resolve <report-id>
     python3 server/app.py reset-password <email>
-    python3 server/app.py backup <dest.sqlite3>
+    python3 server/app.py backup <dest.sqlite3>   /   backup --daily
     python3 server/app.py export <file.json>   /   import <file.json> [--replace]
 
 Configuration comes from flags or environment variables (flags win):
 
     HOST, PORT, DB_PATH, STATIC_DIR, ALLOWED_ORIGINS, ADMIN_TOKEN,
     TRUST_PROXY, TOKEN_TTL_DAYS, MAX_PROGRESS_BYTES,
-    RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, DAYBREAK_ENV_FILE
+    RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, LOGIN_BACKUPS,
+    DAYBREAK_ENV_FILE
 
 See server/README.md for what each one does.
 """
@@ -36,6 +37,8 @@ import mimetypes
 import os
 import re
 import secrets
+import shutil
+import signal
 import sqlite3
 import sys
 import threading
@@ -167,6 +170,8 @@ class Config:
         self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
         self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
+        lb = kw.get('login_backups')
+        self.login_backups = (env('LOGIN_BACKUPS', '').lower() in ('1', 'true', 'yes')) if lb is None else bool(lb)
         self.iterations = PBKDF2_ITERATIONS   # fixed: see PBKDF2_ITERATIONS
 
 
@@ -352,6 +357,144 @@ def dummy_hash(iterations):
 
 def token_digest(token):
     return hashlib.sha256(token.encode('ascii', 'ignore')).hexdigest()
+
+
+# ---------------------------------------------------------------- backups
+
+BACKUP_KEEP = {'daily': 14, 'login': 20}   # newest copies kept of each automatic kind
+BACKUP_RESERVE = 5 * 1024 ** 3   # bytes an automatic backup must leave free on the disk
+BACKUP_DB_WAIT = 30              # seconds to wait for a locked database
+BACKUP_LOCK_WAIT = 600           # seconds to wait for another automatic backup
+LOGIN_BACKUP_PAUSE = 1           # seconds between login backups, so a waiting daily one gets its turn
+
+
+class BackupError(Exception):
+    """Its text goes to the log: one line, no personal data."""
+
+
+def copy_database(db_path, dest, check=lambda needed: None):
+    """Consistent copy of a live database. `dest` appears only once the copy is complete and has passed
+    SQLite's integrity check. `check(bytes still to write)` is called throughout and may raise to stop."""
+    if os.path.exists(dest) and os.path.samefile(db_path, dest):
+        raise BackupError('the destination is the live database')
+    tmp = dest + '.partial'
+    uri = 'file:%s?mode=rw' % urllib.parse.quote(os.path.abspath(db_path))    # rw: never create a missing database
+    src = sqlite3.connect(uri, uri=True, timeout=BACKUP_DB_WAIT, isolation_level=None)
+    try:
+        # Reading first fixes one snapshot, so writes during the copy can't restart it (WAL: they aren't blocked
+        # either), and a locked database gives an error here: backup() itself would retry forever.
+        src.execute('BEGIN')
+        src.execute('SELECT 1 FROM users LIMIT 1').fetchone()
+        page_size = src.execute('PRAGMA page_size').fetchone()[0]
+        check(src.execute('PRAGMA page_count').fetchone()[0] * page_size)
+        os.close(os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+        try:
+            out = sqlite3.connect(tmp, isolation_level=None)
+            try:
+                src.backup(out, pages=2048, progress=lambda status, remaining, total: check(remaining * page_size))
+                src.close()
+                out.execute('PRAGMA journal_mode=DELETE')       # a single file, with no -wal or -shm beside it
+                out.set_progress_handler(lambda: check(0), 10_000)
+                if out.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
+                    raise BackupError("the copy failed SQLite's integrity check")
+            finally:
+                out.close()
+            os.replace(tmp, dest)
+        except BaseException:
+            for suffix in ('', '-journal', '-wal', '-shm'):
+                if os.path.exists(tmp + suffix):
+                    os.remove(tmp + suffix)
+            raise
+    finally:
+        src.close()
+
+
+def backup_files(folder, kind, suffix=''):
+    """Names of this kind's own backups in `folder`, oldest first. Never links, folders or other names."""
+    pattern = re.compile(r'daybreak-%s-[0-9]{8}-[0-9]{6}-[0-9]{6}Z\.sqlite3%s' % (kind, suffix))
+    with os.scandir(folder) as entries:
+        return sorted(e.name for e in entries if pattern.fullmatch(e.name) and e.is_file(follow_symlinks=False))
+
+
+def lock_backups(folder, cancelled):
+    """Wait for the lock shared by the daily job and the server. Closing the returned file releases it."""
+    import fcntl    # not on Windows, where the rest of the server still runs
+    lock = open(os.path.join(folder, '.lock'), 'a')
+    deadline = time.monotonic() + BACKUP_LOCK_WAIT
+    while True:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return lock
+        except BlockingIOError:
+            if cancelled() or time.monotonic() > deadline:
+                lock.close()
+                raise BackupError('another backup was still running')
+        time.sleep(0.1)
+
+
+def auto_backup(db_path, kind, cancelled=lambda: False):
+    """Make a 'daily' or 'login' backup in backups/ next to the database, then delete that kind's oldest
+    ones. Returns its path. Raises BackupError, leaving the earlier backups as they were."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(db_path)), 'backups')
+
+    def check(needed):
+        if cancelled():
+            raise BackupError('stopped because the server is shutting down')
+        if shutil.disk_usage(folder).free < needed + BACKUP_RESERVE:
+            raise BackupError('not enough free disk space (it must leave %d GB free)' % (BACKUP_RESERVE // 1024 ** 3))
+
+    try:
+        os.makedirs(folder, 0o700, exist_ok=True)
+        with lock_backups(folder, cancelled):
+            for name in backup_files(folder, '(daily|login)', r'\.partial(-journal|-wal|-shm)?'):
+                os.remove(os.path.join(folder, name))    # from a run that was killed: we hold the lock
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S-%fZ')
+            new = 'daybreak-%s-%s.sqlite3' % (kind, stamp)
+            copy_database(db_path, os.path.join(folder, new), check)
+            others = [name for name in backup_files(folder, kind) if name != new]
+            for name in others[:-(BACKUP_KEEP[kind] - 1)]:
+                os.remove(os.path.join(folder, name))
+    except sqlite3.Error as e:
+        raise BackupError('stopped because the server is shutting down' if cancelled() else str(e))
+    except OSError as e:
+        raise BackupError('%s (%s)' % (e.strerror, os.path.basename(str(e.filename or folder))))
+    return os.path.join(folder, new)
+
+
+def log_line(text):
+    return '%s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), text)
+
+
+class LoginBackups:
+    """One background thread that backs up after logins and logouts. Requests that arrive during a backup
+    share the next one, so each is covered by a backup that started after it."""
+    def __init__(self, db_path):
+        self.db_path = db_path
+        self.wanted = threading.Event()
+        self.stopping = threading.Event()
+        self.thread = threading.Thread(target=self._run, name='login-backups', daemon=True)
+        self.thread.start()
+
+    def request(self):
+        self.wanted.set()
+
+    def stop(self):
+        self.stopping.set()
+        self.wanted.set()
+        self.thread.join(4)     # normally far less; launchd soon kills a job that doesn't stop
+
+    def _run(self):
+        while True:
+            self.wanted.wait()
+            if self.stopping.is_set():
+                return
+            self.wanted.clear()
+            try:
+                auto_backup(self.db_path, 'login', self.stopping.is_set)
+            except Exception as e:
+                reason = e if isinstance(e, BackupError) else type(e).__name__
+                sys.stderr.write(log_line('Login backup failed: %s\n' % reason))
+            self.stopping.wait(LOGIN_BACKUP_PAUSE)
 
 
 # ---------------------------------------------------------------- rate limit
@@ -681,6 +824,7 @@ def r_signup(h, db):
         raise ApiError(409, 'An account with that email already exists. Log in instead.', code='email_taken')
     token = issue_token(h, db, cur.lastrowid)
     row = db.execute('SELECT * FROM users WHERE id = ?', (cur.lastrowid,)).fetchone()
+    h.server.request_backup()
     return 201, {'token': token, 'user': user_json(row)}
 
 
@@ -695,13 +839,18 @@ def r_login(h, db):
     if not row or not ok:
         raise ApiError(401, 'That email and password don\'t match an account.', code='bad_credentials')
     db.execute('UPDATE users SET last_login_at = ? WHERE id = ?', (int(time.time()), row['id']))
-    return 200, {'token': issue_token(h, db, row['id']), 'user': user_json(row)}
+    token = issue_token(h, db, row['id'])
+    h.server.request_backup()
+    return 200, {'token': token, 'user': user_json(row)}
 
 
 def r_logout(h, db):
     token = h.bearer()
     if token:
-        db.execute('DELETE FROM sessions WHERE token_hash = ?', (token_digest(token),))
+        # Expired sessions don't count as a logout; issue_token() deletes them.
+        cur = db.execute('DELETE FROM sessions WHERE token_hash = ? AND expires_at > ?', (token_digest(token), int(time.time())))
+        if cur.rowcount:
+            h.server.request_backup()
     return 200, {'ok': True}
 
 
@@ -862,6 +1011,7 @@ class Server(http.server.ThreadingHTTPServer):
         self.cfg = cfg
         self.store = Store(cfg.db_path)
         self.limiter = RateLimiter()
+        self.login_backups = None       # server_close() also runs when the port is taken
         static_dir = cfg.static_dir
 
         class BoundHandler(Handler):
@@ -869,6 +1019,18 @@ class Server(http.server.ThreadingHTTPServer):
                 http.server.SimpleHTTPRequestHandler.__init__(self, *a, directory=static_dir, **kw)
 
         super().__init__((cfg.host, cfg.port), BoundHandler)
+        if cfg.login_backups:
+            self.login_backups = LoginBackups(cfg.db_path)
+
+    def request_backup(self):
+        """After a login, signup or logout is committed. Returns at once."""
+        if self.login_backups:
+            self.login_backups.request()
+
+    def server_close(self):
+        super().server_close()
+        if self.login_backups:
+            self.login_backups.stop()
 
 
 def make_server(cfg=None, **kw):
@@ -887,7 +1049,9 @@ def cmd_serve(cfg):
     print('%s %s serving %s on http://%s:%d/' % (APP_NAME, VERSION, cfg.static_dir, host, port), flush=True)
     print('  database: %s' % cfg.db_path, flush=True)
     print('  allowed origins: %s' % (', '.join(sorted(cfg.allowed_origins)) or '(same origin only)'), flush=True)
+    print('  login backups: %s' % ('on' if cfg.login_backups else 'off'), flush=True)
     print('  admin API: %s' % ('on' if cfg.admin_token else 'off (set ADMIN_TOKEN)'), flush=True)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)    # launchd's stop signal: same clean exit as Ctrl-C
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -984,18 +1148,16 @@ def cmd_early_access(cfg, args):
 
 
 def cmd_backup(cfg, args):
-    store = Store(cfg.db_path)
-    dest = os.path.expanduser(args.dest)
-    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
-    src = sqlite3.connect(store.path)
-    out = sqlite3.connect(dest)
     try:
-        src.backup(out)     # consistent online copy, safe while the server runs
-    finally:
-        out.close()
-        src.close()
-    os.chmod(dest, 0o600)
-    print('Backed up %s -> %s' % (store.path, dest))
+        if args.daily:
+            dest = auto_backup(cfg.db_path, 'daily')
+        else:
+            dest = os.path.expanduser(args.dest)
+            os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
+            copy_database(cfg.db_path, dest)
+    except (BackupError, sqlite3.Error, OSError) as e:
+        sys.exit(log_line('Backup failed: %s' % e))
+    print(log_line('Backed up %s -> %s' % (cfg.db_path, dest)))
 
 
 EXPORT_FORMAT = 'daybreak-export'
@@ -1128,13 +1290,17 @@ def main(argv=None):
     ea.add_argument('email')
     ea.add_argument('state', choices=['on', 'off'])
     bk = sub.add_parser('backup', help='write a consistent copy of the database')
-    bk.add_argument('dest')
+    bk.add_argument('dest', nargs='?')
+    bk.add_argument('--daily', action='store_true',
+                    help='write to backups/ next to the database and keep the newest %d' % BACKUP_KEEP['daily'])
     ex = sub.add_parser('export', help='dump users, progress and reports to JSON (see API.md)')
     ex.add_argument('file')
     im = sub.add_parser('import', help='load a JSON export (users matched by email)')
     im.add_argument('file')
     im.add_argument('--replace', action='store_true', help='wipe this database first')
     args = p.parse_args(argv)
+    if args.cmd == 'backup' and bool(args.dest) == args.daily:
+        bk.error('give a destination file or --daily, not both')
 
     load_env_file(args.env_file or os.environ.get('DAYBREAK_ENV_FILE'))
     cfg = Config(host=args.host, port=args.port, db_path=args.db_path, static_dir=args.static_dir,
