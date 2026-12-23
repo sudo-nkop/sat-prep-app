@@ -5,15 +5,26 @@
 <dict>
   <key>Label</key>
   <string>com.daybreak.cloudflared</string>
+  <key>UserName</key>
+  <string>_daybreak</string>
+  <key>Umask</key>
+  <integer>63</integer>
   <key>ProgramArguments</key>
   <array>
     <string>__CLOUDFLARED__</string>
     <string>tunnel</string>
-    <string>--no-autoupdate</string>
     <string>--config</string>
-    <string>__HOME__/.cloudflared/daybreak.yml</string>
+    <string>/usr/local/daybreak/deploy/cloudflared/empty-config.yml</string>
+    <string>--no-autoupdate</string>
     <string>run</string>
+    <string>--token-file</string>
+    <string>/Library/Application Support/Daybreak/tunnel-token</string>
   </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Library/Application Support/Daybreak</string>
+  </dict>
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
@@ -21,8 +32,8 @@
   <key>ThrottleInterval</key>
   <integer>10</integer>
   <key>StandardOutPath</key>
-  <string>__HOME__/Library/Logs/daybreak/cloudflared.log</string>
+  <string>/Library/Logs/Daybreak/cloudflared.log</string>
   <key>StandardErrorPath</key>
-  <string>__HOME__/Library/Logs/daybreak/cloudflared.err.log</string>
+  <string>/Library/Logs/Daybreak/cloudflared.err.log</string>
 </dict>
 </plist>

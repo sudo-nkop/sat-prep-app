@@ -71,5 +71,5 @@ python3 server/app.py reset-password <email>     # prompts; --password-stdin for
 python3 server/app.py backup <dest.sqlite3>      # consistent copy while the server runs
 ```
 
-Add `--env-file ~/.config/daybreak/env` on the Mac so the CLI uses the same database as the service.
+On the Mac, run these as the `_daybreak` account with the installed env file; the exact command is in `deploy/README.md`.
 Deployment: see `deploy/README.md`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns the Mac server's export into SQL for D1.
 //
-//   python3 server/app.py --env-file ~/.config/daybreak/env export daybreak-export.json
+//   (first export on the Mac: see "Switching between the Mac and Workers" in workers/README.md)
 //   node workers/scripts/import-from-mac.mjs daybreak-export.json > import.sql
 //   cd workers && npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file ../import.sql
 //

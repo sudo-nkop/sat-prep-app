@@ -149,13 +149,21 @@ changing `apiBase`. Sessions aren't moved, so each student logs in once on the n
 same password. Their progress lives in the browser too, and the next
 sync merges it.
 
+On the Mac, `app.py` runs as the `_daybreak` account (`deploy/README.md`). In a root shell in
+`/usr/local/daybreak`, set this up first:
+
+```bash
+D="/Library/Application Support/Daybreak"
+app() { sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "$D/env" "$@"; }
+```
+
 **Mac → Workers**
 
 ```bash
-python3 server/app.py --env-file ~/.config/daybreak/env export ~/daybreak-export.json
-node workers/scripts/import-from-mac.mjs ~/daybreak-export.json --out ~/import.sql
+app export "$D/backups/export.json"
+node workers/scripts/import-from-mac.mjs "$D/backups/export.json" --out ~/import.sql
 cd workers && npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file ~/import.sql
-rm ~/daybreak-export.json ~/import.sql       # they contain password hashes
+rm "$D/backups/export.json" ~/import.sql     # they contain password hashes
 ```
 
 Then set `apiBase` to the Worker and push. `import-from-mac.mjs` follows `server/app.py import`:
@@ -166,15 +174,16 @@ statements. It warns about:
 
 * a progress blob over 2 MB (D1's limit for one value): skipped, it stays on the Mac;
 * a hash with more than 100,000 iterations (only from early builds of `app.py`): Workers can't check
-  it, so reset that password with `python3 server/app.py reset-password <email>` before exporting,
+  it, so reset that password with `app reset-password <email>` before exporting,
   or with `node scripts/reset-password.mjs --remote <email>` after.
 
 **Workers → Mac**
 
 ```bash
-cd workers && node scripts/export-to-mac.mjs --remote ~/daybreak-export.json
-python3 server/app.py --env-file ~/.config/daybreak/env import ~/daybreak-export.json
-rm ~/daybreak-export.json
+(cd workers && node scripts/export-to-mac.mjs --remote ~/daybreak-export.json)
+sudo -u _daybreak tee "$D/backups/export.json" < ~/daybreak-export.json >/dev/null    # run from the repo root
+app import "$D/backups/export.json"
+rm ~/daybreak-export.json "$D/backups/export.json"
 ```
 
 `export-to-mac.mjs` writes the same `daybreak-export` v1 file that `app.py export` does. Worker-made
