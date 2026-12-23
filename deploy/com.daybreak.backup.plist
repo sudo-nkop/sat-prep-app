@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daybreak daily database backup, 04:20 local time. Installed by deploy/mac-install.sh as
+  /Library/LaunchDaemons/com.daybreak.backup.plist.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.daybreak.backup</string>
+  <key>UserName</key>
+  <string>_daybreak</string>
+  <key>Umask</key>
+  <integer>63</integer>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/usr/local/daybreak/server/app.py</string>
+    <string>backup</string>
+    <string>--daily</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/usr/local/daybreak</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Library/Application Support/Daybreak</string>
+    <key>DB_PATH</key>
+    <string>/Library/Application Support/Daybreak/daybreak.sqlite3</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>4</integer>
+    <key>Minute</key>
+    <integer>20</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Library/Logs/Daybreak/backup.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Library/Logs/Daybreak/backup.err.log</string>
+</dict>
+</plist>

@@ -4,8 +4,9 @@
 -- Safe to re-run: every statement is IF NOT EXISTS. Keep semicolons out of comments
 -- (test/setup.js splits this file on them).
 
+-- AUTOINCREMENT: a deleted account's id is never given to another one.
 CREATE TABLE IF NOT EXISTS users (
-  id            INTEGER PRIMARY KEY,
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   password_hash TEXT NOT NULL,
   created_at    INTEGER NOT NULL,              -- seconds since epoch

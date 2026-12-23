@@ -1,6 +1,8 @@
 # Deploying Daybreak
 
-User data (accounts, progress, error reports) lives on the owner's Mac, not in Cloudflare:
+**The Mac is the later home, not the current one.** For now accounts, progress and error reports are
+on Cloudflare (the `daybreak-api` Worker and its D1 database, `workers/README.md`). This is how it
+looks after [the switch](#switch-from-cloudflare-to-the-mac):
 
 ```
 students ──► https://sat.constantinodev.com       Cloudflare Worker "daybreak": static app only, no database
@@ -41,8 +43,12 @@ git clone https://github.com/sudo-nkop/sat-prep-app /usr/local/daybreak
 cd /usr/local/daybreak
 bash deploy/mac-install.sh server
 bash deploy/mac-install.sh tunnel
-curl https://sat-api.constantinodev.com/api/health      # {"ok": true, ...}
+curl http://127.0.0.1:8765/api/health                   # {"ok": true, ...}: the server itself
+grep "Registered tunnel connection" /Library/Logs/Daybreak/cloudflared.err.log | tail -n 1
 ```
+
+Until the switch, `https://sat-api.constantinodev.com` is answered by Cloudflare, not by this Mac
+(its health answer has `"backend": "workers"`), so it says nothing about the Mac.
 
 `tunnel` asks for the token and hides what you paste. Copy it from the Cloudflare dashboard >
 **Networking > Tunnels > daybreak > Overview > Tunnel token**. Paste only the token.
@@ -54,19 +60,106 @@ What gets installed:
 
 | What | Where |
 |---|---|
-| Role account that runs both processes | `_daybreak` |
+| Hidden role account that runs both processes, and its own group | `_daybreak` |
 | Code (root-owned, read-only to the service) | `/usr/local/daybreak` |
 | Database, `env`, `tunnel-token`, `backups/` (`_daybreak`, 700/600) | `/Library/Application Support/Daybreak` |
 | Logs (`_daybreak`, 700) | `/Library/Logs/Daybreak` |
-| LaunchDaemons (start at boot, nobody needs to log in) | `/Library/LaunchDaemons/com.daybreak.server.plist`, `com.daybreak.cloudflared.plist` |
+| LaunchDaemons (work with nobody logged in) | `/Library/LaunchDaemons/com.daybreak.server.plist`, `com.daybreak.backup.plist`, `com.daybreak.cloudflared.plist` |
 | `cloudflared`, only if none was found | `/usr/local/bin/cloudflared` |
+
+`_daybreak` has no shell, an empty home, a random password nobody keeps, and is in neither `admin` nor
+`staff`, so it can't read files that are shared with `staff`. Its user ID can be any unused one. Over SSH,
+`sysadminctl` may report `Error:-14120` while still creating the account; the script checks what was made
+and carries on if it is safe, or stops and says which check failed.
 
 The server listens on `127.0.0.1:8765` only. The dashboard tunnel `daybreak` sends
 `sat-api.constantinodev.com` paths starting `/api/` to it; its DNS record already exists. `tunnel` needs
 `cloudflared` 2025.4.0 or later and stops if the installed one is older (it never upgrades it). The script
-only ever loads, stops or replaces the two `com.daybreak.*` services.
+only ever loads, stops or replaces the three `com.daybreak.*` services.
 
 Keep the Mac from sleeping. With FileVault on, nothing starts after a reboot until the disk is unlocked.
+
+## Switch from Cloudflare to the Mac
+
+While the route `sat-api.constantinodev.com/api/*` exists, Cloudflare's `daybreak-api` Worker answers
+that address. Deleting the route sends it through the tunnel to the Mac. `www/config.js` doesn't change.
+
+**Block all writes before exporting, and keep them blocked until the route is gone.** A sync that
+reaches D1 after the export is not only missing on the Mac: the app has recorded it as synced, so at the
+next sync with the Mac it reads it as deleted and **removes it from the student's device too**.
+
+What students get during the switch:
+
+| What they do | What happens |
+|---|---|
+| Practise | Works. Progress stays on the device and syncs after they log in again |
+| Sync, sign up, log in, delete an account | Fails with "can't reach the server" or similar. Nothing is stored or lost; they try again later |
+| Send a report | Waits on the device and sends itself later (the newest 50) |
+| After the switch | They are logged out once (sessions aren't moved) and log in with the same password |
+
+1. **Mac ready.** [Install](#install-over-ssh-on-the-mac) `server` and `tunnel`, and run both checks there.
+2. **Block writes.** Cloudflare dashboard > `constantinodev.com` > **Security rules** > create a custom
+   rule with expression `(http.host eq "sat-api.constantinodev.com")` and action **Block**. It applies to
+   everyone, you included. Wait a minute, then this must print `403`:
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://sat-api.constantinodev.com/api/health
+   ```
+   If it doesn't, stop here.
+3. **Export from D1**, on a computer with a browser and Node 22.19 or later, in your own clone of the
+   repository (not `/usr/local/daybreak`, and not as root):
+   ```bash
+   cd workers && npm ci && npx wrangler login
+   node scripts/export-to-mac.mjs --remote ~/daybreak-export.json
+   scp ~/daybreak-export.json root@<mac-name>:/var/root/     # it holds password hashes
+   rm ~/daybreak-export.json
+   ```
+   Note the three counts it prints.
+4. **Import on the Mac**, in a root shell:
+   ```bash
+   D="/Library/Application Support/Daybreak"
+   app() { sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "$D/env" "$@"; }
+   app backup "$D/backups/before-switch.sqlite3"
+   sudo -u _daybreak tee "$D/backups/export.json" < /var/root/daybreak-export.json >/dev/null
+   app import "$D/backups/export.json"
+   ```
+   The counts must match the export's, with `0 already existed`. An account that already existed on the
+   Mac (a test sign-up, say) keeps the Mac's password and progress and **drops D1's**. If the Mac holds
+   only test data, run the import again with `--replace`, which wipes the Mac's database first. If not,
+   stop and sort out those accounts before going on. When the counts are right:
+   ```bash
+   rm "$D/backups/export.json" /var/root/daybreak-export.json
+   ```
+5. **Delete the route.** Workers & Pages > `daybreak-api` > Settings > Domains & Routes. Delete the route
+   only. Leave the DNS record for `sat-api`: it points at the tunnel.
+6. **Check** with only your own address let through: edit the rule to
+   `(http.host eq "sat-api.constantinodev.com" and ip.src ne <your public IP>)`
+   (`curl https://cloudflare.com/cdn-cgi/trace` shows it on the `ip=` line; be on a network no student shares).
+   Then, from that address:
+   ```bash
+   curl https://sat-api.constantinodev.com/api/health     # "ok": true and no "backend"
+   ```
+   Log in on the site with a student-type test account made before the switch, and sync.
+7. **Open.** Delete the block rule.
+
+The Mac has its own `ADMIN_TOKEN`. The `daybreak-api` Worker and D1 stay as they were, with no public
+address. Once you're sure you won't go back, delete both: D1 still holds students' data.
+
+### Go back to Cloudflare
+
+* **Before step 7** (nothing but your own tests reached the Mac): add the route again (Workers & Pages >
+  `daybreak-api` > Settings > Domains & Routes > Add > Route, zone `constantinodev.com`, route
+  `sat-api.constantinodev.com/api/*`), then delete the block rule.
+* **After step 7** the Mac has newer data than D1, so move it back first, the same way round: block
+  writes (step 2); on the Mac `app export "$D/backups/export.json"` and copy that file to your computer;
+  there, in `workers/`:
+  ```bash
+  node scripts/import-from-mac.mjs export.json --replace --out import.sql
+  npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file import.sql
+  rm export.json import.sql     # they hold password hashes; delete the Mac's copy too
+  ```
+  Read every `warning:` line before running the second command. Then add the route, check that health
+  says `"backend": "workers"`, and delete the block rule. **Don't leave out `--replace`**: without it D1
+  keeps its old copy of each account, and students' devices then delete the newer progress.
 
 ## Day-to-day
 
@@ -77,6 +170,7 @@ Keep the Mac from sleeping. With FileVault on, nothing starts after a reboot unt
 | Tunnel logs | `tail -f /Library/Logs/Daybreak/cloudflared.err.log` |
 | Read `ADMIN_TOKEN` | `grep ADMIN_TOKEN= "/Library/Application Support/Daybreak/env"` |
 | Restart server | `launchctl kickstart -k system/com.daybreak.server` |
+| Newest backups | `ls -lt "/Library/Application Support/Daybreak/backups" \| head` |
 | Restart tunnel | `launchctl kickstart -k system/com.daybreak.cloudflared` |
 | Replace the tunnel token | `rm "/Library/Application Support/Daybreak/tunnel-token" && bash /usr/local/daybreak/deploy/mac-install.sh tunnel` |
 
@@ -90,37 +184,102 @@ sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-fi
 ```
 
 In the same command, replace `reports` with `resolve <id>` or `reset-password <email>`. Over HTTPS from
-anywhere: `curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports`.
+anywhere: `curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://sat-api.constantinodev.com/api/admin/reports`
+(after the switch; before it, that address is Cloudflare's).
 
-## Back up the database
+## Backups
 
-All accounts, progress and reports are in `/Library/Application Support/Daybreak/daybreak.sqlite3`.
-This takes a consistent snapshot while the server runs:
+All accounts, progress and reports are in `/Library/Application Support/Daybreak/daybreak.sqlite3`. The
+installer sets up two kinds of automatic backup, both in `backups/` next to it and both run as `_daybreak`:
+
+| Kind | When | Kept | File name |
+|---|---|---|---|
+| Daily (`com.daybreak.backup`) | 04:20, the Mac's local time, and each time you run `mac-install.sh server` | newest 14 | `daybreak-daily-<UTC date and time>Z.sqlite3` |
+| Login | after each login, signup and logout, in the background; those that arrive during a backup share the next one | newest 20 | `daybreak-login-<UTC date and time>Z.sqlite3` |
+
+A file with one of these names is complete and has passed SQLite's integrity check. A failed run leaves the
+earlier backups alone and logs one line. Each kind deletes only its own oldest files, so your own copies stay.
+
+If the Mac is asleep at 04:20, macOS runs the daily backup when it wakes, once even if it slept through
+several days. If the Mac is off, that day's backup is skipped until the next 04:20
+([Apple's documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html)).
+
+**Limits:**
+
+- The backups are on the same disk as the database. They don't protect against losing the Mac or its disk:
+  for that, copy one off the Mac now and then (`scp`).
+- A deleted account stays in older backups until both kinds have been pruned. For the daily ones that is up
+  to 14 days with daily runs. For the login ones it depends on how often people log in: 20 more login
+  backups, which can take minutes or months.
+- All 34 copies together use about 34 times the size of the database: a 300 MB database needs about 10 GB,
+  and a backup of that size took half a second on a Linux test machine. An automatic backup is
+  skipped, and logged, if it would leave less than 5 GB free on the disk.
+
+To turn the login backups off, set `LOGIN_BACKUPS=0` in the `env` file and restart the server. Deleting the
+line doesn't work for long: the installer adds it back.
+
+### Check the last backup
+
+```bash
+ls -lt "/Library/Application Support/Daybreak/backups" | head              # newest first, local time
+tail -n 3 /Library/Logs/Daybreak/backup.log /Library/Logs/Daybreak/backup.err.log   # daily: successes, failures
+grep "Login backup failed" /Library/Logs/Daybreak/server.err.log | tail -n 3
+launchctl kickstart system/com.daybreak.backup                             # make a daily one now
+```
+
+### Make one yourself
+
+These are never deleted automatically. Good before risky changes:
 
 ```bash
 sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "/Library/Application Support/Daybreak/env" backup "/Library/Application Support/Daybreak/backups/daybreak-$(date +%Y%m%d-%H%M%S).sqlite3"
 ```
 
-Run it weekly, delete old snapshots when you like, and keep a copy off the Mac (Time Machine, or `scp`).
-To restore: `launchctl bootout system/com.daybreak.server`, then
-`cd "/Library/Application Support/Daybreak" && rm -f daybreak.sqlite3-wal daybreak.sqlite3-shm && sudo -u _daybreak cp backups/<snapshot> daybreak.sqlite3`,
-then `bash /usr/local/daybreak/deploy/mac-install.sh server`.
+### Restore
+
+This puts everything back as it was at that moment: later signups and progress on the server are gone,
+passwords changed since then are the old ones, and accounts deleted since then are back (delete them again).
+First set the backup's file name, and go on only if this lists it:
+
+```bash
+backup="daybreak-daily-....sqlite3"
+cd "/Library/Application Support/Daybreak" && ls -l "backups/$backup"
+```
+
+Then, in the same shell:
+
+```bash
+launchctl bootout system/com.daybreak.server
+while launchctl print system/com.daybreak.server >/dev/null 2>&1; do sleep 1; done   # wait until it has stopped
+old="before-restore-$(date +%Y%m%d-%H%M%S)"
+sudo -u _daybreak mkdir -m 700 "$old"
+sudo -u _daybreak mv daybreak.sqlite3* "$old/"                             # the current database, kept just in case
+sudo -u _daybreak cp "backups/$backup" daybreak.sqlite3
+bash /usr/local/daybreak/deploy/mac-install.sh server                      # starts it, checks it, makes a backup
+```
+
+Once the app works, delete the `before-restore-...` folder: it holds personal data and nothing prunes it.
 
 ## Uninstall
 
 ```bash
 launchctl bootout system/com.daybreak.cloudflared
 launchctl bootout system/com.daybreak.server
-rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/com.daybreak.server.plist
+launchctl bootout system/com.daybreak.backup
+rm /Library/LaunchDaemons/com.daybreak.cloudflared.plist /Library/LaunchDaemons/com.daybreak.server.plist /Library/LaunchDaemons/com.daybreak.backup.plist
 rm -rf /usr/local/daybreak
 ```
 
-This keeps the data, logs and the `_daybreak` account that owns them. To delete those too, for good:
+This keeps the data, logs, and the `_daybreak` account and group that own them. To delete those too, for good:
 
 ```bash
 rm -rf "/Library/Application Support/Daybreak" /Library/Logs/Daybreak
 sysadminctl -deleteUser _daybreak -keepHome   # its home is a shared system folder
+dscl . -read /Users/_daybreak >/dev/null 2>&1 || dseditgroup -q -o delete -n . _daybreak   # group, once the account is gone
 ```
+
+macOS may refuse to delete the account over SSH, which lacks Full Disk Access. Leaving the account and
+its group is harmless.
 
 ## Domain and front end
 
@@ -135,3 +294,6 @@ a question and list the reports.
 `tailscale funnel --bg 8765` gives the Mac a public `https://<mac-name>.<tailnet>.ts.net` address for $0
 (run `tailscale funnel status` first if the Mac already uses Funnel or Serve). Set `apiBase` in
 `www/config.js` to that address.
+
+Don't invite students this way without a code change first: `TRUST_PROXY=1` trusts the `CF-Connecting-IP`
+header, which Cloudflare sets but Funnel may pass through from the visitor, so the login limits could be dodged.

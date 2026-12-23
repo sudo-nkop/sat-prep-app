@@ -17,6 +17,7 @@ ENV_FILE="$DATA_DIR/env"
 TOKEN_FILE="$DATA_DIR/tunnel-token"
 PORT=8765   # the dashboard tunnel sends /api/ to this port
 ORIGIN="https://sat.constantinodev.com"
+LOGIN_BACKUPS_NOTE="# Back up the database after every login and logout. 0 turns it off."
 CLOUDFLARED=""
 MODE="${1:-}"
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -55,21 +56,73 @@ preflight() {
   check_plist "$DAEMONS/$1.plist"
 }
 
+# Ends a command that sits waiting for input: macOS has no `timeout`.
+limit() { /usr/bin/perl -e 'alarm 30; exec @ARGV or die' "$@" </dev/null; }
+
+# One value of a local record, empty if missing. dscl wraps some values onto the next line.
+ds_value() {
+  local v
+  v="$(dscl . -read "$1" "$2" 2>/dev/null | tr '\n' ' ' | sed -e "s/^.*$2://" -e 's/^ *//' -e 's/ *$//')" || v=""
+  case "$v" in "No such key"*) v="" ;; esac
+  printf '%s' "$v"
+}
+has_group() { case " $(id -G "$SVC") " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+account_fail() { die "Stopped: $*. The $SVC account exists; nothing was installed or updated."; }
+
 ensure_account() {
-  local uid used
+  local uid used out create_error=""
   if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
     used="$(dscl . -list /Users UniqueID | awk '{print $2}')"
     uid=450
     while grep -qx "$uid" <<<"$used"; do uid=$((uid + 1)); done
     # Role accounts need a name starting with _ and, on current macOS, a UID in 450-499.
     [ "$uid" -le 499 ] || die "No free UID between 450 and 499 for $SVC. Nothing installed."
-    sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
-      -shell /usr/bin/false -home /var/empty -roleAccount || true
-    uid="$(id -u "$SVC" 2>/dev/null)" || die "Couldn't create the $SVC account. Nothing installed."
+    out="$(sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
+      -shell /usr/bin/false -home /var/empty -roleAccount 2>&1)" || create_error=1
+    echo "$out"
+    case "$out" in *"### Error"*) create_error=1 ;; esac
+    # Without Full Disk Access (SSH) macOS can report an error and still create the account, with another UID.
+    if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
+      [ -z "$(ds_value "/Users/$SVC" RecordName)" ] \
+        || die "Stopped: a half-made $SVC account record exists, with no usable UID. Nothing was installed or updated."
+      die "Couldn't create the $SVC account. Nothing installed."
+    fi
   fi
-  # An existing account may also come from an older macOS, where the role range was 200-400.
-  { [ "$uid" -ge 450 ] && [ "$uid" -le 499 ]; } || { [ "$uid" -ge 200 ] && [ "$uid" -le 400 ]; } \
-    || die "$SVC exists with UID $uid, which isn't a role account (450-499, or 200-400 on older macOS). Nothing installed."
+
+  [ "$uid" != 0 ] || account_fail "its UID is 0"
+  [ -z "$(dscl . -list /Users UniqueID | awk -v u="$uid" -v s="$SVC" '$2 == u && $1 != s')" ] \
+    || account_fail "its UID $uid is also used by another account"
+  [ "$(ds_value "/Users/$SVC" UserShell)" = /usr/bin/false ] || account_fail "its shell isn't /usr/bin/false"
+  [ "$(ds_value "/Users/$SVC" NFSHomeDirectory)" = /var/empty ] || account_fail "its home isn't /var/empty"
+  ! has_group 80 || account_fail "it is in the admin group"
+  [ -z "$create_error" ] || echo "sysadminctl reported an error, but the account passes the checks, so carrying on."
+
+  ensure_group
+  # The account was created without a password, which may mean a blank one. Nobody keeps this one.
+  local password
+  password="$(openssl rand -base64 32)"
+  limit dscl . -passwd "/Users/$SVC" "$password" || account_fail "couldn't set a random password"
+}
+
+# Its own group instead of `staff`, which can read other people's home folders.
+ensure_group() {
+  local gid members member
+  gid="$(ds_value "/Groups/$SVC" PrimaryGroupID)"
+  if [ -z "$gid" ]; then
+    limit dseditgroup -q -o create -n . "$SVC" || true
+    gid="$(ds_value "/Groups/$SVC" PrimaryGroupID)"
+    [ -n "$gid" ] || account_fail "couldn't create the $SVC group"
+  fi
+  members="$(ds_value "/Groups/$SVC" GroupMembership) $(ds_value "/Groups/$SVC" NestedGroups)
+    $(dscl . -list /Users PrimaryGroupID | awk -v g="$gid" '$2 == g {print $1}')"
+  for member in $members; do
+    [ "$member" = "$SVC" ] || account_fail "the $SVC group has another member ($member)"
+  done
+  if [ "$(id -g "$SVC")" != "$gid" ]; then
+    limit dscl . -create "/Users/$SVC" PrimaryGroupID "$gid" || account_fail "couldn't change its primary group"
+    dsmemberutil flushcache || true
+  fi
+  { [ "$(id -g "$SVC")" = "$gid" ] && ! has_group 20; } || account_fail "it is still in the staff group"
 }
 
 make_dirs() {
@@ -111,8 +164,36 @@ check_port() {
   done
 }
 
+# The server's own names only: finished, checked daily backups.
+daily_backups() { as_svc find "$DATA_DIR/backups" -type f -name 'daybreak-daily-*Z.sqlite3' | sort; }
+
+# Loads the daily backup job and waits for the run install_daemon starts, so this tests the real job.
+install_backup() {
+  local label="com.daybreak.backup" before new="" idle=0 waited=0
+  # The server is already up. Whatever stops this function, even `die`, must say what failed.
+  trap 'echo "The server is up, but the daily backup FAILED: no new backup was made. Earlier backups are untouched. Log: $LOG_DIR/backup.err.log" >&2' EXIT
+  before="$(daily_backups)"
+  install_daemon "$label" "$APP_DIR/deploy/$label.plist"
+  echo "Making a backup now..."
+  while [ -z "$new" ]; do
+    # Give up once the job has not been running for 5 seconds, or after 15 minutes.
+    if [ "$idle" -ge 5 ] || [ "$waited" -ge 900 ]; then
+      tail -n 1 "$LOG_DIR/backup.err.log" >&2 2>/dev/null || true
+      exit 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+    [ -n "$(launchctl print "system/$label" 2>/dev/null | awk '$1 == "pid"')" ] && idle=0 || idle=$((idle + 1))
+    new="$(comm -13 <(echo "$before") <(daily_backups) | tail -n 1)"
+  done
+  trap - EXIT
+  echo "Backup worked: $new"
+  echo "The next ones run every day at 04:20."
+}
+
 install_server() {
   preflight com.daybreak.server
+  check_plist "$DAEMONS/com.daybreak.backup.plist"
   check_port
   ensure_account
   as_svc test -r "$APP_DIR/server/app.py" || die "$SVC can't read $APP_DIR/server/app.py."
@@ -128,6 +209,13 @@ install_server() {
     as_svc sed -n 's/^[[:space:]]*ALLOWED_ORIGINS[[:space:]]*=//p' "$ENV_FILE" | sed -n 1p \
       | tr -d "\"' " | tr ',' '\n' | sed 's|/*$||' | grep -xF "$ORIGIN" >/dev/null \
       || echo "Note: ALLOWED_ORIGINS in $ENV_FILE doesn't include $ORIGIN, so the site can't call the API. Add it and re-run."
+    if ! as_svc grep -q '^[[:space:]]*LOGIN_BACKUPS[[:space:]]*=' "$ENV_FILE"; then
+      # Only appends, after ending a last line that has no newline.
+      # shellcheck disable=SC2016
+      as_svc sh -c '[ -z "$(tail -c 1 "$1")" ] || echo >> "$1"; printf "%s\n" "$2" "LOGIN_BACKUPS=1" >> "$1"' sh "$ENV_FILE" "$LOGIN_BACKUPS_NOTE" \
+        || die "Couldn't add LOGIN_BACKUPS to $ENV_FILE. The server wasn't restarted."
+      echo "Added LOGIN_BACKUPS=1 to $ENV_FILE."
+    fi
   else
     local token
     token="$(as_svc /usr/bin/python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
@@ -140,6 +228,8 @@ ADMIN_TOKEN=$token
 ALLOWED_ORIGINS=$ORIGIN
 # Same database the daemon uses, so the CLI (reports, backup...) finds it.
 DB_PATH=$DATA_DIR/daybreak.sqlite3
+$LOGIN_BACKUPS_NOTE
+LOGIN_BACKUPS=1
 EOT
     echo "Created $ENV_FILE with a new ADMIN_TOKEN."
   fi
@@ -150,6 +240,7 @@ EOT
   for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; then
       echo "Server is up: $(curl -fsS "http://127.0.0.1:$PORT/api/health")"
+      install_backup
       return 0
     fi
     sleep 1
@@ -171,7 +262,7 @@ check_cloudflared_version() {
 
 download_cloudflared() {
   local dest="/usr/local/bin/cloudflared" arch tmp
-  [ ! -e "$dest" ] && [ ! -L "$dest" ] || die "$dest exists but can't be run. Nothing changed."
+  [ ! -e "$dest" ] && [ ! -L "$dest" ] || die "Stopped: $dest exists but can't be run. Nothing was downloaded or loaded."
   case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=amd64 ;; esac
   echo "Downloading the official cloudflared binary (darwin-$arch) to $dest..."
   tmp="$(mktemp -d)"
@@ -206,8 +297,11 @@ install_tunnel() {
   as_svc chmod 600 "$TOKEN_FILE"
 
   install_daemon com.daybreak.cloudflared "$APP_DIR/deploy/cloudflared/com.daybreak.cloudflared.plist"
-  echo "Tunnel daemon loaded ($CLOUDFLARED). Check within a minute:"
+  echo "Tunnel daemon loaded ($CLOUDFLARED). Within a minute it should log 'Registered tunnel connection':"
+  echo "  grep 'Registered tunnel connection' $LOG_DIR/cloudflared.err.log | tail -n 1"
+  echo "Then try the public address:"
   echo "  curl https://sat-api.constantinodev.com/api/health"
+  echo "If the answer has \"backend\": \"workers\", it came from Cloudflare, not this Mac (deploy/README.md)."
 }
 
 cd /

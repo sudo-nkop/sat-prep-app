@@ -1,11 +1,15 @@
-# Fallback, NOT deployed: the accounts API on Cloudflare Workers + D1. Production is wrangler.toml
-# (static app only) with the API on the Mac. Pass `-c wrangler.api.toml` to use this file.
+# Production, for now: the student accounts API on Cloudflare Workers + D1 (README.md). The Mac
+# takes it over later (../deploy/README.md). Pass `-c wrangler.api.toml` to use this file.
 name = "daybreak-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-workers_dev = true          # also reachable at https://daybreak.<your-subdomain>.workers.dev
+# No second public address: the only way in is the route below.
+workers_dev = false
+preview_urls = false
 
-# No `routes` line: in CI, wrangler replaces any conflicting DNS record without asking.
+# The route sat-api.constantinodev.com/api/* is made in the Cloudflare dashboard. Keep `route` and
+# `routes` out of this file: without them a deploy leaves that route alone, and deleting it (which
+# hands the address to the Mac) is not undone by the next deploy.
 
 # Copies ../www into ./public with a _headers file (security headers for static files).
 # Wrangler runs this before `wrangler dev` and `wrangler deploy`.
@@ -30,10 +34,9 @@ database_name = "daybreak"
 database_id = "71dadfff-5405-40af-9611-726cb1a8bcaa"
 
 [vars]
-# Comma-separated origins allowed to call the API from another site, e.g.
-# "https://example.com,https://www.example.com,https://you.github.io". Not needed for
-# pages served by this same Worker.
-ALLOWED_ORIGINS = ""
+# Comma-separated origins allowed to call the API from another site. Not needed for pages
+# served by this same Worker (`npm run dev`).
+ALLOWED_ORIGINS = "https://sat.constantinodev.com"
 TOKEN_TTL_DAYS = "90"
 # D1 caps a value at 2,000,000 bytes, so this can't go higher (server/app.py allows 8 MB).
 MAX_PROGRESS_BYTES = "1900000"

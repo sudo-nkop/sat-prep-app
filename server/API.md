@@ -60,6 +60,7 @@ body `{"error":"Too many attempts. Try again in <s> seconds.","code":"rate_limit
 
 Client IP: the socket address, or with `TRUST_PROXY=1` the `CF-Connecting-IP` header, else the last
 hop of `X-Forwarded-For`. (On Workers use `CF-Connecting-IP`.)
+Rate limits count an IPv4 address (IPv4-mapped IPv6 included) or an IPv6 /64; values that don't parse share one limit.
 
 ### CORS
 
@@ -170,8 +171,10 @@ Optional bearer token; deletes that session if present. Always **200** `{"ok": t
 
 Body `{"password": "..."}`.
 
-* **200** `{"ok": true}`: deletes the user; sessions and progress cascade; their reports keep
-  `user_id = NULL`.
+* **200** `{"ok": true}`: deletes the user, their sessions and progress, the reports linked to them,
+  and the reports with `user_id = NULL` whose `email` equals the account's (both are stored trimmed
+  and lower-cased). Reports linked to another account stay. All in one transaction: if any part
+  fails, nothing is deleted (**500**).
 * **403** `bad_credentials` "Password is incorrect."
 
 ### `GET /api/progress`  (auth)
@@ -247,6 +250,8 @@ Rate limit `report` first. Body:
 * Stored, cut to length: `questionId` 80, `skill` 80, `section` 20, `clientId` 64, `appVersion` 20, and
   the request's `User-Agent` header 300. Empty strings are stored as NULL. `createdAt` and `difficulty`
   from the client are ignored; `created_at` is the server time.
+* The link to the account is read in the same statement that stores the report. If the account is
+  deleted while the request is in flight, the report is stored with `user_id = NULL`.
 * **201** `{"ok": true, "id": <int>}`
 * Same `clientId` already stored (offline queue retry): nothing is inserted;
   **200** `{"ok": true, "id": <existing id>, "duplicate": true}`
@@ -280,7 +285,7 @@ Seconds for `users.*_at`, `sessions.*`, `reports.created_at`; milliseconds for `
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (
-  id            INTEGER PRIMARY KEY,
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   password_hash TEXT NOT NULL,
   created_at    INTEGER NOT NULL,
@@ -320,8 +325,13 @@ CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
 ```
 
 The Python server opens connections with `PRAGMA foreign_keys=ON` (D1 enforces foreign keys by default).
-Account deletion relies on the cascades; a backend without them must delete sessions and progress and
-null `reports.user_id` itself.
+Account deletion relies on the cascades for sessions and progress (a backend without them must
+delete those itself) and deletes the reports explicitly: `ON DELETE SET NULL` alone would keep them.
+
+A user id is never reused, not even after `import --replace`, so a request that was authorised before
+an account was deleted can't write into a newer one. `server/app.py` upgrades an older database in
+place when it first opens it. A D1 database can't be upgraded by re-running `schema.sql`; see
+`workers/README.md`.
 
 ## Export / import format
 

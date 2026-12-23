@@ -2,7 +2,7 @@ import { SELF } from 'cloudflare:test';
 
 let ipCounter = 0;
 /** A fresh client IP, so rate limits from one test don't leak into another. */
-export const freshIp = () => `203.0.113.${++ipCounter % 250}-${Date.now()}-${ipCounter}`;
+export const freshIp = () => `10.${Math.floor(Math.random() * 256)}.${Math.floor(++ipCounter / 250) % 256}.${ipCounter % 250}`;
 
 let emailCounter = 0;
 export const freshEmail = () => `student${++emailCounter}-${Date.now()}@example.com`;
