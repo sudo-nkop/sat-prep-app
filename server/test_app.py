@@ -257,6 +257,71 @@ class TestReports(ServerCase):
         self.assertIn('No open reports', out.getvalue())
 
 
+class TestEntitlements(ServerCase):
+    def cli(self, *args):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            app.main(['--db', self.server.cfg.db_path, *args])
+        return out.getvalue()
+
+    def entitlements(self, token):
+        status, body, _ = self.request('GET', '/api/account', token=token)
+        self.assertEqual(status, 200)
+        return body['user']['entitlements']
+
+    def test_default_shape(self):
+        token = self.signup()
+        self.assertEqual(self.entitlements(token), {'plan': 'free', 'earlyAccess': True, 'pass': None})
+
+    def test_grant_and_revoke_pass(self):
+        token = self.signup()
+        out = self.cli('grant-pass', 'Student@Example.com', '2027-03-06', '--order', 'ord_123')
+        self.assertIn('2027-03-06', out)
+        self.assertEqual(self.entitlements(token), {
+            'plan': 'pass', 'earlyAccess': True,
+            'pass': {'until': '2027-03-06', 'kind': 'test-date', 'orderId': 'ord_123'}})
+        # login returns it too, so a new device restores the pass
+        status, body, _ = self.request('POST', '/api/login', {'email': 'student@example.com', 'password': 'correct horse'})
+        self.assertEqual(body['user']['entitlements']['pass']['until'], '2027-03-06')
+        self.cli('grant-pass', 'student@example.com', '2027-05-01')
+        self.assertEqual(self.entitlements(token)['pass']['orderId'], 'manual-2027-05-01')
+        self.assertIn('free plan', self.cli('revoke-pass', 'student@example.com'))
+        self.assertEqual(self.entitlements(token), {'plan': 'free', 'earlyAccess': True, 'pass': None})
+
+    def test_early_access_toggle_keeps_pass(self):
+        token = self.signup()
+        self.cli('grant-pass', 'student@example.com', '2027-03-06')
+        self.cli('early-access', 'student@example.com', 'off')
+        ent = self.entitlements(token)
+        self.assertFalse(ent['earlyAccess'])
+        self.assertEqual(ent['pass']['until'], '2027-03-06')
+        self.cli('early-access', 'student@example.com', 'on')
+        self.assertTrue(self.entitlements(token)['earlyAccess'])
+
+    def test_grant_pass_rejects_bad_input(self):
+        self.signup()
+        for bad in ('2027-3-6', '2027-02-30', 'soon', ''):
+            with self.assertRaises(SystemExit):
+                self.cli('grant-pass', 'student@example.com', bad)
+        with self.assertRaises(SystemExit):
+            self.cli('grant-pass', 'nobody@example.com', '2027-03-06')
+
+    def test_bad_stored_entitlements_fall_back_to_defaults(self):
+        token = self.signup()
+        db = sqlite3.connect(self.server.cfg.db_path)
+        db.execute("UPDATE users SET entitlements = '[1, 2]'")
+        db.commit()
+        db.close()
+        self.assertEqual(self.entitlements(token), app.DEFAULT_ENTITLEMENTS)
+
+    def test_helpers(self):
+        ent = app.with_pass(dict(app.DEFAULT_ENTITLEMENTS), '2027-03-06', 'o1')
+        self.assertEqual(ent['pass'], {'until': '2027-03-06', 'kind': 'test-date', 'orderId': 'o1'})
+        self.assertEqual(ent['plan'], 'pass')
+        self.assertEqual(app.without_pass(ent), {'plan': 'free', 'earlyAccess': True, 'pass': None})
+        self.assertEqual(app.entitlements_of('not json'), app.DEFAULT_ENTITLEMENTS)
+
+
 class TestExportImport(ServerCase):
     def test_roundtrip_to_new_db(self):
         token = self.signup('move@example.com')
