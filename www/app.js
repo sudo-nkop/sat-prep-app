@@ -1114,8 +1114,9 @@ function notify(msg, ms = 3800) {
 }
 
 // In-app confirm sheet (a native <dialog>): resolves true for the confirm button.
-// The safe choice (cancel) is the primary button and has focus.
-function askConfirm({ title, body = '', ok = 'OK', cancel = 'Cancel' }) {
+// The safe choice (cancel) is the primary button and has focus. With `main`, a third button is
+// primary instead and resolves 'main'.
+function askConfirm({ title, body = '', ok = 'OK', cancel = 'Cancel', main }) {
   return new Promise(resolve => {
     let dlg = document.getElementById('confirm-dialog');
     if (!dlg) {
@@ -1129,14 +1130,15 @@ function askConfirm({ title, body = '', ok = 'OK', cancel = 'Cancel' }) {
     }
     dlg.innerHTML = `<form method="dialog">
       <h2 id="confirm-title"></h2><p id="confirm-body"></p>
-      <div class="confirm-actions"><button class="btn" value="ok" id="confirm-ok"></button><button class="btn primary" value="cancel" id="confirm-cancel" autofocus></button></div>
+      <div class="confirm-actions"><button class="btn" value="ok" id="confirm-ok"></button><button class="btn${main ? '' : ' primary'}" value="cancel" id="confirm-cancel"${main ? '' : ' autofocus'}></button>${main ? '<button class="btn primary" value="main" id="confirm-main" autofocus></button>' : ''}</div>
     </form>`;
     dlg.querySelector('#confirm-title').textContent = title;
     dlg.querySelector('#confirm-body').textContent = body;
     dlg.querySelector('#confirm-ok').textContent = ok;
     dlg.querySelector('#confirm-cancel').textContent = cancel;
+    if (main) dlg.querySelector('#confirm-main').textContent = main;
     dlg.returnValue = '';
-    dlg.onclose = () => resolve(dlg.returnValue === 'ok');
+    dlg.onclose = () => resolve(dlg.returnValue === 'main' ? 'main' : dlg.returnValue === 'ok');
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else resolve(window.confirm(title + (body ? '\n\n' + body : '')));
   });

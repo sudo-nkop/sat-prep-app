@@ -163,9 +163,9 @@ try {
   const pyEnv = { ...process.env, ...LIMITS, ADMIN_TOKEN: ADMIN, ALLOWED_ORIGINS: ORIGIN, DB_PATH: macDb, MAX_PROGRESS_BYTES: '4096', TRUST_PROXY: '1' };
   const pyUp = start('python', 'python3', [PY, '--port', String(pyPort), '--static', join(root, '..', 'www')], pyEnv, pyPort);
 
-  run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '--local', '--persist-to', persist, '--file', 'schema.sql'], { env: wranglerEnv });
+  run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '-c', 'wrangler.api.toml', '--local', '--persist-to', persist, '--file', 'schema.sql'], { env: wranglerEnv });
   const vars = { ...LIMITS, ADMIN_TOKEN: ADMIN, ALLOWED_ORIGINS: ORIGIN, MAX_PROGRESS_BYTES: '4096' };
-  const wkUp = start('wrangler', 'npx', ['wrangler', 'dev', '--local', '--persist-to', persist, '--port', String(wkPort), '--ip', '127.0.0.1',
+  const wkUp = start('wrangler', 'npx', ['wrangler', 'dev', '-c', 'wrangler.api.toml', '--local', '--persist-to', persist, '--port', String(wkPort), '--ip', '127.0.0.1',
     ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], wranglerEnv, wkPort);
   await Promise.all([pyUp, wkUp]);
   const PYB = `http://127.0.0.1:${pyPort}`;
@@ -202,7 +202,7 @@ try {
   const sqlFile = join(tmp, 'import.sql');
   run('node', ['scripts/import-from-mac.mjs', dumpFile, '--out', sqlFile]);
   for (let i = 0; i < 2; i++) { // twice: the import must be idempotent
-    run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '--local', '--persist-to', persist, '--file', sqlFile], { env: wranglerEnv });
+    run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '-c', 'wrangler.api.toml', '--local', '--persist-to', persist, '--file', sqlFile], { env: wranglerEnv });
   }
   const wl = await call(WKB, 'POST', '/api/login', { body: mover });
   if (wl.status === 200) ok('Mac account logs in on the Worker with its Mac password'); else fail(`moved login: ${wl.status} ${JSON.stringify(wl.body)}`);
@@ -220,7 +220,7 @@ try {
     progress: [{ user_id: 7, data: bigData, updated_at: 1700000000123 }] };
   writeFileSync(join(tmp, 'big.json'), JSON.stringify(bigDump));
   run('node', ['scripts/import-from-mac.mjs', join(tmp, 'big.json'), '--out', join(tmp, 'big.sql')]);
-  run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '--local', '--persist-to', persist, '--file', join(tmp, 'big.sql')], { env: wranglerEnv });
+  run('npx', ['wrangler', 'd1', 'execute', 'daybreak', '-c', 'wrangler.api.toml', '--local', '--persist-to', persist, '--file', join(tmp, 'big.sql')], { env: wranglerEnv });
   const bl = await call(WKB, 'POST', '/api/login', { body: { email: 'big@example.com', password: 'big blob pw' } });
   const bp = (await call(WKB, 'GET', '/api/progress', { token: bl.body.token })).body;
   if (isDeepStrictEqual(bp, { data: bigData, updatedAt: 1700000000123 })) ok(`${JSON.stringify(bigData).length}-byte progress imported in pieces, intact`);

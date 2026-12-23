@@ -1,89 +1,153 @@
 #!/bin/bash
-# Runs ON THE MAC (deploy-mac.sh calls it over SSH). Bash 3.2 compatible.
+# Runs ON THE MAC, as root, from the root-owned clone in /usr/local/daybreak. Bash 3.2 compatible.
 #
-#   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh server
-#   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh tunnel api.example.com
-#   REL_DIR=daybreak PORT=8765 bash deploy/mac-install.sh tunnel-reload
+#   bash deploy/mac-install.sh server
+#   bash deploy/mac-install.sh tunnel
+#
+# Installs system LaunchDaemons that run as the _daybreak role account. Safe to re-run:
+# it keeps the database, env file and tunnel token. See deploy/README.md.
 set -euo pipefail
 
-REL_DIR="${REL_DIR:-daybreak}"
-PORT="${PORT:-8765}"
-APP_DIR="$HOME/$REL_DIR"
-DATA_DIR="$HOME/Library/Application Support/Daybreak"
-LOG_DIR="$HOME/Library/Logs/daybreak"
-ENV_DIR="$HOME/.config/daybreak"
-ENV_FILE="$ENV_DIR/env"
-AGENTS="$HOME/Library/LaunchAgents"
-CF_DIR="$HOME/.cloudflared"
-CF_CONFIG="$CF_DIR/daybreak.yml"
-TUNNEL_NAME="daybreak"
-export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/bin"
+APP_DIR="/usr/local/daybreak"
+SVC="_daybreak"
+DATA_DIR="/Library/Application Support/Daybreak"
+LOG_DIR="/Library/Logs/Daybreak"
+DAEMONS="/Library/LaunchDaemons"
+ENV_FILE="$DATA_DIR/env"
+TOKEN_FILE="$DATA_DIR/tunnel-token"
+PORT=8765   # the dashboard tunnel sends /api/ to this port
+ORIGIN="https://sat.constantinodev.com"
+CLOUDFLARED=""
+MODE="${1:-}"
+SRC_DIR="$(cd "$(dirname "$0")/.." && pwd -P)"
+export PATH="$PATH:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
 
-mkdir -p "$DATA_DIR/backups" "$LOG_DIR" "$ENV_DIR" "$AGENTS"
-chmod 700 "$DATA_DIR" "$ENV_DIR"
+die() { echo "$*" >&2; exit 1; }
+# Root never writes inside the service account's directories: it does that as the account.
+as_svc() { sudo -u "$SVC" -H "$@"; }
 
-# Load a LaunchAgent into the GUI session, or the background user domain when
-# nobody is logged in at the screen (then it won't come back after a reboot
-# until someone logs in: turn on automatic login for a headless Mac).
-load_agent() {
-  local label="$1" plist="$2" domain="gui/$(id -u)"
-  if ! launchctl print "$domain" >/dev/null 2>&1; then
-    domain="user/$(id -u)"
-    echo "No GUI login session; loading $label into $domain."
-  fi
-  launchctl bootout "$domain/$label" >/dev/null 2>&1 || true
-  sleep 1
-  launchctl bootstrap "$domain" "$plist"
-  launchctl enable "$domain/$label" >/dev/null 2>&1 || true
-  launchctl kickstart -k "$domain/$label" >/dev/null 2>&1 || true
+# The code must be root's, and not writable by anyone else.
+check_code() {
+  [ "$SRC_DIR" = "$APP_DIR" ] \
+    || die "Run this from the clone in $APP_DIR (see deploy/README.md)."
+  [ -z "$(find "$APP_DIR" ! -type l \( ! -user root -o -perm -020 -o -perm -002 \) | sed -n 1p)" ] \
+    || die "$APP_DIR must be owned by root and writable only by root. Clone it again as root with 'umask 022'."
 }
 
-# Fill __PLACEHOLDERS__ in a template. '|' is the sed delimiter, so paths with spaces are fine.
-render() {
-  sed -e "s|__PYTHON__|/usr/bin/python3|g" \
-      -e "s|__APP_DIR__|$APP_DIR|g" \
-      -e "s|__DATA_DIR__|$DATA_DIR|g" \
-      -e "s|__ENV_FILE__|$ENV_FILE|g" \
-      -e "s|__HOME__|$HOME|g" \
-      -e "s|__PORT__|$PORT|g" \
-      -e "s|__CLOUDFLARED__|${CLOUDFLARED:-cloudflared}|g" \
-      -e "s|__TUNNEL_ID__|${TUNNEL_ID:-}|g" \
-      -e "s|__API_HOST__|${API_HOST:-}|g" \
-      "$1"
+# Stop rather than follow or overwrite something that isn't ours.
+check_dir() {
+  [ ! -L "$1" ] || die "$1 is a symlink, not Daybreak's directory. Nothing changed."
+  # shellcheck disable=SC2012
+  [ ! -e "$1" ] || { [ -d "$1" ] && [ "$(ls -ld "$1" | awk '{print $3}')" = "$SVC" ]; } \
+    || die "$1 already exists and isn't owned by $SVC. Nothing changed."
+}
+check_plist() {
+  [ ! -L "$1" ] || die "$1 is a symlink, not Daybreak's file. Nothing changed."
+  [ ! -e "$1" ] || grep -q 'Installed by deploy/mac-install.sh' "$1" \
+    || die "$1 already exists and wasn't installed by this script. Nothing changed."
+}
+
+preflight() {
+  [ "$(id -u)" = 0 ] || die "Run this as root."
+  check_code
+  check_dir "$DATA_DIR"
+  check_dir "$LOG_DIR"
+  check_plist "$DAEMONS/$1.plist"
+}
+
+ensure_account() {
+  local uid used
+  if ! uid="$(id -u "$SVC" 2>/dev/null)"; then
+    used="$(dscl . -list /Users UniqueID | awk '{print $2}')"
+    uid=450
+    while grep -qx "$uid" <<<"$used"; do uid=$((uid + 1)); done
+    # Role accounts need a name starting with _ and, on current macOS, a UID in 450-499.
+    [ "$uid" -le 499 ] || die "No free UID between 450 and 499 for $SVC. Nothing installed."
+    sysadminctl -addUser "$SVC" -fullName "Daybreak" -UID "$uid" \
+      -shell /usr/bin/false -home /var/empty -roleAccount || true
+    uid="$(id -u "$SVC" 2>/dev/null)" || die "Couldn't create the $SVC account. Nothing installed."
+  fi
+  # An existing account may also come from an older macOS, where the role range was 200-400.
+  { [ "$uid" -ge 450 ] && [ "$uid" -le 499 ]; } || { [ "$uid" -ge 200 ] && [ "$uid" -le 400 ]; } \
+    || die "$SVC exists with UID $uid, which isn't a role account (450-499, or 200-400 on older macOS). Nothing installed."
+}
+
+make_dirs() {
+  local dir
+  for dir in "$DATA_DIR" "$LOG_DIR"; do
+    [ -d "$dir" ] || { mkdir "$dir"; chown "$SVC" "$dir"; }
+    chmod 700 "$dir"
+  done
+}
+
+# install_daemon <label> <template>
+install_daemon() {
+  local label="$1" plist="$DAEMONS/$1.plist" tmp waited=0
+  tmp="$(mktemp)"
+  sed -e "s|__CLOUDFLARED__|$CLOUDFLARED|g" "$2" > "$tmp"
+  plutil -lint "$tmp" >/dev/null
+  install -o root -g wheel -m 644 "$tmp" "$plist"
+  rm -f "$tmp"
+  launchctl bootout "system/$label" >/dev/null 2>&1 || true
+  # bootout can return while the job is still draining (cloudflared: up to 30s), and bootstrap fails until it's gone.
+  while launchctl print "system/$label" >/dev/null 2>&1; do
+    [ "$waited" -lt 45 ] || die "$label is still stopping after 45s. Wait a moment, then run again: bash deploy/mac-install.sh $MODE"
+    sleep 1
+    waited=$((waited + 1))
+  done
+  launchctl enable "system/$label"
+  launchctl bootstrap system "$plist"
+  launchctl kickstart -k "system/$label" >/dev/null 2>&1 || true
+}
+
+# The port must be free, or held by our own daemon.
+check_port() {
+  local holders ours pid
+  command -v lsof >/dev/null || die "lsof not found; can't check port $PORT."
+  holders="$(lsof -nP -t -iTCP:"$PORT" -sTCP:LISTEN || true)"
+  ours="$(launchctl print system/com.daybreak.server 2>/dev/null | awk '$1 == "pid" {print $3}' | sed -n 1p || true)"
+  for pid in $holders; do
+    [ "$pid" = "$ours" ] || die "Port $PORT is in use by another program (pid $pid). Nothing changed."
+  done
 }
 
 install_server() {
-  if [ ! -f "$ENV_FILE" ]; then
+  preflight com.daybreak.server
+  check_port
+  ensure_account
+  as_svc test -r "$APP_DIR/server/app.py" || die "$SVC can't read $APP_DIR/server/app.py."
+  as_svc /usr/bin/python3 -c 'import sys, sqlite3; sys.exit(sys.version_info < (3, 8))' \
+    || die "/usr/bin/python3 (3.8+) doesn't run as $SVC. Try: xcode-select --install"
+  make_dirs
+  as_svc mkdir -p -m 700 "$DATA_DIR/backups"
+
+  if [ -f "$ENV_FILE" ]; then
+    as_svc test -r "$ENV_FILE" || die "$SVC can't read $ENV_FILE."
+    echo "Keeping existing $ENV_FILE."
+    # The server uses the first ALLOWED_ORIGINS line, split on commas.
+    as_svc sed -n 's/^[[:space:]]*ALLOWED_ORIGINS[[:space:]]*=//p' "$ENV_FILE" | sed -n 1p \
+      | tr -d "\"' " | tr ',' '\n' | sed 's|/*$||' | grep -xF "$ORIGIN" >/dev/null \
+      || echo "Note: ALLOWED_ORIGINS in $ENV_FILE doesn't include $ORIGIN, so the site can't call the API. Add it and re-run."
+  else
     local token
-    token="$(/usr/bin/python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
-    ( umask 077; cat > "$ENV_FILE" <<EOF
-# Daybreak server settings. After editing, re-run deploy-mac.sh (or
-#   launchctl kickstart -k gui/\$(id -u)/com.daybreak.server ).
+    token="$(as_svc /usr/bin/python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+    as_svc sh -c 'umask 077; cat > "$1"' sh "$ENV_FILE" <<EOT
+# Daybreak server settings. After editing:
+#   launchctl kickstart -k system/com.daybreak.server
 # Bearer token for GET /api/admin/reports. Keep it secret.
 ADMIN_TOKEN=$token
-# Sites allowed to call the API from the browser. For GitHub Pages on your domain:
-#   ALLOWED_ORIGINS=https://example.com,https://www.example.com
-ALLOWED_ORIGINS=
-# Same database the LaunchAgent uses, so the CLI (reports, backup...) finds it.
+# Sites allowed to call the API from the browser (comma-separated).
+ALLOWED_ORIGINS=$ORIGIN
+# Same database the daemon uses, so the CLI (reports, backup...) finds it.
 DB_PATH=$DATA_DIR/daybreak.sqlite3
-EOF
-    )
+EOT
     echo "Created $ENV_FILE with a new ADMIN_TOKEN."
-  else
-    echo "Keeping existing $ENV_FILE."
-  fi
-  if ! grep -q '^ALLOWED_ORIGINS=..*' "$ENV_FILE"; then
-    echo "Note: ALLOWED_ORIGINS is empty in $ENV_FILE, so only pages served by this Mac can use the API."
   fi
 
-  local plist="$AGENTS/com.daybreak.server.plist"
-  render "$APP_DIR/deploy/com.daybreak.server.plist" > "$plist.tmp"
-  plutil -lint "$plist.tmp" >/dev/null
-  mv "$plist.tmp" "$plist"
-  load_agent com.daybreak.server "$plist"
+  install_daemon com.daybreak.server "$APP_DIR/deploy/com.daybreak.server.plist"
 
-  local i
-  for i in 1 2 3 4 5 6 7 8 9 10; do
+  local _
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; then
       echo "Server is up: $(curl -fsS "http://127.0.0.1:$PORT/api/health")"
       return 0
@@ -95,81 +159,60 @@ EOF
   exit 1
 }
 
-find_cloudflared() {
-  CLOUDFLARED="$(command -v cloudflared || true)"
-  if [ -z "$CLOUDFLARED" ]; then
-    if command -v brew >/dev/null; then
-      echo "Installing cloudflared with Homebrew..."
-      brew install cloudflared
-    else
-      # Official release binary from Cloudflare's GitHub releases.
-      local arch tmp
-      case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=amd64 ;; esac
-      echo "Downloading the official cloudflared binary (darwin-$arch) to ~/bin..."
-      tmp="$(mktemp -d)"
-      curl -fsSL -o "$tmp/cf.tgz" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-$arch.tgz"
-      tar -xzf "$tmp/cf.tgz" -C "$tmp"
-      mkdir -p "$HOME/bin"
-      mv "$tmp/cloudflared" "$HOME/bin/cloudflared"
-      chmod +x "$HOME/bin/cloudflared"
-      rm -rf "$tmp"
-    fi
-    CLOUDFLARED="$(command -v cloudflared)"
-  fi
-  echo "cloudflared: $CLOUDFLARED ($("$CLOUDFLARED" --version 2>&1 | head -n1))"
+# --token-file needs cloudflared 2025.4.0+. Never upgrade: other tunnels use the same binary.
+check_cloudflared_version() {
+  local line year month
+  line="$("$CLOUDFLARED" --version 2>/dev/null | sed -n 1p)"
+  read -r year month <<<"$(sed -n 's/^cloudflared version \([0-9]*\)\.\([0-9]*\)\..*/\1 \2/p' <<<"$line")" || true
+  # shellcheck disable=SC2015
+  [ -n "$year" ] && { [ "$year" -gt 2025 ] || { [ "$year" -eq 2025 ] && [ "$month" -ge 4 ]; }; } \
+    || die "$CLOUDFLARED is too old or unreadable ('$line'): 2025.4.0 or later is needed. Not upgrading it, because other tunnels may use it. Nothing changed."
 }
 
-tunnel_id() {
-  "$CLOUDFLARED" tunnel list --name "$TUNNEL_NAME" --output json 2>/dev/null \
-    | /usr/bin/python3 -c 'import json,sys; t=json.load(sys.stdin) or []; print(t[0]["id"] if t else "")'
-}
-
-write_tunnel_agent() {
-  mkdir -p "$CF_DIR"
-  render "$APP_DIR/deploy/cloudflared/config.yml" > "$CF_CONFIG"
-  local plist="$AGENTS/com.daybreak.cloudflared.plist"
-  render "$APP_DIR/deploy/cloudflared/com.daybreak.cloudflared.plist" > "$plist.tmp"
-  plutil -lint "$plist.tmp" >/dev/null
-  mv "$plist.tmp" "$plist"
-  load_agent com.daybreak.cloudflared "$plist"
+download_cloudflared() {
+  local dest="/usr/local/bin/cloudflared" arch tmp
+  [ ! -e "$dest" ] && [ ! -L "$dest" ] || die "$dest exists but can't be run. Nothing changed."
+  case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=amd64 ;; esac
+  echo "Downloading the official cloudflared binary (darwin-$arch) to $dest..."
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/cf.tgz" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-$arch.tgz"
+  tar -xzf "$tmp/cf.tgz" -C "$tmp"
+  mkdir -p /usr/local/bin
+  install -o root -g wheel -m 755 "$tmp/cloudflared" "$dest"
+  rm -rf "$tmp"
+  CLOUDFLARED="$dest"
 }
 
 install_tunnel() {
-  API_HOST="$1"
-  find_cloudflared
-  if [ ! -f "$CF_DIR/cert.pem" ]; then
+  preflight com.daybreak.cloudflared
+  CLOUDFLARED="$(command -v cloudflared || true)"
+  [ -z "$CLOUDFLARED" ] || check_cloudflared_version
+  ensure_account
+  [ -n "$CLOUDFLARED" ] || download_cloudflared
+  as_svc "$CLOUDFLARED" --version >/dev/null || die "$SVC can't run $CLOUDFLARED."
+  as_svc test -r "$APP_DIR/deploy/cloudflared/empty-config.yml" || die "$SVC can't read $APP_DIR."
+  make_dirs
+
+  if [ ! -s "$TOKEN_FILE" ]; then
+    local token=""
+    printf 'Paste the tunnel token (input is hidden): '
+    read -rs token || true
     echo
-    echo "Log in to Cloudflare: open the link below in any browser and pick the domain"
-    echo "whose subdomain $API_HOST should point here."
-    "$CLOUDFLARED" tunnel login
+    case "$token" in ''|*[[:space:]]*) die "Paste only the token itself (one word). Nothing loaded." ;; esac
+    # printf is a shell builtin and the token goes through a pipe, so it never shows in `ps`.
+    printf '%s\n' "$token" | as_svc sh -c 'umask 077; cat > "$1"' sh "$TOKEN_FILE"
   fi
-  TUNNEL_ID="$(tunnel_id)"
-  if [ -z "$TUNNEL_ID" ]; then
-    "$CLOUDFLARED" tunnel create "$TUNNEL_NAME"
-    TUNNEL_ID="$(tunnel_id)"
-  fi
-  [ -n "$TUNNEL_ID" ] || { echo "Couldn't find or create the '$TUNNEL_NAME' tunnel." >&2; exit 1; }
-  echo "Tunnel $TUNNEL_NAME: $TUNNEL_ID"
-  # Creates (or repoints) the proxied CNAME  api.<domain> -> <id>.cfargotunnel.com
-  "$CLOUDFLARED" tunnel route dns --overwrite-dns "$TUNNEL_NAME" "$API_HOST"
-  printf 'API_HOST=%s\nTUNNEL_ID=%s\nCLOUDFLARED=%s\n' "$API_HOST" "$TUNNEL_ID" "$CLOUDFLARED" > "$ENV_DIR/tunnel"
-  write_tunnel_agent
-  echo "Tunnel agent loaded. https://$API_HOST should answer within a minute:"
-  echo "  curl https://$API_HOST/api/health"
+  as_svc test -r "$TOKEN_FILE" || die "$SVC can't read $TOKEN_FILE. Delete it and re-run."
+  as_svc chmod 600 "$TOKEN_FILE"
+
+  install_daemon com.daybreak.cloudflared "$APP_DIR/deploy/cloudflared/com.daybreak.cloudflared.plist"
+  echo "Tunnel daemon loaded ($CLOUDFLARED). Check within a minute:"
+  echo "  curl https://sat-api.constantinodev.com/api/health"
 }
 
-reload_tunnel() {
-  [ -f "$ENV_DIR/tunnel" ] || return 0
-  # shellcheck disable=SC1090
-  . "$ENV_DIR/tunnel"
-  export API_HOST TUNNEL_ID CLOUDFLARED
-  write_tunnel_agent
-  echo "Reloaded the Cloudflare Tunnel agent for https://$API_HOST."
-}
-
-case "${1:-}" in
+cd /
+case "$MODE" in
   server) install_server ;;
-  tunnel) [ -n "${2:-}" ] || { echo "usage: mac-install.sh tunnel api.example.com" >&2; exit 1; }; install_tunnel "$2" ;;
-  tunnel-reload) reload_tunnel ;;
-  *) echo "usage: mac-install.sh server|tunnel <host>|tunnel-reload" >&2; exit 1 ;;
+  tunnel) install_tunnel ;;
+  *) die "usage: mac-install.sh server|tunnel" ;;
 esac

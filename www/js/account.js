@@ -14,7 +14,8 @@
   // Keys this module owns. Added to KEY so "Reset all data" clears them too
   // (that also logs out; the copy on the server is kept).
   const AK = {
-    auth: 'sat-app:auth',                 // {token, email, entitlements}; never synced
+    auth: 'sat-app:auth',                 // {token, email, createdAt, entitlements}; never synced. Without a token:
+                                          // logged out, and the progress here belongs to that account
     reportQueue: 'sat-app:report-queue',  // unsent reports; never synced
     syncMeta: 'sat-app:sync-meta',        // {lastSyncedAt, serverUpdatedAt, dirty}
     syncStamps: 'sat-app:sync-stamps',    // {key: last local write, ms}; tombstones for removed keys
@@ -22,6 +23,8 @@
   };
   if (typeof KEY === 'object') Object.assign(KEY, AK);
 
+  // Synced, but about the device rather than the student: kept when another account's progress replaces this one's.
+  const DEVICE_KEYS = ['sat-app:settings', 'sat-app:lastOpen'];
   const isSyncedKey = k => typeof k === 'string' && k.startsWith('sat-app:') &&
     k !== AK.auth && k !== AK.reportQueue && !k.startsWith('sat-app:sync-');
 
@@ -53,14 +56,19 @@
   let stamps = readJSON(AK.syncStamps, {});
   let meta = readJSON(AK.syncMeta, {});
   let applying = false;     // true while sync writes merged data (those writes aren't local edits)
-  let writesDuringSync = 0;
 
   function touch(k) {
     if (applying) return;
+    stamps = readJSON(AK.syncStamps, stamps);   // another tab may have written since
     stamps[k] = Date.now();
     writeJSON(AK.syncStamps, stamps);
-    writesDuringSync++;
-    if (!meta.dirty) { meta.dirty = true; writeJSON(AK.syncMeta, meta); }
+    // Opening the app isn't work that could be lost.
+    if (k !== 'sat-app:lastOpen' && !unsynced()) setMeta({ dirty: true });
+  }
+  const unsynced = () => !!readJSON(AK.syncMeta, meta).dirty;
+  function setMeta(patch) {
+    meta = { ...readJSON(AK.syncMeta, meta), ...patch };
+    writeJSON(AK.syncMeta, meta);
   }
   // Record when each synced key was last written on this device, so settings and
   // the plan can be merged last-write-wins per key.
@@ -80,6 +88,13 @@
       if (isSyncedKey(k) && !stamps[k]) { stamps[k] = 1; changed = true; }
     }
     if (changed) writeJSON(AK.syncStamps, stamps);
+  } catch {}
+
+  // Older versions kept the last account's base after a 401. If the current login has never
+  // synced, the base isn't its own, and a merge would read everything missing as deleted.
+  try {
+    const a = readJSON(AK.auth, null);
+    if (a && a.token && !a.createdAt && !(meta.lastSyncedAt > a.since)) rawRemove.call(localStorage, AK.syncBase);
   } catch {}
 
   const getAuth = () => readJSON(AK.auth, null);
@@ -182,17 +197,18 @@
       const k = localStorage.key(i);
       if (isSyncedKey(k)) keys[k] = localStorage.getItem(k);
     }
-    return { v: 1, keys, stamps: { ...stamps } };
+    return { v: 1, keys, stamps: readJSON(AK.syncStamps, stamps) };
   }
 
-  // Writes merged values without stamping them as local edits. Returns changed keys.
+  // Writes merged values without stamping them as local edits. Returns the changed keys and
+  // the ones that didn't fit in storage.
   function applyMerged(data, localKeys) {
-    const changed = [];
+    const changed = [], failed = [];
     applying = true;
     try {
       for (const [k, v] of Object.entries(data.keys)) {
         if (localKeys[k] !== v) {
-          try { rawSet.call(localStorage, k, v); changed.push(k); } catch (e) { console.warn('[sync] could not store', k, e); }
+          try { rawSet.call(localStorage, k, v); changed.push(k); } catch (e) { failed.push(k); console.warn('[sync] could not store', k, e); }
         }
       }
       for (const k of Object.keys(localKeys)) {
@@ -203,7 +219,37 @@
     } finally {
       applying = false;
     }
-    return changed;
+    return { changed, failed };
+  }
+
+  // Puts `keys` and `auth` in place of everything stored here except unsent reports. If that
+  // doesn't fit, puts it all back and returns false.
+  function replaceProgress(keys, auth) {
+    const old = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith('sat-app:') && k !== AK.reportQueue) old[k] = localStorage.getItem(k);
+    }
+    const clear = o => Object.keys(o).forEach(k => { if (k !== AK.auth) rawRemove.call(localStorage, k); });
+    const put = o => Object.entries(o).forEach(([k, v]) => rawSet.call(localStorage, k, v));
+    try {
+      clear(old);
+      put(keys);
+      rawRemove.call(localStorage, AK.auth);   // tells other tabs to start over (see 'storage' below)
+      put({ [AK.auth]: JSON.stringify(auth) });
+      return true;
+    } catch {
+      clear(keys);
+      put(old);
+      return false;
+    }
+  }
+
+  // Drops what this tab holds in memory (an open test, imported questions) and loads what's stored.
+  function startOver() {
+    currentSession = null;
+    fullSatState = null;
+    location.reload();
   }
 
   // ---------------------------------------------------------------- API
@@ -221,8 +267,8 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), opts.timeout || 12000) : null;
     const headers = {};
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const auth = getAuth();
-    if (opts.auth !== false && auth && auth.token) headers.Authorization = 'Bearer ' + auth.token;
+    const token = opts.auth === false ? null : opts.token || (getAuth() || {}).token;
+    if (token) headers.Authorization = 'Bearer ' + token;
     try {
       const res = await fetch(apiUrl(path), {
         method, headers, cache: 'no-store', signal: ctrl ? ctrl.signal : undefined,
@@ -234,7 +280,7 @@
       const noServer = !data;
       if (noServer) { apiState = 'down'; apiCheckedAt = Date.now(); }
       else { apiState = 'up'; apiCheckedAt = Date.now(); }
-      if (res.status === 401 && opts.auth !== false && auth && auth.token && !noServer) expireSession();
+      if (res.status === 401 && token && token === (getAuth() || {}).token && !noServer) expireSession();
       return { ok: res.ok && !noServer, status: res.status, data, noServer };
     } catch (e) {
       apiState = 'down';
@@ -253,9 +299,12 @@
   }
 
   let notice = '';   // one-off message shown on the account screen
+  // Drops the login but remembers whose progress this is.
+  function signOut({ email, createdAt }) { writeJSON(AK.auth, { email, createdAt }); }
   function expireSession() {
     const a = getAuth();
-    try { rawRemove.call(localStorage, AK.auth); } catch {}
+    signOut(a);
+    setMeta({ dirty: true });   // the account may be gone, so its copy can't be counted on
     notice = 'You were logged out' + (a && a.email ? ' of ' + a.email : '') + '. Log in again to keep syncing.';
     lastEmail = a && a.email || lastEmail;
     renderAccountIfVisible();
@@ -343,32 +392,46 @@
     return { payload: d, base: b, trimmed: true };
   }
 
+  // The account's copy: the api() result plus `remote`.
+  async function download(token) {
+    const got = await api('GET', '/api/progress', undefined, { token });
+    if (!got.ok) return got;
+    try { return { ...got, remote: await unpackRemote(got.data.data) }; } catch (e) {
+      return { ok: false, data: { error: e.message === 'old-browser'
+        ? 'This browser is too old to read your synced progress. Update it, or use another browser, then sync again.'
+        : 'Your synced progress couldn\'t be read. Your progress on this device is safe.' } };
+    }
+  }
+
   async function doSync() {
+    const token = getAuth().token;
+    // Someone logged out or in (maybe in another tab): what's stored here is no longer this sync's business.
+    const stale = () => (getAuth() || {}).token !== token;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const got = await api('GET', '/api/progress');
+      // Read before the download: a base another tab saves later can hold items this download lacks.
+      const base = readJSON(AK.syncBase, {});
+      const got = await download();
+      if (stale()) return { ok: false, error: 'signed-out' };
       if (!got.ok) return fail(got);
-      let remote;
-      try { remote = await unpackRemote(got.data.data); } catch (e) {
-        lastSyncError = e.message === 'old-browser'
-          ? 'This browser is too old to read your synced progress. Update it, or use another browser, then sync again.'
-          : 'Your synced progress couldn\'t be read. Your progress on this device is safe.';
-        return { ok: false, error: lastSyncError };
-      }
       // No awaits from here to applyMerged: the merge sees the latest local state.
-      writesDuringSync = 0;
       const local = collectLocal();
-      const merged = mergeProgress(local, remote, readJSON(AK.syncBase, null));
-      const changed = applyMerged(merged.data, local.keys);
+      const merged = mergeProgress(local, got.remote, base);
+      const { changed, failed } = applyMerged(merged.data, local.keys);
       if (changed.length) refreshAfterSync(changed);
       const packed = await packForUpload(merged.data, merged.base);
+      if (stale()) return { ok: false, error: 'signed-out' };
       const put = await api('PUT', '/api/progress', { data: packed.payload, baseUpdatedAt: got.data.updatedAt || 0 }, { timeout: 30000 });
       if (put.status === 409) continue;           // another device synced in between: merge again
+      if (stale()) return { ok: false, error: 'signed-out' };
       if (!put.ok) return fail(put);
+      // What didn't fit here keeps its old base, or the next sync would delete it from the account.
+      failed.forEach(k => { packed.base[k] = base[k]; });
       writeJSON(AK.syncBase, packed.base);
-      meta = { lastSyncedAt: Date.now(), serverUpdatedAt: put.data.updatedAt, dirty: writesDuringSync > 0 };
-      writeJSON(AK.syncMeta, meta);
-      lastSyncError = '';
-      return { ok: true, changed };
+      const now = readJSON(AK.syncStamps, {});   // written since the merge, in any tab?
+      const dirty = Object.keys(now).some(k => now[k] !== merged.data.stamps[k] && now[k] !== local.stamps[k]);
+      setMeta({ lastSyncedAt: Date.now(), serverUpdatedAt: put.data.updatedAt, dirty });
+      lastSyncError = failed.length ? 'This device\'s storage is full, so some of your progress isn\'t on it. It\'s safe in your account.' : '';
+      return { ok: !failed.length, changed };
     }
     lastSyncError = 'Another device kept syncing at the same moment. Tap Sync now again.';
     return { ok: false, error: lastSyncError };
@@ -476,7 +539,7 @@
           </label>
           <label class="field"><span>Your email (optional, if you want a reply)</span>
             <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" maxlength="254"
-              aria-describedby="db-report-email-err" placeholder="name@example.com…" value="${esc(auth && auth.email || '')}">
+              aria-describedby="db-report-email-err" placeholder="name@example.com…" value="${esc(auth && auth.token ? auth.email : '')}">
             <span class="db-field-error" id="db-report-email-err" hidden></span>
           </label>
           <p class="db-form-error" role="alert" hidden></p>
@@ -616,14 +679,13 @@
       </div>`;
 
     if (auth && auth.token) {
-      const ent = auth.entitlements || {};
       el.innerHTML = `
         <h2>Account</h2>
         ${noticeHtml}
         <div class="db-card db-sync-card">
           <p class="db-label">Signed in as</p>
           <p class="db-email" translate="no">${esc(auth.email)}</p>
-          ${paywallOn() ? '' : `<p class="muted small">${ent.pass ? 'Test-Date Pass' : 'Free plan'}${ent.earlyAccess ? ', early access: every feature is unlocked.' : ''}</p>`}
+          ${paywallOn() ? '' : `<p class="muted small">${esc(APP_NAME)} is free. Every feature is included.</p>`}
         </div>
         ${paywallOn() ? `<div class="db-card">${Paywall.statusHtml('account')}</div>` : ''}
         <div class="db-card db-sync-card">
@@ -661,8 +723,9 @@
         ${noticeHtml}
         <p class="muted">${signup
           ? 'Save your progress to an account so a new phone or a cleared browser doesn\'t lose it. ' +
-            (paywallOn() ? 'An account is free, and a Test-Date Pass you buy is saved to it.' : 'It\'s free during early access, and you won\'t be asked for a card.')
-          : 'Log in to bring back your saved progress. Anything you did here while logged out is kept and combined with it.'}</p>
+            (paywallOn() ? 'An account is free, and a Test-Date Pass you buy is saved to it.' : 'It\'s free, and you won\'t be asked for a card.')
+          : 'Log in to bring back your saved progress. Anything you did here while logged out is kept and combined with it.' +
+            (auth && auth.email ? ' If you use an account other than ' + esc(auth.email) + ', you\'re asked first.' : '')}</p>
         <div class="db-tabs" role="group" aria-label="Account options">
           <button type="button" class="db-tab ${signup ? 'active' : ''}" aria-pressed="${signup}" data-acct="mode-signup">Create account</button>
           <button type="button" class="db-tab ${signup ? '' : 'active'}" aria-pressed="${!signup}" data-acct="mode-login">Log in</button>
@@ -716,8 +779,35 @@
     if (delForm) delForm.onsubmit = e => { e.preventDefault(); deleteAccount(delForm); };
   }
 
+  // The progress on this device belongs to `owner`, and someone is signing in with another email.
+  // 'main': leave it out. true: add it to their account. false: cancel.
+  function askWhoseProgress(owner, email, signup) {
+    const without = signup ? 'create the account' : 'log in';
+    return askConfirm({
+      title: 'This device has another account\'s progress',
+      body: unsynced()
+        ? `It belongs to ${owner.email}, and some of it may not be saved anywhere else. If you ${without} without it, that part is lost. ` +
+          `To keep it, add it to ${email} for good${owner.createdAt ? `, or cancel and log in as ${owner.email} to save it there` : ''}.`
+        : `It belongs to ${owner.email} and was saved to that account. If you ${without} without it, it's removed from this device. If you add it, it's part of ${email} for good.`,
+      main: signup ? 'Create account without it' : 'Log in without it',
+      ok: 'Add it to my account', cancel: 'Cancel',
+    });
+  }
+
+  // Before the owner's first sync: things removed here while logged out aren't deletions from the
+  // account (someone else may have cleared this device), so the base forgets them and they come back.
+  function forgetLocalDeletions() {
+    const base = readJSON(AK.syncBase, {});
+    for (const k of Object.keys(UNION)) {
+      if (!base[k]) continue;
+      const here = new Set(mergeUnion(UNION[k], rawGet(k), '[]').map(UNION[k].group));
+      base[k] = base[k].filter(g => here.has(g));
+    }
+    writeJSON(AK.syncBase, base);
+  }
+
   async function submitAuth(form) {
-    const err = form.querySelector('.db-form-error');
+    let err = form.querySelector('.db-form-error');
     const email = form.email.value.trim();
     const password = form.password.value;
     const signup = accountMode === 'signup';
@@ -728,11 +818,26 @@
     if (!EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com.');
     if (signup && password.length < 8) return fieldError(form, 'password', 'Use at least 8 characters.');
     if (!password) return fieldError(form, 'password', 'Enter your password.');
+    const owner = getAuth() || {};
+    const other = !!owner.email && owner.email !== email.toLowerCase();
+    const wasUnsynced = unsynced();
+    const answer = other && await askWhoseProgress(owner, email, signup);
+    if (other && !answer) return;
+    form = document.querySelector('.db-auth-form') || form;   // re-rendered while the dialog was up
+    err = form.querySelector('.db-form-error');
+    const replace = answer === 'main';
     busy = true;
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = signup ? 'Creating account…' : 'Logging in…';
-    const r = await api('POST', signup ? '/api/signup' : '/api/login', { email, password }, { auth: false });
+    let r = await api('POST', signup ? '/api/signup' : '/api/login', { email, password }, { auth: false });
+    const { token, user } = r.data || {};
+    let remote = null;
+    if (r.ok && replace && !signup) {   // nothing here is replaced until the account's copy has arrived
+      const got = await download(token);
+      if (got.ok) remote = got.remote;
+      else r = got;
+    }
     busy = false;
     if (!r.ok) {
       if (r.offline || r.noServer) { renderAccount(); return; }
@@ -753,11 +858,42 @@
       err.hidden = false;
       return;
     }
-    writeJSON(AK.auth, { token: r.data.token, email: r.data.user.email, entitlements: r.data.user.entitlements, since: Date.now() });
+    const now = getAuth() || {};
+    if (now.token !== owner.token || now.email !== owner.email || (replace && unsynced() && !wasUnsynced)) {
+      notice = 'The progress on this device just changed in another tab, so nothing was done here. Try again.';
+      renderAccount();
+      return;
+    }
+    const auth = { token, email: user.email, createdAt: user.createdAt, entitlements: user.entitlements, since: Date.now() };
+    let stored;
+    if (replace) {
+      const local = collectLocal();
+      const own = o => Object.fromEntries(Object.entries(o).filter(([k]) => DEVICE_KEYS.includes(k)));
+      const { data } = mergeProgress({ keys: own(local.keys), stamps: own(local.stamps) }, remote);
+      stored = replaceProgress({ ...data.keys, [AK.syncStamps]: JSON.stringify(data.stamps) }, auth);
+      if (stored) { history.replaceState(null, '', '#account'); startOver(); return; }   // syncs on open
+    } else {
+      stored = writeJSON(AK.auth, auth);
+    }
+    if (!stored) {
+      btn.disabled = false;
+      btn.textContent = signup ? 'Create account' : 'Log in';
+      err.textContent = 'This device\'s storage is full, so you can\'t be logged in here. Nothing on it has changed. Free up some space, then log in.';
+      err.hidden = false;
+      return;
+    }
+    if (owner.email === auth.email && owner.createdAt === auth.createdAt) forgetLocalDeletions();
+    else rawRemove.call(localStorage, AK.syncBase);   // written for another account, or one deleted since
+    if (other) {   // where both accounts have one (a plan, a test in progress), the account's own wins
+      stamps = readJSON(AK.syncStamps, stamps);
+      Object.keys(stamps).forEach(k => { if (!DEVICE_KEYS.includes(k)) stamps[k] = 1; });
+      writeJSON(AK.syncStamps, stamps);
+    }
     authChanged();
     notice = signup ? 'Account created. Saving this device\'s progress to it…' : 'Logged in. Bringing in your saved progress…';
     renderAccount();
     updateBadges();
+    if (syncing) await syncing;   // one left over from the previous login
     const res = await syncNow('login');
     if (res.ok) notice = signup ? 'Account created, and this device\'s progress is saved to it.' : 'Logged in. Your progress is up to date.';
     renderAccountIfVisible();
@@ -765,13 +901,12 @@
 
   async function logout() {
     if (!await askConfirm({ title: 'Log out?', body: 'Your progress stays on this device.', ok: 'Log out', cancel: 'Cancel' })) return;
-    if (meta.dirty) await syncNow('logout');
+    if (unsynced()) await syncNow('logout');
     await api('POST', '/api/logout', {});
-    const a = getAuth();
-    lastEmail = a && a.email || lastEmail;
-    try { rawRemove.call(localStorage, AK.auth); rawRemove.call(localStorage, AK.syncBase); } catch {}
-    meta = { ...meta, lastSyncedAt: 0 };
-    writeJSON(AK.syncMeta, meta);
+    const a = getAuth() || {};
+    lastEmail = a.email || lastEmail;
+    signOut(a);
+    setMeta({ lastSyncedAt: 0 });
     notice = 'Logged out. Your progress is still on this device.';
     accountMode = 'login';
     renderAccount();
@@ -793,7 +928,8 @@
       const msg = r.status === 403 ? 'That password is incorrect.' : (r.data && r.data.error) || 'The server can\'t be reached. Try again when you\'re online.';
       return fieldError(form, 'password', msg);
     }
-    try { rawRemove.call(localStorage, AK.auth); rawRemove.call(localStorage, AK.syncBase); } catch {}
+    signOut({ email: getAuth().email });   // no createdAt: there is no account to go back to
+    setMeta({ dirty: true });
     notice = 'Your account is deleted. Progress on this device is still here.';
     accountMode = 'signup';
     renderAccount();
@@ -832,7 +968,7 @@
     const on = paywallOn();
     const p = priceText();
     const cost = !on
-      ? 'Nothing. Payments aren\'t switched on, so every feature is free during early access. The app will tell you before that changes, and it never asks for card details.'
+      ? 'Nothing. ' + APP_NAME + ' is free, and it never asks for card details.'
       : 'The free plan costs nothing. The Test-Date Pass is ' + (p.now ? p.now + (p.line && p.line !== 'Per test date' ? ' (' + p.line.toLowerCase() + ')' : ' per test date') : 'priced soon') +
         ': one payment that ends after your test day, with nothing to cancel. ' +
         (CFG.checkoutUrl ? 'You pay on the payment provider\'s page; ' + APP_NAME + ' never sees your card.' : 'Payments aren\'t open yet.');
@@ -840,13 +976,12 @@
       ['Are these real SAT questions?', 'No. Every question is original and written to match the format, skills and difficulty of the Digital SAT. ' + APP_NAME + ' isn\'t made by College Board and isn\'t connected to it.'],
       ['How accurate is the estimated score?', 'It\'s a rough range. It\'s based on how many questions you got right in each module and which second module you reached. Your real score can fall outside it, especially after only one practice test.'],
       ['What does it cost?', cost],
-      ['Can I try everything first?', on
-        ? `Yes: for your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later. After that the free plan keeps working (${LIM.questionsPerDay} questions a day, your plan and your ${LIM.skills} weakest skills), and the pass removes the limits.`
-        : `Yes. Right now everything is unlocked. When payments start, your first ${TRIAL_HOURS} of practice can still go past the free limits, and you pay later only if you want to keep going.`],
-      ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. It doesn\'t renew. If you sit the test again later, you\'d buy a pass for the new date.'],
+      on && ['Can I try everything first?',
+        `Yes: for your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later. After that the free plan keeps working (${LIM.questionsPerDay} questions a day, your plan and your ${LIM.skills} weakest skills), and the pass removes the limits.`],
+      on && ['What does "valid until your test day" mean?', 'You enter the date of the SAT you\'re registered for, and the pass covers everything through the end of that day. It doesn\'t renew. If you sit the test again later, you\'d buy a pass for the new date.'],
       on && ['I got a new phone. Is my pass gone?', 'No. The pass is saved to your account. Log in on the new device and it comes back, along with your progress.'],
-      ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it. To buy a pass you need an account, so it can follow you.'],
-      ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress, your plan (free or pass) and any error reports you send. You can delete your account and that data from the Account page.'],
+      ['Do I need an account?', 'No. Without one, your progress is stored only on this device. With one, a copy is kept on the ' + APP_NAME + ' server, so switching phones or clearing your browser doesn\'t lose it.' + (on ? ' To buy a pass you need an account, so it can follow you.' : '')],
+      ['What do you store about me?', 'Your email address, a salted hash of your password, your practice progress' + (on ? ', your plan (free or pass)' : '') + ' and any error reports you send. You can delete your account and that data from the Account page.'],
       ['I found a mistake in a question.', 'Tap Report above the question. The report includes the question\'s ID, so you only need to say what\'s wrong. Add your email if you want a reply.'],
     ].filter(Boolean);
   }
@@ -875,21 +1010,21 @@
           <p class="db-lede">Original Digital SAT questions, and when you miss one you see why your answer was wrong. ${esc(APP_NAME)} also runs full adaptive practice tests and builds a daily plan up to your test date, on your phone and offline.</p>
           <div class="db-cta-row">
             <button class="btn primary" data-about="account">${signedIn() ? 'Open your account' : 'Create free account'}</button>
-            <span class="muted">${on ? 'Free to start. No card needed.' : 'Free during early access. You won\'t be asked for a card.'}</span>
+            <span class="muted">${on ? 'Free to start. No card needed.' : 'Free, and you won\'t be asked for a card.'}</span>
           </div>
         </header>
 
         <section class="db-section" aria-labelledby="db-included">
-          <h3 id="db-included">What's included</h3>
+          <h3 id="db-included">${on ? 'What\'s included' : esc(APP_NAME) + ' is free'}</h3>
+          ${on ? '' : '<p class="muted">All of this is in the app today.</p>'}
           <ul class="db-features">
             ${INCLUDED.map(([ic, t, d]) => `<li class="db-feature"><span class="db-feature-icon">${icon(ic)}</span><div><strong>${t}</strong><p>${d}</p></div></li>`).join('')}
           </ul>
         </section>
 
-        <section class="db-section" aria-labelledby="db-plans">
+        ${!on ? '' : `<section class="db-section" aria-labelledby="db-plans">
           <h3 id="db-plans">Free and Test-Date Pass</h3>
-          <p class="muted">${on ? 'Start free. Add the pass for the run-up to your test day: one payment, and it ends after your test, so there\'s nothing to cancel.'
-            : 'Right now everything is free. When payments start, this is the planned split.'}</p>
+          <p class="muted">Start free. Add the pass for the run-up to your test day: one payment, and it ends after your test, so there's nothing to cancel.</p>
           <div class="db-plan-cards">
             <div class="db-plan-card"><h4>Free</h4><p class="db-plan-price">$0</p><p>${LIM.questionsPerDay} questions a day with explanations, your countdown plan, ${LIM.fullTests === 1 ? 'one full practice test' : LIM.fullTests + ' full practice tests'} and drills for your ${LIM.skills} weakest skills.</p></div>
             <div class="db-plan-card is-pass"><h4>Test-Date Pass</h4><p class="db-plan-price">${price}</p>${p.now && p.line ? `<p class="db-plan-note">${esc(p.line)}</p>` : ''}<p>Everything, unlimited, until the end of your test day. One payment, no renewal.</p></div>
@@ -902,9 +1037,9 @@
               <tbody>${PLAN_ROWS.map(([f, a, b]) => `<tr><th scope="row">${esc(f)}</th>${cell(a)}${cell(b).replace('<td', '<td class="db-plan-pass"').replace('class="db-plan-pass" class="db-no"', 'class="db-plan-pass db-no"')}</tr>`).join('')}</tbody>
             </table>
           </div>
-          ${on && window.Paywall && !Paywall.hasPass() ? '<div class="db-cta-row db-plan-buy"><button class="btn primary" data-pw-open="info">Get the Test-Date Pass</button></div>' : ''}
-          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew.${on ? ` For your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later.` : ''}</p>
-        </section>
+          ${window.Paywall && !Paywall.hasPass() ? '<div class="db-cta-row db-plan-buy"><button class="btn primary" data-pw-open="info">Get the Test-Date Pass</button></div>' : ''}
+          <p class="muted small">The Test-Date Pass is one payment for one test date. It stays active through the end of your test day and doesn't renew. For your first ${TRIAL_HOURS} of practice you can go past the free limits and pay later.</p>
+        </section>`}
 
         <section class="db-section" aria-labelledby="db-faq">
           <h3 id="db-faq">Questions</h3>
@@ -1001,6 +1136,9 @@
     flushReportQueue();
     if (meta.dirty) scheduleSync(500);
   });
+  // Only a reset, or a login that replaced the progress here, removes the auth key. This tab still
+  // has the old progress in memory and would save it into the new account.
+  window.addEventListener('storage', e => { if (e.key === AK.auth && e.newValue === null) startOver(); });
   window.addEventListener('offline', () => { apiState = 'down'; renderAccountIfVisible(); });
   // Catch changes made while the app sat open (e.g. many questions in endless mode).
   setInterval(() => {
