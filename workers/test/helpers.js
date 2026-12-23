@@ -23,7 +23,7 @@ export async function request(method, path, { body, token, headers = {}, raw, ip
 }
 
 export async function signup(email = freshEmail(), password = 'correct horse', ip) {
-  const r = await request('POST', '/api/signup', { body: { email, password }, ip });
+  const r = await request('POST', '/api/signup', { body: { email, password, birth: '2008-05' }, ip });
   if (r.status !== 201) throw new Error(`signup failed: ${r.status} ${JSON.stringify(r.body)}`);
   return r.body.token;
 }

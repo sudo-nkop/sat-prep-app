@@ -102,12 +102,16 @@ async function conversation(base, tag) {
   const o = { Origin: ORIGIN };
   await step('health', 'GET', '/api/health', { headers: o });
   await step('health trailing slash', 'GET', '/api/health/');
-  const s = await step('signup', 'POST', '/api/signup', { body: { email, password: 'correct horse' }, headers: o });
+  const s = await step('signup', 'POST', '/api/signup', { body: { birth: '2008-05', email, password: 'correct horse' }, headers: o });
   const token = s.body.token;
-  await step('signup duplicate', 'POST', '/api/signup', { body: { email: email.toUpperCase(), password: 'another one' } });
-  await step('signup bad email', 'POST', '/api/signup', { body: { email: 'nope', password: 'long enough' } });
-  await step('signup weak', 'POST', '/api/signup', { body: { email: 'x@y.co', password: 'short' } });
-  await step('signup long', 'POST', '/api/signup', { body: { email: 'x@y.co', password: 'p'.repeat(257) } });
+  await step('signup duplicate', 'POST', '/api/signup', { body: { birth: '2008-05', email: email.toUpperCase(), password: 'another one' } });
+  await step('signup bad email', 'POST', '/api/signup', { body: { birth: '2008-05', email: 'nope', password: 'long enough' } });
+  await step('signup weak', 'POST', '/api/signup', { body: { birth: '2008-05', email: 'x@y.co', password: 'short' } });
+  await step('signup long', 'POST', '/api/signup', { body: { birth: '2008-05', email: 'x@y.co', password: 'p'.repeat(257) } });
+  await step('signup no birth date', 'POST', '/api/signup', { body: { email: 'x@y.co', password: 'long enough' } });
+  await step('signup too young', 'POST', '/api/signup', { body: { birth: `${new Date().getUTCFullYear() - 5}-01`, email: 'x@y.co', password: 'long enough' } });
+  await step('forgot password, email off', 'POST', '/api/password/forgot', { body: { email } });
+  await step('reset with a bad link', 'POST', '/api/password/reset', { body: { token: 'nope', password: 'long enough' } });
   await step('signup not json', 'POST', '/api/signup', { raw: 'nope', headers: { 'Content-Type': 'application/json' } });
   await step('signup array', 'POST', '/api/signup', { raw: '[]', headers: { 'Content-Type': 'application/json' } });
   const l = await step('login', 'POST', '/api/login', { body: { email: ` ${email.toUpperCase()} `, password: 'correct horse' } });
@@ -188,7 +192,7 @@ try {
   else fail(`static: ${page.status} ${JSON.stringify([...page.headers])}`);
 
   // 2. Mac -> Workers.
-  const mover = { email: 'mover@example.com', password: 'mac password ✓' };
+  const mover = { birth: '2008-05', email: 'mover@example.com', password: 'mac password ✓' };
   const ms = await call(PYB, 'POST', '/api/signup', { body: mover });
   const moverBlob = { v: 1, keys: { 'sat-app:question-log': JSON.stringify(Array.from({ length: 30 }, (_, i) => ({ id: `q${i}`, note: "it's ünïcode" }))) }, stamps: {} };
   await call(PYB, 'PUT', '/api/progress', { body: { data: moverBlob }, token: ms.body.token });
@@ -227,7 +231,7 @@ try {
   else fail('big progress import');
 
   // 3. Workers -> Mac.
-  await call(WKB, 'POST', '/api/signup', { body: { email: 'workeronly@example.com', password: 'made on workers' } });
+  await call(WKB, 'POST', '/api/signup', { body: { birth: '2008-05', email: 'workeronly@example.com', password: 'made on workers' } });
   const backFile = join(tmp, 'back.json');
   run('node', ['scripts/export-to-mac.mjs', '--local', '--persist-to', persist, backFile], { env: wranglerEnv });
   const freshDb = join(tmp, 'fresh.sqlite3');

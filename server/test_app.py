@@ -73,7 +73,7 @@ class ServerCase(unittest.TestCase):
         return resp.status, parsed, resp
 
     def signup(self, email='student@example.com', password='correct horse'):
-        status, body, _ = self.request('POST', '/api/signup', {'email': email, 'password': password})
+        status, body, _ = self.request('POST', '/api/signup', {'birth': '2008-05', 'email': email, 'password': password})
         self.assertEqual(status, 201, body)
         return body['token']
 
@@ -104,11 +104,11 @@ class TestAccounts(ServerCase):
 
     def test_duplicate_and_validation(self):
         self.signup()
-        status, body, _ = self.request('POST', '/api/signup', {'email': 'student@example.com', 'password': 'another one'})
+        status, body, _ = self.request('POST', '/api/signup', {'birth': '2008-05', 'email': 'student@example.com', 'password': 'another one'})
         self.assertEqual(status, 409)
         self.assertEqual(body['code'], 'email_taken')
-        self.assertEqual(self.request('POST', '/api/signup', {'email': 'nope', 'password': 'long enough'})[0], 400)
-        self.assertEqual(self.request('POST', '/api/signup', {'email': 'a@b.co', 'password': 'short'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/signup', {'birth': '2008-05', 'email': 'nope', 'password': 'long enough'})[0], 400)
+        self.assertEqual(self.request('POST', '/api/signup', {'birth': '2008-05', 'email': 'a@b.co', 'password': 'short'})[0], 400)
 
     def test_bad_login(self):
         self.signup()
@@ -540,6 +540,167 @@ class TestExportImport(ServerCase):
         self.assertTrue(app.verify_password('correct horse', stored))
         self.assertEqual(json.loads(data)['keys']['sat-app:seen'], '["q1"]')
 
+class TestAgeCheck(ServerCase):
+    cfg_overrides = {'rate_signup': '100/60'}
+
+    def signup_born(self, birth, email='kid@example.com'):
+        status, body, _ = self.request('POST', '/api/signup', {'email': email, 'password': 'correct horse', 'birth': birth})
+        return status, body.get('code')
+
+    def test_age_is_required_and_checked(self):
+        now = time.gmtime()
+        def ago(months):
+            m = now.tm_year * 12 + now.tm_mon - 1 - months
+            return '%04d-%02d' % (m // 12, m % 12 + 1)
+        for bad in (None, '', '2008', '2008-13', '2008-5', '2008-05-01', 200805, ago(-1), '1800-01'):
+            self.assertEqual(self.signup_born(bad), (400, 'bad_birth'), bad)
+        for young in (ago(0), ago(12 * 12), ago(13 * 12)):       # the birthday month itself: the day isn't known
+            self.assertEqual(self.signup_born(young), (403, 'too_young'), young)
+        self.assertEqual(self.signup_born(ago(13 * 12 + 1)), (201, None))
+
+    def test_birth_date_is_not_stored(self):
+        self.signup_born('2008-05')
+        db = sqlite3.connect(self.server.cfg.db_path)
+        self.assertNotIn('2008-05', '\n'.join(db.iterdump()))
+        db.close()
+
+
+class TestPasswordResetOff(ServerCase):
+    def test_says_so(self):
+        self.signup()
+        status, body, _ = self.request('POST', '/api/password/forgot', {'email': 'student@example.com'})
+        self.assertEqual((status, body['code']), (503, 'mail_off'))
+
+
+class TestPasswordReset(ServerCase):
+    def setUp(self):
+        self.mails = mails = []
+        self.mail_status = 200
+        case = self
+
+        class FakeResend(app.http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                mails.append((dict(self.headers), body))
+                self.send_response(case.mail_status)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        self.resend = app.http.server.HTTPServer(('127.0.0.1', 0), FakeResend)
+        threading.Thread(target=self.resend.serve_forever, daemon=True).start()
+        self.cfg_overrides = {'mail_key': 're_test', 'mail_from': 'Daybreak <no-reply@example.com>', 'app_url': 'https://app.example.com/',
+                              'mail_api_url': 'http://127.0.0.1:%d/emails' % self.resend.server_address[1],
+                              'rate_login': '20/300', 'rate_forgot': '5/3600'}
+        super().setUp()
+
+    def tearDown(self):
+        super().tearDown()
+        self.resend.shutdown()
+        self.resend.server_close()
+
+    def forgot(self, email='student@example.com', **kw):
+        status, body, _ = self.request('POST', '/api/password/forgot', {'email': email}, **kw)
+        self.server.mailer.jobs.join()
+        return status, body
+
+    def link_token(self):
+        text = self.mails[-1][1]['text']
+        return text.split('https://app.example.com/index.html#reset=')[1].split()[0]
+
+    def reset(self, token, password='a new password'):
+        status, body, _ = self.request('POST', '/api/password/reset', {'token': token, 'password': password})
+        return status, body
+
+    def db(self, sql, *args):
+        db = sqlite3.connect(self.server.cfg.db_path)
+        try:
+            rows = db.execute(sql, args).fetchall()
+            db.commit()
+            return rows
+        finally:
+            db.close()
+
+    def login(self, password):
+        return self.request('POST', '/api/login', {'email': 'student@example.com', 'password': password})[0]
+
+    def test_whole_flow(self):
+        old_login = self.signup()
+        self.assertEqual(self.forgot(' Student@Example.com', headers={'Host': 'evil.example'}), (200, {'ok': True}))
+        headers, mail = self.mails[0]
+        self.assertEqual((mail['to'], mail['from']), (['student@example.com'], 'Daybreak <no-reply@example.com>'))
+        self.assertEqual(headers['Authorization'], 'Bearer re_test')
+        self.assertTrue(headers['User-Agent'].startswith('Daybreak/'))
+        self.assertNotIn('evil', json.dumps(mail))
+        first = self.link_token()
+        self.assertIn(first, mail['html'])
+        self.assertEqual(self.db('SELECT token_hash FROM password_resets'), [(app.token_digest(first),)])   # never the token
+        self.forgot()
+        second = self.link_token()
+        status, body = self.reset(first, 'short')
+        self.assertEqual((status, body['code']), (400, 'weak_password'))        # and the link still works
+        self.assertEqual(self.reset(first), (200, {'ok': True, 'email': 'student@example.com'}))
+        self.assertEqual((self.login('correct horse'), self.login('a new password')), (401, 200))
+        self.assertEqual(self.request('GET', '/api/account', token=old_login)[0], 401)
+        for used in (first, second):        # one use ends every link
+            status, body = self.reset(used)
+            self.assertEqual((status, body['code']), (400, 'bad_token'))
+
+    def test_unknown_address_gets_the_same_answer_and_no_email(self):
+        self.signup()
+        self.assertEqual(self.forgot('ghost@example.com'), self.forgot())
+        self.assertEqual(len(self.mails), 1)
+        self.assertEqual(self.forgot('nope')[0], 400)
+
+    def test_expired_and_invented_links(self):
+        self.signup()
+        self.forgot()
+        self.db('UPDATE password_resets SET expires_at = ?', int(time.time()) - 1)
+        for token in (self.link_token(), 'invented', '', None):
+            status, body = self.reset(token)
+            self.assertEqual((status, body['code']), (400, 'bad_token'))
+        self.assertEqual(self.login('correct horse'), 200)
+
+    def test_link_dies_with_the_account_and_with_an_admin_reset(self):
+        login = self.signup()
+        self.forgot()
+        self.request('DELETE', '/api/account', {'password': 'correct horse'}, token=login)
+        self.signup()       # the same address again
+        self.assertEqual(self.reset(self.link_token())[0], 400)
+        self.forgot()
+        with mock.patch.object(sys, 'stdin', io.StringIO('set by the admin\n')), redirect_stdout(io.StringIO()):
+            app.main(['--db', self.server.cfg.db_path, 'reset-password', 'student@example.com', '--password-stdin'])
+        self.assertEqual(self.reset(self.link_token())[0], 400)
+        self.assertEqual(self.login('set by the admin'), 200)
+
+    def test_two_requests_with_one_link(self):
+        self.signup()
+        self.forgot()
+        token, results = self.link_token(), []
+        threads = [threading.Thread(target=lambda i=i: results.append(self.reset(token, 'password number %d' % i)[0])) for i in range(4)]
+        [t.start() for t in threads]
+        [t.join() for t in threads]
+        self.assertEqual(sorted(results), [200, 400, 400, 400])
+
+    def test_limited_per_address(self):
+        for _ in range(5):
+            self.assertEqual(self.forgot('ghost@example.com')[0], 200)
+        self.assertEqual(self.forgot('ghost@example.com')[0], 429)
+
+    def test_a_failed_email_is_logged_without_the_address(self):
+        self.signup()
+        self.mail_status = 500
+        log = io.StringIO()
+        with mock.patch.object(app, 'log', log.write):
+            self.assertEqual(self.forgot()[0], 200)
+            self.mail_status = 200
+            self.forgot()
+        self.assertIn('Password reset email failed: HTTP 500', log.getvalue())
+        self.assertNotIn('student@', log.getvalue())
+        self.assertEqual(self.reset(self.link_token())[0], 200)     # the mailer carried on
+
 
 class TestAdminOff(ServerCase):
     cfg_overrides = {'admin_token': ''}
@@ -561,7 +722,7 @@ class TestRateLimits(ServerCase):
     def test_signup_limit(self):
         self.signup('one@example.com')
         self.signup('two@example.com')
-        self.assertEqual(self.request('POST', '/api/signup', {'email': 'three@example.com', 'password': 'long enough'})[0], 429)
+        self.assertEqual(self.request('POST', '/api/signup', {'birth': '2008-05', 'email': 'three@example.com', 'password': 'long enough'})[0], 429)
 
     def test_report_limit(self):
         for i in range(2):
@@ -613,7 +774,7 @@ class TestRateLimitsByNetwork(ServerCase):
     def statuses(self, addresses, path='/api/report', token=None, header='CF-Connecting-IP'):
         out = []
         for i, address in enumerate(addresses):
-            body = {'email': 's%d-%s@example.com' % (i, path[5:]), 'password': 'long enough',
+            body = {'email': 's%d-%s@example.com' % (i, path[5:]), 'password': 'long enough', 'birth': '2008-05',
                     'reason': 'typo', 'questionId': str(i)}
             method = 'GET' if path.startswith('/api/admin') else 'POST'
             out.append(self.request(method, path, None if method == 'GET' else body, token=token,

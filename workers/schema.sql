@@ -1,4 +1,4 @@
--- Daybreak D1 schema. The first four tables match SCHEMA in server/app.py column for column,
+-- Daybreak D1 schema. The first five tables match SCHEMA in server/app.py column for column,
 -- so the same rows (and the same password hashes) work on both backends.
 -- Apply with:  npx wrangler d1 execute daybreak --remote --file schema.sql
 -- Safe to re-run: every statement is IF NOT EXISTS. Keep semicolons out of comments
@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS sessions (
   last_used_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,                 -- sha256 hex of the token in the emailed link
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS password_resets_user ON password_resets(user_id);
 
 CREATE TABLE IF NOT EXISTS progress (
   user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,

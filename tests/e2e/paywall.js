@@ -26,7 +26,7 @@ function cli(...args) {
   return execFileSync('python3', [path.join(ROOT, 'server/app.py'), '--db', QA_DB, ...args], { encoding: 'utf8' });
 }
 async function apiSignup(email) {
-  const r = await fetch(L.BASE + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: 'correct horse' }) });
+  const r = await fetch(L.BASE + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: 'correct horse', birth: '2008-05' }) });
   if (r.status !== 201) throw new Error('signup ' + r.status);
 }
 const freshEmail = () => `pw-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;

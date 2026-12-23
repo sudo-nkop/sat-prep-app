@@ -197,6 +197,7 @@ address. Once you're sure you won't go back, delete both: D1 still holds student
 | Server logs | `tail -F /Library/Logs/Daybreak/server.err.log` (at 5 MB it becomes `server.err.log.1` and a new one starts) |
 | Tunnel logs | `tail -F /Library/Logs/Daybreak/cloudflared.log` (JSON lines; at 1 MB a new file starts, and 5 older ones are kept) |
 | Read `ADMIN_TOKEN` | `grep ADMIN_TOKEN= "/Library/Application Support/Daybreak/env"` |
+| Turn on password-reset emails | Put the Resend key in `RESEND_API_KEY=` in the same `env` file (add `MAIL_FROM=Daybreak <no-reply@mail.constantinodev.com>` and `APP_URL=https://sat.constantinodev.com` if they're missing), then restart the server. Setting up Resend: `workers/README.md` |
 | Restart server | `launchctl kickstart -k system/com.daybreak.server` |
 | Newest backups | `ls -lt "/Library/Application Support/Daybreak/backups" \| head` |
 | Restart tunnel | `launchctl kickstart -k system/com.daybreak.cloudflared` |

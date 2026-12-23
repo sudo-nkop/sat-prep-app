@@ -47,12 +47,12 @@ describe('accounts', () => {
   it('duplicate email and validation', async () => {
     const email = freshEmail();
     await signup(email);
-    let r = await request('POST', '/api/signup', { body: { email, password: 'another one' } });
+    let r = await request('POST', '/api/signup', { body: { birth: '2008-05', email, password: 'another one' } });
     expect(r.status).toBe(409);
     expect(r.body).toEqual({ error: expect.any(String), code: 'email_taken' });
-    r = await request('POST', '/api/signup', { body: { email: 'nope', password: 'long enough' } });
+    r = await request('POST', '/api/signup', { body: { birth: '2008-05', email: 'nope', password: 'long enough' } });
     expect([r.status, r.body.code]).toEqual([400, 'bad_email']);
-    r = await request('POST', '/api/signup', { body: { email: 'a@b.co', password: 'short' } });
+    r = await request('POST', '/api/signup', { body: { birth: '2008-05', email: 'a@b.co', password: 'short' } });
     expect([r.status, r.body.code]).toEqual([400, 'weak_password']);
   });
 
@@ -161,7 +161,7 @@ describe('PBKDF2_ITERATIONS fallback', () => {
     expect(password_hash.split('$')[1]).toBe('50000');
     expect((await request('POST', '/api/login', { body: { email, password: 'correct horse' } })).status).toBe(200);
     const email2 = freshEmail();
-    expect((await call('/api/signup', { email: email2, password: 'correct horse' })).status).toBe(201);
+    expect((await call('/api/signup', { birth: '2008-05', email: email2, password: 'correct horse' })).status).toBe(201);
     const row = await env.DB.prepare('SELECT password_hash FROM users WHERE email = ?').bind(email2).first();
     expect(row.password_hash.split('$')[1]).toBe('50000');
   });
@@ -447,6 +447,129 @@ describe('requests outliving their account', () => {
   });
 });
 
+describe('age check at sign-up', () => {
+  const ago = (months) => {
+    const d = new Date();
+    const m = d.getUTCFullYear() * 12 + d.getUTCMonth() - months;
+    return `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`;
+  };
+  const born = async (birth) => {
+    const r = await request('POST', '/api/signup', { body: { email: freshEmail(), password: 'correct horse', birth } });
+    return [r.status, r.body.code];
+  };
+
+  it('is required, and the birthday month itself is too young', async () => {
+    for (const bad of [undefined, null, '', '2008', '2008-13', '2008-5', '2008-05-01', 200805, ago(-1), '1800-01']) {
+      expect(await born(bad)).toEqual([400, 'bad_birth']);
+    }
+    for (const young of [ago(0), ago(12 * 12), ago(13 * 12)]) expect(await born(young)).toEqual([403, 'too_young']);
+    expect(await born(ago(13 * 12 + 1))).toEqual([201, undefined]);
+  });
+});
+
+describe('password reset by email', () => {
+  const MAIL = { RESEND_API_KEY: 're_test', MAIL_FROM: 'Daybreak <no-reply@example.com>', APP_URL: 'https://app.example.com/', RATE_LIMIT_LOGIN: '20/60' };
+
+  /** One request with email switched on, and the emails it sent. `status` is Resend's answer. */
+  async function send(path, body, { ip = freshIp(), status = 200 } = {}) {
+    const mails = [];
+    const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+      mails.push({ url: String(url), headers: init.headers, ...JSON.parse(init.body) });
+      return new Response('{}', { status });
+    });
+    try {
+      const ctx = createExecutionContext();
+      const res = await handleFetch(new Request(`https://evil.example${path}`, { method: 'POST', headers: { 'CF-Connecting-IP': ip }, body: JSON.stringify(body) }), { ...env, ...MAIL }, ctx);
+      await waitOnExecutionContext(ctx);
+      return { status: res.status, body: await res.json(), mails };
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const linkToken = (mail) => /https:\/\/app\.example\.com\/index\.html#reset=([\w-]{43})\n/.exec(mail.text)[1];
+  const reset = (token, password = 'a new password') => send('/api/password/reset', { token, password });
+  const login = async (email, password) => (await request('POST', '/api/login', { body: { email, password } })).status;
+
+  it('is off until it is set up', async () => {
+    const r = await request('POST', '/api/password/forgot', { body: { email: freshEmail() } });
+    expect([r.status, r.body.code]).toEqual([503, 'mail_off']);
+  });
+
+  it('whole flow', async () => {
+    const email = freshEmail();
+    const token = await signup(email);
+    const one = await send('/api/password/forgot', { email: ` ${email.toUpperCase()}` });
+    expect([one.status, one.body, one.mails.length]).toEqual([200, { ok: true }, 1]);
+    const [mail] = one.mails;
+    expect([mail.url, mail.to, mail.from]).toEqual(['https://api.resend.com/emails', [email], MAIL.MAIL_FROM]);
+    expect(mail.headers.Authorization).toBe('Bearer re_test');
+    expect(JSON.stringify(mail)).not.toContain('evil');
+    const first = linkToken(mail);
+    const second = linkToken((await send('/api/password/forgot', { email })).mails[0]);
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM password_resets WHERE token_hash IN (?, ?)').bind(first, second).first()).n).toBe(0);
+    expect((await reset(first, 'short')).body.code).toBe('weak_password'); // and the link still works
+    const done = await reset(first);
+    expect([done.status, done.body]).toEqual([200, { ok: true, email }]);
+    expect([await login(email, 'correct horse'), await login(email, 'a new password')]).toEqual([401, 200]);
+    expect((await request('GET', '/api/account', { token })).status).toBe(401);
+    for (const used of [first, second]) expect((await reset(used)).body.code).toBe('bad_token'); // one use ends every link
+  });
+
+  it('only touches the account the link belongs to', async () => {
+    const [mine, other] = [freshEmail(), freshEmail()];
+    await signup(mine);
+    const theirs = await signup(other);
+    const link = linkToken((await send('/api/password/forgot', { email: mine })).mails[0]);
+    const theirLink = linkToken((await send('/api/password/forgot', { email: other })).mails[0]);
+    await reset(link);
+    expect((await request('GET', '/api/account', { token: theirs })).status).toBe(200);
+    expect((await reset(theirLink)).status).toBe(200);
+  });
+
+  it('an unknown address gets the same answer and no email', async () => {
+    const r = await send('/api/password/forgot', { email: freshEmail() });
+    expect([r.status, r.body, r.mails]).toEqual([200, { ok: true }, []]);
+    expect((await send('/api/password/forgot', { email: 'nope' })).status).toBe(400);
+  });
+
+  it('expired, invented and deleted-account links', async () => {
+    const email = freshEmail();
+    const token = await signup(email);
+    const link = async () => linkToken((await send('/api/password/forgot', { email })).mails[0]);
+    const expired = await link();
+    await env.DB.prepare('UPDATE password_resets SET expires_at = 1').run();
+    const orphan = await link();
+    await request('DELETE', '/api/account', { body: { password: 'correct horse' }, token });
+    await signup(email); // the same address again
+    for (const t of [expired, orphan, 'invented', '', null]) {
+      const r = await reset(t);
+      expect([r.status, r.body.code]).toEqual([400, 'bad_token']);
+    }
+    expect(await login(email, 'correct horse')).toBe(200);
+  });
+
+  it('two requests with one link: one wins', async () => {
+    const email = freshEmail();
+    await signup(email);
+    const t = linkToken((await send('/api/password/forgot', { email })).mails[0]);
+    const call = (n) => handleFetch(new Request('https://d.test/api/password/reset', { method: 'POST', headers: { 'CF-Connecting-IP': freshIp() },
+      body: JSON.stringify({ token: t, password: `password number ${n}` }) }), { ...env, ...MAIL }, createExecutionContext());
+    expect((await Promise.all([1, 2, 3].map(call))).map((r) => r.status).sort()).toEqual([200, 400, 400]);
+  });
+
+  it('is limited per address, and a failed email is logged without it', async () => {
+    const email = freshEmail();
+    await signup(email);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (let i = 0; i < 5; i++) expect((await send('/api/password/forgot', { email }, { status: 500 })).status).toBe(200);
+    expect((await send('/api/password/forgot', { email })).status).toBe(429);
+    const lines = log.mock.calls.flat().join('\n');
+    log.mockRestore();
+    expect(lines).toContain('Password reset email failed: HTTP 500');
+    expect(lines).not.toContain(email);
+  });
+});
+
 describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () => {
   it('login: per IP, with Retry-After', async () => {
     const ip = freshIp();
@@ -477,7 +600,7 @@ describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () =
   it('signup', async () => {
     const ip = freshIp();
     for (let i = 0; i < 4; i++) await signup(freshEmail(), 'correct horse', ip);
-    expect((await request('POST', '/api/signup', { body: { email: freshEmail(), password: 'long enough' }, ip })).status).toBe(429);
+    expect((await request('POST', '/api/signup', { body: { birth: '2008-05', email: freshEmail(), password: 'long enough' }, ip })).status).toBe(429);
   });
 
   it('report', async () => {
@@ -596,7 +719,7 @@ describe('rate limits count IPv6 by /64', () => {
     const out = [];
     for (const [i, ip] of ips.entries()) {
       const admin = path.startsWith('/api/admin');
-      const body = admin ? undefined : { email: freshEmail(), password: 'long enough', reason: 'typo', questionId: String(i) };
+      const body = admin ? undefined : { email: freshEmail(), password: 'long enough', birth: '2008-05', reason: 'typo', questionId: String(i) };
       out.push((await request(admin ? 'GET' : 'POST', path, { body, token, ip })).status);
     }
     return out;

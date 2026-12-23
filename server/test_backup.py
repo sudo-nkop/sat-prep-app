@@ -399,7 +399,7 @@ class TestLoginBackups(LoginBackupCase):
         with mock.patch.object(self.server.login_backups, 'request') as req:
             self.assertEqual(self.login('wrong password')[0], 401)
             self.assertEqual(self.login(email='ghost@example.com')[0], 401)
-            self.assertEqual(self.request('POST', '/api/signup', {'email': EMAIL, 'password': 'correct horse'})[0], 409)
+            self.assertEqual(self.request('POST', '/api/signup', {'birth': '2008-05', 'email': EMAIL, 'password': 'correct horse'})[0], 409)
             for t in (None, 'nonsense', token):            # none, unknown, expired
                 self.assertEqual(self.request('POST', '/api/logout', token=t)[:2], (200, {'ok': True}))
             req.assert_not_called()
@@ -698,7 +698,7 @@ class TestSigterm(unittest.TestCase):
             p, port = start()
             for path, seen in (('/api/signup', 1), ('/api/login', 1)):       # the second falls in the pause
                 c = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
-                c.request('POST', path, json.dumps({'email': EMAIL, 'password': 'correct horse'}))
+                c.request('POST', path, json.dumps({'email': EMAIL, 'password': 'correct horse', 'birth': '2008-05'}))
                 self.assertLess(c.getresponse().status, 300)
                 c.close()
                 self.assertTrue(wait_for(lambda: len(backups(folder, 'login')) == seen))

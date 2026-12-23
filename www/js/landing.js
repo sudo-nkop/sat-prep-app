@@ -1,4 +1,4 @@
-// landing.html: fills in the price and the free limits from config.js, and swaps the
+// landing.html and the legal pages: fills in the price and the free limits from config.js, and swaps the
 // "Daybreak is free" wording for the paid-plan wording once APP_CONFIG.paywall is true.
 // The HTML as written is the paywall-off version, so the page reads right without this script.
 'use strict';
@@ -25,5 +25,14 @@
   document.querySelectorAll('[data-lp-price-inline]').forEach(el => { el.textContent = now ? now + (launchOn ? ' (' + note.toLowerCase() + ')' : ' per test date') : 'priced soon'; });
   document.querySelectorAll('[data-lp-price-note]').forEach(el => { el.textContent = note; el.hidden = !note; });
   document.querySelectorAll('[data-lp-limit]').forEach(el => { const v = lim[el.dataset.lpLimit]; if (v != null) el.textContent = v; });
+  // Legal pages: who runs Daybreak and how to reach them.
+  document.querySelectorAll('[data-lp-operator]').forEach(el => { if (C.operator) el.textContent = C.operator + (C.operatorCountry ? ' (' + C.operatorCountry + ')' : ''); });
+  document.querySelectorAll('[data-lp-contact]').forEach(el => {
+    if (!C.supportEmail) return;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + C.supportEmail;
+    a.textContent = C.supportEmail;
+    el.replaceChildren('email ', a);
+  });
   document.querySelectorAll('[data-lp-trial]').forEach(el => { el.textContent = trial; });
 })();

@@ -25,6 +25,7 @@ node tests/e2e/practice.js          # practice MC + free response, explanations,
 node tests/e2e/fulltest.js          # full adaptive test: routing, timer, navigator, resume, review
 node tests/e2e/accounts.js          # sign up / log in / sync between two browsers / delete / reports;
                                     # whose progress is on the device: 401, second person, two tabs, full storage
+node tests/e2e/reset_age_legal.js   # password reset by email, age check, legal pages (starts its own servers)
 node tests/e2e/settings_history.js  # theme, accent contrast, import/export, reset, history, CSV
 node tests/e2e/layout.js            # 4 viewports: overflow, overlap, tap targets, focus, keyboard
 node tests/e2e/robustness.js        # storage full / blocked / corrupt, 20k log rows, Fast 3G load

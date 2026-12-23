@@ -1,5 +1,5 @@
 // Service worker — offline cache for the app shell.
-const CACHE = 'sat-app-v38';
+const CACHE = 'sat-app-v40';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,9 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/icon.svg',
   './landing.html',
+  './privacy.html',
+  './terms.html',
+  './refunds.html',
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/contrib/auto-render.min.js',

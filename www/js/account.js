@@ -20,6 +20,7 @@
     syncMeta: 'sat-app:sync-meta',        // {lastSyncedAt, serverUpdatedAt, dirty}
     syncStamps: 'sat-app:sync-stamps',    // {key: last local write, ms}; tombstones for removed keys
     syncBase: 'sat-app:sync-base',        // ids present after the last sync, for three-way merges
+    ageGate: 'sat-app:sync-age-gate',     // time (ms) until which this device can't sign up; never synced
   };
   if (typeof KEY === 'object') Object.assign(KEY, AK);
 
@@ -537,11 +538,11 @@
               placeholder="${q ? 'Example: the key says B, but C is right because…' : 'What happened, and what did you expect…'}"></textarea>
             <span class="db-field-error" id="db-report-msg-err" hidden></span>
           </label>
-          <label class="field"><span>Your email (optional, if you want a reply)</span>
+          ${ageBlocked() ? '' : `<label class="field"><span>Your email (optional, if you want a reply)</span>
             <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" maxlength="254"
               aria-describedby="db-report-email-err" placeholder="name@example.com…" value="${esc(auth && auth.token ? auth.email : '')}">
             <span class="db-field-error" id="db-report-email-err" hidden></span>
-          </label>
+          </label>`}
           <p class="db-form-error" role="alert" hidden></p>
           <div class="db-sheet-actions">
             <button type="button" class="btn" data-report-close>Cancel</button>
@@ -569,24 +570,24 @@
   }
 
   // Show an error under its own field and move focus there.
-  function fieldError(form, name, msg) {
+  function fieldError(form, name, msg, focus = name) {
     const input = form.elements[name];
     const slot = input && input.parentElement.querySelector('.db-field-error');
     if (!slot) return;
     slot.textContent = msg || '';
     slot.hidden = !msg;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (msg) input.focus();
+    if (msg) form.elements[focus].focus();
   }
 
   async function submitReport(form) {
     const err = form.querySelector('.db-form-error');
     const reason = (form.querySelector('input[name=reason]:checked') || {}).value;
     const message = form.message.value.trim();
-    const email = form.email.value.trim();
+    const email = form.email ? form.email.value.trim() : '';
     err.hidden = true;
     fieldError(form, 'message', '');
-    fieldError(form, 'email', '');
+    if (form.email) fieldError(form, 'email', '');
     if (!reportCtx && !message) return fieldError(form, 'message', 'Describe the problem so we can find it.');
     if (email && !EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com, or leave it blank.');
     const report = {
@@ -630,9 +631,30 @@
   // ---------------------------------------------------------------- account screen
 
   const EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-  let accountMode = 'signup';
+  let accountMode = 'signup';      // 'signup' | 'login' | 'forgot' | 'reset'
+  let resetToken = '';             // from an emailed link, #reset=<token>; kept in memory only
   let lastEmail = '';
   let busy = false;
+
+  // ---- age check at sign-up. Under-13s can't have an account, and a refused device can't try another date for
+  // a day. The question is neutral on purpose (no age is mentioned): see the FTC's COPPA FAQ, H.3.
+  const MIN_AGE = 13;
+  const AGE_GATE_MS = 24 * 3600 * 1000;
+  const ageBlocked = () => Number(readJSON(AK.ageGate, 0)) > Date.now();
+  // The birthday month itself counts as under age, because the day isn't asked. The server does the same.
+  function oldEnough(year, month) {
+    const d = new Date();
+    return (d.getFullYear() - year) * 12 + d.getMonth() + 1 - month > MIN_AGE * 12;
+  }
+  function blockAge() {
+    writeJSON(AK.ageGate, Date.now() + AGE_GATE_MS);
+    lastEmail = '';
+    document.querySelectorAll('.db-auth-form input, .db-auth-form select').forEach(i => { i.value = ''; });
+    renderAccount();
+  }
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const legalLink = (page, text) => `<a href="${page}.html" target="_blank" rel="noopener">${text}</a>`;
+  const legalLinks = () => `<p class="muted small db-legal-links">${legalLink('privacy', 'Privacy')} ${legalLink('terms', 'Terms')} ${legalLink('refunds', 'Refunds')}</p>`;
 
   function renderAccountIfVisible() {
     const el = document.getElementById('screen-account');
@@ -661,7 +683,7 @@
     // Re-renders happen in the background (API check, sync finishing): keep what was typed,
     // the open "Delete account" panel and the focused field.
     const kept = {};
-    el.querySelectorAll('input[name]').forEach(i => { if (i.value) kept[i.closest('form')?.className + '|' + i.name] = i.value; });
+    el.querySelectorAll('input[name], select[name]').forEach(i => { if (i.value) kept[i.closest('form')?.className + '|' + i.name] = i.value; });
     const dangerOpen = !!el.querySelector('details.db-danger[open]');
     const focused = document.activeElement && el.contains(document.activeElement) && document.activeElement.name
       ? document.activeElement.closest('form')?.className + '|' + document.activeElement.name : null;
@@ -678,7 +700,21 @@
         <button class="btn" data-acct="retry">Check again</button>
       </div>`;
 
-    if (auth && auth.token) {
+    if (accountMode === 'reset') {
+      el.innerHTML = `
+        <h2>Choose a new password</h2>
+        ${noticeHtml}
+        <p class="muted">This logs you out on every device. Your progress is kept.</p>
+        <form class="db-card db-auth-form db-reset-form" novalidate>
+          <label class="field"><span>New password (at least 8 characters)</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="db-reset-pw-err">
+            <span class="db-field-error" id="db-reset-pw-err" hidden></span>
+          </label>
+          <p class="db-form-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary big">Save new password</button>
+        </form>
+        <button type="button" class="btn-link" data-acct="mode-forgot">Ask for a new link</button>`;
+    } else if (auth && auth.token) {
       el.innerHTML = `
         <h2>Account</h2>
         ${noticeHtml}
@@ -712,10 +748,26 @@
             </label>
             <button type="submit" class="btn danger">Delete account</button>
           </form>
-        </details>`;
+        </details>
+        ${legalLinks()}`;
     } else if (apiState === 'down') {
       el.innerHTML = `<h2>Account</h2>${noticeHtml}${serverDown}
-        <p class="muted small">When the server is reachable, an account keeps a copy of your progress, so a new phone or a cleared browser doesn't lose it.</p>`;
+        <p class="muted small">When the server is reachable, an account keeps a copy of your progress, so a new phone or a cleared browser doesn't lose it.</p>${legalLinks()}`;
+    } else if (accountMode === 'forgot') {
+      el.innerHTML = `
+        <h2>Reset your password</h2>
+        ${noticeHtml}
+        <p class="muted">Enter your account's email and we'll send you a link to choose a new password.</p>
+        <form class="db-card db-auth-form db-forgot-form" novalidate>
+          <label class="field"><span>Email</span>
+            <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required
+              aria-describedby="db-forgot-email-err" placeholder="name@example.com…" value="${esc(lastEmail || (auth && auth.email) || '')}">
+            <span class="db-field-error" id="db-forgot-email-err" hidden></span>
+          </label>
+          <p class="db-form-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary big">Send the link</button>
+        </form>
+        <button type="button" class="btn-link" data-acct="mode-login">Back to log in</button>`;
     } else {
       const signup = accountMode === 'signup';
       el.innerHTML = `
@@ -730,7 +782,15 @@
           <button type="button" class="db-tab ${signup ? 'active' : ''}" aria-pressed="${signup}" data-acct="mode-signup">Create account</button>
           <button type="button" class="db-tab ${signup ? '' : 'active'}" aria-pressed="${!signup}" data-acct="mode-login">Log in</button>
         </div>
+        ${signup && ageBlocked() ? '<p class="db-notice" role="status">We can\'t create an account for you. You can keep practicing without one: your progress is saved on this device.</p>' : `
         <form class="db-card db-auth-form" novalidate>
+          ${signup ? `<fieldset class="field db-birth" aria-describedby="db-auth-birth-err db-birth-why">
+            <legend>Birth month and year</legend>
+            <select name="birthMonth" autocomplete="bday-month" aria-label="Birth month"><option value="">Month</option>${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
+            <input name="birthYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="Year" aria-label="Birth year">
+            <span class="db-field-error" id="db-auth-birth-err" hidden></span>
+            <span class="muted small" id="db-birth-why">We check this when you sign up and don't store it.</span>
+          </fieldset>` : ''}
           <label class="field"><span>Email</span>
             <input name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required
               aria-describedby="db-auth-email-err" placeholder="name@example.com…" value="${esc(lastEmail)}">
@@ -743,11 +803,12 @@
           </label>
           <p class="db-form-error" role="alert" hidden></p>
           <button type="submit" class="btn primary big" ${busy ? 'disabled' : ''}>${busy ? (signup ? 'Creating account…' : 'Logging in…') : signup ? 'Create account' : 'Log in'}</button>
-          ${signup ? '<p class="muted small db-fineprint">We store your email, a salted hash of your password and your practice progress. Nothing else.</p>' : ''}
-        </form>
-        <p class="muted small">Forgot your password? Send a report from Settings with your email address and we'll reset it.</p>`;
+          ${signup ? `<p class="muted small db-fineprint">By creating an account you agree to the ${legalLink('terms', 'Terms')}. The ${legalLink('privacy', 'Privacy Policy')} says what we store and how to delete it.</p>` : ''}
+        </form>`}
+        ${signup ? '' : '<button type="button" class="btn-link" data-acct="mode-forgot">Forgot your password?</button>'}
+        ${legalLinks()}`;
     }
-    el.querySelectorAll('input[name]').forEach(i => {
+    el.querySelectorAll('input[name], select[name]').forEach(i => {
       const k = i.closest('form')?.className + '|' + i.name;
       if (kept[k] != null) i.value = kept[k];
       if (k === focused) i.focus();
@@ -760,7 +821,7 @@
     el.querySelectorAll('[data-acct]').forEach(b => {
       b.onclick = async () => {
         const a = b.dataset.acct;
-        if (a === 'mode-signup' || a === 'mode-login') { accountMode = a.slice(5); notice = ''; renderAccount(); return; }
+        if (a.startsWith('mode-')) { resetToken = ''; accountMode = a.slice(5); notice = ''; renderAccount(); return; }
         if (a === 'retry') {
           b.disabled = true;
           b.textContent = 'Checking…';
@@ -774,7 +835,8 @@
       };
     });
     const authForm = el.querySelector('.db-auth-form');
-    if (authForm) authForm.onsubmit = e => { e.preventDefault(); submitAuth(authForm); };
+    const submit = { forgot: submitForgot, reset: submitReset }[accountMode] || submitAuth;
+    if (authForm) authForm.onsubmit = e => { e.preventDefault(); submit(authForm); };
     const delForm = el.querySelector('.db-delete-form');
     if (delForm) delForm.onsubmit = e => { e.preventDefault(); deleteAccount(delForm); };
   }
@@ -806,6 +868,82 @@
     writeJSON(AK.syncBase, base);
   }
 
+  // Shows `r`'s error on the form and makes its button usable again.
+  function formFailed(form, r, label) {
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = false;
+    btn.textContent = label;
+    const err = form.querySelector('.db-form-error');
+    err.textContent = r.offline || r.noServer
+      ? 'The server can\'t be reached. Check your connection and try again.'
+      : (r.data && r.data.error) || 'Something went wrong on the server (error ' + r.status + '). Try again in a minute.';
+    err.hidden = false;
+  }
+
+  async function submitForgot(form) {
+    const email = form.email.value.trim();
+    form.querySelector('.db-form-error').hidden = true;
+    fieldError(form, 'email', '');
+    if (!EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com.');
+    lastEmail = email;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    const r = await api('POST', '/api/password/forgot', { email }, { auth: false });
+    form = document.querySelector('.db-forgot-form');
+    if (!form) return;   // they went elsewhere
+    const code = r.data && r.data.code;
+    // Not set up on this server, or a server from before this existed.
+    if (code === 'mail_off' || code === 'not_found') {
+      r.data.error = 'We can\'t send reset emails right now. Tap Report a problem in Settings, include your account\'s email, and we\'ll reset it.';
+    }
+    if (!r.ok) return formFailed(form, r, 'Send the link');
+    // The same words whether or not the account exists.
+    notice = 'If ' + email + ' has an account, a link is on its way. It works for one hour. Check your spam folder too.';
+    accountMode = 'login';
+    renderAccount();
+  }
+
+  async function submitReset(form) {
+    const password = form.password.value;
+    form.querySelector('.db-form-error').hidden = true;
+    fieldError(form, 'password', '');
+    if (password.length < 8) return fieldError(form, 'password', 'Use at least 8 characters.');
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    const r = await api('POST', '/api/password/reset', { token: resetToken, password }, { auth: false });
+    if (r.data && r.data.code === 'bad_token') {
+      resetToken = '';
+      accountMode = 'forgot';
+      notice = r.data.error;
+      return renderAccount();
+    }
+    form = document.querySelector('.db-reset-form') || form;
+    if (!r.ok) return formFailed(form, r, 'Save new password');
+    resetToken = '';
+    form.password.value = '';
+    accountMode = 'login';
+    lastEmail = r.data.email;
+    const a = getAuth();
+    if (a && a.token && a.email === r.data.email) expireSession();   // the server just ended this login too
+    notice = 'The password for ' + r.data.email + ' is changed. ' +
+      (signedIn() ? 'You\'re still logged in here with another account.' : 'Log in with the new one.');
+    renderAccount();
+  }
+
+  // An emailed link: #reset=<token>. The token leaves the address bar at once, so it isn't in the history.
+  function openResetLink() {
+    const m = /^#reset=([\w-]+)$/.exec(location.hash);
+    if (!m) return false;
+    history.replaceState(null, '', location.pathname + location.search);
+    resetToken = m[1];
+    accountMode = 'reset';
+    go('screen-account');
+    renderAccount();
+    return true;
+  }
+
   async function submitAuth(form) {
     let err = form.querySelector('.db-form-error');
     const email = form.email.value.trim();
@@ -815,6 +953,16 @@
     err.hidden = true;
     fieldError(form, 'email', '');
     fieldError(form, 'password', '');
+    let birth;
+    if (signup) {
+      fieldError(form, 'birthYear', '');
+      const month = Number(form.birthMonth.value), year = Number(form.birthYear.value.trim());
+      const now = new Date().getFullYear();
+      if (!month) return fieldError(form, 'birthYear', 'Choose your birth month.', 'birthMonth');
+      if (!Number.isInteger(year) || year < now - 119 || year > now) return fieldError(form, 'birthYear', 'Enter your birth year with four digits.');
+      if (!oldEnough(year, month)) return blockAge();   // nothing was sent
+      birth = year + '-' + String(month).padStart(2, '0');
+    }
     if (!EMAIL_OK.test(email)) return fieldError(form, 'email', 'Enter an email like name@example.com.');
     if (signup && password.length < 8) return fieldError(form, 'password', 'Use at least 8 characters.');
     if (!password) return fieldError(form, 'password', 'Enter your password.');
@@ -830,7 +978,7 @@
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = signup ? 'Creating account…' : 'Logging in…';
-    let r = await api('POST', signup ? '/api/signup' : '/api/login', { email, password }, { auth: false });
+    let r = await api('POST', signup ? '/api/signup' : '/api/login', { email, password, birth }, { auth: false });
     const { token, user } = r.data || {};
     let remote = null;
     if (r.ok && replace && !signup) {   // nothing here is replaced until the account's copy has arrived
@@ -849,6 +997,7 @@
         if (pw) pw.focus();
         return;
       }
+      if (r.data && r.data.code === 'too_young') return blockAge();
       btn.disabled = false;
       btn.textContent = signup ? 'Create account' : 'Log in';
       const msg = (r.data && r.data.error) || 'Something went wrong on the server (error ' + r.status + '). Try again in a minute.';
@@ -1049,6 +1198,7 @@
           </div>
         </section>
 
+        ${legalLinks()}
         <p class="db-trademark">${TRADEMARK}</p>
       </div>`;
     el.querySelector('[data-about="account"]').onclick = () => go('screen-account');
@@ -1099,6 +1249,7 @@
       } else {
         if (id === 'screen-about') renderAbout();
         notice = '';
+        if (id !== 'screen-account' && (accountMode === 'reset' || accountMode === 'forgot')) { resetToken = ''; accountMode = 'login'; }
       }
       if (id === 'screen-settings') updateBadges();
     });
@@ -1118,6 +1269,8 @@
     renderAbout();
     updateBadges();
     // Deep links from landing.html: index.html#account, #about
+    setTimeout(openResetLink, 0);
+    window.addEventListener('hashchange', openResetLink);
     const hash = location.hash.replace('#', '');
     if (hash === 'account' || hash === 'about') {
       setTimeout(() => { go('screen-' + hash); history.replaceState(null, '', location.pathname + location.search); }, 0);

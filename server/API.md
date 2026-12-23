@@ -36,9 +36,9 @@ Every non-2xx response:
 
 | Status | `code` values |
 |---|---|
-| 400 | `bad_request`, `bad_email`, `weak_password`, `bad_password`, `bad_reason`, `empty` |
+| 400 | `bad_request`, `bad_email`, `weak_password`, `bad_password`, `bad_reason`, `empty`, `bad_birth`, `bad_token` |
 | 401 | `unauthorized`, `bad_credentials` |
-| 403 | `bad_credentials` (wrong password on account deletion) |
+| 403 | `bad_credentials` (wrong password on account deletion), `too_young` |
 | 404 | `not_found` (unknown endpoint, or admin API disabled) |
 | 405 | `method_not_allowed` (known path, wrong method) |
 | 408 | `timeout` (`server/app.py` only) |
@@ -47,9 +47,10 @@ Every non-2xx response:
 | 413 | `too_large` |
 | 429 | `rate_limited` (+ `Retry-After: <seconds>` header) |
 | 500 | `server_error` (message is always `"Server error."`) |
+| 503 | `mail_off` |
 
 The front end shows `error` to the student and branches only on `status` and on `code` values
-`email_taken` and `stale`.
+`email_taken`, `stale`, `too_young`, `bad_token` and `mail_off`.
 
 ### Rate limits
 
@@ -61,6 +62,9 @@ body `{"error":"Too many attempts. Try again in <s> seconds.","code":"rate_limit
 | signup | client IP | 5 per 3600 s | `RATE_LIMIT_SIGNUP` (`count/seconds`) | every `POST /api/signup`, before the body is read |
 | login-ip | client IP | 10 per 300 s | `RATE_LIMIT_LOGIN` | every `POST /api/login`, before the body is read |
 | login-email | SHA-256 of the lower-cased email | 2× login count per same window (20 per 300 s) | — | after the body is read |
+| forgot-ip | client IP | 5 per 3600 s | `RATE_LIMIT_FORGOT` | every `POST /api/password/forgot`, before the body is read |
+| forgot-email | SHA-256 of the lower-cased email | same as forgot-ip | `RATE_LIMIT_FORGOT` | after the body is read, whether or not the account exists |
+| reset | client IP | same as login-ip | `RATE_LIMIT_LOGIN` | every `POST /api/password/reset`, before the body is read |
 | report | client IP | 20 per 3600 s | `RATE_LIMIT_REPORT` | every `POST /api/report`, before the body is read |
 | delete | login session | same as login-ip | `RATE_LIMIT_LOGIN` | every `DELETE /api/account` with a valid token and JSON body, before the password is checked |
 | admin | client IP | 20 per 300 s | — | only failed admin-token attempts |
@@ -114,9 +118,15 @@ The front end treats the API as reachable only if this returns JSON with `ok: tr
 
 ### `POST /api/signup`
 
-Body `{"email": "a@b.co", "password": "8+ chars"}`. Rate limit `signup` first.
+Body `{"email": "a@b.co", "password": "8+ chars", "birth": "YYYY-MM"}`. Rate limit `signup` first.
+
+`birth` is checked before the rest and never stored or logged. Accounts are for people aged 13 or older. The
+day isn't asked, so someone counts as 13 from the month after their 13th birthday (UTC). The app makes the
+same check first and sends nothing when it fails.
 
 * **201** `{"token": "<token>", "user": User}`
+* **400** `bad_birth` (missing, malformed, in the future or over 120 years ago)
+* **403** `too_young` "We can't create an account for you. You can keep practicing without one."
 * **400** `bad_email` "Enter a valid email address." · `weak_password` "Use a password of at least 8
   characters." (missing, not a string, or < 8) · `bad_password` "That password is too long." (> 256)
 * **409** `email_taken` "An account with that email already exists. Log in instead."
@@ -176,6 +186,28 @@ Rate limits `login-ip` then `login-email`.
 ### `POST /api/logout`
 
 Optional bearer token; deletes that session if present. Always **200** `{"ok": true}`.
+
+### `POST /api/password/forgot`
+
+Body `{"email"}`. Emails a link to `<APP_URL>/index.html#reset=<token>` if the address has an account.
+
+* **200** `{"ok": true}` whether or not it has one. The lookup and the email come after the answer, so its
+  timing doesn't tell either. A failed email is only logged, without the address.
+* **400** `bad_email`
+* **503** `mail_off` until `RESEND_API_KEY`, `MAIL_FROM` and `APP_URL` are all set. The app then tells the
+  student to send a report instead.
+
+The token is made like a login token and only its SHA-256 is stored (`password_resets`). It works for one hour.
+`APP_URL` is configuration on purpose: a link built from the request's `Host` could point to another site.
+
+### `POST /api/password/reset`
+
+Body `{"token", "password"}`. No login needed.
+
+* **200** `{"ok": true, "email": "<the account's>"}`. In one transaction: the new password is stored, every
+  login session of the account ends, and so does every reset link it has. The app then asks for a login.
+* **400** `bad_token` "This link has expired or was already used. Ask for a new one." (checked first) ·
+  `weak_password` · `bad_password` (these two don't use up the link)
 
 ### `GET /api/account`  (auth)
 
@@ -314,6 +346,12 @@ CREATE TABLE IF NOT EXISTS sessions (
   last_used_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS password_resets_user ON password_resets(user_id);
 CREATE TABLE IF NOT EXISTS progress (
   user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   data       TEXT NOT NULL,
@@ -339,7 +377,7 @@ CREATE INDEX IF NOT EXISTS reports_status ON reports(status, created_at);
 ```
 
 The Python server opens connections with `PRAGMA foreign_keys=ON` (D1 enforces foreign keys by default).
-Account deletion relies on the cascades for sessions and progress (a backend without them must
+Account deletion relies on the cascades for sessions, password_resets and progress (a backend without them must
 delete those itself) and deletes the reports explicitly: `ON DELETE SET NULL` alone would keep them.
 
 A user id is never reused, not even after `import --replace`, so a request that was authorised before
@@ -373,7 +411,7 @@ place when it first opens it. A D1 database can't be upgraded by re-running `sch
 ```
 
 Field names and units are the database columns'; `entitlements` and `progress.data` are JSON objects
-(not strings). Sessions are not exported: students log in again after a move.
+(not strings). Sessions and reset links are not exported: students log in again after a move.
 
 `python3 server/app.py import dump.json [--replace]`:
 
