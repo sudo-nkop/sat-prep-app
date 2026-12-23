@@ -125,6 +125,14 @@ npm run db:init:local       # creates the tables in .wrangler/state
 npm run dev                 # http://127.0.0.1:8787 serves the app and /api
 ```
 
+**A database made from an earlier `schema.sql` is not protected against account id reuse.** Its
+`users.id` lacks `AUTOINCREMENT`, so a deleted account's id can go to the next signup, and a request
+already under way for the old account can then write into the new one. Running `schema.sql` again
+doesn't change an existing table. To fix a local database, delete `.wrangler/state` and run
+`npm run db:init:local` (this erases its data; to keep it, first
+`node scripts/export-to-mac.mjs --local dump.json`, then load it back with `import-from-mac.mjs`).
+A deployed database made that way would need the same: export, create a new one, import.
+
 ## Point the app at it
 
 `www/config.js` decides where the app sends API calls:
@@ -242,7 +250,7 @@ compares every status, error code, JSON key set and CORS/security header. Known 
 ## Tests
 
 ```bash
-npm test             # 33 vitest tests inside workerd + a hash cross-check against Python's hashlib
+npm test             # 44 vitest tests inside workerd + a hash cross-check against Python's hashlib
 npm run test:e2e     # Worker (wrangler dev --local) vs server/app.py, plus both migration directions
 ```
 

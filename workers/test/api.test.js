@@ -294,6 +294,159 @@ describe('reports', () => {
   });
 });
 
+describe('deleting an account deletes its reports', () => {
+  const report = async (questionId, { token, email } = {}) => {
+    const r = await request('POST', '/api/report', { body: { reason: 'typo', questionId, email }, token });
+    expect(r.status).toBe(201);
+  };
+  const remove = (token) => request('DELETE', '/api/account', { body: { password: 'correct horse' }, token });
+  const rows = async (prefix) => (await env.DB.prepare(
+    'SELECT question_id, user_id FROM reports WHERE question_id LIKE ? ORDER BY question_id').bind(`${prefix}%`).all()).results;
+
+  it('deletes linked and same-address logged-out reports, and no one else\'s', async () => {
+    const mine = freshEmail();
+    const theirs = freshEmail();
+    const me = await signup(mine);
+    const other = await signup(theirs);
+    await report('own-mine-linked', { token: me });
+    await report('own-mine-linked-other-address', { token: me, email: 'parent@example.com' });
+    await report('own-mine-logged-out', { email: `  ${mine.toUpperCase()} ` });
+    await report('own-theirs-linked', { token: other });
+    await report('own-theirs-linked-with-my-address', { token: other, email: mine });
+    await report('own-theirs-logged-out', { email: theirs });
+    await report('own-anonymous');
+    expect((await remove(me)).status).toBe(200);
+    expect((await rows('own-')).map((r) => r.question_id)).toEqual(
+      ['own-anonymous', 'own-theirs-linked', 'own-theirs-linked-with-my-address', 'own-theirs-logged-out']);
+  });
+
+  it('deletes nothing if any part fails', async () => {
+    const email = freshEmail();
+    const token = await signup(email);
+    await request('PUT', '/api/progress', { body: { data: { keys: { 'sat-app:history': '[]' } } }, token });
+    await report('fail-linked', { token });
+    await report('fail-logged-out', { email });
+    await env.DB.prepare("CREATE TRIGGER fail_delete BEFORE DELETE ON users BEGIN SELECT RAISE(ABORT, 'boom'); END").run();
+    try {
+      const r = await remove(token);
+      expect([r.status, r.body]).toEqual([500, { error: 'Server error.', code: 'server_error' }]);
+    } finally {
+      await env.DB.prepare('DROP TRIGGER fail_delete').run();
+    }
+    const left = await rows('fail-');
+    expect(left.map((r) => r.question_id)).toEqual(['fail-linked', 'fail-logged-out']);
+    expect(left[0].user_id).not.toBeNull();
+    const r = await request('GET', '/api/account', { token });
+    expect([r.status, r.body.user.progress === null]).toEqual([200, false]);
+  });
+
+  it('a report arriving during the deletion is not linked to the deleted account', async () => {
+    const token = await signup();
+    let deleted;
+    // Delete the account after the report has looked up its user, just before the insert.
+    const DB = {
+      batch: (s) => env.DB.batch(s),
+      prepare(sql) {
+        const real = env.DB.prepare(sql);
+        if (!sql.includes('INTO reports')) return real;
+        return { bind: (...args) => ({ run: async () => {
+          deleted = (await remove(token)).status;
+          await signup(); // the next signup must not inherit the report
+          return real.bind(...args).run();
+        } }) };
+      },
+    };
+    const { default: worker } = await import('../src/index.js');
+    const res = await worker.fetch(new Request('https://d.test/api/report', {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'CF-Connecting-IP': freshIp() },
+      body: JSON.stringify({ reason: 'typo', questionId: 'race-late' }),
+    }), { ...env, DB }, { waitUntil() {} });
+    expect([res.status, deleted]).toEqual([201, 200]);
+    expect(await rows('race-')).toEqual([{ question_id: 'race-late', user_id: null }]);
+  });
+});
+
+// A request authorised before a deletion must not touch whoever signs up next.
+describe('requests outliving their account', () => {
+  const snapshot = async () => Promise.all([
+    'SELECT * FROM users ORDER BY id', 'SELECT token_hash, user_id FROM sessions ORDER BY token_hash',
+    'SELECT * FROM progress ORDER BY user_id', 'SELECT * FROM reports ORDER BY id',
+  ].map(async (q) => (await env.DB.prepare(q).all()).results));
+
+  /** An account, and a replace() that deletes it and signs someone else up. */
+  async function account() {
+    const email = freshEmail();
+    const token = await signup(email);
+    const a = { email, token };
+    a.replace = async () => {
+      expect((await request('DELETE', '/api/account', { body: { password: 'correct horse' }, token })).status).toBe(200);
+      await signup(freshEmail(), 'their own password');
+      a.after = await snapshot();
+    };
+    return a;
+  }
+
+  /** env.DB, except that `around` wraps the first() of the statement containing `match`. */
+  const hooked = (match, around) => ({
+    batch: (statements) => env.DB.batch(statements),
+    prepare(sql) {
+      const real = env.DB.prepare(sql);
+      if (!sql.includes(match)) return real;
+      return { bind: (...args) => ({ first: () => around(() => real.bind(...args).first()) }) };
+    },
+  });
+
+  async function send(DB, method, path, body, token) {
+    const { default: worker } = await import('../src/index.js');
+    const headers = { 'CF-Connecting-IP': freshIp(), ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+    const res = await worker.fetch(new Request(`https://d.test${path}`, { method, headers, body: JSON.stringify(body) }),
+      { ...env, DB }, { waitUntil() {} });
+    return { status: res.status, body: await res.json() };
+  }
+
+  it('progress upload', async () => {
+    const a = await account();
+    const DB = hooked('INTO progress', async (run) => { await a.replace(); return run(); });
+    const r = await send(DB, 'PUT', '/api/progress', { data: { keys: { 'sat-app:seen': '["mine"]' } } }, a.token);
+    expect(await snapshot()).toEqual(a.after);
+    expect(r.status).not.toBe(200);
+  });
+
+  it('second deletion', async () => {
+    const a = await account();
+    const DB = {
+      prepare: (sql) => env.DB.prepare(sql),
+      batch: async (statements) => { await a.replace(); return env.DB.batch(statements); },
+    };
+    await send(DB, 'DELETE', '/api/account', { password: 'correct horse' }, a.token);
+    expect(await snapshot()).toEqual(a.after);
+  });
+
+  // Login writes last_login_at, a session and, for an old iteration count, a new password hash.
+  it.each([['correct horse', null], ['pässwörd ünïcode', PY_HASH_20K]])('login (%s)', async (password, oldHash) => {
+    const a = await account();
+    if (oldHash) await env.DB.prepare('UPDATE users SET password_hash = ? WHERE email = ?').bind(oldHash, a.email).run();
+    const DB = hooked('FROM users WHERE email', async (run) => {
+      const row = await run();
+      if (oldHash) await env.DB.prepare('UPDATE users SET password_hash = ? WHERE id = ?').bind((await hashPassword('correct horse', 100000)), row.id).run();
+      await a.replace();
+      return row;
+    });
+    const r = await send(DB, 'POST', '/api/login', { email: a.email, password });
+    expect(await snapshot()).toEqual(a.after);
+    expect(r.body.token).toBeUndefined();
+  });
+
+  it('user ids are not reused after everyone is deleted (import --replace)', async () => {
+    const newest = async () => (await env.DB.prepare('SELECT MAX(id) AS id FROM users').first()).id;
+    await signup();
+    const before = await newest();
+    await env.DB.prepare('DELETE FROM users').run();
+    await signup();
+    expect(await newest()).toBeGreaterThan(before);
+  });
+});
+
 describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () => {
   it('login: per IP, with Retry-After', async () => {
     const ip = freshIp();
