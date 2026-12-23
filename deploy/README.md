@@ -72,6 +72,13 @@ What gets installed:
 `sysadminctl` may report `Error:-14120` while still creating the account; the script checks what was made
 and carries on if it is safe, or stops and says which check failed.
 
+If macOS refuses to take the account out of `staff`, the script says so, leaves the account alone and
+starts its processes with one group only (`GroupName` and `InitGroups` in the three plists), after
+testing on this Mac that they can't then read `wheel`, `staff` or `admin` files. This is weaker: the
+account is still listed in `staff`, so the `sudo -u _daybreak` commands on this page run with that
+access, and so would a new job that a broken-into Daybreak process managed to start through `launchd`
+or `cron`.
+
 The server listens on `127.0.0.1:8765` only. The dashboard tunnel `daybreak` sends
 `sat-api.constantinodev.com` paths starting `/api/` to it; its DNS record already exists. `tunnel` needs
 `cloudflared` 2025.4.0 or later and stops if the installed one is older (it never upgrades it). The script
