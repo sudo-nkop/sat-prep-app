@@ -23,7 +23,8 @@ node tests/e2e/onboarding_home.js   # onboarding, home, daily plan, streak
 node tests/e2e/practice.js          # practice MC + free response, explanations, report, search,
                                     # cheatsheets, weak topics, drills, timed sections, Endless
 node tests/e2e/fulltest.js          # full adaptive test: routing, timer, navigator, resume, review
-node tests/e2e/accounts.js          # sign up / log in / sync between two browsers / delete / reports
+node tests/e2e/accounts.js          # sign up / log in / sync between two browsers / delete / reports;
+                                    # whose progress is on the device: 401, second person, two tabs, full storage
 node tests/e2e/settings_history.js  # theme, accent contrast, import/export, reset, history, CSV
 node tests/e2e/layout.js            # 4 viewports: overflow, overlap, tap targets, focus, keyboard
 node tests/e2e/robustness.js        # storage full / blocked / corrupt, 20k log rows, Fast 3G load
