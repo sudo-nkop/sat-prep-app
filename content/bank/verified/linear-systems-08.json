@@ -1,27 +1,27 @@
 {
  "questions": [
   {
-   "id": "b-linear-systems-0211",
+   "id": "b-linear-systems-0513",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "$3x - 2y = 4$\n$x + y = 8$\n$kx + y = 11$\n\nIn the $xy$-plane, the graphs of the three given equations, where $k$ is a constant, are lines. For some values of $k$, the three lines do not form a triangle. What is the sum of all such values of $k$?",
-   "explanation": "Three lines fail to form a triangle when two of them are parallel or when all three pass through one point. The first two lines meet where $3x - 2(8 - x) = 4$, so $5x = 20$, giving $(4, 4)$. The third line passes through $(4, 4)$ when $4k + 4 = 11$, so $k = \\frac{7}{4}$. The third line has slope $-k$; it is parallel to $3x - 2y = 4$ (slope $\\frac{3}{2}$) when $k = -\\frac{3}{2}$ and parallel to $x + y = 8$ (slope $-1$) when $k = 1$, and in both cases the lines are distinct. The sum is $\\frac{7}{4} - \\frac{3}{2} + 1 = \\frac{5}{4}$.",
-   "source": "original",
+   "prompt": "In the $xy$-plane, the vertical line $x = t$, where $t$ is a constant, intersects the graph of $y = 3x - 2$ at point $A$ and the graph of $y = -x + 10$ at point $B$. The distance between points $A$ and $B$ is 8 units. Which of the following gives all possible values of $t$?",
    "choices": {
-    "A": "$\\frac{5}{4}$",
-    "B": "$\\frac{7}{4}$",
-    "C": "$\\frac{1}{4}$",
-    "D": "$-\\frac{1}{2}$"
+    "A": "$3$ only",
+    "B": "$5$ only",
+    "C": "$1$ and $5$",
+    "D": "$2$ and $10$"
    },
-   "answer": "A",
+   "answer": "C",
+   "explanation": "Points $A$ and $B$ have the same $x$-coordinate, $t$, so the distance between them is the positive difference of their $y$-coordinates, $3t - 2$ and $-t + 10$. That difference is $(3t - 2) - (-t + 10) = 4t - 12$. The distance is 8 when $4t - 12 = 8$, which gives $t = 5$, or when $4t - 12 = -8$, which gives $t = 1$. Check: at $t = 5$ the $y$-coordinates are 13 and 5, and at $t = 1$ they are 1 and 9.",
    "rationales": {
-    "B": "This is only the value of $k$ that makes the third line pass through $(4, 4)$, where the first two lines meet; it ignores the two values that make the third line parallel to one of the others.",
-    "C": "This counts the concurrent case and the line parallel to $3x - 2y = 4$ but misses $k = 1$, which makes the third line parallel to $x + y = 8$.",
-    "D": "This adds only the two values that create parallel lines and forgets that three lines through one common point also fail to form a triangle."
-   }
+    "A": "This is the $x$-coordinate where the two graphs intersect. There the distance between $A$ and $B$ is 0, not 8.",
+    "B": "This considers only the case in which $A$ is above $B$. When $t = 1$, $B$ is 8 units above $A$, so that value also works.",
+    "D": "This subtracts $-t$ incorrectly, computing $3t - (-t)$ as $2t$, and solves $2t - 12 = 8$ and $2t - 12 = -8$."
+   },
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0212",
@@ -93,57 +93,56 @@
    }
   },
   {
-   "id": "b-linear-systems-0215",
+   "id": "b-linear-systems-0514",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "difficulty": 3,
-   "prompt": "$kx + y = 8$\n$x - y = 2$\n\nIn the given system of equations, $k$ is a constant. For how many integer values of $k$ does the system have a solution $(x, y)$ in which $x$ is an integer?",
-   "explanation": "From the second equation, $y = x - 2$. Substituting into the first gives $kx + x - 2 = 8$, so $(k + 1)x = 10$. If $k = -1$, this reads $0 = 10$ and there is no solution. Otherwise $x = \\frac{10}{k + 1}$, which is an integer exactly when $k + 1$ divides 10: $k + 1 \\in \\{1, 2, 5, 10, -1, -2, -5, -10\\}$. That gives $k = 0, 1, 4, 9, -2, -3, -6, -11$, which is 8 values (the negative divisors are easy to forget).",
-   "source": "original",
+   "difficulty": 2,
    "type": "free-response",
-   "answer": "8"
+   "prompt": "Two drones spray a field, each at its own constant rate. If drone $A$ sprays for 2 hours and drone $B$ sprays for 6 hours, they cover a total of 47% of the field. If drone $A$ sprays for 4 hours and drone $B$ sprays for 2 hours, they cover a total of 39% of the field. No part of the field is sprayed twice. If both drones spray at the same time, how many hours will they take to cover the entire field?",
+   "answer": "8",
+   "explanation": "Let $a$ and $b$ be the percentages of the field that drones $A$ and $B$ cover per hour. Then $2a + 6b = 47$ and $4a + 2b = 39$. Multiplying the second equation by 3 gives $12a + 6b = 117$. Subtracting the first equation gives $10a = 70$, so $a = 7$, and then $2b = 39 - 28 = 11$, so $b = 5.5$. Together the drones cover $7 + 5.5 = 12.5$ percent of the field per hour, so covering 100% takes $\\frac{100}{12.5} = 8$ hours.",
+   "source": "original"
   },
   {
-   "id": "b-linear-systems-0216",
+   "id": "b-linear-systems-0515",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "The reading $R$, in kilograms, on a miscalibrated scale is a linear function of the true mass of the object on it. When box $P$ alone is on the scale, it reads 21.4 kilograms. When box $Q$ alone is on the scale, it reads 31.8 kilograms. When both boxes are on the scale together, it reads 52.6 kilograms. What does the scale read, in kilograms, when nothing is on it?",
-   "explanation": "Write $R = aM + b$, where $M$ is the true mass and $b$ is the reading with nothing on the scale. With true masses $p$ and $q$: $ap + b = 21.4$, $aq + b = 31.8$, and $a(p + q) + b = 52.6$. Adding the first two equations gives $a(p + q) + 2b = 53.2$. Subtracting the third equation gives $b = 53.2 - 52.6 = 0.6$. Although $a$, $p$, and $q$ cannot be found individually, the empty-scale reading is 0.6 kilogram.",
-   "source": "original",
    "type": "free-response",
-   "answer": "0.6",
+   "prompt": "An oak tree and a pine tree were planted on the same day, and each has grown at its own constant rate since then. Exactly 2 years after they were planted, the oak was 1.4 meters taller than the pine. Exactly 8 years after they were planted, the pine was 1 meter taller than the oak. How many years after they were planted were the two trees the same height?",
+   "answer": "5.5",
    "accept": [
-    ".6",
-    "3/5"
-   ]
+    "11/2"
+   ],
+   "explanation": "Because each height is a linear function of time, the difference $D$ (oak height minus pine height) is also linear: $D = mt + b$, where $t$ is the number of years after planting. The given facts are $D = 1.4$ at $t = 2$ and $D = -1$ at $t = 8$, so $2m + b = 1.4$ and $8m + b = -1$. Subtracting gives $6m = -2.4$, so $m = -0.4$, and then $b = 1.4 + 0.8 = 2.2$. The trees are the same height when $D = 0$: $-0.4t + 2.2 = 0$, so $t = 5.5$ years.",
+   "source": "original"
   },
   {
-   "id": "b-linear-systems-0217",
+   "id": "b-linear-systems-0516",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "A group of friends plans to split a restaurant bill equally. If 2 more friends joined and the same bill were split equally among everyone, each person would pay $\\$3$ less. If instead 1 friend left and the bill were split equally among the rest, each person would pay $\\$3$ more. What is the total amount of the bill?",
-   "explanation": "Let $n$ be the number of friends and $p$ each person's share, so the bill is $np$. The first condition gives $(n + 2)(p - 3) = np$; expanding, $np - 3n + 2p - 6 = np$, so $2p - 3n = 6$. The second gives $(n - 1)(p + 3) = np$, so $3n - p - 3 = 0$, or $3n - p = 3$. Adding the two linear equations gives $p = 9$, and then $n = 4$. The bill is $4 \\times 9 = 36$ dollars (check: $6 \\times 6 = 36$ and $3 \\times 12 = 36$).",
-   "source": "original",
+   "prompt": "A factory has 90 machines, each of which is a type P machine or a type Q machine. Each type P machine makes 120 parts per hour, and each type Q machine makes 75 parts per hour. If 10 of the type P machines were replaced with type Q machines, the total number of parts the factory makes per hour would decrease by 5%. How many type P machines does the factory have?",
    "choices": {
-    "A": "$\\$9$",
-    "B": "$\\$36$",
-    "C": "$\\$12$",
-    "D": "$\\$6$"
+    "A": "$40$",
+    "B": "$60$",
+    "C": "$75$",
+    "D": "$50$"
    },
-   "answer": "B",
+   "answer": "D",
+   "explanation": "Replacing one type P machine with a type Q machine lowers the hourly total by $120 - 75 = 45$ parts, so replacing 10 lowers it by 450 parts. This is 5% of the current total, so the factory currently makes $\\frac{450}{0.05} = 9{,}000$ parts per hour. Let $p$ and $q$ be the numbers of type P and type Q machines. Then $p + q = 90$ and $120p + 75q = 9{,}000$. Substituting $q = 90 - p$ gives $45p + 6{,}750 = 9{,}000$, so $p = 50$. Check: $50(120) + 40(75) = 9{,}000$ and $40(120) + 50(75) = 8{,}550$, which is 5% less.",
    "rationales": {
-    "A": "This is the share each friend pays in the original plan, not the total amount of the bill.",
-    "C": "This is the share each person would pay if 1 friend left, a neighbouring quantity, not the total bill.",
-    "D": "This is the share each person would pay if 2 more friends joined, not the total amount of the bill."
-   }
+    "A": "This is the number of type Q machines, $90 - 50$. It is also the number of type P machines that would remain after the replacement.",
+    "B": "This increases the current total of 9,000 parts by 5% before solving, using $45p + 6{,}750 = 9{,}450$, although 9,000 is already the current total.",
+    "C": "This divides the current total of 9,000 parts by 120, which treats every machine in the factory as a type P machine."
+   },
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0218",
@@ -186,27 +185,27 @@
    ]
   },
   {
-   "id": "b-linear-systems-0220",
+   "id": "b-linear-systems-0517",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "A flight leaves city $P$ at 9:00 a.m. local time and lands in city $Q$ at 11:00 a.m. local time on the same day. The return flight leaves city $Q$ at 1:00 p.m. local time and lands in city $P$ at 7:00 p.m. local time on the same day. Because of wind, the return flight takes exactly 1 hour longer than the outbound flight. How many minutes does the outbound flight take?",
-   "explanation": "Let $f$ be the outbound flight time in hours and $d$ the number of hours that city $Q$'s clocks are ahead of city $P$'s. Outbound: $9 + f + d = 11$, so $f + d = 2$. Return: leaving at 13:00 $Q$ time is $13 - d$ in $P$ time, and the flight lasts $f + 1$ hours, so $13 - d + f + 1 = 19$, giving $f - d = 5$. Adding, $2f = 7$, so $f = 3.5$ hours $= 210$ minutes (and $d = -1.5$: city $Q$ is 1.5 hours behind city $P$).",
-   "source": "original",
+   "prompt": "At kiosk 1, a fixed fee, in dollars, is subtracted from the amount a customer pays, and the remaining dollars are exchanged for euros at a constant rate. A customer who pays $\\$200$ receives 171 euros, and a customer who pays $\\$500$ receives 441 euros. Kiosk 2 charges no fee and gives 0.875 euro for each dollar. For what payment, in dollars, do the two kiosks give the same number of euros?",
    "choices": {
-    "A": "$90$",
-    "B": "$270$",
-    "C": "$120$",
-    "D": "$210$"
+    "A": "$360$",
+    "B": "$400$",
+    "C": "$350$",
+    "D": "$315$"
    },
-   "answer": "D",
+   "answer": "A",
+   "explanation": "Let $r$ be kiosk 1's rate, in euros per dollar, and $f$ its fee, in dollars. Then $r(200 - f) = 171$ and $r(500 - f) = 441$. Subtracting the first equation from the second gives $300r = 270$, so $r = 0.9$. Then $200 - f = \\frac{171}{0.9} = 190$, so $f = 10$. For a payment of $d$ dollars, the kiosks give the same number of euros when $0.9(d - 10) = 0.875d$. This gives $0.025d = 9$, so $d = 360$. Check: $0.9(350) = 315$ and $0.875(360) = 315$.",
    "rationales": {
-    "A": "This is the time difference between the two cities, 1.5 hours, which is the other unknown in the system, not the length of the flight.",
-    "B": "This is the length of the return flight, 4.5 hours; the outbound flight is 1 hour shorter.",
-    "C": "This takes the 2-hour difference between the local clock times as the flight time, ignoring the time difference between the cities."
-   }
+    "B": "This subtracts the 10-dollar fee after the exchange, as if it were 10 euros, and solves $0.9d - 10 = 0.875d$.",
+    "C": "This moves the fee to the wrong kiosk's expression, solving $0.9d = 0.875(d + 10)$, which gives $0.025d = 8.75$.",
+    "D": "This is the number of euros that each kiosk gives at the matching payment, not the payment in dollars."
+   },
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0221",
@@ -232,40 +231,40 @@
    }
   },
   {
-   "id": "b-linear-systems-0222",
+   "id": "b-linear-systems-0518",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, the graphs of $y = kx + 3$ and $y = 2x - 5$, where $k$ is a constant, intersect at a point in quadrant IV (where $x > 0$ and $y < 0$). Which of the following describes all possible values of $k$?",
-   "explanation": "Setting $kx + 3 = 2x - 5$ gives $(2 - k)x = 8$, so $x = \\frac{8}{2 - k}$ (for $k \\neq 2$). For $x > 0$ we need $2 - k > 0$, so $k < 2$. Then $y = 2x - 5 = \\frac{16}{2 - k} - 5 = \\frac{6 + 5k}{2 - k}$. With a positive denominator, $y < 0$ requires $6 + 5k < 0$, so $k < -\\frac{6}{5}$. Both conditions hold exactly when $k < -\\frac{6}{5}$. For example, $k = -2$ gives the point $(2, -1)$.",
-   "source": "original",
+   "prompt": "In the $xy$-plane, line $\\ell$ has a slope of $-\\frac{3}{2}$ and intersects the graph of $y = 2x + 1$ at a point whose $x$-coordinate and $y$-coordinate have a sum of 13. What is the $x$-coordinate of the $x$-intercept of line $\\ell$?",
    "choices": {
-    "A": "$k < 2$",
-    "B": "$-\\frac{6}{5} < k < 2$",
-    "C": "$k > 2$",
-    "D": "$k < -\\frac{6}{5}$"
+    "A": "$15$",
+    "B": "$10$",
+    "C": "$4$",
+    "D": "$-2$"
    },
-   "answer": "D",
+   "answer": "B",
+   "explanation": "The intersection point $(x, y)$ satisfies both $y = 2x + 1$ and $x + y = 13$. Substituting, $x + 2x + 1 = 13$, so $x = 4$ and $y = 9$. Line $\\ell$ passes through $(4, 9)$ with slope $-\\frac{3}{2}$, so its equation is $y - 9 = -\\frac{3}{2}(x - 4)$. At the $x$-intercept, $y = 0$: $-9 = -\\frac{3}{2}(x - 4)$, so $x - 4 = 6$ and $x = 10$.",
    "rationales": {
-    "A": "This guarantees only that the intersection has a positive $x$-coordinate, $x = \\frac{8}{2 - k}$; it ignores the requirement that $y$ be negative.",
-    "B": "This describes the values for which both coordinates are positive, which puts the intersection in quadrant I, not quadrant IV.",
-    "C": "For these values $2 - k$ is negative, so $x = \\frac{8}{2 - k}$ is negative and the intersection lies to the left of the $y$-axis."
-   }
+    "A": "This is the $y$-coordinate of the $y$-intercept of line $\\ell$, since $9 + \\frac{3}{2}(4) = 15$, rather than the $x$-intercept.",
+    "C": "This is the $x$-coordinate of the point where line $\\ell$ meets the graph of $y = 2x + 1$, not where it crosses the $x$-axis.",
+    "D": "This uses a slope of $\\frac{3}{2}$ instead of $-\\frac{3}{2}$, which gives the line $y = \\frac{3}{2}x + 3$ and an $x$-intercept at $-2$."
+   },
+   "source": "original"
   },
   {
-   "id": "b-linear-systems-0223",
+   "id": "b-linear-systems-0519",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "An up escalator moves at a constant speed, and a fixed number of its steps are visible at any moment, from bottom to top. Lena walks up the moving escalator at a rate of 1 step per second and steps on 20 steps before reaching the top. Her brother walks up the same moving escalator at a rate of 2 steps per second and steps on 30 steps before reaching the top. How many steps of the escalator are visible?",
-   "explanation": "Let $N$ be the number of visible steps and $e$ the escalator's speed in steps per second. Lena takes 20 steps at 1 step per second, so she rides for 20 seconds, during which the escalator carries her $20e$ steps: $N = 20 + 20e$. Her brother takes 30 steps at 2 steps per second, so he rides for 15 seconds: $N = 30 + 15e$. Setting these equal, $20 + 20e = 30 + 15e$, so $e = 2$ and $N = 20 + 40 = 60$.",
-   "source": "original",
    "type": "free-response",
-   "answer": "60"
+   "prompt": "On Monday, a plant nursery sold 14 ferns and 9 cacti for a total of $\\$157$. On Tuesday, the price of each fern was $\\$1$ lower than on Monday, and the price of each cactus was 20% higher than on Monday. The nursery sold the same number of ferns and the same number of cacti on Tuesday as on Monday, for a total of $\\$152$. What was the price, in dollars, of a cactus on Tuesday?",
+   "answer": "6",
+   "explanation": "Let $f$ and $c$ be Monday's prices, in dollars, of a fern and a cactus. Monday's sales give $14f + 9c = 157$. Tuesday's prices were $f - 1$ and $1.2c$, so $14(f - 1) + 9(1.2c) = 152$, which simplifies to $14f + 10.8c = 166$. Subtracting the first equation from this one gives $1.8c = 9$, so $c = 5$. That is Monday's price. Tuesday's price was $1.2(5) = 6$ dollars. Check: $f = \\frac{157 - 45}{14} = 8$, and $14(7) + 9(6) = 98 + 54 = 152$.",
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0224",
@@ -340,17 +339,17 @@
    "answer": "5"
   },
   {
-   "id": "b-linear-systems-0228",
+   "id": "b-linear-systems-0520",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, two sides of a parallelogram lie on the lines $2x - y = 1$ and $x + y = 8$. The vertex of the parallelogram opposite the intersection point of these two lines is $(8, 9)$. One other vertex of the parallelogram lies on the line $2x - y = 1$. What is the $y$-coordinate of that vertex?",
-   "explanation": "The two lines meet at $(3, 5)$: adding them gives $3x = 9$, so $x = 3$ and $y = 5$. The vertex on $2x - y = 1$ (other than $(3, 5)$) is where that line meets the side through $(8, 9)$ parallel to $x + y = 8$, which is $x + y = 17$. Solving $2x - y = 1$ and $x + y = 17$: $3x = 18$, so $x = 6$ and $y = 11$. (The fourth vertex is $(5, 3)$, on $x + y = 8$; check: the diagonals' midpoints, of $(3, 5)$ and $(8, 9)$ and of $(6, 11)$ and $(5, 3)$, are both $(5.5, 7)$.)",
-   "source": "original",
    "type": "free-response",
-   "answer": "11"
+   "prompt": "A rectangular sheet of metal has a perimeter of 90 centimeters. A strip 3 centimeters wide is cut off along one of the longer sides, and a strip 2 centimeters wide is cut off along one of the shorter sides. The length of the rectangle that remains is $\\frac{5}{3}$ of its width. What was the area, in square centimeters, of the original sheet?",
+   "answer": "486",
+   "explanation": "Let $L$ and $W$ be the length and width, in centimeters, of the original sheet, so $L + W = 45$. A strip cut along a longer side reduces the width, so the new width is $W - 3$. A strip cut along a shorter side reduces the length, so the new length is $L - 2$. Then $L - 2 = \\frac{5}{3}(W - 3)$, so $L = \\frac{5}{3}W - 3$. Substituting into $L + W = 45$ gives $\\frac{8}{3}W = 48$, so $W = 18$ and $L = 27$. The original area was $27(18) = 486$ square centimeters. Check: $\\frac{25}{15} = \\frac{5}{3}$.",
+   "source": "original"
   },
   {
    "id": "b-linear-systems-0229",

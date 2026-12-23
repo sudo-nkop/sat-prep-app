@@ -492,25 +492,25 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0174",
+   "id": "b-probability-0505",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "For a certain weekend, the probability of rain on Saturday is $0.4$ and the probability of rain on Sunday is $0.3$, and rain on the two days is independent. Given that it rains on at least one of the two days, what is the probability that it rains on both days?",
+   "prompt": "Two trail cameras are placed along a path. When an animal walks by, the first camera takes a photo with probability $0.7$, and the second camera takes a photo with probability $0.4$, independently of the first. Given that exactly one of the two cameras takes a photo of an animal that walks by, what is the probability that it is the first camera?",
    "choices": {
-    "A": "$\\frac{3}{25}$",
-    "B": "$\\frac{6}{29}$",
-    "C": "$\\frac{23}{29}$",
-    "D": "$\\frac{6}{35}$"
+    "A": "$\\frac{21}{50}$",
+    "B": "$\\frac{7}{9}$",
+    "C": "$\\frac{7}{11}$",
+    "D": "$\\frac{27}{50}$"
    },
    "answer": "B",
-   "explanation": "Rain on both days: $0.4(0.3)=0.12$. Rain on at least one day: $1-(0.6)(0.7)=1-0.42=0.58$. Since rain on both days is part of rain on at least one day, the conditional probability is $\\frac{0.12}{0.58}=\\frac{12}{58}=\\frac{6}{29}$.",
+   "explanation": "Exactly one camera takes a photo in two ways. The first camera takes a photo and the second does not with probability $0.7 \\times 0.6 = 0.42$. The second camera takes a photo and the first does not with probability $0.3 \\times 0.4 = 0.12$. So the probability that exactly one camera takes a photo is $0.42 + 0.12 = 0.54$. Given that this happens, the probability that it is the first camera is $\\frac{0.42}{0.54} = \\frac{7}{9}$.",
    "rationales": {
-    "A": "This is $0.4(0.3)=0.12$, the unconditional probability of rain on both days; it ignores the given information.",
-    "C": "This is the probability that it rains on exactly one day, given rain on at least one day, the complementary case.",
-    "D": "This divides by $0.4+0.3=0.7$, which double-counts the weekends with rain on both days in the denominator."
+    "A": "This is the probability that only the first camera takes a photo, $0.42$, without dividing by the probability of the given condition.",
+    "C": "This is $\\frac{0.7}{0.7 + 0.4}$, which does not require that the other camera takes no photo.",
+    "D": "This is the probability of the given condition, that exactly one camera takes a photo, $0.54$."
    },
    "source": "original"
   }

@@ -168,26 +168,26 @@
    }
   },
   {
-   "id": "b-linear-systems-0129",
+   "id": "b-linear-systems-0502",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "source": "original",
-   "difficulty": 3,
-   "prompt": "$kx + 3y = 4$\n$4x + (k + 4)y = 8$\n\nIn the given system of equations, $k$ is a constant. For which value or values of $k$ does the system have no solution?",
+   "difficulty": 2,
+   "prompt": "Each week, a delivery driver is paid a fixed amount plus a certain amount for each delivery made. The driver was paid $\\$660$ for a week with 120 deliveries and $\\$750$ for a week with 150 deliveries. The next week, the fixed amount stayed the same, but the amount paid for each delivery was $\\$1$ greater, and the driver was paid $\\$840$. How many deliveries did the driver make that week?",
    "choices": {
-    "A": "$2$ only",
-    "B": "$-6$ only",
-    "C": "$-6$ and $2$",
-    "D": "$6$ only"
+    "A": "$210$",
+    "B": "$135$",
+    "C": "$180$",
+    "D": "$165$"
    },
    "answer": "B",
-   "explanation": "For no solution the coefficients must be proportional, $\\frac{k}{4} = \\frac{3}{k+4}$, while the constants are not in that same ratio. Cross-multiplying gives $k^2 + 4k = 12$, so $(k + 6)(k - 2) = 0$ and $k = -6$ or $k = 2$. If $k = 2$, every ratio equals $\\frac{1}{2}$, including $\\frac{4}{8}$, so the equations are the same line and there are infinitely many solutions. If $k = -6$, the coefficient ratio is $-\\frac{3}{2}$ but the constant ratio is $\\frac{1}{2}$, so the lines are parallel and distinct. Only $k = -6$ works.",
+   "explanation": "Let $f$ be the fixed amount and $r$ the original amount for each delivery, in dollars. The first two weeks give $f + 120r = 660$ and $f + 150r = 750$. Subtracting the first equation from the second gives $30r = 90$, so $r = 3$, and then $f = 660 - 120(3) = 300$. In the last week the amount for each delivery was $3 + 1 = 4$ dollars. If the driver made $n$ deliveries, then $300 + 4n = 840$, so $4n = 540$ and $n = 135$. Check: $300 + 4(135) = 300 + 540 = 840$.",
    "rationales": {
-    "A": "With $k = 2$ the second equation is exactly twice the first, so the lines coincide and the system has infinitely many solutions, not none.",
-    "C": "Both values make the slopes equal, but $k = 2$ also makes the constants proportional, giving identical lines rather than parallel ones.",
-    "D": "This reverses the sign of the valid root; with $k = 6$ the coefficient ratios are $\\frac{3}{2}$ and $\\frac{3}{10}$, so the lines intersect once."
+    "A": "This leaves out the fixed amount of $\\$300$ and solves $4n = 840$, as if the driver were paid only for deliveries.",
+    "C": "This uses the original amount of $\\$3$ for each delivery instead of the new amount of $\\$4$, solving $300 + 3n = 840$.",
+    "D": "This uses the new amount of $\\$4$ for each delivery to find the fixed amount, $660 - 4(120) = 180$, and then solves $180 + 4n = 840$."
    }
   },
   {
@@ -253,26 +253,26 @@
    }
   },
   {
-   "id": "b-linear-systems-0133",
+   "id": "b-linear-systems-0503",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
    "source": "original",
    "difficulty": 3,
-   "prompt": "$ax + by = 12$\n$bx + ay = 13$\n\nIn the given system of equations, $a$ and $b$ are constants. If $(2, 3)$ is a solution to the system, what is the value of $a + b$?",
+   "prompt": "$3x + 4y = c$\n$x - 2y = d$\n\nIn the given system of equations, $c$ and $d$ are constants. The solution to the system is $(h, k)$. Which of the following systems has the solution $(h + 2, k - 1)$?",
    "choices": {
-    "A": "$1$",
-    "B": "$3$",
-    "C": "$5$",
-    "D": "$25$"
+    "A": "$3x + 4y = c - 2$ and $x - 2y = d - 4$",
+    "B": "$3x + 4y = c + 10$ and $x - 2y = d$",
+    "C": "$3x + 4y = c + 6$ and $x - 2y = d + 2$",
+    "D": "$3x + 4y = c + 2$ and $x - 2y = d + 4$"
    },
-   "answer": "C",
-   "explanation": "Substituting $x = 2$, $y = 3$ gives $2a + 3b = 12$ and $2b + 3a = 13$. Adding these equations gives $5a + 5b = 25$, so $a + b = 5$. (Solving fully gives $a = 3$ and $b = 2$, which confirms the sum.)",
+   "answer": "D",
+   "explanation": "Since $(h, k)$ is the solution to the given system, $3h + 4k = c$ and $h - 2k = d$. Substitute $x = h + 2$ and $y = k - 1$ into each left side. First, $3(h + 2) + 4(k - 1) = 3h + 4k + 6 - 4 = c + 2$. Next, $(h + 2) - 2(k - 1) = h - 2k + 2 + 2 = d + 4$. So $(h + 2, k - 1)$ is the solution to $3x + 4y = c + 2$ and $x - 2y = d + 4$.",
    "rationales": {
-    "A": "This is $a - b$, found by subtracting the equations; the question asks for the sum.",
-    "B": "This is the value of $a$ alone, an intermediate result if the system is solved completely.",
-    "D": "This is $5a + 5b$, the sum of the two equations, before dividing by 5."
+    "A": "This changes the constants in the wrong direction; this system has the solution $(h - 2, k + 1)$.",
+    "B": "This adds 1 to $k$ instead of subtracting 1; this system has the solution $(h + 2, k + 1)$.",
+    "C": "This accounts for the change in the $x$-value only; this system has the solution $(h + 2, k)$."
    }
   },
   {

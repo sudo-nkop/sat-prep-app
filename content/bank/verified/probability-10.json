@@ -1,0 +1,345 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0263",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A rectangular field measures $12$ meters by $8$ meters. A drone lands at a point selected at random in the field. Given that the drone lands more than $1$ meter from every edge of the field, what is the probability that it lands more than $2$ meters from every edge of the field?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{8}{15}$",
+    "C": "$\\frac{7}{15}$",
+    "D": "$\\frac{60}{77}$"
+   },
+   "answer": "B",
+   "explanation": "The points more than $1$ meter from every edge form a rectangle that is shorter by $1$ meter at both ends of each dimension: $10$ meters by $6$ meters, with area $60$ square meters. The points more than $2$ meters from every edge form a rectangle measuring $8$ meters by $4$ meters, with area $32$ square meters, and it lies entirely inside the first one. Because the drone is known to be in the $60$-square-meter region, the probability is $\\frac{32}{60} = \\frac{8}{15}$.",
+   "rationales": {
+    "A": "This divides $32$ by the area of the whole field, $96$ square meters, and ignores the given condition.",
+    "C": "This is the probability of the opposite event, landing between $1$ and $2$ meters from the nearest edge, given the condition.",
+    "D": "This takes each distance off only one end of each dimension, giving $10 \\times 6$ and $11 \\times 7$ rectangles."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0264",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A small circle is inscribed in a square, so that the circle touches all four sides of the square. The square is inscribed in a large circle, so that all four vertices of the square lie on the large circle. A point is selected at random inside the large circle. What is the probability that the point is inside the square but outside the small circle?",
+   "choices": {
+    "A": "$1 - \\frac{\\pi}{4}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$1 - \\frac{2}{\\pi}$",
+    "D": "$\\frac{2}{\\pi} - \\frac{1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let the small circle have radius $1$. The square then has side length $2$ and area $4$. The large circle's diameter is the square's diagonal, $2\\sqrt{2}$, so its radius is $\\sqrt{2}$ and its area is $2\\pi$. The region inside the square but outside the small circle has area $4 - \\pi$. The probability is $\\frac{4 - \\pi}{2\\pi} = \\frac{2}{\\pi} - \\frac{1}{2}$, which is about $0.137$.",
+   "rationales": {
+    "A": "This divides the region's area by the area of the square, $\\frac{4 - \\pi}{4}$, but the point is selected from the large circle.",
+    "B": "This is the probability that the point is outside the small circle, and it includes the points outside the square.",
+    "C": "This is the probability that the point is outside the square, in the four regions between the square and the large circle."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0265",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A hiking club has two groups. Group $1$ has $26$ experienced hikers and $8$ new hikers, and group $2$ has $10$ experienced hikers and $16$ new hikers. Some of the experienced hikers move from group $1$ to group $2$, and no other changes occur. After the move, the probability that a member selected at random from group $1$ is a new hiker is equal to the probability that a member selected at random from group $2$ is a new hiker. How many experienced hikers moved?",
+   "type": "free-response",
+   "answer": "14",
+   "explanation": "The numbers of new hikers do not change: $8$ in group $1$ and $16$ in group $2$. For the two proportions of new hikers to be equal, the group sizes must be in the same ratio as $8:16$, so group $2$ must be twice as large as group $1$. The club has $34 + 26 = 60$ members, so after the move group $1$ has $20$ and group $2$ has $40$. Group $1$ started with $34$ members, so $34 - 20 = 14$ moved. Check: $\\frac{8}{20} = \\frac{16}{40} = \\frac{2}{5}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0267",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Club | Number of members |\n| Art | 32 |\n| Music | 30 |\n| Chess | 22 |",
+   "prompt": "Each of $60$ students belongs to either one or two of the three clubs in the table, and no student belongs to all three. The table shows the number of members in each club. There are $9$ students who belong to both the art club and the music club, and $8$ students who belong to both the art club and the chess club. If one of the students who belong to exactly one club is selected at random, what is the probability that the student belongs to the art club?",
+   "choices": {
+    "A": "$\\frac{8}{21}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{5}{12}$",
+    "D": "$\\frac{8}{15}$"
+   },
+   "answer": "C",
+   "explanation": "The club totals add to $32 + 30 + 22 = 84$, which counts each student in two clubs twice. So $84 - 60 = 24$ students belong to two clubs, and $60 - 24 = 36$ belong to exactly one. Of the art club's $32$ members, $9 + 8 = 17$ also belong to another club, so $32 - 17 = 15$ belong to the art club only. The probability is $\\frac{15}{36} = \\frac{5}{12}$.",
+   "rationales": {
+    "A": "This is $\\frac{32}{84}$, the art club's share of all memberships, which counts students in two clubs twice and includes them.",
+    "B": "This divides the $15$ students who are only in the art club by all $60$ students instead of by the $36$ in exactly one club.",
+    "D": "This is $\\frac{32}{60}$, the probability that any one of the $60$ students is in the art club, without the exactly-one-club condition."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0268",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A bag contains only red tiles and blue tiles. If $1$ red tile were removed from the bag, the probability of selecting a red tile at random from the bag would be $\\frac{1}{3}$. If instead $1$ blue tile were removed from the bag, the probability of selecting a red tile at random would be $\\frac{2}{5}$. With no tiles removed, what is the probability of selecting a red tile at random from the bag?",
+   "choices": {
+    "A": "$\\frac{11}{30}$",
+    "B": "$\\frac{3}{5}$",
+    "C": "$\\frac{5}{16}$",
+    "D": "$\\frac{3}{8}$"
+   },
+   "answer": "D",
+   "explanation": "Let the bag have $r$ red tiles and $n$ tiles in all. In both cases, $n - 1$ tiles remain. The conditions are $\\frac{r - 1}{n - 1} = \\frac{1}{3}$ and $\\frac{r}{n - 1} = \\frac{2}{5}$. Subtracting the first from the second gives $\\frac{1}{n - 1} = \\frac{2}{5} - \\frac{1}{3} = \\frac{1}{15}$, so $n = 16$ and $r = \\frac{2}{5}(15) = 6$. With no tiles removed, the probability is $\\frac{6}{16} = \\frac{3}{8}$.",
+   "rationales": {
+    "A": "This averages $\\frac{1}{3}$ and $\\frac{2}{5}$, but the original probability is not halfway between the two.",
+    "B": "This is the ratio of red tiles to blue tiles, $6$ to $10$, rather than red tiles to all tiles.",
+    "C": "This uses the $5$ red tiles left after a red tile is removed, but divides by the original $16$ tiles."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0269",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A bag contains $22$ marbles, each either red or blue, with at least $2$ of each color. Two marbles are selected at random from the bag, without replacement. The probability that both marbles are red is equal to the probability that the two marbles are different colors. How many red marbles are in the bag?",
+   "type": "free-response",
+   "answer": "15",
+   "explanation": "Let there be $r$ red marbles and $22 - r$ blue marbles. The probability that both are red is $\\frac{r}{22} \\cdot \\frac{r - 1}{21}$. Different colors can occur in two orders, red then blue or blue then red, so that probability is $2 \\cdot \\frac{r}{22} \\cdot \\frac{22 - r}{21}$. Setting these equal and dividing by the common factors gives $r - 1 = 2(22 - r)$, so $3r = 45$ and $r = 15$. Check: $15 \\cdot 14 = 210$ and $2 \\cdot 15 \\cdot 7 = 210$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0272",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In triangle $ABC$, point $D$ lies on side $AB$ and point $E$ lies on side $AC$ so that $DE$ is parallel to $BC$ and $AD:DB = 2:3$. A point is selected at random inside triangle $ABC$. Given that the point is not inside triangle $ADE$, what is the probability that the point is inside triangle $DBE$?",
+   "choices": {
+    "A": "$\\frac{6}{25}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{2}{7}$",
+    "D": "$\\frac{5}{7}$"
+   },
+   "answer": "C",
+   "explanation": "Let triangle $ABC$ have area $25$. Because $DE$ is parallel to $BC$, triangle $ADE$ is similar to triangle $ABC$ with ratio $\\frac{AD}{AB} = \\frac{2}{5}$, so its area is $\\frac{4}{25}(25) = 4$. The rest of triangle $ABC$ has area $21$. Triangles $ADE$ and $DBE$ have bases $AD$ and $DB$ on the same line and share the vertex $E$, so their areas are in the ratio $2:3$, and triangle $DBE$ has area $6$. The probability is $\\frac{6}{21} = \\frac{2}{7}$.",
+   "rationales": {
+    "A": "This compares triangle $DBE$ with all of triangle $ABC$ and ignores the condition that the point is not in triangle $ADE$.",
+    "B": "This assumes that segment $BE$ splits the region below $DE$ into equal areas, but $BC$ is longer than $DE$.",
+    "D": "This is the probability that the point is in triangle $BCE$, the other part of the region below $DE$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0273",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Size | Percent of drinks sold | Percent of that size served iced |\n| Small | $30\\%$ | $20\\%$ |\n| Medium | $45\\%$ | $40\\%$ |\n| Large | $25\\%$ |  |",
+   "prompt": "The table shows, for each size of drink a café sold last week, the percent of all the drinks sold that were that size and the percent of the drinks of that size that were served iced. One entry is missing. If one of the iced drinks is selected at random, the probability that it was a large drink is $\\frac{2}{5}$. If one of the drinks that were not served iced is selected at random, what is the probability that it was a medium drink?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{9}{20}$",
+    "C": "$\\frac{9}{22}$",
+    "D": "$\\frac{27}{100}$"
+   },
+   "answer": "B",
+   "explanation": "Suppose $100$ drinks were sold. Iced small drinks number $0.2(30) = 6$, and iced medium drinks number $0.4(45) = 18$, for a total of $24$. Large drinks are $\\frac{2}{5}$ of the iced drinks, so these $24$ are the other $\\frac{3}{5}$, and there were $24 \\div \\frac{3}{5} = 40$ iced drinks. That leaves $60$ drinks that were not iced. Of the medium drinks, $45 - 18 = 27$ were not iced, so the probability is $\\frac{27}{60} = \\frac{9}{20}$.",
+   "rationales": {
+    "A": "This is the probability that a medium drink was not iced, which reverses the condition in the question.",
+    "C": "This reads $\\frac{2}{5}$ as the fraction of large drinks that were iced, which gives $34$ iced drinks instead of $40$.",
+    "D": "This divides the $27$ medium drinks that were not iced by all $100$ drinks instead of by the $60$ that were not iced."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0274",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Each employee at a company commutes in exactly one way: by train, by bike, or by car. The probability that a randomly selected employee commutes by train is $\\frac{2}{5}$. Then $12$ of the employees who commute by train switch to commuting by bike, and no other changes occur. After the switch, the probability that a randomly selected employee commutes by train is $\\frac{3}{10}$, and the probability that a randomly selected bike commuter is one of the employees who switched is $\\frac{3}{8}$. What is the probability that a randomly selected employee commutes by car?",
+   "choices": {
+    "A": "$\\frac{4}{15}$",
+    "B": "$\\frac{8}{15}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{13}{30}$"
+   },
+   "answer": "D",
+   "explanation": "The company's total number of employees $N$ does not change, so the $12$ who switched account for the drop in the train probability: $\\frac{2}{5}N - \\frac{3}{10}N = 12$, or $\\frac{1}{10}N = 12$, and $N = 120$. After the switch, $\\frac{3}{10}(120) = 36$ commute by train. The $12$ who switched are $\\frac{3}{8}$ of the bike commuters, so there are $32$ bike commuters. The remaining $120 - 36 - 32 = 52$ commute by car, and $\\frac{52}{120} = \\frac{13}{30}$.",
+   "rationales": {
+    "A": "This is the probability that an employee commutes by bike after the switch, $\\frac{32}{120}$, not by car.",
+    "B": "This subtracts the $36$ train commuters after the switch but only the $20$ bike commuters from before it.",
+    "C": "This subtracts the $48$ train commuters from before the switch and the $32$ bike commuters from after it, so $12$ people are counted twice."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0275",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A drawer contains $5$ pairs of gloves, and each pair is a different color, for a total of $10$ gloves. Three gloves are selected at random from the drawer, without replacement. What is the probability that no two of the selected gloves are the same color?",
+   "choices": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{8}{9}$",
+    "D": "$\\frac{12}{25}$"
+   },
+   "answer": "A",
+   "explanation": "The first glove can be any glove. Then $9$ gloves remain, and only $1$ of them matches the first glove's color, so the second glove is a different color with probability $\\frac{8}{9}$. Then $8$ gloves remain, and $2$ of them match one of the first two colors, so the third glove is a new color with probability $\\frac{6}{8}$. The probability that all three colors are different is $\\frac{8}{9} \\cdot \\frac{6}{8} = \\frac{2}{3}$.",
+   "rationales": {
+    "B": "This is the probability that two of the three gloves do match, which is the opposite of the event asked about.",
+    "C": "This checks only that the second glove differs from the first and leaves out the condition on the third glove.",
+    "D": "This treats the selections as made with replacement, $\\frac{8}{10} \\cdot \\frac{6}{10}$, but the gloves are not put back."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0276",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a certain school, the ratio of juniors to seniors is $4:5$. The number of juniors who do not play a sport is equal to the number of seniors who do not play a sport. If one of the juniors and seniors who play a sport is selected at random, the probability that the student is a junior is $\\frac{3}{8}$. If one of all the juniors and seniors is selected at random, what is the probability that the student plays a sport?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{4}{9}$",
+    "C": "$\\frac{5}{9}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "answer": "B",
+   "explanation": "Let there be $4k$ juniors and $5k$ seniors, and let $n$ students in each class not play a sport. Then $4k - n$ juniors and $5k - n$ seniors play a sport. There are $k$ more seniors than juniors who play. Juniors are $\\frac{3}{8}$ of the players and seniors are $\\frac{5}{8}$, so the difference $k$ is $\\frac{2}{8} = \\frac{1}{4}$ of the players, and there are $4k$ players. The probability is $\\frac{4k}{9k} = \\frac{4}{9}$. Check: $1.5k$ juniors and $2.5k$ seniors play, and $2.5k$ in each class do not.",
+   "rationales": {
+    "A": "This is the probability that a senior plays a sport, $\\frac{2.5k}{5k}$, rather than any junior or senior.",
+    "C": "This is the probability that the selected student does not play a sport, $\\frac{5k}{9k}$.",
+    "D": "This is the probability that the student is a junior who plays a sport, $\\frac{1.5k}{9k}$, and it leaves out the seniors who play."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0277",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A jar contains only red, blue, and green beads. If one bead is selected at random from the jar, the probability that it is red or blue is $0.7$, and the probability that it is blue or green is $0.5$. There are $36$ more red beads than green beads in the jar. How many blue beads must be added to the jar so that the probability of selecting a blue bead at random is $\\frac{2}{5}$?",
+   "type": "free-response",
+   "answer": "60",
+   "explanation": "The probability of green is $1 - 0.7 = 0.3$, and the probability of red is $1 - 0.5 = 0.5$, so the probability of blue is $0.2$. If there are $N$ beads, then $0.5N - 0.3N = 36$, so $N = 180$ and there are $0.2(180) = 36$ blue beads. Adding $n$ blue beads changes both the number of blue beads and the total: $\\frac{36 + n}{180 + n} = \\frac{2}{5}$. Then $180 + 5n = 360 + 2n$, so $3n = 180$ and $n = 60$. Check: $\\frac{96}{240} = \\frac{2}{5}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0278",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a certain town, $40\\%$ of the households have a garden. The probability that a randomly selected household with a garden composts food scraps is $0.3$ greater than the probability that a randomly selected household without a garden composts food scraps. Overall, $27\\%$ of the town's households compost food scraps. If one of the households that compost food scraps is selected at random, what is the probability that it has a garden?",
+   "choices": {
+    "A": "$\\frac{9}{20}$",
+    "B": "$\\frac{2}{5}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "C",
+   "explanation": "Let $x$ be the probability that a household without a garden composts. Then a household with a garden composts with probability $x + 0.3$, and overall $0.4(x + 0.3) + 0.6x = 0.27$. This simplifies to $x + 0.12 = 0.27$, so $x = 0.15$, and households with a garden compost with probability $0.45$. Out of $100$ households, $0.45(40) = 18$ have a garden and compost, and $27$ compost in all. The probability is $\\frac{18}{27} = \\frac{2}{3}$.",
+   "rationales": {
+    "A": "This is $0.45$, the probability that a household with a garden composts, which reverses the given condition.",
+    "B": "This is the share of all households that have a garden, but composting is more common among those households.",
+    "D": "This compares the rates directly, $\\frac{0.45}{0.45 + 0.15}$, as if equal numbers of households had and did not have a garden."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0279",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a survey, residents of a town were asked whether they own a cat and whether they own a dog. At least one resident surveyed owns both. If a resident surveyed who owns a cat is selected at random, the probability that the resident also owns a dog is greater than the probability that a randomly selected resident surveyed who owns a dog also owns a cat. Which of the following must be true about the residents surveyed?",
+   "choices": {
+    "A": "More of them own a cat than own a dog.",
+    "B": "More than half of those who own a cat also own a dog.",
+    "C": "More of them own both a cat and a dog than own only a cat.",
+    "D": "More of them own a dog than own a cat."
+   },
+   "answer": "D",
+   "explanation": "Let $b$ be the number of residents who own both, $c$ the number who own a cat, and $d$ the number who own a dog, where $b$ is counted in both $c$ and $d$. The two probabilities are $\\frac{b}{c}$ and $\\frac{b}{d}$. They have the same positive numerator, so $\\frac{b}{c} > \\frac{b}{d}$ means that $c < d$. More residents own a dog than own a cat. The numbers $b = 1$, $c = 10$, $d = 20$ meet the condition and show that $b$ can be a small part of $c$.",
+   "rationales": {
+    "A": "This reverses the comparison: with the same numerator, the greater probability has the smaller denominator, so there are fewer cat owners.",
+    "B": "The condition compares two probabilities but does not make either one large; $1$ of $10$ cat owners and $1$ of $20$ dog owners also fits.",
+    "C": "The condition does not limit how many own only a cat; with $1$ owning both, $9$ could own only a cat and $19$ only a dog."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0280",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A restaurant had $3$ times as many dine-in customers as takeout customers one evening. The probability that a randomly selected dine-in customer ordered dessert is $p$, where $0 < p < 1$, and the probability that a randomly selected takeout customer ordered dessert is $\\frac{p}{2}$. If one of the customers who did not order dessert is selected at random, which expression represents the probability that the customer was a takeout customer?",
+   "choices": {
+    "A": "$\\frac{2 - p}{8 - 7p}$",
+    "B": "$\\frac{2 - p}{4 - 3p}$",
+    "C": "$\\frac{2 - p}{8}$",
+    "D": "$\\frac{1}{7}$"
+   },
+   "answer": "A",
+   "explanation": "Let there be $n$ takeout customers and $3n$ dine-in customers. The number of takeout customers who did not order dessert is $n\\left(1 - \\frac{p}{2}\\right)$, and the number of dine-in customers who did not is $3n(1 - p)$. The probability is $\\frac{1 - \\frac{p}{2}}{1 - \\frac{p}{2} + 3(1 - p)} = \\frac{1 - \\frac{p}{2}}{4 - \\frac{7p}{2}}$. Multiplying the numerator and the denominator by $2$ gives $\\frac{2 - p}{8 - 7p}$. Check with $p = 0.4$ and $n = 10$: $8$ takeout and $18$ dine-in customers did not order dessert, and $\\frac{8}{26} = \\frac{1.6}{5.2}$.",
+   "rationales": {
+    "B": "This leaves out the factor of $3$, as if there were equal numbers of dine-in and takeout customers.",
+    "C": "This is the probability that a customer selected from all the customers was a takeout customer who did not order dessert.",
+    "D": "This is the probability that a customer who did order dessert was a takeout customer, $\\frac{0.5p}{0.5p + 3p}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0281",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Store | Satisfied | Not satisfied |\n| Store $1$ | $k$ | $60 - k$ |\n| Store $2$ | 30 | 45 |",
+   "prompt": "The table shows how many customers surveyed at each of two stores were satisfied, where $k$ is an integer. The probability that a randomly selected store $1$ customer in the survey was satisfied is greater than the probability that a randomly selected store $2$ customer in the survey was satisfied. If one of the satisfied customers is selected at random, the probability that the customer was from store $1$ is less than $\\frac{1}{2}$. How many possible values of $k$ are there?",
+   "choices": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$7$",
+    "D": "$29$"
+   },
+   "answer": "B",
+   "explanation": "Store $1$ had $60$ customers surveyed and store $2$ had $75$. The first condition is $\\frac{k}{60} > \\frac{30}{75} = \\frac{2}{5}$, so $k > 24$. The second condition is $\\frac{k}{k + 30} < \\frac{1}{2}$, so $2k < k + 30$ and $k < 30$. The integers that satisfy both conditions are $25$, $26$, $27$, $28$, and $29$, so there are $5$ possible values.",
+   "rationales": {
+    "A": "This includes one of the endpoints, $24$ or $30$, but both inequalities are strict, so neither value works.",
+    "C": "This includes both $24$ and $30$, where the compared probabilities are equal instead of one being greater.",
+    "D": "This is the greatest possible value of $k$, not the number of possible values."
+   },
+   "source": "original"
+  }
+ ]
+}

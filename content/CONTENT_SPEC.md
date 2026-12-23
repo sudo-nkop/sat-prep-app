@@ -53,6 +53,8 @@ The maintainer merges everything into `www/data/questions.json` at the end. Do n
 * **Choices are shuffled at runtime.** In `explanation` and `rationales`, never refer to a choice by its letter.
   Quote its text instead ("'As a result' fits because…"). If you must use a letter, write `[[B]]`.
 * `source` is always `"original"`.
+* Replacing a live question with a different one needs a new `id`: past tests are marked again from the current
+  question. A small wording or number fix that keeps the answer keeps the `id`.
 
 ### Free-response (math only, about 25% of math)
 

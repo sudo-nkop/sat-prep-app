@@ -293,16 +293,16 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-015",
+   "id": "c-nonlinear-equations-029",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 2,
-   "prompt": "If $x > 0$ and $x^2 + 10x = 39$, what is the value of $x$?",
+   "prompt": "If $x > 0$ and $(x + 4)(x - 1) = 3x + 60$, what is the value of $x$?",
    "type": "free-response",
-   "answer": "3",
-   "explanation": "Move everything to one side: $x^2 + 10x - 39 = 0$. Factor: $(x + 13)(x - 3) = 0$. So $x = -13$ or $x = 3$. Since $x > 0$, $x = 3$. Check: $9 + 30 = 39$.",
+   "answer": "8",
+   "explanation": "Expand the left side: $x^2 + 3x - 4 = 3x + 60$. Subtracting $3x$ from both sides leaves $x^2 - 4 = 60$, so $x^2 = 64$. The solutions are $8$ and $-8$, and $x > 0$, so $x = 8$. Check: $(12)(7) = 84$ and $3(8) + 60 = 84$.",
    "source": "original"
   },
   {
@@ -388,25 +388,25 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-020",
+   "id": "c-nonlinear-equations-030",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 3,
-   "prompt": "In the equation $x^2 - 8x + c = 0$, $c$ is a constant. If one solution is 3 more than the other, what is the value of $c$?",
+   "prompt": "In the $xy$-plane, the graph of $y = x^2 - 8x + c$, where $c$ is a constant, has two $x$-intercepts. When the graph is shifted down 9 units, the distance between its two $x$-intercepts is twice as great as before. What is the value of $c$?",
    "choices": {
-    "A": "$\\frac{39}{4}$",
-    "B": "$\\frac{55}{4}$",
-    "C": "$12$",
-    "D": "$15$"
+    "A": "$3$",
+    "B": "$7$",
+    "C": "$13$",
+    "D": "$19$"
    },
-   "answer": "B",
-   "explanation": "The solutions add to 8. If they are $r$ and $r + 3$, then $2r + 3 = 8$, so $r = \\frac{5}{2}$ and the solutions are $\\frac{5}{2}$ and $\\frac{11}{2}$. Their product is $c = \\frac{5}{2} \\cdot \\frac{11}{2} = \\frac{55}{4}$.",
+   "answer": "C",
+   "explanation": "Completing the square, $x^2 - 8x + c = 0$ becomes $(x - 4)^2 = 16 - c$, so the $x$-intercepts are $4 \\pm \\sqrt{16 - c}$ and the distance between them is $2\\sqrt{16 - c}$. The shifted graph is $y = x^2 - 8x + c - 9$, and the same steps give a distance of $2\\sqrt{25 - c}$. So $2\\sqrt{25 - c} = 2 \\cdot 2\\sqrt{16 - c}$, and squaring gives $25 - c = 4(16 - c)$. Then $3c = 39$ and $c = 13$. Check: the distances are $2\\sqrt{3}$ and $2\\sqrt{12} = 4\\sqrt{3}$.",
    "rationales": {
-    "A": "This corresponds to solutions $\\frac{3}{2}$ and $\\frac{13}{2}$, which add to 8 but differ by 5, not 3.",
-    "C": "This uses solutions 2 and 6, which differ by 4.",
-    "D": "This uses solutions 3 and 5, which differ by 2, not 3."
+    "A": "This is the value of $16 - c$, the number under the square root for the original graph, not the value of $c$.",
+    "B": "This solves $25 - c = 2(16 - c)$, which leaves the factor 2 unsquared; squaring both sides turns it into 4.",
+    "D": "This shifts the graph up 9 units instead of down, which leads to $7 - c = 4(16 - c)$; with $c = 19$, the original graph has no $x$-intercepts."
    },
    "source": "original"
   },
@@ -447,61 +447,61 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-023",
+   "id": "c-nonlinear-equations-031",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 3,
-   "prompt": "The equation $\\frac{1}{x} + \\frac{1}{x + 2} = \\frac{3}{4}$ has two solutions. What is their product?",
+   "prompt": "In the equation $\\frac{28}{x + k} = x - 1$, $k$ is a constant. If one solution to the equation is $x = 8$, what is the other solution?",
    "choices": {
-    "A": "$\\frac{8}{3}$",
-    "B": "$-\\frac{8}{3}$",
-    "C": "$-\\frac{2}{3}$",
-    "D": "$-8$"
+    "A": "$-4$",
+    "B": "$-3$",
+    "C": "$3$",
+    "D": "$4$"
    },
    "answer": "B",
-   "explanation": "Multiply by $4x(x + 2)$: $4(x + 2) + 4x = 3x(x + 2)$, so $8x + 8 = 3x^2 + 6x$, giving $3x^2 - 2x - 8 = 0$. This factors as $(3x + 4)(x - 2) = 0$, so $x = 2$ or $x = -\\frac{4}{3}$, and the product is $-\\frac{8}{3}$ (also $\\frac{c}{a}$).",
+   "explanation": "Substitute $x = 8$: $\\frac{28}{8 + k} = 7$, so $8 + k = 4$ and $k = -4$. The equation is $\\frac{28}{x - 4} = x - 1$. Multiplying both sides by $x - 4$ gives $28 = (x - 1)(x - 4) = x^2 - 5x + 4$, so $x^2 - 5x - 24 = 0$, or $(x - 8)(x + 3) = 0$. The other solution is $x = -3$. Check: $\\frac{28}{-3 - 4} = -4$, and $-3 - 1 = -4$.",
    "rationales": {
-    "A": "This drops the sign; $\\frac{c}{a} = \\frac{-8}{3}$ is negative because the roots have opposite signs.",
-    "C": "This uses $\\frac{b}{a}$, which relates to the sum of the roots, not the product.",
-    "D": "This forgets to divide the constant by the leading coefficient 3."
+    "A": "This is the value of the constant $k$, which has to be found first, not the other solution for $x$.",
+    "C": "This is a sign error in reading the solution from the factor $(x + 3)$; at $x = 3$, the left side is $-28$ and the right side is $2$.",
+    "D": "This is the value of $x$ that makes the denominator $x - 4$ equal to 0, so the equation is undefined there."
    },
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-024",
+   "id": "c-nonlinear-equations-032",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 3,
-   "prompt": "What is the positive value of $x$ that satisfies $x^4 - 13x^2 + 36 = 0$ and $x > 2$?",
+   "prompt": "In the equation $x^4 - 58x^2 + c = 0$, $c$ is a constant. If $7$ is a solution to the equation, what is the least positive solution?",
    "type": "free-response",
    "answer": "3",
-   "explanation": "Let $u = x^2$: $u^2 - 13u + 36 = 0$, so $(u - 4)(u - 9) = 0$ and $u = 4$ or $u = 9$. Then $x = \\pm 2$ or $x = \\pm 3$. The only solution greater than 2 is $x = 3$. Check: $81 - 117 + 36 = 0$.",
+   "explanation": "Substitute $x = 7$: $2{,}401 - 58(49) + c = 0$, so $2{,}401 - 2{,}842 + c = 0$ and $c = 441$. Let $u = x^2$. Then $u^2 - 58u + 441 = 0$, which factors as $(u - 49)(u - 9) = 0$, so $x^2 = 49$ or $x^2 = 9$. The solutions are $-7$, $-3$, $3$, and $7$, and the least positive one is $3$. Check: $81 - 58(9) + 441 = 81 - 522 + 441 = 0$.",
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-025",
+   "id": "c-nonlinear-equations-033",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 3,
-   "prompt": "In the equation $x^2 + kx + 9 = 0$, $k$ is a constant. For which values of $k$ does the equation have no real solutions?",
+   "prompt": "For which positive values of $k$ is there no rectangle that has a perimeter of $4k$ centimeters and an area of $6k$ square centimeters?",
    "choices": {
-    "A": "$-3 < k < 3$",
-    "B": "$k < -6$ or $k > 6$",
-    "C": "$k > 6$ only",
-    "D": "$-6 < k < 6$"
+    "A": "$0 < k < \\frac{3}{2}$",
+    "B": "$0 < k < 24$",
+    "C": "$k > 6$",
+    "D": "$0 < k < 6$"
    },
    "answer": "D",
-   "explanation": "There are no real solutions when the discriminant is negative: $k^2 - 4(1)(9) < 0$, so $k^2 < 36$, which means $-6 < k < 6$. For example, $k = 0$ gives $x^2 = -9$, which has no real solution.",
+   "explanation": "The length and width add to half the perimeter, $2k$. If one side is $x$, the other is $2k - x$, so the area condition is $x(2k - x) = 6k$, or $x^2 - 2kx + 6k = 0$. No rectangle exists when this equation has no real solutions, which happens when its discriminant is negative: $(-2k)^2 - 4(6k) < 0$, or $4k(k - 6) < 0$. Since $k$ is positive, this means $k < 6$. So there is no such rectangle when $0 < k < 6$. When $k \\ge 6$, the solutions are real and positive, so a rectangle exists.",
    "rationales": {
-    "A": "This compares $k$ with $\\sqrt{9} = 3$ instead of with $\\sqrt{36} = 6$, forgetting the factor of 4 in the discriminant.",
-    "B": "These values make the discriminant positive, which gives two real solutions.",
-    "C": "This ignores negative values of $k$; $k = -7$ also gives a positive discriminant, while $k = -5$ gives a negative one."
+    "A": "This uses the whole perimeter, $4k$, as the sum of the length and width; that sum is only half the perimeter, $2k$.",
+    "B": "This uses $k$ as the sum of the length and width; the four sides add to $4k$, so one length and one width add to $2k$.",
+    "C": "This reverses the inequality; when $k > 6$ the discriminant is positive, so the side lengths are real and the rectangle exists."
    },
    "source": "original"
   },
@@ -529,48 +529,48 @@
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-027",
+   "id": "c-nonlinear-equations-034",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
-   "difficulty": 3,
-   "prompt": "What is the sum of the solutions to $|2x - 5| = x + 1$?",
+   "difficulty": 2,
+   "prompt": "In the equation $|3x + k| = 21$, $k$ is a positive constant. If $x = 4$ is a solution to the equation, what is the sum of the two solutions?",
    "choices": {
-    "A": "$\\frac{22}{3}$",
-    "B": "$8$",
-    "C": "$\\frac{4}{3}$",
-    "D": "$6$"
+    "A": "$-6$",
+    "B": "$-10$",
+    "C": "$6$",
+    "D": "$22$"
    },
    "answer": "A",
-   "explanation": "Either $2x - 5 = x + 1$, giving $x = 6$, or $2x - 5 = -(x + 1)$, giving $3x = 4$ and $x = \\frac{4}{3}$. Both check: $|7| = 7$ and $\\left|-\\frac{7}{3}\\right| = \\frac{7}{3}$. The sum is $6 + \\frac{4}{3} = \\frac{22}{3}$.",
+   "explanation": "Since $x = 4$ is a solution, $|12 + k| = 21$, so $12 + k = 21$ or $12 + k = -21$. These give $k = 9$ or $k = -33$, and $k$ is positive, so $k = 9$. The equation $|3x + 9| = 21$ means $3x + 9 = 21$ or $3x + 9 = -21$, so $x = 4$ or $x = -10$. The sum of the solutions is $4 + (-10) = -6$.",
    "rationales": {
-    "B": "This writes the second case as $2x - 5 = -x + 1$, giving $x = 2$; but $|2(2) - 5| = 1$, not 3, so 2 is not a solution.",
-    "C": "This is only the second solution; $x = 6$ also satisfies the equation.",
-    "D": "This is only one solution; the case where $2x - 5$ is negative gives a second solution."
+    "B": "This is the second solution by itself; the question asks for the sum of both solutions, $4 + (-10)$.",
+    "C": "This drops the negative sign from the sum; the solutions are $4$ and $-10$, and the negative one is farther from 0.",
+    "D": "This uses $k = -33$, which gives solutions $4$ and $18$, but the question states that $k$ is positive."
    },
    "source": "original"
   },
   {
-   "id": "c-nonlinear-equations-028",
+   "id": "c-nonlinear-equations-035",
    "tier": "core",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-equations",
    "difficulty": 3,
-   "prompt": "The equation $x^2 - 6x + c = 0$, where $c$ is a constant, has two real solutions $r$ and $s$. If $r^2 + s^2 = 20$, what is the value of $c$?",
+   "prompt": "The equation $x^2 + bx + c = 0$, where $b$ and $c$ are constants, has solutions $-3$ and $8$. What is the positive solution to the equation $x^2 + bx + c = 12$?",
    "choices": {
-    "A": "$16$",
-    "B": "$4$",
-    "C": "$28$",
-    "D": "$8$"
+    "A": "$4$",
+    "B": "$8$",
+    "C": "$9$",
+    "D": "$20$"
    },
-   "answer": "D",
-   "explanation": "For $x^2 - 6x + c = 0$, the sum of the solutions is $r + s = 6$ and the product is $rs = c$. Since $(r + s)^2 = r^2 + s^2 + 2rs$, $36 = 20 + 2c$, so $c = 8$. Check: $x^2 - 6x + 8 = (x - 2)(x - 4)$, and $2^2 + 4^2 = 20$.",
+   "answer": "C",
+   "explanation": "Because the solutions are $-3$ and $8$, $x^2 + bx + c = (x + 3)(x - 8) = x^2 - 5x - 24$. Setting this equal to 12 gives $x^2 - 5x - 24 = 12$, so $x^2 - 5x - 36 = 0$, which factors as $(x - 9)(x + 4) = 0$. The solutions are $9$ and $-4$, and the positive one is $9$. Check: $81 - 45 - 24 = 12$.",
    "rationales": {
-    "A": "This solves $36 = 20 + c$, forgetting that $(r + s)^2$ contains $2rs$, not $rs$.",
-    "B": "This is one of the solutions, $x = 4$, not the constant $c$.",
-    "C": "This adds instead of subtracting, solving $2c = 36 + 20$; then the discriminant $36 - 112$ would be negative and there would be no real solutions."
+    "A": "This drops the negative sign from the other solution, $-4$; at $x = 4$, the expression equals $-28$, not $12$.",
+    "B": "This is the positive solution to the original equation; at $x = 8$, the expression equals $0$, not $12$.",
+    "D": "This adds 12 to the solution $8$, but raising the right side of the equation by 12 does not raise the solution by 12."
    },
    "source": "original"
   }

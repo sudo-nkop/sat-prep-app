@@ -237,48 +237,48 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-one-var-0253",
+   "id": "b-linear-equations-one-var-0510",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-one-var",
    "difficulty": 3,
-   "prompt": "A clock runs fast at a constant rate, gaining 4 minutes for every hour of actual time. It is set to the correct time at 12:00 noon. Later that day, the clock shows 6:00 p.m. What is the correct time at that moment?",
+   "prompt": "At its draft setting, a 3D printer makes layers that are each 0.3 millimeter thick and takes 20 seconds to print each layer. At its fine setting, it makes layers that are each 0.2 millimeter thick and takes 24 seconds to print each layer. Printing a certain model takes 2 hours longer at the fine setting than at the draft setting. What is the height, in millimeters, of the model?",
    "choices": {
-    "A": "5:36 p.m.",
-    "B": "5:37:30 p.m.",
-    "C": "6:22:30 p.m.",
-    "D": "6:24 p.m."
+    "A": "$135$",
+    "B": "$60$",
+    "C": "$360$",
+    "D": "$450$"
    },
-   "answer": "B",
-   "explanation": "In each real hour the clock advances 64 minutes. Let $t$ be the real minutes since noon; then $\\frac{64}{60}t = 360$, the 6 hours shown. So $t = 360 \\cdot \\frac{60}{64} = 337.5$ minutes, which is 5 hours, 37 minutes, 30 seconds. The correct time is 5:37:30 p.m.",
+   "answer": "A",
+   "explanation": "Let $h$ be the height of the model, in millimeters. The draft setting uses $\\frac{h}{0.3}$ layers and takes $20 \\cdot \\frac{h}{0.3} = \\frac{200h}{3}$ seconds. The fine setting uses $\\frac{h}{0.2}$ layers and takes $24 \\cdot \\frac{h}{0.2} = 120h$ seconds. The difference is 2 hours, or 7,200 seconds, so $120h - \\frac{200h}{3} = 7{,}200$. Then $\\frac{160h}{3} = 7{,}200$ and $h = 135$. Check: the draft setting uses 450 layers and takes 9,000 seconds, and the fine setting uses 675 layers and takes 16,200 seconds, which is 7,200 seconds longer.",
    "rationales": {
-    "A": "This subtracts 4 minutes for each of the 6 hours shown, but the clock gains 4 minutes per real hour, and fewer than 6 real hours have passed.",
-    "C": "This finds the correct gap of 22.5 minutes between clock time and real time but adds it instead of subtracting it.",
-    "D": "This is what the clock would show at a real time of 6:00 p.m., which reverses the roles of real and clock time."
+    "B": "This treats 2 hours as the entire printing time at the fine setting, solving $120h = 7{,}200$, instead of as the difference between the two times.",
+    "C": "This switches the layer thicknesses, using 0.2 millimeter for the draft setting and 0.3 millimeter for the fine setting, which gives $100h - 80h = 7{,}200$.",
+    "D": "This is the number of layers in the model at the draft setting, $\\frac{135}{0.3}$, not the height of the model in millimeters."
    },
    "source": "original"
   },
   {
-   "id": "b-linear-equations-one-var-0254",
+   "id": "b-linear-equations-one-var-0511",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-one-var",
    "difficulty": 3,
-   "prompt": "A flight from city $P$ to city $Q$ left at 8:00 a.m. local time in $P$ and landed at 2:00 p.m. local time in $Q$. The return flight left at 4:00 p.m. local time in $Q$ and landed at 3:00 p.m. local time in $P$ on the same day. Local time in $Q$ is a fixed number of hours ahead of local time in $P$, and both flights took the same amount of time. How long did each flight take?",
+   "prompt": "At the start of a year, 36% of the items in a library's collection were digital and the rest were printed. During the year, the library added 200 items, 90% of which were digital, and removed 40 printed items. No other changes were made. At the end of the year, 45% of the items in the collection were digital. How many items were in the collection at the start of the year?",
    "choices": {
-    "A": "2 hours 30 minutes",
-    "B": "3 hours 30 minutes",
-    "C": "5 hours",
-    "D": "6 hours"
+    "A": "$1{,}000$",
+    "B": "$1{,}200$",
+    "C": "$1{,}360$",
+    "D": "$800$"
    },
-   "answer": "A",
-   "explanation": "Let $t$ be the flight time and $h$ the number of hours $Q$ is ahead of $P$. Outbound, the clock reading changes by $t + h = 6$ hours (8:00 to 2:00). On the return, it changes by $t - h = -1$ hour (4:00 to 3:00). Adding the equations gives $2t = 5$, so $t = 2.5$ hours, or 2 hours 30 minutes, and $h = 3.5$ hours.",
+   "answer": "B",
+   "explanation": "Let $n$ be the number of items at the start of the year. There were $0.36n$ digital items, and $0.9(200) = 180$ digital items were added, so $0.36n + 180$ items were digital at the end. The collection changed by $200 - 40 = 160$ items, so it ended with $n + 160$ items. Then $0.36n + 180 = 0.45(n + 160)$, so $0.36n + 180 = 0.45n + 72$, $0.09n = 108$, and $n = 1{,}200$. Check: $432 + 180 = 612$ and $\\frac{612}{1360} = 0.45$.",
    "rationales": {
-    "B": "This is the time difference between the two cities, $h = 6 - 2.5$, rather than the length of each flight.",
-    "C": "This subtracts the return flight's change of 1 hour from the outbound change of 6 hours instead of averaging them.",
-    "D": "This takes the outbound clock readings at face value, ignoring that the two cities are in different time zones."
+    "A": "This leaves out the 40 printed items that were removed and uses $n + 200$ as the final total, which gives $0.09n = 90$.",
+    "C": "This is the number of items at the end of the year, $1{,}200 + 160$, not the number at the start of the year.",
+    "D": "This adds the 40 removed items to the total instead of subtracting them, using $n + 240$, which gives $0.09n = 72$."
    },
    "source": "original"
   },
@@ -378,25 +378,25 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-one-var-0260",
+   "id": "b-linear-equations-one-var-0512",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-equations-one-var",
    "difficulty": 2,
-   "prompt": "In a certain country, income tax is 10% of the first $\\$10{,}000$ of a person's income plus 20% of any income above $\\$10{,}000$. A person's total income tax is exactly 16% of the person's total income. What is the person's total income?",
+   "prompt": "A potter spent $\\$570$ on materials to make a batch of bowls. In the kiln, 5% of the bowls cracked and could not be sold. The potter sold all the other bowls for $\\$20$ each. After subtracting the cost of the materials, the potter's profit was $\\$1{,}330$. How many bowls did the potter make?",
    "choices": {
-    "A": "$\\$4{,}000$",
-    "B": "$\\$15{,}000$",
-    "C": "$\\$25{,}000$",
-    "D": "$\\$50{,}000$"
+    "A": "$95$",
+    "B": "$70$",
+    "C": "$100$",
+    "D": "$40$"
    },
    "answer": "C",
-   "explanation": "For an income $I$ above $\\$10{,}000$, the tax is $0.10(10{,}000) + 0.20(I - 10{,}000) = 0.20I - 1{,}000$. Setting this equal to $0.16I$ gives $0.04I = 1{,}000$, so $I = 25{,}000$. Check: the tax is $1{,}000 + 3{,}000 = 4{,}000$, which is 16% of $25{,}000$.",
+   "explanation": "Let $n$ be the number of bowls the potter made. Since 5% cracked, $0.95n$ bowls were sold, for $20(0.95n) = 19n$ dollars. The profit is this amount minus the cost of materials: $19n - 570 = 1{,}330$. Then $19n = 1{,}900$ and $n = 100$. Check: 95 bowls at $\\$20$ each bring in $\\$1{,}900$, and $1{,}900 - 570 = 1{,}330$.",
    "rationales": {
-    "A": "This is the amount of tax the person pays, not the person's total income that the question asks for.",
-    "B": "This is only the part of the income above $\\$10{,}000$, which is taxed at 20%, not the total income.",
-    "D": "This leaves out the $\\$1{,}000$ tax on the first $\\$10{,}000$, solving $0.20(I - 10{,}000) = 0.16I$."
+    "A": "This is the number of bowls that were sold, not the number of bowls that the potter made.",
+    "B": "This leaves out the cost of the materials and solves $19n = 1{,}330$ instead of $19n - 570 = 1{,}330$.",
+    "D": "This subtracts the cost of the materials from the profit instead of adding it back, which gives $19n = 1{,}330 - 570 = 760$."
    },
    "source": "original"
   },

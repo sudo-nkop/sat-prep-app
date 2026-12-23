@@ -201,25 +201,25 @@
    "source": "original"
   },
   {
-   "id": "b-linear-inequalities-0131",
+   "id": "b-linear-inequalities-0502",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "The point $(x, y)$ satisfies both $y \\le -2x + 14$ and $y \\le x + 2$. What is the greatest possible value of $y$?",
+   "prompt": "In the $xy$-plane, the solution region of the system $x \\ge 0$, $y \\ge 2$, and $y \\le -\\frac{1}{2}x + k$, where $k$ is a constant greater than 2, is a triangle with an area of 36 square units. What is the value of $k$?",
    "choices": {
-    "A": "$14$",
-    "B": "$4$",
-    "C": "$2$",
-    "D": "$6$"
+    "A": "$6$",
+    "B": "$38$",
+    "C": "$2 + 3\\sqrt{2}$",
+    "D": "$8$"
    },
    "answer": "D",
-   "explanation": "The value of $y$ can be no more than the smaller of $-2x + 14$ and $x + 2$. The first decreases as $x$ grows and the second increases, so the smaller one is largest where they are equal: $-2x + 14 = x + 2$ gives $x = 4$, and then $y = 4 + 2 = 6$. Left of $x = 4$, $x + 2$ is below 6; right of it, $-2x + 14$ is below 6. The greatest possible value of $y$ is 6.",
+   "explanation": "Find the vertices of the triangle. The lines $x = 0$ and $y = 2$ meet at $(0, 2)$. The lines $x = 0$ and $y = -\\frac{1}{2}x + k$ meet at $(0, k)$. On $y = 2$, $2 = -\\frac{1}{2}x + k$ gives $x = 2(k - 2)$. The triangle has a right angle at $(0, 2)$, with legs of length $k - 2$ and $2(k - 2)$, so its area is $\\frac{1}{2}(k - 2) \\cdot 2(k - 2) = (k - 2)^2$. Then $(k - 2)^2 = 36$, and since $k > 2$, $k - 2 = 6$ and $k = 8$.",
    "rationales": {
-    "A": "This is the $y$-intercept of the first boundary line, but at $x = 0$ the second inequality limits $y$ to at most 2.",
-    "B": "This is the $x$-coordinate of the point where the boundary lines meet, not the $y$-coordinate asked for.",
-    "C": "This is the $y$-intercept of the second boundary line; moving right along that line increases $y$ until $x = 4$."
+    "A": "This is the length of the vertical leg, $k - 2$; the 2 still has to be added to get $k$.",
+    "B": "This sets $k - 2$ equal to 36, but the area is $(k - 2)^2$, so a square root is needed.",
+    "C": "This leaves out the $\\frac{1}{2}$ in the area of a triangle, solving $2(k - 2)^2 = 36$ instead."
    },
    "source": "original"
   },
@@ -375,25 +375,25 @@
    "source": "original"
   },
   {
-   "id": "b-linear-inequalities-0139",
+   "id": "b-linear-inequalities-0503",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-inequalities",
    "difficulty": 3,
-   "prompt": "A chemist has 200 milliliters of a solution that is 10% acid and adds $x$ milliliters of a solution that is 30% acid. The mixture must be at least 15% acid and at most 20% acid, so $0.15 \\le \\frac{20 + 0.3x}{200 + x} \\le 0.20$. Which of the following describes all possible values of $x$?",
+   "prompt": "An electric company charges $\\$0.12$ per kilowatt-hour for the first 500 kilowatt-hours used in a month and $\\$0.18$ for each kilowatt-hour after the first 500. After a credit of $\\$9$ was subtracted, a household's bill for one month was at least $\\$96$ and at most $\\$123$. Which inequality describes all possible values of $x$, the total number of kilowatt-hours the household used that month?",
    "choices": {
-    "A": "$\\frac{100}{3} \\le x \\le \\frac{200}{3}$",
-    "B": "$200 \\le x \\le 400$",
-    "C": "$x \\ge \\frac{200}{3}$",
-    "D": "$\\frac{200}{3} \\le x \\le 200$"
+    "A": "$250 \\le x \\le 400$",
+    "B": "$750 \\le x \\le 900$",
+    "C": "$875 \\le x \\le 1{,}100$",
+    "D": "$650 \\le x \\le 800$"
    },
-   "answer": "D",
-   "explanation": "The denominator $200 + x$ is positive, so multiply all parts by it without reversing symbols: $0.15(200 + x) \\le 20 + 0.3x \\le 0.2(200 + x)$. Left part: $30 + 0.15x \\le 20 + 0.3x$, so $10 \\le 0.15x$ and $x \\ge \\frac{200}{3}$. Right part: $20 + 0.3x \\le 40 + 0.2x$, so $0.1x \\le 20$ and $x \\le 200$. Together, $\\frac{200}{3} \\le x \\le 200$.",
+   "answer": "B",
+   "explanation": "The first 500 kilowatt-hours cost $0.12(500) = 60$ dollars. With the credit, 500 kilowatt-hours give a bill of only $\\$51$, so the household used more than 500. The bill is $60 + 0.18(x - 500) - 9$, so $96 \\le 51 + 0.18(x - 500) \\le 123$. Subtract 51: $45 \\le 0.18(x - 500) \\le 72$. Divide by 0.18: $250 \\le x - 500 \\le 400$. Add 500: $750 \\le x \\le 900$.",
    "rationales": {
-    "A": "This divides by 200 instead of $200 + x$, forgetting that the added solution also increases the total volume.",
-    "B": "This leaves out the 20 milliliters of acid already in the original solution, so it needs too much of the stronger solution.",
-    "C": "This solves only the left inequality; too much 30% solution pushes the mixture above 20% acid, so there is an upper limit."
+    "A": "This gives only the kilowatt-hours used after the first 500; the first 500 must be added to get the total.",
+    "C": "This charges $\\$0.12$ for every kilowatt-hour, solving $96 \\le 0.12x - 9 \\le 123$, and ignores the higher rate after 500.",
+    "D": "This adds the $\\$9$ credit to the bill instead of subtracting it, solving $96 \\le 69 + 0.18(x - 500) \\le 123$."
    },
    "source": "original"
   },

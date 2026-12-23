@@ -274,3 +274,35 @@
 - possessives-plurals-09.json: 20 in, 17 passed, 3 fixed, 0 rejected; relabeled 4 (3->2 ×4)
 - rhetorical-synthesis-08.json: 25 in, 20 passed, 5 fixed, 0 rejected; relabeled 13 (3->2 ×13)
 - linear-functions-08.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 2 (3->2 ×2)
+- percentages-10.json: 20 in, 19 passed, 1 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- probability-10.json: 20 in, 16 passed, 0 fixed, 4 rejected; reasons: near-duplicate of b-probability-0195/0249 ×2, near-duplicate of b-probability-0229 ×1, contest-style, outside SAT scope ×1; relabeled 5 (3->2 ×5)
+- ratios-rates-units-10.json: 20 in, 17 passed, 1 fixed, 2 rejected; reasons: near-duplicate of b-ratios-rates-units-0257 ×1, contest-style two-candle problem ×1; relabeled 5 (3->2 ×5)
+- verb-forms-10.json: 20 in, 19 passed, 1 fixed, 0 rejected; relabeled 12 (3->2 ×11, 3->1 ×1)
+- possessives-plurals-10.json: 20 in, 18 passed, 2 fixed, 0 rejected; relabeled 10 (3->2 ×10)
+- text-structure-purpose-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; relabeled 11 (3->2 ×11)
+- lines-angles-triangles-08.json: 20 in, 11 passed, 9 fixed, 0 rejected; reasons: rewritten for originality ×8 (old text not kept); relabeled 5 (3->2 ×2, 1->2 ×2, 2->3 ×1)
+- linear-functions-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; reasons: rewritten for originality ×4 (old text not kept); relabeled 3 (3->2 ×3)
+- nonlinear-equations-08.json: 20 in, 14 passed, 5 fixed, 1 rejected; reasons: matched a published test question ×1 (text not kept); relabeled 4 (3->2 ×4)
+- equivalent-expressions-08.json: 20 in, 11 passed, 8 fixed, 1 rejected; reasons: matched a published test question ×1 (text not kept); relabeled 5 (3->2 ×5)
+- cross-text-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- central-ideas-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- evidence-quantitative-08.json: 20 in, 16 passed, 4 fixed, 0 rejected; relabeled 4 (3->2 ×4)
+- evidence-textual-09.json: 20 in, 13 passed, 7 fixed, 0 rejected; relabeled 3 (3->2 ×3)
+- inferences-08.json: 20 in, 17 passed, 3 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- boundaries-08.json: 20 in, 15 passed, 5 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+
+## Originality audit of the math bank (23 Dec 2026)
+
+- Read all hard and medium math questions; searched the web for every hard one and for the medium ones that looked familiar.
+- Replaced 326 that matched or closely followed published problems (contests, exam-prep and homework sites, textbooks, official forms), and about 30 more that were contest-style, outside the Digital SAT or near-duplicates. The old text is not kept here.
+- A second agent solved every replacement without seeing the answer: no wrong keys.
+- Replaced questions that were already live have new ids, so a student's old answers never point at a different question. Small wording and number fixes keep their id.
+- "No match found" is not proof. Easy math questions were read but not searched, and reading and writing was only sampled.
+
+- words-in-context-09.json: 22 in, 18 passed, 4 fixed, 0 rejected; relabeled 6 (3->2 ×6)
+- inferences-09.json: 22 in, 16 passed, 6 fixed, 0 rejected; reasons: rewritten as near-duplicates ×2; relabeled 5 (3->2 ×5)
+- agreement-09.json: 22 in, 19 passed, 3 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- rhetorical-synthesis-09.json: 22 in, 17 passed, 5 fixed, 0 rejected; relabeled 5 (3->2 ×5)
+- nonlinear-equations-09.json: 22 in, 8 passed, 13 fixed, 1 rejected; reasons: rewritten as published or stock exercises or near-duplicates ×12, rationale corrected ×1, matched a published problem ×1 (text not kept); relabeled 1 (3->2 ×1)
+- b-ratios-rates-units-0243 removed: same structure as that published problem
+- equivalent-expressions-09.json: 22 in, 11 passed, 11 fixed, 0 rejected; reasons: rewritten as published or stock exercises, near-duplicates or outside the SAT ×11; relabeled 4 (3->2 ×4)

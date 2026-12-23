@@ -42,25 +42,25 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0123",
+   "id": "b-probability-0501",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "A seed bank drawer contains only wildflower seed packets and grass seed packets. If one packet is selected at random from the drawer, the probability that it is a wildflower packet is $\\frac{3}{8}$. After 10 more wildflower packets are added to the drawer, the probability that a randomly selected packet is a wildflower packet is $\\frac{1}{2}$. How many packets were in the drawer before the 10 packets were added?",
+   "prompt": "A box contains $n$ tickets numbered from 1 through $n$, with one ticket for each integer, where $n > 30$. One ticket is selected at random. Given that the number on the ticket is greater than 12, the probability that the number is greater than 30 is $\\frac{3}{5}$. What is the value of $n$?",
    "choices": {
-    "A": "$50$",
-    "B": "$15$",
-    "C": "$40$",
-    "D": "$25$"
+    "A": "$42$",
+    "B": "$45$",
+    "C": "$57$",
+    "D": "$75$"
    },
    "answer": "C",
-   "explanation": "Let $T$ be the original number of packets, so there were $\\frac{3}{8}T$ wildflower packets. After adding 10 wildflower packets, $\\frac{\\frac{3}{8}T+10}{T+10}=\\frac{1}{2}$. Cross-multiplying gives $\\frac{3}{4}T+20=T+10$, so $\\frac{1}{4}T=10$ and $T=40$. Check: 15 of 40 is $\\frac{3}{8}$, and 25 of 50 is $\\frac{1}{2}$.",
+   "explanation": "There are $n - 12$ tickets with numbers greater than 12, and $n - 30$ of them have numbers greater than 30. So $\\frac{n - 30}{n - 12} = \\frac{3}{5}$. Cross-multiplying gives $5n - 150 = 3n - 36$, so $2n = 114$ and $n = 57$. Check: 45 tickets have numbers greater than 12, and 27 have numbers greater than 30, and $\\frac{27}{45} = \\frac{3}{5}$.",
    "rationales": {
-    "A": "This is the number of packets after the 10 wildflower packets were added, not the number that were in the drawer before.",
-    "B": "This is the original number of wildflower packets, $\\frac{3}{8}$ of 40, not the original total number of packets in the drawer.",
-    "D": "This is the number of wildflower packets after the addition, $15+10$, rather than the original total number of packets."
+    "A": "This sets the probability that the number is from 13 through 30, $\\frac{18}{n - 12}$, equal to $\\frac{3}{5}$, which is the opposite event.",
+    "B": "This is the number of tickets with numbers greater than 12; the 12 tickets numbered 1 through 12 must be added.",
+    "D": "This ignores the given condition and solves $\\frac{n - 30}{n} = \\frac{3}{5}$, as if the ticket could have any number."
    },
    "source": "original"
   },
@@ -180,16 +180,16 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0129",
+   "id": "b-probability-0502",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "A software tester has a set of test phones, and exactly 2 of the phones run an older operating system. The tester will select 2 different phones from the set at random. If the probability that both selected phones run the older operating system is $\\frac{1}{15}$, how many phones are in the set?",
+   "prompt": "A store has only small, medium, and large T-shirts on a rack. If one of the T-shirts is selected at random, the probability that it is small is $\\frac{1}{5}$. After exactly two-thirds of the medium T-shirts are sold and no other changes are made, the probability that a T-shirt selected at random from the rack is small is $\\frac{1}{4}$. At the start, there were 36 more large T-shirts than medium T-shirts. How many medium T-shirts were on the rack at the start?",
    "type": "free-response",
-   "answer": "6",
-   "explanation": "Let $n$ be the number of phones. The first phone is an older-system phone with probability $\\frac{2}{n}$, and then the second is the other one with probability $\\frac{1}{n-1}$. So $\\frac{2}{n(n-1)}=\\frac{1}{15}$, which gives $n(n-1)=30$. Since $6\\cdot5=30$, there are 6 phones.",
+   "answer": "54",
+   "explanation": "Let $s$ be the number of small T-shirts. At the start there were $5s$ T-shirts in all, and after the sales there were $4s$, so $s$ medium T-shirts were sold. These are two-thirds of the medium T-shirts, so the number of medium T-shirts at the start was $\\frac{3}{2}s$. The number of large T-shirts was $5s - s - \\frac{3}{2}s = \\frac{5}{2}s$. The difference is $\\frac{5}{2}s - \\frac{3}{2}s = s = 36$, so there were $\\frac{3}{2}(36) = 54$ medium T-shirts. Check: $\\frac{36}{36 + 54 + 90} = \\frac{1}{5}$, and $\\frac{36}{36 + 18 + 90} = \\frac{1}{4}$.",
    "source": "original"
   },
   {
@@ -216,25 +216,25 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0131",
+   "id": "b-probability-0503",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "A research team has 5 biologists and 4 chemists. Three different team members will be selected at random to present at a conference. What is the probability that at least one chemist is selected?",
+   "prompt": "Each applicant for a license takes a test, and an applicant who fails the first attempt takes the test a second time. Of all the applicants, $60\\%$ passed on the first attempt. If one of the applicants who passed on either attempt is selected at random, the probability that the applicant passed on the second attempt is $\\frac{1}{5}$. If one of the applicants who failed the first attempt is selected at random, what is the probability that the applicant passed on the second attempt?",
    "choices": {
-    "A": "$\\frac{37}{42}$",
-    "B": "$\\frac{5}{42}$",
-    "C": "$\\frac{604}{729}$",
-    "D": "$\\frac{10}{21}$"
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{3}{20}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{5}{8}$"
    },
    "answer": "A",
-   "explanation": "Use the complement: no chemist means all three are biologists. That probability is $\\frac{5}{9}\\cdot\\frac{4}{8}\\cdot\\frac{3}{7}=\\frac{60}{504}=\\frac{5}{42}$, because each selection removes one biologist. So the probability of at least one chemist is $1-\\frac{5}{42}=\\frac{37}{42}$.",
+   "explanation": "Suppose there were 100 applicants. Then 60 passed on the first attempt and 40 failed it. Of the applicants who passed on either attempt, $\\frac{1}{5}$ passed on the second attempt, so the 60 who passed on the first attempt are $\\frac{4}{5}$ of all who passed. The number who passed is $60 \\div \\frac{4}{5} = 75$, so $75 - 60 = 15$ passed on the second attempt. Of the 40 applicants who failed the first attempt, 15 passed on the second, and the probability is $\\frac{15}{40} = \\frac{3}{8}$.",
    "rationales": {
-    "B": "This is $\\frac{5}{9}\\cdot\\frac{4}{8}\\cdot\\frac{3}{7}$, the probability that all three are biologists, which is the complement of the event asked about.",
-    "C": "This is $1-\\left(\\frac{5}{9}\\right)^3$, which treats the selections as if a person could be chosen more than once.",
-    "D": "This is the probability that exactly one chemist is selected; it leaves out selections with two or three chemists."
+    "B": "This is the fraction of all the applicants who passed on the second attempt, 15 out of 100, instead of the fraction of those who failed the first attempt.",
+    "C": "This is the given probability for an applicant who passed on either attempt; the question asks about applicants who failed the first attempt.",
+    "D": "This is the probability that an applicant who failed the first attempt also failed the second, 25 out of 40."
    },
    "source": "original"
   },
@@ -468,25 +468,25 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0143",
+   "id": "b-probability-0504",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 3,
-   "prompt": "A computer program selects two different digits at random from the digits 1 through 9. What is the probability that the sum of the two selected digits is even?",
+   "prompt": "A section of a theater has 10 rows with 14 seats in each row. The 2 seats at the ends of each row are aisle seats. The section has a group of premium seats made up of every aisle seat and every seat in the front 3 rows. If one of the premium seats is selected at random, what is the probability that it is an aisle seat?",
    "choices": {
-    "A": "$\\frac{4}{9}$",
-    "B": "$\\frac{1}{2}$",
-    "C": "$\\frac{41}{81}$",
-    "D": "$\\frac{5}{18}$"
+    "A": "$\\frac{5}{14}$",
+    "B": "$\\frac{10}{31}$",
+    "C": "$\\frac{1}{4}$",
+    "D": "$\\frac{1}{7}$"
    },
    "answer": "A",
-   "explanation": "The sum is even when both digits are odd or both are even. There are 5 odd digits and 4 even digits. Both odd: $\\frac{5}{9}\\cdot\\frac{4}{8}=\\frac{20}{72}$. Both even: $\\frac{4}{9}\\cdot\\frac{3}{8}=\\frac{12}{72}$. Total: $\\frac{32}{72}=\\frac{4}{9}$.",
+   "explanation": "There are $10 \\times 2 = 20$ aisle seats and $3 \\times 14 = 42$ seats in the front 3 rows. The $3 \\times 2 = 6$ aisle seats in the front 3 rows are in both groups, so they must be counted only once. The number of premium seats is $20 + 42 - 6 = 56$. All 20 aisle seats are premium seats, so the probability is $\\frac{20}{56} = \\frac{5}{14}$.",
    "rationales": {
-    "B": "This assumes even and odd sums are equally likely, but there are more odd digits than even digits and the digits must be different.",
-    "C": "This is $\\frac{25+16}{81}$, which allows the same digit to be selected twice instead of requiring two different digits.",
-    "D": "This counts only the case where both digits are odd and leaves out the case where both digits are even."
+    "B": "This divides by $20 + 42 = 62$, which counts the 6 aisle seats in the front 3 rows twice.",
+    "C": "This counts only the 14 aisle seats that are not in the front 3 rows, but the 6 aisle seats in the front rows are aisle seats too.",
+    "D": "This divides the 20 aisle seats by all 140 seats in the section instead of by the number of premium seats."
    },
    "source": "original"
   },

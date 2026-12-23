@@ -60,25 +60,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0154",
+   "id": "b-nonlinear-functions-0504",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $p$ is defined by $p(x)=x^3-4x^2-3x+18$. How many distinct real zeros does $p$ have?",
+   "prompt": "The function $p$ is a polynomial function whose only zeros are $-4$, $1$, and $6$. The function $q$ is defined by $q(x)=p(x+k)$, where $k$ is a constant. If one zero of $q$ is positive and the other two zeros of $q$ are negative, which of the following describes all possible values of $k$?",
    "choices": {
-    "A": "$3$",
-    "B": "$1$",
-    "C": "$0$",
-    "D": "$2$"
+    "A": "$k<6$",
+    "B": "$-6<k<-1$",
+    "C": "$k>1$",
+    "D": "$1<k<6$"
    },
    "answer": "D",
-   "explanation": "Test small integer factors of $18$: $p(3)=27-36-9+18=0$, so $(x-3)$ is a factor. Dividing, $p(x)=(x-3)(x^2-x-6)=(x-3)(x-3)(x+2)=(x-3)^2(x+2)$. The zeros are $3$ (repeated) and $-2$, so $p$ has $2$ distinct real zeros.",
+   "explanation": "A number $x$ is a zero of $q$ when $x+k$ is a zero of $p$, so the zeros of $q$ are $-4-k$, $1-k$, and $6-k$. They are in increasing order, so exactly one is positive and two are negative when the greatest is positive and the middle one is negative. $6-k>0$ gives $k<6$, and $1-k<0$ gives $k>1$. When $1-k$ is negative, $-4-k$ is also negative. So $1<k<6$. For example, $k=2$ gives zeros $-6$, $-1$, and $4$.",
    "rationales": {
-    "A": "A cubic has at most $3$ zeros, but here $3$ is a repeated zero, so only $2$ of them are distinct.",
-    "B": "This finds one zero, such as $x=3$, but stops without factoring the remaining quadratic $x^2-x-6$, which gives $x=-2$.",
-    "C": "Every cubic has at least one real zero because its outputs go from negative to positive; here $p(3)=0$."
+    "A": "This only makes the greatest zero, $6-k$, positive; for example, $k=0$ leaves two positive zeros, $1$ and $6$.",
+    "B": "This shifts the graph the wrong way, using $-4+k$, $1+k$, and $6+k$ as the zeros of $q$.",
+    "C": "This only makes the middle zero, $1-k$, negative; for example, $k=8$ makes all three zeros of $q$ negative."
    },
    "source": "original"
   },
@@ -201,25 +201,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0161",
+   "id": "b-nonlinear-functions-0505",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "A boat tour company charges $\\$30$ per ticket and sells $80$ tickets per trip. The company estimates that for each $\\$1$ increase in the ticket price, it will sell $2$ fewer tickets per trip. According to this estimate, what ticket price will give the company the greatest revenue per trip?",
+   "prompt": "The power, in kilowatts, that a wind turbine produces at a wind speed of $v$ meters per second is modeled by $P(v)=cv^3$, where $c$ is a constant. When the wind speed increases by $50\\%$, the power the turbine produces increases by $513$ kilowatts. According to the model, how much power, in kilowatts, did the turbine produce before the wind speed increased?",
    "choices": {
-    "A": "$\\$40$",
-    "B": "$\\$50$",
-    "C": "$\\$35$",
-    "D": "$\\$70$"
+    "A": "$152$",
+    "B": "$216$",
+    "C": "$729$",
+    "D": "$1{,}026$"
    },
-   "answer": "C",
-   "explanation": "Let $n$ be the number of $\\$1$ increases. Revenue is $R(n)=(30+n)(80-2n)=-2n^2+20n+2{,}400$. Its zeros are $n=-30$ and $n=40$, so the maximum is at the midpoint, $n=\\frac{-30+40}{2}=5$. The best price is $30+5=\\$35$, with $70$ tickets sold and revenue $\\$2{,}450$.",
+   "answer": "B",
+   "explanation": "Let $P$ be the power before the increase, so $P=cv^3$. The new wind speed is $1.5v$, and the new power is $c(1.5v)^3=3.375cv^3=3.375P$. The increase in power is $3.375P-P=2.375P$. Setting $2.375P=513$ gives $P=\\frac{513}{2.375}=216$. Check: the new power is $3.375(216)=729$, and $729-216=513$.",
    "rationales": {
-    "A": "This uses $-\\frac{b}{a}$ instead of $-\\frac{b}{2a}$ on $R(n)=-2n^2+20n+2{,}400$, finding an increase of $\\$10$ instead of $\\$5$.",
-    "B": "This averages the current price, $\\$30$, with $\\$70$, treating $\\$30$ as a price that brings in no revenue.",
-    "D": "At $\\$70$ the company sells $80-2(40)=0$ tickets, so this price gives the least revenue, not the greatest."
+    "A": "This divides $513$ by $3.375$, as if $513$ kilowatts were the new power rather than the increase in power.",
+    "C": "This is the power after the wind speed increased, $3.375(216)$, not the power before the increase.",
+    "D": "This treats the power as proportional to the wind speed, so that a $50\\%$ increase in speed gives $0.5P=513$."
    },
    "source": "original"
   },
@@ -283,25 +283,25 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0165",
+   "id": "b-nonlinear-functions-0506",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $f$ is defined by $f(x)=x^2-4x+3$. How many distinct real values of $x$ satisfy $f(f(x))=0$?",
+   "prompt": "The function $f$ is defined by $f(x)=\\dfrac{c}{x+a}$, where $a$ and $c$ are constants. If $f(1)=3f(9)$ and $f(0)=8$, what is the value of $f(5)$?",
    "choices": {
-    "A": "$2$",
-    "B": "$4$",
-    "C": "$1$",
-    "D": "$3$"
+    "A": "$3$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$24$"
    },
-   "answer": "B",
-   "explanation": "Let $u=f(x)$. Then $f(u)=u^2-4u+3=(u-1)(u-3)=0$, so $f(x)=1$ or $f(x)=3$. First, $x^2-4x+3=1$ gives $x^2-4x+2=0$, so $x=2\\pm\\sqrt{2}$ (two solutions). Second, $x^2-4x+3=3$ gives $x(x-4)=0$, so $x=0$ or $x=4$. All four values are different, so there are $4$ solutions.",
+   "answer": "A",
+   "explanation": "From $f(1)=3f(9)$, $\\frac{c}{1+a}=\\frac{3c}{9+a}$. Since $f(0)=8$, $c$ is not $0$, so dividing by $c$ and cross-multiplying gives $9+a=3(1+a)=3+3a$, so $a=3$. From $f(0)=8$, $\\frac{c}{3}=8$, so $c=24$. Then $f(x)=\\frac{24}{x+3}$ and $f(5)=\\frac{24}{8}=3$. Check: $f(1)=6$ and $f(9)=2$, and $6=3(2)$.",
    "rationales": {
-    "A": "This solves $f(x)=0$, finding $x=1$ and $x=3$; those are the values the inner output $f(x)$ must equal, not the solutions.",
-    "C": "This sets $f(x)$ equal to $-1$ and $-3$ instead of $1$ and $3$, which gives only $x=2$ from the first equation.",
-    "D": "This treats $f(x)=1$ as having one repeated solution, but $x^2-4x+2=0$ has two different solutions, $2\\pm\\sqrt{2}$."
+    "B": "This is the value of $f(9)$, which is $\\frac{24}{12}$, not the value of $f(5)$.",
+    "C": "This averages $f(1)=6$ and $f(9)=2$ because $5$ is halfway between $1$ and $9$, but $f$ is not a linear function.",
+    "D": "This is the value of the constant $c$; it still has to be divided by $5+a$, which is $8$."
    },
    "source": "original"
   },

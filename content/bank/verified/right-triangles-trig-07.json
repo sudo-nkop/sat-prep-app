@@ -27,25 +27,25 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0183",
+   "id": "b-right-triangles-trig-0511",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "In triangle $ABC$, the measure of angle $A$ is $120^\\circ$, $AB=6$, and $AC=10$. What is the length of $\\overline{BC}$?",
+   "prompt": "A garden plot has the shape of trapezoid $ABCD$, where $\\overline{AB}$ is parallel to $\\overline{CD}$ and $\\overline{AB}$ is the longer of these two sides. The measure of angle $A$ is $60^\\circ$, and the measure of angle $B$ is $45^\\circ$. If $AD=12$ meters and $CD=5$ meters, what is the area, in square meters, of the plot?",
    "choices": {
-    "A": "$2\\sqrt{19}$",
-    "B": "$2\\sqrt{34}$",
-    "C": "$8$",
-    "D": "$14$"
+    "A": "$48+18\\sqrt{3}$",
+    "B": "$108+96\\sqrt{3}$",
+    "C": "$54+30\\sqrt{3}$",
+    "D": "$54+48\\sqrt{3}$"
    },
    "answer": "D",
-   "explanation": "Because angle $A$ is obtuse, the altitude from $B$ meets line $AC$ at a point $D$ beyond $A$, on the opposite side of $A$ from $C$. Angle $BAD$ is $180^\\circ-120^\\circ=60^\\circ$, so right triangle $ABD$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with hypotenuse $6$: $AD=3$ and $BD=3\\sqrt{3}$. Then $DC=DA+AC=3+10=13$, and $BC=\\sqrt{(3\\sqrt{3})^2+13^2}=\\sqrt{27+169}=\\sqrt{196}=14$.",
+   "explanation": "Draw perpendiculars from $D$ and $C$ to $\\overline{AB}$, meeting it at $E$ and $F$. In right triangle $ADE$, the height is $DE=12\\sin60^\\circ=6\\sqrt{3}$ and $AE=12\\cos60^\\circ=6$. In right triangle $BCF$, the angle at $B$ is $45^\\circ$, so $FB=CF=6\\sqrt{3}$. Also, $EF=CD=5$. So $AB=6+5+6\\sqrt{3}=11+6\\sqrt{3}$. The area is $\\frac{1}{2}(AB+CD)(DE)=\\frac{1}{2}(16+6\\sqrt{3})(6\\sqrt{3})=(8+3\\sqrt{3})(6\\sqrt{3})=54+48\\sqrt{3}$ square meters.",
    "rationales": {
-    "A": "This places the foot of the altitude between $A$ and $C$, using $DC=10-3=7$; for an obtuse angle at $A$ the foot lies outside, so $DC=13$.",
-    "B": "This applies the Pythagorean theorem as if angle $A$ were a right angle, giving $\\sqrt{6^2+10^2}$ instead of accounting for the $120^\\circ$ angle.",
-    "C": "This computes $\\sqrt{10^2-6^2}$, treating $\\overline{AC}$ as a hypotenuse, which ignores that $\\overline{BC}$ is opposite the largest angle."
+    "A": "This switches the sine and cosine of $60^\\circ$ in triangle $ADE$, which makes the height $6$ meters instead of $6\\sqrt{3}$ meters.",
+    "B": "This multiplies the sum of the parallel sides by the height but leaves out the factor $\\frac{1}{2}$ in the area of a trapezoid.",
+    "C": "This leaves out the $6$ meters of $\\overline{AB}$ between $A$ and the foot of the perpendicular from $D$, using $5+6\\sqrt{3}$ as the length of $\\overline{AB}$."
    },
    "source": "original"
   },
@@ -96,20 +96,22 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0186",
+   "id": "b-right-triangles-trig-0512",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "For an angle $\\theta$ with $0<\\theta<\\frac{\\pi}{4}$, $(\\sin\\theta+\\cos\\theta)^2=\\frac{49}{25}$. What is the value of $\\cos\\theta-\\sin\\theta$?",
-   "answer": "1/5",
-   "explanation": "Expanding, $(\\sin\\theta+\\cos\\theta)^2=\\sin^2\\theta+\\cos^2\\theta+2\\sin\\theta\\cos\\theta=1+2\\sin\\theta\\cos\\theta$, so $2\\sin\\theta\\cos\\theta=\\frac{49}{25}-1=\\frac{24}{25}$. Then $(\\cos\\theta-\\sin\\theta)^2=1-2\\sin\\theta\\cos\\theta=1-\\frac{24}{25}=\\frac{1}{25}$, so $\\cos\\theta-\\sin\\theta=\\pm\\frac{1}{5}$. For $0<\\theta<\\frac{\\pi}{4}$, $\\cos\\theta>\\sin\\theta$, so the difference is positive: $\\frac{1}{5}$. (Check: $\\sin\\theta=\\frac{3}{5}$, $\\cos\\theta=\\frac{4}{5}$.)",
+   "prompt": "In the $xy$-plane, point $P$ lies on the unit circle centered at the origin $O$, and ray $OP$ makes an angle of $\\theta$ radians with the positive $x$-axis, where $0<\\theta<\\frac{\\pi}{2}$. The line that passes through $P$ and the point $(-1,0)$ has a slope of $\\frac{2}{5}$. What is the value of $\\sin\\theta$?",
+   "answer": "20/29",
    "accept": [
-    "0.2",
-    ".2"
+    ".6896",
+    ".6897",
+    "0.689",
+    "0.690"
    ],
+   "explanation": "Because $P$ is on the unit circle, its coordinates are $(\\cos\\theta,\\sin\\theta)$. The line through $(-1,0)$ with slope $\\frac{2}{5}$ is $y=\\frac{2}{5}(x+1)$, so $x=\\frac{5}{2}y-1$ at $P$. Substituting into $x^2+y^2=1$ gives $\\frac{25}{4}y^2-5y+1+y^2=1$, or $\\frac{29}{4}y^2-5y=0$. So $y=0$, which is the point $(-1,0)$, or $y=\\frac{20}{29}$. Since $P$ is in the first quadrant, $\\sin\\theta=\\frac{20}{29}$. Check: $x=\\frac{5}{2}\\cdot\\frac{20}{29}-1=\\frac{21}{29}$, and $20^2+21^2=29^2$.",
    "source": "original"
   },
   {
@@ -118,8 +120,8 @@
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
-   "difficulty": 2,
-   "prompt": "A vertical pole $12$ feet tall stands on level ground $15$ feet from a vertical wall. The sun's rays make a $30^\\circ$ angle of elevation and lie in a vertical plane perpendicular to the wall, with the pole between the sun and the wall. The shadow of the pole runs along the ground to the wall and then up the wall. How high up the wall, in feet, does the shadow reach?",
+   "difficulty": 3,
+   "prompt": "A vertical pole $12$ feet tall stands on level ground $15$ feet from a vertical wall. The sun's angle of elevation is $30^\\circ$. The pole is between the sun and the wall, and the sun's rays lie in vertical planes perpendicular to the wall. The shadow of the pole runs along the ground to the wall and then up the wall. How high up the wall, in feet, does the shadow reach?",
    "choices": {
     "A": "$5\\sqrt{3}$",
     "B": "$12-5\\sqrt{3}$",
@@ -159,19 +161,16 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0189",
+   "id": "b-right-triangles-trig-0513",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "An equilateral triangle and a regular hexagon have the same perimeter. The apothem of a regular polygon is the distance from its center to the midpoint of any of its sides. What is the ratio of the hexagon's apothem to the triangle's apothem?",
-   "answer": "3/2",
-   "explanation": "Let the hexagon's side be $s$; equal perimeters ($6s$) make the triangle's side $2s$. The segment from the triangle's center to a vertex bisects a $60^\\circ$ angle, so the center, a vertex, and the midpoint of an adjacent side form a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with longer leg $s$ (half a side); the apothem is the shorter leg, $\\frac{s}{\\sqrt{3}}$. A regular hexagon splits into six equilateral triangles of side $s$, so its apothem is the height of one of them, $\\frac{s\\sqrt{3}}{2}$. The ratio is $\\frac{s\\sqrt{3}/2}{s/\\sqrt{3}}=\\frac{3}{2}$.",
-   "accept": [
-    "1.5"
-   ],
+   "prompt": "A hinged metal frame has the shape of a rhombus, and each of its four sides is $25$ inches long. At first, the shorter diagonal of the rhombus is $14$ inches long. The frame is then pushed so that this diagonal becomes $16$ inches longer, while the sides keep the same length. By how many square inches does the area enclosed by the frame increase?",
+   "answer": "264",
+   "explanation": "The diagonals of a rhombus are perpendicular and bisect each other, so they divide it into four right triangles, each with a hypotenuse of $25$ inches. At first, half of the shorter diagonal is $7$, so half of the other diagonal is $\\sqrt{25^2-7^2}=24$. The diagonals are $14$ and $48$, and the area is $\\frac{1}{2}(14)(48)=336$. After the push, the first diagonal is $14+16=30$, so its half is $15$ and half of the other diagonal is $\\sqrt{25^2-15^2}=20$. The diagonals are $30$ and $40$, and the area is $\\frac{1}{2}(30)(40)=600$. The increase is $600-336=264$ square inches.",
    "source": "original"
   },
   {
@@ -221,16 +220,16 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0192",
+   "id": "b-right-triangles-trig-0514",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A right triangle has a perimeter of $40$ and an area of $60$. What is the length of the triangle's hypotenuse?",
-   "answer": "17",
-   "explanation": "Let the legs be $a$ and $b$ and the hypotenuse $c$. The area gives $\\frac{1}{2}ab=60$, so $ab=120$, and the perimeter gives $a+b=40-c$. Squaring, $(a+b)^2=a^2+b^2+2ab=c^2+240$. So $(40-c)^2=c^2+240$, which expands to $1600-80c+c^2=c^2+240$. Then $80c=1360$ and $c=17$. (The legs are $8$ and $15$: $8+15+17=40$ and $\\frac{1}{2}\\cdot 8\\cdot 15=60$.)",
+   "prompt": "In a right circular cone, a segment from the tip to a point on the edge of the base makes an angle with the radius drawn to that point, and the cosine of this angle is $\\frac{5}{13}$. The volume of the cone is $800\\pi$ cubic centimeters. What is the length, in centimeters, of the segment?",
+   "answer": "26",
+   "explanation": "The radius $r$, the height $h$, and the segment form a right triangle in which the segment is the hypotenuse and the radius is the leg adjacent to the given angle. Since the cosine is $\\frac{5}{13}$, let $r=5k$ and let the segment be $13k$. Then $h=\\sqrt{(13k)^2-(5k)^2}=12k$. The volume is $\\frac{1}{3}\\pi(5k)^2(12k)=100\\pi k^3$. Setting this equal to $800\\pi$ gives $k^3=8$, so $k=2$ and the segment is $13(2)=26$ centimeters long.",
    "source": "original"
   },
   {
@@ -277,7 +276,7 @@
    "topic": "right-triangles-trig",
    "difficulty": 3,
    "type": "free-response",
-   "prompt": "A straight pole $2$ meters long leans so that its base rests on level ground and the pole makes a $60^\\circ$ angle with the ground. The sun's rays make a $30^\\circ$ angle of elevation and lie in the same vertical plane as the pole. The pole leans away from the sun, so the top of the pole is horizontally farther from the sun than the base is. How far, in meters, from the base of the pole does the shadow of the top of the pole fall on the ground?",
+   "prompt": "A straight pole $2$ meters long leans so that its base rests on level ground and the pole makes a $60^\\circ$ angle with the ground. The sun's angle of elevation is $30^\\circ$, and the pole leans directly away from the sun, so the top of the pole is horizontally farther from the sun than the base is. How far, in meters, from the base of the pole does the shadow of the top of the pole fall on the ground?",
    "answer": "4",
    "explanation": "The top of the pole is $2\\sin 60^\\circ=\\sqrt{3}$ meters above the ground and $2\\cos 60^\\circ=1$ meter horizontally beyond the base, away from the sun. A sun ray through the top drops at $30^\\circ$, so it reaches the ground a horizontal distance $\\frac{\\sqrt{3}}{\\tan 30^\\circ}=\\sqrt{3}\\cdot\\sqrt{3}=3$ meters farther from the sun than the point directly below the top. The shadow of the top is therefore $1+3=4$ meters from the base.",
    "source": "original"
@@ -365,48 +364,48 @@
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0200",
+   "id": "b-right-triangles-trig-0515",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "A regular octagon is made by cutting four congruent isosceles right triangles off the corners of a square with side length $10$. What is the side length of the octagon?",
+   "prompt": "The cross section of a drainage channel is an isosceles trapezoid with a horizontal bottom that is $4$ feet wide. Each side of the channel slopes upward and outward, making a $60^\\circ$ angle with the horizontal. When the channel is partly filled, the cross section of the water has an area of $21\\sqrt{3}$ square feet. What is the width, in feet, of the surface of the water?",
    "choices": {
-    "A": "$5(2-\\sqrt{2})$",
-    "B": "$10(\\sqrt{2}-1)$",
-    "C": "$\\frac{10}{3}$",
-    "D": "$10(2-\\sqrt{2})$"
+    "A": "$7$",
+    "B": "$10$",
+    "C": "$4+6\\sqrt{3}$",
+    "D": "$3\\sqrt{3}$"
    },
    "answer": "B",
-   "explanation": "Let each cut-off triangle have legs $x$. Its hypotenuse, $x\\sqrt{2}$, is one octagon side. Each side of the square loses $x$ at both ends, leaving a middle piece of $10-2x$, which is also an octagon side. Setting them equal, $10-2x=x\\sqrt{2}$, so $x=\\frac{10}{2+\\sqrt{2}}=\\frac{10(2-\\sqrt{2})}{2}=5(2-\\sqrt{2})$. The octagon's side is $x\\sqrt{2}=5(2\\sqrt{2}-2)=10(\\sqrt{2}-1)$, about $4.14$.",
+   "explanation": "Let the water reach a horizontal distance of $w$ feet beyond the bottom on each side. Each side makes a $60^\\circ$ angle with the horizontal, so the depth is $w\\tan60^\\circ=w\\sqrt{3}$, and the surface is $4+2w$ feet wide. The cross section of the water is a trapezoid, so its area is $\\frac{1}{2}(4+4+2w)(w\\sqrt{3})=\\sqrt{3}w(4+w)$. Setting this equal to $21\\sqrt{3}$ gives $w^2+4w-21=0$, or $(w+7)(w-3)=0$. Since $w$ is positive, $w=3$, and the surface is $4+2(3)=10$ feet wide.",
    "rationales": {
-    "A": "This is the leg $x$ of each cut-off triangle, not the octagon side, which is the triangle's hypotenuse $x\\sqrt{2}$.",
-    "C": "This splits each side of the square into three equal parts, ignoring that the slanted sides are hypotenuses, $\\sqrt{2}$ times the cut legs.",
-    "D": "This subtracts only one cut from each side of the square, solving $10-x=x\\sqrt{2}$, though corners are removed at both ends of every side."
+    "A": "This adds the horizontal distance of $3$ feet on only one side of the channel; the water also extends $3$ feet beyond the bottom on the other side.",
+    "C": "This adds the depth of the water, $3\\sqrt{3}$ feet, on each side; on a $60^\\circ$ slope the horizontal distance is the depth divided by $\\sqrt{3}$.",
+    "D": "This is the depth of the water, $w\\sqrt{3}$ with $w=3$, not the width of its surface."
    },
    "source": "original"
   },
   {
-   "id": "b-right-triangles-trig-0201",
+   "id": "b-right-triangles-trig-0516",
    "tier": "bank",
    "section": "math",
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "In triangle $ABC$, angle $C$ is a right angle, angle $A$ measures $30^\\circ$, and $BC=6$. Square $CDEF$ is drawn inside the triangle with $D$ on $\\overline{AC}$, $F$ on $\\overline{BC}$, and $E$ on $\\overline{AB}$. What is the side length of the square?",
+   "prompt": "A doorway $6$ feet wide has two doors, each $3$ feet wide. The doors are hinged at opposite ends of the doorway and meet in the middle when closed. Both doors are swung outward so that each makes a $30^\\circ$ angle with its closed position. What is the distance, in feet, between the free edges of the two doors, measured along a horizontal line?",
    "choices": {
-    "A": "$9\\sqrt{3}-9$",
-    "B": "$3\\sqrt{3}-3$",
-    "C": "$9-3\\sqrt{3}$",
-    "D": "$18-6\\sqrt{3}$"
+    "A": "$6-3\\sqrt{3}$",
+    "B": "$3\\sqrt{3}$",
+    "C": "$3$",
+    "D": "$6-\\frac{3\\sqrt{3}}{2}$"
    },
-   "answer": "C",
-   "explanation": "The longer leg is $AC=6\\sqrt{3}$. Let the square's side be $s$. Triangle $ADE$ has a right angle at $D$, angle $A=30^\\circ$, and $DE=s$ opposite that angle, so $AD=\\frac{s}{\\tan 30^\\circ}=s\\sqrt{3}$. Along $\\overline{AC}$, $AD+DC=s\\sqrt{3}+s=6\\sqrt{3}$, so $s=\\frac{6\\sqrt{3}}{\\sqrt{3}+1}=\\frac{6\\sqrt{3}(\\sqrt{3}-1)}{2}=3(3-\\sqrt{3})=9-3\\sqrt{3}$, about $3.80$.",
+   "answer": "A",
+   "explanation": "Look at the doorway from above. Each open door is the hypotenuse, $3$ feet long, of a right triangle with a $30^\\circ$ angle at the hinge. Measured along the doorway, the free edge is $3\\cos30^\\circ=\\frac{3\\sqrt{3}}{2}$ feet from its hinge. Both free edges are the same distance, $3\\sin30^\\circ$ feet, out from the doorway, so the segment joining them is parallel to the doorway. Its length is $6-2\\left(\\frac{3\\sqrt{3}}{2}\\right)=6-3\\sqrt{3}$ feet, about $0.8$ foot.",
    "rationales": {
-    "A": "This uses $\\tan 60^\\circ$ at vertex $A$, so $AD=\\frac{s}{\\sqrt{3}}$; the result, about $6.6$, is longer than leg $BC=6$, so the square would not fit.",
-    "B": "This writes the shorter leg as $s+s\\sqrt{3}=6$, attaching the $30^\\circ$ relationship to $\\overline{BC}$ instead of to $\\overline{AC}$.",
-    "D": "This sets up the equation correctly but forgets that $(\\sqrt{3}+1)(\\sqrt{3}-1)=2$ when rationalizing the denominator."
+    "B": "This is the total length along the doorway that the two open doors still cover, not the gap that is left between them.",
+    "C": "This uses $\\sin30^\\circ$ instead of $\\cos30^\\circ$, which gives how far each free edge is out from the doorway: $6-2(1.5)=3$.",
+    "D": "This subtracts the part covered by only one of the two doors from the width of the doorway."
    },
    "source": "original"
   },
@@ -486,7 +485,7 @@
    "domain": "geometry-trig",
    "topic": "right-triangles-trig",
    "difficulty": 3,
-   "prompt": "At a certain time, the sun's rays make an angle of elevation $\\theta$ with level ground, where $\\sin\\theta=0.8$. A flat, rectangular solar panel $2$ meters long, measured up its slope, has its lower edge on the ground and is tilted so that its surface is perpendicular to the sun's rays. How high above the ground, in meters, is the upper edge of the panel?",
+   "prompt": "At a certain time, the sun's angle of elevation is $\\theta$, where $\\sin\\theta=0.8$. A flat, rectangular solar panel $2$ meters long, measured up its slope, has its lower edge on level ground and is tilted so that its surface is perpendicular to the sun's rays. How high above the ground, in meters, is the upper edge of the panel?",
    "choices": {
     "A": "$1.6$",
     "B": "$2.5$",

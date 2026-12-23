@@ -1,49 +1,49 @@
 {
  "questions": [
   {
-   "id": "b-linear-functions-0211",
+   "id": "b-linear-functions-0505",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-functions",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, line $\\ell$ has a negative slope and passes through the point $(3, 4)$. Line $\\ell$ and the two coordinate axes form a triangle with an area of 27 square units. If the $x$-intercept of line $\\ell$ is greater than 5, what is the slope of line $\\ell$?",
-   "explanation": "Let the slope be $-t$ with $t > 0$. The line $y - 4 = -t(x - 3)$ has $x$-intercept $3 + \\frac{4}{t}$ and $y$-intercept $4 + 3t$. The area condition is $\\frac{1}{2}\\left(3 + \\frac{4}{t}\\right)(4 + 3t) = 27$, so $12 + 9t + \\frac{16}{t} + 12 = 54$, which gives $9t + \\frac{16}{t} = 30$, or $9t^2 - 30t + 16 = 0$. This factors as $(3t - 2)(3t - 8) = 0$, so $t = \\frac{2}{3}$ or $t = \\frac{8}{3}$. The $x$-intercepts are $3 + 6 = 9$ and $3 + 1.5 = 4.5$. Only $t = \\frac{2}{3}$ gives an $x$-intercept greater than 5, so the slope is $-\\frac{2}{3}$.",
+   "prompt": "In the $xy$-plane, a rectangle has one vertex at the origin, two sides along the positive $x$- and $y$-axes, and the vertex opposite the origin on the line $y = -\\frac{2}{3}x + b$, where $b$ is a constant. When the $x$-coordinate of that opposite vertex is 3, the perimeter of the rectangle is 26. What is the area of the rectangle when its perimeter is 30?",
+   "explanation": "If the opposite vertex is $(x, y)$, the rectangle has width $x$ and height $y$, so its perimeter is $2(x + y)$. When $x = 3$, $2(3 + y) = 26$ gives $y = 10$. Then $10 = -\\frac{2}{3}(3) + b$, so $b = 12$. When the perimeter is 30, $x + y = 15$, so $x - \\frac{2}{3}x + 12 = 15$. This gives $\\frac{1}{3}x = 3$, so $x = 9$ and $y = -\\frac{2}{3}(9) + 12 = 6$. The area is $9 \\cdot 6 = 54$.",
    "source": "original",
    "choices": {
-    "A": "$-\\frac{8}{3}$",
-    "B": "$-\\frac{2}{3}$",
-    "C": "$6$",
-    "D": "$-\\frac{3}{2}$"
+    "A": "$225$",
+    "B": "$54$",
+    "C": "$108$",
+    "D": "$30$"
    },
    "answer": "B",
    "rationales": {
-    "A": "This is the other solution of the area equation; that line's $x$-intercept is $4.5$, which is not greater than 5.",
-    "C": "This is the $y$-intercept of the correct line, $4 + 3\\left(\\frac{2}{3}\\right) = 6$, not its slope.",
-    "D": "This divides the $x$-intercept 9 by the $y$-intercept 6, which is run over rise rather than rise over run."
+    "A": "This treats $x + y$ as the whole perimeter, which leads to $b = 25$ and a 15-by-15 rectangle. The perimeter is $2(x + y)$.",
+    "C": "This multiplies the width 9 by $b = 12$. The height is the $y$-coordinate of the vertex, $-\\frac{2}{3}(9) + 12 = 6$, not the $y$-intercept of the line.",
+    "D": "This is the area of the first rectangle, $3 \\cdot 10$, whose perimeter is 26. The question asks about the rectangle whose perimeter is 30."
    }
   },
   {
-   "id": "b-linear-functions-0212",
+   "id": "b-linear-functions-0506",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-functions",
    "difficulty": 3,
-   "prompt": "In the $xy$-plane, line $\\ell$ passes through the point $(2, 3)$, and its $x$-intercept and $y$-intercept are both positive integers. How many different lines $\\ell$ are possible?",
-   "explanation": "If the intercepts are $(a, 0)$ and $(0, b)$, the line is $\\frac{x}{a} + \\frac{y}{b} = 1$, and passing through $(2, 3)$ gives $\\frac{2}{a} + \\frac{3}{b} = 1$. Multiplying by $ab$: $2b + 3a = ab$, so $ab - 3a - 2b + 6 = 6$, which factors as $(a - 2)(b - 3) = 6$. Since $\\frac{2}{a} < 1$ and $\\frac{3}{b} < 1$, both factors are positive, so $(a - 2, b - 3)$ is $(1, 6)$, $(2, 3)$, $(3, 2)$, or $(6, 1)$. That gives intercept pairs $(3, 9)$, $(4, 6)$, $(5, 5)$, and $(8, 4)$: 4 lines.",
+   "prompt": "The linear function $f$ is decreasing, and $f(1) = 4$. In the $xy$-plane, the points on the graph of $y = f(x)$ with $x$-coordinates $-3$ and $9$ are 15 units apart. What is the value of $f(17)$?",
+   "explanation": "The two points differ by $9 - (-3) = 12$ in $x$ and are 15 units apart, so their difference $d$ in $y$ satisfies $12^2 + d^2 = 15^2$. Then $d^2 = 81$, so the $y$-coordinates differ by 9. Because $f$ is decreasing, its slope is $-\\frac{9}{12} = -\\frac{3}{4}$. From $x = 1$ to $x = 17$, $x$ increases by 16, so $f(17) = 4 - \\frac{3}{4}(16) = 4 - 12 = -8$.",
    "source": "original",
    "answer": "B",
    "choices": {
-    "A": "$2$",
-    "B": "$4$",
-    "C": "$8$",
-    "D": "$5$"
+    "A": "$-16$",
+    "B": "$-8$",
+    "C": "$-\\frac{52}{3}$",
+    "D": "$16$"
    },
    "rationales": {
-    "A": "This counts unordered factor pairs of 6, but $(a - 2, b - 3) = (1, 6)$ and $(6, 1)$ give different lines.",
-    "C": "This also counts negative factor pairs such as $(-1, -6)$, which give an intercept that is zero or negative.",
-    "D": "This adds the line through the origin, $y = \\frac{3}{2}x$, whose intercepts are 0, which is not a positive integer."
+    "A": "This uses $-\\frac{15}{12}$ as the slope, treating the distance between the points as the change in $y$. The change in $y$ has size $\\sqrt{15^2 - 12^2} = 9$.",
+    "C": "This inverts the slope, using $-\\frac{12}{9} = -\\frac{4}{3}$. Slope is the change in $y$ divided by the change in $x$, which gives $-\\frac{3}{4}$.",
+    "D": "This uses a slope of $\\frac{3}{4}$, giving $4 + 12$. The function is decreasing, so its slope must be negative."
    }
   },
   {
@@ -221,26 +221,26 @@
    }
   },
   {
-   "id": "b-linear-functions-0222",
+   "id": "b-linear-functions-0507",
    "tier": "bank",
    "section": "math",
    "domain": "algebra",
    "topic": "linear-functions",
    "difficulty": 3,
-   "prompt": "A bathroom scale is miscalibrated: its reading, in pounds, is a linear function of the true weight on it. When a 100-pound test weight is placed on the scale, it reads 106 pounds. Two friends weigh themselves separately, and the sum of their two readings is 2 pounds more than the reading when they stand on the scale together. One friend's separate reading was 158 pounds. What is that friend's true weight, in pounds?",
-   "explanation": "Let the reading be $R(w) = mw + b$. For true weights $u$ and $v$, $R(u) + R(v) - R(u + v) = b$, so $b = 2$. From $R(100) = 106$: $100m + 2 = 106$, so $m = 1.04$. The friend's reading gives $1.04w + 2 = 158$, so $1.04w = 156$ and $w = 150$ pounds.",
+   "prompt": "An electric ferry leaves its dock with 900 kilowatt-hours (kWh) of charge in its battery, travels to an island, and returns to the dock along the same route without recharging. Against the current on the way out, it uses 18 kWh per kilometer. On the way back, it uses 12 kWh per kilometer. When it reaches the dock, 300 kWh of charge remains. Which function gives the charge remaining $B(d)$, in kWh, when the ferry has traveled a total of $d$ kilometers and is on its way back to the dock?",
+   "explanation": "Let $n$ be the one-way distance, in kilometers. The ferry uses $900 - 300 = 600$ kWh in all, so $18n + 12n = 600$ and $n = 20$. At the island, the charge is $900 - 18(20) = 540$ kWh. On the way back, the ferry has traveled $d - 20$ kilometers since leaving the island, so $B(d) = 540 - 12(d - 20) = 780 - 12d$. Check: the round trip is 40 kilometers, and $780 - 12(40) = 300$.",
    "source": "original",
    "choices": {
-    "A": "$152$",
-    "B": "$156$",
-    "C": "$147.2$",
-    "D": "$150$"
+    "A": "$B(d) = 540 - 12d$",
+    "B": "$B(d) = 900 - 12d$",
+    "C": "$B(d) = 1{,}020 - 18d$",
+    "D": "$B(d) = 780 - 12d$"
    },
    "answer": "D",
    "rationales": {
-    "A": "This subtracts the 6-pound error found at 100 pounds, but the scale's error grows with the weight, so it is not 6 pounds at 158.",
-    "B": "This removes the 2-pound constant term but forgets to divide by the scale factor 1.04.",
-    "C": "This finds the scale factor as $\\frac{106}{100} = 1.06$, ignoring the 2-pound constant term when using the test weight."
+    "A": "This starts from the 540 kWh left at the island but multiplies 12 by the total distance $d$. Only the $d - 20$ kilometers traveled since leaving the island use 12 kWh each.",
+    "B": "This applies the return rate to the whole trip. The first 20 kilometers used 18 kWh each, so the charge is lower than $900 - 12d$ on the way back.",
+    "C": "This function gives 300 kWh at 40 kilometers, but it uses the outbound rate of 18 kWh per kilometer. On the way back the ferry uses 12 kWh per kilometer."
    }
   },
   {

@@ -14,26 +14,26 @@
    "explanation": "The sum of the 6 numbers is $6(11) = 66$, so $x + y = 66 - 38 = 28$. Because $x < y$, $x < 14 < y$. With 6 numbers, the median is the mean of the 3rd and 4th numbers in order, so those two numbers must add to 20. If $x \\le 8$, the 3rd and 4th numbers are 8 and 11, whose mean is 9.5, not 10. If $11 \\le x < 14$, the 3rd and 4th numbers are 11 and $x$, which add to at least 22, too large. So $8 < x < 11$, and the 3rd and 4th numbers are $x$ and 11: $x + 11 = 20$ gives $x = 9$. Then $y = 28 - 9 = 19$. Check: 3, 8, 9, 11, 16, 19 has sum 66 and median 10."
   },
   {
-   "id": "b-one-variable-data-0182",
+   "id": "b-one-variable-data-0505",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
    "source": "original",
-   "prompt": "A list of 7 positive integers has a mean of 10 and a median of 9. The list has exactly one mode, which is 12. What is the least possible range of the list?",
+   "prompt": "A parking garage recorded the number of whole hours for which each of 40 cars was billed one day.\n\n| Hours billed | Number of cars |\n| 1 | 14 |\n| 2 | 8 |\n| 3 | 6 |\n| 4 | 4 |\n| 5 | 8 |\n\nThe garage charged $\\$4$ for the first hour and $\\$3$ for each additional hour. A proposed plan would charge a flat fee for any stay of 1 or 2 hours and $\\$4$ for each hour after the second. The flat fee was chosen so that the mean charge for these 40 cars would be the same under both plans. How would the median charge for the 40 cars change under the proposed plan?",
    "choices": {
-    "A": "3",
-    "B": "4",
-    "C": "5",
-    "D": "10"
+    "A": "It would not change.",
+    "B": "It would decrease by $\\$1.00$.",
+    "C": "It would decrease by $\\$1.80$.",
+    "D": "It would decrease by $\\$2.00$."
    },
-   "answer": "B",
-   "explanation": "The sum is $7(10) = 70$. In order the list is $a \\le b \\le c \\le 9 \\le e \\le f \\le g$, and since 12 is the mode and is greater than the median, 12 fills at least two of $e$, $f$, $g$. The range is $g - a$ with $g \\ge 12$; a range of 3 or less would force $a = b = c = 9$, making 9 appear four times and become the mode. A range of 4 with $a = 9$ (and $g = 13$) fails the same way, so a range of 4 needs $a = 8$ and $g = 12$. Then $e = f = g = 12$, and $a + b + c = 70 - 9 - 36 = 25$ with each of $a$, $b$, $c$ equal to 8 or 9. Taking 8, 8, 9 works: the list 8, 8, 9, 9, 12, 12, 12 has sum 70, median 9, and the single mode 12 (three times). So the least range is $12 - 8 = 4$.",
+   "answer": "D",
+   "explanation": "The original charges for 1 through 5 hours are 4, 7, 10, 13, and 16 dollars, so the total is $14(4) + 8(7) + 6(10) + 4(13) + 8(16) = 352$ dollars. If the flat fee is $f$ dollars, the proposed charges are $f$, $f$, $f + 4$, $f + 8$, and $f + 12$, for a total of $40f + 6(4) + 4(8) + 8(12) = 40f + 152$. Equal means for the same 40 cars require equal totals, so $40f + 152 = 352$ and $f = 5$. The median is the mean of the 20th and 21st charges in order. Because 14 cars were billed for 1 hour and $14 + 8 = 22$ cars for at most 2 hours, both of those cars were billed for 2 hours. The median therefore goes from $\\$7$ to $\\$5$, a decrease of $\\$2.00$.",
    "rationales": {
-    "A": "This is $12 - 9$, which treats the median as the smallest value; the values below the median must be smaller and pull the range above 3.",
-    "C": "This comes from 8, 8, 8, 9, 12, 12, 13, which has the right sum and median but makes 8 (three times) the mode instead of 12.",
-    "D": "This assumes 12 appears exactly twice, as in 6, 7, 8, 9, 12, 12, 16; letting 12 appear three times allows a much smaller range."
+    "A": "This assumes that keeping the mean the same also keeps the median the same; the median depends only on the middle charges, and those cars go from $\\$7$ to $\\$5$.",
+    "B": "This finds the correct flat fee of $\\$5$ but uses the middle row of the table (3 hours), where the charge goes from $\\$10$ to $\\$9$, instead of the 20th and 21st cars.",
+    "C": "This ignores the numbers of cars and averages the five charges equally, which gives a flat fee of $\\$5.20$ and a change from $\\$7$ to $\\$5.20$."
    }
   },
   {
@@ -204,26 +204,26 @@
    }
   },
   {
-   "id": "b-one-variable-data-0192",
+   "id": "b-one-variable-data-0506",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
    "source": "original",
-   "prompt": "A data set consists of the 6 numbers 6, 9, 13, 18, 22, and $x$. The mean of the data set is 2 greater than the median. What is the value of $x$?",
+   "prompt": "A textile mill counted the flaws in every roll of fabric made on two looms. The table shows the percent of each loom's rolls that had each number of flaws. Loom 1 made 60 rolls, and loom 2 made 240 rolls.\n\n| Number of flaws | Loom 1 | Loom 2 |\n| 0 | 10% | 40% |\n| 1 | 15% | 25% |\n| 2 | 25% | 15% |\n| 3 | 30% | 10% |\n| 4 | 20% | 10% |\n\nFor all 300 rolls combined, by how much does the mean number of flaws exceed the median number of flaws?",
    "choices": {
-    "A": "$8.5$",
-    "B": "$10$",
-    "C": "$13$",
-    "D": "$37$"
+    "A": "0.05",
+    "B": "0.17",
+    "C": "0.47",
+    "D": "0.80"
    },
-   "answer": "D",
-   "explanation": "The mean is $\\frac{68 + x}{6}$, and the median depends on where $x$ falls. If $x \\le 9$, the median is $\\frac{9 + 13}{2} = 11$, so the mean is 13 and $x = 10$, which contradicts $x \\le 9$. If $9 \\le x \\le 18$, $x$ and 13 are the middle pair, so the median is $\\frac{x + 13}{2}$ and $\\frac{68 + x}{6} = \\frac{x + 13}{2} + 2$, giving $68 + x = 3x + 51$ and $x = 8.5$, which is not between 9 and 18. If $x \\ge 18$, the median is $\\frac{13 + 18}{2} = 15.5$, so the mean is 17.5 and $68 + x = 105$, giving $x = 37$, which is consistent. So $x = 37$.",
+   "answer": "C",
+   "explanation": "Convert the percents to numbers of rolls, because the looms made different numbers of rolls. For 0, 1, 2, 3, and 4 flaws, loom 1 has 6, 9, 15, 18, and 12 rolls, and loom 2 has 96, 60, 36, 24, and 24 rolls. The combined counts are 102, 69, 51, 42, and 36, which total 300. The mean is $\\frac{0(102) + 1(69) + 2(51) + 3(42) + 4(36)}{300} = \\frac{441}{300} = 1.47$. The median is the mean of the 150th and 151st values. There are 102 rolls with 0 flaws and $102 + 69 = 171$ rolls with at most 1 flaw, so both of those values are 1 and the median is 1. The mean exceeds the median by $1.47 - 1 = 0.47$.",
    "rationales": {
-    "A": "This solves the equation for the case where $x$ is one of the two middle values but never checks that 8.5 is actually in the middle; with $x = 8.5$ the median is 11 and the mean is 12.75.",
-    "B": "This assumes the median stays at 11 but forgets to check the case: $x = 10$ moves into the middle and makes the median 11.5 while the mean is 13.",
-    "C": "This reverses the condition, making the median 2 greater than the mean; with $x = 13$ the median is 13 and the mean is 13.5."
+    "A": "This treats the looms equally for both statistics: the average of the two means is 1.8, the average of the two medians is 1.75, and the difference is 0.05.",
+    "B": "This finds the correct mean, 1.47, but takes the weighted average of the two loom medians, $\\frac{60(2.5) + 240(1)}{300} = 1.3$, as the combined median.",
+    "D": "This finds the correct median, 1, but averages the two loom means equally, $\\frac{2.35 + 1.25}{2} = 1.8$, even though loom 2 made four times as many rolls."
    }
   },
   {
@@ -430,49 +430,49 @@
    }
   },
   {
-   "id": "b-one-variable-data-0203",
+   "id": "b-one-variable-data-0507",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
    "source": "original",
-   "prompt": "Each of 12 students earned a score from 0 to 100, inclusive, on an exam, and the mean of the 12 scores was 80. What is the greatest possible number of students who scored less than 50?",
+   "prompt": "A sensor on a factory floor took 41 sound-level readings. The sensor cannot record a level greater than 90 decibels, so any greater level is recorded as 90. Exactly 12 of the 41 readings were recorded as 90, and each of those 12 had an actual level greater than 90 decibels. The other readings were recorded correctly. For 41 values, the first quartile is the median of the 20 least values, and the third quartile is the median of the 20 greatest values.\n\nWhich of the following must be the same for the recorded levels as for the actual levels?\n\nI. The median\nII. The interquartile range",
    "choices": {
-    "A": "2",
-    "B": "3",
-    "C": "4",
-    "D": "5"
+    "A": "Neither I nor II",
+    "B": "I only",
+    "C": "II only",
+    "D": "I and II"
    },
-   "answer": "C",
-   "explanation": "The 12 scores sum to $12(80) = 960$. If $k$ students scored less than 50 and the other $12 - k$ scored at most 100, the sum is less than $50k + 100(12 - k) = 1{,}200 - 50k$. This must exceed 960 (or equal it when $k = 0$), so $50k < 240$ and $k < 4.8$. So $k \\le 4$. Four is possible: four scores of 49 and eight scores of 100 sum to 996, and lowering a few of the 100s brings the sum to exactly 960 (for example, four 49s, five 100s, and three scores of 88). The greatest possible number is 4.",
+   "answer": "B",
+   "explanation": "In order, the 12 readings recorded as 90 are the 30th through 41st values, both for the recorded levels and for the actual levels; the 1st through 29th values are recorded correctly. The median is the 21st value, so it is the same for both. The first quartile is the mean of the 10th and 11th values, which are also correct. The 20 greatest values are the 22nd through 41st, so the third quartile is the mean of the 31st and 32nd values. Both of these were recorded as 90 but were actually greater than 90, so the actual third quartile is greater than 90. The actual interquartile range is therefore greater than the recorded one, and only the median must be the same.",
    "rationales": {
-    "A": "This assumes the low scores are 0, giving $100(12 - k) \\ge 960$ and $k \\le 2.4$; scores just under 50 let more students fall below 50.",
-    "B": "This treats each low score as about 25, the middle of 0 to 50, giving $k \\le 3.2$; the greatest number comes from scores just under 50.",
-    "D": "This rounds $k < 4.8$ up to 5; with 5 scores below 50, the total is less than $250 + 700 = 950$, short of 960."
+    "A": "This assumes that 12 incorrect readings must move the middle of the data; all 12 are above the 21st value, so the median is not affected.",
+    "C": "This reverses the two statistics: the median is the 21st value, which was recorded correctly, while the third quartile uses two readings that were recorded as 90.",
+    "D": "This relies on the idea that extreme values never affect the interquartile range; here 12 of the 20 greatest readings are wrong, which is enough to include the third quartile."
    }
   },
   {
-   "id": "b-one-variable-data-0204",
+   "id": "b-one-variable-data-0508",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "one-variable-data",
    "difficulty": 3,
    "source": "original",
-   "prompt": "A data set consists of 9 positive integers. The median of the data set is 10, and the mean of the data set is 10. Which of the following could be the range of the data set?",
+   "prompt": "An online store recorded the number of items returned from each of its orders last month. The mean number of returned items was 0.45 for all orders, 1.8 for the orders with at least 1 returned item, and 3 for the orders with at least 2 returned items. What percent of all the orders had exactly 1 returned item?",
    "choices": {
-    "A": "1",
-    "B": "45",
-    "C": "46",
-    "D": "81"
+    "A": "10%",
+    "B": "15%",
+    "C": "25%",
+    "D": "60%"
    },
    "answer": "B",
-   "explanation": "The sum is $9(10) = 90$. In order, the 5th integer is 10. For the largest range, make the greatest integer as large as possible: the four smallest integers are at least 1 each, and the 6th, 7th, and 8th are at least 10 each, so the greatest integer is at most $90 - 4 - 10 - 30 = 46$, and the range is at most $46 - 1 = 45$. The data set 1, 1, 1, 1, 10, 10, 10, 10, 46 has median 10, mean 10, and range 45. (A range of 1 is impossible: all values would be 9 and 10 or 10 and 11, and a mean of exactly 10 would then force every value to be 10.)",
+   "explanation": "Let $n$ be the number of orders. The total number of returned items is $0.45n$. All of these items came from orders with at least 1 returned item, so if there are $r$ such orders, $1.8r = 0.45n$ and $r = 0.25n$. Of these, let $t$ be the number of orders with at least 2 returned items; the other $0.25n - t$ orders had exactly 1. Counting items gives $3t + 1(0.25n - t) = 0.45n$, so $2t = 0.20n$ and $t = 0.10n$. The number of orders with exactly 1 returned item is $0.25n - 0.10n = 0.15n$, which is 15% of all the orders.",
    "rationales": {
-    "A": "A range of 1 means the values are all 9s and 10s or all 10s and 11s; either way, a mean of 10 forces every value to be 10 and the range to be 0.",
-    "C": "This is the greatest possible value of the largest integer, 46; the range subtracts the least integer, 1, giving at most 45.",
-    "D": "This ignores the median, letting eight integers equal 1 so that the largest is 82; but the 6th, 7th, and 8th integers must be at least 10."
+    "A": "This is the percent of all orders that had at least 2 returned items, not the percent that had exactly 1.",
+    "C": "This is the percent of all orders that had at least 1 returned item, $\\frac{0.45}{1.8}$; it still includes the orders with 2 or more returned items.",
+    "D": "This is the percent of the orders with at least 1 returned item that had exactly 1, $\\frac{0.15}{0.25}$, rather than the percent of all orders."
    }
   },
   {
