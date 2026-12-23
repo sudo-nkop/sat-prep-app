@@ -18,7 +18,7 @@ Configuration comes from flags or environment variables (flags win):
     HOST, PORT, DB_PATH, STATIC_DIR, ALLOWED_ORIGINS, ADMIN_TOKEN,
     TRUST_PROXY, TOKEN_TTL_DAYS, MAX_PROGRESS_BYTES,
     RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, LOGIN_BACKUPS,
-    DAYBREAK_ENV_FILE
+    LOG_FILE, DAYBREAK_ENV_FILE
 
 See server/README.md for what each one does.
 """
@@ -31,6 +31,7 @@ import gzip
 import hashlib
 import hmac
 import http.server
+import io
 import ipaddress
 import json
 import mimetypes
@@ -39,12 +40,13 @@ import re
 import secrets
 import shutil
 import signal
+import socket
 import sqlite3
 import sys
 import threading
 import time
 import urllib.parse
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 
 APP_NAME = 'Daybreak'
 VERSION = '2.0.0'
@@ -58,6 +60,12 @@ PBKDF2_ITERATIONS = 100_000
 MIN_PASSWORD = 8
 MAX_PASSWORD = 256
 MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
+# A body has 30 s plus 1 s per 32 KB to arrive: 88 s for the largest progress upload, so about 22 KB/s (180 kbit/s)
+# is enough. Keep this above the app's own timeouts (www/js/account.js), or it would drop a report that got a 408.
+BODY_SECONDS = 30
+BODY_BYTES_PER_SECOND = 32 * 1024
+MAX_CONNECTIONS = 128                # each needs up to 4 open files; the limit is set in deploy/com.daybreak.server.plist
+LOG_MAX_BYTES = 5 * 1024 * 1024      # then LOG_FILE becomes LOG_FILE.1, replacing the last one
 REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
 EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
 EXCLUDED_SYNC_PREFIX = 'sat-app:sync-'      # client-side sync bookkeeping
@@ -172,6 +180,7 @@ class Config:
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
         lb = kw.get('login_backups')
         self.login_backups = (env('LOGIN_BACKUPS', '').lower() in ('1', 'true', 'yes')) if lb is None else bool(lb)
+        self.log_file = env('LOG_FILE', '')
         self.iterations = PBKDF2_ITERATIONS   # fixed: see PBKDF2_ITERATIONS
 
 
@@ -465,6 +474,20 @@ def log_line(text):
     return '%s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), text)
 
 
+def rotate_log(path):
+    """Cap the log. launchd opens it only when it starts us, so we swap the file under stderr ourselves."""
+    try:
+        if not path or os.fstat(2).st_size < LOG_MAX_BYTES:
+            return
+        if os.path.exists(path):
+            os.replace(path, path + '.1')
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        os.dup2(fd, 2)
+        os.close(fd)
+    except OSError:
+        pass        # tried again in half a second
+
+
 class LoginBackups:
     """One background thread that backs up after logins and logouts. Requests that arrive during a backup
     share the next one, so each is covered by a backup that started after it."""
@@ -542,17 +565,39 @@ class ApiError(Exception):
         super().__init__(message)
         self.status = status
         self.message = message
-        self.code = code or {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found',
+        self.code = code or {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found', 408: 'timeout',
                              409: 'conflict', 411: 'length_required', 413: 'too_large',
                              429: 'rate_limited'}.get(status, 'error')
         self.headers = headers or {}
+
+
+class RequestReader(io.RawIOBase):
+    """Reads a socket until `deadline`, however slowly the bytes come. (A socket timeout restarts with each byte.)"""
+    deadline = 0
+
+    def __init__(self, sock):
+        self.sock = sock
+
+    def readable(self):
+        return True
+
+    def readinto(self, buf):
+        left = self.deadline - time.monotonic()
+        if left <= 0:
+            raise socket.timeout('timed out')
+        usual = self.sock.gettimeout()
+        self.sock.settimeout(left)
+        try:
+            return self.sock.recv_into(buf)
+        finally:
+            self.sock.settimeout(usual)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     server_version = 'Daybreak/' + VERSION
     sys_version = ''
     protocol_version = 'HTTP/1.1'
-    timeout = 30            # seconds of socket inactivity before the connection is dropped
+    timeout = 30            # seconds to wait for a request and its headers, and for each write
 
     extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map, **EXTRA_TYPES)
 
@@ -563,8 +608,43 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def cfg(self):
         return self.server.cfg
 
+    def setup(self):
+        super().setup()
+        self.rfile.close()      # the socket stays open
+        self.rfile = io.BufferedReader(RequestReader(self.connection))
+
+    def read_within(self, seconds):
+        self.rfile.raw.deadline = time.monotonic() + seconds
+
+    def handle_one_request(self):
+        self.headers = None
+        self._body_read = False
+        try:
+            self.server.track(self.connection)
+            self.read_within(self.timeout)
+            super().handle_one_request()
+            if self.headers and not self._body_read and (
+                    self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length', '0') not in ('', '0')):
+                self.close_unread()
+        except ConnectionError:     # the visitor left, or was dropped to make room
+            self.close_connection = True
+
+    def close_unread(self):
+        """Answered without reading the body: close, or it would be taken for the next request. Closing at once
+        would reset the connection, and the visitor could lose the answer."""
+        self.close_connection = True
+        try:
+            self.connection.shutdown(socket.SHUT_WR)
+            self.read_within(2)
+            while self.rfile.read1(65536):
+                pass
+        except OSError:
+            pass
+
     def log_message(self, fmt, *args):
-        sys.stderr.write('%s %s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), self.client_ip(), fmt % args))
+        args = tuple(a[:300] if isinstance(a, str) else a for a in args)    # keeps the status after a long address
+        text = '%s %s' % (self.client_ip(), (fmt % args)[:500])
+        sys.stderr.write(log_line(''.join(c for c in text if c.isprintable()) + '\n'))
 
     def client_ip(self):
         headers = getattr(self, 'headers', None)
@@ -613,22 +693,33 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.command != 'HEAD':
             self.wfile.write(body)
 
-    def read_json(self, limit=MAX_JSON_BYTES):
+    def read_body(self, limit):
+        """The body's bytes, or the ApiError that read_json() will raise: a missing login is reported first."""
         if self.headers.get('Transfer-Encoding'):
-            raise ApiError(411, 'Send a Content-Length body, not chunked.')
+            return ApiError(411, 'Send a Content-Length body, not chunked.')
         try:
             length = int(self.headers.get('Content-Length') or 0)
         except ValueError:
-            raise ApiError(400, 'Bad Content-Length.')
+            return ApiError(400, 'Bad Content-Length.')
         if length > limit:
-            self.close_connection = True   # don't read a huge body we're rejecting
-            raise ApiError(413, 'Request body is too large (limit %d bytes).' % limit)
-        raw = self.rfile.read(length) if length > 0 else b''
+            return ApiError(413, 'Request body is too large (limit %d bytes).' % limit)
+        self.read_within(BODY_SECONDS + length / BODY_BYTES_PER_SECOND)
+        try:
+            raw = self.rfile.read(length) if length > 0 else b''
+        except socket.timeout:
+            return ApiError(408, 'The connection is too slow. Try again.')
+        if len(raw) < length:
+            raise ConnectionAbortedError('the visitor left before sending all of it')
         self._body_read = True
-        if not raw:
+        return raw
+
+    def read_json(self):
+        if isinstance(self.body, ApiError):
+            raise self.body
+        if not self.body:
             return {}
         try:
-            data = json.loads(raw.decode('utf-8'))
+            data = json.loads(self.body.decode('utf-8'))
         except (ValueError, UnicodeDecodeError):
             raise ApiError(400, 'Body must be JSON.')
         if not isinstance(data, dict):
@@ -696,27 +787,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path.rstrip('/')
         route = ROUTES.get((method, path))
         self._cache = None
-        self._body_read = False
-        keep = self.close_connection
-        if self.headers.get('Content-Length', '0') not in ('', '0'):
-            # If a route answers without reading the body (an error, a rate limit),
-            # the leftover bytes would corrupt the next keep-alive request.
-            self.close_connection = True
         try:
             if route is None:
                 if any(p == path for (_, p) in ROUTES):
                     raise ApiError(405, 'Method not allowed.', code='method_not_allowed')
                 raise ApiError(404, 'No such endpoint.')
-            with self.server.store.connect() as db:
-                status, obj = route(self, db)
+            address = rate_key(self.client_ip())
+            self.server.track(self.connection, address)
+            if route in BODY_ROUTES:
+                if BODY_ROUTES[route]:
+                    bucket, limit = BODY_ROUTES[route]
+                    self.rate(bucket, address, getattr(self.cfg, limit))
+                self.body = self.read_body(self.cfg.max_progress if route is r_put_progress else MAX_JSON_BYTES)
+            self.server.track(self.connection, address, working=True)
+            try:
+                with self.server.store.connect() as db:     # never open while waiting for the visitor
+                    status, obj = route(self, db)
+            finally:
+                self.server.track(self.connection, address)
             self.send_json(status, obj)
         except ApiError as e:
             self.send_json(e.status, {'error': e.message, 'code': e.code}, e.headers)
+        except (ConnectionError, socket.timeout):   # nobody to answer
+            raise
         except Exception as e:  # pragma: no cover - logged, generic message to client
             self.log_error('API error on %s %s: %r', method, path, e)
             self.send_json(500, {'error': 'Server error.', 'code': 'server_error'})
-        if self._body_read:
-            self.close_connection = keep
 
     # ---------- static
     def static(self, head):
@@ -813,7 +909,6 @@ def r_health(h, db):
 
 
 def r_signup(h, db):
-    h.rate('signup', rate_key(h.client_ip()), h.cfg.rate_signup)
     data = h.read_json()
     email, pw = clean_email(data), clean_password(data)
     pw_hash = hash_password(pw, h.cfg.iterations)
@@ -831,7 +926,6 @@ def r_signup(h, db):
 def r_login(h, db):
     data = h.read_json()
     email = str(data.get('email') or '').strip().lower()
-    h.rate('login-ip', rate_key(h.client_ip()), h.cfg.rate_login)
     h.rate('login-email', email, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
     pw = data.get('password') if isinstance(data.get('password'), str) else ''
     row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
@@ -872,7 +966,7 @@ def r_get_progress(h, db):
 
 def r_put_progress(h, db):
     user = h.current_user(db)
-    body = h.read_json(limit=h.cfg.max_progress)
+    body = h.read_json()
     data = body.get('data')
     if not isinstance(data, dict):
         raise ApiError(400, '"data" must be an object.')
@@ -907,6 +1001,8 @@ def r_put_progress(h, db):
 def r_delete_account(h, db):
     user = h.current_user(db)
     data = h.read_json()
+    # Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
+    h.rate('delete', user['token_hash'], h.cfg.rate_login)
     if not verify_password(str(data.get('password') or '')[:MAX_PASSWORD], user['password_hash']):
         raise ApiError(403, 'Password is incorrect.', code='bad_credentials')
     db.execute('BEGIN IMMEDIATE')
@@ -926,7 +1022,6 @@ def _text(v, n):
 
 
 def r_report(h, db):
-    h.rate('report', rate_key(h.client_ip()), h.cfg.rate_report)
     data = h.read_json()
     reason = str(data.get('reason') or '')
     if reason not in REPORT_REASONS:
@@ -999,18 +1094,37 @@ ROUTES = {
     ('POST', '/api/report'): r_report,
     ('GET', '/api/admin/reports'): r_admin_reports,
 }
+# Routes that read a body -> the limit per address checked before that: (bucket, Config attribute).
+BODY_ROUTES = {
+    r_signup: ('signup', 'rate_signup'),
+    r_login: ('login-ip', 'rate_login'),
+    r_report: ('report', 'rate_report'),
+    r_delete_account: None,
+    r_put_progress: None,
+}
 
 
 # ---------------------------------------------------------------- server
 
+class Connection:
+    def __init__(self):
+        self.address = None         # rate_key() of the visitor, once the headers are in
+        self.working = False        # its request is in and being carried out
+        self.since = time.monotonic()
+        self.dropped = False
+
+
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    request_queue_size = MAX_CONNECTIONS
 
     def __init__(self, cfg):
         self.cfg = cfg
         self.store = Store(cfg.db_path)
         self.limiter = RateLimiter()
+        self.open = {}                  # socket -> Connection
+        self.changed = threading.Condition()
         self.login_backups = None       # server_close() also runs when the port is taken
         static_dir = cfg.static_dir
 
@@ -1021,6 +1135,49 @@ class Server(http.server.ThreadingHTTPServer):
         super().__init__((cfg.host, cfg.port), BoundHandler)
         if cfg.login_backups:
             self.login_backups = LoginBackups(cfg.db_path)
+
+    # At most MAX_CONNECTIONS at once. When full, a new one takes the place of one that is waiting for its visitor
+    # (unfinished, idle or slow to read the answer), so nobody can lock others out by holding connections open.
+    def process_request(self, request, client_address):
+        with self.changed:
+            if len(self.open) >= MAX_CONNECTIONS:
+                self.drop_one()
+                if not self.changed.wait_for(lambda: len(self.open) < MAX_CONNECTIONS, 1):
+                    super().shutdown_request(request)
+                    return
+            self.open[request] = Connection()
+        super().process_request(request, client_address)
+
+    def drop_one(self):
+        """The longest-waiting connection of the address that holds the most. Call with the lock held."""
+        waiting = [(sock, c) for sock, c in self.open.items() if not c.working and not c.dropped]
+        if waiting:
+            held = Counter(c.address for _, c in waiting)
+            held[None] = 1      # new and idle connections: different visitors, as far as we know
+            sock, c = max(waiting, key=lambda w: (held[w[1].address], -w[1].since))
+            c.dropped = True
+            sys.stderr.write(log_line('Full: dropped a waiting connection from %s\n' % (c.address or 'an unknown address')))
+            try:
+                sock.shutdown(socket.SHUT_RDWR)     # wakes its thread, which closes it
+            except OSError:
+                pass
+
+    def track(self, sock, address=None, working=False):
+        with self.changed:
+            c = self.open[sock]
+            if c.dropped:
+                raise ConnectionAbortedError('dropped to make room')
+            c.address, c.working, c.since = address, working, time.monotonic()
+
+    def shutdown_request(self, request):
+        with self.changed:
+            self.open.pop(request, None)
+            self.changed.notify()
+        super().shutdown_request(request)
+
+    def service_actions(self):      # about twice a second
+        super().service_actions()
+        rotate_log(self.cfg.log_file)
 
     def request_backup(self):
         """After a login, signup or logout is committed. Returns at once."""
@@ -1044,6 +1201,7 @@ def make_server(cfg=None, **kw):
 def cmd_serve(cfg):
     if not os.path.isfile(os.path.join(cfg.static_dir, 'index.html')):
         sys.exit('No index.html in %s (set STATIC_DIR or --static).' % cfg.static_dir)
+    rotate_log(cfg.log_file)        # here too, for a server that keeps failing to start
     srv = make_server(cfg)
     host, port = srv.server_address[:2]
     print('%s %s serving %s on http://%s:%d/' % (APP_NAME, VERSION, cfg.static_dir, host, port), flush=True)

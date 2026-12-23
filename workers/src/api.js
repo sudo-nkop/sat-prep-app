@@ -364,9 +364,9 @@ async function rSignup(c) {
 }
 
 async function rLogin(c) {
+  await c.rate('login-ip', rateKey(c.clientIp()), c.cfg.rateLogin);
   const data = await c.readJson();
   const email = pyStr(truthy(data.email) ? data.email : '').trim().toLowerCase();
-  await c.rate('login-ip', rateKey(c.clientIp()), c.cfg.rateLogin);
   await c.rate('login-email', email, [c.cfg.rateLogin[0] * 2, c.cfg.rateLogin[1]]);
   const pw = cut(typeof data.password === 'string' ? data.password : '', MAX_PASSWORD);
   const row = email ? await c.db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
@@ -450,6 +450,8 @@ async function rPutProgress(c) {
 async function rDeleteAccount(c) {
   const user = await c.currentUser();
   const data = await c.readJson();
+  // Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
+  await c.rate('delete', user.token_hash, c.cfg.rateLogin);
   const pw = cut(pyStr(truthy(data.password) ? data.password : ''), MAX_PASSWORD);
   if (!(await verifyPassword(pw, user.password_hash))) throw new ApiError(403, 'Password is incorrect.', 'bad_credentials');
   // D1 enforces foreign keys, so the cascade would do this too. Spelled out to be safe.
