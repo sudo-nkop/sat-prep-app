@@ -284,6 +284,12 @@ class TestLog(LoadCase):
                 self.assertEqual(self.request('GET', '/api/health')[0], 200)
             self.signup()
 
+    def test_visitors_are_answered_when_the_log_cannot_be_written(self):
+        with mock.patch.object(self.log, 'write', side_effect=OSError(28, 'No space left on device')) as write:
+            self.assertEqual(self.request('GET', '/api/health')[0], 200)
+            self.signup('full-disk@example.com')
+        self.assertTrue(write.called)
+
 
 class TestLimiterMemory(unittest.TestCase):
     def setUp(self):
