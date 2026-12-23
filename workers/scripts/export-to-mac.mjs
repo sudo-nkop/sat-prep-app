@@ -3,7 +3,8 @@
 // `server/app.py import` reads.
 //
 //   cd workers && node scripts/export-to-mac.mjs --remote daybreak-export.json
-//   python3 server/app.py --env-file ~/.config/daybreak/env import daybreak-export.json
+//
+// Then import it on the Mac: see "Switching between the Mac and Workers" in workers/README.md.
 //
 // Sessions aren't exported (students log in once more after a move), same as app.py.
 import { writeFileSync } from 'node:fs';

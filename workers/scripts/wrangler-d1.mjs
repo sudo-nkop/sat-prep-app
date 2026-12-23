@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export function d1(db, where, sql) {
-  const out = execFileSync('npx', ['wrangler', 'd1', 'execute', db, ...where, '--json', '--command', sql],
+  const out = execFileSync('npx', ['wrangler', 'd1', 'execute', db, '-c', 'wrangler.api.toml', ...where, '--json', '--command', sql],
     { cwd: root, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'] });
   const parsed = JSON.parse(out.slice(out.indexOf('[')));
   return parsed.flatMap((r) => r.results || []);

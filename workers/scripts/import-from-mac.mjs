@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Turns the Mac server's export into SQL for D1.
 //
-//   python3 server/app.py --env-file ~/.config/daybreak/env export daybreak-export.json
+//   (first export on the Mac: see "Switching between the Mac and Workers" in workers/README.md)
 //   node workers/scripts/import-from-mac.mjs daybreak-export.json > import.sql
-//   cd workers && npx wrangler d1 execute daybreak --remote --file ../import.sql
+//   cd workers && npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file ../import.sql
 //
 // Input: the `daybreak-export` version 1 JSON that `server/app.py export` writes
 // ({format, version, users[], progress[], reports[]}; login sessions are not exported,
@@ -41,7 +41,7 @@ export function exportToSql(dump, { replace = false } = {}) {
   }
   const out = [
     `-- Daybreak import generated ${new Date().toISOString()} from an export made at ${new Date(dump.exported_at || 0).toISOString()}`,
-    '-- Apply with: npx wrangler d1 execute daybreak --remote --file <this file>',
+    '-- Apply with: npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file <this file>',
     'PRAGMA defer_foreign_keys = true;',
   ];
   const warnings = [];

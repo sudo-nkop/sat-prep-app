@@ -5,6 +5,11 @@ const { chromium } = require('playwright');
 
 const BASE = (process.env.BASE_URL || 'http://localhost:8765').replace(/\/+$/, '');
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'qa-admin';
+// www/config.js points at the production API; tests always use the server under test instead.
+const sameOriginApi = () => Object.defineProperty(window, 'APP_CONFIG', {
+  configurable: true,
+  set(v) { Object.defineProperty(window, 'APP_CONFIG', { value: { ...v, apiBase: '' }, writable: true, configurable: true }); },
+});
 
 // Network noise this machine always produces (Desmos and cdnjs are blocked here).
 const IGNORE = [/desmos\.com/i, /cdnjs/i, /ERR_NAME_NOT_RESOLVED/, /net::ERR_/, /Failed to load resource/];
@@ -37,6 +42,7 @@ async function openApp(browser, opts = {}) {
     ...(opts.context || {}),
   });
   const errors = [];
+  await ctx.addInitScript(sameOriginApi);
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !IGNORE.some(r => r.test(m.text()))) errors.push('console: ' + m.text()); });
@@ -103,4 +109,4 @@ async function answerCurrent(page, correct) {
 function filterErrors(errors) { return errors.filter(e => !IGNORE.some(r => r.test(e))); }
 
 module.exports = { BASE, ADMIN_TOKEN, check, section, done, launch, openApp, fakeDate, waitReady, SKIPPED_PLAN,
-  visible, text, currentScreen, ls, answerCurrent, filterErrors };
+  visible, text, currentScreen, ls, answerCurrent, filterErrors, sameOriginApi };

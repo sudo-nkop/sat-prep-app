@@ -1,20 +1,31 @@
-# Daybreak API on Cloudflare Workers + D1
+# Daybreak on Cloudflare Workers
 
-A second home for the Daybreak API. It answers the same `/api/*` requests as `server/app.py` (the
-Python server on the Mac) with the same bodies, status codes, error format, tokens, password hashes,
-CORS and security headers, as written down in `server/API.md`. The front end can't tell them apart:
-you switch by changing `apiBase` in `www/config.js`.
+Two configs:
 
-Use it when you don't want the API to depend on the Mac being awake, plugged in and online. Optionally
-the same Worker also serves the app itself (`www/`) from your domain.
+* `wrangler.toml`: **production**. The `daybreak` Worker serves the static app on
+  sat.constantinodev.com and nothing else: no API code, no D1. `/api/*` is a 404. Accounts, sync and
+  reports go to `server/app.py` on the Mac at sat-api.constantinodev.com (`deploy/README.md`).
+* `wrangler.api.toml`: **fallback, not deployed**. The same `/api/*` as `server/app.py`, on Workers + D1,
+  with the same bodies, status codes, tokens, password hashes, CORS and security headers
+  (`server/API.md`). Its tests still run.
+
+The rest of this file is about the fallback, except the next section.
+
+## Production deploys (sat.constantinodev.com)
+
+Cloudflare Workers Builds deploys the `daybreak` Worker on every push to `main`. Its settings are in
+the dashboard (Workers & Pages → daybreak → Settings → Builds): root directory `workers`, build
+command empty, deploy command `npx wrangler deploy`, production branch `main`. The custom domain is
+under Domains & Routes. Don't add a D1 binding to this Worker.
 
 ```
 workers/
+  wrangler.toml       production: static app only
+  wrangler.api.toml   fallback API: D1 binding and settings
   src/index.js        Worker entry point (only the default export: workerd requires that)
   src/api.js          all the API logic, a port of server/app.py
   src/crypto.js       PBKDF2 hashes in app.py's format, tokens
   schema.sql          D1 tables: the same four as app.py, plus rate_limits
-  wrangler.toml       D1 binding, settings, static assets, custom-domain placeholder
   scripts/            prepare-assets, import-from-mac, export-to-mac, reset-password
   test/               vitest suite (runs in workerd) and e2e.mjs (Worker vs app.py)
 ```
@@ -50,9 +61,9 @@ and vitest) does not enforce the CPU limit. So, right after the first deploy:
 
 1. Sign up a test account and log in 5–10 times (in the app, or with the `curl` below).
 2. If you ever get **error 1102 "Worker exceeded CPU time limit"** or a 503, or the dashboard
-   (Workers & Pages → daybreak → Metrics → CPU time) shows signup/login near 10 ms, use a fallback:
+   (Workers & Pages → daybreak-api → Metrics → CPU time) shows signup/login near 10 ms, use a fallback:
 
-   * **Fewer iterations (free).** Set `PBKDF2_ITERATIONS = "50000"` in `wrangler.toml` (or lower;
+   * **Fewer iterations (free).** Set `PBKDF2_ITERATIONS = "50000"` in `wrangler.api.toml` (or lower;
      the floor is 10,000) and deploy again. New hashes use the new count, and every existing hash is
      re-hashed to it the next time that person logs in. Hashes keep their count inside them
      (`pbkdf2_sha256$50000$…`), and `server/app.py` reads the count from the string, so they still
@@ -67,15 +78,6 @@ curl -s https://api.example.com/api/login -H 'Content-Type: application/json' \
   -d '{"email":"cpu-test@example.com","password":"long test password"}'
 ```
 
-## Automatic deploys (sat.constantinodev.com)
-
-Cloudflare Workers Builds deploys the `daybreak` Worker on every push to `main`. Its settings are in
-the dashboard (Workers & Pages → daybreak → Settings → Builds): root directory `workers`, build
-command empty, deploy command `npx wrangler deploy`, production branch `main`. The database exists already
-and its id is in `wrangler.toml`. If `schema.sql` changes, apply it by hand (step 2 below); builds don't.
-
-The next section is for setting up a new copy from scratch.
-
 ## Deploy, step by step
 
 You need Node 20+ and a free Cloudflare account. Every command runs in `workers/`.
@@ -87,34 +89,34 @@ npx wrangler login                       # opens the browser once
 npx wrangler d1 create daybreak          # prints a database_id
 ```
 
-1. Paste the printed `database_id` into `wrangler.toml` (`[[d1_databases]]`).
+1. Paste the printed `database_id` into `wrangler.api.toml` (`[[d1_databases]]`).
 2. Create the tables in the real database:
    ```bash
-   npx wrangler d1 execute daybreak --remote --file schema.sql
+   npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file schema.sql
    ```
 3. Set the admin token, a long random string (it's how you read error reports):
    ```bash
    openssl rand -hex 32                   # copy the output
-   npx wrangler secret put ADMIN_TOKEN    # paste it
+   npx wrangler secret put ADMIN_TOKEN -c wrangler.api.toml    # paste it
    ```
-4. Set `ALLOWED_ORIGINS` in `wrangler.toml` to every site that will call this API from *another*
+4. Set `ALLOWED_ORIGINS` in `wrangler.api.toml` to every site that will call this API from *another*
    origin, comma-separated, e.g. `"https://example.com,https://www.example.com,https://you.github.io"`.
    Not needed for pages this Worker serves itself.
 5. Deploy:
    ```bash
-   npx wrangler deploy
+   npx wrangler deploy -c wrangler.api.toml
    ```
-   It prints `https://daybreak.<your-subdomain>.workers.dev`. Check it:
-   `curl https://daybreak.<your-subdomain>.workers.dev/api/health` → `{"ok":true,...}`.
+   It prints `https://daybreak-api.<your-subdomain>.workers.dev`. Check it:
+   `curl https://daybreak-api.<your-subdomain>.workers.dev/api/health` → `{"ok":true,...}`.
 6. Do the CPU check above.
 7. Custom domain, once the domain's DNS is on Cloudflare: use the dashboard (Workers & Pages →
-   daybreak → Settings → Domains & Routes → Add → Custom domain). Not a `routes` line in
-   `wrangler.toml`: in CI, wrangler replaces conflicting DNS records without asking.
-   * `api.example.com`: API only. The app stays wherever it is (GitHub Pages or the Mac).
+   daybreak-api → Settings → Domains & Routes → Add → Custom domain). Not a `routes` line in
+   `wrangler.api.toml`: in CI, wrangler replaces conflicting DNS records without asking.
+   * `api.example.com`: API only. The app stays wherever it is.
    * `example.com`: app and API on one hostname. `wrangler deploy` uploads `www/` (copied into
      `public/` by `scripts/prepare-assets.mjs`, which also writes the security headers).
 
-Logs: `npx wrangler tail`, or the dashboard (observability is on in `wrangler.toml`).
+Logs: `npx wrangler tail -c wrangler.api.toml`, or the dashboard (observability is on in `wrangler.api.toml`).
 
 ### Local development (no account needed)
 
@@ -129,15 +131,15 @@ npm run dev                 # http://127.0.0.1:8787 serves the app and /api
 
 | Where the app is served from | `apiBase` |
 |---|---|
-| This Worker (`example.com` route) | `''` (same origin) |
-| GitHub Pages or the Mac, API on Workers | `'https://api.example.com'` (add the app's origin to `ALLOWED_ORIGINS`) |
-| Anywhere, API on the Mac | the Mac's URL, as in `deploy/` |
+| The fallback Worker serves app and API | `''` (same origin) |
+| The static `daybreak` Worker or the Mac, API on the fallback Worker | `'https://api.example.com'` (add the app's origin to `ALLOWED_ORIGINS`) |
+| Production: static app, API on the Mac | `'https://sat-api.constantinodev.com'` |
 
 If the Worker serves the app but `www/config.js` points somewhere else, override it in the copy
 the Worker serves without touching `www/`:
 
 ```bash
-DAYBREAK_API_BASE='' npx wrangler deploy
+DAYBREAK_API_BASE='' npx wrangler deploy -c wrangler.api.toml
 ```
 
 ## Switching between the Mac and Workers
@@ -147,13 +149,21 @@ changing `apiBase`. Sessions aren't moved, so each student logs in once on the n
 same password. Their progress lives in the browser too, and the next
 sync merges it.
 
+On the Mac, `app.py` runs as the `_daybreak` account (`deploy/README.md`). In a root shell in
+`/usr/local/daybreak`, set this up first:
+
+```bash
+D="/Library/Application Support/Daybreak"
+app() { sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/app.py --env-file "$D/env" "$@"; }
+```
+
 **Mac → Workers**
 
 ```bash
-python3 server/app.py --env-file ~/.config/daybreak/env export ~/daybreak-export.json
-node workers/scripts/import-from-mac.mjs ~/daybreak-export.json --out ~/import.sql
-cd workers && npx wrangler d1 execute daybreak --remote --file ~/import.sql
-rm ~/daybreak-export.json ~/import.sql       # they contain password hashes
+app export "$D/backups/export.json"
+node workers/scripts/import-from-mac.mjs "$D/backups/export.json" --out ~/import.sql
+cd workers && npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --file ~/import.sql
+rm "$D/backups/export.json" ~/import.sql     # they contain password hashes
 ```
 
 Then set `apiBase` to the Worker and push. `import-from-mac.mjs` follows `server/app.py import`:
@@ -164,15 +174,16 @@ statements. It warns about:
 
 * a progress blob over 2 MB (D1's limit for one value): skipped, it stays on the Mac;
 * a hash with more than 100,000 iterations (only from early builds of `app.py`): Workers can't check
-  it, so reset that password with `python3 server/app.py reset-password <email>` before exporting,
+  it, so reset that password with `app reset-password <email>` before exporting,
   or with `node scripts/reset-password.mjs --remote <email>` after.
 
 **Workers → Mac**
 
 ```bash
-cd workers && node scripts/export-to-mac.mjs --remote ~/daybreak-export.json
-python3 server/app.py --env-file ~/.config/daybreak/env import ~/daybreak-export.json
-rm ~/daybreak-export.json
+(cd workers && node scripts/export-to-mac.mjs --remote ~/daybreak-export.json)
+sudo -u _daybreak tee "$D/backups/export.json" < ~/daybreak-export.json >/dev/null    # run from the repo root
+app import "$D/backups/export.json"
+rm ~/daybreak-export.json "$D/backups/export.json"
 ```
 
 `export-to-mac.mjs` writes the same `daybreak-export` v1 file that `app.py export` does. Worker-made
@@ -189,13 +200,13 @@ Practice works without any API: the app is offline-first, and reports wait in th
 T=<your ADMIN_TOKEN>
 curl -s -H "Authorization: Bearer $T" 'https://api.example.com/api/admin/reports'            # open reports
 curl -s -H "Authorization: Bearer $T" 'https://api.example.com/api/admin/reports?status=all'
-npx wrangler d1 execute daybreak --remote --command "UPDATE reports SET status='resolved' WHERE id=12"
+npx wrangler d1 execute daybreak -c wrangler.api.toml --remote --command "UPDATE reports SET status='resolved' WHERE id=12"
 node scripts/reset-password.mjs --remote kid@example.com       # new password on stdin; logs out all devices
-npx wrangler d1 export daybreak --remote --output backup.sql   # a full SQL backup
-npx wrangler d1 time-travel restore daybreak --timestamp 2026-12-20T10:00:00Z   # undo (last 7 days)
+npx wrangler d1 export daybreak -c wrangler.api.toml --remote --output backup.sql   # a full SQL backup
+npx wrangler d1 time-travel restore daybreak -c wrangler.api.toml --timestamp 2026-12-20T10:00:00Z   # undo (last 7 days)
 ```
 
-## Settings (`[vars]` in `wrangler.toml`)
+## Settings (`[vars]` in `wrangler.api.toml`)
 
 | Variable | Default | Same as in app.py? |
 |---|---|---|

@@ -1,39 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Daybreak server LaunchAgent. deploy-mac.sh fills in the placeholders and
-  installs it as ~/Library/LaunchAgents/com.daybreak.server.plist.
+  Daybreak server LaunchDaemon. Installed by deploy/mac-install.sh as
+  /Library/LaunchDaemons/com.daybreak.server.plist.
   Secrets (ADMIN_TOKEN) and ALLOWED_ORIGINS live in the env file, not here.
 -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
   <string>com.daybreak.server</string>
+  <key>UserName</key>
+  <string>_daybreak</string>
+  <key>Umask</key>
+  <integer>63</integer>
 
   <key>ProgramArguments</key>
   <array>
-    <string>__PYTHON__</string>
-    <string>__APP_DIR__/server/app.py</string>
+    <string>/usr/bin/python3</string>
+    <string>/usr/local/daybreak/server/app.py</string>
     <string>serve</string>
   </array>
 
   <key>WorkingDirectory</key>
-  <string>__APP_DIR__</string>
+  <string>/usr/local/daybreak</string>
 
   <key>EnvironmentVariables</key>
   <dict>
+    <key>HOME</key>
+    <string>/Library/Application Support/Daybreak</string>
     <key>HOST</key>
     <string>127.0.0.1</string>
     <key>PORT</key>
-    <string>__PORT__</string>
+    <string>8765</string>
     <key>DB_PATH</key>
-    <string>__DATA_DIR__/daybreak.sqlite3</string>
+    <string>/Library/Application Support/Daybreak/daybreak.sqlite3</string>
     <key>STATIC_DIR</key>
-    <string>__APP_DIR__/www</string>
+    <string>/usr/local/daybreak/www</string>
     <key>TRUST_PROXY</key>
     <string>1</string>
     <key>DAYBREAK_ENV_FILE</key>
-    <string>__ENV_FILE__</string>
+    <string>/Library/Application Support/Daybreak/env</string>
     <key>PYTHONUNBUFFERED</key>
     <string>1</string>
   </dict>
@@ -46,8 +52,8 @@
   <integer>10</integer>
 
   <key>StandardOutPath</key>
-  <string>__HOME__/Library/Logs/daybreak/server.log</string>
+  <string>/Library/Logs/Daybreak/server.log</string>
   <key>StandardErrorPath</key>
-  <string>__HOME__/Library/Logs/daybreak/server.err.log</string>
+  <string>/Library/Logs/Daybreak/server.err.log</string>
 </dict>
 </plist>

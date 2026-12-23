@@ -1,0 +1,49 @@
+# Fallback, NOT deployed: the accounts API on Cloudflare Workers + D1. Production is wrangler.toml
+# (static app only) with the API on the Mac. Pass `-c wrangler.api.toml` to use this file.
+name = "daybreak-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true          # also reachable at https://daybreak.<your-subdomain>.workers.dev
+
+# No `routes` line: in CI, wrangler replaces any conflicting DNS record without asking.
+
+# Copies ../www into ./public with a _headers file (security headers for static files).
+# Wrangler runs this before `wrangler dev` and `wrangler deploy`.
+[build]
+command = "node scripts/prepare-assets.mjs"
+
+# Static files are served by Cloudflare without running the Worker (free, not counted
+# against the 100k requests/day). Only /api/* runs src/index.js. To serve the API only,
+# delete this block.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Serve /index.html and /landing.html as they are. The default redirects them to "/" and
+# "/landing", and the service worker can't answer a page load with a cached redirect, so the
+# installed app (start_url ./index.html) would fail to open. "/" is mapped in public/_redirects.
+html_handling = "none"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "daybreak"
+database_id = "71dadfff-5405-40af-9611-726cb1a8bcaa"
+
+[vars]
+# Comma-separated origins allowed to call the API from another site, e.g.
+# "https://example.com,https://www.example.com,https://you.github.io". Not needed for
+# pages served by this same Worker.
+ALLOWED_ORIGINS = ""
+TOKEN_TTL_DAYS = "90"
+# D1 caps a value at 2,000,000 bytes, so this can't go higher (server/app.py allows 8 MB).
+MAX_PROGRESS_BYTES = "1900000"
+RATE_LIMIT_LOGIN = "10/300"
+RATE_LIMIT_SIGNUP = "5/3600"
+RATE_LIMIT_REPORT = "20/3600"
+# 100000 = Web Crypto's maximum and the count server/app.py uses. If signup/login fail
+# with "Worker exceeded CPU time limit" (error 1102), try "50000" (README: CPU caveat).
+PBKDF2_ITERATIONS = "100000"
+# ADMIN_TOKEN is a secret: `npx wrangler secret put ADMIN_TOKEN` (never put it here).
+
+[observability]
+enabled = true

@@ -9,6 +9,7 @@ const { check, section } = L;
 
 async function openSandboxed(browser, sandbox) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });   // the sandbox itself rules out a service worker
+  await ctx.addInitScript(L.sameOriginApi);
   const page = await ctx.newPage();
   const logs = [];
   page.on('console', m => logs.push(m.type() + ': ' + m.text()));
