@@ -60,8 +60,19 @@ If the last command prints nothing after a minute, run the tunnel by hand to see
 mistyped token are shown only there, not in the log. Ctrl-C ends it:
 
 ```bash
-sudo -u _daybreak -H "$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:0" /Library/LaunchDaemons/com.daybreak.cloudflared.plist)" tunnel --config /usr/local/daybreak/deploy/cloudflared/empty-config.yml --no-autoupdate run --token-file "/Library/Application Support/Daybreak/tunnel-token"
+/usr/bin/python3 -I -c '
+import grp, os, plistlib, pwd
+p = plistlib.load(open("/Library/LaunchDaemons/com.daybreak.cloudflared.plist", "rb"))
+u = pwd.getpwnam(p["UserName"])
+gid = grp.getgrnam(p["GroupName"]).gr_gid if "GroupName" in p else u.pw_gid
+os.setgroups([gid]); os.setgid(gid); os.setuid(u.pw_uid)
+a = p["ProgramArguments"]
+i = a.index("--log-directory"); del a[i:i + 2]   # so that everything prints here
+os.execve(a[0], a, {"HOME": "/var/empty"})
+'
 ```
+
+It runs as `_daybreak`, with the same group as the installed tunnel.
 
 > **Do not run the dashboard's `cloudflared service install` command on this Mac.** It manages the
 > `com.cloudflare.cloudflared` service, which is the tunnel your other system already uses.
@@ -81,6 +92,13 @@ What gets installed:
 `staff`, so it can't read files that are shared with `staff`. Its user ID can be any unused one. Over SSH,
 `sysadminctl` may report `Error:-14120` while still creating the account; the script checks what was made
 and carries on if it is safe, or stops and says which check failed.
+
+If macOS refuses to take the account out of `staff`, the script says so, leaves the account alone and
+starts its processes with one group only (`GroupName` and `InitGroups` in the three plists), after
+testing on this Mac that they can't then read `wheel`, `staff` or `admin` files. This is weaker: the
+account is still listed in `staff`, so the `sudo -u _daybreak` commands on this page run with that
+access, and so would a new job that a broken-into Daybreak process managed to start through `launchd`
+or `cron`.
 
 The server listens on `127.0.0.1:8765` only. The dashboard tunnel `daybreak` sends
 `sat-api.constantinodev.com` paths starting `/api/` to it; its DNS record already exists. `tunnel` needs
