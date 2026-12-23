@@ -117,6 +117,17 @@ async function submitModule(page) {
       await page.evaluate(() => { while (screenStack.length > 1) screenStack.pop(); go('screen-home', false); });
       await page.click('[data-go="screen-history"]');
       check(await page.locator('.ft-hist-review').count() === 1, 'History lists the full test with a Review button');
+      // a question replaced since the test (old id gone): the saved score stays and the review says so
+      const gone = await page.evaluate(() => {
+        const all = JSON.parse(localStorage.getItem('sat-app:full-tests')), t = all[0];
+        t.modules[0].items[0].id = 'b-area-volume-0084';
+        localStorage.setItem('sat-app:full-tests', JSON.stringify(all));
+        ftOpenReview(t.id);
+        const scr = document.getElementById('screen-test-review');
+        return { known: questionById.has('b-area-volume-0084'), items: scr.querySelectorAll('.ft-item').length, text: scr.textContent, score: `${t.score} of ${t.total} correct` };
+      });
+      check(!gone.known && gone.items === 97 && gone.text.includes('1 question is no longer in the question bank') && gone.text.includes(gone.score),
+        'a replaced question leaves the review, and the saved score stays', { ...gone, text: gone.text.slice(0, 200) });
       check((await L.text(page, '.ft-hist-est')).includes('not an official score'), 'History estimate labelled');
       check(L.filterErrors(errors).length === 0 && !errors.some(e => e.startsWith('native dialog')), 'no console errors / native dialogs in the full test', errors);
       await ctx.close();
