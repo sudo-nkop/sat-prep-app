@@ -57,8 +57,19 @@ If the last command prints nothing after a minute, run the tunnel by hand to see
 mistyped token are shown only there, not in the log. Ctrl-C ends it:
 
 ```bash
-sudo -u _daybreak -H "$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:0" /Library/LaunchDaemons/com.daybreak.cloudflared.plist)" tunnel --config /usr/local/daybreak/deploy/cloudflared/empty-config.yml --no-autoupdate run --token-file "/Library/Application Support/Daybreak/tunnel-token"
+/usr/bin/python3 -I -c '
+import grp, os, plistlib, pwd
+p = plistlib.load(open("/Library/LaunchDaemons/com.daybreak.cloudflared.plist", "rb"))
+u = pwd.getpwnam(p["UserName"])
+gid = grp.getgrnam(p["GroupName"]).gr_gid if "GroupName" in p else u.pw_gid
+os.setgroups([gid]); os.setgid(gid); os.setuid(u.pw_uid)
+a = p["ProgramArguments"]
+i = a.index("--log-directory"); del a[i:i + 2]   # so that everything prints here
+os.execve(a[0], a, {"HOME": "/var/empty"})
+'
 ```
+
+It runs as `_daybreak`, with the same group as the installed tunnel.
 
 > **Do not run the dashboard's `cloudflared service install` command on this Mac.** It manages the
 > `com.cloudflare.cloudflared` service, which is the tunnel your other system already uses.

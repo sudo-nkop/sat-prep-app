@@ -170,7 +170,7 @@ check_no_access() {
 </dict>
 </plist>
 EOT
-    launchctl bootout "system/$label" >/dev/null 2>&1 || true
+    unload "$label"
     launchctl bootstrap system "$dir/probe.plist" || true
     while ! grep -qx 'done' "$dir/out" && [ "$waited" -lt 30 ]; do
       sleep 1
@@ -219,21 +219,26 @@ make_dirs() {
   done
 }
 
-# install_daemon <label> <template>
-install_daemon() {
-  local label="$1" plist="$DAEMONS/$1.plist" tmp waited=0
-  tmp="$(mktemp)"
-  sed -e "s|__CLOUDFLARED__|$CLOUDFLARED|g" -e "s|<string>$SVC</string>|&$GROUP_KEYS|" "$2" > "$tmp"
-  plutil -lint "$tmp" >/dev/null
-  install -o root -g wheel -m 644 "$tmp" "$plist"
-  rm -f "$tmp"
+# bootout can return while the job is still draining (cloudflared: up to 30s), and bootstrap fails until it's gone.
+unload() {
+  local label="$1" waited=0
   launchctl bootout "system/$label" >/dev/null 2>&1 || true
-  # bootout can return while the job is still draining (cloudflared: up to 30s), and bootstrap fails until it's gone.
   while launchctl print "system/$label" >/dev/null 2>&1; do
     [ "$waited" -lt 45 ] || die "$label is still stopping after 45s. Wait a moment, then run again: bash deploy/mac-install.sh $MODE"
     sleep 1
     waited=$((waited + 1))
   done
+}
+
+# install_daemon <label> <template>
+install_daemon() {
+  local label="$1" plist="$DAEMONS/$1.plist" tmp
+  tmp="$(mktemp)"
+  sed -e "s|__CLOUDFLARED__|$CLOUDFLARED|g" -e "s|<string>$SVC</string>|&$GROUP_KEYS|" "$2" > "$tmp"
+  plutil -lint "$tmp" >/dev/null
+  install -o root -g wheel -m 644 "$tmp" "$plist"
+  rm -f "$tmp"
+  unload "$label"
   launchctl enable "system/$label"
   launchctl bootstrap system "$plist"
   launchctl kickstart -k "system/$label" >/dev/null 2>&1 || true
