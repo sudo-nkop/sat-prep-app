@@ -3,6 +3,7 @@
 OFFSITE_TEST_OPENSSL=/path/to/openssl runs them with another openssl (macOS has LibreSSL 3.3.6)."""
 
 import base64
+import fcntl
 import hashlib
 import hmac
 import http.client
@@ -28,6 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import app  # noqa: E402
 import offsite  # noqa: E402
 
+REAL_CONNECT = offsite.connect
+offsite.connect = None      # whatever a test forgets, nothing can reach the real R2
 offsite.OPENSSL = os.environ.get('OFFSITE_TEST_OPENSSL', offsite.OPENSSL)
 R2 = {'bucket': 'daybreak-test', 'account_id': '0123456789abcdef' * 2,
       'access_key_id': 'testaccesskeyid0', 'secret_access_key': 'testSecretAccessKey/+='}
@@ -145,6 +148,14 @@ class OffsiteCase(unittest.TestCase):
         self.patch('connect', lambda host: http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=20))
         self.patch('RETRY_WAITS', (0, 0, 0))
         self.patch('RESERVE', 0)
+        self.addCleanup(self.let_uploads_finish)     # last, so it runs before the patches above are undone
+
+    def let_uploads_finish(self):
+        """A login upload still writes its status after its object is in the bucket."""
+        lock = os.path.join(self.folder, 'lock')
+        if os.path.exists(lock):
+            with open(lock) as f:
+                fcntl.flock(f, fcntl.LOCK_EX)
 
     def patch(self, name, value):
         p = mock.patch.object(offsite, name, value)
@@ -486,8 +497,7 @@ os._exit(1)
         threading.Thread(target=tls.serve_forever, daemon=True).start()
         self.addCleanup(tls.server_close)
         self.addCleanup(tls.shutdown)
-        real = offsite.connect
-        with mock.patch.object(offsite, 'connect', lambda host: real('localhost:%d' % tls.server_port)):
+        with mock.patch.object(offsite, 'connect', lambda host: REAL_CONNECT('localhost:%d' % tls.server_port)):
             with self.assertRaises(offsite.OffsiteError) as e:
                 offsite.list_objects(R2, 'daily/')
         self.assertIn('certificate', str(e.exception))
@@ -590,7 +600,7 @@ class LoginTest(OffsiteCase):
     def test_failed_upload_counts_toward_the_interval(self):
         self.server.failures = [(403, 'AccessDenied')]
         self.quiet(lambda: (offsite.backup_finished(self.backup('login'), 'login'),
-                            self.wait_for(lambda: 'failures' in offsite.load_status(self.folder))))
+                            self.wait_for(lambda: offsite.load_status(self.folder).get('failures'))))
         self.assertGreater(offsite.login_wait(self.folder), 890)
 
     def test_resume_uploads_a_backup_left_waiting(self):
@@ -617,7 +627,7 @@ class LoginTest(OffsiteCase):
         now = int(time.time()) - 100
         with redirect_stderr(FullDisk()):
             offsite.backup_finished(self.backup('login', now), 'login')
-            self.wait_for(lambda: 'failures' in offsite.load_status(self.folder))
+            self.wait_for(lambda: offsite.load_status(self.folder).get('failures'))
             offsite.backup_finished(os.path.join(self.backups, 'gone.sqlite3'), 'daily')
             time.sleep(0.2)
         offsite.backup_finished(self.backup('login', now + 5), 'login')
