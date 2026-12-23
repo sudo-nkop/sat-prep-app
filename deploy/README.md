@@ -328,7 +328,7 @@ cat "/Library/Application Support/Daybreak/offsite/recovery-key"
 
 ```bash
 sudo -u _daybreak -H /usr/bin/python3 /usr/local/daybreak/server/offsite.py status
-grep -h "Off-Mac copy failed" /Library/Logs/Daybreak/*.err.log | tail -n 3
+grep -h "Off-Mac copy failed" /Library/Logs/Daybreak/*.err.log* | sort | tail -n 3
 ```
 
 ### Restore from R2
