@@ -120,7 +120,7 @@ async function shot(page, name) {
       check((await page.locator('.pw-unlock, .pw-locked-row').count()) === 0, 'every skill is open on the Weak Spots screen');
       await page.evaluate(() => go('screen-about'));
       const about = await L.text(page, '#screen-about');
-      check(/Daybreak is free/.test(about) && !/Test-Date Pass|early access|to be announced/i.test(about), 'What you get says free, with no pass or planned plans', about.slice(0, 300));
+      check(/SAT Prep is free/.test(about) && !/Test-Date Pass|early access|to be announced/i.test(about), 'What you get says free, with no pass or planned plans', about.slice(0, 300));
       check(/not affiliated with/.test(about), 'College Board line kept');
       check(!/Get the Test-Date Pass/.test(about), 'no buy button while off');
       check(L.filterErrors(errors).length === 0, 'no console errors', L.filterErrors(errors));
@@ -150,7 +150,7 @@ async function shot(page, name) {
       check(await sheetOpen(page), 'Next after the 25th opens the sheet');
       let t = await sheetText(page);
       check(/That's today's 25 free questions/.test(t) && /resets tomorrow/.test(t), 'sheet says which limit and when it resets', t.slice(0, 200));
-      check(/Daybreak is free to try, and you can pay later\./.test(t), '1st showing: free to try, pay later');
+      check(/SAT Prep is free to try, and you can pay later\./.test(t), '1st showing: free to try, pay later');
       check(!/You have about/.test(t), '1st showing has no time-left line');
       check(/\$2/.test(t) && /Per test date/.test(t) && !/Founding price/.test(t), 'price shown, no founding price');
       check(/Valid until the end of Saturday, March 6, your test day/.test(t), 'valid until the end of the test date');
@@ -176,13 +176,21 @@ async function shot(page, name) {
       check(Math.abs(mins - left) <= 1, 'remaining time is right', { shown, left });
       await page.click('[data-pw="later"]');
       check(await page.evaluate(() => currentSession && currentSession.mode === 'practice'), 'Pay later at the start gate starts the session');
+      const line = await page.evaluate(() => {
+        const s = load(KEY.paywall, {});
+        save(KEY.paywall, { ...s, days: {} });   // today's 25 used, nothing unlocked yet
+        const line = Paywall.usageLine();
+        save(KEY.paywall, s);
+        return line;
+      });
+      check(/free questions are done\. You can keep going with Pay later\./.test(line) && !/More tomorrow/.test(line), 'setup line mentions Pay later while it is offered', line);
 
       // 3rd showing
       await page.evaluate(() => { currentSession = null; });
       await seed(page, 30, { sec: 60 });
       await startPractice(page);
       t = await sheetText(page);
-      check(/You've used Pay later 2 times\. Daybreak is built by one person/.test(t), '3rd showing: built by one person', t.slice(0, 300));
+      check(/You've used Pay later 2 times\. SAT Prep is built by one person/.test(t), '3rd showing: built by one person', t.slice(0, 300));
       check(/You have about/.test(t), '3rd showing: time-left line');
       await shot(page, 'sheet-3rd-phone-light');
       await page.click('[data-pw="later"]');
@@ -205,6 +213,7 @@ async function shot(page, name) {
       await startPractice(page);
       t = await sheetText(page);
       check(/Your 2 hours of extra practice are used/.test(t) && /Free practice continues tomorrow \(25 questions a day\)/.test(t) && /until Sat, Mar 6/.test(t), 'post-trial copy', t.slice(0, 300));
+      check(/free questions are done\. More tomorrow\./.test(await page.evaluate(() => Paywall.usageLine())), 'setup line says tomorrow once Pay later has ended');
       check(!(await page.locator('[data-pw="later"]').count()) && (await L.text(page, '[data-pw="leave"]')) === 'Back to Home', 'no Pay later; Back to Home instead');
       await shot(page, 'sheet-after-trial-phone-light');
       await page.click('[data-pw="leave"]');
@@ -519,9 +528,13 @@ async function shot(page, name) {
         await page.waitForTimeout(300);
         await shot(page, `landing-plans-${on ? 'on' : 'off'}`);
         const txt = await L.text(page, on ? '#plans' : 'body');
-        check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /Daybreak is free/.test(txt) && !/Test-Date Pass|early access|to be announced/i.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
+        check(on ? /\$2/.test(txt) && /Start free/.test(txt) : /SAT Prep is free/.test(txt) && !/Test-Date Pass|early access|to be announced/i.test(txt), `landing.html plans (${on ? 'on' : 'off'})`, txt.slice(0, 200));
         await ctx.close();
       }
+      const { page, ctx } = await open(browser, { cfg: { ...ON, freeLimits: { questionsPerDay: 25, fullTests: 2, skills: 3 } } });
+      await page.goto(L.BASE + '/landing.html#plans');
+      check(/2 full practice tests and drills/.test(await L.text(page, '#plans')), 'landing.html free tests follow config.js');
+      await ctx.close();
     }
   } catch (e) {
     check(false, 'script crashed', String(e && e.stack || e));

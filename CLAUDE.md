@@ -2,9 +2,12 @@
 
 ## Deployment
 The app runs at **sat.constantinodev.com** on a Cloudflare Worker (`workers/wrangler.toml`), which serves `www/` only.
-User data stays on the owner's Mac: `/api` is `server/app.py` + SQLite at **sat-api.constantinodev.com** through a Cloudflare Tunnel (`deploy/README.md`). Don't add an API or D1 binding to the production Worker; `workers/wrangler.api.toml` is an undeployed fallback.
+`/api` is at **sat-api.constantinodev.com**. For now it's a separate Worker, `daybreak-api` + D1 (`workers/wrangler.api.toml`), which holds student accounts, sync and reports. It moves later to `server/app.py` + SQLite on the owner's Mac through a Cloudflare Tunnel, at the same address (`deploy/README.md`). Don't add an API or D1 binding to the static `daybreak` Worker.
 Once Cloudflare Workers Builds is connected to this repo, it builds and deploys on every push to `main`; feature branches do NOT update the live site. Until it is connected, nothing deploys automatically.
 GitHub Pages is retired.
+
+## Name
+The app is called **SAT Prep** everywhere a person can read it (it was "Daybreak" until 24 December 2026; the owner doesn't want that name back). `daybreak` stays only in internal identifiers: the Cloudflare Workers and D1 database, the Mac service account, paths and backup files, the `daybreak-export` format and `window.Daybreak`. Renaming those would break the deployment or existing data.
 
 ## Project Structure
 - `www/` — all front-end files (served as-is, no build step)

@@ -1,4 +1,4 @@
-// Daybreak (SAT prep) — single-file app logic
+// SAT Prep — single-file app logic
 // Data: data/questions.json
 // Storage: localStorage under namespace "sat-app:*"
 
@@ -14,7 +14,7 @@ const KEY = {
   questionLog: 'sat-app:question-log',
 };
 
-const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'Daybreak';
+const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'SAT Prep';
 
 const DEFAULT_SETTINGS = { reminderHours: 24, theme: 'light', accentColor: '' };
 // Sunrise accent per theme; a custom accent from Settings replaces it (see applyAccentColor).
@@ -109,12 +109,19 @@ function removeKey(key) { try { localStorage.removeItem(key); } catch {} }
 function getSettings() { return { ...DEFAULT_SETTINGS, ...load(KEY.settings, {}) }; }
 function getStats() { return load(KEY.stats, { answered: 0, correct: 0, streak: 0, lastDay: null }); }
 function getHistory() { return load(KEY.history, []); }
-// Derives the scoreboard (questions answered + accuracy) straight from the
-// history list, so it always stays in sync when sessions are cleared or deleted.
+// Derives the scoreboard (questions answered + accuracy) from the history list plus the
+// logged questions of sessions that are no longer in it (it keeps the newest 50), so the
+// totals keep growing and still follow a deleted session or a cleared history.
 function computeScoreboard() {
   const hist = getHistory();
-  const answered = hist.reduce((sum, h) => sum + (h.total || 0), 0);
-  const correct = hist.reduce((sum, h) => sum + (h.score || 0), 0);
+  let answered = hist.reduce((sum, h) => sum + (h.total || 0), 0);
+  let correct = hist.reduce((sum, h) => sum + (h.score || 0), 0);
+  const listed = new Set(hist.map(h => h.when));
+  getQuestionLog().forEach(r => {
+    if (!r || listed.has(r.sid)) return;
+    answered += 1;
+    if (r.result === 'Correct') correct += 1;
+  });
   const accuracy = answered ? Math.round((correct / answered) * 100) : null;
   return { answered, correct, accuracy };
 }
@@ -368,9 +375,19 @@ function isCorrectAnswer(q, given) {
   const na = parseNumeric(a);
   if (Number.isNaN(na)) return false;
   return [b, ...(q.accept || [])].some(t => {
-    const nt = parseNumeric(String(t).trim());
-    return !Number.isNaN(nt) && Math.abs(na - nt) < 1e-9;
+    const key = String(t).trim(), nt = parseNumeric(key);
+    return !Number.isNaN(nt) && (Math.abs(na - nt) < 1e-9 || (key.includes('/') && isCutDecimal(a, nt)));
   });
+}
+// The SAT's rule for a fraction whose decimal doesn't fit the answer box: truncate or round it,
+// but fill the box (5 characters, not counting a minus sign). For 2/3 that is .6666, .6667,
+// 0.666 or 0.667, never 0.66 or 0.67. Our box has no limit, so more digits are fine too.
+function isCutDecimal(entry, value) {
+  const m = entry.match(/^(-?)(\d*\.(\d+))$/);
+  if (!m || m[2].length < 5 || (m[1] === '-') !== (value < 0)) return false;
+  const scale = 10 ** Math.min(m[3].length, 12);
+  const given = Number(m[2]) * scale, exact = Math.abs(value) * scale;
+  return [Math.floor(exact + 1e-6), Math.round(exact)].some(n => Math.abs(given - n) < 1e-3);
 }
 // "3/4", "-1.5", ".75" -> number (NaN if not numeric)
 function parseNumeric(str) {
@@ -663,6 +680,7 @@ function startTest(kind) {
 }
 
 function startTimer() {
+  if (timerHandle) clearInterval(timerHandle);
   const timerEl = document.getElementById('quiz-timer');
   const timerWrap = document.getElementById('quiz-timer-wrap');
   timerEl.hidden = false;
@@ -683,10 +701,23 @@ function startTimer() {
       timerEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     }
     if (remaining < 300000) timerEl.classList.add('warning');
+    renderPreReviewTimer();
   }
-  tick();
   timerHandle = setInterval(tick, 500);
+  tick();   // after setInterval, so a deadline that has already passed stops the interval too
 }
+// The review screen shows the same clock, unless the student hid it.
+function renderPreReviewTimer() {
+  const el = document.getElementById('pre-review-timer');
+  const timerEl = document.getElementById('quiz-timer');
+  el.hidden = !timerHandle || !!timerEl.dataset.timerHidden;
+  document.getElementById('pre-review-time').textContent = timerEl.textContent;
+  el.classList.toggle('warning', timerEl.classList.contains('warning'));
+}
+// The clock runs on the quiz and its review screen only.
+on('screen:shown', id => {
+  if (timerHandle && id !== 'screen-quiz' && id !== 'screen-pre-review') stopTimer();
+});
 function stopTimer() {
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   document.getElementById('quiz-timer').hidden = true;
@@ -808,7 +839,7 @@ function renderQuiz() {
     });
     choices.appendChild(btn);
   });
-  renderMath(choices);
+  renderMath(choices, { tallFractions: true });
   }
 
   // flag / mark for review visual
@@ -1270,9 +1301,10 @@ function showResults(timeUp) {
   emit('results:shown', { session: s });
 }
 
+// The clock keeps running here, and the section is submitted when it reaches zero.
 function showPreSubmitReview() {
   const s = currentSession;
-  stopTimer();
+  renderPreReviewTimer();
   const answered = s.answers.filter(a => a != null).length;
   const unanswered = s.questions.length - answered;
   const flagged = [...s.flagged].length;
@@ -1292,10 +1324,6 @@ function showPreSubmitReview() {
     btn.onclick = () => {
       recordElapsed();
       currentSession.idx = Number(btn.dataset.qidx);
-      if (currentSession.deadline) {
-        currentSession.deadline = Date.now() + Math.max(0, currentSession.deadline - Date.now());
-        startTimer();
-      }
       screenStack.pop();
       go('screen-quiz', false);
       renderQuiz();
@@ -1449,7 +1477,8 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function renderMath(el) {
+// tallFractions: draw fractions full size instead of the small inline form (answer choices).
+function renderMath(el, { tallFractions = false } = {}) {
   if (!el || typeof renderMathInElement !== 'function') return;
   try {
     renderMathInElement(el, {
@@ -1460,6 +1489,7 @@ function renderMath(el) {
         { left: '\\(', right: '\\)', display: false },
       ],
       throwOnError: false,
+      preProcess: tex => (tallFractions && tex.includes('\\frac') ? '\\displaystyle ' + tex : tex),
       ignoredTags: ['script','noscript','style','textarea','pre','code'],
     });
   } catch {}
@@ -1489,7 +1519,7 @@ function refreshHome() {
   const greet = document.getElementById('home-greeting');
   if (greet) greet.textContent = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const sub = document.getElementById('home-sub');
-  if (sub) sub.textContent = 'SAT prep, one day at a time';
+  if (sub) sub.textContent = 'One day at a time';
   const accEl = document.getElementById('stat-accuracy');
   const accLabel = document.getElementById('stat-acc-label');
   const deltaEl = document.getElementById('stat-acc-delta');
@@ -2824,10 +2854,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Pre-submit review
   document.getElementById('pre-review-back').onclick = () => {
-    if (currentSession?.deadline) {
-      currentSession.deadline = Date.now() + Math.max(0, currentSession.deadline - Date.now());
-      startTimer();
-    }
     screenStack.pop();
     go('screen-quiz', false);
     renderQuiz();

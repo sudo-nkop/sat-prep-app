@@ -1,12 +1,12 @@
-# Daybreak: handoff
+# SAT Prep: handoff
 
-State on 23 December 2026. `main` is at `faa4188` (PR #120). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
+State on 24 December 2026, after merging `main` at `d6c95ef` (PR #123). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
 
-## What Daybreak is
+## What the app is
 
-A Digital SAT prep PWA built in vanilla HTML, CSS and JS, with no build step. "Daybreak" is the product name; the repository is `sudo-nkop/sat-prep-app`.
+A Digital SAT prep PWA built in vanilla HTML, CSS and JS, with no build step. The product name is "SAT Prep" (it was "Daybreak" for a while; some internal names such as the `daybreak` Worker still use it). The repository is `sudo-nkop/sat-prep-app`.
 
-- **Question bank:** 6,678 original questions across 8 domains and 33 skills. It's built from `content/` into `www/data/questions.json` (v2.0.0). Every wrong answer has a rationale, and every Reading & Writing question shows its full passage.
+- **Question bank:** 6,953 original questions, at least one-third hard in every skill, across 8 domains and 33 skills. It's built from `content/` into `www/data/questions.json` (v2.0.0, about 9.2 MB). Every wrong answer has a rationale, and every Reading & Writing question shows its full passage.
 - **Practice:** practice by section, timed sections, Endless, and cheatsheets.
 - **Adaptive full test:** two modules per section. Module 2 gets harder or easier based on Module 1. Results give an estimated score range, clearly labelled as an estimate, plus a mistake review with filters and "Retry my mistakes".
 - **Weak topics:** reports by skill ("you miss 60% of transitions questions") with 10-question drills.
@@ -18,11 +18,9 @@ A Digital SAT prep PWA built in vanilla HTML, CSS and JS, with no build step. "D
 ## Where it runs
 
 - **App:** https://sat.constantinodev.com. A Cloudflare Worker (`workers/wrangler.toml`) serves `www/` only. Cloudflare Workers Builds deploys on every push to `main` once it's connected to the repo. Until then, nothing deploys automatically. GitHub Pages is retired.
-- **API and user data:** `server/app.py` (Python standard library) with SQLite on the owner's Mac, reached at https://sat-api.constantinodev.com through a Cloudflare Tunnel. `www/config.js` sets `apiBase` to that address.
-  - Install, switching, backups (local and off-Mac to R2) and restore are all covered in `deploy/README.md`.
-  - The Tailscale Funnel fallback is there too.
-- **Fallback API:** `workers/wrangler.api.toml`, a Workers + D1 version that is not deployed. Don't add an API or D1 binding to the production Worker.
-- **Check this:** the comment at the top of `workers/wrangler.toml` still says accounts are "the separate daybreak-api Worker for now". `CLAUDE.md` and `deploy/README.md` say the Mac serves the API. Confirm which is true and fix the comment.
+- **API and user data, today:** https://sat-api.constantinodev.com/api/* goes to the separate `daybreak-api` Worker with D1 (`workers/wrangler.api.toml`), as checked in Cloudflare on 23 Dec 2026 (`docs/LAUNCH_TODO.md` §2). `www/config.js` sets `apiBase` to that address.
+- **API, planned:** `server/app.py` (Python standard library) with SQLite on the owner's Mac behind a Cloudflare Tunnel, at the same address. Follow "Switch from Cloudflare to the Mac" in `deploy/README.md`; backups (local and off-Mac to R2), restore and the Tailscale Funnel fallback are there too.
+- **Note:** `CLAUDE.md` describes the Mac setup as if it were already live. Don't add an API or D1 binding to the production `daybreak` Worker.
 
 ## Paywall (off)
 
@@ -86,7 +84,7 @@ Last results:
 
 - **Explanations:** cite answer choices as `[[A]]`…`[[D]]`, never as bare letters, because choices are shuffled at runtime.
 - **Content:** edit questions in `content/`, never in `questions.json`.
-- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v38`) when shipping `app.js`, `styles.css` or `questions.json`.
+- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v44`) when shipping `app.js`, `styles.css` or `questions.json`.
   - The service worker serves its cached copy first and updates in the background.
   - The app reloads itself into a new version on Home, or the next time the student returns to Home.
 - **Payments:** no fake checkout and no card fields.
@@ -96,10 +94,11 @@ Last results:
 
 | File | What's in it |
 |---|---|
-| `docs/LAUNCH_TODO.md` | What's left before charging. Its intro and §2 still describe GitHub Pages and an API that wasn't running; both are out of date now that the domain, Worker and tunnel exist. |
+| `docs/LAUNCH_TODO.md` | What's left before charging, kept up to date. |
 | `docs/HOW_TO_SELL.md` | Positioning, pricing, launch calendar, copy and risks. |
 | `docs/V2_ARCHITECTURE.md` | Modules, the hook bus and the data layout. |
-| `docs/QA_REPORT.md` | The QA pass, its 18 fixes, and the items still open. |
+| `docs/QA_REPORT.md` | The QA pass and its fixes. |
+| `docs/RESEARCH.md` | What successful test-prep products do that this app doesn't yet, with ranked recommendations. |
 | `server/API.md` | API endpoints and the entitlements shape. |
 | `deploy/README.md` | The Mac, the tunnel, backups and R2. |
 | `content/CONTENT_SPEC.md` | The question format and the quality bar. |
@@ -108,16 +107,11 @@ Last results:
 ## Open items, most important first
 
 1. Set up the payment provider, the checkout link and the webhook, then flip the launch-day switches (`LAUNCH_TODO.md` §1).
-2. Add password reset by email, a 13+ check at sign-up, and privacy, terms and refund pages (§3).
-3. Connect Cloudflare Workers Builds, if it isn't connected yet.
-4. Update the out-of-date parts of `LAUNCH_TODO.md` and the `wrangler.toml` comment.
-5. Smaller QA leftovers (§4):
-   - "Answered" totals drop once history passes 50 sessions.
-   - The timer display on the final review screen.
-   - Whether to accept repeating decimals.
-   - A backup file for progress.
-   - Small fractions in answer choices.
-   - Two copy fixes on the paywall: the setup screens say "today's 25 are done" while Pay later is still offered, and the landing page's "one full practice test" is fixed text.
+2. Ask Desmos whether the embedded calculator needs a licence before charging (`LAUNCH_TODO.md`, `docs/RESEARCH.md`).
+3. Add password reset by email, a 13+ check at sign-up, and privacy, terms and refund pages (§3).
+4. Move the API to the Mac when ready, or keep the Worker (§2), and connect Cloudflare Workers Builds if it isn't yet.
+5. Saved full tests lose their mistake review once 50 newer sessions push them out of History (§4).
+6. Content: several skills sit exactly at one-third hard, so an easy or medium question added there tips them below it. Two items worth a look: `nonlinear-equations-0210` (same template as 0121) and `rhetorical-synthesis-0286` (turns on emphasis).
 
 ## Automation in the original session
 

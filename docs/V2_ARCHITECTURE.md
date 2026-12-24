@@ -1,7 +1,7 @@
 # v2 architecture (for contributors and agents)
 
 No build step. `www/index.html` loads, in order: `config.js`, `app.js` (core), then the feature
-modules `js/insights.js`, `js/fulltest.js`, `js/plan.js`, `js/account.js`, `js/paywall.js`. All are classic scripts,
+modules `js/insights.js`, `js/fulltest.js`, `js/plan.js`, `js/account.js`, `js/paywall.js`, `js/backup.js`. All are classic scripts,
 so the modules can use `app.js` globals directly (`allQuestions`, `questionById`, `currentSession`,
 `fullSatState`, `go()`, `back()`, `load()`, `save()`, `KEY`, `shuffle()`, `shuffleChoices()`,
 `isCorrectAnswer()`, `renderQuiz()`, `startTimer()`, `renderMath()`, `escapeHtml()`, `renderRichText()`,
@@ -17,6 +17,7 @@ so the modules can use `app.js` globals directly (`allQuestions`, `questionById`
 | Countdown plan (issue 3) | `js/plan.js` | `css/plan.css` | `#home-plan-card`, `#screen-onboarding`, `#screen-plan` |
 | Product/account/report (issue 5) | `js/account.js` | `css/product.css` | `#screen-account`, `#screen-about`, `#report-overlay`, home tiles, settings, branding |
 | Paywall and Test-Date Pass | `js/paywall.js` | `css/paywall.css` | `#home-pass-card`, `#paywall-sheet` (created on demand), the usage line on the setup screens |
+| Backup file | `js/backup.js` | none | the Backup group in `#screen-settings`; restores with `mergeProgress()` from `js/account.js` |
 
 Register a screen with `registerScreen('insights', 'Title')` and fill its `<section>` from JS.
 
@@ -54,7 +55,8 @@ question log (local date; `Test_full` rows don't count toward the daily limit) p
 * Question log (`KEY.questionLog`): array of `{ sid, t, mode, id, section, topic, difficulty, given, result, sec, total }`,
   where `result` is `'Correct'|'Incorrect'|'Skipped'`, `given` is the original (pre-shuffle) letter or the typed answer,
   and `sec` is seconds spent on the question.
-* History (`KEY.history`): `{ when, mode, kind, score, total, durationMs, ... }`.
+* History (`KEY.history`): `{ when, mode, kind, score, total, durationMs, ... }`, newest 50. `when` is the `sid` of its
+  log rows. The "answered" totals add the logged rows of sessions that have dropped off the list.
 * New localStorage keys must start with `sat-app:` and be added to `KEY` (account sync relies on this prefix).
 
 ## Server

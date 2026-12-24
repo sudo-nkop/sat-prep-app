@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1f3f8">
-<meta name="description" content="Daybreak: Digital SAT prep with original practice questions, full-length adaptive tests and a countdown plan to your test date. Works offline.">
-<title>Daybreak: SAT prep, one day at a time</title>
+<meta name="description" content="SAT Prep: Digital SAT practice with original practice questions, full-length adaptive tests and a countdown plan to your test date. Works offline.">
+<title>SAT Prep: one day at a time</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -44,14 +44,14 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
-  <!-- Daybreak mark: a D whose bowl is a sun on the horizon -->
+  <!-- App mark: a D whose bowl is a sun on the horizon -->
   <symbol id="mark" viewBox="0 0 32 32"><path d="M10 24a6 6 0 0 1 12 0z" fill="#f2a33a"/><path d="M6 24V8h7a10 10 0 0 1 10 10v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 24.5h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 </svg>
 
 <header id="topbar">
   <button class="back-btn" id="back-btn" hidden aria-label="Back"><svg class="i"><use href="#i-left"/></svg></button>
   <svg class="topbar-mark" aria-hidden="true"><use href="#mark"/></svg>
-  <h1 id="page-title">Daybreak</h1>
+  <h1 id="page-title">SAT Prep</h1>
   <button class="icon-btn" id="search-btn" aria-label="Search questions"><svg class="i"><use href="#i-search"/></svg></button>
   <button class="icon-btn" id="account-btn" aria-label="Account" title="Account"><svg class="i"><use href="#i-user"/></svg></button>
   <button class="icon-btn" id="settings-btn" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
@@ -68,7 +68,7 @@
 
     <div class="home-greet">
       <h2 id="home-greeting">Good morning</h2>
-      <small id="home-sub">SAT prep, one day at a time</small>
+      <small id="home-sub">One day at a time</small>
     </div>
 
     <div class="home-cols">
@@ -351,6 +351,7 @@
   <section class="screen" id="screen-pre-review" hidden>
     <h2>Review Before Submitting</h2>
     <p class="muted">Check your answers before submitting this section. Click any question to return to it.</p>
+    <p class="pre-review-timer" id="pre-review-timer" hidden><svg class="i s" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="timer" id="pre-review-time"></span> left. Your answers are submitted when time runs out.</span></p>
     <div id="pre-review-summary" class="pre-review-summary"></div>
     <div id="pre-review-grid" class="nav-grid pre-review-grid"></div>
     <div class="pre-review-actions">
@@ -550,6 +551,17 @@ Explain: Why B is correct.</pre>
       </div>
     </div>
 
+    <!-- js/backup.js -->
+    <div class="set-group">
+      <h3>Backup</h3>
+      <p class="muted small">Save your history, answers, plan and settings to a file, and restore it here or on another device.</p>
+      <div class="db-settings-row">
+        <button class="btn" id="backup-save">Save a backup file</button>
+        <button class="btn" id="backup-restore">Restore from a file</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    </div>
+
     <div class="set-group">
       <h3>Reminders</h3>
       <label class="field">
@@ -579,7 +591,7 @@ Explain: Why B is correct.</pre>
 
     <div class="set-group">
       <h3>About</h3>
-      <p class="muted small">Daybreak 2.0.0. SAT prep, one day at a time.</p>
+      <p class="muted small">SAT Prep 2.0.0. One day at a time.</p>
       <p class="muted small db-trademark">SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.</p>
       <button class="btn danger" id="reset-app">Reset all data</button>
     </div>
@@ -633,5 +645,6 @@ Explain: Why B is correct.</pre>
 <script src="js/plan.js"></script>
 <script src="js/account.js"></script>
 <script src="js/paywall.js"></script>
+<script src="js/backup.js"></script>
 </body>
 </html>

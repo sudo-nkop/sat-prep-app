@@ -1,5 +1,5 @@
 // landing.html: fills in the price and the free limits from config.js, and swaps the
-// "Daybreak is free" wording for the paid-plan wording once APP_CONFIG.paywall is true.
+// "SAT Prep is free" wording for the paid-plan wording once APP_CONFIG.paywall is true.
 // The HTML as written is the paywall-off version, so the page reads right without this script.
 'use strict';
 (function () {
@@ -25,5 +25,6 @@
   document.querySelectorAll('[data-lp-price-inline]').forEach(el => { el.textContent = now ? now + (launchOn ? ' (' + note.toLowerCase() + ')' : ' per test date') : 'priced soon'; });
   document.querySelectorAll('[data-lp-price-note]').forEach(el => { el.textContent = note; el.hidden = !note; });
   document.querySelectorAll('[data-lp-limit]').forEach(el => { const v = lim[el.dataset.lpLimit]; if (v != null) el.textContent = v; });
+  document.querySelectorAll('[data-lp-full-tests]').forEach(el => { el.textContent = lim.fullTests === 1 ? 'one full practice test' : lim.fullTests + ' full practice tests'; });
   document.querySelectorAll('[data-lp-trial]').forEach(el => { el.textContent = trial; });
 })();

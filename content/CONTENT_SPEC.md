@@ -61,6 +61,8 @@ The maintainer merges everything into `www/data/questions.json` at the end. Do n
 ```
 No `choices` and no `rationales`. The answer and each `accept` entry is a plain number or fraction: no units,
 no spaces, no commas, no $. Follow Digital SAT student-produced-response rules (at most 5 characters, or 6 if negative).
+When the answer or an `accept` entry is a fraction, the app also takes its decimal cut or rounded to fill the box
+(2/3: `.6666`, `.6667`, `0.666`, `0.667`, not `0.66`), so those don't need listing.
 
 ## Reading & Writing rules
 
