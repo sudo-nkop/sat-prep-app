@@ -1,0 +1,52 @@
+{
+ "questions": [
+  {
+   "id": "b-equivalent-expressions-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "For positive numbers $a$ and $b$, which of the following is equivalent to $\\left(a^{-1} + b^{-1}\\right)^{-1}$?",
+   "choices": {
+    "A": "$a + b$",
+    "B": "$\\dfrac{ab}{a + b}$",
+    "C": "$\\dfrac{a + b}{ab}$",
+    "D": "$\\dfrac{1}{a + b}$"
+   },
+   "answer": "B",
+   "explanation": "First, $a^{-1} + b^{-1} = \\frac{1}{a} + \\frac{1}{b} = \\frac{b + a}{ab}$. Raising to the $-1$ power takes the reciprocal: $\\left(\\frac{a + b}{ab}\\right)^{-1} = \\frac{ab}{a + b}$.",
+   "rationales": {
+    "A": "This distributes the outer exponent over the sum, as if $(a^{-1} + b^{-1})^{-1} = a + b$, but exponents do not distribute over addition.",
+    "C": "This is $a^{-1} + b^{-1}$ itself; the outer $-1$ exponent still requires taking its reciprocal.",
+    "D": "This takes the reciprocal of $a + b$, treating $a^{-1} + b^{-1}$ as if it were $(a + b)^{-1}$."
+   },
+   "source": "original",
+   "reject_reason": "blind checker re-rated 1: single routine step"
+  },
+  {
+   "id": "b-equivalent-expressions-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which of the following is equivalent to $\\left(x^2 + 2x + 1\\right)\\left(x^2 - 2x + 1\\right)$?",
+   "choices": {
+    "A": "$x^4 + 1$",
+    "B": "$x^4 - 2x^2 + 1$",
+    "C": "$x^4 - 4x^2 + 1$",
+    "D": "$x^4 + 2x^2 + 1$"
+   },
+   "answer": "B",
+   "explanation": "Each factor is a perfect square: $(x + 1)^2(x - 1)^2 = \\left[(x + 1)(x - 1)\\right]^2 = \\left(x^2 - 1\\right)^2 = x^4 - 2x^2 + 1$.",
+   "rationales": {
+    "A": "This multiplies only the first and last terms of each factor, dropping all the cross terms.",
+    "C": "This includes the product of the middle terms, $(2x)(-2x) = -4x^2$, but leaves out the $2x^2$ that comes from the products of $x^2$ with $1$.",
+    "D": "This is $\\left(x^2 + 1\\right)^2$, which has the wrong sign on the middle term; the factors multiply to $\\left(x^2 - 1\\right)^2$."
+   },
+   "source": "original",
+   "reject_reason": "blind checker re-rated 1: single routine step"
+  }
+ ]
+}
