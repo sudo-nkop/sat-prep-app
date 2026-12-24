@@ -1,6 +1,6 @@
 # Before launch: to-do list
 
-The app is live for free at https://sat.constantinodev.com (Cloudflare Worker `daybreak`, static files only). Accounts, sync and reports are at https://sat-api.constantinodev.com, answered for now by the `daybreak-api` Worker and its D1 database. This is what has to happen before Daybreak takes money or is promoted to students. Tick items off here as they land.
+The app is live for free at https://sat.constantinodev.com (Cloudflare Worker `daybreak`, static files only). Accounts, sync and reports are at https://sat-api.constantinodev.com, answered for now by the `daybreak-api` Worker and its D1 database. This is what has to happen before SAT Prep takes money or is promoted to students. Tick items off here as they land.
 
 Sources: `docs/HOW_TO_SELL.md` (sections 2, 3 and 7), `docs/QA_REPORT.md` ("Still open"), `deploy/README.md`.
 

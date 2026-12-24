@@ -50,9 +50,9 @@
   };
   // One entry per Pay-later showing; the last entry repeats.
   const ASK = [
-    'Daybreak is free to try, and you can pay later.',
+    'SAT Prep is free to try, and you can pay later.',
     'Back again. That\'s a good sign. A Test-Date Pass is {price} and covers everything until your test day.',
-    'You\'ve used Pay later {n} times. Daybreak is built by one person. If it\'s helping, the pass keeps it going.',
+    'You\'ve used Pay later {n} times. SAT Prep is built by one person. If it\'s helping, the pass keeps it going.',
   ];
   const ASK_FINAL = 'Last Pay later. After this, the free limits apply until you get the pass.';
   const GRACE_LINE = 'Pay later stops after {hours} of practice. You have about {left} left.';

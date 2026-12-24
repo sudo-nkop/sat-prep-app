@@ -6,6 +6,9 @@ The app runs at **sat.constantinodev.com** on a Cloudflare Worker (`workers/wran
 Once Cloudflare Workers Builds is connected to this repo, it builds and deploys on every push to `main`; feature branches do NOT update the live site. Until it is connected, nothing deploys automatically.
 GitHub Pages is retired.
 
+## Name
+The app is called **SAT Prep** everywhere a person can read it (it was "Daybreak" until 24 December 2026; the owner doesn't want that name back). `daybreak` stays only in internal identifiers: the Cloudflare Workers and D1 database, the Mac service account, paths and backup files, the `daybreak-export` format and `window.Daybreak`. Renaming those would break the deployment or existing data.
+
 ## Project Structure
 - `www/` — all front-end files (served as-is, no build step)
 - `www/index.html` — HTML structure and all screens

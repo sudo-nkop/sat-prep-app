@@ -1,4 +1,4 @@
-// Daybreak (SAT prep) — single-file app logic
+// SAT Prep — single-file app logic
 // Data: data/questions.json
 // Storage: localStorage under namespace "sat-app:*"
 
@@ -14,7 +14,7 @@ const KEY = {
   questionLog: 'sat-app:question-log',
 };
 
-const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'Daybreak';
+const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'SAT Prep';
 
 const DEFAULT_SETTINGS = { reminderHours: 24, theme: 'light', accentColor: '' };
 // Sunrise accent per theme; a custom accent from Settings replaces it (see applyAccentColor).
@@ -1519,7 +1519,7 @@ function refreshHome() {
   const greet = document.getElementById('home-greeting');
   if (greet) greet.textContent = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const sub = document.getElementById('home-sub');
-  if (sub) sub.textContent = 'SAT prep, one day at a time';
+  if (sub) sub.textContent = 'One day at a time';
   const accEl = document.getElementById('stat-accuracy');
   const accLabel = document.getElementById('stat-acc-label');
   const deltaEl = document.getElementById('stat-acc-delta');

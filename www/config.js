@@ -10,7 +10,7 @@
 // and error reports wait (reports queue on the device). See deploy/README.md.
 window.APP_CONFIG = {
   apiBase: 'https://sat-api.constantinodev.com',
-  appName: 'Daybreak',
+  appName: 'SAT Prep',
   tagline: 'SAT prep, one day at a time',
   version: '2.0.0',
 
