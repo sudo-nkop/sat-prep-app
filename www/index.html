@@ -351,6 +351,7 @@
   <section class="screen" id="screen-pre-review" hidden>
     <h2>Review Before Submitting</h2>
     <p class="muted">Check your answers before submitting this section. Click any question to return to it.</p>
+    <p class="pre-review-timer" id="pre-review-timer" hidden><svg class="i s" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="timer" id="pre-review-time"></span> left. Your answers are submitted when time runs out.</span></p>
     <div id="pre-review-summary" class="pre-review-summary"></div>
     <div id="pre-review-grid" class="nav-grid pre-review-grid"></div>
     <div class="pre-review-actions">
@@ -550,6 +551,17 @@ Explain: Why B is correct.</pre>
       </div>
     </div>
 
+    <!-- js/backup.js -->
+    <div class="set-group">
+      <h3>Backup</h3>
+      <p class="muted small">Save your history, answers, plan and settings to a file, and restore it here or on another device.</p>
+      <div class="db-settings-row">
+        <button class="btn" id="backup-save">Save a backup file</button>
+        <button class="btn" id="backup-restore">Restore from a file</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    </div>
+
     <div class="set-group">
       <h3>Reminders</h3>
       <label class="field">
@@ -633,5 +645,6 @@ Explain: Why B is correct.</pre>
 <script src="js/plan.js"></script>
 <script src="js/account.js"></script>
 <script src="js/paywall.js"></script>
+<script src="js/backup.js"></script>
 </body>
 </html>

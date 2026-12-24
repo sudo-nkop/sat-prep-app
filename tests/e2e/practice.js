@@ -267,6 +267,44 @@ const { check, section } = L;
       await ctx.close();
     }
 
+    section('Decimal entries for fraction keys; fraction size; meta row');
+    {
+      const { page, ctx } = await L.openApp(browser, { storage: L.SKIPPED_PLAN, viewport: { width: 360, height: 740 } });
+      const bad = await page.evaluate(() => {
+        const cases = [
+          ['-2/3', ['-0.666', '-0.667', '-.6666', '-.6667', '-0.66666667', '-4/6'], ['-0.66', '-0.67', '-.666', '0.666', '-0.665', '-0.668']],
+          ['10/3', ['3.333', '3.3333', '10/3'], ['3.33', '3.3', '3.334', '-3.333']],
+          ['5/16', ['.3125', '0.3125', '0.312', '0.313'], ['.312', '0.31', '0.314']],
+          ['1/8', ['.125', '0.125', '.1250'], ['0.126', '.12', '0.13']],
+          ['0.4', ['.4', '2/5'], ['0.401', '0.399']],
+        ];
+        return cases.flatMap(([answer, yes, no]) => [...yes.filter(a => !isCorrectAnswer({ type: 'free-response', answer }, a)), ...no.filter(a => isCorrectAnswer({ type: 'free-response', answer }, a)).map(a => 'accepted ' + a)].map(x => answer + ': ' + x));
+      });
+      check(!bad.length, 'a cut-off decimal must fill the box, like on the SAT', bad);
+      const frac = await page.evaluate(() => {
+        const q = allQuestions.find(x => x.section === 'math' && x.choices && Object.values(x.choices).every(c => /^\$\\frac\{\d+\}\{\d+\}\$$/.test(c)));
+        startQuestionSet([q]);
+        const c = document.querySelector('#q-choices .ctxt'), f = c.querySelector('.mfrac');
+        return { small: !!c.querySelector('.mfrac .mtight'), h: f && f.getBoundingClientRect().height, wide: document.documentElement.scrollWidth };
+      });
+      check(frac.h > 0 && !frac.small && frac.wide <= 360, 'fractions in choices are full size', frac);
+      const rows = await page.evaluate(() => {
+        currentSession = null;
+        startTest('mixed');
+        const top = id => { const r = document.getElementById(id).getBoundingClientRect(); return r.top + r.height / 2; };
+        const out = [];
+        for (const d of [1, 2, 3]) {
+          currentSession.questions[0].difficulty = d;
+          currentSession.flagged = new Set([0]);
+          renderQuiz();
+          out.push(Math.abs(top('quiz-report') - top('quiz-mark-review')) < 2);
+        }
+        return out;
+      });
+      check(rows.every(Boolean), 'at 360 px the Report flag stays on the same line', rows);
+      await ctx.close();
+    }
+
     section('Timed sections and Endless');
     {
       const { page, ctx, errors } = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
@@ -301,6 +339,27 @@ const { check, section } = L;
       await page.click('#confirm-ok'); await page.waitForTimeout(250);
       check(await L.visible(page, '#screen-test-setup'), 'Leave test returns to Timed tests');
       check(await page.evaluate(() => timerHandle === null), 'timer stopped after leaving');
+
+      // the review screen keeps the clock running and submits at zero
+      await page.click('[data-test="mixed"]');
+      await page.locator('#quiz-strip .qb').last().click();
+      await page.click('#quiz-finish');
+      check(await L.visible(page, '#pre-review-timer'), 'review screen shows the clock');
+      const t1 = await L.text(page, '#pre-review-time');
+      await page.waitForTimeout(1600);
+      const t2 = await L.text(page, '#pre-review-time');
+      check(/^\d\d:\d\d$/.test(t2) && t2 < t1, 'the clock keeps counting on the review screen', [t1, t2]);
+      await page.locator('#pre-review-grid .qb').nth(2).click();
+      check(await page.evaluate(() => currentSession.idx === 2 && !!timerHandle) && await L.visible(page, '#quiz-timer'), 'back in the test with the clock running');
+      await page.click('#quiz-timer-toggle');
+      await page.locator('#quiz-strip .qb').last().click();
+      await page.click('#quiz-finish');
+      check(!(await L.visible(page, '#pre-review-timer')), 'a hidden timer stays hidden on the review screen');
+      await page.evaluate(() => { currentSession.deadline = Date.now() - 1; });
+      await page.waitForSelector('#screen-results:not([hidden])', { timeout: 3000 });
+      check((await L.text(page, '#result-time')).includes('time expired') && await page.evaluate(() => timerHandle === null), 'time running out on the review screen submits the section');
+      await page.click('#screen-results [data-go="screen-home"]');
+      await page.click('[data-go="screen-test-setup"]');
 
       // Endless
       await page.click('#back-btn');
