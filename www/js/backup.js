@@ -21,20 +21,20 @@
   }
 
   function saveBackup() {
-    const data = { app: 'daybreak', type: 'progress-backup', v: 1, savedAt: new Date().toISOString(), ...collect() };
+    const data = { app: 'sat-prep', type: 'progress-backup', v: 1, savedAt: new Date().toISOString(), ...collect() };
     const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: `daybreak-backup-${localDay(0)}.json` });
+    const a = Object.assign(document.createElement('a'), { href: url, download: `sat-prep-backup-${localDay(0)}.json` });
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
   }
 
-  // File text -> { savedAt, keys, stamps }, or null if it isn't a Daybreak backup. Some screens put
+  // File text -> { savedAt, keys, stamps }, or null if it isn't a SAT Prep backup. Some screens put
   // stored values straight into HTML, so markup characters are dropped from everything except
   // imported questions, which are escaped wherever they are shown.
   function readBackup(text) {
     let d;
     try { d = JSON.parse(text); } catch { return null; }
-    if (!d || d.app !== 'daybreak' || d.type !== 'progress-backup' || d.v !== 1 || !d.keys || typeof d.keys !== 'object') return null;
+    if (!d || d.app !== 'sat-prep' || d.type !== 'progress-backup' || d.v !== 1 || !d.keys || typeof d.keys !== 'object') return null;
     const keys = {}, stamps = {};
     for (const [k, raw] of Object.entries(d.keys)) {
       if (!inBackup(k) || typeof raw !== 'string') continue;
@@ -66,7 +66,7 @@
   async function restoreFrom(f) {
     let file = null;
     try { file = readBackup(await f.text()); } catch { /* unreadable: same message */ }
-    if (!file) { notify('That isn\'t a Daybreak backup file. Pick the .json file you saved from this page.', 7000); return; }
+    if (!file) { notify('That isn\'t a SAT Prep backup file. Pick the .json file you saved from this page.', 7000); return; }
     if (window.__storageBlocked) { notify('This browser is blocking storage, so a backup can\'t be restored here.', 7000); return; }
     const count = k => { const v = JSON.parse(file.keys[k] || '[]'); return Array.isArray(v) ? v.length : 0; };
     const n = count(KEY.history), a = count(KEY.questionLog);
@@ -78,7 +78,7 @@
     });
     if (!ok) return;
     if (!applyBackup(file)) { notify('This backup doesn\'t fit in this device\'s storage, so nothing was changed.', 8000); return; }
-    try { sessionStorage.setItem('daybreak:restored', '1'); } catch { /* only the message is lost */ }
+    try { sessionStorage.setItem('sat-prep:restored', '1'); } catch { /* only the message is lost */ }
     currentSession = null;
     fullSatState = null;
     location.reload();   // imported questions, theme and plan load at start-up
@@ -94,7 +94,7 @@
       if (f) restoreFrom(f);
     };
     try {
-      if (sessionStorage.getItem('daybreak:restored')) { sessionStorage.removeItem('daybreak:restored'); notify('Backup restored.'); }
+      if (sessionStorage.getItem('sat-prep:restored')) { sessionStorage.removeItem('sat-prep:restored'); notify('Backup restored.'); }
     } catch { /* no message */ }
   });
 })();
