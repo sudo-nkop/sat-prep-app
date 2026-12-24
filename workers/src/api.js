@@ -10,7 +10,7 @@
 import { WEBCRYPTO_MAX_ITERATIONS, hashPassword, newToken, parseHash, sha256hex, constantTimeEqual,
   tokenDigest, verifyPassword } from './crypto.js';
 
-const APP_NAME = 'Daybreak';
+const APP_NAME = 'SAT Prep';
 const VERSION = '2.0.0';
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 256;

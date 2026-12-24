@@ -7,7 +7,7 @@
 
 (function () {
   const CFG = window.APP_CONFIG || {};
-  const APP_NAME = CFG.appName || 'Daybreak';
+  const APP_NAME = CFG.appName || 'SAT Prep';
   const VERSION = CFG.version || '2.0.0';
   const TRADEMARK = 'SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this product.';
 
@@ -1091,7 +1091,7 @@
   const INCLUDED = [
     ['questions', 'Original questions', '<span data-db-bank>6,600+</span> questions written for the Digital SAT, across every Reading and Writing and Math skill at three difficulty levels. Each wrong answer choice has its own explanation of the mistake that leads to it.'],
     ['test', 'Adaptive practice tests', 'Four timed modules in the real order. How you do on the first module of a section sets the difficulty of the second, as on the real test, and you finish with an estimated score range.'],
-    ['target', 'Weak-topic reports', 'Daybreak sorts every answer by skill and shows which skills cost you the most points. From there you can start a short drill on those skills.'],
+    ['target', 'Weak-topic reports', 'SAT Prep sorts every answer by skill and shows which skills cost you the most points. From there you can start a short drill on those skills.'],
     ['calendar', 'A countdown plan', 'Enter your test date and how much time you have each day. Each day gets a set of questions sized to the time you have left.'],
     ['cloud', 'Progress saved to your account', 'Your history, answers and plan are copied to your account, so a new phone or a cleared browser doesn\'t erase them. Practice on two devices and both sets of work are kept.'],
     ['offline', 'Works offline', 'After the first visit the whole question bank is stored on your device. You can practice with no signal, and it syncs once you\'re back online.'],
