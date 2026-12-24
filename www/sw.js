@@ -1,5 +1,5 @@
 // Service worker — offline cache for the app shell.
-const CACHE = 'sat-app-v42';
+const CACHE = 'sat-app-v44';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/plan.js',
   './js/account.js',
   './js/paywall.js',
+  './js/backup.js',
   './js/landing.js',
   './css/insights.css',
   './css/fulltest.css',

@@ -538,6 +538,7 @@ function ftRenderReviewBody(test) {
   }).join('');
   body.innerHTML = (groups || '<p class="muted ft-empty">Nothing matches these filters.</p>') +
     (missing ? `<p class="muted small">${missing} question${missing === 1 ? ' is' : 's are'} no longer in the question bank and can't be shown.</p>` : '');
+  body.querySelectorAll('.ft-choices').forEach(el => renderMath(el, { tallFractions: true }));
   renderMath(body);
 }
 

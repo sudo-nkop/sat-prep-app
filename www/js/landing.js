@@ -34,5 +34,6 @@
     a.textContent = C.supportEmail;
     el.replaceChildren('email ', a);
   });
+  document.querySelectorAll('[data-lp-full-tests]').forEach(el => { el.textContent = lim.fullTests === 1 ? 'one full practice test' : lim.fullTests + ' full practice tests'; });
   document.querySelectorAll('[data-lp-trial]').forEach(el => { el.textContent = trial; });
 })();
