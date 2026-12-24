@@ -43,6 +43,7 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 - [ ] Backups of the database, and a check that the Mac stays up (sleep settings, restart on boot).
 
 ## 3. Accounts and trust
+- [ ] Desmos licence: the calculator is an iframe of desmos.com. Desmos treats production use by end users as commercial (paid plan or a written agreement); ask partnerships@desmos.com whether a plain embed counts before `paywall: true`, and keep an "open in a new tab" fallback. It also doesn't work offline (`docs/RESEARCH.md`).
 - [ ] Password reset by email (today the app tells users to send a report).
 - [ ] 13+ check at sign-up.
 - [ ] Privacy policy, terms and refund policy pages, linked from the app and landing page.
