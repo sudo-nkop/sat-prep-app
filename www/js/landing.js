@@ -25,7 +25,7 @@
   document.querySelectorAll('[data-lp-price-inline]').forEach(el => { el.textContent = now ? now + (launchOn ? ' (' + note.toLowerCase() + ')' : ' per test date') : 'priced soon'; });
   document.querySelectorAll('[data-lp-price-note]').forEach(el => { el.textContent = note; el.hidden = !note; });
   document.querySelectorAll('[data-lp-limit]').forEach(el => { const v = lim[el.dataset.lpLimit]; if (v != null) el.textContent = v; });
-  // Legal pages: who runs Daybreak and how to reach them.
+  // Legal pages: who runs the app and how to reach them.
   document.querySelectorAll('[data-lp-operator]').forEach(el => { if (C.operator) el.textContent = C.operator + (C.operatorCountry ? ' (' + C.operatorCountry + ')' : ''); });
   document.querySelectorAll('[data-lp-contact]').forEach(el => {
     if (!C.supportEmail) return;

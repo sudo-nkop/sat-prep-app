@@ -325,7 +325,7 @@ ALLOWED_ORIGINS=$ORIGIN
 DB_PATH=$DATA_DIR/daybreak.sqlite3
 # Password-reset emails go out through Resend. They are off until RESEND_API_KEY has a value.
 RESEND_API_KEY=
-MAIL_FROM=Daybreak <no-reply@mail.constantinodev.com>
+MAIL_FROM=SAT Prep <no-reply@mail.constantinodev.com>
 APP_URL=$ORIGIN
 $LOGIN_BACKUPS_NOTE
 LOGIN_BACKUPS=1

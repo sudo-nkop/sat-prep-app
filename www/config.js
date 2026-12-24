@@ -33,7 +33,7 @@ window.APP_CONFIG = {
   trial: { minutes: 120 },
 
   supportEmail: '',               // optional, shown in the FAQ and the legal pages if set
-  // Who runs Daybreak, shown on privacy.html, terms.html and refunds.html. Fill in before charging:
+  // Who runs the app, shown on privacy.html, terms.html and refunds.html. Fill in before charging:
   // a name (person or company) and the country it's registered in. null = "an independent developer".
   operator: null,
   operatorCountry: null,

@@ -27,7 +27,7 @@ lines first; variables already set in the environment are kept.
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
 | `RATE_LIMIT_FORGOT` | | `5/3600` | Password-reset emails asked for, per IP and per email. |
-| `RESEND_API_KEY`, `MAIL_FROM`, `APP_URL` | | empty | Password-reset emails, sent with [Resend](https://resend.com). `MAIL_FROM` is like `Daybreak <no-reply@mail.example.com>` on a domain verified there; `APP_URL` is where the app is, for the link. Off until all three are set. |
+| `RESEND_API_KEY`, `MAIL_FROM`, `APP_URL` | | empty | Password-reset emails, sent with [Resend](https://resend.com). `MAIL_FROM` is like `SAT Prep <no-reply@mail.example.com>` on a domain verified there; `APP_URL` is where the app is, for the link. Off until all three are set. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
 | `LOG_FILE` | | empty | The file that standard error already goes to (launchd's `StandardErrorPath`). At 5 MB it becomes `<name>.1`, replacing the previous one, and a new file starts. Empty: no limit. |
 | `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |

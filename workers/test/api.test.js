@@ -468,7 +468,7 @@ describe('age check at sign-up', () => {
 });
 
 describe('password reset by email', () => {
-  const MAIL = { RESEND_API_KEY: 're_test', MAIL_FROM: 'Daybreak <no-reply@example.com>', APP_URL: 'https://app.example.com/', RATE_LIMIT_LOGIN: '20/60' };
+  const MAIL = { RESEND_API_KEY: 're_test', MAIL_FROM: 'SAT Prep <no-reply@example.com>', APP_URL: 'https://app.example.com/', RATE_LIMIT_LOGIN: '20/60' };
 
   /** One request with email switched on, and the emails it sent. `status` is Resend's answer. */
   async function send(path, body, { ip = freshIp(), status = 200 } = {}) {
