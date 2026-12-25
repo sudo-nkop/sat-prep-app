@@ -24,8 +24,8 @@ lines first; variables already set in the environment are kept.
 | `TRUST_PROXY` | | `0` | `1` behind Cloudflare Tunnel / Tailscale: rate limits use `CF-Connecting-IP` or the last `X-Forwarded-For` hop. |
 | `TOKEN_TTL_DAYS` | | `90` | Login token lifetime. |
 | `MAX_PROGRESS_BYTES` | | `1900000` | Largest accepted progress upload, the same as the Workers backend (D1 stores at most 2 MB per value). Other bodies are capped at 16 KB. |
-| `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
-| `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
+| `RATE_LIMIT_LOGIN` | | `100/300` | Login attempts per IP per window (seconds). Per email: twice that, at most 20. |
+| `RATE_LIMIT_SIGNUP` | | `40/3600` | Signups per IP. A whole class can share one address. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
 | `LOG_FILE` | | empty | The file that standard error already goes to (launchd's `StandardErrorPath`). At 5 MB it becomes `<name>.1`, replacing the previous one, and a new file starts. Empty: no limit. |
 | `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |

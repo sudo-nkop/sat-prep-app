@@ -459,6 +459,23 @@ describe('rate limits (test config: login 3/60, signup 4/60, report 3/60)', () =
     expect(r.body.error).toMatch(/^Too many attempts\. Try again in \d+ seconds\.$/);
   });
 
+  it('default limits: a class can share one address, while guesses at one account stay at 20', async () => {
+    const ip = freshIp();
+    const post = async (path, body) => {
+      const ctx = createExecutionContext();
+      const res = await handleFetch(new Request(`https://daybreak.test${path}`, {
+        method: 'POST', headers: { 'CF-Connecting-IP': ip }, body: JSON.stringify(body),
+      }), { DB: env.DB, PBKDF2_ITERATIONS: '10000' }, ctx);
+      await waitOnExecutionContext(ctx);
+      return res.status;
+    };
+    for (let i = 0; i < 30; i++) expect(await post('/api/signup', { email: freshEmail(), password: 'correct horse' })).toBe(201);
+    const guess = { email: freshEmail(), password: 'wrong pass' };
+    for (let i = 0; i < 20; i++) expect(await post('/api/login', guess)).toBe(401);
+    expect(await post('/api/login', guess)).toBe(429);
+    expect(await post('/api/login', { ...guess, email: freshEmail() })).toBe(401);
+  });
+
   it('login: checked before the body is read', async () => {
     const ip = freshIp();
     const statuses = [];

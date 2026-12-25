@@ -137,6 +137,49 @@ async function ownership(browser) {
     check(same(await onServer(probe, a), all('a1')), 'the new account holds all of it', await onServer(probe, a));
   });
 
+  // The plan, the streak and the plan's days live in one key each, so they need rules of their own.
+  const PLAN = { v: 1, testDate: '2027-06-05', booked: true, target: 1400, minutes: 30, startDate: '2026-01-05', createdAt: '2026-01-05' };
+  const planned = async email => {
+    const p = await device();
+    await p.evaluate(plan => { save(KEY.plan, plan); save(KEY.stats, { answered: 3000, correct: 2000, streak: 40, lastDay: localDay(-1) }); save(KEY.settings, { ...getSettings(), theme: 'dark' }); }, PLAN);
+    await enter(p, 'signup', email);
+    return p;
+  };
+  const kept = async p => { const [plan, stats, set] = [await L.ls(p, 'sat-app:plan'), await L.ls(p, 'sat-app:stats'), await L.ls(p, 'sat-app:settings')]; return { target: plan && plan.target, streak: stats && stats.streak, theme: set && set.theme }; };
+
+  await part('Reset all data, then log in again: the account gives everything back', async () => {
+    const a = newEmail('ana'), p = await planned(a);
+    await p.evaluate(() => go('screen-settings'));
+    await p.click('#reset-app');
+    await Promise.all([p.waitForNavigation(), p.click('#confirm-ok')]);
+    await L.waitReady(p);
+    await enter(p, 'login', a);
+    check(same(await kept(p), { target: 1400, streak: 40, theme: 'dark' }), 'plan, streak and settings are back', await kept(p));
+  });
+
+  await part('New phone: a question and a new plan before logging in', async () => {
+    const a = newEmail('ana'), p1 = await planned(a), p2 = await device();
+    await p2.evaluate(plan => { save(KEY.plan, { ...plan, target: 1200 }); bumpStats(1, 1); }, PLAN);
+    await enter(p2, 'login', a);
+    await sync(p1);
+    check((await kept(p2)).streak === 40 && (await kept(p2)).target === 1400, 'the new phone gets the account\'s plan and streak', await kept(p2));
+    check((await kept(p1)).streak === 40 && (await kept(p1)).target === 1400, 'the old phone keeps them', await kept(p1));
+  });
+
+  await part('Plan days finished on two devices are added together', async () => {
+    const a = newEmail('ana'), p1 = await planned(a), p2 = await device();
+    await enter(p2, 'login', a);
+    const put = (p, days) => p.evaluate(days => save(KEY.planProgress, { days, sets: {}, checklist: {} }), days);
+    await put(p1, { '2026-02-01': { done: true, answered: 15, correct: 9, total: 22 }, '2026-02-02': { test: true } });
+    await p2.waitForTimeout(5);
+    await put(p2, { '2026-02-01': { done: false, answered: 3, correct: 3, total: 22 }, '2026-02-03': { done: true } });
+    await sync(p1); await sync(p2); await sync(p1);
+    for (const p of [p1, p2]) {
+      const d = (await L.ls(p, 'sat-app:plan-progress')).days;
+      check(d['2026-02-01'].done && d['2026-02-01'].answered === 15 && d['2026-02-02'].test && d['2026-02-03'].done, 'no finished day is lost', d);
+    }
+  });
+
   await part('Session expired, then a different email signs up', async () => {
     const a = newEmail('ana'), p = await signedUp(a, 'a1');
     await expire(p);

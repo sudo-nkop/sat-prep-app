@@ -101,6 +101,17 @@ const { check, section } = L;
         check(await tryAnswer(cases.rep, '.6667'), '2/3 as .6667 (accept list)');
         check(await tryAnswer(cases.rep, '0.667'), '2/3 as 0.667 (accept list)');
       }
+      const typed = await page.evaluate(() => {
+        const ok = (answer, given, accept) => isCorrectAnswer({ type: 'free-response', answer, accept }, given);
+        return {
+          right: [ok('1200', '1,200'), ok('1/2', '0,5'), ok('-5', '\u22125'), ok('-3/2', '\u20131,5'), ok('2/3', '0,6667'), ok('1/8', '0,125'), ok('1234567', '1,234,567')],
+          wrong: [ok('1200', '1,20'), ok('5', '-5'), ok('2/3', '0,66'), ok('12', '1,2'), ok('12', '1,,2'), ok('5', ',')],
+          keypad: document.querySelector('.fr-input').inputMode,
+        };
+      });
+      check(typed.right.every(x => x === true), 'thousands commas, decimal commas and other minus signs are read', typed.right);
+      check(typed.wrong.every(x => x === false), 'wrong numbers with commas stay wrong', typed.wrong);
+      check(typed.keypad !== 'decimal', 'phones show a keyboard that has a minus key', typed.keypad);
       // Enter key submits
       const entered = await page.evaluate(id => {
         startQuestionSet([questionById.get(id)], { label: 'FR' });
@@ -113,6 +124,76 @@ const { check, section } = L;
       }, cases.neg);
       check(entered, 'Enter submits a free-response answer');
       await ctx.close();
+    }
+
+    section('Enter in a timed test moves on and never shows the answer');
+    {
+      const { page, ctx } = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
+      const press = async last => {
+        await page.evaluate(last => {
+          startTest('math');
+          const fr = allQuestions.filter(isFreeResponse).slice(0, 2);
+          const s = currentSession;
+          s.questions.splice(last ? s.questions.length - 1 : 0, 1, fr[0]);
+          s.idx = last ? s.questions.length - 1 : 0;
+          renderQuiz();
+        }, last);
+        await page.fill('.fr-input', '999');
+        await page.press('.fr-input', 'Enter');
+        return page.evaluate(() => ({ idx: currentSession.idx, n: currentSession.questions.length, given: currentSession.answers.filter(Boolean),
+          shown: /Correct answer/.test(document.getElementById('screen-quiz').innerText), answered: getStats().answered }));
+      };
+      const first = await press(false), end = await press(true);
+      check(first.idx === 1 && first.given[0] === '999', 'Enter keeps the answer and goes to the next question', first);
+      check(!first.shown && first.answered === 0, 'no answer shown and nothing counted yet', first);
+      check(end.idx === end.n - 1 && !end.shown && end.answered === 0, 'on the last question Enter does nothing', end);
+      await ctx.close();
+    }
+
+    section('Leaving a practice set early, or closing the app, keeps the answers');
+    {
+      const { page, ctx } = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
+      const answer = async n => {
+        for (let i = 0; i < n; i++) { await L.answerCurrent(page, i % 2 === 0); await page.click('#quiz-submit'); if (i < n - 1) await page.click('#quiz-next'); }
+      };
+      const start = () => page.evaluate(() => { go('screen-practice-setup'); startQuestionSet(allQuestions.slice(0, 10), { label: 'Early' }); });
+      const saved = async () => ({ hist: (await L.ls(page, 'sat-app:history')) || [], log: (await L.ls(page, 'sat-app:question-log')) || [] });
+      await start();
+      await page.click('#quiz-exit-btn');
+      check(await L.visible(page, '#screen-practice-setup') && !(await saved()).hist.length, 'leaving with nothing answered saves nothing');
+      await start(); await answer(3);
+      await page.click('#quiz-exit-btn');
+      let got = await saved();
+      check(await L.visible(page, '#screen-results') && (await L.text(page, '#result-score')).trim() === '2 / 3', 'leaving after 3 answers shows results for those 3', await L.text(page, '#result-score'));
+      check(got.hist.length === 1 && got.hist[0].total === 3 && got.log.length === 3, 'they are in History and the question log', got);
+      await start(); await answer(2);
+      await page.reload(); await L.waitReady(page);
+      got = await saved();
+      check(got.hist.length === 2 && got.hist[0].total === 2 && got.hist[0].score === 1 && got.log.length === 5, 'a set cut off by a reload is saved on the next start', got);
+      await page.reload(); await L.waitReady(page);
+      check((await saved()).hist.length === 2, 'and only once', (await saved()).hist.length);
+      check((await L.ls(page, 'sat-app:stats')).answered === 5, 'lifetime total counts each answer once');
+      // Another tab opens while a set is still running here.
+      await start(); await answer(2);
+      const other = await ctx.newPage(); await other.goto(L.BASE + '/'); await L.waitReady(other); await other.close();
+      await page.click('#quiz-exit-btn');
+      got = await saved();
+      check(got.hist.length === 3 && got.log.length === 7, 'a second tab does not make the set count twice', [got.hist.length, got.log.length]);
+      // Endless: "Leave without saving" still means that.
+      await page.evaluate(() => startEndless()); await answer(1);
+      await page.click('#quiz-exit-btn'); await page.click('#confirm-ok'); await page.waitForTimeout(250);
+      await page.reload(); await L.waitReady(page);
+      check((await saved()).hist.length === 3, 'Endless left without saving is not brought back');
+      await ctx.close();
+    }
+    {
+      const day = await L.openApp(browser, { storage: { 'sat-app:plan': { v: 1, testDate: '2026-03-14', booked: true, target: 1300, minutes: 30, startDate: '2026-01-05', createdAt: '2026-01-05' } }, date: '2026-01-06T10:00:00' });
+      const p = day.page;
+      await p.evaluate(() => { const s = startQuestionSet(allQuestions.slice(0, 20), { source: 'plan' }); s.planDate = '2026-01-06'; });
+      await L.answerCurrent(p, true); await p.click('#quiz-submit'); await p.click('#quiz-exit-btn');
+      const rec = (await L.ls(p, 'sat-app:plan-progress')).days['2026-01-06'];
+      check(rec && !rec.done && rec.total === 20, 'one answer out of 20 does not complete the plan\'s day', rec);
+      await day.ctx.close();
     }
 
     section('Explanations after shuffling: [[X]] citations and rationales use displayed letters');

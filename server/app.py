@@ -179,8 +179,8 @@ class Config:
         self.trust_proxy = (str(env('TRUST_PROXY', '0')).lower() in ('1', 'true', 'yes')) if tp is None else bool(tp)
         self.token_ttl = int(float(kw.get('token_ttl_days') or env('TOKEN_TTL_DAYS', '90')) * 86400)
         self.max_progress = int(kw.get('max_progress_bytes') or env('MAX_PROGRESS_BYTES', '1900000'))
-        self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
-        self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
+        self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (100, 300))   # per address: a school shares one
+        self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (40, 3600))
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
         lb = kw.get('login_backups')
         self.login_backups = (env('LOGIN_BACKUPS', '').lower() in ('1', 'true', 'yes')) if lb is None else bool(lb)
@@ -1000,7 +1000,7 @@ def r_login(h, db):
     email = str(data.get('email') or '').strip().lower()
     # Hashed: a short key whatever was sent, and never the same for two emails.
     email_key = hashlib.sha256(email.encode('utf-8', 'surrogatepass')).hexdigest()
-    h.rate('login-email', email_key, (h.cfg.rate_login[0] * 2, h.cfg.rate_login[1]))
+    h.rate('login-email', email_key, (min(20, h.cfg.rate_login[0] * 2), h.cfg.rate_login[1]))
     pw = data.get('password') if isinstance(data.get('password'), str) else ''
     row = db.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone() if email else None
     ok = verify_password(pw[:MAX_PASSWORD], row['password_hash'] if row else dummy_hash(h.cfg.iterations))
@@ -1076,7 +1076,7 @@ def r_delete_account(h, db):
     user = h.current_user(db)
     data = h.read_json()
     # Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
-    h.rate('delete', user['token_hash'], h.cfg.rate_login)
+    h.rate('delete', user['token_hash'], (min(10, h.cfg.rate_login[0]), h.cfg.rate_login[1]))
     if not verify_password(str(data.get('password') or '')[:MAX_PASSWORD], user['password_hash']):
         raise ApiError(403, 'Password is incorrect.', code='bad_credentials')
     db.execute('BEGIN IMMEDIATE')
