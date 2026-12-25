@@ -12,6 +12,7 @@ const KEY = {
   mastered: 'sat-app:mastered',
   deleted: 'sat-app:deleted',
   questionLog: 'sat-app:question-log',
+  openSet: 'sat-app:open-set',   // answers of the practice or Endless set on screen; never synced
 };
 
 const APP_NAME = (window.APP_CONFIG && window.APP_CONFIG.appName) || 'Conti\'s Review';
@@ -141,11 +142,10 @@ function getQuestionLog() {
   }
   return raw;
 }
-function appendQuestionLog(sessionId, when, mode, questions, answers, times, sessionTotalMs) {
-  const log = getQuestionLog();
+function questionLogRows(sessionId, when, mode, questions, answers, times, sessionTotalMs) {
   const totalSec = Math.round((sessionTotalMs ?? (times || []).reduce((a, b) => a + b, 0)) / 1000);
   const t = Date.parse(when) || sessionId;
-  const rows = questions.map((q, i) => {
+  return questions.map((q, i) => {
     const ans = answers[i] == null ? '' : String(answers[i]);
     // Store the ORIGINAL letter (pre-shuffle) so the row is meaningful later.
     let given = ans;
@@ -157,10 +157,63 @@ function appendQuestionLog(sessionId, when, mode, questions, answers, times, ses
       given, result: !ans ? 'Skipped' : isCorrectAnswer(q, ans) ? 'Correct' : 'Incorrect',
       sec: Math.round(((times && times[i]) || 0) / 1000), total: totalSec };
   });
+}
+function appendQuestionLog(...args) {
+  const rows = questionLogRows(...args);
+  addLogRows(rows);
+  return rows;
+}
+function addLogRows(rows) {
+  const log = getQuestionLog();
   log.push(...rows);
   // keep newest 20000 rows to stay within localStorage limits
   save(KEY.questionLog, log.length > 20000 ? log.slice(log.length - 20000) : log);
-  return rows;
+}
+
+// ---------- the set on screen, kept until it is finished ----------
+// Practice and Endless reach History only through finishQuiz(). The submitted answers are also kept
+// here, so a closed tab or a phone that kills the app doesn't lose them.
+function saveOpenSet(s) {
+  const idx = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
+  const pick = arr => idx.map(i => arr[i]);
+  const ms = pick(s.times).reduce((a, b) => a + (b || 0), 0);
+  const rows = questionLogRows(s.startedAt, new Date().toISOString(), s.mode === 'endless' ? 'Endless' : 'Practice',
+    pick(s.questions), pick(s.answers), pick(s.times), ms);
+  const open = { startedAt: s.startedAt, mode: s.mode, source: s.source || null, planDate: s.planDate || null,
+    setSize: s.questions.length, durationMs: ms, rows };
+  try { localStorage.setItem(KEY.openSet, JSON.stringify(open)); } catch { /* full: the set is still saved when it ends */ }
+}
+// At start-up: saves a set that was cut off as a finished one.
+function recoverOpenSet() {
+  const s = load(KEY.openSet, null);
+  removeKey(KEY.openSet);
+  if (!s || !Array.isArray(s.rows) || !s.rows.length) return;
+  forgetRecovered(s.startedAt);
+  const record = { when: s.startedAt, mode: s.mode, kind: null, source: s.source,
+    score: s.rows.filter(r => r.result === 'Correct').length, total: s.rows.length, durationMs: s.durationMs };
+  save(KEY.history, [record, ...getHistory()].slice(0, 50));
+  addLogRows(s.rows);
+  emit('session:finished', { session: s, record, rows: s.rows });
+}
+// A second tab may have recovered a set that is still open in this one.
+function forgetRecovered(startedAt) {
+  const hist = getHistory();
+  if (!hist.some(h => h.when === startedAt)) return;
+  save(KEY.history, hist.filter(h => h.when !== startedAt));
+  save(KEY.questionLog, getQuestionLog().filter(r => r.sid !== startedAt));
+}
+// Drops everything but the submitted questions. False if there are none.
+function keepAnswered(s) {
+  const idx = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
+  if (!idx.length) return false;
+  s.setSize = s.questions.length;
+  s.questions = idx.map(i => s.questions[i]);
+  s.answers = idx.map(i => s.answers[i]);
+  s.times = idx.map(i => s.times[i]);
+  s.flagged = new Set();
+  s._reviewed = Object.fromEntries(idx.map((_, j) => [j, true]));
+  s.idx = s.questions.length - 1;
+  return true;
 }
 
 // Rolls elapsed time on the currently displayed question into s.times,
@@ -371,13 +424,24 @@ function isCorrectAnswer(q, given) {
   const b = String(q.answer).trim();
   if (a === b) return true;
   if (!isFreeResponse(q)) return false;
-  if (a === '') return false;
-  const na = parseNumeric(a);
-  if (Number.isNaN(na)) return false;
-  return [b, ...(q.accept || [])].some(t => {
-    const key = String(t).trim(), nt = parseNumeric(key);
-    return !Number.isNaN(nt) && (Math.abs(na - nt) < 1e-9 || (key.includes('/') && isCutDecimal(a, nt)));
+  return numberReadings(a).some(r => {
+    const na = parseNumeric(r);
+    if (Number.isNaN(na)) return false;
+    return [b, ...(q.accept || [])].some(t => {
+      const key = String(t).trim(), nt = parseNumeric(key);
+      return !Number.isNaN(nt) && (Math.abs(na - nt) < 1e-9 || (key.includes('/') && isCutDecimal(r, nt)));
+    });
   });
+}
+// What the student may mean by a typed number. "1,200" is 1200 or, where the comma marks decimals,
+// 1.2, so both readings count. Phones and pasted text also use other minus signs.
+function numberReadings(str) {
+  const t = str.replace(/[\u2010-\u2015\u2212]/g, '-');
+  if (!t.includes(',')) return [t];
+  const out = [];
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t)) out.push(t.replace(/,/g, ''));
+  if (/^-?\d*,\d+$/.test(t)) out.push(t.replace(',', '.'));
+  return out;
 }
 // The SAT's rule for a fraction whose decimal doesn't fit the answer box: truncate or round it,
 // but fill the box (5 characters, not counting a minus sign). For 2/3 that is .6666, .6667,
@@ -971,7 +1035,6 @@ function renderFreeResponseInput(s, q, container) {
   wrap.className = 'fr-answer';
   const input = document.createElement('input');
   input.type = 'text';
-  input.inputMode = 'decimal';
   input.className = 'fr-input';
   input.placeholder = 'Enter your answer';
   input.autocomplete = 'off';
@@ -989,7 +1052,9 @@ function renderFreeResponseInput(s, q, container) {
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        document.getElementById('quiz-submit').click();
+        if (s.mode !== 'test') { document.getElementById('quiz-submit').click(); return; }
+        const next = document.getElementById('quiz-next');
+        if (!next.hidden) next.click();
       }
     });
   }
@@ -1030,6 +1095,7 @@ function bumpStats(count, correctCount) {
 
 function submitAnswer() {
   const s = currentSession;
+  if (s.mode === 'test') return;   // tests show answers only after the section ends
   if (s.answers[s.idx] == null) {
     const q0 = s.questions[s.idx];
     notify((isFreeResponse(q0) ? 'Enter an answer first' : 'Pick an answer first') + (s.mode === 'practice' ? ', or tap Skip.' : '.'));
@@ -1042,6 +1108,7 @@ function submitAnswer() {
   const correct = isCorrectAnswer(q, s.answers[s.idx]);
   if (correct) addMasteredIds([q.id]);
   bumpStats(1, correct ? 1 : 0);
+  saveOpenSet(s);
   s._justSubmitted = true;
   renderQuiz();
 }
@@ -1201,15 +1268,13 @@ function finishQuiz(timeUp = false) {
   recordElapsed();
   const s = currentSession;
   // For endless mode, trim to only reviewed questions
-  if (s.mode === 'endless') {
-    const reviewedIdxs = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
-    if (reviewedIdxs.length === 0) {
-      notify('Answer at least one question before ending the session.');
-      return;
-    }
-    s.questions = reviewedIdxs.map(i => s.questions[i]);
-    s.answers = reviewedIdxs.map(i => s.answers[i]);
-    s.times = reviewedIdxs.map(i => s.times[i]);
+  if (s.mode === 'endless' && !keepAnswered(s)) {
+    notify('Answer at least one question before ending the session.');
+    return;
+  }
+  if (s.mode !== 'test') {
+    removeKey(KEY.openSet);
+    forgetRecovered(s.startedAt);
   }
   s.durationMs = Date.now() - s.startedAt;
   let correct = 0;
@@ -1962,6 +2027,7 @@ document.getElementById('install-btn').onclick = async () => {
 // ---------- wire up ----------
 document.addEventListener('DOMContentLoaded', async () => {
   applySettings();
+  recoverOpenSet();
   refreshHome();
 
   // back button
@@ -2079,6 +2145,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!ok) return;
     }
     stopTimer();
+    recordElapsed();
+    if (currentSession?.mode === 'practice' && keepAnswered(currentSession)) { finishQuiz(); return; }   // saves what was answered
+    removeKey(KEY.openSet);
     back();
   });
 
@@ -2198,6 +2267,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('reset-app').onclick = async () => {
     if (!await askConfirm({ title: 'Reset all data?', body: 'This erases your stats, history, plan and settings on this device and logs you out.', ok: 'Erase everything', cancel: 'Cancel' })) return;
     Object.values(KEY).forEach(k => removeKey(k));
+    // Last, because removing a key above records it as a deletion. Those records would delete the
+    // account's copy at the next login.
+    removeKey(KEY.syncStamps);
+    removeKey(KEY.syncMeta);
     location.reload();
   };
   document.getElementById('clear-history').onclick = async () => {

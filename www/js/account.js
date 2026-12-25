@@ -26,7 +26,7 @@
   // Synced, but about the device rather than the student: kept when another account's progress replaces this one's.
   const DEVICE_KEYS = ['sat-app:settings', 'sat-app:lastOpen'];
   const isSyncedKey = k => typeof k === 'string' && k.startsWith('sat-app:') &&
-    k !== AK.auth && k !== AK.reportQueue && !k.startsWith('sat-app:sync-');
+    k !== AK.auth && k !== AK.reportQueue && k !== 'sat-app:open-set' && !k.startsWith('sat-app:sync-');
 
   const REASONS = [
     ['wrong-answer', 'Wrong answer key'],
@@ -142,6 +142,20 @@
   };
   const MAX_KEYS = new Set(['sat-app:lastOpen']);
 
+  // The plan's record of days: the newer copy, plus the days and tests finished on the other device.
+  function mergePlanDays(newerRaw, olderRaw) {
+    const newer = parse(newerRaw, {}), older = parse(olderRaw, {});
+    const days = { ...older.days, ...newer.days };
+    for (const d of Object.keys(days)) {
+      const a = (newer.days || {})[d] || {}, b = (older.days || {})[d] || {};
+      const day = { ...b, ...a };
+      for (const k of ['done', 'test']) if (a[k] || b[k]) day[k] = true;
+      for (const k of ['answered', 'correct']) if (k in day) day[k] = Math.max(a[k] || 0, b[k] || 0);
+      days[d] = day;
+    }
+    return JSON.stringify({ ...newer, days });
+  }
+
   function mergeUnion(spec, localRaw, remoteRaw, baseGroups) {
     const prep = spec.prep || (a => a);
     const L = prep([].concat(parse(localRaw, []) || [])).filter(x => x != null);
@@ -185,7 +199,8 @@
           const lSkip = !!(parse(lk[k], {}) || {}).skipped, rSkip = !!(parse(rk[k], {}) || {}).skipped;
           if (lSkip !== rSkip) useLocal = rSkip;
         }
-        if (useLocal ? lHas : rHas) keys[k] = useLocal ? lk[k] : rk[k];
+        if (k === 'sat-app:plan-progress' && lHas && rHas) keys[k] = useLocal ? mergePlanDays(lk[k], rk[k]) : mergePlanDays(rk[k], lk[k]);
+        else if (useLocal ? lHas : rHas) keys[k] = useLocal ? lk[k] : rk[k];
       }
     }
     return { data: { v: 1, keys, stamps: outStamps }, base: newBase };
@@ -884,7 +899,7 @@
     }
     if (owner.email === auth.email && owner.createdAt === auth.createdAt) forgetLocalDeletions();
     else rawRemove.call(localStorage, AK.syncBase);   // written for another account, or one deleted since
-    if (other) {   // where both accounts have one (a plan, a test in progress), the account's own wins
+    if (owner.email !== auth.email && !signup) {   // where both have one (a plan, a streak, a test in progress), the account's own wins
       stamps = readJSON(AK.syncStamps, stamps);
       Object.keys(stamps).forEach(k => { if (!DEVICE_KEYS.includes(k)) stamps[k] = 1; });
       writeJSON(AK.syncStamps, stamps);

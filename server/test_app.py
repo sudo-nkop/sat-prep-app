@@ -548,6 +548,17 @@ class TestAdminOff(ServerCase):
         self.assertEqual(self.request('GET', '/api/admin/reports', token='')[0], 404)
 
 
+class TestDefaultRateLimits(ServerCase):
+    def test_a_class_can_share_one_address(self):
+        for i in range(30):
+            self.signup('class%d@example.com' % i)
+        guess = {'email': 'class0@example.com', 'password': 'wrong pass'}
+        for _ in range(20):
+            self.assertEqual(self.request('POST', '/api/login', guess)[0], 401)
+        self.assertEqual(self.request('POST', '/api/login', guess)[0], 429)   # one account: 20 guesses
+        self.assertEqual(self.request('POST', '/api/login', dict(guess, email='class1@example.com'))[0], 401)
+
+
 class TestRateLimits(ServerCase):
     cfg_overrides = {'rate_login': (3, 60), 'rate_signup': (2, 60), 'rate_report': (2, 60)}
 

@@ -382,12 +382,13 @@
       const answered = list.filter(r => r.result !== 'Skipped').length;
       const correct = list.filter(r => r.result === 'Correct').length;
       const rec = prog.days[date] || {};
-      const done = rec.done || answered >= Math.ceil(list.length * DONE_SHARE);
-      prog.days[date] = { ...rec, done, answered: (rec.answered || 0) + answered, correct: (rec.correct || 0) + correct, total: list.length };
+      const size = session.setSize || list.length;   // a set left early lists only its answered questions
+      const done = rec.done || answered >= Math.ceil(size * DONE_SHARE);
+      prog.days[date] = { ...rec, done, answered: (rec.answered || 0) + answered, correct: (rec.correct || 0) + correct, total: size };
       saveProgress(prog);
       const info = planInfo(plan, date);
       if (done) toast(`✓ Day ${info.dayIdx} complete · ${plural(Math.max(info.left - 1, 0), 'day')} to go`);
-      else toast(`Saved. Answer ${Math.ceil(list.length * DONE_SHARE)} of ${list.length} to complete today.`);
+      else toast(`Saved. Answer ${Math.ceil(size * DONE_SHARE)} of ${size} to complete today.`);
     } else if (session.mode === 'test' && session.kind === 'full') {
       const d = today();
       prog.days[d] = { ...(prog.days[d] || {}), test: true };
