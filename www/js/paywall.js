@@ -405,16 +405,7 @@
   function endSessionAtLimit() {
     const s = typeof currentSession !== 'undefined' ? currentSession : null;
     if (!s || (s.mode !== 'practice' && s.mode !== 'endless')) return;
-    if (s.mode === 'practice') {
-      const idx = Object.keys(s._reviewed || {}).map(Number).sort((a, b) => a - b);
-      if (!idx.length) { back(); return; }
-      s.questions = idx.map(i => s.questions[i]);
-      s.answers = idx.map(i => s.answers[i]);
-      s.times = idx.map(i => s.times[i]);
-      s.flagged = new Set();
-      s._reviewed = Object.fromEntries(idx.map((_, j) => [j, true]));
-      s.idx = s.questions.length - 1;
-    }
+    if (s.mode === 'practice' && !keepAnswered(s)) { back(); return; }
     finishQuiz();
   }
   // In a practice/Endless session: called before moving to the next question.

@@ -58,11 +58,11 @@ body `{"error":"Too many attempts. Try again in <s> seconds.","code":"rate_limit
 
 | Bucket | Key | Default limit | Env var | When counted |
 |---|---|---|---|---|
-| signup | client IP | 5 per 3600 s | `RATE_LIMIT_SIGNUP` (`count/seconds`) | every `POST /api/signup`, before the body is read |
-| login-ip | client IP | 10 per 300 s | `RATE_LIMIT_LOGIN` | every `POST /api/login`, before the body is read |
-| login-email | SHA-256 of the lower-cased email | 2× login count per same window (20 per 300 s) | — | after the body is read |
+| signup | client IP | 40 per 3600 s | `RATE_LIMIT_SIGNUP` (`count/seconds`) | every `POST /api/signup`, before the body is read |
+| login-ip | client IP | 100 per 300 s | `RATE_LIMIT_LOGIN` | every `POST /api/login`, before the body is read |
+| login-email | SHA-256 of the lower-cased email | 2× login count, at most 20, per same window (20 per 300 s) | — | after the body is read |
 | report | client IP | 20 per 3600 s | `RATE_LIMIT_REPORT` | every `POST /api/report`, before the body is read |
-| delete | login session | same as login-ip | `RATE_LIMIT_LOGIN` | every `DELETE /api/account` with a valid token and JSON body, before the password is checked |
+| delete | login session | login count, at most 10, per same window (10 per 300 s) | `RATE_LIMIT_LOGIN` | every `DELETE /api/account` with a valid token and JSON body, before the password is checked |
 | admin | client IP | 20 per 300 s | — | only failed admin-token attempts |
 
 Client IP: the socket address, or with `TRUST_PROXY=1` the `CF-Connecting-IP` header, else the last
@@ -71,7 +71,7 @@ hop of `X-Forwarded-For`. (On Workers use `CF-Connecting-IP`.)
 owner's tries: the owner can log in again and delete from there. A new session needs the password.
 `server/app.py` counts at most 100,000 keys per bucket, and forgets a key once its window has passed. While a
 bucket is full, keys it doesn't hold yet get **429** until one is forgotten; those it holds go on as usual.
-The cost: someone who can send from 100,000 addresses (at the default limits, 10,000 are enough to fill `login-email`;
+The cost: someone who can send from 100,000 addresses (at the default limits, 1,000 are enough to fill `login-email`;
 an IPv6 /48 holds 65,536 of them) can keep everyone else from logging in, signing up or reporting for as long as they
 go on, and for up to one window after that. Devices already logged in keep syncing.
 Rate limits count an IPv4 address (IPv4-mapped IPv6 included) or an IPv6 /64; values that don't parse share one limit.

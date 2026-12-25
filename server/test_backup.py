@@ -423,9 +423,9 @@ class TestLoginBackups(LoginBackupCase):
             self.login()
             self.assertTrue(started.wait(5))
             with ThreadPoolExecutor(20) as pool:
-                got = list(pool.map(lambda _: self.login()[0], range(40)))
+                got = list(pool.map(lambda _: self.login()[0], range(15)))   # one account: 20 logins at most
             last = time.monotonic()
-            self.assertEqual(got, [200] * 40)              # answered while the backup was still blocked
+            self.assertEqual(got, [200] * 15)              # answered while the backup was still blocked
             self.assertEqual(len(runs), 1)
             release.set()
             self.assertTrue(wait_for(lambda: self.count() == 3))
@@ -434,7 +434,7 @@ class TestLoginBackups(LoginBackupCase):
         self.assertGreater(runs[1][0], last)
         self.assertEqual({n for _, n in runs}, {1})        # never two at once
         db = sqlite3.connect(os.path.join(self.folder, backups(self.folder, 'login')[-1]))
-        self.assertEqual(db.execute('SELECT count(*) FROM sessions').fetchone()[0], 42)
+        self.assertEqual(db.execute('SELECT count(*) FROM sessions').fetchone()[0], 17)
         db.close()
 
     def test_pause_between_login_backups(self):

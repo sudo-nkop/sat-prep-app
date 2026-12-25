@@ -178,7 +178,7 @@ npx wrangler d1 time-travel restore daybreak -c wrangler.api.toml --timestamp 20
 | `ADMIN_TOKEN` (secret) | empty → admin API returns 404 | yes |
 | `TOKEN_TTL_DAYS` | 90 | yes |
 | `MAX_PROGRESS_BYTES` | 1,900,000 (max 2,000,000) | same default as app.py; D1 can't store more than 2 MB in one value |
-| `RATE_LIMIT_LOGIN` / `_SIGNUP` / `_REPORT` | `10/300`, `5/3600`, `20/3600` | yes |
+| `RATE_LIMIT_LOGIN` / `_SIGNUP` / `_REPORT` | `100/300`, `40/3600`, `20/3600` | yes |
 | `PBKDF2_ITERATIONS` | 100000 (10,000–100,000) | app.py is fixed at 100,000 |
 
 Client IPs come from `CF-Connecting-IP`, which Cloudflare sets on every request (app.py's `TRUST_PROXY`).

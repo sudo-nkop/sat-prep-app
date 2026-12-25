@@ -108,8 +108,8 @@ export function loadConfig(env) {
     adminToken: env.ADMIN_TOKEN || '',
     tokenTtl: Math.trunc((Number.isFinite(ttlDays) ? ttlDays : 90) * 86400),
     maxProgress: Math.min(intVar(env.MAX_PROGRESS_BYTES, DEFAULT_MAX_PROGRESS), D1_MAX_VALUE),
-    rateLogin: parseRate(env.RATE_LIMIT_LOGIN, [10, 300]),
-    rateSignup: parseRate(env.RATE_LIMIT_SIGNUP, [5, 3600]),
+    rateLogin: parseRate(env.RATE_LIMIT_LOGIN, [100, 300]),   // per address: a school shares one
+    rateSignup: parseRate(env.RATE_LIMIT_SIGNUP, [40, 3600]),
     rateReport: parseRate(env.RATE_LIMIT_REPORT, [20, 3600]),
     // New hashes use this count; a login with a hash at any other count is re-hashed to it.
     // 100,000 is the Web Crypto maximum and what server/app.py uses. Lower it only if
@@ -368,7 +368,7 @@ async function rLogin(c) {
   const data = await c.readJson();
   const email = pyStr(truthy(data.email) ? data.email : '').trim().toLowerCase();
   // Hashed: a short key whatever was sent, and never the same for two emails.
-  await c.rate('login-email', await sha256hex(email), [c.cfg.rateLogin[0] * 2, c.cfg.rateLogin[1]]);
+  await c.rate('login-email', await sha256hex(email), [Math.min(20, c.cfg.rateLogin[0] * 2), c.cfg.rateLogin[1]]);
   const pw = cut(typeof data.password === 'string' ? data.password : '', MAX_PASSWORD);
   const row = email ? await c.db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first() : null;
   const ok = await verifyPassword(pw, row ? row.password_hash : await getDummyHash(c.cfg.iterations));
@@ -452,7 +452,7 @@ async function rDeleteAccount(c) {
   const user = await c.currentUser();
   const data = await c.readJson();
   // Counted per login session: whoever holds a stolen one can't use up the owner's tries. A right guess ends the account.
-  await c.rate('delete', user.token_hash, c.cfg.rateLogin);
+  await c.rate('delete', user.token_hash, [Math.min(10, c.cfg.rateLogin[0]), c.cfg.rateLogin[1]]);
   const pw = cut(pyStr(truthy(data.password) ? data.password : ''), MAX_PASSWORD);
   if (!(await verifyPassword(pw, user.password_hash))) throw new ApiError(403, 'Password is incorrect.', 'bad_credentials');
   // D1 enforces foreign keys, so the cascade would do this too. Spelled out to be safe.
