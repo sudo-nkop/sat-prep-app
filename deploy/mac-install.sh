@@ -323,6 +323,10 @@ ADMIN_TOKEN=$token
 ALLOWED_ORIGINS=$ORIGIN
 # Same database the daemon uses, so the CLI (reports, backup...) finds it.
 DB_PATH=$DATA_DIR/daybreak.sqlite3
+# Password-reset emails go out through Resend. They are off until RESEND_API_KEY has a value.
+RESEND_API_KEY=
+MAIL_FROM=Conti's Review <no-reply@mail.constantinodev.com>
+APP_URL=$ORIGIN
 $LOGIN_BACKUPS_NOTE
 LOGIN_BACKUPS=1
 EOT

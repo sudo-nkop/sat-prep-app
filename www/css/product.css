@@ -100,6 +100,15 @@
 .db-offline-card { box-shadow: none; border: 1.5px dashed var(--border-strong); background: transparent; }
 .db-offline-card p { line-height: 1.5; }
 
+/* a full-width field holding two controls */
+.db-birth { border: 0; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+.db-birth legend { font-size: 14px; font-weight: 600; color: var(--text-strong); margin-bottom: 8px; padding: 0; }
+.db-birth > span { grid-column: 1 / -1; margin: 0; font-size: 13px; font-weight: 400; }
+.db-birth > span.muted { color: var(--muted); }
+.db-legal-links { margin-top: 24px; }
+.db-legal-links a { display: inline-block; padding: 12px 12px 12px 0; color: inherit; }
+.db-fineprint a { color: inherit; }
+
 /* ── report sheet ───────────────────────────────────────── */
 #report-overlay {
   position: fixed; inset: 0;
@@ -308,6 +317,12 @@ body.db-sheet-open { overflow: hidden; }
 .lp-footer .lp-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .lp-footer p { margin: 0; max-width: 70ch; }
 .lp-footer a { padding: 12px 0; display: inline-block; }
+
+/* privacy.html, terms.html, refunds.html */
+.lp-legal { max-width: 720px; padding-top: 32px; font-size: 16px; line-height: 1.6; }
+.lp-legal h1 { font: 600 clamp(30px, 6vw, 42px)/1.1 var(--serif); color: var(--text-strong); margin: 0 0 8px; }
+.lp-legal h2 { font-size: 22px; margin: 36px 0 8px; }
+.lp-legal li { margin-bottom: 8px; }
 
 @media (hover: hover) and (pointer: fine) {
   .db-tab:hover { border-color: var(--accent); color: var(--accent); }

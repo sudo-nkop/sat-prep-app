@@ -21,6 +21,9 @@ const DEFAULT_MAX_PROGRESS = 1_900_000;
 const REPORT_REASONS = ['wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug'];
 const EXCLUDED_SYNC_KEYS = ['sat-app:report-queue', 'sat-app:auth'];
 const EXCLUDED_SYNC_PREFIX = 'sat-app:sync-';
+const MIN_AGE = 13;
+const RESET_TTL = 3600; // seconds a password-reset link works
+const MAIL_API_URL = 'https://api.resend.com/emails';
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,63}$/;
 // Entitlements: the same shape as server/app.py (server/API.md, "Entitlements").
 //   plan 'free' | 'pass'; earlyAccess bool (no pass reminders); pass null | {until: 'YYYY-MM-DD', kind: 'test-date', orderId}
@@ -111,6 +114,12 @@ export function loadConfig(env) {
     rateLogin: parseRate(env.RATE_LIMIT_LOGIN, [10, 300]),
     rateSignup: parseRate(env.RATE_LIMIT_SIGNUP, [5, 3600]),
     rateReport: parseRate(env.RATE_LIMIT_REPORT, [20, 3600]),
+    rateForgot: parseRate(env.RATE_LIMIT_FORGOT, [5, 3600]),
+    // Password-reset emails, sent with Resend. Off until all three are set.
+    mailKey: env.RESEND_API_KEY || '',
+    mailFrom: env.MAIL_FROM || '',
+    appUrl: String(env.APP_URL || '').replace(/\/+$/, ''), // never taken from the request
+    mailApiUrl: env.MAIL_API_URL || MAIL_API_URL, // tests use a fake one
     // New hashes use this count; a login with a hash at any other count is re-hashed to it.
     // 100,000 is the Web Crypto maximum and what server/app.py uses. Lower it only if
     // signups/logins hit the free plan's CPU limit (see README).
@@ -183,6 +192,20 @@ function cleanPassword(data) {
   }
   if (chars(pw).length > MAX_PASSWORD) throw new ApiError(400, 'That password is too long.', 'bad_password');
   return pw;
+}
+
+/** `birth` is 'YYYY-MM'. It is checked and never stored. The birthday month itself still counts as
+ *  under age, because the day isn't asked. */
+function checkAge(data) {
+  const m = /^([0-9]{4})-(0[1-9]|1[0-2])$/.exec(typeof data.birth === 'string' ? data.birth : '');
+  const now = new Date();
+  const months = m ? (now.getUTCFullYear() - m[1]) * 12 + now.getUTCMonth() + 1 - m[2] : -1;
+  if (months < 0 || months > 120 * 12) {
+    throw new ApiError(400, "Enter your birth month and year. If you don't see those fields, reload the app.", 'bad_birth');
+  }
+  if (months <= MIN_AGE * 12) {
+    throw new ApiError(403, "We can't create an account for you. You can keep practicing without one.", 'too_young');
+  }
 }
 
 let dummyHash = null;
@@ -351,6 +374,7 @@ async function rHealth() {
 async function rSignup(c) {
   await c.rate('signup', rateKey(c.clientIp()), c.cfg.rateSignup);
   const data = await c.readJson();
+  checkAge(data);
   const email = cleanEmail(data);
   const pw = cleanPassword(data);
   const pwHash = await hashPassword(pw, c.cfg.iterations);
@@ -387,6 +411,75 @@ async function rLogout(c) {
   const token = c.bearer();
   if (token) await c.db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await tokenDigest(token)).run();
   return [200, { ok: true }];
+}
+
+/** The same words as reset_email() in server/app.py. */
+function resetEmail(link) {
+  const intro = `Someone asked to reset the password of your ${APP_NAME} account. To choose a new one, open this link:`;
+  const outro = "The link works once, for one hour. If you didn't ask for this, ignore this email: your password stays the same.";
+  return {
+    subject: `Reset your ${APP_NAME} password`,
+    text: `${intro}\n\n${link}\n\n${outro}\n`,
+    html: `<p>${intro}</p><p><a href="${link}">Choose a new password</a></p><p>${outro}</p>`,
+  };
+}
+
+/** Runs after the answer is sent, so neither the answer nor its timing says whether an account exists. */
+async function sendReset(c, email) {
+  try {
+    const token = newToken();
+    const t = nowS();
+    const [, added] = await c.db.batch([
+      c.db.prepare('DELETE FROM password_resets WHERE expires_at <= ?').bind(t),
+      c.db.prepare('INSERT INTO password_resets (token_hash, user_id, expires_at) SELECT ?, id, ? FROM users WHERE email = ?')
+        .bind(await tokenDigest(token), t + RESET_TTL, email),
+    ]);
+    if (!added.meta.changes) return;
+    // After the #, so the token never reaches a server log or a Referer header.
+    const mail = resetEmail(`${c.cfg.appUrl}/index.html#reset=${token}`);
+    const res = await fetch(c.cfg.mailApiUrl, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${c.cfg.mailKey}`, 'Content-Type': 'application/json', 'User-Agent': `${APP_NAME}/${VERSION}` },
+      body: JSON.stringify({ from: c.cfg.mailFrom, to: [email], ...mail }),
+    });
+    if (!res.ok) console.error(`Password reset email failed: HTTP ${res.status}`);
+  } catch (e) {
+    console.error('Password reset email failed:', e && e.name); // no address and no token in the log
+  }
+}
+
+async function rForgot(c) {
+  await c.rate('forgot-ip', rateKey(c.clientIp()), c.cfg.rateForgot);
+  if (!(c.cfg.mailKey && c.cfg.mailFrom && c.cfg.appUrl)) {
+    throw new ApiError(503, "Password reset by email isn't available right now.", 'mail_off');
+  }
+  const email = cleanEmail(await c.readJson());
+  // Counted whether or not there is an account, so a 429 says nothing about that either.
+  await c.rate('forgot-email', await sha256hex(email), c.cfg.rateForgot);
+  c.exec.waitUntil(sendReset(c, email));
+  return [200, { ok: true }];
+}
+
+async function rReset(c) {
+  await c.rate('reset', rateKey(c.clientIp()), c.cfg.rateLogin);
+  const data = await c.readJson();
+  const digest = await tokenDigest(pyStr(truthy(data.token) ? data.token : ''));
+  const bad = () => new ApiError(400, 'This link has expired or was already used. Ask for a new one.', 'bad_token');
+  const user = await c.db.prepare(
+    'SELECT u.email FROM password_resets p JOIN users u ON u.id = p.user_id WHERE p.token_hash = ? AND p.expires_at > ?',
+  ).bind(digest, nowS()).first();
+  if (!user) throw bad();
+  const pwHash = await hashPassword(cleanPassword(data), c.cfg.iterations);
+  // One transaction, and each statement looks the link up again: of two requests with it, one wins.
+  const owner = '(SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at > ?)';
+  const t = nowS();
+  const [changed] = await c.db.batch([
+    c.db.prepare(`UPDATE users SET password_hash = ? WHERE id = ${owner}`).bind(pwHash, digest, t),
+    c.db.prepare(`DELETE FROM sessions WHERE user_id = ${owner}`).bind(digest, t),
+    c.db.prepare(`DELETE FROM password_resets WHERE user_id = ${owner}`).bind(digest, t),
+  ]);
+  if (!changed.meta.changes) throw bad();
+  return [200, { ok: true, email: user.email }];
 }
 
 async function rAccount(c) {
@@ -526,6 +619,8 @@ const ROUTES = {
   'POST /api/signup': rSignup,
   'POST /api/login': rLogin,
   'POST /api/logout': rLogout,
+  'POST /api/password/forgot': rForgot,
+  'POST /api/password/reset': rReset,
   'GET /api/account': rAccount,
   'DELETE /api/account': rDeleteAccount,
   'GET /api/progress': rGetProgress,

@@ -21,7 +21,7 @@ The paywall is built and switched off. `APP_CONFIG.paywall` in `www/config.js` i
 - [x] Pass status on Home and Account: "Test-Date Pass · active until <date> · N days left", what happens after the test day, and a gentle line when a pass has ended.
 - [x] "What you get" and `www/landing.html` reworked around the real offer and price; the early-access wording stays until `paywall` is true.
 - [x] Restore: logging in on a new device brings the pass back; the app also refreshes entitlements on open and on the Account page, without a reload.
-- [ ] Receipt and refund pages (the payment provider's receipt may be enough; link the refund policy).
+- [ ] Receipt page (the payment provider's receipt may be enough). The refund policy is `www/refunds.html`; link it from the checkout.
 
 **Build**
 - [x] One check used by every limit: `Paywall.hasPass()` / `Paywall.check()` in `www/js/paywall.js`; the pass ends after the test day (local date).
@@ -44,9 +44,12 @@ Checked in Cloudflare on 23 Dec 2026: the route `sat-api.constantinodev.com/api/
 - [ ] With the switch: turn on the backups (local, and off-Mac to R2), and check that the Mac stays up (sleep settings, restart on boot).
 
 ## 3. Accounts and trust
-- [ ] Password reset by email (today the app tells users to send a report).
-- [ ] 13+ check at sign-up.
-- [ ] Privacy policy, terms and refund policy pages, linked from the app and landing page.
+- [x] Password reset by email, on both backends. It stays off, and the app tells students to send a report, until:
+- [ ] Turn the emails on: create the D1 table, verify a domain in Resend, add the key (`workers/README.md`, "Password-reset emails").
+- [x] 13+ check at sign-up: birth month and year, checked in the app and on the server, never stored.
+- [x] Privacy policy, terms and refund policy pages, linked from the app and landing page.
+- [ ] Set `operator`, `operatorCountry` and `supportEmail` in `www/config.js`. Until then the legal pages say "an independent developer" and send people to the in-app report form.
+- [ ] Have a lawyer look at the three pages before charging. They were written from what the code does, not by a lawyer.
 - [ ] Simple, consent-based analytics on your own server (activation, day-7 return, free to paid, refunds); no third-party trackers.
 
 ## 4. Smaller fixes from QA (`docs/QA_REPORT.md`)

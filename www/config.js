@@ -33,5 +33,9 @@ window.APP_CONFIG = {
   // Grace period: until this many minutes of practice, the paywall also offers "Pay later".
   trial: { minutes: 120 },
 
-  supportEmail: '',               // optional, shown in the FAQ if set
+  supportEmail: '',               // optional, shown in the FAQ and the legal pages if set
+  // Who runs the app, shown on privacy.html, terms.html and refunds.html. Fill in before charging:
+  // a name (person or company) and the country it's registered in. null = "an independent developer".
+  operator: null,
+  operatorCountry: null,
 };

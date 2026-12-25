@@ -27,7 +27,7 @@ workers/
   src/index.js        Worker entry point (only the default export: workerd requires that)
   src/api.js          all the API logic, a port of server/app.py
   src/crypto.js       PBKDF2 hashes in app.py's format, tokens
-  schema.sql          D1 tables: the same four as app.py, plus rate_limits
+  schema.sql          D1 tables: the same five as app.py, plus rate_limits
   scripts/            prepare-assets, import-from-mac, export-to-mac, reset-password
   test/               vitest suite (runs in workerd) and e2e.mjs (Worker vs app.py)
 ```
@@ -75,7 +75,7 @@ and vitest) does not enforce the CPU limit. So, right after the first deploy:
 
 ```bash
 curl -s https://sat-api.constantinodev.com/api/signup -H 'Content-Type: application/json' \
-  -d '{"email":"cpu-test@example.com","password":"long test password"}'
+  -d '{"email":"cpu-test@example.com","password":"long test password","birth":"2000-01"}'
 curl -s https://sat-api.constantinodev.com/api/login -H 'Content-Type: application/json' \
   -d '{"email":"cpu-test@example.com","password":"long test password"}'
 ```
@@ -100,6 +100,21 @@ Set up once (Node 22.19 or later, in `workers/`, after `npm ci` and `npx wrangle
 4. Connect the repository in Workers Builds with the settings above, then add the route.
 5. Check `curl https://sat-api.constantinodev.com/api/health` → `{"ok":true,...,"backend":"workers"}`,
    and do the CPU check above.
+
+## Password-reset emails
+
+They go out through [Resend](https://resend.com) (free: 3,000 a month, 100 a day). Until this is done the
+app tells students to send a report instead, and nothing else changes.
+
+1. Create the `password_resets` table in the live database: `npm run db:init:remote` (every statement is
+   `IF NOT EXISTS`, so it leaves the rest alone).
+2. In Resend, add the domain `mail.constantinodev.com` and put the DNS records it shows in Cloudflare.
+   Leave open and click tracking off: the privacy policy says there are no trackers.
+3. Make an API key that can only send from that domain, and store it:
+   `npx wrangler secret put RESEND_API_KEY -c wrangler.api.toml`.
+4. Ask for a reset in the app with your own account.
+
+`MAIL_FROM` and `APP_URL` are in `wrangler.api.toml`. Failed emails show in `npx wrangler tail -c wrangler.api.toml`.
 
 ## Error reports
 
@@ -179,13 +194,15 @@ npx wrangler d1 time-travel restore daybreak -c wrangler.api.toml --timestamp 20
 | `TOKEN_TTL_DAYS` | 90 | yes |
 | `MAX_PROGRESS_BYTES` | 1,900,000 (max 2,000,000) | same default as app.py; D1 can't store more than 2 MB in one value |
 | `RATE_LIMIT_LOGIN` / `_SIGNUP` / `_REPORT` | `10/300`, `5/3600`, `20/3600` | yes |
+| `RATE_LIMIT_FORGOT` | `5/3600` | yes |
+| `RESEND_API_KEY` (secret), `MAIL_FROM`, `APP_URL` | no key → no reset emails | yes |
 | `PBKDF2_ITERATIONS` | 100000 (10,000–100,000) | app.py is fixed at 100,000 |
 
 Client IPs come from `CF-Connecting-IP`, which Cloudflare sets on every request (app.py's `TRUST_PROXY`).
 
 ## Differences from `server/app.py`
 
-Checked by `npm run test:e2e`, which runs one scripted conversation (46 steps) against both and
+Checked by `npm run test:e2e`, which runs one scripted conversation (50 steps) against both and
 compares every status, error code, JSON key set and CORS/security header. Known differences:
 
 * **Progress size:** none any more. Both default to a 1.9 MB cap (D1 value limit), and the client
@@ -206,7 +223,7 @@ compares every status, error code, JSON key set and CORS/security header. Known 
 ## Tests
 
 ```bash
-npm test             # 49 vitest tests inside workerd + a hash cross-check against Python's hashlib
+npm test             # 61 vitest tests inside workerd + a hash cross-check against Python's hashlib
 npm run test:e2e     # Worker (wrangler dev --local) vs server/app.py, plus both migration directions
 ```
 

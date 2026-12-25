@@ -26,6 +26,8 @@ lines first; variables already set in the environment are kept.
 | `MAX_PROGRESS_BYTES` | | `1900000` | Largest accepted progress upload, the same as the Workers backend (D1 stores at most 2 MB per value). Other bodies are capped at 16 KB. |
 | `RATE_LIMIT_LOGIN` | | `10/300` | Login attempts per IP per window (seconds); twice that per email. |
 | `RATE_LIMIT_SIGNUP` | | `5/3600` | Signups per IP. |
+| `RATE_LIMIT_FORGOT` | | `5/3600` | Password-reset emails asked for, per IP and per email. |
+| `RESEND_API_KEY`, `MAIL_FROM`, `APP_URL` | | empty | Password-reset emails, sent with [Resend](https://resend.com). `MAIL_FROM` is like `Conti's Review <no-reply@mail.example.com>` on a domain verified there; `APP_URL` is where the app is, for the link. Off until all three are set. |
 | `RATE_LIMIT_REPORT` | | `20/3600` | Error reports per IP. |
 | `LOG_FILE` | | empty | The file that standard error already goes to (launchd's `StandardErrorPath`). At 5 MB it becomes `<name>.1`, replacing the previous one, and a new file starts. Empty: no limit. |
 | `LOGIN_BACKUPS` | | `0` | `1` backs up the database to `backups/` next to it after a login, signup or logout, at most every 5 minutes, and keeps the newest 20. The Mac installer turns it on. |
@@ -37,9 +39,11 @@ All bodies are JSON. Authenticated calls send `Authorization: Bearer <token>`.
 | Method and path | Body | Returns |
 |---|---|---|
 | `GET /api/health` | | `{ok, name, version, time}` |
-| `POST /api/signup` | `{email, password}` (8+ chars) | `201 {token, user}`; `409` if the email exists |
+| `POST /api/signup` | `{email, password, birth}` (8+ chars; `birth` is `YYYY-MM`, 13 or older, not stored) | `201 {token, user}`; `409` if the email exists |
 | `POST /api/login` | `{email, password}` | `{token, user}`; `401` on a bad match |
 | `POST /api/logout` | | revokes the token |
+| `POST /api/password/forgot` | `{email}` | `{ok}` whether or not there is an account; `503 mail_off` if email isn't set up |
+| `POST /api/password/reset` | `{token, password}` | `{ok, email}`; ends every login and reset link |
 | `GET /api/account` | | `{user: {email, createdAt, entitlements, progress}}` |
 | `DELETE /api/account` | `{password}` | deletes the user, tokens, progress and their error reports (also logged-out ones with the same email) |
 | `GET /api/progress` | | `{data, updatedAt}` (`data` is `null` before the first upload) |

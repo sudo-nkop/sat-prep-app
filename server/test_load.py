@@ -196,7 +196,7 @@ class TestAnswersBeforeTheBody(LoadCase):
 
     def test_logout_works_whatever_the_body(self):
         for body, length in ((b'nonsense', 8), (b'', 0), (b'', 50_000)):
-            token = self.request('POST', '/api/signup', {'email': 'a%d@example.com' % length, 'password': 'correct horse'})[1]['token']
+            token = self.request('POST', '/api/signup', {'birth': '2008-05', 'email': 'a%d@example.com' % length, 'password': 'correct horse'})[1]['token']
             self.assertEqual(answer(self.open(head('/api/logout', length, '203.0.113.1', token=token) + body))[0], 200)
             self.assertEqual(self.request('GET', '/api/account', token=token)[0], 401)
 

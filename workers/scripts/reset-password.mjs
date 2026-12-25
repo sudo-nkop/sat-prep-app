@@ -24,5 +24,5 @@ const hash = await hashPassword(pw, iterations);
 const found = d1(db, where, `SELECT id FROM users WHERE email = ${sqlString(email)}`);
 if (!found.length) { console.error(`No account for ${email}.`); process.exit(1); }
 d1(db, where, `UPDATE users SET password_hash = ${sqlString(hash)} WHERE id = ${found[0].id}; ` +
-  `DELETE FROM sessions WHERE user_id = ${found[0].id}`);
+  `DELETE FROM sessions WHERE user_id = ${found[0].id}; DELETE FROM password_resets WHERE user_id = ${found[0].id}`);
 console.error(`Password for ${email} changed; all their devices are logged out.`);

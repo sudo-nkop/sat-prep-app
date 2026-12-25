@@ -67,6 +67,7 @@ const sync = page => page.evaluate(async () => { await Daybreak.syncNow('manual'
 async function submitAuth(page, mode, email, pick) {
   await page.evaluate(() => go('screen-account'));
   await page.click(`[data-acct="mode-${mode}"]`);
+  if (mode === 'signup') await L.fillBirth(page);
   await page.fill('.db-auth-form input[name=email]', email);
   await page.fill('.db-auth-form input[name=password]', PW);
   await page.click('.db-auth-form button[type=submit]');
@@ -422,6 +423,7 @@ async function ownership(browser) {
     await quickSession(pa, 6, 4);   // progress made before signing up
     await pa.click('#account-btn');
     await pa.waitForSelector('.db-auth-form');
+    await L.fillBirth(pa);
     await pa.fill('input[name=email]', 'not-an-email');
     await pa.fill('input[name=password]', 'short');
     await pa.click('.db-auth-form button[type=submit]');
@@ -444,6 +446,7 @@ async function ownership(browser) {
     await pb.click('#ob-login');
     await pb.waitForSelector('.db-auth-form');
     // sign-up with the same email -> told to log in
+    await L.fillBirth(pb);
     await pb.fill('input[name=email]', email.toUpperCase());
     await pb.fill('input[name=password]', 'whatever123');
     await pb.click('.db-auth-form button[type=submit]');

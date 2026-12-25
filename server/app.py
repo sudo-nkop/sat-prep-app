@@ -17,8 +17,8 @@ Configuration comes from flags or environment variables (flags win):
 
     HOST, PORT, DB_PATH, STATIC_DIR, ALLOWED_ORIGINS, ADMIN_TOKEN,
     TRUST_PROXY, TOKEN_TTL_DAYS, MAX_PROGRESS_BYTES,
-    RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, LOGIN_BACKUPS,
-    LOG_FILE, DAYBREAK_ENV_FILE
+    RATE_LIMIT_LOGIN, RATE_LIMIT_SIGNUP, RATE_LIMIT_REPORT, RATE_LIMIT_FORGOT,
+    RESEND_API_KEY, MAIL_FROM, APP_URL, LOGIN_BACKUPS, LOG_FILE, DAYBREAK_ENV_FILE
 
 See server/README.md for what each one does.
 """
@@ -37,6 +37,7 @@ import ipaddress
 import json
 import mimetypes
 import os
+import queue
 import re
 import secrets
 import shutil
@@ -46,7 +47,9 @@ import sqlite3
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 from collections import Counter, OrderedDict, defaultdict
 
 import offsite
@@ -73,6 +76,10 @@ LOG_MAX_BYTES = 5 * 1024 * 1024      # then LOG_FILE becomes LOG_FILE.1, replaci
 REPORT_REASONS = ('wrong-answer', 'typo', 'unclear', 'explanation', 'other', 'app-bug')
 EXCLUDED_SYNC_KEYS = ('sat-app:report-queue', 'sat-app:auth')
 EXCLUDED_SYNC_PREFIX = 'sat-app:sync-'      # client-side sync bookkeeping
+MIN_AGE = 13
+RESET_TTL = 3600                     # seconds a password-reset link works
+MAIL_API_URL = 'https://api.resend.com/emails'
+MAIL_JOBS = 100                      # reset requests waiting at once; more are dropped
 EMAIL_RE = re.compile(r'^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,63}$')
 
 EXTRA_TYPES = {
@@ -182,6 +189,14 @@ class Config:
         self.rate_login = parse_rate(kw.get('rate_login') or env('RATE_LIMIT_LOGIN', ''), (10, 300))
         self.rate_signup = parse_rate(kw.get('rate_signup') or env('RATE_LIMIT_SIGNUP', ''), (5, 3600))
         self.rate_report = parse_rate(kw.get('rate_report') or env('RATE_LIMIT_REPORT', ''), (20, 3600))
+        self.rate_forgot = parse_rate(kw.get('rate_forgot') or env('RATE_LIMIT_FORGOT', ''), (5, 3600))
+        # Password-reset emails, sent with Resend. Off until all three are set.
+        self.mail_key = kw.get('mail_key', env('RESEND_API_KEY', '')) or ''
+        self.mail_from = kw.get('mail_from', env('MAIL_FROM', '')) or ''
+        # Never taken from the request: a forged Host header would put someone else's site in the email.
+        self.app_url = (kw.get('app_url', env('APP_URL', '')) or '').rstrip('/')
+        self.mail_api_url = kw.get('mail_api_url') or env('MAIL_API_URL', '') or MAIL_API_URL    # tests use a fake one
+        self.mail_on = bool(self.mail_key and self.mail_from and self.app_url)
         lb = kw.get('login_backups')
         self.login_backups = (env('LOGIN_BACKUPS', '').lower() in ('1', 'true', 'yes')) if lb is None else bool(lb)
         self.log_file = env('LOG_FILE', '')
@@ -212,6 +227,12 @@ CREATE TABLE IF NOT EXISTS sessions (
   last_used_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,             -- sha256 of the token in the emailed link
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS password_resets_user ON password_resets(user_id);
 CREATE TABLE IF NOT EXISTS progress (
   user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   data       TEXT NOT NULL,
@@ -367,6 +388,10 @@ def dummy_hash(iterations):
     if _DUMMY_HASH is None:
         _DUMMY_HASH = hash_password(secrets.token_hex(16), iterations)
     return _DUMMY_HASH
+
+
+def new_token():
+    return base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip('=')
 
 
 def token_digest(token):
@@ -556,6 +581,63 @@ class LoginBackups:
                     if not self.wanted.is_set():
                         os.remove(self.due)
             self.stopping.wait(LOGIN_BACKUP_PAUSE)
+
+
+# ---------------------------------------------------------------- password-reset emails
+
+def reset_email(link):
+    """(subject, text, html). workers/src/api.js sends the same words."""
+    intro = 'Someone asked to reset the password of your %s account. To choose a new one, open this link:' % APP_NAME
+    outro = 'The link works once, for one hour. If you didn\'t ask for this, ignore this email: your password stays the same.'
+    return ('Reset your %s password' % APP_NAME, '%s\n\n%s\n\n%s\n' % (intro, link, outro),
+            '<p>%s</p><p><a href="%s">Choose a new password</a></p><p>%s</p>' % (intro, link, outro))
+
+
+def send_email(cfg, to, subject, text, html):
+    body = json.dumps({'from': cfg.mail_from, 'to': [to], 'subject': subject, 'text': text, 'html': html}).encode('utf-8')
+    req = urllib.request.Request(cfg.mail_api_url, data=body, method='POST', headers={
+        'Authorization': 'Bearer ' + cfg.mail_key, 'Content-Type': 'application/json',
+        'User-Agent': '%s/%s' % (APP_NAME, VERSION)})       # Resend refuses requests without one
+    with urllib.request.urlopen(req, timeout=20) as res:
+        res.read()
+
+
+class ResetMailer:
+    """One background thread that looks up the address, stores the token and sends the email. The request is
+    answered before any of that, so neither the answer nor its timing says whether an account exists."""
+    def __init__(self, cfg, store):
+        self.cfg = cfg
+        self.store = store
+        self.jobs = queue.Queue(MAIL_JOBS)
+        threading.Thread(target=self._run, name='reset-mailer', daemon=True).start()
+
+    def request(self, email):
+        try:
+            self.jobs.put_nowait(email)
+        except queue.Full:
+            log('Password reset dropped: too many are waiting')
+
+    def _run(self):
+        while True:
+            email = self.jobs.get()
+            try:
+                self._send(email)
+            except Exception as e:      # the log gets no address and no token
+                log('Password reset email failed: %s' % (
+                    'HTTP %d' % e.code if isinstance(e, urllib.error.HTTPError) else type(e).__name__))
+            finally:
+                self.jobs.task_done()
+
+    def _send(self, email):
+        token = new_token()
+        t = int(time.time())
+        with self.store.connect() as db:
+            db.execute('DELETE FROM password_resets WHERE expires_at <= ?', (t,))
+            added = db.execute('INSERT INTO password_resets (token_hash, user_id, expires_at) '
+                               'SELECT ?, id, ? FROM users WHERE email = ?', (token_digest(token), t + RESET_TTL, email)).rowcount
+        if added:
+            # After the #, so the token never reaches a server log or a Referer header.
+            send_email(self.cfg, email, *reset_email('%s/index.html#reset=%s' % (self.cfg.app_url, token)))
 
 
 # ---------------------------------------------------------------- rate limit
@@ -952,7 +1034,7 @@ def user_json(row):
 
 
 def issue_token(h, db, user_id):
-    token = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip('=')
+    token = new_token()
     t = int(time.time())
     db.execute('INSERT INTO sessions (token_hash, user_id, created_at, expires_at, last_used_at) VALUES (?,?,?,?,?)',
                (token_digest(token), user_id, t, t + h.cfg.token_ttl, t))
@@ -976,12 +1058,25 @@ def clean_password(data):
     return pw
 
 
+def check_age(data):
+    """`birth` is 'YYYY-MM'. It is checked and never stored. The birthday month itself still counts as under
+    age, because the day isn't asked."""
+    m = re.fullmatch(r'([0-9]{4})-(0[1-9]|1[0-2])', str(data.get('birth') or ''))
+    now = datetime.datetime.now(datetime.timezone.utc)
+    months = (now.year - int(m[1])) * 12 + now.month - int(m[2]) if m else -1
+    if not 0 <= months <= 120 * 12:
+        raise ApiError(400, 'Enter your birth month and year. If you don\'t see those fields, reload the app.', code='bad_birth')
+    if months <= MIN_AGE * 12:
+        raise ApiError(403, 'We can\'t create an account for you. You can keep practicing without one.', code='too_young')
+
+
 def r_health(h, db):
     return 200, {'ok': True, 'name': APP_NAME, 'version': VERSION, 'time': now_ms()}
 
 
 def r_signup(h, db):
     data = h.read_json()
+    check_age(data)
     email, pw = clean_email(data), clean_password(data)
     pw_hash = hash_password(pw, h.cfg.iterations)
     try:
@@ -1020,6 +1115,46 @@ def r_logout(h, db):
         if cur.rowcount:
             h.server.request_backup()
     return 200, {'ok': True}
+
+
+def r_forgot(h, db):
+    if not h.cfg.mail_on:
+        raise ApiError(503, 'Password reset by email isn\'t available right now.', code='mail_off')
+    email = clean_email(h.read_json())
+    # Counted whether or not there is an account, so a 429 says nothing about that either.
+    h.rate('forgot-email', hashlib.sha256(email.encode('utf-8', 'surrogatepass')).hexdigest(), h.cfg.rate_forgot)
+    h.server.mailer.request(email)
+    return 200, {'ok': True}
+
+
+def r_reset(h, db):
+    data = h.read_json()
+    digest = token_digest(str(data.get('token') or ''))
+    bad = ApiError(400, 'This link has expired or was already used. Ask for a new one.', code='bad_token')
+    find = ('SELECT u.id, u.email FROM password_resets p JOIN users u ON u.id = p.user_id '
+            'WHERE p.token_hash = ? AND p.expires_at > ?')
+    if not db.execute(find, (digest, int(time.time()))).fetchone():
+        raise bad
+    pw_hash = hash_password(clean_password(data), h.cfg.iterations)
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        user = db.execute(find, (digest, int(time.time()))).fetchone()      # again: another request may have used it
+        if not user:
+            raise bad
+        set_password(db, user['id'], pw_hash)
+        db.execute('COMMIT')
+    except BaseException:
+        db.execute('ROLLBACK')
+        raise
+    h.server.request_backup()
+    return 200, {'ok': True, 'email': user['email']}
+
+
+def set_password(db, user_id, pw_hash):
+    """Also logs out every device and cancels every reset link. Call it inside a transaction."""
+    db.execute('UPDATE users SET password_hash = ? WHERE id = ?', (pw_hash, user_id))
+    db.execute('DELETE FROM sessions WHERE user_id = ?', (user_id,))
+    db.execute('DELETE FROM password_resets WHERE user_id = ?', (user_id,))
 
 
 def r_account(h, db):
@@ -1161,6 +1296,8 @@ ROUTES = {
     ('POST', '/api/signup'): r_signup,
     ('POST', '/api/login'): r_login,
     ('POST', '/api/logout'): r_logout,
+    ('POST', '/api/password/forgot'): r_forgot,
+    ('POST', '/api/password/reset'): r_reset,
     ('GET', '/api/account'): r_account,
     ('DELETE', '/api/account'): r_delete_account,
     ('GET', '/api/progress'): r_get_progress,
@@ -1173,6 +1310,8 @@ BODY_ROUTES = {
     r_signup: ('signup', 'rate_signup'),
     r_login: ('login-ip', 'rate_login'),
     r_report: ('report', 'rate_report'),
+    r_forgot: ('forgot-ip', 'rate_forgot'),
+    r_reset: ('reset', 'rate_login'),
     r_logout: None,
     r_delete_account: None,
     r_put_progress: None,
@@ -1199,6 +1338,7 @@ class Server(http.server.ThreadingHTTPServer):
         self.cfg = cfg
         self.store = Store(cfg.db_path)
         self.limiter = RateLimiter()
+        self.mailer = None
         self.open = {}                  # socket -> Connection
         self.changed = threading.Condition()
         self.login_backups = None       # server_close() also runs when the port is taken
@@ -1209,6 +1349,8 @@ class Server(http.server.ThreadingHTTPServer):
                 http.server.SimpleHTTPRequestHandler.__init__(self, *a, directory=static_dir, **kw)
 
         super().__init__((cfg.host, cfg.port), BoundHandler)
+        if cfg.mail_on:
+            self.mailer = ResetMailer(cfg, self.store)
         if cfg.login_backups:
             self.login_backups = LoginBackups(cfg.db_path)
 
@@ -1286,6 +1428,7 @@ def cmd_serve(cfg):
     print('  database: %s' % cfg.db_path, flush=True)
     print('  allowed origins: %s' % (', '.join(sorted(cfg.allowed_origins)) or '(same origin only)'), flush=True)
     print('  login backups: %s' % ('on' if cfg.login_backups else 'off'), flush=True)
+    print('  password reset emails: %s' % ('on' if cfg.mail_on else 'off (set RESEND_API_KEY, MAIL_FROM and APP_URL)'), flush=True)
     print('  admin API: %s' % ('on' if cfg.admin_token else 'off (set ADMIN_TOKEN)'), flush=True)
     signal.signal(signal.SIGTERM, signal.default_int_handler)    # launchd's stop signal: same clean exit as Ctrl-C
     try:
@@ -1343,8 +1486,14 @@ def cmd_reset_password(cfg, args):
                 sys.exit('Passwords did not match.')
         if len(pw) < MIN_PASSWORD:
             sys.exit('Use at least %d characters.' % MIN_PASSWORD)
-        db.execute('UPDATE users SET password_hash = ? WHERE id = ?', (hash_password(pw, cfg.iterations), row['id']))
-        db.execute('DELETE FROM sessions WHERE user_id = ?', (row['id'],))
+        pw_hash = hash_password(pw, cfg.iterations)
+        db.execute('BEGIN IMMEDIATE')
+        try:
+            set_password(db, row['id'], pw_hash)
+            db.execute('COMMIT')
+        except BaseException:
+            db.execute('ROLLBACK')
+            raise
     print('Password for %s changed; all their devices are logged out.' % email)
 
 
@@ -1432,7 +1581,7 @@ def import_data(db, dump, replace=False):
     db.execute('BEGIN IMMEDIATE')
     try:
         if replace:
-            for t in ('sessions', 'progress', 'reports', 'users'):
+            for t in ('sessions', 'password_resets', 'progress', 'reports', 'users'):
                 db.execute('DELETE FROM ' + t)
         idmap = {}
         for u in dump.get('users', []):

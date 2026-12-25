@@ -75,6 +75,12 @@ async function fakeDate(page, iso) {
   }, iso);
 }
 
+// The birth date fields of the sign-up form.
+async function fillBirth(page, month = 5, year = 2008) {
+  await page.selectOption('.db-auth-form select[name=birthMonth]', String(month));
+  await page.fill('.db-auth-form input[name=birthYear]', String(year));
+}
+
 async function waitReady(page) {
   await page.waitForFunction(() => typeof allQuestions !== 'undefined' && allQuestions.length > 1000, null, { timeout: 60000 });
 }
@@ -108,5 +114,5 @@ async function answerCurrent(page, correct) {
 
 function filterErrors(errors) { return errors.filter(e => !IGNORE.some(r => r.test(e))); }
 
-module.exports = { BASE, ADMIN_TOKEN, check, section, done, launch, openApp, fakeDate, waitReady, SKIPPED_PLAN,
+module.exports = { BASE, ADMIN_TOKEN, check, section, done, launch, openApp, fakeDate, waitReady, fillBirth, SKIPPED_PLAN,
   visible, text, currentScreen, ls, answerCurrent, filterErrors, sameOriginApi };
