@@ -10,7 +10,7 @@
 import { WEBCRYPTO_MAX_ITERATIONS, hashPassword, newToken, parseHash, sha256hex, constantTimeEqual,
   tokenDigest, verifyPassword } from './crypto.js';
 
-const APP_NAME = 'SAT Prep';
+const APP_NAME = "Conti's Review";
 const VERSION = '2.0.0';
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 256;

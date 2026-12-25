@@ -1,4 +1,4 @@
-# SAT Prep pre-launch QA report
+# Conti's Review pre-launch QA report
 
 Branch `claude/vigilant-goodall-vlew9r`, tested December 2026 in headless Chromium (Playwright)
 against the real stdlib server (`server/app.py`) with the real 6,678-question bank. Every area

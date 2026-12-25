@@ -18,7 +18,7 @@ describe('accounts', () => {
     const r = await request('GET', '/api/health');
     expect(r.status).toBe(200);
     expect(r.body.ok).toBe(true);
-    expect(r.body.name).toBe('SAT Prep');
+    expect(r.body.name).toBe("Conti's Review");
     expect(r.headers.get('Cache-Control')).toBe('no-store');
   });
 

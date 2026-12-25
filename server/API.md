@@ -113,7 +113,7 @@ origins (`https://example.com,https://www.example.com`; trailing slashes strippe
 
 ### `GET /api/health`
 
-No auth. **200** `{"ok": true, "name": "SAT Prep", "version": "2.0.0", "time": 1797901509105}`.
+No auth. **200** `{"ok": true, "name": "Conti's Review", "version": "2.0.0", "time": 1797901509105}`.
 The front end treats the API as reachable only if this returns JSON with `ok: true`.
 
 ### `POST /api/signup`

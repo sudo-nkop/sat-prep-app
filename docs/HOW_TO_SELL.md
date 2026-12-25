@@ -1,4 +1,4 @@
-# How to sell SAT Prep
+# How to sell Conti's Review
 
 A go-to-market plan for a solo builder with a small budget. Written 22 December 2026. Today the app is free during early access and has no payment system. This guide covers what to charge, what to build before charging, how to get the first users before the 6 March 2027 SAT, and what to say.
 
@@ -10,7 +10,7 @@ Numbers come from the sources listed at the end. Competitor prices were seen in 
 
 ### The one paragraph
 
-SAT Prep is Digital SAT practice for the weeks before a test date. A student enters their test date and gets a daily set of questions sized to the time left. When they miss a question, they see why their choice was wrong, not just which answer was right. It runs in a phone browser, works offline, and costs one payment that lasts until test day, with no subscription. It does not replace the free official practice tests from College Board. It is what you do on the days in between.
+Conti's Review is Digital SAT practice for the weeks before a test date. A student enters their test date and gets a daily set of questions sized to the time left. When they miss a question, they see why their choice was wrong, not just which answer was right. It runs in a phone browser, works offline, and costs one payment that lasts until test day, with no subscription. It does not replace the free official practice tests from College Board. It is what you do on the days in between.
 
 ### Who buys
 
@@ -20,7 +20,7 @@ SAT Prep is Digital SAT practice for the weeks before a test date. A student ent
 | The parent | Pays | "Is it a scam, a subscription trap, or a waste? Is it cheaper than a tutor?" |
 | Tutors and school counselors | Recommend it | "Is the content correct? Is it free or cheap enough to recommend to everyone?" |
 
-Plan for a student-finds, parent-pays funnel. Prepmedians, an SAT/ACT course that grew on TikTok, describes exactly this: teens find the videos, try a free module, and then ask a parent to buy [25]. SAT Prep doesn't build a special parent-payment flow: the student buys the pass from their own account, and the landing page and receipt make clear to whoever pays that it is one payment with no renewal.
+Plan for a student-finds, parent-pays funnel. Prepmedians, an SAT/ACT course that grew on TikTok, describes exactly this: teens find the videos, try a free module, and then ask a parent to buy [25]. Conti's Review doesn't build a special parent-payment flow: the student buys the pass from their own account, and the landing page and receipt make clear to whoever pays that it is one payment with no renewal.
 
 ### The core promise
 
@@ -36,15 +36,15 @@ Be honest about this in your own head and in public. Students will compare you t
 - **Khan Academy.** Free Digital SAT Math and Reading and Writing courses at three levels, made in partnership with College Board. Khan no longer runs full-length tests itself and sends students to Bluebook [10][11].
 - **SAT Suite Question Bank.** More than 3,500 official questions with answer explanations, free and filterable by skill [9].
 
-**Where free is better than SAT Prep**
+**Where free is better than Conti's Review**
 
-- Official tests use real SAT questions and College Board's own scoring. SAT Prep's score range is an estimate from original questions. Tell students to take Bluebook tests for score checks.
-- Khan has video lessons. SAT Prep teaches through explanations only. There are no lessons or videos.
+- Official tests use real SAT questions and College Board's own scoring. The app's score range is an estimate from original questions. Tell students to take Bluebook tests for score checks.
+- Khan has video lessons. Conti's Review teaches through explanations only. There are no lessons or videos.
 - Free is free. A student with discipline and a laptop can do well with Bluebook, Khan and the Question Bank alone.
 
-**Where SAT Prep is better**
+**Where Conti's Review is better**
 
-| SAT Prep today | Why it matters |
+| Conti's Review today | Why it matters |
 |---|---|
 | 6,678 original questions across all 33 skills, about 31% hard (501 hand-curated "core") | More volume than the official bank's 3,500+ for students who run out of fresh questions, and enough hard questions for high scorers |
 | An explanation for each wrong choice, not just the right answer | The student learns which mistake they made, which is the point of practice |
@@ -109,9 +109,9 @@ The paywall's words change with the number of times Pay later was used. All of i
 
 | Showing | Says |
 |---|---|
-| 1st | "SAT Prep is free to try, and you can pay later." |
+| 1st | "Conti's Review is free to try, and you can pay later." |
 | 2nd | "Back again. That's a good sign. A Test-Date Pass is $2 and covers everything until your test day." |
-| 3rd and later | "You've used Pay later N times. SAT Prep is built by one person. If it's helping, the pass keeps it going." |
+| 3rd and later | "You've used Pay later N times. Conti's Review is built by one person. If it's helping, the pass keeps it going." |
 | Last (under 15 minutes left) | "Last Pay later. After this, the free limits apply until you get the pass." |
 | After 2 hours | "Your 2 hours of extra practice are used. Free practice continues tomorrow (25 questions a day), or get the pass for unlimited practice until <test date>." |
 
@@ -135,7 +135,7 @@ From the 2nd showing on, every paywall also says how much grace time is left ("Y
 
 All numbers are config (`freeLimits`, `trial.minutes`), and the "What you get" table reads them, so the table and the limits can't disagree.
 
-Why only one free full test is fine: Bluebook gives free official full tests [6], so a student who wants more full tests can get them free. On practice-test days the plan card says so once the free test is used. SAT Prep's paid value is the volume of explained practice and drills between those tests. Say so openly. It builds trust.
+Why only one free full test is fine: Bluebook gives free official full tests [6], so a student who wants more full tests can get them free. On practice-test days the plan card says so once the free test is used. The app's paid value is the volume of explained practice and drills between those tests. Say so openly. It builds trust.
 
 ### Rules for the pass
 
@@ -258,7 +258,7 @@ Payments stay off. The goal is 200 to 500 students using it and telling you what
 
 **SEO pages, one per skill.** Make 33 static pages (for example `/skills/transitions`), each with one original sample question, the full wrong-answer explanation, a short "how this skill is tested" note and a "practice 10 of these" button that opens the drill. They're plain HTML in `www/`, so hosting stays free. Expect them to take months to rank. Larry Learns already runs many SAT landing pages of this kind [23], so this channel is competitive and slow. Start it now because it compounds.
 
-**Tutors.** Independent SAT tutors charge by the hour and need homework. Offer a free tutor account and the 10-pass pack. Find them through local listings and the tutor TikTok accounts already in this space [26]. Ten tutors who each assign SAT Prep to five students is 50 engaged users who were sent by someone they trust.
+**Tutors.** Independent SAT tutors charge by the hour and need homework. Offer a free tutor account and the 10-pass pack. Find them through local listings and the tutor TikTok accounts already in this space [26]. Ten tutors who each assign Conti's Review to five students is 50 engaged users who were sent by someone they trust.
 
 **Counselors.** Email 20 high school counselors you can reach (your old school, friends' schools). Offer free access for their students this spring. Don't ask them to sell anything.
 
@@ -299,7 +299,7 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 
 **Landing page hero**
 
-> SAT prep, one day at a time.
+> Practice for the SAT®, one day at a time.
 >
 > A daily set of Digital SAT questions until your test date. When you miss one, you see why your answer was wrong.
 
@@ -327,7 +327,7 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 
 > Hi [name],
 >
-> I make SAT Prep, a Digital SAT practice app that runs in a phone browser. It has 6,678 original questions, and every wrong answer choice has its own explanation. Students enter their test date and get a daily set, plus drills on the skills they miss most.
+> I make Conti's Review, a Digital SAT practice app that runs in a phone browser. It has 6,678 original questions, and every wrong answer choice has its own explanation. Students enter their test date and get a daily set, plus drills on the skills they miss most.
 >
 > I'd like to give your students free access for the spring. There's nothing to install, and they can use it without an account. If you or a student spots an error, the Report button on each question comes straight to me, and I fix things within two days.
 >
@@ -352,11 +352,11 @@ Plain and honest. No "guaranteed", no "official", no fake numbers.
 | Risk | What could happen | What to do |
 |---|---|---|
 | Free official tools are good enough | Students use Bluebook, Khan and the Question Bank and never pay | Don't fight them; recommend them. Sell the daily plan, the explained mistakes and the convenience. Keep the free tier useful so people stay long enough to see the value |
-| College Board trademark | A complaint about how "SAT" is used | Follow College Board's guidelines: refer to the SAT as fair use, use their template disclaimer, don't combine the SAT mark with your brand or logo (their example of acceptable phrasing is "Smith's App for the SAT® Exam"), and never reproduce official test material in a commercial product [29]. Big competitors carry similar lines; Kaplan's says College Board "was not involved in the production of, and does not endorse, this product" [30]. **Open risk:** the app's name is now "SAT Prep" by the owner's choice. The guidelines don't allow "SAT" in a product title that doesn't say who makes it, or in company, social media or domain names |
+| College Board trademark | A complaint about how "SAT" is used | Follow College Board's guidelines: refer to the SAT as fair use, use their template disclaimer, don't combine the SAT mark with your brand or logo (their example of acceptable phrasing is "Smith's App for the SAT® Exam"), and never reproduce official test material in a commercial product [29]. Big competitors carry similar lines; Kaplan's says College Board "was not involved in the production of, and does not endorse, this product" [30]. The brand is "Conti's Review" and SAT only describes the exam. Never put "SAT" in the brand, a social media name or a domain. **Open:** the address sat.constantinodev.com still has it |
 | Content errors | A wrong answer key gets posted on Reddit; trust drops | The in-app Report flow already queues reports offline with the question ID. Read reports daily, fix within 48 hours, run `scripts/check_questions.py` on every change, bump `CACHE` in `www/sw.js`, and say publicly that you fix reported errors fast. Reward reporters with a free pass |
 | Under-13 users | COPPA applies to children under 13. The FTC's amended COPPA Rule took effect on 23 June 2025, with most compliance due by 22 April 2026 [34] | Accounts only for 13+ (checklist item 9). Under-13s can still use the app with everything stored on their device and nothing sent to your server. Don't run third-party ad trackers |
 | Student data in general | Teens' email addresses and practice data on your server | Collect only what's needed (email, password hash, progress; already the case). Account deletion already exists. Write a plain privacy policy. I did not research state laws (for example California's rules for minors); check them, or have a lawyer review once revenue allows |
-| Minors and payments | A teen buys with a parent's card without asking; the parent disputes it | Terms say the buyer must be an adult or have a parent's permission, and the receipt names SAT Prep clearly. Easy 7-day refunds so parents ask you instead of their bank |
+| Minors and payments | A teen buys with a parent's card without asking; the parent disputes it | Terms say the buyer must be an adult or have a parent's permission, and the receipt names Conti's Review clearly. Easy 7-day refunds so parents ask you instead of their bank |
 | Chargebacks | Disputes cost fees and can get an account reviewed | The MoR handles disputes, but keep the rate near zero: clear receipt name, no subscription, fast refunds. Card networks track dispute ratios [37] |
 | Seasonality | Sales cluster in the weeks before each date and drop after | Expected. Plan content around the calendar in section 4. *My assumption, not sourced:* fall dates are mostly seniors' last attempts and spring mostly juniors; check it against the test dates users enter. Use quiet weeks to write questions and SEO pages |
 | Server at home goes down | Webhooks fail during a sales spike; buyers don't get their pass | Checklist item 7. Also offer a manual "I paid but nothing unlocked" path through the Report sheet |
