@@ -83,7 +83,7 @@ class TestAccounts(ServerCase):
         status, body, resp = self.request('GET', '/api/health')
         self.assertEqual(status, 200)
         self.assertTrue(body['ok'])
-        self.assertEqual(body['name'], 'SAT Prep')
+        self.assertEqual(body['name'], "Conti's Review")
         self.assertEqual(resp.getheader('Cache-Control'), 'no-store')
 
     def test_signup_login_logout(self):

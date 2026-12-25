@@ -479,7 +479,7 @@
     const progress = Math.min(1, Math.max(0, ((info.dayIdx - 1) + (done ? 1 : 0)) / info.total));
     // 0.22 of the sun shows on day 1, 0.9 the day before the test, all of it on test day.
     const rise = info.phase === 'testday' || info.phase === 'past' ? 1.12 : 0.22 + 0.68 * progress;
-    if (sub) sub.textContent = info.phase === 'past' || info.phase === 'testday' ? 'One day at a time' : `Day ${info.dayIdx} of your ${info.total}-day plan`;
+    if (sub) sub.textContent = info.phase === 'past' || info.phase === 'testday' ? 'Practice for the SAT® exam' : `Day ${info.dayIdx} of your ${info.total}-day plan`;
     const title = info.left > 1 ? `${info.left} days to<br>your SAT`
       : info.left === 1 ? 'Your SAT is<br>tomorrow' : info.left === 0 ? 'Test day<br>is here' : 'Your SAT date<br>has passed';
     const date = escapeHtml(fmtLong(plan.testDate)) + (plan.booked ? '' : ' · not booked yet');
@@ -500,7 +500,7 @@
       action = `<button class="btn onsky block" data-plan="open">View your plan</button>`;
     } else if (info.practiceTest && window.Paywall && Paywall.active() && Paywall.fullTestsTaken() >= Paywall.limits().fullTests) {
       // free plan with its one full test used: point to the free official tests instead of a locked button
-      body = `<p class="dawn-set"><b>Practice test day.</b> Your free SAT Prep test is used. A free official test in Bluebook works just as well, or do today's set (${info.size.total} questions).</p>`;
+      body = `<p class="dawn-set"><b>Practice test day.</b> Your free Conti's Review test is used. A free official test in Bluebook works just as well, or do today's set (${info.size.total} questions).</p>`;
       action = `<button class="btn sunbtn block" data-plan="start">${count ? "Continue today's set" : "Start today's set"}${ARROW}</button>`;
     } else if (info.practiceTest) {
       body = `<p class="dawn-set"><b>Practice test day.</b> A full timed test takes about 2 h 15 min. Short on time? <button type="button" class="dawn-link" data-plan="start">Do today's set</button> instead (${info.size.total} questions).</p>`;
@@ -542,7 +542,7 @@
           <span><strong>I haven't booked yet</strong><small>We'll plan for 8 weeks out. You can change it any time.</small></span>
         </button>
         ${ob.testDate ? `<p class="ob-note" id="ob-date-note">${diffDays(t, ob.testDate)} days to go · ${escapeHtml(fmtLong(ob.testDate))}</p>` : '<p class="ob-note" id="ob-date-note">&nbsp;</p>'}
-        ${document.getElementById('screen-account') ? '<p class="ob-login">Used SAT Prep on another device? <button type="button" class="btn-link" id="ob-login">Log in</button> to bring your plan and progress back.</p>' : ''}`;
+        ${document.getElementById('screen-account') ? '<p class="ob-login">Used Conti\'s Review on another device? <button type="button" class="btn-link" id="ob-login">Log in</button> to bring your plan and progress back.</p>' : ''}`;
     } else if (ob.step === 2) {
       body = `
         <h2 class="ob-title">Set your goal</h2>
