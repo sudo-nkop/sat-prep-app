@@ -210,11 +210,21 @@ const { check, section } = L;
       await page.click('#quiz-exit-btn');
       await page.click('[data-go="screen-cheatsheets"]');
       const cards = await page.$$eval('.cheat-card', els => els.map(e => e.dataset.id));
-      check(cards.length >= 3, 'cheatsheet list', cards);
+      check(cards.length === 10, 'cheatsheet list', cards);
       for (const id of cards) {
         await page.click(`.cheat-card[data-id="${id}"]`);
-        const ok = await page.evaluate(() => { const c = document.getElementById('cheatsheet-content'); return !c.hidden && c.innerText.length > 500 && !c.querySelector('.katex-error'); });
-        check(ok, `cheatsheet ${id} renders without KaTeX errors`);
+        await page.waitForSelector('.cs-body > section', { timeout: 5000 }).catch(() => {});
+        const r = await page.evaluate(() => {
+          const c = document.getElementById('cheatsheet-content');
+          return {
+            sections: c.querySelectorAll('.cs-body > section').length,
+            jumps: c.querySelectorAll('.cs-jump button').length,
+            katexErrors: c.querySelectorAll('.katex-error').length,
+            overflow: document.documentElement.scrollWidth > innerWidth
+              || [...c.querySelectorAll('.cs-rule, .cs-body > section')].some(e => e.scrollWidth > e.clientWidth + 1),
+          };
+        });
+        check(r.sections >= 6 && r.jumps === r.sections && !r.katexErrors && !r.overflow, `cheatsheet ${id} renders cleanly`, r);
         await page.click('#back-btn');
         check(await L.visible(page, '#cheatsheet-list'), `back from cheatsheet ${id} returns to the list`, await L.currentScreen(page));
         if (!(await L.visible(page, '#cheatsheet-list'))) await page.click('[data-go="screen-cheatsheets"]');
