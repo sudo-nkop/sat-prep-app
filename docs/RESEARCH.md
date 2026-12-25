@@ -1,10 +1,10 @@
-# What successful test-prep products do that SAT Prep doesn't (yet)
+# What successful test-prep products do that Conti's Review doesn't (yet)
 
 Research notes, written 24 December 2026. This builds on `docs/HOW_TO_SELL.md` and doesn't repeat its competitor price table, launch calendar or copy. The question: which features, pricing choices and question formats from products that actually worked are worth copying for a one-person, $2, vanilla-JS app?
 
 **How this was researched.** Web searches on 24 December 2026. The research environment could not open most pages directly (blog.duolingo.com, research.duolingo.com and blog.khanacademy.org all failed to resolve), so most facts below come from search-engine summaries of the pages listed in the sources, not from reading each page in full. Treat any number here as "reported by that source", and re-check it before quoting it publicly. Lines marked *inference* are my judgment, not something a source said.
 
-**What SAT Prep already has** (checked in the code, so I don't recommend it twice): a daily streak and an in-app reminder banner (`app.js`), browser notifications that fire only while the app is open (`scheduleReminder()` uses a timer), a spaced "review" share inside the plan's daily set (`js/plan.js`), mastered-question tracking, Bluebook-style Mark for Review, answer eliminator, hide timer, reference sheet, an embedded Desmos panel, an adaptive full test with a labelled score range (`js/fulltest.js`), weak-skill drills, offline practice through the service worker, and free-response questions checked numerically.
+**What Conti's Review already has** (checked in the code, so I don't recommend it twice): a daily streak and an in-app reminder banner (`app.js`), browser notifications that fire only while the app is open (`scheduleReminder()` uses a timer), a spaced "review" share inside the plan's daily set (`js/plan.js`), mastered-question tracking, Bluebook-style Mark for Review, answer eliminator, hide timer, reference sheet, an embedded Desmos panel, an adaptive full test with a labelled score range (`js/fulltest.js`), weak-skill drills, offline practice through the service worker, and free-response questions checked numerically.
 
 ---
 
@@ -12,12 +12,12 @@ Research notes, written 24 December 2026. This builds on `docs/HOW_TO_SELL.md` a
 
 | # | Recommendation | Effort | Why |
 |---|---|---|---|
-| 1 | **Sort out Desmos before charging.** Ask Desmos whether the iframe embed is allowed in a paid product. Until they answer, have a plan B: open Desmos in a new tab | S | Desmos's API terms call any production use by end users "commercial" and require a paid plan, listed at $100/month and up [23]. SAT Prep embeds `desmos.com/calculator` and is about to charge. The calculator also doesn't work offline |
-| 2 | **A real review queue for missed questions** ("4 reviews due" on Home) with growing intervals, cleared only by getting the question right twice on different days | M | Spaced review is the core of Anki, Brainscape and Pocket Prep's "Missed Questions" mode [8][9][10]. SAT Prep has the data but only mixes some review into plan sets |
+| 1 | **Sort out Desmos before charging.** Ask Desmos whether the iframe embed is allowed in a paid product. Until they answer, have a plan B: open Desmos in a new tab | S | Desmos's API terms call any production use by end users "commercial" and require a paid plan, listed at $100/month and up [23]. Conti's Review embeds `desmos.com/calculator` and is about to charge. The calculator also doesn't work offline |
+| 2 | **A real review queue for missed questions** ("4 reviews due" on Home) with growing intervals, cleared only by getting the question right twice on different days | M | Spaced review is the core of Anki, Brainscape and Pocket Prep's "Missed Questions" mode [8][9][10]. Conti's Review has the data but only mixes some review into plan sets |
 | 3 | **Make free-response entry match the real test:** character limit, an answer preview, and Bluebook's rule for decimals that don't fit | S | About 25% of SAT math is student-produced response [21]. Today the input accepts anything numeric, which teaches habits the real test punishes. This also settles the open QA question about repeating decimals |
-| 4 | **"Desmos way" solutions** in math explanations, plus a filter for questions where graphing is fastest | M (content) | One prep company counts about a third of math questions on the official practice tests as solvable with Desmos [22]. OnePrep's reviewers single out its Desmos explanations [24]. SAT Prep's explanations are algebra-only |
+| 4 | **"Desmos way" solutions** in math explanations, plus a filter for questions where graphing is fastest | M (content) | One prep company counts about a third of math questions on the official practice tests as solvable with Desmos [22]. OnePrep's reviewers single out its Desmos explanations [24]. Conti's Review's explanations are algebra-only |
 | 5 | **Streak freeze, plus one opt-in daily push for students who install the app** (never more than one a day, backs off when ignored, quiet at night) | S for the freeze, M for push | A 7-day streak goes with 2.4× next-day return at Duolingo [1]. Duolingo's tuned notifications added only 0.5% DAU, but 2% new-user retention [4]. Today's reminders never reach a closed app |
-| 6 | **Highlight and note on Reading & Writing passages, plus a line reader** | M | These are "universal tools" in Bluebook that every test taker gets [20]. SAT Prep copies the other Bluebook tools but not these |
+| 6 | **Highlight and note on Reading & Writing passages, plus a line reader** | M | These are "universal tools" in Bluebook that every test taker gets [20]. Conti's Review copies the other Bluebook tools but not these |
 | 7 | **Say how much the score range rests on.** Add "based on N questions" to the range, show a practice-based range between full tests, and point students to a Bluebook test when they look ready | S–M | Magoosh says its predictor barely moves after about 150 questions per section [17]. The DET practice test shows a range and calls it "not as accurate as the real test" [18] |
 | 8 | **A public "fixed errors" log and one page per skill** | S–M | Magoosh got its first customers from daily, expert-written blog posts, reaching 20,000 visits a month in 5 months [30]. A visible fix log is the cheapest trust signal a one-person app has (*inference*) |
 
@@ -33,9 +33,9 @@ What worked elsewhere:
 - Notifications that learn to be quiet. Duolingo's KDD 2020 paper treats each reminder template as a bandit arm, with a "recovering" penalty so the same message isn't sent again soon. A reminder only counted as a success if a lesson followed within two hours [4]. The result was +0.5% total DAU and +2% new-user retention over a strong baseline [4]. That's a modest gain, at the scale of a company with a research team. For a teen audience the backdrop matters. Common Sense Media's 2023 study found a median of 237 notifications a day on the teens' phones it tracked [6]. One more ping competes with hundreds.
 - Push on iPhone needs an installed app. Since iOS 16.4, web push works only for web apps added to the Home Screen, and permission can only be asked in response to a tap [7]. In a normal Safari tab it isn't available.
 - Spaced repetition. Anki's FAQ says its newer FSRS scheduler needs fewer reviews than the old one for the same retention [8]. Brainscape asks the learner to rate confidence from 1 to 5 and uses that to schedule the card [9]. Pocket Prep, an exam-prep app for professional certifications, keeps "Missed Questions" and "Weakest Subject" modes for paying users [10].
-- Interleaving. In a randomized trial with 787 seventh-graders, mixed (interleaved) math practice beat blocked practice on a test weeks later, 61% to 38% (d = 0.83) [16]. A later study by other researchers found no effect on cumulative end-of-year tests [16], so the gain may be short-lived. SAT Prep's mixed daily sets already lean this way.
+- Interleaving. In a randomized trial with 787 seventh-graders, mixed (interleaved) math practice beat blocked practice on a test weeks later, 61% to 38% (d = 0.83) [16]. A later study by other researchers found no effect on cumulative end-of-year tests [16], so the gain may be short-lived. Conti's Review's mixed daily sets already lean this way.
 
-**What it means for SAT Prep.** The streak and banner exist, but nothing protects the streak, and reminders can't reach a closed app. The review data exists too (the question log has every miss), but review only shows up as a share of plan sets. A missed question that never comes back is the biggest learning loss in the app right now (*inference*). Spaced review is a strong free feature because Pocket Prep charges for it [10].
+**What it means for Conti's Review.** The streak and banner exist, but nothing protects the streak, and reminders can't reach a closed app. The review data exists too (the question log has every miss), but review only shows up as a share of plan sets. A missed question that never comes back is the biggest learning loss in the app right now (*inference*). Spaced review is a strong free feature because Pocket Prep charges for it [10].
 
 ### Explanations
 
@@ -46,7 +46,7 @@ What worked elsewhere:
 - Hints before the answer, rationales after. Khan Academy separates the two. Hints help while answering; rationales come after submitting; reading every hint gives a full worked example [14].
 - Calculator-first solutions. OnePrep's reviews on Trustpilot praise its Desmos-integrated explanations [24].
 
-**What it means for SAT Prep.** SAT Prep's rationale for every wrong choice is already the right form, and the research supports it. Two gaps: math explanations show the algebra only, never the Desmos route that many students will actually use on test day, and there's no help between "stuck" and "show me the answer". Video for 6,678 questions isn't realistic for one person (see section 4).
+**What it means for Conti's Review.** Conti's Review's rationale for every wrong choice is already the right form, and the research supports it. Two gaps: math explanations show the algebra only, never the Desmos route that many students will actually use on test day, and there's no help between "stuck" and "show me the answer". Video for 6,678 questions isn't realistic for one person (see section 4).
 
 ### Score prediction and labelling
 
@@ -57,19 +57,19 @@ What worked elsewhere:
 - **UWorld** sells a set number of "self-assessments with score predictor" per plan [36].
 - **College Board** calls a Bluebook practice score "highly indicative" when taken close to test day under real timing [19]. Third-party tutoring sites report real scores a median of about 20 points below Bluebook practice scores; that's their data, not College Board's [19].
 
-**What it means for SAT Prep.** The full-test range and its wording are already in line with the best practice here. What's missing is a sense of how much data the range rests on, and anything between full tests. Since Bluebook's tests are the better predictor, SAT Prep should send students there for a score check and say so (`HOW_TO_SELL.md` §1 already makes this point).
+**What it means for Conti's Review.** The full-test range and its wording are already in line with the best practice here. What's missing is a sense of how much data the range rests on, and anything between full tests. Since Bluebook's tests are the better predictor, Conti's Review should send students there for a score check and say so (`HOW_TO_SELL.md` §1 already makes this point).
 
 ### Practice formats
 
 **Student-produced response.** College Board says about 25% of math questions are student-produced response [21]. The entry rules I could find come from third-party reproductions of the Bluebook directions, not College Board's own page: a decimal that doesn't fit is truncated or rounded at the fourth digit, so for 2/3, `.6666`, `.6667`, `0.666` and `0.667` are accepted while `0.66` and `.67` are not; mixed numbers aren't allowed [21]. `content/CONTENT_SPEC.md` already caps answers at 5 characters (6 with a minus sign). The input in `renderFreeResponseInput()` doesn't enforce that cap, has no preview, and accepts an answer only if it equals the key exactly, so `.6667` for 2/3 is marked wrong.
 
-**Desmos.** Bluebook has Desmos built in for the whole math section [22]. SAT Prep loads `https://www.desmos.com/calculator` in an iframe the first time the panel opens. Desmos's API terms allow free use only for personal, non-commercial use or a 90-day trial, and define commercial use to include "any use of the API in an Application that is accessed by End Users in production" [23]. The commercial plans start at $100/month for up to 1,000 users [23]. Desmos's general terms say commercial integration needs a separate written agreement [23]. I could not find whether a plain iframe of the public calculator page counts as using the API. That needs an answer from Desmos (partnerships@desmos.com) before `paywall: true`. Separately, the iframe needs a connection, so "works offline" is true for practice but not for the calculator.
+**Desmos.** Bluebook has Desmos built in for the whole math section [22]. Conti's Review loads `https://www.desmos.com/calculator` in an iframe the first time the panel opens. Desmos's API terms allow free use only for personal, non-commercial use or a 90-day trial, and define commercial use to include "any use of the API in an Application that is accessed by End Users in production" [23]. The commercial plans start at $100/month for up to 1,000 users [23]. Desmos's general terms say commercial integration needs a separate written agreement [23]. I could not find whether a plain iframe of the public calculator page counts as using the API. That needs an answer from Desmos (partnerships@desmos.com) before `paywall: true`. Separately, the iframe needs a connection, so "works offline" is true for practice but not for the calculator.
 
-**Bluebook tools.** College Board lists the timer, calculator, reference sheet, Annotate, Mark for Review, Line Reader, Option Eliminator, Question Menu, Zoom and Color Contrast as tools available to everyone, with Highlight & Notes usable by keyboard and screen reader [20]. SAT Prep has most of these; Annotate (highlight and note) and the line reader are missing.
+**Bluebook tools.** College Board lists the timer, calculator, reference sheet, Annotate, Mark for Review, Line Reader, Option Eliminator, Question Menu, Zoom and Color Contrast as tools available to everyone, with Highlight & Notes usable by keyboard and screen reader [20]. Conti's Review has most of these; Annotate (highlight and note) and the line reader are missing.
 
-**Daily minimums.** College Board's free Question of the Day web app gives one official question a day in Math or Reading and Writing [35]. Pocket Prep's free tier includes a Question of the Day [10]. SAT Prep's daily plan set covers the same ground, and the reminder already says "a short set counts".
+**Daily minimums.** College Board's free Question of the Day web app gives one official question a day in Math or Reading and Writing [35]. Pocket Prep's free tier includes a Question of the Day [10]. Conti's Review's daily plan set covers the same ground, and the reminder already says "a short set counts".
 
-**Offline.** Bluebook needs a connection to start and submit a test, but survives drops in between [19]. SAT Prep's practice works fully offline, which is a real edge, apart from Desmos.
+**Offline.** Bluebook needs a connection to start and submit a test, but survives drops in between [19]. Conti's Review's practice works fully offline, which is a real edge, apart from Desmos.
 
 ### Free tier and pricing
 
@@ -81,7 +81,7 @@ What worked elsewhere:
 - One-time purchases can fund one developer. Anki's desktop and web versions are free. The paid iPhone app (one purchase, no subscription) is, in the developer's words, how they "put food on the table and support future development" [29].
 - Low price and conversion. RevenueCat's 2025 report found that apps with high-priced subscriptions convert trials at almost 10%, against 4.3% for low-priced ones [28]. That's subscriptions and trials, not a one-time $2 pass, so it doesn't transfer directly. I found no data on how $1 to $5 one-time study products convert.
 
-**What it means for SAT Prep.** The model in `HOW_TO_SELL.md` (25 a day, one test, three skills, two hours of pay later) avoids the Quizlet mistake because the limits ship with launch rather than being taken away later. One risk is in the code, not the research: the plan offers 15, 30, 45 and 60 minutes a day, and at the plan's own pace (71 s per R&W question, 95 s per math question in `js/plan.js`) a 45- or 60-minute daily set is more than 25 questions. A free student who picks 45 minutes can't finish their own plan without paying (*inference from the code*). See the note in section 3.
+**What it means for Conti's Review.** The model in `HOW_TO_SELL.md` (25 a day, one test, three skills, two hours of pay later) avoids the Quizlet mistake because the limits ship with launch rather than being taken away later. One risk is in the code, not the research: the plan offers 15, 30, 45 and 60 minutes a day, and at the plan's own pace (71 s per R&W question, 95 s per math question in `js/plan.js`) a 45- or 60-minute daily set is more than 25 questions. A free student who picks 45 minutes can't finish their own plan without paying (*inference from the code*). See the note in section 3.
 
 ### Growth
 
@@ -92,13 +92,13 @@ What worked elsewhere:
 - Community-maintained content. The AnKing deck grew on Reddit and is now maintained by 40+ people for, by their own count, over 100,000 medical students [34].
 - Schools and counselors. The 2017 College Board and Khan Academy data linked 20 hours of Official SAT Practice to an average 115-point gain, and 6 to 8 hours to about 90 points [15]. That's correlational, from the partners themselves, but counselors and districts used it to push the tool for years. In February 2026 College Board added free Schoolhouse.world peer-tutoring bootcamps for the SAT, using official practice content [33].
 
-**What it means for SAT Prep.** `HOW_TO_SELL.md` §4 already covers short video, Reddit, tutors, counselors and per-skill SEO pages. The research adds two points. The per-skill pages work when an expert writes them and publishes steadily, not as thin templates [30]. And a free, clearly useful asset (Khan's practice, 7Sage's videos, the AnKing deck) is what spreads. SAT Prep's equivalent is the free tier plus its wrong-answer explanations.
+**What it means for Conti's Review.** `HOW_TO_SELL.md` §4 already covers short video, Reddit, tutors, counselors and per-skill SEO pages. The research adds two points. The per-skill pages work when an expert writes them and publishes steadily, not as thin templates [30]. And a free, clearly useful asset (Khan's practice, 7Sage's videos, the AnKing deck) is what spreads. Conti's Review's equivalent is the free tier plus its wrong-answer explanations.
 
 ### Trust
 
 **What worked elsewhere.** Big companies use guarantees and official partnerships (`HOW_TO_SELL.md` §2 covers why not to offer a guarantee). Magoosh publishes its predictor method [17]. DET states its practice range is less accurate than the real test [18]. Khan's results carry College Board's name [15]. Anki is open about how it's funded [29].
 
-**What it means for SAT Prep.** A solo product can't borrow an institution's name. It can show its work: how the range is computed (already done), who makes it, how fast reported errors get fixed, and how it's funded ("one person, $2 per test date"). The fix log is the piece that doesn't exist yet (*inference*).
+**What it means for Conti's Review.** A solo product can't borrow an institution's name. It can show its work: how the range is computed (already done), who makes it, how fast reported errors get fixed, and how it's funded ("one person, $2 per test date"). The fix log is the piece that doesn't exist yet (*inference*).
 
 ---
 
@@ -179,7 +179,7 @@ The evidence doesn't argue against the $2 pass or the two-hour pay-later trial. 
 - Leagues and public leaderboards. These need a large active user base to feel alive, and they rank minors publicly (*inference*). A private streak and progress do the job.
 - Video for every question. Magoosh and 7Sage built video with teams over years [13][32]. For one person, short Desmos notes (R4) give more per hour.
 - An AI tutor chat. It costs money per message, which $2 can't carry, and a wrong answer from a chatbot is worse than none (*inference*).
-- Taking official content. OnePrep's bank draws on College Board's question bank [24], and 7Sage lost its free videos to an LSAC copyright request [32]. SAT Prep's original questions are worth more than a bigger bank.
+- Taking official content. OnePrep's bank draws on College Board's question bank [24], and 7Sage lost its free videos to an LSAC copyright request [32]. Conti's Review's original questions are worth more than a bigger bank.
 - Score guarantees and auto-renewing subscriptions. Already ruled out in `HOW_TO_SELL.md` §2. Nothing found here changes that.
 - Removing free features after launch. Quizlet's 2022 change is the cautionary example [25]. Decide the free tier once, at launch, and give early-access users their free pass as planned.
 

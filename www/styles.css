@@ -2,7 +2,7 @@
    (.timer-wrap, .install-prompt, .mark-review-btn … set display: flex). */
 [hidden] { display: none !important; }
 
-/* ===== SAT Prep: Sunrise =====
+/* ===== Conti's Review: Sunrise =====
    Deep indigo night, an ember-coral accent and one amber sun. Serif headings and passages,
    sans for everything you tap and every number. Light is the default; [data-theme="dark"]
    overrides. A custom accent (Settings) is applied on :root by applyAccentColor() in app.js,
@@ -26,8 +26,6 @@
   --bad: #b3263a;
   --good-soft: #e1f1e8;
   --bad-soft: #fae4e7;
-  --green: var(--good); /* used by the cheatsheet markup */
-  --red: var(--bad);
   --ember-soft: color-mix(in srgb, var(--accent) 15%, #ffffff);  /* meter track */
   --horizon: #f2a33a;           /* amber: decoration and chart fill only, never text on light */
   --mark-soft: color-mix(in srgb, var(--horizon) 20%, transparent);
@@ -124,6 +122,8 @@ svg.i.s { width: 16px; height: 16px; }
 }
 .topbar-mark { width: 30px; height: 30px; color: var(--text-strong); margin: 0 6px 0 6px; flex: none; }
 #back-btn:not([hidden]) ~ .topbar-mark { display: none; }
+/* narrow phones: the full name needs the room */
+@media (max-width: 350px) { .topbar-mark { display: none; } }
 #topbar h1 {
   flex: 1;
   min-width: 0;
@@ -945,48 +945,6 @@ h3 {
 .results-export-row { display: flex; justify-content: center; margin: 12px 0 4px; }
 .results-export-row .btn { min-width: 220px; }
 
-/* ── CHEATSHEETS ──────────────────────────────────────── */
-.cheatsheet-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 14px; }
-.cheat-card {
-  position: relative;
-  min-height: 72px;
-  padding: 16px 48px 16px 18px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow);
-  text-align: left;
-  cursor: pointer;
-  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
-}
-.cheat-card::after {
-  content: ""; position: absolute; right: 20px; top: 50%;
-  width: 9px; height: 9px; margin-top: -5px;
-  border-right: 2px solid var(--muted); border-top: 2px solid var(--muted);
-  transform: rotate(45deg);
-}
-.cheat-card:active { transform: scale(0.985); }
-@media (hover: hover) and (pointer: fine) { .cheat-card:hover { background: var(--card-hover); } }
-.cheat-card strong { display: block; font: 600 18px/1.25 var(--serif); color: var(--text-strong); }
-.cheat-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
-
-.cheatsheet-content {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px 22px;
-  white-space: pre-wrap;
-  line-height: 1.65;
-  font-size: 15.5px;
-  color: var(--text);
-  max-width: 760px;
-}
-.cheatsheet-content h1, .cheatsheet-content h2, .cheatsheet-content h3 { font-family: var(--serif); font-weight: 600; color: var(--text-strong); margin: 22px 0 8px; white-space: normal; }
-.cheatsheet-content h1 { font-size: 28px; margin-top: 0; }
-.cheatsheet-content h2 { font-size: 22px; }
-.cheatsheet-content code { background: var(--bg-2); padding: 2px 7px; border-radius: 6px; font-family: var(--mono); font-size: 13.5px; color: var(--text-strong); }
-.cheatsheet-content pre { background: var(--bg-2); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; }
-
 /* ── HISTORY ──────────────────────────────────────────── */
 .scoreboard-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
 .scoreboard-card .stat { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); }
@@ -1011,7 +969,7 @@ hr { border: 0; border-top: 1px solid var(--border-strong); margin: 22px 0; }
 /* ── KaTeX ────────────────────────────────────────────── */
 .katex { color: inherit; font-size: 1.04em; }
 .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
-.q-prompt .katex, .choice .katex, .review-item .katex, .cheatsheet-content .katex { white-space: normal; }
+.q-prompt .katex, .choice .katex, .review-item .katex { white-space: normal; }
 
 /* ── IMPORT ───────────────────────────────────────────── */
 .import-tabs { display: flex; gap: 6px; margin: 14px 0 18px; padding: 4px; background: var(--bg-2); border-radius: var(--radius-pill); width: fit-content; max-width: 100%; overflow-x: auto; }
@@ -1155,8 +1113,7 @@ hr { border: 0; border-top: 1px solid var(--border-strong); margin: 22px 0; }
 @keyframes confirm-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 /* setup forms read better in one column */
-#screen-practice-setup, #screen-endless-setup, #screen-test-setup, #screen-import, #screen-pre-review, #screen-history, #screen-cheatsheets > h2 { max-width: 720px; margin-left: auto; margin-right: auto; }
-#screen-cheatsheets { max-width: 900px; margin: 0 auto; }
+#screen-practice-setup, #screen-endless-setup, #screen-test-setup, #screen-import, #screen-pre-review, #screen-history { max-width: 720px; margin-left: auto; margin-right: auto; }
 #break-module-name { text-wrap: balance; }
 
 /* in-app message (notify() in app.js), styled like the plan toast */

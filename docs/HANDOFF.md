@@ -1,10 +1,10 @@
-# SAT Prep: handoff
+# Conti's Review: handoff
 
-State on 24 December 2026, after merging `main` at `d6c95ef` (PR #123). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
+State on 25 December 2026, after merging `main` at `f96f014` (PR #127). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
 
 ## What the app is
 
-A Digital SAT prep PWA built in vanilla HTML, CSS and JS, with no build step. The product name is "SAT Prep" (it was "Daybreak" for a while; some internal names such as the `daybreak` Worker still use it). The repository is `sudo-nkop/sat-prep-app`.
+A Digital SAT prep PWA built in vanilla HTML, CSS and JS, with no build step. The product name is "Conti's Review", shared with the study suite it belongs to (chosen 25 Dec 2026; don't bring back "SAT Prep" or "Daybreak"). Internal identifiers such as the `daybreak` Worker keep the old name. The repository is `sudo-nkop/sat-prep-app`.
 
 - **Question bank:** 6,953 original questions, at least one-third hard in every skill, across 8 domains and 33 skills. It's built from `content/` into `www/data/questions.json` (v2.0.0, about 9.2 MB). Every wrong answer has a rationale, and every Reading & Writing question shows its full passage.
 - **Practice:** practice by section, timed sections, Endless, and cheatsheets.
@@ -84,7 +84,7 @@ Last results:
 
 - **Explanations:** cite answer choices as `[[A]]`…`[[D]]`, never as bare letters, because choices are shuffled at runtime.
 - **Content:** edit questions in `content/`, never in `questions.json`.
-- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v44`) when shipping `app.js`, `styles.css` or `questions.json`.
+- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v47`) when shipping `app.js`, `styles.css` or `questions.json`.
   - The service worker serves its cached copy first and updates in the background.
   - The app reloads itself into a new version on Home, or the next time the student returns to Home.
 - **Payments:** no fake checkout and no card fields.

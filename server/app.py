@@ -51,7 +51,7 @@ from collections import Counter, OrderedDict, defaultdict
 
 import offsite
 
-APP_NAME = 'SAT Prep'
+APP_NAME = "Conti's Review"
 VERSION = '2.0.0'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
