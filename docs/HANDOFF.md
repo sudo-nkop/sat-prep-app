@@ -1,6 +1,6 @@
 # Conti's Review: handoff
 
-State on 25 December 2026, after merging `main` at `f96f014` (PR #127). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
+State on 25 December 2026, after merging `main` at `db19cbf` (PR #128). Whoever picks this up next, person or agent: read this first, then `CLAUDE.md`.
 
 ## What the app is
 
@@ -84,7 +84,7 @@ Last results:
 
 - **Explanations:** cite answer choices as `[[A]]`…`[[D]]`, never as bare letters, because choices are shuffled at runtime.
 - **Content:** edit questions in `content/`, never in `questions.json`.
-- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v47`) when shipping `app.js`, `styles.css` or `questions.json`.
+- **Service worker cache:** bump `CACHE` in `www/sw.js` (now `sat-app-v48`) when shipping `app.js`, `styles.css` or `questions.json`.
   - The service worker serves its cached copy first and updates in the background.
   - The app reloads itself into a new version on Home, or the next time the student returns to Home.
 - **Payments:** no fake checkout and no card fields.
