@@ -1,0 +1,166 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0264",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A point is selected at random from the interior of a square with side length $10$ units. What is the probability that the point is within $2$ units of at least one side of the square?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{9}{25}$",
+    "C": "$\\frac{16}{25}$",
+    "D": "$\\frac{4}{5}$"
+   },
+   "answer": "C",
+   "explanation": "The points more than $2$ units from every side form a smaller square in the center with side $10 - 2(2) = 6$ units and area $36$ square units. The square's total area is $100$ square units, so the region within $2$ units of a side has area $100 - 36 = 64$ square units. The probability is $\\frac{64}{100} = \\frac{16}{25}$.",
+   "rationales": {
+    "A": "This compares lengths, $\\frac{2}{10}$, instead of areas, and it accounts for only one side of the square.",
+    "B": "This is the probability that the point is in the central $6$-by-$6$ square, that is, more than $2$ units from every side.",
+    "D": "This adds four $2$-by-$10$ strips for an area of $80$, but the strips overlap in the four $2$-by-$2$ corners, which are counted twice."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  },
+  {
+   "id": "b-probability-0267",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A fair spinner has $5$ equal sections numbered $1$ through $5$. The spinner is spun twice. What is the probability that the number from the second spin is greater than the number from the first spin?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{4}{5}$"
+   },
+   "answer": "A",
+   "explanation": "There are $5 \\cdot 5 = 25$ equally likely outcomes. In $5$ of them the two numbers are equal. By symmetry, the other $20$ outcomes split evenly between the second number being greater and the first number being greater, so $10$ outcomes have the second number greater. The probability is $\\frac{10}{25} = \\frac{2}{5}$.",
+   "rationales": {
+    "B": "This assumes the second number is greater or less with equal chance but forgets the $5$ outcomes in which the two numbers are equal.",
+    "C": "This is the probability that the second number is greater than or equal to the first, $\\frac{15}{25}$, which wrongly includes ties.",
+    "D": "This is the probability that the two numbers are different, $\\frac{20}{25}$, without splitting those outcomes between the two orders."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  },
+  {
+   "id": "b-probability-0271",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a survey of the households in a town, $45\\%$ own a dog, $30\\%$ own a cat, and $12\\%$ own both a dog and a cat. If a household from the town is selected at random, what is the probability that it owns exactly one of these two kinds of pets?",
+   "choices": {
+    "A": "0.39",
+    "B": "0.51",
+    "C": "0.63",
+    "D": "0.75"
+   },
+   "answer": "B",
+   "explanation": "Households that own a dog but not a cat make up $45\\% - 12\\% = 33\\%$, and households that own a cat but not a dog make up $30\\% - 12\\% = 18\\%$. Exactly one kind of pet is owned by $33\\% + 18\\% = 51\\%$, so the probability is $0.51$.",
+   "rationales": {
+    "A": "This subtracts the $12\\%$ overlap twice from $63\\%$; the overlap was already removed once in finding $63\\%$, so only one more subtraction is needed.",
+    "C": "This is the probability of owning at least one of the two kinds of pets, which still includes the $12\\%$ that own both.",
+    "D": "This adds $45\\%$ and $30\\%$, which counts households that own both pets twice and does not remove them at all."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  },
+  {
+   "id": "b-probability-0273",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An integer is selected at random from the integers $1$ through $100$, inclusive. What is the probability that the integer is divisible by $4$ or by $6$?",
+   "choices": {
+    "A": "$\\frac{2}{25}$",
+    "B": "$\\frac{33}{100}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{41}{100}$"
+   },
+   "answer": "B",
+   "explanation": "There are $25$ multiples of $4$ and $16$ multiples of $6$ from $1$ through $100$. The integers divisible by both are the multiples of $12$, and there are $8$ of them. By inclusion-exclusion, $25 + 16 - 8 = 33$ integers qualify, so the probability is $\\frac{33}{100}$.",
+   "rationales": {
+    "A": "This is $\\frac{8}{100}$, the probability that the integer is divisible by both $4$ and $6$, that is, by $12$.",
+    "C": "This uses $\\frac{1}{4} + \\frac{1}{6} - \\frac{1}{12}$, which would be exact only if $100$ were a multiple of $12$; there are only $16$ multiples of $6$ and $8$ of $12$ up to $100$.",
+    "D": "This adds $25$ and $16$ without subtracting the $8$ multiples of $12$, which are counted in both groups."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  },
+  {
+   "id": "b-probability-0275",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A committee of $2$ students will be chosen at random from a group of $4$ juniors and $3$ seniors. What is the probability that the committee will have $1$ junior and $1$ senior?",
+   "choices": {
+    "A": "$\\frac{2}{7}$",
+    "B": "$\\frac{24}{49}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{4}{7}$"
+   },
+   "answer": "D",
+   "explanation": "There are $\\frac{7 \\cdot 6}{2} = 21$ possible committees. A committee with $1$ junior and $1$ senior can be formed in $4 \\cdot 3 = 12$ ways. The probability is $\\frac{12}{21} = \\frac{4}{7}$.",
+   "rationales": {
+    "A": "This divides the $12$ junior-senior pairs by $42$ ordered selections, mixing an unordered count with an ordered one; in ordered selections, there are $24$ such outcomes.",
+    "B": "This is $2 \\cdot \\frac{4}{7} \\cdot \\frac{3}{7}$, which treats the selections as independent with replacement, though the same student cannot be chosen twice.",
+    "C": "This assumes a mixed committee and a same-class committee are equally likely, but there are $12$ mixed committees and only $9$ same-class committees."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  },
+  {
+   "id": "b-probability-0276",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A number $x$ is selected at random from the interval $-3 \\le x \\le 5$. What is the probability that $x^2 - x - 2 < 0$?",
+   "type": "free-response",
+   "answer": "3/8",
+   "accept": [
+    ".375",
+    "0.375"
+   ],
+   "explanation": "Factor: $x^2 - x - 2 = (x - 2)(x + 1)$. The product is negative when the factors have opposite signs, which happens for $-1 < x < 2$. This interval lies inside $-3 \\le x \\le 5$ and has length $3$, while the whole interval has length $8$. The probability is $\\frac{3}{8}$.",
+   "source": "original",
+   "reject_reason": "near-duplicate of b-probability-0127 (random x on an interval satisfying a quadratic inequality)"
+  },
+  {
+   "id": "b-probability-0278",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Three fair coins are tossed. Given that at least one coin lands heads, what is the probability that exactly two coins land heads?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{3}{8}$",
+    "C": "$\\frac{3}{7}$",
+    "D": "$\\frac{4}{7}$"
+   },
+   "answer": "C",
+   "explanation": "There are $8$ equally likely outcomes. Only TTT has no heads, so $7$ outcomes have at least one head. Exactly two heads occurs in HHT, HTH, and THH, which are all among those $7$. The probability is $\\frac{3}{7}$.",
+   "rationales": {
+    "A": "This treats one, two, and three heads as equally likely, but there are $3$, $3$, and $1$ ways to get them.",
+    "B": "This is the probability of exactly two heads with no condition, $\\frac{3}{8}$; the condition removes TTT from the outcomes.",
+    "D": "This is the probability of at least two heads given at least one, which wrongly includes HHH along with the three outcomes with exactly two heads."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: standard counting"
+  }
+ ]
+}
