@@ -46,7 +46,7 @@ const submit = page => page.click('.db-auth-form button[type=submit]');
 
 (async () => {
   await new Promise(r => mailServer.listen(0, '127.0.0.1', r));
-  const app = startApp({ RESEND_API_KEY: 'test', MAIL_FROM: 'SAT Prep <no-reply@example.com>', APP_URL: process.env.BASE_URL,
+  const app = startApp({ RESEND_API_KEY: 'test', MAIL_FROM: "Conti's Review <no-reply@example.com>", APP_URL: process.env.BASE_URL,
     MAIL_API_URL: `http://127.0.0.1:${mailServer.address().port}/emails` }, PORT);
   const off = startApp({ RESEND_API_KEY: '' }, PORT + 1);
   const browser = await L.launch();

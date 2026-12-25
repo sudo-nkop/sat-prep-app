@@ -591,7 +591,7 @@ class TestPasswordReset(ServerCase):
 
         self.resend = app.http.server.HTTPServer(('127.0.0.1', 0), FakeResend)
         threading.Thread(target=self.resend.serve_forever, daemon=True).start()
-        self.cfg_overrides = {'mail_key': 're_test', 'mail_from': 'SAT Prep <no-reply@example.com>', 'app_url': 'https://app.example.com/',
+        self.cfg_overrides = {'mail_key': 're_test', 'mail_from': "Conti's Review <no-reply@example.com>", 'app_url': 'https://app.example.com/',
                               'mail_api_url': 'http://127.0.0.1:%d/emails' % self.resend.server_address[1],
                               'rate_login': '20/300', 'rate_forgot': '5/3600'}
         super().setUp()
@@ -630,7 +630,7 @@ class TestPasswordReset(ServerCase):
         old_login = self.signup()
         self.assertEqual(self.forgot(' Student@Example.com', headers={'Host': 'evil.example'}), (200, {'ok': True}))
         headers, mail = self.mails[0]
-        self.assertEqual((mail['to'], mail['from']), (['student@example.com'], 'SAT Prep <no-reply@example.com>'))
+        self.assertEqual((mail['to'], mail['from']), (['student@example.com'], "Conti's Review <no-reply@example.com>"))
         self.assertEqual(headers['Authorization'], 'Bearer re_test')
         self.assertTrue(headers['User-Agent'].startswith(app.APP_NAME + '/'))
         self.assertNotIn('evil', json.dumps(mail))
