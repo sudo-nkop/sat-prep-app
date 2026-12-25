@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the SAT Prep app on this laptop.
+# Run the Conti's Review app on this laptop.
 # Starts a local HTTP server (needed for the service worker / PWA) and opens the browser.
 set -euo pipefail
 
@@ -9,7 +9,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/www"
 
 URL="http://localhost:$PORT/"
-echo "▶  Serving SAT Prep at $URL"
+echo "▶  Serving Conti's Review at $URL"
 echo "    (Ctrl+C to stop)"
 
 # Open the browser after a short delay

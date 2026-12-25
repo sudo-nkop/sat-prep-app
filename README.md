@@ -1,6 +1,6 @@
-# SAT Prep
+# Conti's Review
 
-SAT Prep is a Digital SAT practice app that runs in any browser, installs on a phone as a PWA, and works offline once it has loaded. Every question has its own explanation for each wrong answer.
+Conti's Review is a Digital SAT practice app that runs in any browser, installs on a phone as a PWA, and works offline once it has loaded. Every question has its own explanation for each wrong answer.
 
 What it does:
 

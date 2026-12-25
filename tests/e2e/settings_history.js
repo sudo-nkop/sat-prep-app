@@ -165,7 +165,7 @@ const { check, section } = L;
       await a.page.click('#settings-btn');
       const [dl] = await Promise.all([a.page.waitForEvent('download'), a.page.click('#backup-save')]);
       const raw = fs.readFileSync(await dl.path(), 'utf8');
-      check(/^sat-prep-backup-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()) && !raw.includes('secret-token'), 'backup saved, without the login', dl.suggestedFilename());
+      check(/^contis-review-backup-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()) && !raw.includes('secret-token'), 'backup saved, without the login', dl.suggestedFilename());
       await a.ctx.close();
 
       const b = await L.openApp(browser, { storage: L.SKIPPED_PLAN });
@@ -177,7 +177,7 @@ const { check, section } = L;
       for (const body of ['not json', '{}', '[]', JSON.stringify({ app: 'sat-prep', type: 'progress-backup', v: 1, keys: { other: '1', 'sat-app:auth': '{"token":"x"}' } })]) {
         await page.evaluate(() => { const t = document.getElementById('app-toast'); if (t) t.textContent = ''; });
         await pick(body);
-        await page.waitForFunction(() => /isn't a SAT Prep backup/.test(document.getElementById('app-toast')?.textContent || ''), null, { timeout: 3000 });
+        await page.waitForFunction(() => /isn't a Conti's Review backup/.test(document.getElementById('app-toast')?.textContent || ''), null, { timeout: 3000 });
       }
       check(await page.evaluate(() => JSON.stringify(localStorage)) === before, 'bad files are refused and change nothing');
       const evil = JSON.parse(raw);
