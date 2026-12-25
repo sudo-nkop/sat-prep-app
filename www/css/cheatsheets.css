@@ -1,0 +1,160 @@
+/* Cheatsheets. Markup reference: docs/CHEATSHEETS.md */
+
+#screen-cheatsheets { max-width: 1000px; margin: 0 auto; }
+
+/* ── the list ── */
+.cheatsheet-list h3 { margin: 26px 0 10px; font: 600 15px/1.3 var(--sans); color: var(--muted); }
+.cheat-group { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.cheat-card {
+  position: relative; min-height: 72px; padding: 16px 48px 16px 18px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  text-align: left; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.cheat-card::after {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -5px;
+  border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg);
+}
+.cheat-card:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) { .cheat-card:hover { background: var(--card-hover); } }
+.cheat-card strong { display: block; font: 600 18px/1.25 var(--serif); color: var(--text-strong); }
+.cheat-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
+
+/* ── a sheet ── */
+.cheatsheet-content {
+  --cs-blue: #2c56b8;
+  --cs-blue-soft: #e3eafa;
+  --cs-hot-soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color: var(--text); font-size: 15.5px; line-height: 1.5;
+}
+[data-theme="dark"] .cheatsheet-content { --cs-blue: #92b2ff; --cs-blue-soft: #26376e; }
+
+.cs-status { padding: 40px 0 12px; color: var(--muted); }
+.cs-head { padding: 10px 2px 18px; }
+.cs-head h1 { margin: 0; font: 600 34px/1.1 var(--serif); letter-spacing: -0.015em; color: var(--text-strong); text-wrap: balance; }
+.cs-share { margin-top: 14px; }
+.cs-share p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+.cs-share strong { color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.cs-bubbles { display: flex; flex-wrap: wrap; gap: 5px; max-width: 420px; }
+.cs-bubbles i { width: 11px; height: 11px; border: 1.5px solid var(--border-strong); border-radius: 50%; }
+.cs-bubbles .on { background: var(--accent); border-color: var(--accent); }
+.cs-bubbles .maybe { background: var(--ember-soft); border-color: var(--accent); }
+.cs-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cs-jump button {
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: transparent; color: var(--text-strong); font-size: 14.5px; font-weight: 500; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .cs-jump button:hover { background: var(--card); } }
+
+/* Phone: one column. Wide screens: two columns read top to bottom, like a printed sheet. */
+.cs-body { columns: 2 400px; column-gap: 16px; }
+.cs-body > section {
+  break-inside: avoid; margin: 0 0 16px; padding: 18px 16px 18px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+.cs-body h2 { margin: 0 0 6px; font: 600 22px/1.2 var(--serif); color: var(--text-strong); outline: none; text-wrap: balance; }
+.cs-body h3 { margin: 18px 0 6px; font: 600 15.5px/1.35 var(--sans); color: var(--text-strong); }
+.cs-body p { margin: 0 0 10px; }
+.cs-body ul, .cs-body ol { margin: 0 0 10px; padding-left: 20px; }
+.cs-body li { margin: 4px 0; }
+.cs-body strong { color: var(--text-strong); font-weight: 600; }
+.cs-body section > :last-child { margin-bottom: 0; }
+
+/* figures: drawn at 320 units wide, so text is true size on a phone */
+.cs-fig { margin: 12px 0 14px; }
+.cs-fig > svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; overflow: visible; }
+.cs-fig figcaption { margin-top: 6px; color: var(--muted); font-size: 14px; text-align: center; text-wrap: balance; }
+.cs-fig text { font: 500 13px var(--sans); fill: var(--text); }
+.cs-fig .t-strong { font-weight: 600; fill: var(--text-strong); }
+.cs-fig .t-muted { fill: var(--muted); }
+.cs-fig .t-hot { font-weight: 600; fill: var(--accent-ink); }
+.cs-fig .t-blue { font-weight: 600; fill: var(--cs-blue); }
+.cs-fig .t-good { font-weight: 600; fill: var(--good); }
+.cs-fig .t-on { font-weight: 600; fill: var(--on-accent); }
+.cs-fig .mid { text-anchor: middle; }
+.cs-fig .end { text-anchor: end; }
+.cs-fig .grid { stroke: var(--border); stroke-width: 1; fill: none; }
+.cs-fig .axis { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.cs-fig .line { stroke: var(--text-strong); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cs-fig .hot { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cs-fig .blue { stroke: var(--cs-blue); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cs-fig .good { stroke: var(--good); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cs-fig .dash { stroke-dasharray: 5 5; }
+.cs-fig .thin { stroke-width: 1.3; }
+.cs-fig .f-hot { fill: var(--accent); stroke: none; }
+.cs-fig .f-blue { fill: var(--cs-blue); stroke: none; }
+.cs-fig .f-good { fill: var(--good); stroke: none; }
+.cs-fig .f-ink { fill: var(--text-strong); stroke: none; }
+.cs-fig .f-hot-soft { fill: var(--cs-hot-soft); stroke: none; }
+.cs-fig .f-blue-soft { fill: var(--cs-blue-soft); stroke: none; }
+.cs-fig .f-good-soft { fill: var(--good-soft); stroke: none; }
+.cs-fig .f-well { fill: var(--bg-2); stroke: none; }
+.cs-fig .f-card { fill: var(--card); }
+
+/* a formula worth memorizing, with what its letters mean */
+.cs-rule { margin: 10px 0; padding: 12px 14px; background: var(--bg-2); border-radius: 10px; color: var(--text-strong); font-size: 17px; text-align: center; overflow-x: auto; }
+.cs-rule small { display: block; margin-top: 4px; color: var(--text); font-size: 14px; line-height: 1.4; }
+
+/* name / formula or term / meaning rows */
+.cs-rows { margin: 10px 0; }
+.cs-rows > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
+.cs-rows > div:first-child { border-top: 0; }
+.cs-rows dt { color: var(--text-strong); font-weight: 600; }
+.cs-rows dd { margin: 0; min-width: 0; }
+.cs-given { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--cs-blue-soft); color: var(--text-strong); font-size: 13px; font-weight: 500; white-space: nowrap; }
+
+.cs-table { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 14.5px; line-height: 1.4; }
+.cs-table th, .cs-table td { padding: 8px 10px 8px 0; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.cs-table tr > :last-child { padding-right: 0; }
+.cs-table thead th { border-top: 0; color: var(--muted); font-weight: 500; }
+.cs-table tbody th { color: var(--text-strong); font-weight: 600; }
+
+.cs-body code { padding: 2px 7px; border-radius: 6px; background: var(--bg-2); color: var(--text-strong); font: 500 14px var(--mono); }
+.cs-rule code { padding: 0; font-size: 16px; }
+
+/* worked example */
+.cs-ex { margin: 14px 0 0; padding: 14px; border: 1px solid var(--border-strong); border-radius: 10px; }
+.cs-ex > p:first-child { color: var(--text-strong); font-weight: 500; }
+.cs-ex ol { margin-bottom: 8px; }
+.cs-ex > :last-child { margin-bottom: 0; }
+
+/* the mistake the test is waiting for */
+.cs-trap { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--cs-hot-soft); color: var(--text-strong); }
+.cs-trap b { font-weight: 600; }
+.cs-trap > :last-child { margin-bottom: 0; }
+
+/* example sentences: right and wrong */
+.cs-say { margin: 10px 0; padding: 0; list-style: none; font-family: var(--serif); font-size: 16.5px; line-height: 1.45; color: var(--text-strong); }
+.cs-body .cs-say { padding-left: 0; }
+.cs-say li { position: relative; margin: 8px 0; padding-left: 28px; }
+.cs-say li::before { position: absolute; left: 0; top: 0; font: 700 16px/1.5 var(--sans); }
+.cs-say .ok::before { content: "✓" / "Right:"; color: var(--good); }
+.cs-say .no::before { content: "✗" / "Wrong:"; color: var(--bad); }
+.cs-say small { display: block; color: var(--muted); font: 400 14px/1.4 var(--sans); }
+/* sentence parts */
+.s-subj { border-bottom: 3px solid var(--cs-blue); }
+.s-verb { border-bottom: 3px solid var(--accent); }
+.s-skip { color: var(--muted); }
+.s-mark { padding: 0 4px; border-radius: 4px; background: var(--mark-soft); color: var(--text-strong); font-weight: 700; }
+
+/* a short passage to practise on */
+.cs-text { margin: 10px 0; padding: 14px; border-radius: 10px; background: var(--bg-2); color: var(--text-strong); font: 400 16.5px/1.5 var(--serif); }
+.cs-text p:last-child { margin-bottom: 0; }
+
+/* steps in order */
+.cs-steps { margin: 10px 0; padding: 0; list-style: none; counter-reset: s; }
+.cs-body .cs-steps { padding-left: 0; }
+.cs-steps > li { position: relative; margin: 0; padding: 0 0 14px 40px; counter-increment: s; }
+.cs-steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px;
+  border: 1.5px solid var(--accent); border-radius: 50%; color: var(--accent-ink);
+  font: 600 14px/23px var(--sans); text-align: center;
+}
+.cs-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 30px; bottom: 4px; width: 1px; background: var(--border-strong); }
+.cs-steps > li:last-child { padding-bottom: 0; }
+
+.cheatsheet-content .katex { white-space: nowrap; }  /* never split an expression across lines */
+.cs-ex .katex-display, .cs-body .katex-display { margin: 0.4em 0; }
+
+@media (max-width: 380px) { .cs-body > section { padding-inline: 14px; } }
