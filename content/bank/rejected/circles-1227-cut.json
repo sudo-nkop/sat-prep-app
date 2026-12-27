@@ -1,0 +1,128 @@
+{
+ "questions": [
+  {
+   "id": "c-circles-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "prompt": "A circle has a radius of 9 inches. Its circumference is $k\\pi$ inches. What is the value of $k$?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "The circumference of a circle is $C = 2\\pi r = 2\\pi (9) = 18\\pi$ inches. So $k = 18$. Be careful not to confuse this with the area, $\\pi r^2 = 81\\pi$, which measures the region inside the circle rather than the distance around it.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as b-circles-0003 with the same radius: both are 2*pi*9 = 18*pi, one typed as k and one multiple choice. b-circles-0009 also ends in this exact step and the same k = 18 (area 81*pi, so r = 9). New numbers would not save it, because circumference from a given radius or diameter is also 0004, 0010, 0011 and 0017."
+  },
+  {
+   "id": "c-circles-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "prompt": "The equation $x^2 + y^2 - 6x + 8y = 0$ defines a circle in the $xy$-plane. What is the radius of the circle?",
+   "choices": {
+    "A": "$25$",
+    "B": "$10$",
+    "C": "$5$",
+    "D": "$\\sqrt{14}$"
+   },
+   "answer": "C",
+   "explanation": "Complete the square: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 0 + 9 + 16$, so $(x - 3)^2 + (y + 4)^2 = 25$. The radius is $\\sqrt{25} = 5$.",
+   "rationales": {
+    "A": "This is the value of $r^2$ after completing the square; the radius is its square root, 5.",
+    "B": "This is the diameter, twice the radius; the completed-square form gives $r^2 = 25$, so $r = 5$.",
+    "D": "This adds $6 + 8 = 14$ and takes the square root, instead of completing the square."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Same maths and the same question as b-circles-0091 (x^2 + y^2 - 6x + 4y - 12 = 0, radius?), down to the -6x term and the radius 5. b-circles-0093 asks for a radius from general form again, and 0095, 0096 and 0125 turn it into area, circumference and diameter. 0091 is at least as good: its wrong choices 12, 2*sqrt(3) and 25 come from commoner slips than sqrt(14) here."
+  },
+  {
+   "id": "c-circles-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "prompt": "A circle in the $xy$-plane has center $(-1, 4)$ and passes through the point $(3, 1)$. Which equation defines the circle?",
+   "choices": {
+    "A": "$(x + 1)^2 + (y - 4)^2 = 25$",
+    "B": "$(x + 1)^2 + (y - 4)^2 = 5$",
+    "C": "$(x - 3)^2 + (y - 1)^2 = 25$",
+    "D": "$(x - 1)^2 + (y + 4)^2 = 25$"
+   },
+   "answer": "A",
+   "explanation": "The radius is the distance from the center to $(3, 1)$: $\\sqrt{(3 - (-1))^2 + (1 - 4)^2} = \\sqrt{16 + 9} = 5$. So $r^2 = 25$ and the equation is $(x + 1)^2 + (y - 4)^2 = 25$.",
+   "rationales": {
+    "B": "This uses $r = 5$ on the right side instead of $r^2 = 25$.",
+    "C": "This uses the point on the circle as the center.",
+    "D": "This reverses the signs of the center's coordinates, placing the center at $(1, -4)$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Clone of b-circles-0046 (center (3, -2), point (6, 2)): center and point to equation, a 3-4-5 triangle, radius 5, and the same four choices (key, 5 in place of 25, the point used as the center, both signs flipped). b-circles-0043 does it a third time with 6-8-10."
+  },
+  {
+   "id": "c-circles-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "The equation $x^2 + y^2 + 4x - 10y = k$, where $k$ is a constant, defines a circle in the $xy$-plane with radius 7. What is the value of $k$?",
+   "choices": {
+    "A": "$49$",
+    "B": "$20$",
+    "C": "$-20$",
+    "D": "$78$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: $(x^2 + 4x + 4) + (y^2 - 10y + 25) = k + 4 + 25$, so $(x + 2)^2 + (y - 5)^2 = k + 29$. The radius is 7, so $k + 29 = 49$ and $k = 20$.",
+   "rationales": {
+    "A": "This sets $k$ equal to $r^2$, forgetting the 29 added to both sides when completing the square.",
+    "C": "This makes a sign error when moving the 29 to the other side.",
+    "D": "This adds 29 to 49 instead of subtracting it."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-explanation] Clone of b-circles-0094 (x^2 + y^2 + 2x - 6y = k, radius 5): the same stem with new numbers and the same four choices (the difference, r^2, the difference reversed, the sum). The rationale for -20 is also false: moving 29 across with the wrong sign gives 78, another listed choice, while -20 is 29 - 49. If it is kept, that rationale should read: This subtracts in the wrong order, $29 - 49$, instead of $49 - 29$."
+  },
+  {
+   "id": "b-circles-0123",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The graph of $2x^2 + 2y^2 + 6x - 10y = 1$ in the $xy$-plane is a circle. What is the diameter of the circle?",
+   "answer": "6",
+   "explanation": "Divide every term by $2$: $x^2 + y^2 + 3x - 5y = \\frac{1}{2}$. Complete the square by adding $\\frac{9}{4}$ and $\\frac{25}{4}$ to both sides: $\\left(x + \\frac{3}{2}\\right)^2 + \\left(y - \\frac{5}{2}\\right)^2 = \\frac{2}{4} + \\frac{9}{4} + \\frac{25}{4} = 9$. The radius is $3$, so the diameter is $2(3) = 6$.",
+   "reject_reason": "[template, near-duplicate] Third question on one routine: divide by the leading coefficient, complete the square, read off the size. b-circles-0122 (coefficient 3, area) and b-circles-0144 (coefficient 4, center and radius) should stay. It also repeats the arithmetic of b-circles-0121, with the halves 3/2 and 5/2 swapped between x and y, so both add 34/4. Of the three it is the closest to a known SAT practice item, 2x^2 - 6x + 2y^2 + 2y = 45, which asks for the radius."
+  },
+  {
+   "id": "b-circles-0134",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "In the $xy$-plane, the line $y = 2x + b$, where $b$ is a positive constant, is tangent to the circle $x^2 + y^2 = 20$. What is the value of $b$?",
+   "choices": {
+    "A": "$10$",
+    "B": "$-10$",
+    "C": "$2\\sqrt{5}$",
+    "D": "$20$"
+   },
+   "answer": "A",
+   "explanation": "At the point of tangency, the radius is perpendicular to the line, so it has slope $-\\frac{1}{2}$ and lies on $y = -\\frac{1}{2}x$. Substituting into $x^2 + y^2 = 20$ gives $\\frac{5}{4}x^2 = 20$, so $x = \\pm 4$, giving $(-4, 2)$ or $(4, -2)$. Then $b = y - 2x$ is $2 + 8 = 10$ or $-2 - 8 = -10$. Since $b > 0$, $b = 10$.",
+   "rationales": {
+    "B": "This is the $y$-intercept of the other tangent line with slope $2$, at $(4, -2)$, but $b$ must be positive.",
+    "C": "This is the radius of the circle; the $y$-intercept of the tangent line is farther from the origin than the point of tangency.",
+    "D": "This is $r^2$, not the $y$-intercept; setting $b$ equal to the constant of the circle's equation skips the perpendicular-radius step."
+   },
+   "reject_reason": "[near-duplicate] b-circles-0153 is the same question with y = x + b and x^2 + y^2 = 18. b-circles-0182 uses this same circle and the mirror image of this line, y = -2x + 10, so its stem gives away this answer, 10. The choice -10 is ruled out by the word positive in the stem, and graphing the other three values in Desmos settles it without the tangent idea."
+  }
+ ]
+}

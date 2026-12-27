@@ -568,7 +568,11 @@ def cmd_submit(a):
     if problems:
         sys.exit("Not saved:\n" + "\n".join(problems))
     save(stored(a.batch, a.role), data)
-    left = Counter(c["verdict"] for c in claims(a.batch).values()) if a.role == "trim" else Counter(d["decision"] for d in data["decisions"])
+    if a.role == "trim":
+        left = Counter(c["verdict"] for c in claims(a.batch).values())
+        left["keep"] = len(data.get("keep", []))  # "rate" counts the kept ones that need a second difficulty rating
+    else:
+        left = Counter(d["decision"] for d in data["decisions"])
     print(f"Saved {a.batch} {a.role}. {dict(left)}")
 
 
@@ -733,11 +737,12 @@ def outcome(batch):
                     r["dup_of"] = c["dup_of"]
         if r["verdict"] != "cut" and n in second:
             old, pair = q["difficulty"], (first[n], second[n])
-            # Solvers rate low, so two higher ratings move a label but lower ones only when one of them is two levels off.
+            # Solvers rate low, so two higher ratings move a label, but lower ones only when one of them is two levels off,
+            # and never by more than one level in a pass.
             if min(pair) > old:
                 r["relabel"] = [old, min(pair)]
             elif max(pair) < old and old - min(pair) >= 2:
-                r["relabel"] = [old, max(pair)]
+                r["relabel"] = [old, old - 1]
             elif first[n] != old:
                 r["rated"] = [old, *pair]
         out[qid] = r
@@ -777,19 +782,22 @@ def cmd_apply(a):
                 r.update(verdict="keep", note="its duplicate was cut instead")
                 continue
         gone.add(qid)
-    tally, report = Counter(), []
+    tally, books = Counter(), {}
+    book = lambda topic: books.setdefault(topic, ledger(topic))  # a batch may mix skills, or look again at audited questions
     for batch, (b, res) in ready.items():
-        led = ledger(b["topic"])
         trim = load(stored(batch, "trim"))
-        led.setdefault("batches", []).append(batch.rsplit("-", 1)[1])
-        keeps = led["keep"].setdefault(a.night, [])
+        if b["topic"] in SKILLS:
+            book(b["topic"]).setdefault("batches", []).append(batch.rsplit("-", 1)[1])
         for qid, r in res.items():
+            led = book(qs[qid]["topic"])
+            keeps = led["keep"].setdefault(a.night, [])
             tally["audited"] += 1
             if "rated" in r:
                 led.setdefault("ratings", {})[qid] = r.pop("rated")
                 tally["close call on difficulty"] += 1
             if r["verdict"] == "keep" and "relabel" not in r:
-                keeps.append(qid)
+                if qid not in led["changed"] and not any(qid in ids for ids in led["keep"].values()):
+                    keeps.append(qid)
                 tally["keep"] += 1
                 continue
             entry = dict(r, night=a.night)
@@ -797,16 +805,29 @@ def cmd_apply(a):
                 entry["verdict"] = "relabel"
             if "patch" in r and "answer" in r["patch"]:
                 entry["old_answer"] = qs[qid]["answer"]
+            for ids in led["keep"].values():
+                if qid in ids:
+                    ids.remove(qid)
+            earlier = led["changed"].get(qid)
+            if earlier and entry["verdict"] != "cut":  # a second look adds to the first, so the ledger can rebuild both
+                if earlier.get("patch"):
+                    entry["patch"] = {**earlier["patch"], **entry.get("patch", {})}
+                    entry["verdict"] = "fix"
+                    entry["flags"] = sorted(set(earlier.get("flags", [])) | set(entry.get("flags", [])))
+                    entry["why"] = " / ".join(x for x in (earlier.get("why"), entry.get("why")) if x)
+                if earlier.get("relabel"):
+                    entry["relabel"] = [earlier["relabel"][0], entry.get("relabel", earlier["relabel"])[1]]
             led["changed"][qid] = entry
-            changes[qid] = entry
+            changes[qid] = dict(r, night=a.night, verdict=entry["verdict"]) if earlier else entry
             tally[entry["verdict"]] += 1
             if "relabel" in r and entry["verdict"] != "relabel":
                 tally["relabel (with fix)"] += 1
         if trim.get("notes"):
-            led["notes"].append({"night": a.night, "batch": batch, "text": trim["notes"]})
-        save(LEDGER / f"{b['topic']}.json", led)
+            book(b["topic"] if b["topic"] in SKILLS else "mixed")["notes"].append({"night": a.night, "batch": batch, "text": trim["notes"]})
         for f in FLY.glob(f"{batch}.*json"):
             f.unlink()
+    for topic, led in books.items():
+        save(LEDGER / f"{topic}.json", led)
     cut = defaultdict(list)
     for f in source_files():
         text = f.read_text(encoding="utf-8")
