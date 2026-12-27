@@ -1,0 +1,257 @@
+{
+ "topic": "right-triangles-trig",
+ "blueprints": [
+  {
+   "id": "b-right-triangles-trig-1011",
+   "replaces": "b-right-triangles-trig-0046",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise that the steepest slope is the one with the greatest tangent, rise divided by horizontal distance.",
+   "stem": "Which conveyor belt makes the greatest angle with the horizontal?",
+   "setup": "Full prompt: 'A warehouse has four straight conveyor belts, each rising at a constant angle. Which conveyor belt makes the greatest angle with the horizontal?' Choices, all in the same form: A) 'A belt that rises $2$ feet over a horizontal distance of $14$ feet'  B) 'A belt that rises $3$ feet over a horizontal distance of $18$ feet'  C) 'A belt that rises $4$ feet over a horizontal distance of $36$ feet'  D) 'A belt that rises $5$ feet over a horizontal distance of $32$ feet'. Key B. Don't mention tangent in the prompt.",
+   "solution": "The angle with the horizontal has tangent $\\frac{\\text{rise}}{\\text{horizontal distance}}$, and for acute angles a greater tangent means a greater angle. The ratios are $\\frac{2}{14}\\approx 0.143$, $\\frac{3}{18}\\approx 0.167$, $\\frac{4}{36}\\approx 0.111$ and $\\frac{5}{32}\\approx 0.156$. The greatest is $\\frac{3}{18}$ (angles about $8.1^\\circ$, $9.5^\\circ$, $6.3^\\circ$, $8.9^\\circ$).",
+   "traps": [
+    "Looks only at the rise and takes the greatest, $5$ feet -> choice D",
+    "Looks only at the horizontal distance and takes the shortest, $14$ feet -> choice A",
+    "Uses horizontal distance divided by rise and takes the greatest quotient, $\\frac{36}{4}=9$ (or takes the longest belt) -> choice C"
+   ],
+   "why_this_level": "Level 1: one idea (compare rise over run) and four quick divisions; the decision is which quantity measures steepness.",
+   "unlike": "0083 and c-008 carry one ratio from one roof or ramp to another; 0076 multiplies by a given tangent. Here no length or ratio is asked for, only which angle is greatest. Keep the word 'conveyor belt', not 'ramp'.",
+   "review": {
+    "ok": true,
+    "note": "Computed: angles 8.1, 9.5, 6.3, 8.9 degrees; unique key. Every trap gives its choice. No length or ratio asked, so not a repeat of 0083 or 0076."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1012",
+   "replaces": "b-right-triangles-trig-0082",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read a tangent as a ratio of legs, not as the actual lengths, and match it to a triangle whose legs are a multiple of that ratio.",
+   "stem": "Which of the following could be the lengths of the legs of triangle $LMN$?",
+   "setup": "Full prompt: 'In right triangle $LMN$, angle $N$ is the right angle and $\\tan L=\\frac{5}{9}$. Which of the following could be the lengths of the legs of triangle $LMN$?' Choices: A) $LN=14$ and $MN=10$  B) $LN=15$ and $MN=27$  C) $LN=27$ and $MN=15$  D) $LN=81$ and $MN=25$. Key C. No context.",
+   "solution": "$\\overline{MN}$ is opposite angle $L$ and $\\overline{LN}$ is adjacent to it, so $\\tan L=\\frac{MN}{LN}$. With $MN=15$ and $LN=27$, $\\frac{15}{27}=\\frac{5}{9}$. The other pairs give $\\frac{10}{14}=\\frac{5}{7}$, $\\frac{27}{15}=\\frac{9}{5}$ and $\\frac{25}{81}$.",
+   "traps": [
+    "Adds $5$ to each part of the ratio instead of multiplying -> $LN=14$ and $MN=10$",
+    "Swaps opposite and adjacent (this is $\\tan M=\\frac{5}{9}$) -> $LN=15$ and $MN=27$",
+    "Squares both parts, as if a Pythagorean step kept the ratio -> $LN=81$ and $MN=25$"
+   ],
+   "why_this_level": "Level 1: one definition and one scale factor; the only decision is which leg is opposite angle L.",
+   "unlike": "0169 gives a tangent and asks for the same tangent after scaling; 1001 names the ratio of two lettered sides; 0124 (d2) needs an equation. Here a ratio is matched to possible lengths and nothing is solved for.",
+   "review": {
+    "ok": true,
+    "note": "Checked all four pairs: only 15/27 = 5/9; 27/15 is tan M. Unique key, level 1 honest."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1013",
+   "replaces": "b-right-triangles-trig-0043",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find the measure of an acute angle from the side opposite it and the hypotenuse, in a real object.",
+   "stem": "What is the measure of the angle that the bed makes with the horizontal?",
+   "setup": "Full prompt: 'The flat bed of a dump truck is $18$ feet long and is hinged at its rear end. The bed is raised so that its front end is $9$ feet higher than its rear end. What is the measure of the angle that the bed makes with the horizontal?' Choices: A) $27^\\circ$  B) $30^\\circ$  C) $45^\\circ$  D) $60^\\circ$. Key B. (Real dump beds rise to about $45^\\circ$ to $50^\\circ$, so $30^\\circ$ is believable.)",
+   "solution": "The bed is the hypotenuse, $18$, and the difference in height, $9$, is the leg opposite the angle $\\theta$. So $\\sin\\theta=\\frac{9}{18}=\\frac{1}{2}$ and $\\theta=30^\\circ$.",
+   "traps": [
+    "Treats $18$ feet as the horizontal distance: $\\tan\\theta=\\frac{1}{2}$, $\\theta\\approx 26.6^\\circ$ -> $27^\\circ$",
+    "Reads 'half' as half of a right angle -> $45^\\circ$",
+    "Uses cosine, so finds the angle the bed makes with the vertical -> $60^\\circ$"
+   ],
+   "why_this_level": "Level 1: one ratio and one well-known value; the single decision is that the bed is the hypotenuse.",
+   "unlike": "0038 gives the 30 degree angle and asks for a height; 1007 finds an angle from two legs of a rectangle; 0162 (d3) finds one inside a box. This starts from the hypotenuse and a height and asks for the angle. Explanation: say why tangent does not apply.",
+   "review": {
+    "ok": true,
+    "note": "arcsin(9/18) = 30; arctan(1/2) = 26.57, so 27 is a real slip. Reverse of 0038 with other numbers. In the rationale for 27 degrees, say 'about 26.6 degrees, which rounds to 27'."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1014",
+   "replaces": "c-right-triangles-trig-003",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a number in a Pythagorean equation that models a situation.",
+   "stem": "What is the best interpretation of $9$ in this context?",
+   "setup": "Full prompt: 'A buoy in a large lake is $6$ kilometers north and $d$ kilometers east of a dock. The equation $6^2+d^2=9^2$ represents this situation. What is the best interpretation of $9$ in this context?' Choices: A) 'The straight-line distance, in kilometers, from the dock to the buoy'  B) 'The distance, in kilometers, that the buoy is east of the dock'  C) 'The distance, in kilometers, that the buoy is north of the dock'  D) 'The total length, in kilometers, of a route from the dock that goes north and then east to the buoy'. Key A. Don't ask for $d$.",
+   "solution": "North and east are perpendicular, so the $6$-kilometer and $d$-kilometer distances are the legs of a right triangle. In $a^2+b^2=c^2$ the number squared alone, here $9$, is the hypotenuse: the straight line from the dock to the buoy. (Check: $d=\\sqrt{45}\\approx 6.7$, and the route north then east is about $12.7$ kilometers.)",
+   "traps": [
+    "Takes $9$ as the unknown leg, which is $d$ -> 'east of the dock'",
+    "Matches the wrong number: north of the dock is $6$ -> 'north of the dock'",
+    "Reads the plus sign as adding the two distances, which gives $6+d$, about $12.7$ -> 'total length of a route'"
+   ],
+   "why_this_level": "Level 1: one idea, no calculation; the answer follows from the shape of the equation.",
+   "unlike": "1002 asks for the equation from a story; 1008 (d2) interprets a trigonometric expression; 0227 sails ships at right angles and computes. Here the equation is given and a number in it is read. Don't name a real lake.",
+   "review": {
+    "ok": true,
+    "note": "One reading only: 9 is the hypotenuse; d = 6.7 and the two-part route is 12.7, so the wrong choices are false. Reads an equation; 1002 writes one."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1015",
+   "replaces": "b-right-triangles-trig-0007",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use a given sine and the side opposite the angle to find the hypotenuse, where the unknown is in the denominator of the ratio.",
+   "stem": "What is the length, in meters, of the shaft?",
+   "setup": "Full prompt: 'A straight mine shaft slopes downward from an entrance on level ground. The shaft makes an angle of $\\theta$ with the horizontal, where $\\sin\\theta=0.4$. The bottom end of the shaft is $90$ meters below the level of the entrance. What is the length, in meters, of the shaft?' Free response, answer 225. No other accepted form.",
+   "solution": "The shaft is the hypotenuse, $L$, and the $90$-meter depth is opposite $\\theta$. So $\\sin\\theta=\\frac{90}{L}=0.4$ and $L=\\frac{90}{0.4}=225$. Sense check: the shaft must be longer than the depth.",
+   "traps": [
+    "Multiplies instead of dividing, $90(0.4)$ -> enters 36, which is shorter than the depth",
+    "Finds the cosine first and divides by it, $\\frac{90}{\\sqrt{0.84}}\\approx 98.2$ -> enters 98.2",
+    "Finds the horizontal distance instead, $\\sqrt{225^2-90^2}\\approx 206.2$ -> enters 206.2"
+   ],
+   "why_this_level": "Level 1: one definition and one division. The only slip is multiplying, and a sense check catches it.",
+   "unlike": "0077 gives the hypotenuse and multiplies by 0.8; 0076 multiplies by a tangent; 0078 and 0079 need a second ratio. Here the hypotenuse is the unknown and the sine isn't from a familiar triple.",
+   "review": {
+    "ok": true,
+    "note": "90/0.4 = 225 exactly; likely wrong entries computed and all differ. The only live item with the hypotenuse unknown and a decimal sine."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1016",
+   "replaces": "b-right-triangles-trig-0044",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write an expression for a height that is a starting height plus a leg found with the tangent of a non-special angle.",
+   "stem": "Which expression represents the height, in feet, of the back wall?",
+   "setup": "Full prompt: 'The roof of a greenhouse slopes upward in a straight line from the top of its front wall to the top of its back wall. Both walls are vertical and stand on level ground. The front wall is $7$ feet high, and the horizontal distance between the walls is $10$ feet. If the roof makes an angle of $18^\\circ$ with the horizontal, which expression represents the height, in feet, of the back wall?' Choices: A) $10\\tan 18^\\circ$  B) $17\\tan 18^\\circ$  C) $7+10\\sin 18^\\circ$  D) $7+10\\tan 18^\\circ$. Key D. Ignore the thickness of the walls; don't mention it.",
+   "solution": "Draw a horizontal line from the top of the front wall to the back wall. It cuts off a right triangle with a horizontal leg of $10$ next to the $18^\\circ$ angle, and the roof is the hypotenuse. The vertical leg is $10\\tan 18^\\circ\\approx 3.25$. The back wall is $7$ feet more than that: $7+10\\tan 18^\\circ\\approx 10.25$ feet.",
+   "traps": [
+    "Stops at the extra height above the front wall, about $3.25$ -> $10\\tan 18^\\circ$",
+    "Adds the $7$ and the $10$ before using the tangent, about $5.52$ -> $17\\tan 18^\\circ$",
+    "Treats the $10$-foot horizontal distance as the sloped roof, about $10.09$ -> $7+10\\sin 18^\\circ$"
+   ],
+   "why_this_level": "Level 2: two steps from words (find the triangle, then add the wall it sits on) and a choice between sine and tangent; stopping early lands on a listed choice.",
+   "unlike": "c-006 and 1009 are one-ratio expressions with no added height; 0083 uses similar roofs; 0526 PR (d3) fits a box under a sloped ceiling. This is the only expression with a starting height and the only one that needs tangent.",
+   "review": {
+    "ok": true,
+    "note": "Values 3.25, 5.52, 10.09, 10.25: all distinct, one key. Sine/tangent choice and the added wall are both needed."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1017",
+   "replaces": "c-right-triangles-trig-005",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use a tangent and the area of a right triangle to find the scale factor and then a leg.",
+   "stem": "What is the length, in inches, of the longer leg of the patch?",
+   "setup": "Full prompt: 'A quilt patch is shaped like a right triangle. The tangent of the smaller acute angle of the patch is $\\frac{2}{3}$, and the area of the patch is $48$ square inches. What is the length, in inches, of the longer leg of the patch?' Choices: A) $8$  B) $6\\sqrt{2}$  C) $12$  D) $4\\sqrt{13}$. Key C.",
+   "solution": "The smaller acute angle is opposite the shorter leg, so the legs are $2x$ and $3x$. The area is $\\frac{1}{2}(2x)(3x)=3x^2=48$, so $x^2=16$ and $x=4$. The longer leg is $3x=12$. Check: $\\frac{1}{2}(8)(12)=48$ and $\\frac{8}{12}=\\frac{2}{3}$.",
+   "traps": [
+    "Gives the shorter leg, $2x$ -> $8$",
+    "Forgets the $\\frac{1}{2}$ in the area: $6x^2=48$, $x=2\\sqrt{2}$, $3x$ -> $6\\sqrt{2}$",
+    "Gives the longest side, $\\sqrt{8^2+12^2}$ -> $4\\sqrt{13}$"
+   ],
+   "why_this_level": "Level 2: three routine steps with one translation (a ratio becomes 2x and 3x); each stopping point or area slip is a listed choice.",
+   "unlike": "0124 uses the difference of the legs; 0228 (d3) uses a sum of tangents to get an area; 0532 PR (d3) uses a sine, a similar triangle and an area. Here one tangent and one area fix a leg.",
+   "review": {
+    "ok": true,
+    "note": "x = 4, legs 8 and 12, area 48. Missing one-half gives 6 sqrt 2; hypotenuse is 4 sqrt 13. Unique key."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1018",
+   "replaces": "b-right-triangles-trig-0181",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find a hypotenuse from a height and a special angle, then use a rate to turn that length into a time.",
+   "stem": "How many seconds does it take a passenger to travel from the bottom to the top?",
+   "setup": "Full prompt: 'A straight escalator makes a $30^\\circ$ angle with the horizontal and rises a vertical distance of $12$ meters from bottom to top. The escalator moves at a constant speed of $0.75$ meter per second along its slope. If a passenger stands still on the escalator, how many seconds does it take the passenger to travel from the bottom to the top?' Free response, answer 32. No other accepted form. (30 degrees and 0.75 meter per second are normal for long real escalators.)",
+   "solution": "The $12$-meter rise is opposite the $30^\\circ$ angle and the escalator is the hypotenuse, so its length is $\\frac{12}{\\sin 30^\\circ}=24$ meters. At $0.75$ meter per second along the slope the ride takes $\\frac{24}{0.75}=32$ seconds.",
+   "traps": [
+    "Divides the vertical rise by the speed, $\\frac{12}{0.75}$ -> enters 16",
+    "Multiplies the length by the speed, $24(0.75)$ -> enters 18 (or stops at the length and enters 24)",
+    "Uses cosine for the length, $\\frac{12}{\\cos 30^\\circ}\\div 0.75\\approx 18.48$ -> enters 18.47 or 18.48"
+   ],
+   "why_this_level": "Level 2: two steps from different topics, and the asked quantity (a time) isn't the side found first; the speed must be matched to the slope, not the height.",
+   "unlike": "0035 and 0038 are the bare 30-60-90 step; 0227 and 0521 PR use speeds at right angles or an angle that changes (d3). Here one length along a slope feeds a rate.",
+   "review": {
+    "ok": true,
+    "note": "Changed the numbers: 6 m at 30 degrees repeated the 6-12 triangle of 0035 and 0038, and a speed of 0.5 made two different slips give 12. Now rise 12 m, speed 0.75 m/s, answer 32; wrong entries are distinct. 0.75 m/s and 30 degrees are normal for long escalators."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1019",
+   "replaces": "b-right-triangles-trig-0151",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find a trigonometric ratio inside a described figure when no lengths are given, by choosing a convenient side length.",
+   "stem": "What is the value of $\\sin(\\angle BAE)$?",
+   "setup": "Full prompt: 'In square $ABCD$, point $E$ is the midpoint of side $\\overline{BC}$, and segment $\\overline{AE}$ is drawn. What is the value of $\\sin(\\angle BAE)$?' Choices: A) $\\frac{\\sqrt{5}}{5}$  B) $\\frac{1}{2}$  C) $\\frac{\\sqrt{3}}{3}$  D) $\\frac{2\\sqrt{5}}{5}$. Key A. State no side length; the explanation must say why any side length gives the same ratio.",
+   "solution": "Triangle $ABE$ has its right angle at $B$. Let the side of the square be $2$: then $AB=2$, $BE=1$ and $AE=\\sqrt{2^2+1^2}=\\sqrt{5}$. $\\overline{BE}$ is opposite angle $BAE$, so $\\sin(\\angle BAE)=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}\\approx 0.447$.",
+   "traps": [
+    "Uses the two legs, $\\frac{BE}{AB}$, which is the tangent -> $\\frac{1}{2}$",
+    "Treats $\\overline{AB}$ as the hypotenuse, so subtracts squares: $\\sqrt{2^2-1^2}=\\sqrt{3}$ and $\\frac{1}{\\sqrt{3}}$ -> $\\frac{\\sqrt{3}}{3}$",
+    "Uses the adjacent side, $\\frac{AB}{AE}$, which is the cosine -> $\\frac{2\\sqrt{5}}{5}$"
+   ],
+   "why_this_level": "Level 2: choose a length, find the hypotenuse, read one ratio. The missing lengths make students pause, and the tangent slip is a listed choice.",
+   "unlike": "0215 (d3) joins an equilateral triangle to a square; 0519 PR and 0259 (d3) work in rectangles with two linked triangles; 0171 changes a leg. No live item has a segment to a midpoint of a square's side.",
+   "review": {
+    "ok": true,
+    "note": "1/sqrt 5 = 0.447; tangent, cosine and the subtracted-squares slip give the other three. Any side length gives the same ratio. No live item uses this figure."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1020",
+   "replaces": "b-right-triangles-trig-0070",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn a percent comparison between a leg and the hypotenuse into a trigonometric ratio, with no lengths given.",
+   "stem": "What is the value of $\\sin P$?",
+   "setup": "Full prompt: 'In right triangle $PQR$, angle $R$ is the right angle. The length of $\\overline{QR}$ is $35\\%$ less than the length of $\\overline{PQ}$. What is the value of $\\sin P$?' Free response, answer 0.65. Accept .65 and 13/20.",
+   "solution": "$\\overline{PQ}$ is opposite the right angle, so it is the hypotenuse, and $\\overline{QR}$ is opposite angle $P$. $35\\%$ less than $PQ$ means $QR=(1-0.35)PQ=0.65\\,PQ$. So $\\sin P=\\frac{QR}{PQ}=0.65$. No side length and no Pythagorean step is needed.",
+   "traps": [
+    "Uses the percent itself instead of what remains -> enters 0.35",
+    "Finds the ratio for the other leg, $\\cos P=\\sqrt{1-0.65^2}\\approx 0.76$ -> enters 0.76 or 0.7599",
+    "Reads it as $PQ$ being $35\\%$ more than $QR$, $\\frac{1}{1.35}\\approx 0.74$ -> enters 0.74 or 0.7407"
+   ],
+   "why_this_level": "Level 2: one translation from words (percent less) plus matching two sides to a ratio when no lengths are given; about half will use 0.35 or look for lengths.",
+   "unlike": "0535 PR gives the hypotenuse as 4 times a leg and asks for a tangent as a root; 0129 (d3) compares segments of the hypotenuse. This is the only one that links a percent to a ratio.",
+   "review": {
+    "ok": true,
+    "note": "QR = 0.65 PQ, so sin P = 0.65. Wrong entries 0.35, 0.76, 0.74 recomputed. Only item linking a percent to a ratio."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1021",
+   "replaces": "b-right-triangles-trig-0063",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use complementary angles to rewrite a length when the given angle is measured from the vertical and the expressions use the other acute angle.",
+   "stem": "Which expression represents the height, in inches, of the top of the leg above the ground?",
+   "setup": "Full prompt: 'One leg of a camera tripod is straight and $56$ inches long. The bottom of the leg rests on level ground, and the leg makes an angle of $22^\\circ$ with a vertical line through the top of the leg. Which expression represents the height, in inches, of the top of the leg above the ground?' Choices, all with the complementary angle: A) $56\\sin 68^\\circ$  B) $56\\cos 68^\\circ$  C) $56\\tan 68^\\circ$  D) $\\frac{56}{\\sin 68^\\circ}$. Key A. The prompt must not mention $68^\\circ$.",
+   "solution": "The leg, the vertical height and the ground form a right triangle with hypotenuse $56$. The height is adjacent to the $22^\\circ$ angle, so it is $56\\cos 22^\\circ$. The angle between the leg and the ground is $90^\\circ-22^\\circ=68^\\circ$, and the height is opposite it, so the same height is $56\\sin 68^\\circ\\approx 51.9$ inches.",
+   "traps": [
+    "Finds cosine for the $22^\\circ$ angle and keeps cosine after changing to $68^\\circ$; this is the horizontal distance, about $21.0$ -> $56\\cos 68^\\circ$",
+    "Treats the $56$-inch leg as the horizontal side of the triangle, about $138.6$ -> $56\\tan 68^\\circ$",
+    "Divides instead of multiplying, as if the height were the hypotenuse, about $60.4$, longer than the leg itself -> $\\frac{56}{\\sin 68^\\circ}$"
+   ],
+   "why_this_level": "Level 2: two steps (place the angle, then move to its complement) and a cosine-for-sine slip that is a listed choice. Values are bare enough to check on a calculator, so it isn't a 3.",
+   "unlike": "c-006 has a 40 degree angle with the ground and choices in 40 degrees; 1009 divides by a cosine; 0064 is a bare cofunction match. Here the angle is from the vertical and the choices force the complement. The explanation should give both forms.",
+   "review": {
+    "ok": true,
+    "note": "56 cos 22 = 56 sin 68 = 51.9; others 21.0, 138.6, 60.4, so one key. In the explanation, say 'tripod leg' and 'side of the triangle' so that 'leg' never has two meanings."
+   }
+  },
+  {
+   "id": "b-right-triangles-trig-1022",
+   "replaces": "c-right-triangles-trig-009",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express the tangent of an angle formed by a line and the axes in terms of the constants in the line's equation.",
+   "stem": "Which expression is equal to $\\tan(\\angle OQP)$?",
+   "setup": "Full prompt: 'In the $xy$-plane, the graph of $ax+by=c$, where $a$, $b$, and $c$ are positive constants, intersects the $x$-axis at point $P$ and the $y$-axis at point $Q$. If $O$ is the origin, which expression is equal to $\\tan(\\angle OQP)$?' Choices: A) $\\frac{a}{b}$  B) $\\frac{b}{a}$  C) $\\frac{c}{a}$  D) $\\frac{c}{b}$. Key B.",
+   "solution": "At $P$, $y=0$, so $OP=\\frac{c}{a}$. At $Q$, $x=0$, so $OQ=\\frac{c}{b}$. The axes are perpendicular, so triangle $OPQ$ has its right angle at $O$. For angle $OQP$, the opposite side is $\\overline{OP}$ and the adjacent side is $\\overline{OQ}$: $\\tan(\\angle OQP)=\\frac{c/a}{c/b}=\\frac{b}{a}$. Check with $a=2$, $b=3$, $c=12$: $OP=6$, $OQ=4$, $\\tan(\\angle OQP)=\\frac{6}{4}=\\frac{3}{2}=\\frac{b}{a}$.",
+   "traps": [
+    "The shortcut that fails: the line has slope $-\\frac{a}{b}$ and 'tangent is slope', so drops the sign; that is the tangent of angle $OPQ$, at the $x$-axis -> $\\frac{a}{b}$",
+    "Finds $OP$, the side opposite the angle, and stops -> $\\frac{c}{a}$",
+    "Finds $OQ$, the side next to the angle, and stops; or reads $\\frac{c}{b}$ off $y=-\\frac{a}{b}x+\\frac{c}{b}$ -> $\\frac{c}{b}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of constants and links two ideas, intercepts of a line and a ratio in the right triangle the axes make. The natural shortcut (the size of the slope) gives a wrong choice, and c must be seen to cancel.",
+   "unlike": "0141 (d3) gives a ramp's slope k and asks for a cosine; 0184 gives angles of two lines and asks for a distance; 0232 has a numerical slope; 0140 and 0203 are in terms of side or ratio constants with no graph. The explanation must say which angle the slope describes.",
+   "review": {
+    "ok": true,
+    "note": "OP = c/a, OQ = c/b, tan OQP = b/a; confirmed with a=2, b=3, c=12 (choices 2/3, 3/2, 6, 4). The slope shortcut gives a/b, the angle at P, so level 3 is honest."
+   }
+  }
+ ]
+}

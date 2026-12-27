@@ -6,17 +6,21 @@
    "replaces": "b-area-volume-0187",
    "difficulty": 3,
    "type": "mc",
-   "subskill": "Relate the surface area of a solid made by gluing congruent cubes to the surface area of one cube, when only an unknown constant K is given.",
-   "stem": "Which expression gives the total surface area, in square centimeters, of one of the cubes in terms of $K$?",
-   "setup": "Bare solid, no story: \"Three identical cubes are glued together in a row, so that each cube is glued to the next along one entire face. The result is a rectangular prism with a total surface area of $K$ square centimeters.\" Then the stem. Choices: $\\frac{1}{3}K$, $\\frac{3}{8}K$, $\\frac{3}{7}K$ (key), $\\frac{1}{2}K$. Keep the four in the form fraction times K. Do not name the edge length or hint that faces are hidden; noticing that is the question.",
-   "solution": "Three separate cubes have 3(6) = 18 faces. There are 2 glued joints, and each joint hides 2 faces, one from each cube, so 4 faces are hidden and 14 show. The prism's surface area is 14 face areas: K = 14f, so f = K/14. One cube has 6 faces: 6f = 6K/14 = 3K/7. Check with edge 1: the prism is 3 by 1 by 1, K = 2(3 + 3 + 1) = 14, one cube has 6, and 6/14 = 3/7. Computed by counting exposed faces in Python: 14.",
+   "subskill": "Relate the surface area of one slab cut from a cube to the surface area of the whole cube, when only an unknown constant K is given.",
+   "stem": "Which expression gives the total surface area, in square centimeters, of one of the prisms in terms of $K$?",
+   "setup": "Bare solid, no story: \"A solid cube has a total surface area of $K$ square centimeters. The cube is cut into three identical right rectangular prisms by two cuts that are parallel to the same face of the cube.\" Then the stem. Choices: $\\frac{1}{3}K$, $\\frac{4}{9}K$, $\\frac{5}{9}K$ (key), $\\frac{2}{3}K$. Keep the four in the form fraction times K. Do not name the edge length or hint that the cuts make new faces; noticing that is the question.",
+   "solution": "Each face of the cube has area K/6. Each prism has two full square faces, area 2(K/6) = K/3, and four side faces that are each one third of a cube face, area 4(1/3)(K/6) = 2K/9. Total: 3K/9 + 2K/9 = 5K/9. Second route: the 2 cuts expose 2 new faces each, 4 in all, so the three prisms together have K + 4K/6 = 5K/3, and one has 5K/9. Check with edge 3: K = 54, a prism is 3 by 3 by 1 with surface area 2(9 + 3 + 3) = 30, and 30/54 = 5/9.",
    "traps": [
-    "Shortcut that fails: the prism is three cubes, so one cube has a third of its surface area (6/18) -> $\\frac{1}{3}K$",
-    "Removes one face per joint instead of two, so 16 faces show (6/16) -> $\\frac{3}{8}K$",
-    "Removes two faces from every cube, as if each cube were glued on both sides, so 12 faces show (6/12) -> $\\frac{1}{2}K$"
+    "Shortcut that fails: the prism is a third of the cube, so it has a third of the surface area -> $\\frac{1}{3}K$",
+    "Counts one new face for each cut instead of two: (K + 2K/6)/3 -> $\\frac{4}{9}K$",
+    "Takes a third of K and then adds both full square faces, 2(K/6), although a third of K already includes a share of the cube's two end faces -> $\\frac{2}{3}K$"
    ],
-   "why_this_level": "An answer in terms of an unspecified constant plus an unstated step: hidden faces must be counted before any fraction can be written. Dividing by 3 works for volume but not for surface area, and it lands on a choice. No numbers are given, so there is nothing to type into Desmos.",
-   "unlike": "0511 PR (rod cut into 5 cylinders, numeric, asks for a length); 0224 (painted cube cut up, counts of small cubes); 0213 (pyramid on a cube, numeric). None of them uses an unknown surface area. Keep it a row of three cubes; don't change it to two square prisms glued at their bases."
+   "why_this_level": "An answer in terms of an unspecified constant plus an unstated step: the cuts create new faces, so the pieces have more surface in total than the cube. Dividing by 3 works for volume but not for surface area, and it lands on a choice. No numbers are given.",
+   "unlike": "0511 PR (rod cut into 5 cylinders, numeric, asks for a length); 0224 (painted cube cut up, counts of small cubes); 0213 (pyramid on a cube, numeric). None of them uses an unknown surface area. Don't turn it into cubes or prisms glued together, which is a well-known textbook and exam set-up.",
+   "review": {
+    "ok": true,
+    "note": "Reworked. Three equal cubes joined in a row and compared with one cube is a standard textbook exercise, so the solid is now a cube cut into three slabs. Key 5/9 and every trap recomputed with fractions and checked with edge 3."
+   }
   },
   {
    "id": "b-area-volume-1012",
@@ -33,7 +37,11 @@
     "Shortcut that fails: squares the length ratio as if ABD and ABC were similar triangles -> $\\frac{T(k+1)^2}{k^2}$"
    ],
    "why_this_level": "Two linked ideas (equal heights, then part to whole) and an answer in terms of two other constants. The well-known 'square the ratio' rule is the tempting shortcut, and it fails because these triangles share a height and are not similar.",
-   "unlike": "b-area-volume-1006 (a line parallel to the base makes similar triangles, so the ratio is squared there; numeric). b-area-volume-1004 (two separate triangles, numeric factors). lines-angles-triangles items with D on BC ask only for angles."
+   "unlike": "b-area-volume-1006 (a line parallel to the base makes similar triangles, so the ratio is squared there; numeric). b-area-volume-1004 (two separate triangles, numeric factors). lines-angles-triangles items with D on BC ask only for angles.",
+   "review": {
+    "ok": true,
+    "note": "Solved independently and checked at k = 2, T = 6 (9; others 18, 4, 13.5). One answer, all traps reproduce their choices. Different from 1006, where triangles are similar."
+   }
   },
   {
    "id": "b-area-volume-1013",
@@ -42,15 +50,19 @@
    "type": "mc",
    "subskill": "Use the structure of a volume expression and a known height to find the base's side length in terms of x, then write the total surface area.",
    "stem": "Which expression gives the total surface area, in square centimeters, of the prism in terms of $x$?",
-   "setup": "Bare solid: \"A right rectangular prism has a square base. The height of the prism is $x + 3$ centimeters, and the volume of the prism is $4x^3 + 12x^2$ cubic centimeters, where $x > 0$.\" Then the stem. Choices: $8x^2 + 24x$, $16x^2 + 24x$ (key), $18x^2 + 48x$, $24x^2 + 48x$. Leave the volume expanded; do not state the side of the base.",
-   "solution": "Factor the volume with the given height in mind: 4x^3 + 12x^2 = 4x^2(x + 3). Volume = base area times height, so the base area is 4x^2 and each side of the square base is 2x. Total surface area = 2(4x^2) + 4(2x)(x + 3) = 8x^2 + 8x^2 + 24x = 16x^2 + 24x. Check at x = 1: height 4, volume 16, base area 4, side 2; surface area 2(4) + 4(2)(4) = 40, and 16 + 24 = 40. The other three give 32, 66 and 72 at x = 1.",
+   "setup": "Bare solid: \"A right rectangular prism has a square base. The height of the prism is $x + 3$ centimeters, and the volume of the prism is $4x^3 + 12x^2$ cubic centimeters, where $x > 0$.\" Then the stem. Choices: $8x^2 + 24x$, $12x^2 + 24x$, $16x^2 + 24x$ (key), $24x^2 + 48x$. Leave the volume expanded; do not state the side of the base.",
+   "solution": "Factor the volume with the given height in mind: 4x^3 + 12x^2 = 4x^2(x + 3). Volume = base area times height, so the base area is 4x^2 and each side of the square base is 2x. Total surface area = 2(4x^2) + 4(2x)(x + 3) = 8x^2 + 8x^2 + 24x = 16x^2 + 24x. Check at x = 1: height 4, volume 16, base area 4, side 2; surface area 2(4) + 4(2)(4) = 40, and 16 + 24 = 40. The other three give 32, 36 and 72 at x = 1.",
    "traps": [
     "Adds only the four side faces, 4(2x)(x + 3), and leaves out the two bases -> $8x^2 + 24x$",
-    "Shortcut that fails: factors the volume as x^2(4x + 12) and takes the base's side as x, ignoring that the height is given as x + 3: 2x^2 + 4x(4x + 12) -> $18x^2 + 48x$",
+    "Counts only one of the two square bases, 4x^2 + 4(2x)(x + 3) -> $12x^2 + 24x$",
     "Takes the square root of x^2 but not of 4, so the side is 4x: 2(4x^2) + 4(4x)(x + 3) -> $24x^2 + 48x$"
    ],
-   "why_this_level": "Links two ideas (dividing a volume by a height, and total surface area) through structure, with the answer as an expression. More than one factoring looks natural, and only the given height decides which is right. The base's side is never mentioned, so the unstated step is a square root of an expression.",
-   "unlike": "b-area-volume-1003 (term of a given surface area function is interpreted); 0152 and 0173 (square-based boxes with numeric volume, solve for a number); 0133 (difference of two cubes as an expression). No live item moves from a volume expression to a surface area expression."
+   "why_this_level": "Links two ideas (dividing a volume by a height, and total surface area) through structure, with the answer as an expression. The base's side is never mentioned, so the unstated steps are to divide the volume by the given height and then take the square root of an expression.",
+   "unlike": "b-area-volume-1003 (term of a given surface area function is interpreted); 0152 and 0173 (square-based boxes with numeric volume, solve for a number); 0133 (difference of two cubes as an expression). No live item moves from a volume expression to a surface area expression. b-equivalent-expressions-0246 PR gives all three edges, and 0225 PR there goes from a rectangle's area to its perimeter.",
+   "review": {
+    "ok": true,
+    "note": "Key confirmed with sympy and at x = 1 (40). Replaced the 18x^2 + 48x trap: it needed a height of 4x + 12, which contradicts the x + 3 in the prompt, so few students would choose it. The new trap leaves out one base."
+   }
   },
   {
    "id": "b-area-volume-1014",
@@ -67,7 +79,11 @@
     "Uses the diameter as the radius: pi d^2 (3d) -> $V(d) = 3\\pi d^3$"
    ],
    "why_this_level": "One translation from words, then a fraction squared inside a formula. Each common slip with diameter and radius lands on a choice, but there is only one idea.",
-   "unlike": "b-area-volume-1002 (area function of a triangle); 0202 and 0191 (numeric cylinders); 0531 PR (cone pile with height tied to radius, numeric). No cylinder item asks for a function."
+   "unlike": "b-area-volume-1002 (area function of a triangle); 0202 and 0191 (numeric cylinders); 0531 PR (cone pile with height tied to radius, numeric). No cylinder item asks for a function.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed: (3/4) pi d^3; at d = 2 the volume is 6 pi and the others give 3, 12 and 24 pi. Traps are the real diameter slips. No other cylinder function in the bank."
+   }
   },
   {
    "id": "b-area-volume-1015",
@@ -76,7 +92,7 @@
    "type": "mc",
    "subskill": "Choose the equation that models the surface area of an open-top box with a square bottom when the total area of material is known.",
    "stem": "Which equation can be used to find the value of $s$?",
-   "setup": "\"A wastebasket made of thin sheet metal has a square bottom, four rectangular sides, and no top. The bottom has sides that are $s$ inches long, and the wastebasket is $12$ inches tall. The total area of the sheet metal in the bottom and the four sides is $580$ square inches.\" Then the stem. Choices, all in the same form with 580 on the right: $s^2 + 48s = 580$ (key), $2s^2 + 48s = 580$, $s^2 + 12s = 580$, $4s^2 + 12s = 580$. The student does not have to solve it.",
+   "setup": "\"A wastebasket made of thin sheet metal has a square bottom, four rectangular sides, and no top. Each edge of the bottom is $s$ inches long, and the wastebasket is $12$ inches tall. The wastebasket is made with exactly $580$ square inches of sheet metal, with no overlap.\" Then the stem. Choices, all in the same form with 580 on the right: $s^2 + 48s = 580$ (key), $2s^2 + 48s = 580$, $s^2 + 12s = 580$, $4s^2 + 12s = 580$. The student does not have to solve it.",
    "solution": "The bottom is a square with area s^2. Each of the four sides is a rectangle s inches wide and 12 inches tall, with area 12s, so the four together have area 48s. There is no top, so the total is s^2 + 48s = 580. Check: s = 10 gives 100 + 480 = 580, a believable size for a wastebasket.",
    "traps": [
     "Counts a top as well as a bottom, the usual total surface area of a box -> $2s^2 + 48s = 580$",
@@ -84,7 +100,11 @@
     "Attaches the 4 to the square bottom instead of to the side faces -> $4s^2 + 12s = 580$"
    ],
    "why_this_level": "One translation from a described solid to an equation; the missing top is the detail that about half of students overlook. No solving, and only one idea.",
-   "unlike": "0533 PR (numeric level 3 tank with capacity in liters); 0077 and 0243 PR (open boxes folded from a sheet with cut corners); b-area-volume-1003 (interprets a term of a closed box). Nothing in the skill asks for the equation itself."
+   "unlike": "0533 PR (numeric level 3 tank with capacity in liters); 0077 and 0243 PR (open boxes folded from a sheet with cut corners); b-area-volume-1003 (interprets a term of a closed box). Nothing in the skill asks for the equation itself.",
+   "review": {
+    "ok": true,
+    "note": "s = 10 fits (100 + 480). Reworded: 'sides' meant two different things, and naming 'the bottom and the four sides' in the area sentence gave away the missing top, so the main trap would not have worked."
+   }
   },
   {
    "id": "b-area-volume-1016",
@@ -101,7 +121,11 @@
     "Uses the hectare factor, 10,000 square meters, in place of the square kilometer -> 4.5"
    ],
    "why_this_level": "One conversion from words, but the unit is squared and only the linear factor is given. The common slip, dividing by 1,000 once, gives the plausible entry 45.",
-   "unlike": "0040, 0052 and b-ratios-rates-units-0062 (feet to yards or meters to centimeters after finding a rectangle's area, small everyday objects). Here no dimensions are given, the direction is to the larger unit and the answer is below 1. b-area-volume-1005 converts hectares, with the squared factor supplied."
+   "unlike": "0040, 0052 and b-ratios-rates-units-0062 (feet to yards or meters to centimeters after finding a rectangle's area, small everyday objects). Here no dimensions are given, the direction is to the larger unit and the answer is below 1. b-area-volume-1005 converts hectares, with the squared factor supplied.",
+   "review": {
+    "ok": false,
+    "note": "Correct (0.045), but the same maths as at least four live items: 0040, 0052, b-ratios-rates-units-0061 and 0062 all turn on squaring a given linear conversion. A new pair of units and no dimensions makes it a shorter version of that template, not a better question."
+   }
   },
   {
    "id": "b-area-volume-1017",
@@ -118,7 +142,11 @@
     "Solves for the longer side and stops -> enters 15"
    ],
    "why_this_level": "Two or three honest steps: translate a ratio, solve one linear equation, then answer for the side that isn't the variable. Each early stop is a likely wrong entry.",
-   "unlike": "0168 (sides x and x + 4 with height x, a quadratic, level 3); 0045 and 0036 (all but one length given); 0140 (isosceles, height from a right triangle)."
+   "unlike": "0168 (sides x and x + 4 with height x, a quadratic, level 3); 0045 and 0036 (all but one length given); 0140 (isosceles, height from a right triangle).",
+   "review": {
+    "ok": true,
+    "note": "Solved: longer side 15, shorter side 10; area checks at 150. The wrong entries 5, 12.5 and 15 all follow from the stated slips. Distinct from 0045 and 0168."
+   }
   },
   {
    "id": "b-area-volume-1018",
@@ -135,7 +163,11 @@
     "Uses the total surface area, 6(9) = 54, in place of the volume: 54(5) -> 270"
    ],
    "why_this_level": "Two routine steps with nothing hidden. The one decision is that 'per cubic centimeter' calls for the volume, not a length or an area.",
-   "unlike": "0535 PR (pyramid, mass given, height asked, level 2); b-ratios-rates-units-0040 (volume given, so no solid); b-ratios-rates-units-0158 (prism with meters to centimeters). The skill has no simple density item."
+   "unlike": "0535 PR (pyramid, mass given, height asked, level 2); b-ratios-rates-units-0040 (volume given, so no solid); b-ratios-rates-units-0158 (prism with meters to centimeters). The skill has no simple density item.",
+   "review": {
+    "ok": true,
+    "note": "27(5) = 135; the traps give 15, 45 and 270. Pyrite does form cubes and its density is about 5.0 g/cm^3. No edge-to-mass item at this level in the bank."
+   }
   },
   {
    "id": "b-area-volume-1019",
@@ -152,7 +184,11 @@
     "Knows that volume is base area times height but swaps the two; the area of the bottom is w(w + 8) -> \"The area, in square inches, of the bottom of each drawer\""
    ],
    "why_this_level": "One idea: match three factors to three dimensions. Two of the factors are identified in the text, so the third is settled directly.",
-   "unlike": "b-area-volume-1003 (what the term 36x means in an expanded surface area function: a group of faces, level 2). Here it is a factor of a volume, and the answer is a single dimension."
+   "unlike": "b-area-volume-1003 (what the term 36x means in an expanded surface area function: a group of faces, level 2). Here it is a factor of a volume, and the answer is a single dimension.",
+   "review": {
+    "ok": true,
+    "note": "The factors w and w + 8 are the width and length, so 5 can only be the height. The other three choices are each false for the given function, and the key is the shortest choice. Keep 'height' out of the prompt."
+   }
   },
   {
    "id": "b-area-volume-1020",
@@ -169,7 +205,11 @@
     "Squares the radius, as in a volume formula: pi(4^2)(11) -> $176\\pi$"
    ],
    "why_this_level": "The formula is given, so there is one substitution after one plain decision (halve the diameter). No height has to be found.",
-   "unlike": "0184 and 0241 PR (a sector rolled into a cone, level 3); 0237 PR (similar cones); 0092 (label on a cylinder). No live item gives a formula to use, and none asks for a cone's lateral area."
+   "unlike": "0184 and 0241 PR (a sector rolled into a cone, level 3); 0237 PR (similar cones); 0092 (label on a cylinder). No live item gives a formula to use, and none asks for a cone's lateral area.",
+   "review": {
+    "ok": true,
+    "note": "pi(4)(11) = 44 pi; the traps give 60, 88 and 176 pi. The formula is supplied, 'no base' and 'does not overlap' settle the area, and the size is believable."
+   }
   },
   {
    "id": "b-area-volume-1021",
@@ -186,7 +226,11 @@
     "Adds 3 instead of multiplying by 3 -> 29"
    ],
    "why_this_level": "One idea and one step. The work is deciding that no squaring or cubing is needed, because only one dimension changes.",
-   "unlike": "c-area-volume-006 (every edge of a cube tripled, asks for the factor); 0108 (equal volumes, new height, numeric dimensions); c-area-volume-008 and 0161 (percent changes in two dimensions); b-area-volume-1004 (two triangles, level 2)."
+   "unlike": "c-area-volume-006 (every edge of a cube tripled, asks for the factor); 0108 (equal volumes, new height, numeric dimensions); c-area-volume-008 and 0161 (percent changes in two dimensions); b-area-volume-1004 (two triangles, level 2).",
+   "review": {
+    "ok": true,
+    "note": "3(26) = 78 for any radius and height. The wrong entries 234, 702 and 29 are natural. Different from c-006, which scales every edge."
+   }
   },
   {
    "id": "b-area-volume-1022",
@@ -203,7 +247,11 @@
     "Finds the perimeter, 2(8 + 6), instead of the area -> 28"
    ],
    "why_this_level": "Two short lengths and one product, with the vertices in order. The only thing to watch is a distance that crosses an axis.",
-   "unlike": "0002 (triangle with a vertex at the origin and no negative coordinates); 0187 (cut: scrambled vertices of a quadrilateral). b-linear-equations-two-var-0214 uses a rectangle but asks about a line."
+   "unlike": "0002 (triangle with a vertex at the origin and no negative coordinates); 0187 (cut: scrambled vertices of a quadrilateral). b-linear-equations-two-var-0214 uses a rectangle but asks about a line.",
+   "review": {
+    "ok": true,
+    "note": "Sides 8 and 6, area 48; the traps give 12, 16 and 28. Plain, but a fair level 1, and the skill has no coordinate item with lengths that cross an axis. Keep the vertices in order."
+   }
   }
  ]
 }

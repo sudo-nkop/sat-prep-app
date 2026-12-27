@@ -34,8 +34,10 @@ What we learned about running it:
 - **Pull requests 121 and 122 use the same ID for 113 different questions** (for example `b-agreement-0232`). If both are
   merged, `build_bank.py` keeps one of each pair and silently drops the other. Whichever is merged second needs new IDs
   for its 113 first.
-- `www/landing.html` says "6,600+ original questions" in three places. This branch alone goes below that; merged together
-  with 121 or 122 it may not. Check the count at merge time and change the number if needed.
+- `www/landing.html` says "6,600+ original questions" in three places. This branch has 5,853. With 121 and 122 merged as
+  well it is 6,500, or 6,613 once the 113 clashing IDs are renumbered. Change the number unless all of that happens.
+- The server test `test_one_address_cannot_push_out_a_slow_upload` failed in 2 of this branch's 26 CI runs and passed in
+  the rest, on the same server code as `main`. It depends on timing and needs a look by whoever owns the server.
 - The question format has no figures. Every maths sweep names reading a graph as the biggest gap against the real exam.
 - The exam scope in `RUBRIC.md` comes from general knowledge of the test. College Board's framework document couldn't be
   read from this environment, because its network settings block `satsuite.collegeboard.org`.
@@ -66,9 +68,25 @@ What the audit found most:
 - **Facts.** 88 texts stated something false. Every correction was checked against a source. Two core passages had a
   stray sentence from another passage in the middle.
 
+How the night ended: 5,853 live questions (6,678 on `main`), 1,056 cut, 761 fixed, 1,031 relabelled, 230 added. The
+last allowance ran out at about 08:30, so the final round of replacements stopped partway. `check_questions.py`,
+`content_check.js` (9 of 9) and `practice.js` (103 of 103) all pass on this bank.
+
 Next, in this order:
 
-1. Finish replacing cut questions (`nightly.py jobs`), smallest skills first. `content/audit/sweeps/` says what each
-   skill is missing.
-2. Second pass on the hard reading questions: two defensible answers and wrong choices nobody would pick.
-3. Even out the length of the choices in evidence-textual and rhetorical-synthesis, where the key is too often a long one.
+1. **Check the 83 maths drafts in `content/bank/incoming/`** (14 files, not in the live bank). They follow approved
+   blueprints, but no blind checker has seen them and some builders were cut off before their own final check. Fix what
+   `nightly.py lint <file>` reports first: five near-copies (`b-linear-inequalities-1015`, `-1017`, `b-linear-systems-1016`,
+   `-1022`, `b-nonlinear-functions-1017`) and a missing `domain` in `right-triangles-trig-1227bb`. Then `show <file> check1`
+   and `accept`.
+2. **Finish reviewing 41 new questions that are already in the bank.** They passed their blind checks but not the separate
+   search for look-alikes of known items: `b-boundaries-1001` to `-1011`, `b-evidence-textual-1001` to `-1010`,
+   `b-modifiers-1001` to `-1012`, `b-linear-equations-two-var-1011` to `-1016`, `b-lines-angles-triangles-1012` to `-1015`.
+   The 31 reading ones also need their real-world facts checked against sources. Earlier batches lost about 3% at the first
+   step, and about 7% needed a fact softened at the second.
+3. Review the 72 blueprints nobody has read yet (`content/audit/plans/*-1227b.json` for central-ideas, cross-text,
+   evidence-quantitative, evaluating-claims, one-variable-data, probability and sample-statistics). Their planners were cut
+   off, so treat them as drafts.
+4. More replacements for the smallest skills (`nightly.py jobs`). `content/audit/sweeps/` says what each skill is missing.
+5. Second pass on the hard reading questions: two defensible answers and wrong choices nobody would pick.
+6. Even out the length of the choices in evidence-textual and rhetorical-synthesis, where the key is too often a long one.

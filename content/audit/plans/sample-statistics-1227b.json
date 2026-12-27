@@ -1,0 +1,209 @@
+{
+ "topic": "sample-statistics",
+ "blueprints": [
+  {
+   "id": "b-sample-statistics-1011",
+   "replaces": "b-sample-statistics-0044",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Compare estimated percents for several groups when the random samples have different sizes: divide each count by its own sample size.",
+   "stem": "Based on the samples, which neighborhood is estimated to have the greatest percent of streetlights that are not working?",
+   "setup": "Put this table in `passage` in pipe format:\n| Neighborhood | Streetlights checked | Streetlights not working |\n| North | 40 | 5 |\n| East | 60 | 12 |\n| South | 150 | 24 |\n| West | 200 | 22 |\nPrompt: A city checked a random sample of the streetlights in each of four neighborhoods. The table shows the results. Then the stem. Choices in table order: North; East KEY; South; West.",
+   "solution": "Each neighborhood's estimate is the number not working divided by the number checked there. North 5/40 = 12.5%; East 12/60 = 20%; South 24/150 = 16%; West 22/200 = 11%. East has the greatest percent. South has the most broken lights in its sample only because far more lights were checked there than in East.",
+   "traps": [
+    "Compares the counts and picks the most lights not working, 24 -> South",
+    "Picks the neighborhood where the most lights were checked, 200 -> West",
+    "Divides the wrong way round, checked over not working (8, 5, 6.25, about 9.1), and picks a large quotient, or assumes that the smallest sample must give the greatest percent -> North"
+   ],
+   "why_this_level": "Level 1: one idea (each percent has its own base) and four short divisions. The only thing to misread is a count for a percent.",
+   "unlike": "0036 scales two samples to equal populations and asks for a difference in counts. 0080 compares three regions by their margins of error. 1008 scales one row of a one-way table. This one has no population and no margin: only the choice of base matters."
+  },
+  {
+   "id": "b-sample-statistics-1012",
+   "replaces": "b-sample-statistics-0167",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Scale a sample total to a population when the sample ratio is a number per item greater than 1, not a proportion.",
+   "stem": "Based on the sample, what is the best estimate of the number of people who crossed the bridge in cars that day?",
+   "setup": "On one day, $12{,}400$ cars crossed a bridge. A random sample of $250$ of these cars carried a total of $400$ people. Then the stem. Use exactly these facts and don't state the mean number of people per car.",
+   "solution": "The sample has 400/250 = 1.6 people per car. For all the cars that day, 1.6 x 12,400 = 19,840 people. The estimate must be greater than the number of cars, since every car carries at least one person, which is a quick check on the direction of the ratio. Answer: 19840, no other accepted form.",
+   "traps": [
+    "Divides the wrong way, 250/400 = 0.625, and multiplies by 12,400 -> 7750",
+    "Finds the people per car and stops -> 1.6",
+    "Adds the 150 extra people in the sample to the number of cars instead of scaling, 12,400 + 150 -> 12550"
+   ],
+   "why_this_level": "Level 1: two routine steps. The only decision is which way round the ratio goes, and common sense (more people than cars) checks it.",
+   "unlike": "0002, 0010 and 1008 scale a fraction of the sample that has a property. 0139 gives the mean and adds a margin of error, and 0123 finds a total, a mean, a margin and then an end of the range at level 3. This has one ratio above 1 and no margin of error."
+  },
+  {
+   "id": "b-sample-statistics-1013",
+   "replaces": "b-sample-statistics-0038",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Know that a sample mean estimates the population mean directly and is not multiplied up by the population size.",
+   "stem": "Based on the sample, which of the following is the best estimate of the mean waiting time, in minutes, for all $1{,}500$ appointments?",
+   "setup": "A clinic had $1{,}500$ appointments last month. In a random sample of $60$ of these appointments, the waiting times added up to $720$ minutes. Then the stem. Choices in increasing order: $0.48$; $12$ KEY; $300$; $18{,}000$.",
+   "solution": "The mean for the sample is 720/60 = 12 minutes. A mean describes a typical appointment, so the best estimate of the mean for all 1,500 appointments is the same 12 minutes. The population size matters only for a count or a total: the estimated total waiting time would be 12 x 1,500 = 18,000 minutes.",
+   "traps": [
+    "Divides the total for the sample by the number of appointments in the population, 720/1,500 -> $0.48$",
+    "Finds the mean, then multiplies it by 1,500/60 = 25 as if a mean had to be scaled up -> $300$",
+    "Gives the estimated total waiting time for all appointments instead of the mean, 12 x 1,500 -> $18{,}000$"
+   ],
+   "why_this_level": "Level 1: one division, and one idea (a mean carries over unchanged). The population size 1,500 is there to be left unused.",
+   "unlike": "0126, 0139 and 0166 give the sample mean and a margin of error. 0123 and 0182 build ranges from a sample total at level 3. No live question tests that the mean, unlike a count, is not scaled up."
+  },
+  {
+   "id": "b-sample-statistics-1014",
+   "replaces": "c-sample-statistics-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognize that the population size is what is needed to turn a sample percent into an estimated count.",
+   "stem": "Which additional piece of information is needed to estimate the number of tickets sold last year that were bought on the day of the show?",
+   "setup": "A theater looked at a random sample of $320$ of the tickets it sold last year. Of the tickets in the sample, $15\\%$ were bought on the day of the show. Then the stem. Choices, parallel noun phrases: (1) 'The total number of tickets the theater sold last year' KEY; (2) 'The number of tickets in the sample that were bought on the day of the show'; (3) 'The total number of shows the theater put on last year'; (4) 'The mean price of the tickets in the sample'. Don't offer 'the number of tickets not in the sample': with the 320 it would also be enough.",
+   "solution": "The sample suggests that about 15% of all tickets sold last year were bought on the day of the show. To turn that percent into a number of tickets, multiply it by the total number of tickets sold last year, which isn't given. The number in the sample is already known from the data, 0.15 x 320 = 48, and it says nothing about how many tickets there were in all.",
+   "traps": [
+    "Thinks the count in the sample is missing, though 0.15 x 320 = 48 already gives it -> 'The number of tickets in the sample that were bought on the day of the show'",
+    "Mixes up the unit, multiplying a percent of tickets by a number of shows -> 'The total number of shows the theater put on last year'",
+    "Confuses the number of tickets with ticket sales in money, for which a mean price would matter -> 'The mean price of the tickets in the sample'"
+   ],
+   "why_this_level": "Level 1: nothing to calculate; the one decision is what the 15% has to be a percent of.",
+   "unlike": "0002, 0021 and 1010 all state the population and ask for the number, the expression or its meaning. Here the population size is what's missing."
+  },
+  {
+   "id": "b-sample-statistics-1015",
+   "replaces": "b-sample-statistics-0097",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use the number of people surveyed in each subgroup, not the subgroup's percent, to tell which estimate is least precise.",
+   "stem": "For which age group is the margin of error for the estimated percent most likely the greatest?",
+   "setup": "Put this table in `passage` in pipe format:\n| Age group | Adults surveyed | Percent who said yes |\n| 18 to 34 | 104 | 39% |\n| 35 to 49 | 136 | 52% |\n| 50 to 64 | 110 | 66% |\n| 65 and older | 50 | 58% |\nPrompt: A health department surveyed a random sample of $400$ adults in a county and asked whether they had their blood pressure checked in the past year. The table shows the results by age group. For each age group, the department used the same method to estimate the percent of all the county's adults in that group who would say yes. Then the stem. Choices in table order: 18 to 34; 35 to 49; 50 to 64; 65 and older KEY.",
+   "solution": "With the same method, an estimate based on fewer randomly selected people has a greater margin of error. Only 50 adults aged 65 and older were surveyed, less than half as many as in any other group, so that group's estimate is the least precise. The size of the percent itself is not the reason to choose a group. (Planner's check only, not for the explanation: about 13.7 points for 65 and older and 8.4 to 9.4 for the others.)",
+   "traps": [
+    "Thinks a greater percent has a greater margin of error -> 50 to 64",
+    "Reverses the rule and picks the group with the most adults surveyed -> 35 to 49",
+    "Thinks the smallest percent is the least certain result -> 18 to 34"
+   ],
+   "why_this_level": "Level 1: one fact (fewer people, larger margin of error) and one decision, which column to look at.",
+   "unlike": "0043 and 0047 give two surveys and link their margins to their sample sizes in sentences. 0128 needs a square-root calculation for a subgroup. 1002 is about population size. Here a table offers a tempting second column, and the student has to see that each age group is a sample of its own size."
+  },
+  {
+   "id": "b-sample-statistics-1016",
+   "replaces": "b-sample-statistics-0194",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Read a two-way table of a random sample, use one row's total as the base, and scale to the population of that row's group.",
+   "stem": "Based on the sample, what is the best estimate of the number of follow-up appointments at the hospital last month that were missed?",
+   "setup": "Put this table in `passage` in pipe format, with no totals:\n| Appointment type | Kept | Missed |\n| First visit | 64 | 16 |\n| Follow-up | 102 | 18 |\n| Screening | 36 | 4 |\nPrompt: The table shows the results for a random sample of $240$ of the appointments scheduled at a hospital last month. A total of $1{,}400$ follow-up appointments were scheduled at the hospital last month. Then the stem.",
+   "solution": "The 1,400 is the number of follow-up appointments, so the fraction must be a fraction of the follow-up appointments in the sample. That row has 102 + 18 = 120 appointments, and 18/120 = 0.15 were missed. 0.15 x 1,400 = 210. Answer: 210, no other accepted form.",
+   "traps": [
+    "Uses the whole sample as the base, 18/240 x 1,400 -> 105",
+    "Uses missed over kept instead of missed over all follow-ups, 18/102 x 1,400 -> 247",
+    "Uses all the missed appointments in the sample, 38/240 x 1,400 -> 221.6 or 221.7"
+   ],
+   "why_this_level": "Level 2: the base has to be built from one row, and the stated 240 is a tempting wrong base that gives a clean, believable 105.",
+   "unlike": "1008 and 1004 use one-way tables whose whole column is the base. 0095 and 0226 give nested groups in sentences. b-two-variable-data-0098 has a two-way table with totals shown. Here no row total is shown and the population given is that of one row."
+  },
+  {
+   "id": "b-sample-statistics-1017",
+   "replaces": "b-sample-statistics-0024",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn a sample count into a population estimate and use it to answer a practical question that needs a whole number rounded up.",
+   "stem": "Based on the sample, what is the minimum number of buses the school should expect to need to carry all the students who plan to ride a bus?",
+   "setup": "A high school has $2{,}400$ students. In a random sample of $80$ of these students, $29$ said they plan to ride a school bus to the regional music festival. Each bus can carry $50$ students. Then the stem.",
+   "solution": "In the sample, 29/80 = 0.3625 of the students plan to ride a bus, so the estimate for the school is 0.3625 x 2,400 = 870 students. 870/50 = 17.4. Seventeen buses carry only 850 students, so 18 buses are needed. Answer: 18, no other accepted form.",
+   "traps": [
+    "Rounds 17.4 to the nearest whole number -> 17",
+    "Leaves the quotient unrounded -> 17.4",
+    "Finds the estimated number of riders and stops -> 870 (using all 2,400 students gives 48)"
+   ],
+   "why_this_level": "Level 2: scale up, divide by the bus size, then decide which way to round; the usual rounding rule gives 17.",
+   "unlike": "0002, 0049 and 0052 stop at the estimated count or work back to a population. No live question uses the estimate to make a decision with a second quantity."
+  },
+  {
+   "id": "b-sample-statistics-1018",
+   "replaces": "b-sample-statistics-0018",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Turn a stated difference between two population estimates into a condition on the sample and find a sample count.",
+   "stem": "How many of the adults in the sample prefer Saturday?",
+   "setup": "A town has $7{,}200$ adults. In a random sample of $180$ of these adults, each was asked whether he or she would prefer the town's yearly concert to be on a Friday or on a Saturday, and each chose one of the two days. Based on the sample, the number of adults in the town who prefer Saturday is estimated to be $1{,}200$ greater than the number who prefer Friday. Then the stem. Choices in increasing order: $30$; $75$; $105$ KEY; $120$.",
+   "solution": "Each adult in the sample stands for 7,200/180 = 40 adults in the town. A difference of 1,200 in the town is therefore a difference of 1,200/40 = 30 in the sample. If x adults in the sample prefer Saturday, then 180 - x prefer Friday, and x - (180 - x) = 30, so 2x = 210 and x = 105. Check: 105 - 75 = 30, and 30 x 40 = 1,200.",
+   "traps": [
+    "Finds the difference in the sample, 1,200/40, and stops -> $30$",
+    "Solves for the number who prefer Friday -> $75$",
+    "Splits the sample evenly and adds the whole difference to one side, 90 + 30 = 120, though that makes the difference 60 -> $120$"
+   ],
+   "why_this_level": "Level 2: a change from town to sample, then a short equation from a sum and a difference. Every wrong choice is a real stopping point or a common slip.",
+   "unlike": "0100 goes forwards from sample counts to a difference in the population. 0055, 0052 and 0106 recover one number from one estimate. Here only the difference is given, and the sample size supplies the second condition."
+  },
+  {
+   "id": "b-sample-statistics-1019",
+   "replaces": "b-sample-statistics-0050",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret the constant in an equation that turns a sample count into a population estimate.",
+   "stem": "Which of the following is the best interpretation of $40$ in this context?",
+   "setup": "A researcher asked a random sample of $150$ of a town's adults whether they had donated blood in the past year. The equation $y = 40x$ gives the estimated number $y$ of the town's adults who donated blood in the past year if $x$ adults in the sample said yes. Then the stem. Don't state the town's population. Choices, similar in length: (1) 'For each adult in the sample who said yes, an estimated $40$ of the town's adults donated blood.' KEY; (2) 'For each of the town's adults who donated blood, an estimated $40$ adults in the sample said yes.'; (3) 'If no adults in the sample said yes, an estimated $40$ of the town's adults donated blood.'; (4) 'For any number of yes answers in the sample, an estimated $40\\%$ of the town's adults donated blood.'",
+   "solution": "In y = 40x, each increase of 1 in x raises y by 40. Since x counts yes answers in the sample and y is the estimated number of donors in the town, each yes in the sample stands for about 40 donors in the town. This is the town's number of adults divided by the sample size, so the town has 40 x 150 = 6,000 adults. With x = 0 the estimate is 0, not 40, and the percent estimate depends on x: it is x out of 150.",
+   "traps": [
+    "Swaps the roles of x and y, sample and town -> 'For each of the town's adults who donated blood, an estimated 40 adults in the sample said yes'",
+    "Reads 40 as a starting value, the way b works in y = mx + b -> 'If no adults in the sample said yes, an estimated 40 of the town's adults donated blood'",
+    "Reads the multiplier 40 as the percent of the town with the property -> 'For any number of yes answers in the sample, an estimated 40% of the town's adults donated blood'"
+   ],
+   "why_this_level": "Level 2: no calculation, but the student has to connect a slope with the way a sample stands for a population, and one wrong choice only swaps the two groups.",
+   "unlike": "1010 gives a finished number, 960, and asks what it means. 1006 uses the same scale factor to find a change and never shows it. 0021 asks which expression to use. Linear-model questions interpret slopes for time or cost, not for a sample."
+  },
+  {
+   "id": "b-sample-statistics-1020",
+   "replaces": "b-sample-statistics-0093",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Compare the make-up of a sample with the make-up of the population and find the group that is underrepresented.",
+   "stem": "The riders of which line make up a smaller percent of the sample than of all the daily riders?",
+   "setup": "Put this table in `passage` in pipe format:\n| Train line | Riders in the sample | All daily riders |\n| Red | 60 | 8,000 |\n| Blue | 75 | 11,200 |\n| Green | 65 | 13,600 |\n| Orange | 50 | 7,200 |\nPrompt: A transit agency surveyed $250$ of a city's $40{,}000$ daily train riders. Each daily rider uses exactly one of four lines. The table shows the number of riders of each line in the sample and in the city. Then the stem. Don't say how the 250 were chosen, and don't call the sample random. Choices in table order: Red; Blue; Green KEY; Orange.",
+   "solution": "Compare each line's share of the sample with its share of all riders. Red: 60/250 = 24% and 8,000/40,000 = 20%. Blue: 75/250 = 30% and 11,200/40,000 = 28%. Green: 65/250 = 26% and 13,600/40,000 = 34%. Orange: 50/250 = 20% and 7,200/40,000 = 18%. Only Green has a smaller share of the sample than of the riders, so the sample underrepresents Green line riders. A quicker route: a sample with the city's make-up would have 34% of 250 = 85 Green riders, and it has only 65.",
+   "traps": [
+    "Picks the line with the fewest riders in the sample, without comparing it with the city -> Orange",
+    "Reverses the comparison and picks the line whose share of the sample is furthest above its share of the riders, 24% against 20% -> Red",
+    "Picks the line with the most riders in the sample and takes the comparison no further -> Blue"
+   ],
+   "why_this_level": "Level 2: the counts have to become shares of two different totals before they can be compared, and the smallest count in the table belongs to the wrong line.",
+   "unlike": "0019, 0022 and 0102 describe a poor sample in words and ask why it fails. 0163 and 0202 weight groups to combine estimates. No live question uses data to check whether a sample matches its population."
+  },
+  {
+   "id": "b-sample-statistics-1021",
+   "replaces": "b-sample-statistics-0154",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Keep to the unit that was sampled: a random sample of purchases supports a conclusion about purchases, not about the people who made them.",
+   "stem": "Which of the following conclusions is best supported by this information?",
+   "setup": "A high school cafeteria selected a random sample of $400$ of the lunches it sold last month. Of the lunches in the sample, $30\\%$ were bought by ninth graders. Then the stem. No margin of error. Choices, all starting with 'About $30\\%$ of' and similar in length: (1) 'About $30\\%$ of all the lunches the cafeteria sold last month were bought by ninth graders.' KEY; (2) 'About $30\\%$ of the students who bought lunches at the cafeteria last month were ninth graders.'; (3) 'About $30\\%$ of the school's ninth graders bought at least one lunch at the cafeteria last month.'; (4) 'About $30\\%$ of the lunches the cafeteria sold on each day last month were bought by ninth graders.'",
+   "solution": "The items chosen at random were lunches, from all the lunches sold last month, so the 30% estimates the share of last month's lunches that ninth graders bought. It does not give the share of buyers who are ninth graders, because one student can buy many lunches: a few ninth graders who bought lunch every day could account for 30% of the lunches. It also doesn't say what fraction of ninth graders bought lunch, or that the share was the same every day.",
+   "traps": [
+    "Turns a percent of lunches into a percent of students, as if every buyer bought the same number of lunches -> 'About 30% of the students who bought lunches at the cafeteria last month were ninth graders'",
+    "Reverses the percent, from 'of lunches, by ninth graders' to 'of ninth graders, bought lunch' -> 'About 30% of the school's ninth graders bought at least one lunch at the cafeteria last month'",
+    "Applies a result for the whole month to every single day -> 'About 30% of the lunches the cafeteria sold on each day last month were bought by ninth graders'"
+   ],
+   "why_this_level": "Level 2: no arithmetic, but all four choices use the same 30%, and the first wrong one sounds the same until the student asks what was counted.",
+   "unlike": "0017, 0114 and 0142 stretch the result to a wider population of the same things. 0203 estimates a number of residents from sampled households. 0085 is about one individual against a mean. Here the population of lunches is right and the unit (lunch or student) decides."
+  },
+  {
+   "id": "b-sample-statistics-1022",
+   "replaces": "b-sample-statistics-0198",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "See that choosing individuals at random gives larger groups more chances to be chosen, so an estimate of the mean per group is too high.",
+   "stem": "Which of the following best describes how the mean of the $100$ answers most likely compares with the actual mean number of registered children per family?",
+   "setup": "A youth sports program has a list of all $1{,}500$ children registered in it. Many families have more than one registered child. To estimate the mean number of registered children per family for all families with at least one registered child, a coordinator randomly selected $100$ children from the list and asked each one how many children in his or her family are registered. Then the stem. Choices, all as 'It is likely ..., because ...': (1) 'It is likely greater, because families with more registered children are more likely to be selected.' KEY; (2) 'It is likely greater, because families with no registered children are not on the list.'; (3) 'It is likely less, because only some of the registered children were selected.'; (4) 'It is likely about equal, because the children were selected at random from the full list.' Keep the words 'for all families with at least one registered child': they rule out the second choice.",
+   "solution": "The children were chosen at random, but the mean asked for is per family. A family with 3 registered children is on the list 3 times and has 3 chances to be chosen; a family with 1 child has only 1. Larger families are therefore overrepresented among the answers, which makes the mean of the answers likely greater than the mean per family. A small example for the explanation: suppose there are only two families, one with 1 registered child and one with 3. The mean per family is (1 + 3)/2 = 2, but the four children would answer 1, 3, 3, 3, whose mean is 10/4 = 2.5. Families with no registered children don't matter, because the mean is defined only for families with at least one. (Planner's check with 700, 250 and 100 families of 1, 2 and 3 children, 1,500 children in all: 1.43 per family, but 1.73 on average in the children's answers.)",
+   "traps": [
+    "Right direction, wrong reason: forgets that the mean asked for already leaves out families with no registered children -> 'It is likely greater, because families with no registered children are not on the list'",
+    "Thinks a part of the population must give a smaller mean than the whole -> 'It is likely less, because only some of the registered children were selected'",
+    "The shortcut: sees 'randomly selected' from a complete list and stops, though it is children, not families, that had equal chances -> 'It is likely about equal, because the children were selected at random from the full list'"
+   ],
+   "why_this_level": "Level 3: two linked ideas, which unit had an equal chance of being chosen and how that moves a mean. The shortcut that fails is 'random sample from the full list, so no bias', the rule that works in almost every easier question of this skill.",
+   "unlike": "1003 and 0111 are about people or fish a plan misses; here nobody is missed and the list is complete. 0189 is a systematic sample that always lands on the emptiest crossing. 0221 compares plans by whether each student has an equal chance. 0203 samples households to count residents. This is the only one where equal chances for individuals mean unequal chances for families."
+  }
+ ]
+}
