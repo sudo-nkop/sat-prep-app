@@ -38,8 +38,8 @@ For every question ask: would a College Board editor let this through? If not, n
 | `wrong-skill` | Tests a different skill from the one it's filed under. Patch `topic`. |
 | `format` | Breaks the format in `content/CONTENT_SPEC.md`. |
 
-A wrong difficulty label is not a flag. You rate difficulty before you see the label; the tool sets the label to the
-middle value of the old label and two independent blind ratings.
+A wrong difficulty label is not a flag. You rate difficulty before you see the label. The tool moves a label only on
+strong evidence from two independent blind ratings, and records the close calls for a separate calibration of each skill.
 
 ## What the exam tests
 
@@ -84,13 +84,15 @@ Real people and events must be described correctly. Invented researchers are fin
 
 ## Difficulty
 
-Rate how many real test-takers would miss it, not how hard it feels to you.
+Rate against the real exam, where roughly a third of the questions are labelled hard. Hard there means most students miss
+it. You will find nearly all of them easy, as top scorers do, so don't rate your own effort. If almost everything in a
+batch looks like a 1 or a 2 to you, you are rating too low.
 
 | | Math | Reading and Writing |
 |---|---|---|
-| **1** most get it | One idea, one or two routine steps. | The answer is close to something said outright; wrong choices clash with the text. Conventions: the rule is in plain sight. |
+| **1** most get it | One idea, one or two routine steps, nothing to misread. | The answer is close to something said outright; wrong choices clash with the text. Conventions: the rule is in plain sight. |
 | **2** about half | Two or three steps or one translation from words; a common slip lands on a listed choice. | Needs the whole text; one wrong choice is tempting. |
-| **3** most miss it | Needs an insight the wording doesn't signal, or links two ideas, and the natural shortcut lands on a wrong choice. | Two wrong choices survive a careful first read, and a qualification, scope or unstated step decides. Conventions: the structure hides the rule and two choices sound right. |
+| **3** most miss it | Any one of these: an unknown constant or a condition to turn into an equation; two linked ideas; reasoning about how a change moves a mean, median or spread; a claim that must hold in every case; a base or unit that changes along the way; an answer in terms of other constants. The natural shortcut lands on a wrong choice. | Two wrong choices survive a careful first read, and a qualification, scope or unstated step decides; or the prose is dense or literary. Conventions: the structure hides the rule and two choices sound right. |
 
 Never 3: a textbook template with ugly numbers, a question Desmos answers directly, a long story with simple arithmetic,
 or a text whose only obstacle is vocabulary.

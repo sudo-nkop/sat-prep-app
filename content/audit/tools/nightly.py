@@ -730,9 +730,14 @@ def outcome(batch):
                 elif c.get("dup_of"):
                     r["dup_of"] = c["dup_of"]
         if r["verdict"] != "cut" and n in second:
-            level = sorted([q["difficulty"], first[n], second[n]])[1]
-            if level != q["difficulty"]:
-                r["relabel"] = [q["difficulty"], level]
+            old, pair = q["difficulty"], (first[n], second[n])
+            # Solvers rate low, so two higher ratings move a label but lower ones only when one of them is two levels off.
+            if min(pair) > old:
+                r["relabel"] = [old, min(pair)]
+            elif max(pair) < old and old - min(pair) >= 2:
+                r["relabel"] = [old, max(pair)]
+            elif first[n] != old:
+                r["rated"] = [old, *pair]
         out[qid] = r
     return out
 
@@ -778,6 +783,9 @@ def cmd_apply(a):
         keeps = led["keep"].setdefault(a.night, [])
         for qid, r in res.items():
             tally["audited"] += 1
+            if "rated" in r:
+                led.setdefault("ratings", {})[qid] = r.pop("rated")
+                tally["close call on difficulty"] += 1
             if r["verdict"] == "keep" and "relabel" not in r:
                 keeps.append(qid)
                 tally["keep"] += 1

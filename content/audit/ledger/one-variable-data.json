@@ -1,0 +1,197 @@
+{
+ "topic": "one-variable-data",
+ "keep": {
+  "1227": [
+   "c-one-variable-data-002",
+   "c-one-variable-data-004",
+   "b-one-variable-data-0122",
+   "b-one-variable-data-0173",
+   "c-one-variable-data-007",
+   "b-one-variable-data-0125",
+   "b-one-variable-data-0127",
+   "b-one-variable-data-0134",
+   "b-one-variable-data-0136",
+   "b-one-variable-data-0137",
+   "b-one-variable-data-0143",
+   "b-one-variable-data-0144",
+   "b-one-variable-data-0152",
+   "b-one-variable-data-0166",
+   "b-one-variable-data-0169",
+   "b-one-variable-data-0174"
+  ]
+ },
+ "changed": {
+  "c-one-variable-data-001": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 9 only says it is 'the fourth value in the list', which nobody would give as a mean. 9 is the range, 13 - 4, and mixing up range and mean is the real error behind this choice, so a student who picks 9 is never told what went wrong.",
+   "patch": {
+    "rationales.A": "This is the range, $13 - 4 = 9$, which measures how spread out the values are, not their average."
+   },
+   "night": "1227"
+  },
+  "c-one-variable-data-003": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The rationale for 84 is garbled: 'requires the total to rise by 10 x 2 = 20 above an 80 score'. Read plainly it is false, because the total rises by 100 (from 720 to 820). What it means is that the tenth score must be 20 points above 80.",
+   "patch": {
+    "rationales.A": "This adds 2 points to the new mean, but the tenth score has to raise the mean of all 10 scores from 80 to 82, so it must be $10 \\times 2 = 20$ points above 80."
+   },
+   "night": "1227"
+  },
+  "c-one-variable-data-005": {
+   "verdict": "fix",
+   "flags": [
+    "format",
+    "wrong-explanation"
+   ],
+   "why": "The stem says 'a frequency table shows' but strings the data into a sentence ('0 pets: 6 students; 1 pet: 7 students'); the exam would show the table itself, as b-one-variable-data-0011 and b-one-variable-data-0062 do. Also, the rationale for 2 says it is the middle of the list of categories, but the middle of 0, 1, 2, 3 is 1.5, which is another choice. 2 is the middle of 1, 2, 3.",
+   "patch": {
+    "prompt": "Twenty students were asked how many pets they own. The results are shown in the table.\n\n| Pets owned | Number of students |\n| 0 | 6 |\n| 1 | 7 |\n| 2 | 4 |\n| 3 | 3 |\n\nWhat is the median number of pets owned by the 20 students?",
+    "rationales.C": "This is the middle of 1, 2, and 3, which leaves out the students with no pets and ignores the counts. Only $4 + 3 = 7$ of the 20 students own 2 or more pets, so the 10th and 11th values are less than 2."
+   },
+   "night": "1227"
+  },
+  "c-one-variable-data-006": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for the mean of 43 says the student 'adds the 20 but forgets the decrease of 5'. That gives 42 + 20/15, about 43.3, not 43. The slip that does give 43 is subtracting the 5 only once: 20 - 5 = 15, and 15/15 = 1.",
+   "patch": {
+    "rationales.B": "This counts the decrease of 5 only once: $20 - 5 = 15$ would raise the mean by 1. But each of the 7 lower values drops by 5, so the sum changes by $-35 + 20 = -15$ and the mean falls."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0126": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "'If the median commute time must be in the interval ... what is the greatest possible value of k' can be read as a given condition instead of a guarantee, and then the answer is 5: with k = 5 the 25th and 26th times can be 28 and 36, so the median is 32, inside the interval. The key 4 needs the guarantee reading. The answer is typed, so no choices steer the student to it.",
+   "patch": {
+    "prompt": [
+     [
+      "If the median commute time must be in the interval from 30 to 40 minutes, what is the greatest possible value of $k$?",
+      "What is the greatest value of $k$ for which the table guarantees that the median commute time is in the interval from 30 to 40 minutes?"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0153": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 'More students scored from 75 to 98 than from 52 to 75' blames 'a wider span of scores', but the two spans are equal: 98 - 75 = 23 and 75 - 52 = 23. The described mistake can't lead to this choice.",
+   "patch": {
+    "rationales.D": "The median is the 11th of the 21 scores in order, with 10 scores before it and 10 after it, so the summary does not show that more students are in the upper part than in the lower part."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0158": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The hard step is why replacing 50 with 30 beats removing 10, and nothing explains it. The rationale for 'Removing 10' says the rest is 'evenly spread over a range of 30', but the key's data also has a range of 30. The explanation just works out four standard deviations from the formula, which the exam never asks for, and gives no idea a student could reuse.",
+   "patch": {
+    "explanation": "Adding 5 to every value shifts the data without changing the spread, and adding a 30 leaves both extremes, 10 and 50, in place. The other two changes each take out an extreme value. Removing 10 leaves 20, 30, 40, 50. Replacing 50 with 30 leaves 10, 20, 30, 30, 40: four values spaced exactly like 20, 30, 40, 50, plus a second 30 close to their middle. That extra value near the middle lowers the typical distance from the mean, so replacing 50 with 30 gives the smallest standard deviation. A calculator confirms it: the population standard deviations are about 14.1 for adding 5, 12.9 for adding 30, 11.2 for removing 10, and 10.2 for replacing 50 with 30. (Sample standard deviations give the same order.)",
+    "rationales.A": "This gives the second-smallest standard deviation. The values 20, 30, 40, 50 are spaced just like 10, 20, 30, 40, but replacing 50 with 30 also puts a second 30 near the middle, which lowers the standard deviation further."
+   },
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "one-variable-data-01",
+   "text": "Over-used across the skill: the mean of a short list (c-001, b-0001, b-0015, b-0022), the median from a count table (c-005, b-0011, b-0062, b-0064) and raising the maximum (b-0031, b-0102, b-0125). c-007 and b-0077 are near-twins: 12 values, add one equal to the mean, same conclusion; keep one. The best items here turn a median or an open-ended row into a bound with little arithmetic (b-0152, b-0173, b-0174), and every wrong choice has a nameable cause. Missing: dot plots and histograms (only b-0079), saying what a statistic means in context, and comparing two groups from one frequency table by shape. 27 prompts already mention standard deviation, so add no more scaling or shifting ones."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-one-variable-data-006": [
+   3,
+   2,
+   2
+  ],
+  "c-one-variable-data-007": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0125": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0127": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0134": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0136": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0137": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0143": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0144": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0152": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0153": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0158": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0166": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0169": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0174": [
+   3,
+   2,
+   2
+  ]
+ }
+}
