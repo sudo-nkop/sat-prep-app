@@ -225,6 +225,25 @@
    },
    "source": "original",
    "reject_reason": "[template] Two groups with a success rate each, then find one group's share of the successes: the same weighted-parts calculation as b-probability-0164 (home and away wins) and b-probability-0172 (two orchard crews). Giving a 5:3 ratio in place of the counts adds only a routine step."
+  },
+  {
+   "id": "b-probability-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "passage": "| Plot type | Seedlings present | No seedlings | Total |\n| Burned |  |  | 80 |\n| Unburned |  |  | 120 |\n| Total |  |  | 200 |",
+   "prompt": "After a wildfire season, an ecologist surveyed 200 forest plots and recorded whether each plot had burned and whether fireweed seedlings were present. Some entries in the table are missing. The probability that a randomly selected burned plot has seedlings is $0.25$ greater than the probability that a randomly selected unburned plot has seedlings. Also, exactly half of the plots with seedlings are burned plots. If one of the plots with no seedlings is selected at random, what is the probability that it is a burned plot?",
+   "answer": "1/4",
+   "accept": [
+    ".25",
+    "0.25"
+   ],
+   "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.25$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.25$, so $a=b=60$. Then $80-60=20$ burned plots and $120-60=60$ unburned plots have no seedlings, so 80 plots have no seedlings. The probability is $\\frac{20}{80}=\\frac{1}{4}$.",
+   "source": "original",
+   "reject_reason": "[giveaway] The answer 1/4 is the 0.25 printed in the stem, so a student who just copies the given number scores the point. Changing the difference to 0.20 keeps the reasoning and whole-number counts (48 and 48) and makes the answer 4/13."
   }
  ]
 }
