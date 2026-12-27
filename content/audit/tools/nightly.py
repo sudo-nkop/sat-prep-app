@@ -1,0 +1,875 @@
+#!/usr/bin/env python3
+"""Tool for the nightly question-bank audit (see content/audit/RUBRIC.md and NIGHTLY.md).
+
+It keeps the audit honest and mergeable: an agent sees questions without the key,
+locks its answers, and only then can print the key, explanation and rationales.
+Every verdict is validated with scripts/check_questions.py before it is stored.
+
+Agents:
+  show   <batch> <role>          questions without key, label or claims
+  answer <batch> <role>          lock blind answers from stdin, one per line: "n answer difficulty [note]"
+  reveal <batch> <role>          key, explanation, rationales, claims (only after answer)
+  submit <batch> <role> [file]   store the verdict JSON (stdin or file) after validating it
+  inventory <topic>              one line per question the skill already has (live + open PRs)
+  findings <topic>               what the audit cut and fixed in the skill, and the auditors' notes
+  lint <incoming file>           strict check, doubled words, similarity, key-length tells
+
+  roles: trim, confirm, recheck  (existing questions)
+         check1, check2          (new questions; <batch> is the incoming file's stem)
+
+Maintainer:
+  prep [--size 25]               refresh PR data and write batch files for everything not in the ledger
+  status                         progress per skill
+  apply                          merge finished verdicts into content/ and the ledger
+  accept                         move checked new questions to verified/ or rejected/
+  counts                         questions per skill and difficulty, with the open PRs added
+"""
+import argparse
+import json
+import math
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+AUDIT = ROOT / "content" / "audit"
+FLY = AUDIT / "inflight"
+LEDGER = AUDIT / "ledger"
+CACHE = AUDIT / ".cache"
+CORE = ROOT / "content" / "core"
+BANK = ROOT / "content" / "bank"
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_questions import check as strict_check  # noqa: E402
+
+SKILLS = json.loads((ROOT / "www" / "data" / "skills.json").read_text())["skills"]
+PRS = {"121": "origin/claude/vigilant-tesla-0a1iqi", "122": "origin/claude/vigilant-goodall-vlew9r"}
+LETTERS = "ABCD"
+FLAGS = {"wrong-key", "two-answers", "no-answer", "ambiguous", "factual-error", "real-person", "giveaway",
+         "weak-distractors", "out-of-scope", "not-sat-style", "published", "near-duplicate", "template",
+         "thin-explanation", "wrong-explanation", "language", "unrealistic", "wrong-skill", "format"}
+TEXT_FIELDS = {"passage", "prompt", "explanation"}
+EDITABLE = TEXT_FIELDS | {"answer", "accept", "topic"} | {f"choices.{c}" for c in LETTERS} | {f"rationales.{c}" for c in LETTERS}
+
+
+# ---------- storage ----------
+
+def load(p, default=None):
+    p = Path(p)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def save(p, data, indent=1):
+    p = Path(p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def source_files():
+    return sorted(CORE.glob("*.json")) + sorted((BANK / "verified").glob("*.json"))
+
+
+def live():
+    """id -> question, for every question the build would ship."""
+    out = {}
+    for f in source_files():
+        for q in load(f)["questions"]:
+            out.setdefault(q["id"], q)
+    return out
+
+
+def style_of(text, data):
+    """The json.dumps settings that reproduce this file exactly, so an edit touches only its own lines."""
+    for indent in (1, 2, None):
+        for ascii_ in (False, True):
+            for end in ("", "\n"):
+                if json.dumps(data, indent=indent, ensure_ascii=ascii_) + end == text:
+                    return indent, ascii_, end
+    return 1, False, "\n"
+
+
+def pr_data():
+    return load(CACHE / "prs.json", {"skip": [], "removed": [], "added": []})
+
+
+def similar_index():
+    return load(CACHE / "similar.json", {})
+
+
+def ledger(topic):
+    return load(LEDGER / f"{topic}.json", {"topic": topic, "keep": {}, "changed": {}, "notes": []})
+
+
+def audited_ids():
+    out = set()
+    for f in LEDGER.glob("*.json"):
+        d = load(f)
+        out |= {i for ids in d["keep"].values() for i in ids} | set(d["changed"])
+    return out
+
+
+# ---------- text helpers ----------
+
+def number(s):
+    try:
+        return Fraction(str(s).strip().replace("−", "-"))
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def same_answer(q, given):
+    if q.get("choices"):
+        return given.strip().upper() == q["answer"]
+    g = number(given)
+    return g is not None and any(number(a) is not None and (number(a) == g or abs(float(number(a) - g)) < 0.0006)
+                                 for a in [q["answer"]] + list(q.get("accept") or []))
+
+
+def tokens(q):
+    text = ((q.get("passage") or "") + " " + q["prompt"]).lower()
+    if q["section"] == "math":
+        words = re.findall(r"\\[a-z]+|[a-z]+|#|[=<>^/+\-]", re.sub(r"\d+(\.\d+)?", "#", text))
+    else:
+        words = re.findall(r"[a-z]+", (q.get("passage") or "").lower())
+    return Counter(words + [a + "_" + b for a, b in zip(words, words[1:])])
+
+
+def vectors(questions):
+    docs = [tokens(q) for q in questions]
+    df = Counter(w for d in docs for w in d)
+    out = []
+    for d in docs:
+        v = {w: (1 + math.log(c)) * math.log(1 + len(docs) / df[w]) for w, c in d.items()}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1
+        out.append({w: x / norm for w, x in v.items()})
+    return out
+
+
+def cosine(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(x * b.get(w, 0) for w, x in a.items())
+
+
+def threshold(section):
+    return 0.55 if section == "math" else 0.22
+
+
+def doubled_words(q):
+    """Words doubled by dropping a choice into the blank ("a a pidgin")."""
+    out = []
+    text = q.get("passage") or ""
+    if "______" not in text or not q.get("choices"):
+        return out
+    before, after = text.split("______", 1)
+    after = after.split("\n", 1)[0]  # a table under the sentence isn't part of it
+    last = re.findall(r"[\w’']+", before[-40:])[-1:]
+    first = re.findall(r"[\w’']+", after[:40])[:1]
+    for k, c in q["choices"].items():
+        w = re.findall(r"[\w’']+", c)
+        if w and last and w[0].lower() == last[0].lower() and re.search(r"\s$", before):
+            out.append(f"choice {k} repeats the word before the blank: {last[0]!r}")
+        if w and first and w[-1].lower() == first[0].lower() and w[-1].lower() not in {"that", "had"}:
+            out.append(f"choice {k} repeats the word after the blank: {first[0]!r}")
+    return out
+
+
+def strict_problems(questions):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as t:
+        json.dump({"questions": questions}, t, ensure_ascii=False)
+    try:
+        errors = strict_check(Path(t.name), True)[1]
+    finally:
+        Path(t.name).unlink()
+    for q in questions:
+        errors += [f"{q['id']}: {m}" for m in doubled_words(q)]
+        if not q.get("choices"):
+            for a in [str(q["answer"])]:
+                if len(a) > (6 if a.startswith("-") else 5):
+                    errors.append(f"{q['id']}: answer {a!r} doesn't fit the 5-character box (6 if negative)")
+    return errors
+
+
+def patched(q, patch):
+    """A copy of q with the patch applied. A value is a full replacement or a list of [find, replace] pairs."""
+    q = json.loads(json.dumps(q))
+    for field, value in patch.items():
+        if field not in EDITABLE:
+            raise ValueError(f"can't patch {field!r}; allowed: {', '.join(sorted(EDITABLE))}")
+        holder, key = (q, field) if "." not in field else (q.setdefault(field.split(".")[0], {}), field.split(".")[1])
+        if isinstance(value, list) and field != "accept":
+            text = holder.get(key) or ""
+            for pair in value:
+                if not (isinstance(pair, list) and len(pair) == 2):
+                    raise ValueError(f"{field}: use a string, or a list of [find, replace] pairs")
+                if text.count(pair[0]) != 1:
+                    raise ValueError(f"{field}: {pair[0]!r} occurs {text.count(pair[0])} times, need exactly 1")
+                text = text.replace(pair[0], pair[1])
+            value = text
+        if field == "topic":
+            if value not in SKILLS:
+                raise ValueError(f"unknown topic {value!r}")
+            q["domain"] = SKILLS[value]["domain"]
+        holder[key] = value
+    return q
+
+
+# ---------- what each role sees ----------
+
+def batch_ids(batch):
+    b = load(FLY / f"{batch}.batch.json")
+    if not b:
+        sys.exit(f"no batch {batch}")
+    return b["ids"]
+
+
+def stored(batch, role, kind=""):
+    return FLY / f"{batch}.{role}{kind}.json"
+
+
+def ratings(batch, role):
+    a = load(stored(batch, role, ".answers"), {})
+    return {int(n): r["difficulty"] for n, r in a.items()}
+
+
+def claims(batch):
+    """n -> claim the confirmer must judge: cut, fix, or only a second difficulty rating."""
+    ids, qs = batch_ids(batch), live()
+    trim = load(stored(batch, "trim"))
+    if not trim:
+        sys.exit(f"{batch} has no trim verdicts yet")
+    rated = ratings(batch, "trim")
+    items = {i["n"]: i for i in trim["items"]}
+    out = {}
+    for n, qid in enumerate(ids, 1):
+        q = qs[qid]
+        if n in items:
+            c = dict(items[n], id=qid, q=q)
+            c["shown"] = patched(q, c["patch"]) if c["verdict"] == "fix" else q
+            out[n] = c
+        elif rated.get(n) != q["difficulty"]:
+            out[n] = {"n": n, "id": qid, "q": q, "shown": q, "verdict": "rate"}
+    return out
+
+
+def amended(batch):
+    first, conf = claims(batch), load(stored(batch, "confirm"), {"decisions": []})
+    out = {}
+    for d in conf["decisions"]:
+        if d["decision"] == "amend":
+            c = dict(first[d["n"]], amend=d)
+            c["shown"] = c["q"] if d.get("cut") else patched(c["q"], d["patch"])
+            out[d["n"]] = c
+    return out
+
+
+def incoming(stem):
+    p = BANK / "incoming" / f"{stem}.json"
+    if not p.exists():
+        sys.exit(f"no incoming file {p}")
+    return load(p)["questions"]
+
+
+def items_for(batch, role):
+    if role == "trim":
+        qs = live()
+        return {n: qs[i] for n, i in enumerate(batch_ids(batch), 1)}
+    if role == "confirm":
+        return {n: c["shown"] for n, c in claims(batch).items()}
+    if role == "recheck":
+        return {n: c["shown"] for n, c in amended(batch).items()}
+    if role in ("check1", "check2"):
+        return dict(enumerate(incoming(batch), 1))
+    sys.exit(f"unknown role {role}")
+
+
+# ---------- agent commands ----------
+
+def cmd_show(a):
+    items = items_for(a.batch, a.role)
+    if not items:
+        print("Nothing to do for this role.")
+        return
+    topics = sorted({q["topic"] for q in items.values()})
+    print(f"{a.batch} · {', '.join(SKILLS[t]['name'] for t in topics)} · {len(items)} questions\n")
+    for n, q in items.items():
+        print(f"[{n}]")
+        if q.get("passage"):
+            print(f"TEXT: {q['passage']}")
+        print(f"ASK: {q['prompt']}")
+        for k, v in (q.get("choices") or {}).items():
+            print(f"  {k}) {v}")
+        if not q.get("choices"):
+            print("  (student types a number)")
+        print()
+
+
+def cmd_answer(a):
+    path = stored(a.batch, a.role, ".answers")
+    if path.exists():
+        sys.exit("Answers are already locked for this batch and role. Go on with reveal.")
+    items = items_for(a.batch, a.role)
+    got, bad = {}, []
+    for line in sys.stdin.read().splitlines():
+        parts = line.split(None, 3)
+        if not parts:
+            continue
+        try:
+            n, ans, diff = int(parts[0].strip("[].")), parts[1], int(parts[2])
+            q = items[n]
+            if diff not in (1, 2, 3) or (q.get("choices") and ans.upper() not in q["choices"]) \
+                    or (not q.get("choices") and number(ans) is None):
+                raise ValueError
+        except (ValueError, IndexError, KeyError):
+            bad.append(line)
+            continue
+        got[n] = {"answer": ans.upper() if q.get("choices") else ans, "difficulty": diff}
+        if len(parts) > 3:
+            got[n]["note"] = parts[3]
+    missing = [n for n in items if n not in got]
+    if bad or missing:
+        sys.exit(f"Not saved. Bad lines: {bad}. Missing: {missing}. Format: n answer difficulty(1-3) [note]")
+    save(path, got)
+    print(f"Locked {len(got)} answers.")
+
+
+def show_similar(q, sim, qs):
+    for score, other in sim.get(q["id"], []):
+        o = qs.get(other)
+        where = ""
+        if o is None:
+            o = next((x for x in pr_data()["added"] if x["id"] == other), None)
+            where = " (in an open PR)"
+        if o:
+            text = " ".join(((o.get("passage") or "") + " " + o["prompt"]).split())
+            print(f"  SIMILAR {score:.2f} {other} d{o['difficulty']}{where}: {text[:330]}")
+
+
+def explain(q):
+    print(f"  EXPLANATION: {q['explanation']}")
+    for k, v in (q.get("rationales") or {}).items():
+        print(f"  WHY NOT {k}: {v}")
+    if q.get("accept"):
+        print(f"  ALSO ACCEPTS: {', '.join(map(str, q['accept']))}")
+
+
+def cmd_reveal(a):
+    mine = load(stored(a.batch, a.role, ".answers"))
+    if mine is None:
+        sys.exit("Lock your blind answers first (answer).")
+    mine = {int(n): r for n, r in mine.items()}
+    items = items_for(a.batch, a.role)
+    qs, sim = live(), similar_index()
+
+    def head(n, q, label=True):
+        m = mine[n]
+        ok = "ok" if same_answer(q, m["answer"]) else "MISMATCH"
+        lab = f" | label d{q['difficulty']}, you rated d{m['difficulty']}" if label else ""
+        print(f"[{n}] {q['id']} | key {q['answer']} | you {m['answer']} {ok}{lab}" + (f" | your note: {m['note']}" if m.get("note") else ""))
+
+    if a.role == "trim":
+        for n, q in items.items():
+            head(n, q)
+            explain(q)
+            for m in doubled_words(q):
+                print(f"  LINT: {m}")
+            show_similar(q, sim, qs)
+            print()
+        return
+    if a.role in ("confirm", "recheck"):
+        group = claims(a.batch) if a.role == "confirm" else amended(a.batch)
+        rated = ratings(a.batch, "trim")
+        for n, c in group.items():
+            head(n, c["shown"])
+            if c["verdict"] == "rate":
+                print(f"  RATING ONLY: label d{c['q']['difficulty']}, first auditor d{rated[n]}. Nothing to decide.\n")
+                continue
+            print(f"  CLAIM: {c['verdict'].upper()} [{', '.join(c['flags'])}] {c['reason']}")
+            for other in c.get("dup_of", []):
+                o = qs.get(other)
+                print(f"  DUPLICATE OF {other}: " + (" ".join(((o.get('passage') or '') + ' ' + o['prompt']).split())[:700] if o else "(not live)"))
+            changes = c.get("patch") or {}
+            if a.role == "recheck":
+                d = c["amend"]
+                print(f"  SECOND AUDITOR AMENDED: {'CUT. ' if d.get('cut') else ''}{d['why']}")
+                changes = d.get("patch") or {}
+            for field, new in changes.items():
+                holder = c["q"] if "." not in field else c["q"].get(field.split(".")[0], {})
+                old = holder.get(field.split(".")[-1])
+                print(f"  CHANGE {field}\n    was: {old}\n    now: {patched(c['q'], {field: new}) and (new if isinstance(new, str) or field == 'accept' else ' ; '.join(f'{x!r} -> {y!r}' for x, y in new))}")
+            explain(c["shown"])
+            print()
+        return
+    plan = {}
+    for f in (AUDIT / "plans").glob("*.json"):
+        d = load(f)
+        plan.update({b["id"]: b for b in d.get("blueprints", [])} if isinstance(d, dict) else {})
+    for n, q in items.items():
+        head(n, q)
+        explain(q)
+        b = plan.get(q["id"])
+        if b:
+            print(f"  BLUEPRINT: {json.dumps({k: v for k, v in b.items() if k not in ('id', 'review')}, ensure_ascii=False)}")
+            old = qs.get(b.get("replaces") or "") or next(
+                (x for f in (BANK / "rejected").glob("*.json") for x in load(f)["questions"] if x["id"] == b.get("replaces")), None)
+            if old:
+                print(f"  REPLACES {old['id']} d{old['difficulty']}: {' '.join(((old.get('passage') or '') + ' ' + old['prompt']).split())[:600]}")
+        for score, other, text in nearest(q)[:3]:
+            print(f"  SIMILAR {score:.2f} {other}: {text[:300]}")
+        print()
+
+
+def read_json(path):
+    raw = sys.stdin.read() if path in (None, "-") else Path(path).read_text(encoding="utf-8")
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as e:
+        sys.exit(f"Not saved: invalid JSON: {e}")
+
+
+def cmd_submit(a):
+    if not stored(a.batch, a.role, ".answers").exists():
+        sys.exit("Lock your blind answers first (answer).")
+    data = read_json(a.file)
+    mine = {int(n): r for n, r in load(stored(a.batch, a.role, ".answers")).items()}
+    problems = []
+
+    def test_patch(n, q, patch, flags):
+        try:
+            new = patched(q, patch)
+        except (ValueError, AttributeError) as e:
+            problems.append(f"[{n}] {e}")
+            return
+        if new.get("answer") != q.get("answer") and "wrong-key" not in flags and q.get("choices"):
+            problems.append(f"[{n}] changes the answer but isn't flagged wrong-key")
+        problems.extend(f"[{n}] {m}" for m in strict_problems([new]))
+
+    if a.role == "trim":
+        qs, ids = live(), batch_ids(a.batch)
+        keep, items = data.get("keep", []), data.get("items", [])
+        seen = Counter(list(keep) + [i.get("n") for i in items])
+        for n in range(1, len(ids) + 1):
+            if seen[n] != 1:
+                problems.append(f"[{n}] must be in keep or in items exactly once (found {seen[n]})")
+        for i in items:
+            n = i.get("n")
+            if not isinstance(n, int) or not 1 <= n <= len(ids):
+                problems.append(f"bad n {n!r}")
+                continue
+            q = qs[ids[n - 1]]
+            if i.get("verdict") not in ("fix", "cut"):
+                problems.append(f"[{n}] verdict must be fix or cut (use keep for the rest)")
+            bad = set(i.get("flags") or ["?"]) - FLAGS
+            if bad:
+                problems.append(f"[{n}] unknown flags {sorted(bad)}; use {sorted(FLAGS)}")
+            if len((i.get("reason") or "").split()) < 8:
+                problems.append(f"[{n}] give a specific reason (8+ words)")
+            if i.get("verdict") == "fix":
+                if not i.get("patch"):
+                    problems.append(f"[{n}] fix needs a patch")
+                else:
+                    test_patch(n, q, i["patch"], i.get("flags") or [])
+            if {"near-duplicate", "template"} & set(i.get("flags") or []):
+                others = i.get("dup_of") or []
+                known = qs.keys() | {x["id"] for x in pr_data()["added"]}
+                if not others or any(o not in known for o in others) or q["id"] in others:
+                    problems.append(f"[{n}] dup_of must list other existing question ids")
+        for n in range(1, len(ids) + 1):
+            if n in keep and not same_answer(qs[ids[n - 1]], mine[n]["answer"]) and str(n) not in (data.get("my_mistakes") or {}):
+                problems.append(f"[{n}] your answer differs from the key but you keep it: explain your error in my_mistakes {{\"{n}\": \"...\"}}")
+    elif a.role in ("confirm", "recheck"):
+        group = claims(a.batch) if a.role == "confirm" else amended(a.batch)
+        need = {n for n, c in group.items() if c["verdict"] != "rate"}
+        got = Counter(d.get("n") for d in data.get("decisions", []))
+        for n in sorted(need | set(got)):
+            if got[n] != 1 or n not in need:
+                problems.append(f"[{n}] needs exactly one decision" if n in need else f"[{n}] is not a claim to decide")
+        allowed = ("apply", "reject", "amend") if a.role == "confirm" else ("apply", "reject")
+        for d in data.get("decisions", []):
+            n = d.get("n")
+            if n not in need:
+                continue
+            if d.get("decision") not in allowed:
+                problems.append(f"[{n}] decision must be one of {allowed}")
+            if len((d.get("why") or "").split()) < 6:
+                problems.append(f"[{n}] say why (6+ words)")
+            if d.get("decision") == "amend" and not d.get("cut"):
+                if not d.get("patch"):
+                    problems.append(f"[{n}] amend needs a full patch against the original question, or \"cut\": true")
+                else:
+                    test_patch(n, group[n]["q"], d["patch"], group[n]["flags"])
+            if d.get("decision") == "apply" and group[n]["verdict"] == "fix" and a.role == "confirm" \
+                    and not same_answer(group[n]["shown"], mine[n]["answer"]):
+                problems.append(f"[{n}] you apply a fix whose key differs from your blind answer: reject or amend it, or explain with \"i_was_wrong\": \"...\"") \
+                    if not d.get("i_was_wrong") else None
+    else:
+        qs = dict(enumerate(incoming(a.batch), 1))
+        got = Counter(d.get("n") for d in data.get("decisions", []))
+        for n in qs:
+            if got[n] != 1:
+                problems.append(f"[{n}] needs exactly one decision")
+        for d in data.get("decisions", []):
+            n = d.get("n")
+            if n not in qs:
+                problems.append(f"bad n {n!r}")
+                continue
+            if d.get("decision") not in ("pass", "fix", "reject"):
+                problems.append(f"[{n}] decision must be pass, fix or reject")
+            if len((d.get("why") or "").split()) < 6:
+                problems.append(f"[{n}] say why (6+ words)")
+            if d.get("decision") == "fix":
+                if not d.get("patch") or any(f not in ("explanation",) and not f.startswith("rationales.") for f in d["patch"]):
+                    problems.append(f"[{n}] a checker may patch only the explanation or rationales; otherwise reject with a note")
+                else:
+                    test_patch(n, qs[n], d["patch"], [])
+            if d.get("decision") != "reject" and not same_answer(qs[n], mine[n]["answer"]):
+                problems.append(f"[{n}] your blind answer differs from the key: reject it")
+    if problems:
+        sys.exit("Not saved:\n" + "\n".join(problems))
+    save(stored(a.batch, a.role), data)
+    left = Counter(c["verdict"] for c in claims(a.batch).values()) if a.role == "trim" else Counter(d["decision"] for d in data["decisions"])
+    print(f"Saved {a.batch} {a.role}. {dict(left)}")
+
+
+def nearest(q, pool=None):
+    pool = pool if pool is not None else [x for x in list(live().values()) + pr_data()["added"] if x["topic"] == q["topic"] and x["id"] != q["id"]]
+    vec = vectors(pool + [q])
+    scored = sorted(((cosine(vec[-1], v), p["id"], " ".join(((p.get("passage") or "") + " " + p["prompt"]).split())) for v, p in zip(vec, pool)), reverse=True)
+    return [(s, i, t) for s, i, t in scored[:5] if s >= threshold(q["section"]) * 0.8]
+
+
+def cmd_inventory(a):
+    rows = [(q, "") for q in live().values() if q["topic"] == a.topic]
+    rows += [(q, " PR") for q in pr_data()["added"] if q["topic"] == a.topic]
+    for q, where in sorted(rows, key=lambda r: (r[0]["difficulty"], r[0]["id"])):
+        text = " ".join((q.get("passage") or "").split())
+        ask = " ".join(q["prompt"].split())
+        body = (text[:a.chars] + "… | " + ask[:90]) if q["section"] == "rw" else (text + " " + ask).strip()[:a.chars + 60]
+        print(f"d{q['difficulty']} {q['id']}{where}: {body}")
+
+
+def cmd_findings(a):
+    led = ledger(a.topic)
+    gone = {q["id"]: q for f in (BANK / "rejected").glob(f"{a.topic}-*.json") for q in load(f)["questions"]}
+    planned = {b.get("replaces") for f in (AUDIT / "plans").glob(f"{a.topic}-*.json") for b in load(f).get("blueprints", [])}
+    print("CUT, still without a replacement:")
+    for i, c in led["changed"].items():
+        if c["verdict"] == "cut" and i not in planned and i in gone:
+            q = gone[i]
+            print(f"- {i} d{q['difficulty']} {q.get('type', 'mc')} [{', '.join(c['flags'])}] {c['why']}\n    {' '.join(((q.get('passage') or '') + ' ' + q['prompt']).split())[:420]}")
+    print("\nFIXED (what kept going wrong):")
+    for i, c in led["changed"].items():
+        if c["verdict"] == "fix":
+            print(f"- {i} [{', '.join(c['flags'])}] {c['why'][:220]}")
+    print("\nAUDITORS' NOTES:")
+    for n in led["notes"]:
+        print(f"- {n['text']}")
+    print("\nREJECTED DRAFTS (don't repeat these mistakes):")
+    for i, q in gone.items():
+        if i not in led["changed"] and q.get("reject_reason"):
+            print(f"- {i} d{q['difficulty']}: {q['reject_reason'][:260]}")
+
+
+def cmd_lint(a):
+    path = Path(a.file)
+    qs = load(path)["questions"]
+    problems = strict_problems(qs)
+    known = live()
+    taken = known.keys() | {q["id"] for q in pr_data()["added"]} | {q["id"] for f in (BANK / "rejected").glob("*.json") for q in load(f)["questions"]}
+    for q in qs:
+        if q["id"] in taken:
+            problems.append(f"{q['id']}: id already used")
+        for score, other, text in nearest(q):
+            if score >= threshold(q["section"]):
+                problems.append(f"{q['id']}: {score:.2f} similar to {other}: {text[:160]}")
+        if q.get("choices"):
+            size = {k: len(v) for k, v in q["choices"].items()}
+            longest = max(size, key=size.get)
+            rest = max(v for k, v in size.items() if k != longest)
+            if longest == q["answer"] and size[longest] > 1.35 * rest and size[longest] > 30:
+                problems.append(f"{q['id']}: the key is much longer than every other choice")
+    print("\n".join(problems) or "clean")
+    print(f"{len(qs)} questions, {len(problems)} problem(s)")
+    sys.exit(1 if problems else 0)
+
+
+# ---------- maintainer commands ----------
+
+def cmd_prep(a):
+    main = live()
+    added, skip, removed = {}, set(), set()
+    for name, ref in PRS.items():
+        if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", ref], capture_output=True).returncode:
+            print(f"PR {name}: branch {ref} not found, skipped")
+            continue
+        base = subprocess.run(["git", "-C", str(ROOT), "merge-base", "origin/main", ref], capture_output=True, text=True, check=True).stdout.strip()
+        read = lambda r: {q["id"]: q for q in json.loads(subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{r}:www/data/questions.json"], capture_output=True, text=True, check=True).stdout)["questions"]}
+        old, new = read(base), read(ref)
+        skip |= {i for i in old if i not in new or new[i] != old[i]}
+        removed |= set(old) - set(new)
+        for i in set(new) - set(old):
+            added[f"{i}@{name}"] = {k: v for k, v in new[i].items() if k not in ("explanation", "rationales", "source", "domain")}
+        print(f"PR {name}: touches {len([i for i in old if i not in new or new[i] != old[i]])} live questions, adds {len(set(new) - set(old))}")
+    save(CACHE / "prs.json", {"skip": sorted(skip), "removed": sorted(removed), "added": list(added.values())}, indent=None)
+
+    sim, by = {}, defaultdict(list)
+    for q in list(main.values()) + list(added.values()):
+        if q["id"] not in skip or q["id"] not in main:
+            by[q["topic"]].append(q)
+    for group in by.values():
+        vec, limit = vectors(group), threshold(group[0]["section"])
+        near = defaultdict(list)
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                s = cosine(vec[i], vec[j])
+                if s >= limit:
+                    near[i].append((round(s, 2), group[j]["id"]))
+                    near[j].append((round(s, 2), group[i]["id"]))
+        sim.update({group[i]["id"]: sorted(v, reverse=True)[:3] for i, v in near.items()})
+    save(CACHE / "similar.json", sim, indent=None)
+
+    FLY.mkdir(parents=True, exist_ok=True)
+    busy, used = set(), Counter()
+    for f in FLY.glob("*.batch.json"):
+        b = load(f)
+        busy |= set(b["ids"])
+        used[b["topic"]] = max(used[b["topic"]], int(b["batch"].rsplit("-", 1)[1]))
+    for f in LEDGER.glob("*.json"):
+        d = load(f)
+        used[d["topic"]] = max([used[d["topic"]]] + [int(n) for n in d.get("batches", [])])
+    done, names = audited_ids(), []
+    for topic in SKILLS:
+        left = [q for q in main.values() if q["topic"] == topic and q["id"] not in skip | done | busy]
+        left.sort(key=lambda q: (q["tier"] != "core", -q["difficulty"] if q["tier"] != "core" else 0, q["id"]))
+        if not left:
+            continue
+        count = max(1, round(len(left) / a.size))
+        for i in range(count):
+            ids = [q["id"] for q in left[len(left) * i // count: len(left) * (i + 1) // count]]
+            name = f"{topic}-{used[topic] + i + 1:02d}"
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "ids": ids}, indent=None)
+            names.append((i, name, len(ids)))
+    names.sort()
+    print(f"{len(names)} batches, {sum(n for _, _, n in names)} questions, {len(skip)} skipped for open PRs")
+    save(CACHE / "batches.json", [n for _, n, _ in names], indent=None)
+
+
+def outcome(batch):
+    """Final result per question, or None while a role is still missing."""
+    trim, conf = load(stored(batch, "trim")), load(stored(batch, "confirm"))
+    if not trim:
+        return None
+    group = claims(batch)
+    if group and not conf:
+        return None
+    first, second = ratings(batch, "trim"), ratings(batch, "confirm")
+    decisions = {d["n"]: d for d in (conf or {"decisions": []})["decisions"]}
+    if any(d["decision"] == "amend" for d in decisions.values()) and not stored(batch, "recheck").exists():
+        return None
+    third = {d["n"]: d for d in load(stored(batch, "recheck"), {"decisions": []})["decisions"]}
+    out, qs = {}, live()
+    for n, qid in enumerate(batch_ids(batch), 1):
+        q, c = qs[qid], group.get(n)
+        r = {"verdict": "keep"}
+        if c and c["verdict"] != "rate":
+            d = decisions[n]
+            if d["decision"] == "apply":
+                r = {"verdict": c["verdict"], "flags": c["flags"], "why": c["reason"]}
+                if c["verdict"] == "fix":
+                    r["patch"] = c["patch"]
+                if c.get("dup_of"):
+                    r["dup_of"] = c["dup_of"]
+            elif d["decision"] == "amend" and third[n]["decision"] == "apply":
+                r = {"verdict": "cut" if d.get("cut") else "fix", "flags": c["flags"], "why": d["why"]}
+                if not d.get("cut"):
+                    r["patch"] = d["patch"]
+                elif c.get("dup_of"):
+                    r["dup_of"] = c["dup_of"]
+        if r["verdict"] != "cut" and n in second:
+            level = sorted([q["difficulty"], first[n], second[n]])[1]
+            if level != q["difficulty"]:
+                r["relabel"] = [q["difficulty"], level]
+        out[qid] = r
+    return out
+
+
+def cmd_status(a):
+    total, done = Counter(), Counter()
+    for f in sorted(FLY.glob("*.batch.json")):
+        b = load(f)["batch"]
+        stage = "applied-ready" if outcome(b) is not None else next((r for r in ("recheck", "confirm", "trim") if stored(b, r).exists()), "waiting")
+        total[stage] += 1
+        if a.verbose:
+            print(b, stage)
+    print("in flight:", dict(total), "| audited ids:", len(audited_ids()))
+
+
+def cmd_apply(a):
+    ready = {}
+    for f in sorted(FLY.glob("*.batch.json")):
+        b = load(f)
+        res = outcome(b["batch"])
+        if res is not None and stored(b["batch"], "trim").exists():
+            ready[b["batch"]] = (b, res)
+    if not ready:
+        print("nothing ready")
+        return
+    qs, gone, changes = live(), set(), {}
+    order = sorted(((qid, r) for _, res in ready.values() for qid, r in res.items() if r["verdict"] == "cut"),
+                   key=lambda x: bool({"near-duplicate", "template"} & set(x[1]["flags"])))
+    pr_ids = {q["id"] for q in pr_data()["added"]}
+    for qid, r in order:
+        only_dup = set(r["flags"]) <= {"near-duplicate", "template"}
+        if only_dup and r.get("dup_of"):
+            alive = [o for o in r["dup_of"] if (o in qs and o not in gone) or o in pr_ids]
+            if len(alive) < (2 if "template" in r["flags"] and "near-duplicate" not in r["flags"] and len(r["dup_of"]) > 1 else 1):
+                r.update(verdict="keep", note="its duplicate was cut instead")
+                continue
+        gone.add(qid)
+    tally, report = Counter(), []
+    for batch, (b, res) in ready.items():
+        led = ledger(b["topic"])
+        trim = load(stored(batch, "trim"))
+        led.setdefault("batches", []).append(batch.rsplit("-", 1)[1])
+        keeps = led["keep"].setdefault(a.night, [])
+        for qid, r in res.items():
+            tally["audited"] += 1
+            if r["verdict"] == "keep" and "relabel" not in r:
+                keeps.append(qid)
+                tally["keep"] += 1
+                continue
+            entry = dict(r, night=a.night)
+            if r["verdict"] == "keep":
+                entry["verdict"] = "relabel"
+            if "patch" in r and "answer" in r["patch"]:
+                entry["old_answer"] = qs[qid]["answer"]
+            led["changed"][qid] = entry
+            changes[qid] = entry
+            tally[entry["verdict"]] += 1
+            if "relabel" in r and entry["verdict"] != "relabel":
+                tally["relabel (with fix)"] += 1
+        if trim.get("notes"):
+            led["notes"].append({"night": a.night, "batch": batch, "text": trim["notes"]})
+        save(LEDGER / f"{b['topic']}.json", led)
+        for f in FLY.glob(f"{batch}.*json"):
+            f.unlink()
+    cut = defaultdict(list)
+    for f in source_files():
+        text = f.read_text(encoding="utf-8")
+        data = json.loads(text)
+        style, new, dirty = style_of(text, data), [], False
+        for q in data["questions"]:
+            c = changes.get(q["id"])
+            if c and c["verdict"] == "cut":
+                cut[q["topic"]].append(dict(q, reject_reason=f"[{', '.join(c['flags'])}] {c['why']}"))
+                dirty = True
+                continue
+            if c:
+                if "patch" in c:
+                    q = patched(q, c["patch"])
+                if "relabel" in c:
+                    q["difficulty"] = c["relabel"][1]
+                dirty = True
+            new.append(q)
+        if dirty:
+            data["questions"] = new
+            tmp = f.with_name(f.name + ".tmp")
+            tmp.write_text(json.dumps(data, indent=style[0], ensure_ascii=style[1]) + style[2], encoding="utf-8")
+            tmp.replace(f)
+    for topic, items in cut.items():
+        p = BANK / "rejected" / f"{topic}-{a.night}-cut.json"
+        d = load(p, {"questions": []})
+        d["questions"] += items
+        save(p, d)
+    print(f"applied {len(ready)} batches: {dict(tally)}")
+    print("wrong keys:", [(i, c.get("old_answer"), c["patch"].get("answer")) for i, c in changes.items() if c.get("patch", {}).get("answer")])
+
+
+def cmd_accept(a):
+    tally = Counter()
+    for p in sorted((BANK / "incoming").glob("*.json")):
+        stem = p.stem
+        c1, c2 = load(stored(stem, "check1")), load(stored(stem, "check2"))
+        if not c1 or not c2:
+            continue
+        qs = incoming(stem)
+        d1, d2 = ({d["n"]: d for d in c["decisions"]} for c in (c1, c2))
+        r1, r2 = ratings(stem, "check1"), ratings(stem, "check2")
+        good, bad = [], []
+        for n, q in enumerate(qs, 1):
+            fails = [d["why"] for d in (d1[n], d2[n]) if d["decision"] == "reject"]
+            for d in (d1[n], d2[n]):
+                if d["decision"] == "fix" and not fails:
+                    q = patched(q, d["patch"])
+            level = sorted([q["difficulty"], r1[n], r2[n]])[1]
+            if fails:
+                bad.append(dict(q, reject_reason=" / ".join(fails)))
+                tally["rejected"] += 1
+                continue
+            if level != q["difficulty"]:
+                tally["relabelled"] += 1
+                q["difficulty"] = level
+            good.append(q)
+            tally["accepted"] += 1
+        if good:
+            save(BANK / "verified" / f"{stem}.json", {"questions": good})
+        if bad:
+            save(BANK / "rejected" / f"{stem}.json", {"questions": bad})
+        p.unlink()
+        for f in FLY.glob(f"{stem}.check*.json"):
+            f.unlink()
+    print(dict(tally))
+
+
+def cmd_counts(a):
+    prs = pr_data()
+    removed, rows = set(prs["removed"]), defaultdict(Counter)
+    for q in live().values():
+        rows[q["topic"]][("live", q["difficulty"])] += 1
+        if q["id"] not in removed:
+            rows[q["topic"]][("all", q["difficulty"])] += 1
+    for q in prs["added"]:
+        rows[q["topic"]][("all", q["difficulty"])] += 1
+    print(f"{'skill':28} live d1/d2/d3 total | with open PRs d1/d2/d3 total")
+    grand = Counter()
+    for t in SKILLS:
+        c = rows[t]
+        l, w = [c[("live", d)] for d in (1, 2, 3)], [c[("all", d)] for d in (1, 2, 3)]
+        grand["live"] += sum(l)
+        grand["all"] += sum(w)
+        print(f"{t:28} {l[0]:4} {l[1]:4} {l[2]:4} {sum(l):5} | {w[0]:4} {w[1]:4} {w[2]:4} {sum(w):5}")
+    print(dict(grand))
+
+
+def main():
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # so "| head" ends quietly
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="cmd", required=True)
+    for name, fn in (("show", cmd_show), ("answer", cmd_answer), ("reveal", cmd_reveal), ("submit", cmd_submit)):
+        x = s.add_parser(name)
+        x.add_argument("batch")
+        x.add_argument("role", choices=["trim", "confirm", "recheck", "check1", "check2"])
+        if name == "submit":
+            x.add_argument("file", nargs="?")
+        x.set_defaults(fn=fn)
+    x = s.add_parser("inventory"); x.add_argument("topic", choices=list(SKILLS)); x.add_argument("--chars", type=int, default=150); x.set_defaults(fn=cmd_inventory)
+    x = s.add_parser("findings"); x.add_argument("topic", choices=list(SKILLS)); x.set_defaults(fn=cmd_findings)
+    x = s.add_parser("lint"); x.add_argument("file"); x.set_defaults(fn=cmd_lint)
+    x = s.add_parser("prep"); x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_prep)
+    x = s.add_parser("status"); x.add_argument("-v", "--verbose", action="store_true"); x.set_defaults(fn=cmd_status)
+    x = s.add_parser("apply"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_apply)
+    x = s.add_parser("accept"); x.set_defaults(fn=cmd_accept)
+    x = s.add_parser("counts"); x.set_defaults(fn=cmd_counts)
+    a = p.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()
