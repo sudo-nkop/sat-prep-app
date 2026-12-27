@@ -440,6 +440,54 @@
     "D": "This has $r^2 = 12$, which doubles the radius instead of squaring it; its radius is $2\\sqrt{3}$."
    },
    "reject_reason": "[template] Only checks that the right side of standard form is the radius squared, by finding the equation that ends in 36. b-circles-0034 and b-circles-0035 test the same fact directly, and b-circles-0036 has the same unsquared-radius trap plus the signs of the center."
+  },
+  {
+   "id": "b-circles-0248",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, what is the area of the region consisting of all points $(x,y)$ that satisfy $x^2+y^2\\le2|x|+2|y|$?",
+   "choices": {
+    "A": "$4\\pi+8$",
+    "B": "$8\\pi$",
+    "C": "$4\\pi-8$",
+    "D": "$\\pi+2$"
+   },
+   "answer": "A",
+   "explanation": "In the first quadrant the inequality is $x^2+y^2\\le2x+2y$, or $(x-1)^2+(y-1)^2\\le2$: a disk with center $(1,1)$ and radius $\\sqrt{2}$ that passes through $(0,0)$, $(2,0)$, and $(0,2)$. The $x$-axis cuts off a segment on chord $(0,0)$–$(2,0)$, which is $1$ from the center, so its central angle is $90^\\circ$ and its area is $\\frac{1}{4}\\pi(2)-\\frac{1}{2}(\\sqrt{2})^2=\\frac{\\pi}{2}-1$. The $y$-axis cuts off an equal segment. The part in the first quadrant is $2\\pi-2\\left(\\frac{\\pi}{2}-1\\right)=\\pi+2$. By symmetry in $|x|$ and $|y|$, the total area is $4(\\pi+2)=4\\pi+8$.",
+   "rationales": {
+    "B": "This adds the areas of four full disks of radius $\\sqrt{2}$, but in each quadrant only the part of the disk inside that quadrant belongs to the region.",
+    "C": "This subtracts the four triangles that should be added: in each quadrant the region is the disk minus two segments, and each segment is a sector minus a triangle.",
+    "D": "This is the area of the part of the region in one quadrant only; by symmetry the other three quadrants contribute equal areas."
+   },
+   "source": "original",
+   "reject_reason": "[template] Area of a region cut off by chords: a sector combined with a triangle on the chord. 0194 is the direct segment, 0212 has to recognise a semicircle and a line, and 0234 adds a triangle to a semicircle. 0225 is two copies of the 0194 segment, in the same two-circle figure as 0263. 0248 is four copies of the 0234 region behind absolute values, so it is a contest version of it."
+  },
+  {
+   "id": "b-circles-0252",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "Line $\\ell$ is tangent at point $T$ to a circle of radius $9$, and $\\overline{TP}$ is a chord of the circle. The acute angle between $\\ell$ and $\\overline{TP}$ measures $(3x)^\\circ$. Point $R$ lies on the minor arc $TP$, and $\\angle TRP$ measures $(5x+20)^\\circ$. What is the length of the minor arc $TP$?",
+   "choices": {
+    "A": "$3\\pi$",
+    "B": "$6\\pi$",
+    "C": "$12\\pi$",
+    "D": "$10\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The angle between a tangent and a chord is half its intercepted arc, so the minor arc $TP$ measures $(6x)^\\circ$. Point $R$ is on the minor arc, so inscribed angle $TRP$ intercepts the major arc, $(360-6x)^\\circ$, and $m\\angle TRP=180-3x$. Then $5x+20=180-3x$, so $x=20$. The minor arc measures $120^\\circ$ (and $\\angle TRP=100^\\circ$). Its length is $\\frac{120}{360}\\cdot2\\pi(9)=6\\pi$.",
+   "rationales": {
+    "A": "This takes the arc to be $60^\\circ$, equal to the tangent–chord angle, instead of twice that angle.",
+    "C": "This is the length of the major arc $TP$, which measures $240^\\circ$; it is the arc intercepted by $\\angle TRP$, not the minor arc.",
+    "D": "This doubles the $100^\\circ$ angle $TRP$ to get a $200^\\circ$ arc, but that angle intercepts the major arc, which is $240^\\circ$, and the minor arc is $120^\\circ$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Set up an equation from two circle-angle expressions in x, solve it, then turn the angle into an arc length. 0189 uses the inscribed and central angle relationship and 0255 an inscribed quadrilateral. 0252 runs the same steps through the tangent-chord angle theorem, which the exam hardly ever needs."
   }
  ]
 }

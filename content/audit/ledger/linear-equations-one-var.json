@@ -65,7 +65,6 @@
    "b-linear-equations-one-var-0092",
    "b-linear-equations-one-var-0094",
    "b-linear-equations-one-var-0095",
-   "b-linear-equations-one-var-0096",
    "b-linear-equations-one-var-0098",
    "b-linear-equations-one-var-0099",
    "b-linear-equations-one-var-0100",
@@ -80,12 +79,10 @@
    "b-linear-equations-one-var-0130",
    "b-linear-equations-one-var-0132",
    "b-linear-equations-one-var-0134",
-   "b-linear-equations-one-var-0200",
    "b-linear-equations-one-var-0202",
    "b-linear-equations-one-var-0204",
    "b-linear-equations-one-var-0205",
    "b-linear-equations-one-var-0214",
-   "b-linear-equations-one-var-0216",
    "b-linear-equations-one-var-0218",
    "b-linear-equations-one-var-0224",
    "b-linear-equations-one-var-0225",
@@ -119,7 +116,6 @@
    "b-linear-equations-one-var-0157",
    "b-linear-equations-one-var-0158",
    "b-linear-equations-one-var-0159",
-   "b-linear-equations-one-var-0160",
    "b-linear-equations-one-var-0162",
    "b-linear-equations-one-var-0170",
    "b-linear-equations-one-var-0171",
@@ -189,7 +185,11 @@
      ]
     ]
    },
-   "night": "1227"
+   "night": "1227",
+   "relabel": [
+    2,
+    1
+   ]
   },
   "c-linear-equations-one-var-013": {
    "verdict": "cut",
@@ -843,6 +843,51 @@
     "topic": "linear-functions"
    },
    "night": "1227"
+  },
+  "b-linear-equations-one-var-0096": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "Plain equation with one distribution; the calculator gives the answer directly and the wrong choices pull weakly.",
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0200": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Distances tied to one unknown at different speeds, with a total time: add distance over speed for each part and solve. c-016 is the classic round trip and 0189 adds a stop and a current. 0200 is the same sum of times with three legs, two transitions and a mixed-unit total: arithmetic load, no new decision. 0190 (one distance split at two speeds) is a different set-up and stays.",
+   "dup_of": [
+    "c-linear-equations-one-var-016",
+    "b-linear-equations-one-var-0189"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0216": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A whole is split into two parts, one described in terms of the other; find the parts. 0018 is the basic form, 0107 adds a unit change, and 0214 uses 'more than a fraction of' with a meaningful rounding at the end. 0216 has the same 'more than a fraction of' split as 0214, then asks for the distance from the cut to the midpoint, a puzzle ending with no real purpose.",
+   "dup_of": [
+    "b-linear-equations-one-var-0107",
+    "b-linear-equations-one-var-0214"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0160": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Set the sum of a polygon's angles, written in x, equal to the known total and find an angle. 0160 (hexagon) and 0227 (pentagon) are the same exercise, and 0044 is the triangle version. 0227 also asks for an exterior angle, so it has one more decision; more than one polygon-sum question is too many for this algebra skill.",
+   "dup_of": [
+    "b-linear-equations-one-var-0044",
+    "b-linear-equations-one-var-0227"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -895,14 +940,10 @@
   "06",
   "08",
   "05",
-  "07"
+  "07",
+  "91"
  ],
  "ratings": {
-  "c-linear-equations-one-var-009": [
-   2,
-   1,
-   1
-  ],
   "c-linear-equations-one-var-012": [
    3,
    2,
@@ -1039,11 +1080,6 @@
    2
   ],
   "b-linear-equations-one-var-0069": [
-   2,
-   1,
-   1
-  ],
-  "b-linear-equations-one-var-0096": [
    2,
    1,
    1

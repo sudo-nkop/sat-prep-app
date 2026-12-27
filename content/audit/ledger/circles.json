@@ -43,7 +43,6 @@
    "b-circles-0261",
    "b-circles-0262",
    "b-circles-0264",
-   "b-circles-0061",
    "b-circles-0062",
    "b-circles-0063",
    "b-circles-0064",
@@ -68,9 +67,7 @@
    "b-circles-0092",
    "b-circles-0094",
    "b-circles-0095",
-   "b-circles-0097",
    "b-circles-0099",
-   "b-circles-0101",
    "b-circles-0102",
    "b-circles-0103",
    "b-circles-0104",
@@ -552,7 +549,8 @@
    "patch": {
     "prompt": "The cross section of a tree trunk is a circle with a circumference of $18\\pi$ inches. What is the diameter of the cross section, in inches?"
    },
-   "night": "1227"
+   "night": "1227",
+   "checked": "Common knowledge (circle geometry)"
   },
   "b-circles-0017": {
    "verdict": "cut",
@@ -718,6 +716,58 @@
     2
    ],
    "night": "1227"
+  },
+  "b-circles-0061": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "Direct arc-length formula with radius and degree angle given; one idea and routine arithmetic.",
+   "night": "1227"
+  },
+  "b-circles-0097": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "One-step s = r times theta with both values given in radians; wrong choices are weak.",
+   "night": "1227"
+  },
+  "b-circles-0101": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "One multiplication, 80 times 0.4; the radius and radian angle are stated outright.",
+   "night": "1227"
+  },
+  "b-circles-0248": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Area of a region cut off by chords: a sector combined with a triangle on the chord. 0194 is the direct segment, 0212 has to recognise a semicircle and a line, and 0234 adds a triangle to a semicircle. 0225 is two copies of the 0194 segment, in the same two-circle figure as 0263. 0248 is four copies of the 0234 region behind absolute values, so it is a contest version of it.",
+   "dup_of": [
+    "b-circles-0194",
+    "b-circles-0212",
+    "b-circles-0234"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0252": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Set up an equation from two circle-angle expressions in x, solve it, then turn the angle into an arc length. 0189 uses the inscribed and central angle relationship and 0255 an inscribed quadrilateral. 0252 runs the same steps through the tangent-chord angle theorem, which the exam hardly ever needs.",
+   "dup_of": [
+    "b-circles-0189",
+    "b-circles-0255"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -770,7 +820,8 @@
   "05",
   "06",
   "07",
-  "08"
+  "08",
+  "91"
  ],
  "ratings": {
   "c-circles-005": [
@@ -828,11 +879,6 @@
    2,
    2
   ],
-  "b-circles-0061": [
-   2,
-   1,
-   1
-  ],
   "b-circles-0062": [
    2,
    1,
@@ -862,16 +908,6 @@
    2,
    3,
    2
-  ],
-  "b-circles-0097": [
-   2,
-   1,
-   1
-  ],
-  "b-circles-0101": [
-   2,
-   1,
-   1
   ],
   "b-circles-0104": [
    2,

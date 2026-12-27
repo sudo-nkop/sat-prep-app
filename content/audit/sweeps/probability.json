@@ -1,0 +1,253 @@
+{
+ "topic": "probability",
+ "groups": [
+  {
+   "what": "Two groups of known relative size, one group's rate and the overall rate are given; subtract to get the other group's part, then find its share of the outcome.",
+   "keep": [
+    "b-probability-0163",
+    "b-probability-0170"
+   ],
+   "cut": [
+    "b-probability-0244"
+   ],
+   "why": "All three run the same chain: size of group 1 times its rate, subtract from the overall outcome, divide. 0163 does it with counts at medium level and 0170 adds the complement (seeds that did NOT sprout) at hard level; 0244 only changes the story and uses decimals."
+  },
+  {
+   "what": "Two groups with known sizes and a rate for each; weight the rates and find the share of one group among the items with the outcome.",
+   "keep": [
+    "b-probability-0172",
+    "b-probability-0507"
+   ],
+   "cut": [
+    "b-probability-0128"
+   ],
+   "why": "Same weighted two-branch calculation. 0172 (counts, with the complement of a stated rate) and 0507 (sizes as a ratio, wrongly sorted items) each ask for one more decision; 0128 is the bare version with percents. 0507 is in an open pull request, so make this cut once it merges."
+  },
+  {
+   "what": "A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve.",
+   "keep": [
+    "b-probability-0037",
+    "b-probability-0049",
+    "b-probability-0157"
+   ],
+   "cut": [
+    "b-probability-0067",
+    "b-probability-0068"
+   ],
+   "why": "0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition."
+  },
+  {
+   "what": "A survey gives the sizes of two overlapping sets and the overlap; divide the overlap by the size of the condition set.",
+   "keep": [
+    "b-probability-0039",
+    "b-probability-0075",
+    "b-probability-0109"
+   ],
+   "cut": [
+    "b-probability-0103"
+   ],
+   "why": "0039 is the easy version, 0075 the medium one with a tempting wrong denominator, and 0109 asks for the complement inside the condition. 0103 repeats 0075 with shoppers: overlap over the stated condition total."
+  },
+  {
+   "what": "Two overlapping sets and their overlap are given; add, subtract the overlap, and take the complement if asked for neither.",
+   "keep": [
+    "b-probability-0072",
+    "b-probability-0074"
+   ],
+   "cut": [
+    "c-probability-004"
+   ],
+   "why": "0072 asks for 'or' from counts and 0074 for 'neither' from percents. c-004 is the same 'neither' computation with small counts, with no further step in spite of its hard label."
+  },
+  {
+   "what": "The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells.",
+   "keep": [
+    "b-probability-0186",
+    "b-probability-0246",
+    "b-probability-0280"
+   ],
+   "cut": [
+    "b-probability-0198",
+    "b-probability-0249"
+   ],
+   "why": "0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper."
+  },
+  {
+   "what": "Compute the mean of a small data set, then count the values on one side of it and divide.",
+   "keep": [
+    "b-probability-0041",
+    "b-probability-0162"
+   ],
+   "cut": [
+    "b-probability-0035"
+   ],
+   "why": "0041 (table, whole group) and 0162 (table, with a condition that shrinks the group) show the idea at two levels. 0035 is the same task from a list; 0160 already covers a list, with the median and a condition."
+  },
+  {
+   "what": "Read a short frequency table or list and add the counts at or beyond a cutoff, divided by the total.",
+   "keep": [
+    "b-probability-0009",
+    "b-probability-0046"
+   ],
+   "cut": [
+    "b-probability-0050"
+   ],
+   "why": "One-step threshold counting three times at easy level. 0009 (table, 'at least') and 0046 (raw list, 'at least') differ in how the data is read; 0050 is 0009 with 'fewer than'."
+  },
+  {
+   "what": "A favorable count over a total that is stated or a simple sum, with no condition.",
+   "keep": [
+    "b-probability-0001",
+    "b-probability-0013"
+   ],
+   "cut": [
+    "b-probability-0024"
+   ],
+   "why": "0001 needs the total to be added up and 0013 reads a survey result. 0024 is 0013 with raffle tickets, and raffle tickets are used again in 0157."
+  },
+  {
+   "what": "One-step complement: the probability that a randomly selected item is NOT of a kind.",
+   "keep": [
+    "b-probability-0010",
+    "b-probability-0021"
+   ],
+   "cut": [
+    "b-probability-0017"
+   ],
+   "why": "0010 subtracts a probability from 1 and 0021 works from counts whose total must be found. 0017 is the same subtraction with a stated total."
+  },
+  {
+   "what": "Multiply a given or obvious probability by a number of items to get an expected count.",
+   "keep": [
+    "b-probability-0007",
+    "b-probability-0012"
+   ],
+   "cut": [
+    "b-probability-0018"
+   ],
+   "why": "0007 (decimal probability of a group) and 0012 (the probability must be found first) are enough at easy level; 0018 is 0007 with visits instead of animals."
+  },
+  {
+   "what": "Turn a sample proportion into an expected count for a larger group.",
+   "keep": [
+    "b-probability-0023",
+    "b-probability-0108"
+   ],
+   "cut": [
+    "b-probability-0093"
+   ],
+   "why": "0023 is the direct easy version; 0108 asks for the complement from a random sample, the more exam-like wording. 0093 is the same complement-and-scale step with seeds."
+  },
+  {
+   "what": "Fill in a partly completed two-way table by subtraction, then read one probability.",
+   "keep": [
+    "b-probability-0107",
+    "b-probability-0112",
+    "b-probability-0262"
+   ],
+   "cut": [
+    "b-probability-0091"
+   ],
+   "why": "0107 asks for a joint probability, 0112 needs a longer chain in a 3-by-3 table, and 0262 (the museum audio-guide question in an open pull request) fills a cell from a probability. 0091 is the 0112 task in a smaller table."
+  },
+  {
+   "what": "Two row proportions of a table with an unknown count are equal; cross-multiply to a quadratic, solve and read off another probability.",
+   "keep": [
+    "b-probability-0182",
+    "b-probability-0197",
+    "b-probability-0277"
+   ],
+   "cut": [
+    "b-probability-0187"
+   ],
+   "why": "0182 is the plain form, 0197 states the equality as independence, and 0277 (the apartment and dog question in an open pull request) can be solved by seeing that structure. 0187 combines the equation of 0182 with the 'n new members join' change already used in 0204."
+  },
+  {
+   "what": "Table entries are written in terms of one variable; one stated total or overall probability gives a linear equation, then read off the answer.",
+   "keep": [
+    "b-probability-0221",
+    "b-two-variable-data-0168"
+   ],
+   "cut": [
+    "b-two-variable-data-0159"
+   ],
+   "why": "0221 and 0159 both set the overall share of a column equal to a number and solve a linear equation; 0221 goes on to a conditional probability, while 0159 stops at a row total. 0168 keeps the simpler version based on the total."
+  },
+  {
+   "what": "Weighted two-branch conditional probability written as an algebraic expression.",
+   "keep": [
+    "b-probability-0189",
+    "b-probability-0280"
+   ],
+   "cut": [
+    "b-probability-0193"
+   ],
+   "why": "Three questions ask for a part over a sum of two weighted parts in letters. 0189 has the direct outcome and 0280 (the restaurant dessert question in an open pull request) the complement with a size ratio; 0193 is again the complement, with two letters. Make this cut once 0280 merges."
+  },
+  {
+   "what": "A point is chosen on a segment; find where one distance is more than a fixed multiple of another.",
+   "keep": [
+    "b-probability-0242",
+    "b-probability-0268"
+   ],
+   "cut": [
+    "b-probability-0132"
+   ],
+   "why": "0268 (segment AB, in an open pull request) asks for either distance to be the larger, so it contains the one-sided case of 0132. 0242 uses two interior points, which changes the set-up."
+  },
+  {
+   "what": "Two draws without replacement give a stated probability; write a product equation in the unknown number of items and solve the quadratic.",
+   "keep": [
+    "b-probability-0129",
+    "b-probability-0269"
+   ],
+   "cut": [
+    "b-probability-0184"
+   ],
+   "why": "Same product equation three times. 0129 is the shortest and 0269 (22 marbles, in an open pull request) compares two events; 0184 is the longest algebra and also needs a rejected root. All three are two-draw questions, which the rubric calls not SAT style, so keep no more than these."
+  },
+  {
+   "what": "Two integers or number cubes are chosen, and the parity of a sum or product is reasoned out by cases.",
+   "keep": [
+    "b-probability-0229",
+    "b-probability-0283"
+   ],
+   "cut": [
+    "b-probability-0143"
+   ],
+   "why": "0229 already needs the both-even count of 0143 and adds a condition; 0283 (open pull request) moves to number cubes and multiples of 6. 0143 adds nothing to them, and multi-draw parity is off the exam."
+  },
+  {
+   "what": "Given that at least one of two events happens, find the probability that both, or exactly one, happen.",
+   "keep": [
+    "b-probability-0270",
+    "b-probability-0282"
+   ],
+   "cut": [
+    "b-probability-0174"
+   ],
+   "why": "0174 and 0282 tell the same two rainy days story with the same condition; 0270 already asks for 'both given at least one'. The other two are in open pull requests, so make this cut once they merge."
+  }
+ ],
+ "over": [
+  "Two or more draws, rolls or independent events, including 'at least one': about 22 questions (for example 0129, 0131, 0143, 0174, 0184, 0215, 0227, 0229, 0245 and about 13 in open pull requests). The real exam uses one random selection, so these should shrink, not grow.",
+  "Hard labels: about 115 of the roughly 210 questions are labelled hard, against about 25 easy. On the exam probability is mostly an easy or medium table question.",
+  "Rebuilding a two-group population from percents and then reversing the condition: about 25 questions (0128, 0163, 0170, 0172, 0186, 0189, 0193, 0195, 0200, 0232, 0241, 0244, 0248, 0249, 0278 and others), many with four or more conditions.",
+  "Points on segments and in regions, and waiting times: about 25 questions. The exam uses an area or length model only now and then; two traffic-light questions are open at once in pull requests.",
+  "Adding or removing items to reach a target probability: about 17 questions (0037, 0049, 0054, 0067, 0068, 0123, 0157, 0158, 0171, 0188, 0214, 0225, c-006 and pull requests).",
+  "Set-ups: marbles, beads, tokens and tiles in a bag, buses and vans, seeds and germination trials, library books, clubs and bands each come back many times.",
+  "Random integers used as coefficients or coordinates to test other algebra (0215, 0216, 0227, 0235, 0269): the probability step is only counting at the end."
+ ],
+ "missing": [
+  "Easy: a complete two-way table with 'given that' where the condition is a COLUMN and its total is printed; the only easy conditional table question (0032) uses a row.",
+  "Easy or medium: the same table asked with different condition wording ('of the students who...', 'given that', 'if one of the ... is selected') so students must identify the denominator from the phrase alone.",
+  "Medium: a 3-by-4 or 4-by-4 table where the condition joins two categories ('given that the person is at least 40 years old'), so two row totals are added for the denominator.",
+  "Medium: interpret a fraction: given a complete table, which question or event does a stated fraction such as 18/45 answer? No question asks for the meaning of a probability.",
+  "Medium: a two-way table of relative frequencies or percents of the total with a conditional question on a column that isn't half of the total; 0101 is the only one of its kind.",
+  "Medium: probability read from a bar graph, histogram or dot plot instead of a table or list, including grouped intervals where only some cutoffs can be answered.",
+  "Medium: a condition phrased as a negative on a table ('given that the student is not a senior') with a one-step sum for the denominator, as a numeric-entry question.",
+  "Medium: one missing count in an otherwise numeric table, found from a given conditional probability and then entered as the answer; the existing versions hide it in long stories.",
+  "Hard: a two-way table with entries as multiples of one constant, all cancelling, so the conditional probability is a number without solving for the constant.",
+  "Contexts to add at any level: survey opinions by region, blood types by Rh factor, mineral or rock samples, museum objects by period and material, traffic counts by vehicle type."
+ ]
+}

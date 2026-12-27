@@ -680,6 +680,78 @@
    "explanation": "Let $n$ be the number in freezer 2 at first, so freezer 1 held $3n$. After the first move: $3n - 30$ and $n + 30$. Moving $\\frac{1}{4}$ of freezer 2's packets leaves $\\frac{3}{4}(n + 30)$ there and gives freezer 1 $3n - 30 + \\frac{1}{4}(n + 30)$. These are equal, so $3n - 30 = \\frac{1}{2}(n + 30)$, giving $6n - 60 = n + 30$, $5n = 90$, and $n = 18$. Freezer 1 held $3(18) = 54$ packets. Check: 54 and 18, then 24 and 48, then 36 and 36.",
    "source": "original",
    "reject_reason": "[template, not-sat-style] Third transfer puzzle after container X/Y (3 times as much, 40% poured) and the two tanks (20 liters pumped). It adds a second move back of a quarter of a changed amount, so it reads as a contest shuffling puzzle with no reason for the moves."
+  },
+  {
+   "id": "b-linear-equations-one-var-0160",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "A hexagon has two angles that each measure $x^\\circ$, two angles that each measure $(x + 30)^\\circ$, and two angles that each measure $(2x - 10)^\\circ$. What is the measure, in degrees, of the largest angle of the hexagon?",
+   "choices": {
+    "A": "$85$",
+    "B": "$115$",
+    "C": "$120$",
+    "D": "$160$"
+   },
+   "answer": "D",
+   "explanation": "The interior angles of a hexagon sum to $(6 - 2) \\times 180 = 720$ degrees. So $2x + 2(x + 30) + 2(2x - 10) = 720$, which simplifies to $8x + 40 = 720$, so $x = 85$. The angles are $85^\\circ$, $115^\\circ$, and $160^\\circ$ (each appearing twice), so the largest measures $160^\\circ$. Check: $2(85 + 115 + 160) = 720$.",
+   "rationales": {
+    "A": "This is the value of $x$, the smallest angle, rather than the largest angle $2x - 10$.",
+    "B": "This uses 540, the angle sum of a pentagon, which gives $x = 62.5$ and a largest angle of $115^\\circ$.",
+    "C": "This is the angle measure in a regular hexagon, but these angles are not all equal."
+   },
+   "source": "original",
+   "reject_reason": "[template] Set the sum of a polygon's angles, written in x, equal to the known total and find an angle. 0160 (hexagon) and 0227 (pentagon) are the same exercise, and 0044 is the triangle version. 0227 also asks for an exterior angle, so it has one more decision; more than one polygon-sum question is too many for this algebra skill."
+  },
+  {
+   "id": "b-linear-equations-one-var-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "In a triathlon, an athlete swims 1.5 kilometers at 3 kilometers per hour, then bikes at 32 kilometers per hour, then runs at 12 kilometers per hour. The biking distance is 4 times the running distance, and the athlete spends 3 minutes in each of the two transitions between events. The athlete's total time, including transitions, is 3 hours 6 minutes. What is the running distance, in kilometers?",
+   "choices": {
+    "A": "$9.6$",
+    "B": "$12$",
+    "C": "$12.48$",
+    "D": "$14.4$"
+   },
+   "answer": "B",
+   "explanation": "Work in hours. The swim takes $\\frac{1.5}{3} = 0.5$ hour, and the two transitions take $2 \\times \\frac{3}{60} = 0.1$ hour. With running distance $r$, biking takes $\\frac{4r}{32} = \\frac{r}{8}$ hour and running takes $\\frac{r}{12}$ hour. The total is $3\\frac{6}{60} = 3.1$ hours: $0.5 + 0.1 + \\frac{r}{8} + \\frac{r}{12} = 3.1$, so $\\frac{5r}{24} = 2.5$ and $r = 12$ kilometers.",
+   "rationales": {
+    "A": "This converts each 3-minute transition to 0.3 hour instead of 0.05 hour, which leaves only 2 hours for biking and running.",
+    "C": "This leaves out the two transitions, giving $\\frac{5r}{24} = 2.6$ instead of 2.5.",
+    "D": "This reads 3 hours 6 minutes as 3.6 hours instead of 3.1 hours, so $\\frac{5r}{24} = 3$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Distances tied to one unknown at different speeds, with a total time: add distance over speed for each part and solve. c-016 is the classic round trip and 0189 adds a stop and a current. 0200 is the same sum of times with three legs, two transitions and a mixed-unit total: arithmetic load, no new decision. 0190 (one distance split at two speeds) is a different set-up and stays."
+  },
+  {
+   "id": "b-linear-equations-one-var-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "A rope 41 meters long is cut into two pieces. The length of the shorter piece is 6 meters more than $\\frac{2}{5}$ of the length of the longer piece. How far, in meters, is the cut from the midpoint of the original rope?",
+   "choices": {
+    "A": "$16$",
+    "B": "$25$",
+    "C": "$9$",
+    "D": "$4.5$"
+   },
+   "answer": "D",
+   "explanation": "Let $s$ be the length of the shorter piece, so the longer piece is $41 - s$. Then $s = 6 + \\frac{2}{5}(41 - s)$. Multiply by 5: $5s = 30 + 82 - 2s$, so $7s = 112$ and $s = 16$; the longer piece is 25 meters. The cut is 16 meters from one end, and the midpoint is $\\frac{41}{2} = 20.5$ meters from that end, so the cut is $20.5 - 16 = 4.5$ meters from the midpoint.",
+   "rationales": {
+    "A": "This is the length of the shorter piece, which is the cut's distance from one end of the rope, not from its midpoint.",
+    "B": "This is the length of the longer piece, the cut's distance from the far end of the rope rather than from the midpoint.",
+    "C": "This is the difference between the two pieces, $25 - 16$; moving the cut to the midpoint shifts it by only half of that difference."
+   },
+   "source": "original",
+   "reject_reason": "[template] A whole is split into two parts, one described in terms of the other; find the parts. 0018 is the basic form, 0107 adds a unit change, and 0214 uses 'more than a fraction of' with a meaningful rounding at the end. 0216 has the same 'more than a fraction of' split as 0214, then asks for the distance from the cut to the midpoint, a puzzle ending with no real purpose."
   }
  ]
 }

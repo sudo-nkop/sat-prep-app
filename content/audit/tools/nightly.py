@@ -227,6 +227,9 @@ def strict_problems(questions):
         Path(t.name).unlink()
     for q in questions:
         errors += [f"{q['id']}: {m}" for m in doubled_words(q)]
+        plain = lambda v: re.sub(r"\s+", " ", str(v).translate(str.maketrans("“”‘’", "\"\"''"))).strip().lower()
+        if q.get("choices") and len({plain(v) for v in q["choices"].values()}) < len(q["choices"]):
+            errors.append(f"{q['id']}: two choices differ only in capitals, quotation marks or spaces")
         if not q.get("choices"):
             for a in [str(q["answer"])]:
                 if len(a) > (6 if a.startswith("-") else 5):
@@ -993,34 +996,39 @@ def tally_skills():
 
 
 def cmd_jobs(a):
-    """One job per skill with cuts still to replace, while the skill stays within its share of the bank."""
+    """Replacement jobs: skills with cuts to replace, or short of their share, while the whole bank stays under the limit."""
     rows, jobs = tally_skills(), []
     plans = [b for f in (AUDIT / "plans").glob("*.json") for b in load(f).get("blueprints", [])]
     planned = {b.get("replaces") for b in plans}
     gone = {q["id"] for f in (BANK / "rejected").glob("*.json") for q in load(f)["questions"]}
+    here = live()
+    waiting = [b for b in plans if b.get("review", {}).get("ok") and b["id"] not in gone and b["id"] not in here]
+    size = sum(rows[t][("all", d)] for t in SKILLS for d in (1, 2, 3)) + len(waiting)
+    needs = []
     for t in SKILLS:
+        have = {d: rows[t][("all", d)] + sum(b["id"].startswith(f"b-{t}-") and b["difficulty"] == d for b in waiting) for d in (1, 2, 3)}
         cuts = [i for i, c in ledger(t)["changed"].items() if c["verdict"] == "cut" and i not in planned]
-        have = {d: rows[t][("all", d)] for d in (1, 2, 3)}
-        waiting = [b for b in plans if b["id"].startswith(f"b-{t}-") and b.get("review", {}).get("ok") and b["id"] not in gone and b["id"] not in live()]
-        room = a.share - sum(have.values()) - len(waiting)
-        n = min(len(cuts), room, a.most)
-        if n < 1:
+        room = a.share - sum(have.values())
+        if room > 0 and (cuts or room > a.share * 0.05) and (not a.only or t in a.only.split(",")):
+            needs.append((room, t, have))
+    left = a.limit - size
+    for room, t, have in sorted(needs, reverse=True):
+        n = min(room, a.most, left)
+        if n < 2:
             continue
-        for b in waiting:
-            have[b["difficulty"]] += 1
+        left -= n
         mix, total = Counter(), sum(have.values()) + n
         for _ in range(n):  # fill whichever level is furthest below its share of the finished skill
             open_ = [d for d in (3, 2, 1) if mix[d] < max(1, math.ceil(MOST[d] * n))]
             d = max(open_, key=lambda d: MIX[d] * total - have[d])
             have[d] += 1
             mix[d] += 1
-        used = [int(i.rsplit("-", 1)[1]) for i in [b["id"] for b in plans] + list(gone) + list(live()) if i.startswith(f"b-{t}-")]
-        first = max([1000] + [u for u in used if u > 1000]) + 1
+        used = [int(i.rsplit("-", 1)[1]) for i in [b["id"] for b in plans] + list(gone) + list(here) if i.startswith(f"b-{t}-")]
         names = {1: "easy", 2: "medium", 3: "hard"}
-        jobs.append({"topic": t, "count": n, "first": f"b-{t}-{first}", "part": a.part,
+        jobs.append({"topic": t, "count": n, "first": f"b-{t}-{max([1000] + [u for u in used if u > 1000]) + 1}", "part": a.part,
                      "mix": ", ".join(f"{mix[d]} {names[d]} (level {d})" for d in (3, 2, 1) if mix[d])})
     print(json.dumps({"night": a.night, "jobs": jobs}))
-    print(sum(j["count"] for j in jobs), "replacements in", len(jobs), "skills", file=sys.stderr)
+    print(f"{sum(j['count'] for j in jobs)} new questions in {len(jobs)} skills; the bank with open PRs would hold {size + sum(j['count'] for j in jobs)}", file=sys.stderr)
 
 
 def cmd_counts(a):
@@ -1130,7 +1138,9 @@ def main():
     x = s.add_parser("levels"); x.add_argument("topic", choices=list(SKILLS)); x.set_defaults(fn=cmd_levels)
     x = s.add_parser("jobs"); x.add_argument("--night", required=True); x.add_argument("--part", default=""); x.set_defaults(fn=cmd_jobs)
     x.add_argument("--share", type=int, default=218, help="most questions a skill may hold, open PRs included (7,200 / 33)")
-    x.add_argument("--most", type=int, default=12, help="most replacements per skill in one round")
+    x.add_argument("--most", type=int, default=12, help="most new questions per skill in one round")
+    x.add_argument("--limit", type=int, default=7200, help="most questions in the whole bank, open PRs included")
+    x.add_argument("--only", default="", help="comma-separated skills")
     x = s.add_parser("report"); x.add_argument("--night", required=True); x.add_argument("--full", action="store_true"); x.set_defaults(fn=cmd_report)
     a = p.parse_args()
     a.fn(a)
