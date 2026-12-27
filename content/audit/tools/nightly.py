@@ -23,6 +23,7 @@ Maintainer:
   apply                          merge finished verdicts into content/ and the ledger
   accept                         move checked new questions to verified/ or rejected/
   counts                         questions per skill and difficulty, with the open PRs added
+  jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
   report --night <MMDD>          the night's changes as Markdown, for the pull request description
 """
 import argparse
@@ -375,10 +376,11 @@ def cmd_reveal(a):
         print(f"[{n}] {q['id']} | key {q['answer']} | you {m['answer']} {ok}{lab}" + (f" | your note: {m['note']}" if m.get("note") else ""))
 
     if a.role == "trim":
+        hints = load(CACHE / "lint.json", {})  # optional leads from one-off scans: {id: [text]}
         for n, q in items.items():
             head(n, q)
             explain(q)
-            for m in doubled_words(q):
+            for m in doubled_words(q) + hints.get(q["id"], []):
                 print(f"  LINT: {m}")
             show_similar(q, sim, qs)
             print()
@@ -829,7 +831,8 @@ def cmd_accept(a):
     print(dict(tally))
 
 
-def cmd_counts(a):
+def tally_skills():
+    """skill -> Counter of ("live"|"all", difficulty); "all" is the bank once the open PRs are merged too."""
     prs = pr_data()
     removed, rows = set(prs["removed"]), defaultdict(Counter)
     for q in live().values():
@@ -838,6 +841,39 @@ def cmd_counts(a):
             rows[q["topic"]][("all", q["difficulty"])] += 1
     for q in prs["added"]:
         rows[q["topic"]][("all", q["difficulty"])] += 1
+    return rows
+
+
+def cmd_jobs(a):
+    """One job per skill with cuts still to replace, while the skill stays within its share of the bank."""
+    rows, jobs = tally_skills(), []
+    plans = [b for f in (AUDIT / "plans").glob("*.json") for b in load(f).get("blueprints", [])]
+    planned = {b.get("replaces") for b in plans}
+    gone = {q["id"] for f in (BANK / "rejected").glob("*.json") for q in load(f)["questions"]}
+    for t in SKILLS:
+        cuts = [i for i, c in ledger(t)["changed"].items() if c["verdict"] == "cut" and i not in planned]
+        have = {d: rows[t][("all", d)] for d in (1, 2, 3)}
+        waiting = [b for b in plans if b["id"].startswith(f"b-{t}-") and b.get("review", {}).get("ok") and b["id"] not in gone and b["id"] not in live()]
+        room = a.share - sum(have.values()) - len(waiting)
+        n = min(len(cuts), room, a.most)
+        if n < 1:
+            continue
+        mix = Counter()
+        for _ in range(n):
+            d = min((1, 2, 3), key=lambda d: (have[d], -d))
+            have[d] += 1
+            mix[d] += 1
+        used = [int(i.rsplit("-", 1)[1]) for i in [b["id"] for b in plans] + list(gone) + list(live()) if i.startswith(f"b-{t}-")]
+        first = max([1000] + [u for u in used if u > 1000]) + 1
+        names = {1: "easy", 2: "medium", 3: "hard"}
+        jobs.append({"topic": t, "count": n, "first": f"b-{t}-{first}", "part": a.part,
+                     "mix": ", ".join(f"{mix[d]} {names[d]} (level {d})" for d in (3, 2, 1) if mix[d])})
+    print(json.dumps({"night": a.night, "jobs": jobs}))
+    print(sum(j["count"] for j in jobs), "replacements in", len(jobs), "skills", file=sys.stderr)
+
+
+def cmd_counts(a):
+    rows = tally_skills()
     print(f"{'skill':28} live d1/d2/d3 total | with open PRs d1/d2/d3 total")
     grand = Counter()
     for t in SKILLS:
@@ -914,6 +950,9 @@ def main():
     x = s.add_parser("apply"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_apply)
     x = s.add_parser("accept"); x.set_defaults(fn=cmd_accept)
     x = s.add_parser("counts"); x.set_defaults(fn=cmd_counts)
+    x = s.add_parser("jobs"); x.add_argument("--night", required=True); x.add_argument("--part", default=""); x.set_defaults(fn=cmd_jobs)
+    x.add_argument("--share", type=int, default=218, help="most questions a skill may hold, open PRs included (7,200 / 33)")
+    x.add_argument("--most", type=int, default=12, help="most replacements per skill in one round")
     x = s.add_parser("report"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_report)
     a = p.parse_args()
     a.fn(a)
