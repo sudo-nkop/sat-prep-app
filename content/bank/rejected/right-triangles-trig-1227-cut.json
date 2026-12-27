@@ -791,6 +791,262 @@
    },
    "source": "original",
    "reject_reason": "[template] The map story hands over two coordinate pairs, so it is the same distance-formula step as 0052, with the same negative-coordinate slip, and 0053. The setting requires no translation or extra reasoning."
+  },
+  {
+   "id": "c-right-triangles-trig-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "An isosceles right triangle has a hypotenuse of length $10\\sqrt{2}$. What is the area of the triangle?",
+   "type": "free-response",
+   "answer": "50",
+   "explanation": "In a 45-45-90 triangle, the hypotenuse is $\\sqrt{2}$ times each leg, so each leg is $\\frac{10\\sqrt{2}}{\\sqrt{2}} = 10$. The area is $\\frac{1}{2} \\times 10 \\times 10 = 50$.",
+   "source": "original",
+   "reject_reason": "[template] In an isosceles right triangle, move between leg and hypotenuse with the factor of root 2, then read off a perimeter or area. 0034 is 0031 plus one addition, and 0108 asks for the same perimeter after a real first step from the area. c-005 repeats the hypotenuse-to-leg step of 0032 and 0107 with the most transparent number (10 root 2). The kept four cover both directions, a square in context and a start from area."
+  },
+  {
+   "id": "b-right-triangles-trig-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "An isosceles right triangle has legs of length $4$. What is the perimeter of the triangle?",
+   "choices": {
+    "A": "$12$",
+    "B": "$8+2\\sqrt{2}$",
+    "C": "$8+4\\sqrt{2}$",
+    "D": "$8+4\\sqrt{3}$"
+   },
+   "answer": "C",
+   "explanation": "The hypotenuse of a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle is a leg times $\\sqrt{2}$, so it is $4\\sqrt{2}$. The perimeter is $4+4+4\\sqrt{2}=8+4\\sqrt{2}$. The terms cannot be combined because one is rational and one is irrational.",
+   "rationales": {
+    "A": "This treats all three sides as length $4$, as in an equilateral triangle; the hypotenuse is longer than the legs.",
+    "B": "This uses $\\frac{4}{\\sqrt{2}}=2\\sqrt{2}$ for the hypotenuse, dividing by $\\sqrt{2}$ instead of multiplying.",
+    "D": "This uses the $\\sqrt{3}$ factor from a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, which does not apply to $45^\\circ$ angles."
+   },
+   "source": "original",
+   "reject_reason": "[template] In an isosceles right triangle, move between leg and hypotenuse with the factor of root 2, then read off a perimeter or area. 0034 is 0031 plus one addition, and 0108 asks for the same perimeter after a real first step from the area. c-005 repeats the hypotenuse-to-leg step of 0032 and 0107 with the most transparent number (10 root 2). The kept four cover both directions, a square in context and a start from area."
+  },
+  {
+   "id": "b-right-triangles-trig-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "Over a few minutes, the minute hand of a clock turns through an angle of $\\frac{\\pi}{6}$ radians. What is this angle in degrees?",
+   "answer": "30",
+   "explanation": "Since $\\pi$ radians equals $180^\\circ$, multiply by $\\frac{180}{\\pi}$: $\\frac{\\pi}{6}\\cdot\\frac{180}{\\pi}=\\frac{180}{6}=30$. The minute hand turns $30^\\circ$, which is $\\frac{1}{12}$ of a full turn, or $5$ minutes.",
+   "source": "original",
+   "reject_reason": "[template] Convert a common angle between radians and degrees in one step. 0040 and 0042 both ask for radians to degrees. The clock in 0042 changes nothing the student does. 0040 and 0041 cover the two directions once each."
+  },
+  {
+   "id": "b-right-triangles-trig-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A straight loading ramp is $26$ feet long. It covers a horizontal distance of $24$ feet along level ground. How many feet does the ramp rise vertically?",
+   "answer": "10",
+   "explanation": "The ramp is the hypotenuse of a right triangle whose legs are the horizontal run and the vertical rise. So $r^2+24^2=26^2$, giving $r^2=676-576=100$ and $r=10$ feet.",
+   "source": "original",
+   "reject_reason": "[template] Use the Pythagorean theorem once to find a missing leg, given the hypotenuse and the other leg. 0011 and 0044 are the same story: a straight sloping length and a horizontal distance, find the vertical height, both with a scaled Pythagorean triple at level 1. 0006 is the bare version with a radical answer. One story and one bare form are enough."
+  },
+  {
+   "id": "b-right-triangles-trig-0049",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 1,
+   "prompt": "Rectangle $JKLM$ has $JK=4$ and $KL=2$. What is the length of diagonal $JL$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$2\\sqrt{5}$",
+    "C": "$2\\sqrt{3}$",
+    "D": "$20$"
+   },
+   "answer": "B",
+   "explanation": "Sides $JK$ and $KL$ meet at a right angle at vertex $K$, so $JL$ is the hypotenuse of right triangle $JKL$. $JL=\\sqrt{4^2+2^2}=\\sqrt{20}=\\sqrt{4\\cdot 5}=2\\sqrt{5}$.",
+   "rationales": {
+    "A": "This adds the two side lengths, $4+2$, instead of adding their squares.",
+    "C": "This is $\\sqrt{4^2-2^2}$, which subtracts the squares as if the diagonal were a leg.",
+    "D": "This is $JL^2=4^2+2^2$; the square root still needs to be taken."
+   },
+   "source": "original",
+   "reject_reason": "[template] Use the Pythagorean theorem once to find a hypotenuse from two given legs. The rectangle in 0049 adds only a label: the student still squares two legs, adds and simplifies a radical, as in 0002. Rectangle diagonals are already used with a real second step in 0048 and 0050."
+  },
+  {
+   "id": "b-right-triangles-trig-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "The angles $(3a-10)^\\circ$ and $(a+20)^\\circ$ are both acute, and $\\cos((3a-10)^\\circ)=\\sin((a+20)^\\circ)$. What is the value of $a$?",
+   "choices": {
+    "A": "$20$",
+    "B": "$15$",
+    "C": "$42.5$",
+    "D": "$22.5$"
+   },
+   "answer": "A",
+   "explanation": "The cosine of an acute angle equals the sine of its complement, so the two angles must add to $90^\\circ$: $(3a-10)+(a+20)=90$. That gives $4a+10=90$, so $4a=80$ and $a=20$. The angles are $50^\\circ$ and $40^\\circ$, which are complementary.",
+   "rationales": {
+    "B": "This sets the two angle expressions equal, $3a-10=a+20$; equal angles give equal cosines, not a cosine equal to a sine.",
+    "C": "This sets the angle sum equal to $180$, the rule for supplementary angles, instead of $90$ for complementary angles.",
+    "D": "This solves $4a=90$, dropping the constants $-10$ and $+20$ from the sum of the angles."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two linear angle expressions in an equation of the form sine equals cosine add to 90 degrees; solve for the constant. 0062 and 0063 are the same one-line equation with sine and cosine swapped. 0167 needs a system in radians and 0196 a quadratic with a domain check, so each of those tests a further decision; 0063 does not."
+  },
+  {
+   "id": "b-right-triangles-trig-0073",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In a right triangle, the acute angles are $X$ and $Y$, and $\\tan X=\\frac{3}{7}$. What is the value of $\\sin Y$?",
+   "choices": {
+    "A": "$\\frac{3\\sqrt{58}}{58}$",
+    "B": "$\\frac{7}{3}$",
+    "C": "$\\frac{7}{10}$",
+    "D": "$\\frac{7\\sqrt{58}}{58}$"
+   },
+   "answer": "D",
+   "explanation": "Let the leg opposite $X$ be $3$ and the leg adjacent to $X$ be $7$; the hypotenuse is $\\sqrt{9+49}=\\sqrt{58}$. The leg of length $7$ is opposite $Y$, so $\\sin Y=\\frac{7}{\\sqrt{58}}=\\frac{7\\sqrt{58}}{58}$.",
+   "rationales": {
+    "A": "This is $\\sin X$; it uses the leg opposite $X$, which is adjacent to $Y$.",
+    "B": "This is $\\tan Y$, the reciprocal of $\\tan X$, rather than the sine of $Y$.",
+    "C": "This uses $3+7=10$ as the hypotenuse instead of $\\sqrt{3^2+7^2}$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Given one trigonometric ratio of an acute angle in a right triangle, build the triangle, find the third side and read another ratio. The bank has four of these at level 2, and open pull request 0535 adds another. 0073 and 0075 both move to the other acute angle; 0075 is cleaner because the radical disappears when the third side is found. 0068 and 0069 stay for the same-angle version, one with a fraction and one with a decimal."
+  },
+  {
+   "id": "b-right-triangles-trig-0100",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "A triangular sail has two edges of lengths $12$ feet and $9$ feet that meet at a $60^\\circ$ angle. What is the area of the sail, in square feet?",
+   "choices": {
+    "A": "$54\\sqrt{3}$",
+    "B": "$27$",
+    "C": "$27\\sqrt{3}$",
+    "D": "$27\\sqrt{2}$"
+   },
+   "answer": "C",
+   "explanation": "Use the $12$-foot edge as the base. The perpendicular from the far end of the $9$-foot edge forms a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with hypotenuse $9$; the height is opposite the $60^\\circ$ angle, so it is $\\frac{9\\sqrt{3}}{2}$. The area is $\\frac{1}{2}\\cdot 12\\cdot\\frac{9\\sqrt{3}}{2}=27\\sqrt{3}$ square feet.",
+   "rationales": {
+    "A": "This multiplies the base $12$ by the height $\\frac{9\\sqrt{3}}{2}$ but forgets the factor $\\frac{1}{2}$.",
+    "B": "This takes the height as $\\frac{9}{2}$, the side opposite a $30^\\circ$ angle; the height is opposite the $60^\\circ$ angle.",
+    "D": "This finds the height with the $45^\\circ$-$45^\\circ$-$90^\\circ$ factor, $\\frac{9}{\\sqrt{2}}$, although the angle is $60^\\circ$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find a triangle's area from two sides and the included angle by dropping a height in a special right triangle. Three level 2 questions use the same move. 0100 is 0097 with a 60 degree angle and a sail that adds no decision. 0097 is the plain form, and 0098 adds the obtuse, isosceles case."
+  },
+  {
+   "id": "b-right-triangles-trig-0101",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In triangle $PQR$, segment $\\overline{PS}$ is the altitude from $P$ to side $\\overline{QR}$, and point $S$ lies between $Q$ and $R$. If $PQ=13$, $PR=15$, and $PS=12$, what is the length of $\\overline{QR}$?",
+   "answer": "14",
+   "explanation": "The altitude creates two right triangles that share the leg $PS=12$. In triangle $PQS$, $QS=\\sqrt{13^2-12^2}=\\sqrt{25}=5$. In triangle $PRS$, $SR=\\sqrt{15^2-12^2}=\\sqrt{81}=9$. Since $S$ is between $Q$ and $R$, $QR=QS+SR=5+9=14$.",
+   "source": "original",
+   "reject_reason": "[template] Two right triangles share an altitude; use the Pythagorean theorem in each and add the two bases. 0101 and 0103 do the same two calculations and the same addition; 0103 gives them a natural context. 0105 stays because the lengths are subtracted. The 13-14-15 triangle of 0101 is also solved in full inside the harder 0262, and open pull request 0500 adds another altitude question."
+  },
+  {
+   "id": "b-right-triangles-trig-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Point $D$ lies on hypotenuse $AB$ so that segment $CD$ is perpendicular to $AB$. If $AD=9$ and $DB=16$, what is the value of $\\sin A$?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{4}{5}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{9}{16}$"
+   },
+   "answer": "B",
+   "explanation": "The altitude to the hypotenuse creates similar triangles, so $CD^2=AD\\cdot DB=9\\cdot 16=144$ and $CD=12$. In right triangle $ACD$, $AC=\\sqrt{9^2+12^2}=15$; also $AB=25$ and $BC=\\sqrt{25^2-15^2}=20$. Then $\\sin A=\\frac{BC}{AB}=\\frac{20}{25}=\\frac{4}{5}$ (the same as $\\frac{CD}{AC}=\\frac{12}{15}$ in the smaller triangle).",
+   "rationales": {
+    "A": "This is $\\cos A=\\frac{AC}{AB}=\\frac{15}{25}$; the sine of $A$ uses the opposite side $BC$, not the adjacent side.",
+    "C": "This is $\\frac{AC}{BC}=\\frac{15}{20}$, which is $\\tan B$; the ratio is inverted and has no hypotenuse in it.",
+    "D": "This is just the ratio of the two hypotenuse segments, $\\frac{AD}{DB}$, which is not a trigonometric ratio of angle $A$."
+   },
+   "source": "original",
+   "reject_reason": "[template] The altitude to the hypotenuse makes similar right triangles that link the two segments, the altitude and a trigonometric ratio. Six level 3 questions rest on this one figure. 0125 goes from the two segments to a ratio, as 0129 does with a relationship instead of handed-over numbers. 0126 goes from a ratio and a length to a segment, as 0127 does. The kept four differ in what is known: a length and a tangent, no numbers at all, a segment relationship, and an altitude-to-hypotenuse relationship."
+  },
+  {
+   "id": "b-right-triangles-trig-0126",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A triangular plot of land has a right angle at corner $Q$. The side opposite corner $Q$, side $PR$, is $50$ meters long, and $\\sin P=\\frac{3}{5}$. A straight fence runs from $Q$ to side $PR$, perpendicular to $PR$, and meets $PR$ at point $S$. What is the length, in meters, of segment $PS$?",
+   "answer": "32",
+   "explanation": "In right triangle $PQR$, $\\sin P=\\frac{QR}{PR}=\\frac{3}{5}$, so $QR=30$ and $PQ=\\sqrt{50^2-30^2}=40$, which means $\\cos P=\\frac{4}{5}$. Triangle $PSQ$ has a right angle at $S$ and shares angle $P$, so $\\cos P=\\frac{PS}{PQ}$. Thus $PS=40\\cdot\\frac{4}{5}=32$ meters. (Check: $SR=50-32=18$ and $QS^2=32\\cdot 18=576$, so $QS=24$.)",
+   "source": "original",
+   "reject_reason": "[template] The altitude to the hypotenuse makes similar right triangles that link the two segments, the altitude and a trigonometric ratio. Six level 3 questions rest on this one figure. 0125 goes from the two segments to a ratio, as 0129 does with a relationship instead of handed-over numbers. 0126 goes from a ratio and a length to a segment, as 0127 does. The kept four differ in what is known: a length and a tangent, no numbers at all, a segment relationship, and an altitude-to-hypotenuse relationship."
+  },
+  {
+   "id": "b-right-triangles-trig-0170",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A right triangle has legs of lengths $7$ and $24$. A second triangle is made by multiplying every side length of the first triangle by $2.5$. What is the cosine of the smallest angle of the second triangle?",
+   "answer": "24/25",
+   "accept": [
+    ".96",
+    "0.96"
+   ],
+   "explanation": "The first triangle has hypotenuse $\\sqrt{7^2+24^2}=25$. The second triangle is similar to it, so its angles and trigonometric ratios are the same. The smallest angle is opposite the shortest side, so its adjacent leg is the longer leg: $\\cos=\\frac{24}{25}$ in the first triangle, and also $\\frac{2.5\\cdot 24}{2.5\\cdot 25}=\\frac{60}{62.5}=\\frac{24}{25}=0.96$ in the second.",
+   "source": "original",
+   "reject_reason": "[template] Trigonometric ratios do not change when a right triangle is scaled. 0170 tells the student the scale factor and asks for a ratio that ignores it, the point 0169 makes more directly. Finding the hypotenuse and matching the angle to its side is covered by 0173, which also contrasts a length that scales with a ratio that does not, and 0081 tests vertex correspondence."
+  },
+  {
+   "id": "b-right-triangles-trig-0183",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In triangle $ABC$, the measure of angle $A$ is $120^\\circ$, $AB=6$, and $AC=10$. What is the length of $\\overline{BC}$?",
+   "choices": {
+    "A": "$2\\sqrt{19}$",
+    "B": "$2\\sqrt{34}$",
+    "C": "$8$",
+    "D": "$14$"
+   },
+   "answer": "D",
+   "explanation": "Because angle $A$ is obtuse, the altitude from $B$ meets line $AC$ at a point $D$ beyond $A$, on the opposite side of $A$ from $C$. Angle $BAD$ is $180^\\circ-120^\\circ=60^\\circ$, so right triangle $ABD$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with hypotenuse $6$: $AD=3$ and $BD=3\\sqrt{3}$. Then $DC=DA+AC=3+10=13$, and $BC=\\sqrt{(3\\sqrt{3})^2+13^2}=\\sqrt{27+169}=\\sqrt{196}=14$.",
+   "rationales": {
+    "A": "This places the foot of the altitude between $A$ and $C$, using $DC=10-3=7$; for an obtuse angle at $A$ the foot lies outside, so $DC=13$.",
+    "B": "This applies the Pythagorean theorem as if angle $A$ were a right angle, giving $\\sqrt{6^2+10^2}$ instead of accounting for the $120^\\circ$ angle.",
+    "C": "This computes $\\sqrt{10^2-6^2}$, treating $\\overline{AC}$ as a hypotenuse, which ignores that $\\overline{BC}$ is opposite the largest angle."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the side opposite a 120 degree angle by extending one side to make a 60 degree right triangle. 0183 is the bare calculation, close to a law of cosines drill. 0258 needs the same last step after the student finds the angle from the area and chooses the longer diagonal; 0229 makes the student find the 120 degree angle in a hillside figure; open pull request 0502 puts it in a two-leg flight path."
   }
  ]
 }

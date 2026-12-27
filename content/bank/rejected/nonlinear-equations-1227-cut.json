@@ -523,6 +523,399 @@
    "answer": "19",
    "explanation": "For $x^2 - 5x + 3 = 0$, the sum of the solutions is $r + s = 5$ and the product is $rs = 3$ (the discriminant $25 - 12 = 13$ is positive, so both solutions are real). Since $(r + s)^2 = r^2 + 2rs + s^2$, we get $r^2 + s^2 = (r + s)^2 - 2rs = 25 - 6 = 19$. The same result comes from the quadratic formula: the solutions are $\\frac{5 \\pm \\sqrt{13}}{2}$, and their squares add to $\\frac{(25 + 13) \\cdot 2}{4} = 19$.",
    "reject_reason": "[template] Use (r + s)^2 - 2rs to evaluate a symmetric expression in the solutions. The whole of 0133 is the middle step of 0185, and 028 is the same identity run backwards to find a constant. 0110 covers the (r - s)^2 form at level 2. This is rare on the exam, so four is too many."
+  },
+  {
+   "id": "c-nonlinear-equations-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 1,
+   "prompt": "What is the positive solution to $2x^2 - 50 = 0$?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Add 50 to both sides: $2x^2 = 50$. Divide by 2: $x^2 = 25$. Take square roots: $x = 5$ or $x = -5$. The positive solution is 5. Check: $2(25) - 50 = 0$.",
+   "source": "original",
+   "reject_reason": "[template] Isolate a square, take the root and choose the sign (no context). 2x^2 - 50 = 0 is exactly the equation behind the rug question 0017 (2w^2 = 50), and 002 already covers choosing the sign. PRs 0208 (kinetic energy) and 0226 (orchard) do the same work again."
+  },
+  {
+   "id": "c-nonlinear-equations-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 1,
+   "prompt": "Which of the following is a solution to $(x + 4)(2x - 3) = 0$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$\\frac{3}{2}$",
+    "C": "$4$",
+    "D": "$-\\frac{3}{2}$"
+   },
+   "answer": "B",
+   "explanation": "A product is zero when one factor is zero. $x + 4 = 0$ gives $x = -4$, and $2x - 3 = 0$ gives $x = \\frac{3}{2}$. Of the choices, only $\\frac{3}{2}$ appears.",
+   "rationales": {
+    "A": "This sets $2x - 3$ to 0 but forgets to divide by 2.",
+    "C": "This has the wrong sign; $x + 4 = 0$ gives $x = -4$, not 4.",
+    "D": "This has the wrong sign; $2x - 3 = 0$ gives $x = +\\frac{3}{2}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Read a solution straight from a product of two linear factors set equal to zero. Both use one monic factor and one 2x - n factor. This is a one-step form that needs one question, and 0003 also makes the student use a sign condition."
+  },
+  {
+   "id": "c-nonlinear-equations-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 1,
+   "prompt": "If $(x - 6)^2 = 0$, what is the value of $x$?",
+   "type": "free-response",
+   "answer": "6",
+   "explanation": "A square equals zero only when the quantity being squared is zero. So $x - 6 = 0$, which gives $x = 6$. Check: $(6 - 6)^2 = 0^2 = 0$. This equation has exactly one solution.",
+   "source": "original",
+   "reject_reason": "[template] A perfect-square quadratic has one repeated solution. 007 gives (x - 6)^2 = 0 already factored, so there is nothing to decide. 0004 makes the student see the square, and 0035 asks for the count."
+  },
+  {
+   "id": "c-nonlinear-equations-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "What are the solutions to $2x^2 - 3x - 5 = 0$?",
+   "choices": {
+    "A": "$1$ and $-\\frac{5}{2}$",
+    "B": "$-1$ and $\\frac{5}{2}$",
+    "C": "$\\frac{3}{2}$ and $-5$",
+    "D": "$-1$ and $5$"
+   },
+   "answer": "B",
+   "explanation": "Factor: $2x^2 - 3x - 5 = (2x - 5)(x + 1)$. Setting each factor to zero gives $x = \\frac{5}{2}$ and $x = -1$. Check $x = -1$: $2 + 3 - 5 = 0$.",
+   "rationales": {
+    "A": "These have the signs reversed; they solve $2x^2 + 3x - 5 = 0$.",
+    "C": "These come from mismatching factors; $(2x - 3)(x + 5)$ expands to $2x^2 + 7x - 15$.",
+    "D": "This forgets to divide by the leading coefficient 2 for one root."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Solve a factorable quadratic with a leading coefficient of 2 and report both solutions. 2x^2 + 5x - 3 = 0 and 2x^2 - 3x - 5 = 0 are the same one-step form with the same stem. 0005 has the correct level (1) and covers it."
+  },
+  {
+   "id": "c-nonlinear-equations-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 1,
+   "prompt": "What is the positive solution to $x^2 - 6x - 16 = 0$?",
+   "type": "free-response",
+   "answer": "8",
+   "explanation": "Factor: two numbers that multiply to $-16$ and add to $-6$ are $-8$ and 2. So $(x - 8)(x + 2) = 0$, and $x = 8$ or $x = -2$. The positive solution is 8. Check: $64 - 48 - 16 = 0$.",
+   "source": "original",
+   "reject_reason": "[template] Solve a monic quadratic by factoring and pick one root. Four questions factor a monic quadratic. 0001 is the plain form, 015 needs a rearrangement or completing the square, and PR 029 needs expansion first; 011 adds nothing to 0001 except 'positive'."
+  },
+  {
+   "id": "c-nonlinear-equations-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "What is the solution to $\\sqrt{2x + 7} = x + 2$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$-3$",
+    "C": "$1$ and $-3$",
+    "D": "$1$"
+   },
+   "answer": "D",
+   "explanation": "Square both sides: $2x + 7 = x^2 + 4x + 4$, so $x^2 + 2x - 3 = 0$, which factors as $(x + 3)(x - 1) = 0$. Check each: $x = 1$ gives $\\sqrt{9} = 3 = 1 + 2$, valid. $x = -3$ gives $\\sqrt{1} = 1$ but $-3 + 2 = -1$, so it is extraneous. The only solution is 1.",
+   "rationales": {
+    "A": "This has the sign of the root reversed; $\\sqrt{13} \\ne 5$.",
+    "B": "This keeps only the extraneous root; at $x = -3$ the right side is negative but a square root cannot be.",
+    "C": "This keeps both roots of the squared equation without checking; $x = -3$ is extraneous."
+   },
+   "source": "original",
+   "reject_reason": "[template] Solve sqrt(linear) = linear, square, factor, and reject the one extraneous root. 012 is the same as 0069 with other numbers. 0069 offers the extraneous root in its choices, and 0071 makes the student isolate the radical first. 0072 and 0153 test the idea as a statement and stay."
+  },
+  {
+   "id": "c-nonlinear-equations-019",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "What is the solution to $\\frac{x}{x - 3} = \\frac{2x - 3}{x - 3} + x$?",
+   "type": "free-response",
+   "answer": "-1",
+   "explanation": "Multiply both sides by $x - 3$ (with $x \\ne 3$): $x = 2x - 3 + x(x - 3) = x^2 - x - 3$. Rearranging gives $x^2 - 2x - 3 = 0$, so $(x - 3)(x + 1) = 0$. The value $x = 3$ makes the denominators zero, so it is extraneous. The only solution is $x = -1$. Check: $\\frac{-1}{-4} = \\frac{1}{4}$ and $\\frac{-5}{-4} - 1 = \\frac{1}{4}$.",
+   "source": "original",
+   "reject_reason": "[template] Clear the denominators, get a quadratic with two roots, and reject the root that makes a denominator zero. 019 is 0091's shared-denominator set-up with an extra x. 0094 has the same left-side structure as 0204, which asks the deeper question with a constant, and its excluded-root step is also in 0136, where the student must factor x^2 - 1. PR 0504 adds another of the cancelled-factor kind (0135)."
+  },
+  {
+   "id": "c-nonlinear-equations-021",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "The graphs of $y = x^2 - 2x + 3$ and $y = 4x - 6$ intersect at how many points in the $xy$-plane?",
+   "choices": {
+    "A": "Exactly one",
+    "B": "Exactly three",
+    "C": "Zero",
+    "D": "Exactly two"
+   },
+   "answer": "A",
+   "explanation": "Set them equal: $x^2 - 2x + 3 = 4x - 6$, so $x^2 - 6x + 9 = 0$, which is $(x - 3)^2 = 0$. There is exactly one solution, $x = 3$, and the line is tangent to the parabola at $(3, 6)$.",
+   "rationales": {
+    "B": "A line and a parabola can intersect in at most two points.",
+    "C": "The discriminant is $36 - 36 = 0$, not negative, so the graphs do meet.",
+    "D": "Two intersections require a positive discriminant; here it is 0."
+   },
+   "source": "original",
+   "reject_reason": "[template] Count solutions or intersections when the equation reduces to a perfect square, so the count is one. 021 rearranges to x^2 - 6x + 9 = 0, the exact equation in 0035, with the same answer. 0043 already gives the graph version."
+  },
+  {
+   "id": "c-nonlinear-equations-024",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "What is the positive value of $x$ that satisfies $x^4 - 13x^2 + 36 = 0$ and $x > 2$?",
+   "type": "free-response",
+   "answer": "3",
+   "explanation": "Let $u = x^2$: $u^2 - 13u + 36 = 0$, so $(u - 4)(u - 9) = 0$ and $u = 4$ or $u = 9$. Then $x = \\pm 2$ or $x = \\pm 3$. The only solution greater than 2 is $x = 3$. Check: $81 - 117 + 36 = 0$.",
+   "source": "original",
+   "reject_reason": "[template] Solve a biquadratic x^4 + px^2 + q = 0 by factoring in x^2. 024 is 0105 with other numbers, and its stem is awkward ('the positive value ... and x > 2'). 0104 rejects a negative value of x^2 and 0105 has four real solutions. PRs 0506 and 032 also use this form."
+  },
+  {
+   "id": "b-nonlinear-equations-0009",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "If $9^x = 27$, what is the value of $x$?",
+   "choices": {
+    "A": "$\\frac{3}{2}$",
+    "B": "$3$",
+    "C": "$6$",
+    "D": "$18$"
+   },
+   "answer": "A",
+   "explanation": "Write both sides as powers of 3: $9 = 3^2$ and $27 = 3^3$. Then $9^x = (3^2)^x = 3^{2x}$, so $3^{2x} = 3^3$. The exponents must be equal, so $2x = 3$ and $x = \\frac{3}{2}$. Check: $9^{3/2} = (\\sqrt{9})^3 = 3^3 = 27$.",
+   "rationales": {
+    "B": "This divides 27 by 9 as if the equation were $9x = 27$; but $9^3 = 729$, not 27.",
+    "C": "This reaches $2x = 3$ but multiplies by 2 instead of dividing, so $x$ comes out four times too large.",
+    "D": "This subtracts 9 from 27, treating the exponent equation like a linear one; it has no basis in exponent rules."
+   },
+   "reject_reason": "[template] Rewrite both sides with a common base and equate linear exponents. 9^x = 27 uses only part of the work in 0096 (powers of 2 on both sides). The kept four differ: one-step, variable on both sides, negative exponent, and a radical as a fractional exponent."
+  },
+  {
+   "id": "b-nonlinear-equations-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "What is the positive solution to $|2x + 1| = 9$?",
+   "answer": "4",
+   "explanation": "The expression inside the absolute value must equal 9 or $-9$. If $2x + 1 = 9$, then $2x = 8$ and $x = 4$. If $2x + 1 = -9$, then $2x = -10$ and $x = -5$. The positive solution is $4$; check: $|2(4) + 1| = 9$.",
+   "reject_reason": "[template] Solve |ax + b| = c by splitting into two linear equations. 0010 is the one-step form and 0100 has a term to isolate first and asks for a product. 0011 sits between them with no new decision."
+  },
+  {
+   "id": "b-nonlinear-equations-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "What is the greatest solution to $2(x - 1)^2 - 18 = 0$?",
+   "choices": {
+    "A": "$-2$",
+    "B": "$3$",
+    "C": "$4$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "Add 18 to both sides: $2(x - 1)^2 = 18$. Divide by 2: $(x - 1)^2 = 9$. So $x - 1 = 3$ or $x - 1 = -3$, giving $x = 4$ or $x = -2$. The greatest solution is $4$; check: $2(3)^2 - 18 = 0$.",
+   "rationales": {
+    "A": "This is a solution, but it is the lesser one; it comes from $x - 1 = -3$, while $x - 1 = 3$ gives a greater value.",
+    "B": "This is the value of $x - 1$, not of $x$; the student forgot to add 1 after taking the square root.",
+    "D": "This sets $x - 1 = 9$, skipping the square root of $(x - 1)^2 = 9$; $2(9)^2 - 18 = 144$, not 0."
+   },
+   "reject_reason": "[near-duplicate] Isolate a squared binomial, take both roots and solve. 0031 asks for both solutions in the clean form, and PR 0228 has the constant multiple to undo first. 0034 repeats those same steps with new numbers."
+  },
+  {
+   "id": "b-nonlinear-equations-0080",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The sum of a positive number and its square is 72. What is the number?",
+   "choices": {
+    "A": "$8$",
+    "B": "$9$",
+    "C": "$-9$",
+    "D": "$36$"
+   },
+   "answer": "A",
+   "explanation": "Let the number be $x$. Then $x + x^2 = 72$, so $x^2 + x - 72 = 0$. Look for two numbers with product $-72$ and sum 1: they are 9 and $-8$, so $(x + 9)(x - 8) = 0$ and $x = -9$ or $x = 8$. The number is positive, so it is 8; check: $8 + 64 = 72$.",
+   "rationales": {
+    "B": "This comes from factoring $x^2 + x - 72$ as $(x - 9)(x + 8)$, a sign error; $9 + 81 = 90$, not 72.",
+    "C": "This solves the equation but is not positive; the problem states that the number is positive.",
+    "D": "This halves 72 as if the number and its square were equal; $36 + 1{,}296$ is far greater than 72."
+   },
+   "reject_reason": "[template] Two unknown numbers related by a square or a product: write x^2 + x = n and take the positive root. A number plus its square equal to 72 is x(x + 1) = 72, the consecutive-integer product of 0016 again. 0081 has a different equation (a sum of squares)."
+  },
+  {
+   "id": "b-nonlinear-equations-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the solution to $\\frac{x}{x - 4} - \\frac{2}{x + 2} = \\frac{24}{(x - 4)(x + 2)}$?",
+   "answer": "-4",
+   "explanation": "The excluded values are $x = 4$ and $x = -2$. Multiply every term by $(x - 4)(x + 2)$: $x(x + 2) - 2(x - 4) = 24$, so $x^2 + 2x - 2x + 8 = 24$ and $x^2 = 16$. Then $x = 4$ or $x = -4$. Since 4 is excluded, the solution is $-4$. Check: $\\frac{-4}{-8} - \\frac{2}{-2} = \\frac{1}{2} + 1 = \\frac{3}{2}$, and $\\frac{24}{(-8)(-2)} = \\frac{3}{2}$.",
+   "reject_reason": "[template] Clear the denominators, get a quadratic with two roots, and reject the root that makes a denominator zero. 019 is 0091's shared-denominator set-up with an extra x. 0094 has the same left-side structure as 0204, which asks the deeper question with a constant, and its excluded-root step is also in 0136, where the student must factor x^2 - 1. PR 0504 adds another of the cancelled-factor kind (0135)."
+  },
+  {
+   "id": "b-nonlinear-equations-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graphs of $y = 2x^2 - 4x + c$ and $y = 4x - 3$, where $c$ is a constant, do not intersect. Which of the following could be the value of $c$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$2$",
+    "C": "$5$",
+    "D": "$7$"
+   },
+   "answer": "D",
+   "explanation": "Set the expressions equal: $2x^2 - 4x + c = 4x - 3$, so $2x^2 - 8x + (c + 3) = 0$. The graphs do not intersect when this equation has no real solutions, that is, when the discriminant is negative: $(-8)^2 - 4(2)(c + 3) < 0$, so $64 - 8c - 24 < 0$, which gives $40 < 8c$, or $c > 5$. Of the choices, only 7 is greater than 5. Check: $2x^2 - 8x + 10 = 0$ has discriminant $64 - 80 = -16 < 0$.",
+   "rationales": {
+    "A": "With $c = -3$ the combined equation is $2x^2 - 8x = 0$, which has the two solutions 0 and 4, so the graphs intersect twice.",
+    "B": "With $c = 2$ the combined equation $2x^2 - 8x + 5 = 0$ has discriminant $64 - 40 = 24 > 0$, so the graphs intersect at two points.",
+    "C": "With $c = 5$ the discriminant of $2x^2 - 8x + 8 = 0$ is exactly 0, so the line is tangent to the parabola and they share one point."
+   },
+   "reject_reason": "[template] The constant term is unknown and there is no real solution or intersection: make the discriminant negative and solve a linear inequality. 0063 is the plain equation at level 2 and 0164 asks for the full range with a downward parabola at level 3. 0122 repeats the graph version but asks only for one possible value."
+  },
+  {
+   "id": "b-nonlinear-equations-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In the equation $kx^2 - 6x + k = 0$, $k$ is a nonzero constant. If the equation has no real solutions, which of the following could be the value of $k$?",
+   "choices": {
+    "A": "$-4$",
+    "B": "$-2$",
+    "C": "$1$",
+    "D": "$3$"
+   },
+   "answer": "A",
+   "explanation": "The coefficient $k$ appears as both $a$ and $c$, so the discriminant is $(-6)^2 - 4(k)(k) = 36 - 4k^2$. No real solutions means $36 - 4k^2 < 0$, so $k^2 > 9$, which is true when $k > 3$ or $k < -3$. Of the choices, only $-4$ satisfies this. Check: with $k = -4$, the discriminant is $36 - 64 = -28 < 0$. A common slip is to solve $k^2 > 9$ as only $k > 3$ and miss the negative values.",
+   "rationales": {
+    "B": "With $k = -2$ the discriminant is $36 - 4(-2)(-2) = 20 > 0$, so the equation has two real solutions.",
+    "C": "With $k = 1$ the discriminant is $36 - 4 = 32 > 0$, so the equation has two real solutions, not zero.",
+    "D": "With $k = 3$ the discriminant is $36 - 36 = 0$, so the equation has exactly one real solution, $x = 1$."
+   },
+   "reject_reason": "[template] The unknown is squared in the discriminant, so the condition becomes k^2 greater or less than a number, with both signs to consider. All three compare k^2 with a square number, and 0127 and 0125 both hide the answer as the only listed negative value beyond the bound. 025 asks for the whole range and 0125 brings a line and a parabola."
+  },
+  {
+   "id": "b-nonlinear-equations-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "What is the sum of all the solutions to $x^3 - 3x^2 - 4x + 12 = 0$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$7$",
+    "C": "$12$",
+    "D": "$3$"
+   },
+   "answer": "D",
+   "explanation": "Factor by grouping: $x^3 - 3x^2 - 4x + 12 = x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4) = (x - 3)(x - 2)(x + 2)$. The solutions are $3$, $2$, and $-2$, so their sum is $3 + 2 + (-2) = 3$. Check $x = -2$: $-8 - 12 + 8 + 12 = 0$.",
+   "rationales": {
+    "A": "This has the wrong sign; the solutions are 3, 2, and $-2$, and their sum is positive.",
+    "B": "This uses 2 twice in place of 2 and $-2$, forgetting that $x^2 = 4$ has a negative solution as well.",
+    "C": "This reads the constant term as the sum; for a cubic, the constant term is related to the product of the solutions."
+   },
+   "reject_reason": "[template] Factor a cubic by grouping into a linear factor and a difference of squares, then combine the three roots. Four questions group the same way and differ only in which roots are added or multiplied. 0157 needs a rearrangement and a filter on the roots, and 0158 has a quadratic factor with no real roots. PR 0516 adds a version with a constant."
+  },
+  {
+   "id": "b-nonlinear-equations-0156",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "What is the product of all the solutions to $2x^3 + x^2 - 18x - 9 = 0$?",
+   "answer": "9/2",
+   "explanation": "Factor by grouping: $2x^3 + x^2 - 18x - 9 = x^2(2x + 1) - 9(2x + 1) = (2x + 1)(x^2 - 9) = (2x + 1)(x - 3)(x + 3)$. The solutions are $-\\frac{1}{2}$, $3$, and $-3$. Their product is $\\left(-\\frac{1}{2}\\right)(3)(-3) = \\frac{9}{2}$. Check $x = -\\frac{1}{2}$: $2\\left(-\\frac{1}{8}\\right) + \\frac{1}{4} + 9 - 9 = 0$.",
+   "accept": [
+    "4.5"
+   ],
+   "reject_reason": "[template] Factor a cubic by grouping into a linear factor and a difference of squares, then combine the three roots. Four questions group the same way and differ only in which roots are added or multiplied. 0157 needs a rearrangement and a filter on the roots, and 0158 has a quadratic factor with no real roots. PR 0516 adds a version with a constant."
+  },
+  {
+   "id": "b-nonlinear-equations-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "What is the sum of the solutions to $2^{2x} - 6 \\cdot 2^x + 8 = 0$?",
+   "answer": "3",
+   "explanation": "Since $2^{2x} = (2^x)^2$, let $u = 2^x$. The equation becomes $u^2 - 6u + 8 = 0$, which factors as $(u - 2)(u - 4) = 0$, so $u = 2$ or $u = 4$. Then $2^x = 2$ gives $x = 1$, and $2^x = 4$ gives $x = 2$. The sum of the solutions is $1 + 2 = 3$. (Adding the $u$-values, $2 + 4 = 6$, would answer a different question.)",
+   "reject_reason": "[template] Solve an exponential equation that is quadratic in b^x. 0167 has the same left side as 0184 (2^(2x) - 6*2^x + constant) and the same easy factoring as 0168. 0170 needs 2^(x+1) rewritten and rejects a root; 0184 asks about the constant."
+  },
+  {
+   "id": "b-nonlinear-equations-0169",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "What is the greatest solution to $(2x - 1)^2 - 3(2x - 1) - 10 = 0$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$3$",
+    "C": "$-\\frac{1}{2}$",
+    "D": "$2$"
+   },
+   "answer": "B",
+   "explanation": "Let $u = 2x - 1$. The equation becomes $u^2 - 3u - 10 = 0$, which factors as $(u - 5)(u + 2) = 0$, so $u = 5$ or $u = -2$. Then $2x - 1 = 5$ gives $x = 3$, and $2x - 1 = -2$ gives $x = -\\frac{1}{2}$. The greatest solution is 3. Check: $5^2 - 3(5) - 10 = 0$.",
+   "rationales": {
+    "A": "This is the value of $2x - 1$, not of $x$; the substitution must be undone by solving $2x - 1 = 5$.",
+    "C": "This is the other solution, from $2x - 1 = -2$, and it is less than 3, not the greatest.",
+    "D": "This solves $2x - 1 = 5$ by subtracting 1 instead of adding it, getting $2x = 4$."
+   },
+   "reject_reason": "[template] Factor a quadratic in a repeated bracket, then solve for x. 0169's bracket is linear, so expanding it gives an ordinary quadratic and the substitution isn't needed. 0106 and 0201 need a second quadratic step, and 0205 uses the same bracket 2x - 1 for a real structural insight."
   }
  ]
 }

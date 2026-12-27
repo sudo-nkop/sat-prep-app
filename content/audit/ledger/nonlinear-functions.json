@@ -6,7 +6,6 @@
    "c-nonlinear-functions-006",
    "c-nonlinear-functions-008",
    "c-nonlinear-functions-012",
-   "c-nonlinear-functions-015",
    "c-nonlinear-functions-016",
    "c-nonlinear-functions-017",
    "c-nonlinear-functions-019",
@@ -75,10 +74,8 @@
    "b-nonlinear-functions-0091",
    "b-nonlinear-functions-0093",
    "b-nonlinear-functions-0094",
-   "b-nonlinear-functions-0098",
    "b-nonlinear-functions-0101",
    "b-nonlinear-functions-0102",
-   "b-nonlinear-functions-0107",
    "b-nonlinear-functions-0109",
    "b-nonlinear-functions-0110",
    "b-nonlinear-functions-0123",
@@ -95,7 +92,6 @@
    "b-nonlinear-functions-0159",
    "b-nonlinear-functions-0160",
    "b-nonlinear-functions-0162",
-   "b-nonlinear-functions-0163",
    "b-nonlinear-functions-0164",
    "b-nonlinear-functions-0166",
    "b-nonlinear-functions-0190",
@@ -104,7 +100,6 @@
    "b-nonlinear-functions-0003",
    "b-nonlinear-functions-0004",
    "b-nonlinear-functions-0005",
-   "b-nonlinear-functions-0006",
    "b-nonlinear-functions-0007",
    "b-nonlinear-functions-0008",
    "b-nonlinear-functions-0009",
@@ -388,25 +383,16 @@
    "night": "1227"
   },
   "b-nonlinear-functions-0062": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "unrealistic"
+    "template"
    ],
-   "why": "The growth is said to happen each month during the spring and summer (about 6 months), but the question projects it over 12 months; dropping the season removes the clash.",
-   "patch": {
-    "prompt": [
-     [
-      " each month during the spring and summer.",
-      " each month."
-     ]
-    ]
-   },
-   "night": "1227",
-   "checked": "Univ. of Delaware MAAREC; Mississippi State Extension (seasonal colony growth)",
-   "relabel": [
-    2,
-    1
-   ]
+   "why": "Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different.",
+   "dup_of": [
+    "b-nonlinear-functions-0063",
+    "b-nonlinear-functions-0065"
+   ],
+   "night": "1227"
   },
   "b-nonlinear-functions-0068": {
    "verdict": "cut",
@@ -760,21 +746,27 @@
    "night": "1227"
   },
   "b-nonlinear-functions-0066": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "2 to 1: multiply 250 by 1.4 twice; small numbers, no hidden condition.",
+   "why": "Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different.",
+   "dup_of": [
+    "b-nonlinear-functions-0063",
+    "b-nonlinear-functions-0065"
+   ],
    "night": "1227"
   },
   "b-nonlinear-functions-0067": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "2 to 1: graphing in Desmos shows the vertex directly; otherwise a one-formula template.",
+   "why": "Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else.",
+   "dup_of": [
+    "b-nonlinear-functions-0069",
+    "b-nonlinear-functions-0091"
+   ],
    "night": "1227"
   },
   "b-nonlinear-functions-0071": {
@@ -802,6 +794,105 @@
     2
    ],
    "why": "3 to 2: both models given; substitute t = 20 and subtract on the calculator.",
+   "night": "1227"
+  },
+  "c-nonlinear-functions-029": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two points of a(b)^x whose inputs are two apart are given: divide to get b squared, take the root, step back to f(0) or a. c-029 (6 and 54) is 0073 (12 and 108) with every output halved: the same inputs 1 and 3, ratio 9, b = 3, and a is f(0). 0074 gives the move a context and 0186 does it with letters, so those three show three levels of the idea.",
+   "dup_of": [
+    "b-nonlinear-functions-0073",
+    "b-nonlinear-functions-0074",
+    "b-nonlinear-functions-0186"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-functions-013": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else.",
+   "dup_of": [
+    "b-nonlinear-functions-0069",
+    "b-nonlinear-functions-0091"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0098": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One point of y = f(x) is given; carry it through a shift right combined with a multiplier and a vertical shift. 0098 (2f(x-1)+4) and 0157 (-f(x-1)+4) are the same transformation with another multiplier. 0157 is better because the student must work out which input is known; 0098 hands over that input. 0160 (reflection of the input) and 0156 (table values in a context) test different decisions.",
+   "dup_of": [
+    "b-nonlinear-functions-0157",
+    "b-nonlinear-functions-0160",
+    "b-nonlinear-functions-0156"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-functions-015": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A quadratic's two zeros and one more value are given: write a(x-r)(x-s) and solve for a. c-015 and 0123 have the same numbers in disguise: zeros 8 apart, the vertex value -32, and a = 2. c-015 stops at the equation, and its choices can be tested by substituting (1, -32). 0123 goes on to f(0), and 0129 hides the extra point in a minimum value.",
+   "dup_of": [
+    "b-nonlinear-functions-0123",
+    "b-nonlinear-functions-0129"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-functions-021": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "An exponential and a linear model start equal and change by the same amount in the first step: compare them later. c-021 (80(0.9)^x against 80-8x) is 0170 (4,000(0.96)^t against 4,000-160t) with smaller numbers, and at x = 3 it is only two substitutions. 0168 asks for a claim about all x, and 0170 asks for the size of the gap in a context.",
+   "dup_of": [
+    "b-nonlinear-functions-0168",
+    "b-nonlinear-functions-0170"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0006": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read the percent change per period straight from the base of a(b)^t. 0006 (0.85, so 15%) and 0061 (0.82, so 18%) are the same reading of a decay base, and c-014 is the growth version. 0061 is the better decay question: its choices separate 82% from 18% and percent from units, while the stem of 0006 already says the value falls by p% a year.",
+   "dup_of": [
+    "b-nonlinear-functions-0061",
+    "c-nonlinear-functions-014"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0107": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A decay over several periods is known: take a root of the factor to get the percent lost in one period. 0075 (square root of 0.64), 0132 (cube root of 0.729) and 0107 (fourth root of 0.5) all ask 'by what percent does it decrease each year/hour'. 0075 and 0132 come out exactly and sit at two levels. 0107 gives the model, so it needs one calculator entry and a 'closest to' choice.",
+   "dup_of": [
+    "b-nonlinear-functions-0075",
+    "b-nonlinear-functions-0132"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0163": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The model for profit or revenue is a quadratic in the price: find the price or the amount at the vertex. 0163 asks the same question as 0070: which price gives the greatest profit, with the profit function supplied. The unit cost and the $800 fixed cost make it longer without adding a decision, since P(p) is already written out. 0162 asks for the revenue itself and 0161 makes the student build both factors.",
+   "dup_of": [
+    "b-nonlinear-functions-0070",
+    "b-nonlinear-functions-0161",
+    "b-nonlinear-functions-0162"
+   ],
    "night": "1227"
   }
  },
@@ -849,7 +940,8 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "90"
  ],
  "ratings": {
   "c-nonlinear-functions-019": [

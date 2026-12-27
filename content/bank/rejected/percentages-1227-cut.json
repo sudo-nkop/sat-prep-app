@@ -423,6 +423,599 @@
    "explanation": "Let $u = \\frac{r}{100}$. The three changes multiply the $2021$ yield by $1.25$, then $(1 - u)$, then $(1 + u)$, so $1.25(1 - u)(1 + u) = 1.20$. Then $1 - u^2 = \\frac{1.20}{1.25} = 0.96$, so $u^2 = 0.04$ and $u = 0.2$ (since $u > 0$). Thus $r = 20$. Check: $1.25(0.8)(1.2) = 1.2$.",
    "source": "original",
    "reject_reason": "[near-duplicate] Dividing by 1.25 leaves 1 - u^2 = 0.96, exactly the existing question in which a price rises p% and falls p% to end 4% lower, with the same answer, 20."
+  },
+  {
+   "id": "c-percentages-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "A suitcase originally priced at $\\$120$ is on sale for 25% off. What is the sale price?",
+   "choices": {
+    "A": "$\\$90$",
+    "B": "$\\$150$",
+    "C": "$\\$95$",
+    "D": "$\\$30$"
+   },
+   "answer": "A",
+   "explanation": "The discount is 25% of $\\$120$: $0.25 \\times 120 = \\$30$. The sale price is $120 - 30 = \\$90$. Equivalently, the sale price is 75% of the original: $0.75 \\times 120 = 90$.",
+   "rationales": {
+    "B": "This adds the $\\$30$ discount to $\\$120$ instead of subtracting it.",
+    "C": "This subtracts 25 dollars from $\\$120$ instead of 25 percent of it.",
+    "D": "This is the amount of the discount, $0.25 \\times 120 = 30$, not the sale price."
+   },
+   "source": "original",
+   "reject_reason": "[template] Apply one given percent increase or decrease to a given amount. Four one-multiplier questions. 0005 (sales tax, decimal rate) and 0035 (a population decrease) cover both directions with different contexts; 0010 and c-002 change only the numbers and the object."
+  },
+  {
+   "id": "c-percentages-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "A school has 600 students, and 42% of them walk to school. How many students walk to school?",
+   "type": "free-response",
+   "answer": "252",
+   "explanation": "Multiply the total by the percent written as a decimal: $0.42 \\times 600 = 252$. As a check, 1% of 600 is 6, and $42 \\times 6 = 252$.",
+   "source": "original",
+   "reject_reason": "[template] Take a given percent of a given whole in one multiplication. c-001 is the bare exam form and 0001 the version in context; c-003 repeats 0001 with students walking to school, a story 0049 also uses. 0009 (250%) and 0022 (0.5%) stay outside the group because the size of the percent is their point."
+  },
+  {
+   "id": "c-percentages-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "After a 40% increase, the number of members in a club is 70. How many members did the club have before the increase?",
+   "choices": {
+    "A": "$50$",
+    "B": "$30$",
+    "C": "$98$",
+    "D": "$42$"
+   },
+   "answer": "A",
+   "explanation": "A 40% increase means the new number is 140% of the original: $1.4x = 70$. Dividing gives $x = 50$. Check: 40% of 50 is 20, and $50 + 20 = 70$.",
+   "rationales": {
+    "B": "This subtracts 40 members instead of 40 percent.",
+    "C": "This increases 70 by another 40% instead of undoing the increase.",
+    "D": "This takes 40% off 70; but the 40% was computed on the original number, not on 70."
+   },
+   "source": "original",
+   "reject_reason": "[template] Undo a single percent change by dividing by its multiplier. 0062 undoes a decrease and 0107 undoes a tax, the two forms the exam uses; c-004 is one more undone increase. 0079 stays because it asks for the size of the change, and 0106 because it is in terms of a constant."
+  },
+  {
+   "id": "c-percentages-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "The population of a town decreased by 10% from 2018 to 2020 and then increased by 10% from 2020 to 2022. The 2022 population was what percent of the 2018 population?",
+   "choices": {
+    "A": "90%",
+    "B": "99%",
+    "C": "101%",
+    "D": "100%"
+   },
+   "answer": "B",
+   "explanation": "Let the 2018 population be $P$. In 2020 it is $0.9P$, and in 2022 it is $1.1 \\times 0.9P = 0.99P$. So the 2022 population is 99% of the 2018 population. The 10% increase is applied to a smaller number, so it does not fully undo the 10% decrease.",
+   "rationales": {
+    "A": "This considers only the decrease and ignores the later increase.",
+    "C": "This reverses the effect; the second change is applied to the smaller 2020 population.",
+    "D": "This assumes a 10% decrease and a 10% increase cancel, but they apply to different base amounts."
+   },
+   "source": "original",
+   "reject_reason": "[template] Multiply two given percent changes to get the net effect or final amount. Eight questions multiply two given multipliers. The kept four each ask something different: the myth that equal changes cancel (0063), one equivalent discount (0064), a final amount after discount and tax (0082) and the final price as a percent of the wholesale price (c-005). c-006 repeats 0063, 0081 repeats 0064, 0065 repeats 0082, and 0097 repeats c-005 with dollar amounts."
+  },
+  {
+   "id": "b-evaluating-claims-0013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "In an experiment, 48 dogs at a kennel were randomly assigned to two groups of equal size. One group was fed a new food and the other group was fed the kennel's usual food. In the new-food group, 18 dogs finished their entire meal on the first day. What percent of the dogs in the new-food group finished their entire meal on the first day?",
+   "answer": "75",
+   "explanation": "The two equal groups each contain $48 \\div 2 = 24$ dogs. In the new-food group, 18 of 24 dogs finished their meal, and $\\frac{18}{24} = 0.75$, which is 75%. Note that the percent must be computed out of the 24 dogs in that group, not all 48 dogs.",
+   "source": "original",
+   "reject_reason": "[template] Divide a count by the right subgroup total, ignoring a larger total that is also given. All four turn on using the subgroup as the base. 0077 makes the student find it in a two-way table and evaluating-claims-0070 separates respondents from people invited, both real exam moves. 0037 states the subgroup outright, and evaluating-claims-0013 only halves 48 and then does the same 18-out-of-24 division as 0002."
+  },
+  {
+   "id": "b-evaluating-claims-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A town's recycling tonnage per resident fell by 20% from 2021 to 2022. The town's population in 2023 is 10% greater than it was in 2022. The mayor claims that if total recycling tonnage increases by 25% from 2022 to 2023, the tonnage per resident in 2023 will be back to its 2021 level. For the tonnage per resident in 2023 to equal its 2021 level, by what percent must total tonnage increase from 2022 to 2023?",
+   "answer": "37.5",
+   "accept": [
+    "75/2"
+   ],
+   "explanation": "Let the 2021 tonnage per resident be $r$, so the 2022 value is $0.8r$. To return to $r$, tonnage per resident must be multiplied by $\\frac{1}{0.8} = 1.25$. Total tonnage equals tonnage per resident times population, and population is multiplied by $1.1$, so total tonnage must be multiplied by $1.25 \\times 1.1 = 1.375$, a $37.5\\%$ increase. The mayor's 25% ignores the population growth: it would give only $\\frac{1.25}{1.1} \\approx 1.136$ times the 2022 per-resident tonnage, or about $0.91r$.",
+   "source": "original",
+   "reject_reason": "[template] Divide one growth factor by another to find how a per-unit quantity or its base changed. 0141 is the clear version and evaluating-claims-0193 adds the subtract-the-percents misconception. evaluating-claims-0205 is the same product of factors spread over three years and two claims."
+  },
+  {
+   "id": "b-percentages-0010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "A sunflower seedling is $40$ centimeters tall. Over the next week, its height increases by $15\\%$. What is its height, in centimeters, at the end of the week?",
+   "choices": {
+    "A": "$46$",
+    "B": "$6$",
+    "C": "$55$",
+    "D": "$34$"
+   },
+   "answer": "A",
+   "explanation": "The increase is $15\\%$ of $40$: $0.15 \\times 40 = 6$ centimeters. The new height is $40 + 6 = 46$ centimeters. Equivalently, $1.15 \\times 40 = 46$.",
+   "rationales": {
+    "B": "This is only the amount of growth, $15\\%$ of $40$, and leaves out the original $40$ centimeters.",
+    "C": "This adds $15$ centimeters instead of $15\\%$ of $40$ centimeters to the original height.",
+    "D": "This subtracts the $15\\%$, which would describe a decrease in height rather than growth."
+   },
+   "source": "original",
+   "reject_reason": "[template] Apply one given percent increase or decrease to a given amount. Four one-multiplier questions. 0005 (sales tax, decimal rate) and 0035 (a population decrease) cover both directions with different contexts; 0010 and c-002 change only the numbers and the object."
+  },
+  {
+   "id": "b-percentages-0023",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "A bookstore sells notebooks for $\\$12$ each, and a $6\\%$ sales tax is added to every purchase. Which expression gives the total cost, in dollars, of $n$ notebooks, including tax?",
+   "choices": {
+    "A": "$12n + 0.06$",
+    "B": "$12.06n$",
+    "C": "$0.06(12n)$",
+    "D": "$1.06(12n)$"
+   },
+   "answer": "D",
+   "explanation": "Before tax, $n$ notebooks cost $12n$ dollars. The tax is $0.06(12n)$, so the total is $12n + 0.06(12n) = 1.06(12n)$. For example, $2$ notebooks cost $1.06 \\times 24 = 25.44$ dollars.",
+   "rationales": {
+    "A": "This adds only six cents in total instead of $6\\%$ of the purchase price of $12n$ dollars.",
+    "B": "This adds six cents of tax per notebook, but $6\\%$ of $\\$12$ is $72$ cents.",
+    "C": "This expression is only the amount of tax and leaves out the cost of the notebooks themselves."
+   },
+   "source": "original",
+   "reject_reason": "[template] Write a linear expression that applies one fixed percent increase or decrease to a variable. 0006 (increase) and 0007 (decrease) are the clearest pair; 0023 is 0006 with a unit price in front. 0068 and 0070 already ask for the richer two-step expressions."
+  },
+  {
+   "id": "b-percentages-0024",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "In a survey of $250$ people about how they prefer to shop, $36\\%$ chose online and $44\\%$ chose in store. The rest were undecided. How many people were undecided?",
+   "choices": {
+    "A": "$50$",
+    "B": "$20$",
+    "C": "$90$",
+    "D": "$110$"
+   },
+   "answer": "A",
+   "explanation": "The undecided group is $100\\% - 36\\% - 44\\% = 20\\%$ of the people surveyed. Then $0.20 \\times 250 = 50$ people were undecided. Check: $90 + 110 + 50 = 250$.",
+   "rationales": {
+    "B": "This is the percent of people who were undecided, not the number of people, which requires taking $20\\%$ of $250$.",
+    "C": "This is the number of people who chose online, $36\\%$ of $250$, rather than the undecided group.",
+    "D": "This is the number of people who chose in store, $44\\%$ of $250$, rather than the undecided group."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the leftover percent (100% minus the given percents) and take it of the total. 0019 is the clean one-step complement and 0038 adds a comparison between two shares; 0024 is the middle step of 0038 asked alone."
+  },
+  {
+   "id": "b-percentages-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "On one afternoon, $200$ people visited a public library: $80$ adults and $120$ children. Of the adults, $24$ borrowed an audiobook. What percent of the adults borrowed an audiobook?",
+   "answer": "30",
+   "explanation": "The question asks about the adults only, so the whole is the $80$ adults, not all $200$ visitors. The percent is $\\frac{24}{80} = 0.30$, which is $30\\%$. Using $200$ would give $12\\%$, the share of all visitors.",
+   "source": "original",
+   "reject_reason": "[template] Divide a count by the right subgroup total, ignoring a larger total that is also given. All four turn on using the subgroup as the base. 0077 makes the student find it in a two-way table and evaluating-claims-0070 separates respondents from people invited, both real exam moves. 0037 states the subgroup outright, and evaluating-claims-0013 only halves 48 and then does the same 18-out-of-24 division as 0002."
+  },
+  {
+   "id": "b-percentages-0053",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "prompt": "A printing job requires $1{,}600$ pages. So far, $1{,}320$ pages have been printed. What percent of the job remains to be printed?",
+   "choices": {
+    "A": "$17.5\\%$",
+    "B": "$82.5\\%$",
+    "C": "$21.2\\%$",
+    "D": "$1.75\\%$"
+   },
+   "answer": "A",
+   "explanation": "The pages left are $1{,}600 - 1{,}320 = 280$. As a percent of the whole job, $\\frac{280}{1{,}600} = 0.175$, which is $17.5\\%$. Check: $82.5\\% + 17.5\\% = 100\\%$.",
+   "rationales": {
+    "B": "This is the percent of the job already printed, $\\frac{1{,}320}{1{,}600}$, not the percent that remains.",
+    "C": "This divides the $280$ remaining pages by the $1{,}320$ printed pages; the whole should be all $1{,}600$ pages.",
+    "D": "This misplaces the decimal point when converting $0.175$ to a percent, multiplying by $10$ instead of by $100$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Subtract the known parts from the whole and express what is left as a percent of the whole. 0046 has several parts to add first and 0044 asks what the leftover group means (both weekends and weekdays); 0053 is the same subtraction and division with nothing to interpret."
+  },
+  {
+   "id": "b-percentages-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A bakery employee earns $\\$18.00$ per hour. In March, the employee's hourly wage increases by $5\\%$. In September, the new wage increases by $10\\%$. What is the employee's hourly wage, in dollars, after both increases?",
+   "answer": "20.79",
+   "explanation": "After the $5\\%$ raise, the wage is $18.00 \\times 1.05 = 18.90$ dollars per hour. The $10\\%$ raise applies to this new wage: $18.90 \\times 1.10 = 20.79$. The wage after both increases is $\\$20.79$ per hour. Adding the percents to get $15\\%$ would give $\\$20.70$, which ignores that the second raise is taken from a larger base.",
+   "source": "original",
+   "reject_reason": "[template] Multiply two given percent changes to get the net effect or final amount. Eight questions multiply two given multipliers. The kept four each ask something different: the myth that equal changes cancel (0063), one equivalent discount (0064), a final amount after discount and tax (0082) and the final price as a percent of the wholesale price (c-005). c-006 repeats 0063, 0081 repeats 0064, 0065 repeats 0082, and 0097 repeats c-005 with dollar amounts."
+  },
+  {
+   "id": "b-percentages-0081",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A glacier's surface area decreased by $10\\%$ during one decade and by another $10\\%$ of its remaining area during the next decade. By what percent did the glacier's surface area decrease over the two decades combined?",
+   "answer": "19",
+   "explanation": "Let $a$ be the original area. After the first decade the area is $0.9a$, and after the second it is $0.9(0.9a) = 0.81a$. The remaining area is $81\\%$ of the original, so the total decrease is $100\\% - 81\\% = 19\\%$. The answer is not $20\\%$, because the second $10\\%$ is taken from a smaller area.",
+   "source": "original",
+   "reject_reason": "[template] Multiply two given percent changes to get the net effect or final amount. Eight questions multiply two given multipliers. The kept four each ask something different: the myth that equal changes cancel (0063), one equivalent discount (0064), a final amount after discount and tax (0082) and the final price as a percent of the wholesale price (c-005). c-006 repeats 0063, 0081 repeats 0064, 0065 repeats 0082, and 0097 repeats c-005 with dollar amounts."
+  },
+  {
+   "id": "b-percentages-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "For a positive number $x$, $20\\%$ of $45\\%$ of $x$ is what percent of $x$?",
+   "answer": "9",
+   "explanation": "Write each percent as a decimal and multiply: $20\\%$ of $45\\%$ of $x$ is $0.20 \\times 0.45 \\times x = 0.09x$. Since $0.09x$ is $9\\%$ of $x$, the answer is $9$. Check with $x = 1{,}000$: $45\\%$ is $450$, and $20\\%$ of $450$ is $90$, which is $9\\%$ of $1{,}000$.",
+   "source": "original",
+   "reject_reason": "[template] Combine a percent of a percent of a quantity into one percent. 0091 is the version in context and 0110 the abstract chain with a percent above 100; 0092 is a single multiplication that 0110 covers."
+  },
+  {
+   "id": "b-percentages-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "The number $x$ is $125\\%$ of the positive number $y$. The number $y$ is what percent of $x$?",
+   "choices": {
+    "A": "$20\\%$",
+    "B": "$75\\%$",
+    "C": "$80\\%$",
+    "D": "$125\\%$"
+   },
+   "answer": "C",
+   "explanation": "From $x = 1.25y$, divide both sides by $1.25$: $y = \\frac{x}{1.25} = 0.8x$. So $y$ is $80\\%$ of $x$. Check with $y = 40$: then $x = 1.25(40) = 50$, and $\\frac{40}{50} = 0.8 = 80\\%$.",
+   "rationales": {
+    "A": "This is how much less $y$ is than $x$ in percent terms, not what percent of $x$ the number $y$ is.",
+    "B": "This subtracts $25$ from $100$, assuming a $25\\%$ increase is undone by a $25\\%$ decrease, which ignores the change of base.",
+    "D": "This repeats the given relationship; it is $x$ as a percent of $y$, not $y$ as a percent of $x$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Reverse a percent comparison between two numbers (x relative to y becomes y relative to x). 0123 has the greater-than to less-than trap and 0124 the trap that 150% greater means 2.5 times; 0093 gives the multiplier directly, so it is the same reciprocal with the decision removed."
+  },
+  {
+   "id": "b-percentages-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A home goods store buys a lamp for $\\$40$ and marks up the price by $50\\%$. Later, the store sells the lamp at $20\\%$ off the marked-up price. How much profit does the store make on the lamp?",
+   "choices": {
+    "A": "$\\$8$",
+    "B": "$\\$12$",
+    "C": "$\\$20$",
+    "D": "$\\$48$"
+   },
+   "answer": "A",
+   "explanation": "The marked-up price is $40(1.50) = 60$ dollars. The $20\\%$ discount takes off $0.20(60) = 12$ dollars, so the lamp sells for $48$ dollars. The profit is the selling price minus the cost: $48 - 40 = 8$ dollars.",
+   "rationales": {
+    "B": "This treats the net change as a $30\\%$ markup on cost, subtracting the percents instead of applying the discount to the marked-up price.",
+    "C": "This is the profit at the full marked-up price; it ignores the $20\\%$ discount the store gave.",
+    "D": "This is the sale price of the lamp; profit is the sale price minus the $\\$40$ the store paid."
+   },
+   "source": "original",
+   "reject_reason": "[template] Multiply two given percent changes to get the net effect or final amount. Eight questions multiply two given multipliers. The kept four each ask something different: the myth that equal changes cancel (0063), one equivalent discount (0064), a final amount after discount and tax (0082) and the final price as a percent of the wholesale price (c-005). c-006 repeats 0063, 0081 repeats 0064, 0065 repeats 0082, and 0097 repeats c-005 with dollar amounts."
+  },
+  {
+   "id": "b-percentages-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A shoe retailer pays $\\$64$ for a pair of boots and sells them for $\\$96$. The retailer's markup is what percent of the cost?",
+   "choices": {
+    "A": "$32\\%$",
+    "B": "$33\\frac{1}{3}\\%$",
+    "C": "$50\\%$",
+    "D": "$150\\%$"
+   },
+   "answer": "C",
+   "explanation": "The markup is the selling price minus the cost: $96 - 64 = 32$ dollars. As a percent of the cost, it is $\\frac{32}{64} = 0.5$, or $50\\%$. Check: $50\\%$ of $\\$64$ is $\\$32$, and $64 + 32 = 96$.",
+   "rationales": {
+    "A": "This uses the $\\$32$ markup as a percent, without dividing it by the cost.",
+    "B": "This divides the $\\$32$ markup by the $\\$96$ selling price; the question asks for a percent of the cost.",
+    "D": "This is the selling price as a percent of cost; the markup is only the part above $100\\%$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find a percent change from an old and a new value. 0020 gives the change itself and 0034 makes the student find it for a decrease; 0098 is the same difference-over-original calculation with a cost and a price, and markup on cost is tested better in c-005 and 0186."
+  },
+  {
+   "id": "b-percentages-0112",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A clothing store prices each item $60\\%$ above the store's cost. During a sale, every item is $25\\%$ off its regular price. A sweater has a sale price of $\\$72$. What was the store's cost for the sweater?",
+   "choices": {
+    "A": "$\\$60.00$",
+    "B": "$\\$86.40$",
+    "C": "$\\$96.00$",
+    "D": "$\\$115.20$"
+   },
+   "answer": "A",
+   "explanation": "Let $c$ be the cost. The regular price is $1.60c$, and the sale price is $0.75(1.60c) = 1.2c$. Setting $1.2c = 72$ gives $c = 60$. Check: the regular price is $1.6(60) = 96$ dollars, and $25\\%$ off $\\$96$ is $\\$72$.",
+   "rationales": {
+    "B": "This multiplies the sale price by the net factor $1.2$ instead of dividing by it, moving away from the cost.",
+    "C": "This is the regular price of the sweater; it undoes the $25\\%$ discount but not the $60\\%$ markup.",
+    "D": "This applies the $60\\%$ markup to the sale price, but the markup was applied to the cost before the discount."
+   },
+   "source": "original",
+   "reject_reason": "[template] Undo two successive percent changes to recover the first amount. 0078 tests the belief that minus 10% and plus 10% cancel, 0109 is the standard discount-then-tax form and 0142 asks for a middle-year difference. 0112 is 0109 with a markup in place of the tax."
+  },
+  {
+   "id": "b-percentages-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "The number of members in a community orchestra decreased by $20\\%$ from $2022$ to $2023$. From $2023$ to $2024$, the number of members increased by $r\\%$. The number of members in $2024$ was $4\\%$ greater than the number in $2022$. What is the value of $r$?",
+   "type": "free-response",
+   "answer": "30",
+   "explanation": "Let $m$ be the number of members in $2022$. In $2023$ there were $0.80m$ members, and in $2024$ there were $0.80m\\left(1 + \\frac{r}{100}\\right)$. Setting this equal to $1.04m$ gives $1 + \\frac{r}{100} = \\frac{1.04}{0.80} = 1.3$, so $r = 30$. Simply adding $20 + 4 = 24$ fails because the increase is applied to the smaller $2023$ total.",
+   "source": "original",
+   "reject_reason": "[template] One percent change is known; solve for the second one that produces a given net result. 0121 and 0122 are the same linear equation with the directions swapped. 0170 adds a change to undo and the return-to-original idea. Four open-PR questions (0273 bicycle, 0290 shirt, 0293 coat and, with a condition, 0280) also sit here."
+  },
+  {
+   "id": "b-percentages-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A jeweler melts $x$ grams of an alloy that is $80\\%$ silver together with $12$ grams of an alloy that is $30\\%$ silver. The resulting alloy is $50\\%$ silver. What is the value of $x$?",
+   "choices": {
+    "A": "$8$",
+    "B": "$12$",
+    "C": "$18$",
+    "D": "$20$"
+   },
+   "answer": "A",
+   "explanation": "The silver in the mixture is $0.80x + 0.30(12) = 0.8x + 3.6$ grams, and the total mass is $x + 12$ grams. For the result to be $50\\%$ silver, $0.8x + 3.6 = 0.5(x + 12) = 0.5x + 6$. Then $0.3x = 2.4$, so $x = 8$. Check: $6.4 + 3.6 = 10$ grams of silver in $20$ grams of alloy is $50\\%$.",
+   "rationales": {
+    "B": "This uses equal amounts of the two alloys, but equal amounts would give $\\frac{80 + 30}{2} = 55\\%$ silver, not $50\\%$.",
+    "C": "This flips the balancing ratio: the target $50\\%$ is closer to $30\\%$ than to $80\\%$, so less of the $80\\%$ alloy is needed.",
+    "D": "This is the total mass of the resulting alloy, $x + 12 = 20$ grams, rather than the mass $x$ of the $80\\%$ alloy."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find how much of one mixture to blend with another to reach a target percent. 0073 fixes one amount and 0144 fixes the total, which are the two real set-ups; 0127 is 0073 with silver alloys."
+  },
+  {
+   "id": "b-percentages-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A researcher has $40$ kilograms of a saltwater solution that is $5\\%$ salt by mass. Water is evaporated from the solution, and no salt is lost, until the solution is $8\\%$ salt by mass. How many kilograms of water were evaporated?",
+   "choices": {
+    "A": "$1.2$",
+    "B": "$15$",
+    "C": "$24$",
+    "D": "$25$"
+   },
+   "answer": "B",
+   "explanation": "The amount of salt stays $0.05(40) = 2$ kilograms. When the solution is $8\\%$ salt, its total mass $m$ satisfies $0.08m = 2$, so $m = 25$ kilograms. The mass dropped from $40$ to $25$ kilograms, so $40 - 25 = 15$ kilograms of water were evaporated.",
+   "rationales": {
+    "A": "This takes the $3$-point change in concentration as $3\\%$ of $40$ kilograms, but concentration changes are not a share of the solution removed.",
+    "C": "This removes $\\frac{3}{5}$ of the solution, dividing the change of $3$ points by the starting $5\\%$ instead of by the final $8\\%$.",
+    "D": "This is the mass of the solution after evaporation, not the mass of the water that was removed."
+   },
+   "source": "original",
+   "reject_reason": "[template] The solute stays fixed while water is added or lost, so solve for the change in the total. 0072 is the clear numeric form and 0255 the same relation in constants. 0128 only runs it with evaporation, which 0216 also has, and 0247 follows the well-known puzzle about drying a food that is 99% water."
+  },
+  {
+   "id": "b-percentages-0166",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A salesperson earns a commission of $3\\%$ on the first $\\$10{,}000$ of sales in a month, $5\\%$ on the next $\\$15{,}000$ of sales, and $8\\%$ on all sales beyond the first $\\$25{,}000$. What is the salesperson's commission, in dollars, for a month with $\\$40{,}000$ in sales?",
+   "type": "free-response",
+   "answer": "2250",
+   "explanation": "Split the $\\$40{,}000$ into tiers. The first $\\$10{,}000$ earns $0.03(10{,}000) = \\$300$. The next $\\$15{,}000$ earns $0.05(15{,}000) = \\$750$. The remaining $\\$40{,}000 - \\$25{,}000 = \\$15{,}000$ earns $0.08(15{,}000) = \\$1{,}200$. The total commission is $300 + 750 + 1{,}200 = \\$2{,}250$.",
+   "source": "original",
+   "reject_reason": "[template] Tiered commission: a different percent applies above a sales threshold. Five questions use one commission structure. 0099 works forward, 0165 works back and 0223 turns an average rate into an equation. 0166 is 0099 with a third tier, and 0262 does 0165 and then 0099."
+  },
+  {
+   "id": "b-percentages-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "In $2020$, $r\\%$ of the residents of a town had library cards. In $2025$, $(r + 6)\\%$ of the residents had library cards, and this was a $15\\%$ increase in the percent of residents with cards. From $2020$ to $2025$, the town's population decreased from $80{,}000$ to $75{,}000$. By approximately what percent did the number of residents with library cards increase from $2020$ to $2025$?",
+   "choices": {
+    "A": "$6\\%$",
+    "B": "$8.75\\%$",
+    "C": "$15\\%$",
+    "D": "$7.8\\%$"
+   },
+   "answer": "D",
+   "explanation": "The rise of $6$ percentage points is a $15\\%$ increase in the percent, so $6 = 0.15r$ and $r = 40$. In $2020$, $40\\%$ of $80{,}000$ is $32{,}000$ cardholders. In $2025$, $46\\%$ of $75{,}000$ is $34{,}500$ cardholders. The increase is $\\frac{34{,}500 - 32{,}000}{32{,}000} = \\frac{2{,}500}{32{,}000} \\approx 0.078$, or about $7.8\\%$.",
+   "rationales": {
+    "A": "This is the change of $6$ percentage points in the share of residents, not the percent change in the number of cardholders.",
+    "B": "This subtracts the population's $6.25\\%$ decrease from the $15\\%$ increase, but percent changes in a product combine by multiplication, not subtraction.",
+    "C": "This is the percent increase in the share of residents with cards; it ignores that the population itself shrank."
+   },
+   "source": "original",
+   "reject_reason": "[template] Both a rate and its base change; compare the resulting counts. 0096 is the plain form and 0254 needs the complement and has no starting total. 0184 buries the same comparison under a solve for r and an approximate answer; 0253 already tests points against percent change with an unknown rate. Three open-PR questions (0271 labor force, 0292, 0298) add to this set, and 0298 uses 0184's 40% and 46%."
+  },
+  {
+   "id": "b-percentages-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "The number of members of a hiking club increased by $r\\%$ during the club's first year and by $2r\\%$ during its second year, where $r > 0$. Over the two years combined, the number of members increased by $15.5\\%$. What is the value of $r$?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Let $u = \\frac{r}{100}$. The two growth factors multiply: $(1 + u)(1 + 2u) = 1.155$. Expanding, $1 + 3u + 2u^2 = 1.155$, so $2u^2 + 3u - 0.155 = 0$. The quadratic formula gives $u = \\frac{-3 \\pm \\sqrt{9 + 1.24}}{4} = \\frac{-3 \\pm 3.2}{4}$, so $u = 0.05$ or $u = -1.55$. Since $r > 0$, $u = 0.05$ and $r = 5$. Check: $1.05 \\times 1.10 = 1.155$.",
+   "source": "original",
+   "reject_reason": "[template] Successive changes written with one unknown rate, giving a quadratic in the rate. 0135 (equal rates), 0169 (a decrease to recover from in two equal steps) and 0211 (rates that differ by 15 points) each need a different set-up. 0191 is 0211 with 2r in place of r + 15. 0245 reduces to (1.2 + r)(1 - r) = 1.17, the same equation as 0211's (1.15 + r)(1 - r) = 1.08, behind a four-event story; 0246 keeps its idea of a percent of the original amount."
+  },
+  {
+   "id": "b-percentages-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "At a company, $40\\%$ of the employees work remotely. The company then hires $50$ new employees, $70\\%$ of whom work remotely, and at the same time $10$ of the original remote employees switch to working in the office. No one leaves the company. Afterward, $42\\%$ of the company's employees work remotely. How many employees did the company have before the new hires?",
+   "type": "free-response",
+   "answer": "200",
+   "explanation": "Let $n$ be the original number of employees, so $0.4n$ worked remotely. Remote workers change by $+0.7(50) = 35$ new hires and $-10$ switchers, giving $0.4n + 25$. The total becomes $n + 50$, because switching does not change the total. So $0.4n + 25 = 0.42(n + 50) = 0.42n + 21$, which gives $0.02n = 4$ and $n = 200$. Check: $80 + 25 = 105$ remote workers out of $250$ is $42\\%$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A company hires people, some of its remote staff move to the office, and the new share of remote workers gives an equation. The two share the story, the events and the equation; only the unknown differs. 0266 has kinder numbers and a share that ends where it began, which is the interesting point."
+  },
+  {
+   "id": "b-percentages-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "Last year, $1{,}000$ people took part in a community center's morning and evening programs, and each person was in exactly one program. Of the morning participants, $30\\%$ volunteered for an event, as did $50\\%$ of the evening participants; overall, $38\\%$ of the participants volunteered. This year, the number of morning participants is $20\\%$ greater and the number of evening participants is $10\\%$ less than last year, and each program's volunteer rate is unchanged. To the nearest tenth of a percent, what percent of this year's participants volunteered?",
+   "choices": {
+    "A": "$36.0\\%$",
+    "B": "$36.7\\%$",
+    "C": "$38.0\\%$",
+    "D": "$40.6\\%$"
+   },
+   "answer": "B",
+   "explanation": "Let $m$ be last year's morning participants. Then $0.3m + 0.5(1{,}000 - m) = 380$, so $500 - 0.2m = 380$ and $m = 600$, leaving $400$ in the evening. This year there are $1.2(600) = 720$ morning and $0.9(400) = 360$ evening participants, $1{,}080$ in all. The volunteers number $0.3(720) + 0.5(360) = 216 + 180 = 396$, and $\\frac{396}{1{,}080} \\approx 36.7\\%$.",
+   "rationales": {
+    "A": "This finds the $396$ volunteers correctly but divides by $1{,}100$, applying the net $+10\\%$ to the whole group instead of adding $720$ and $360$.",
+    "C": "This assumes the overall rate stays at $38\\%$ because each program's rate is unchanged, but the mix shifted toward the morning program, which has the lower rate.",
+    "D": "This swaps the groups, putting $400$ people in the morning and $600$ in the evening; the $38\\%$ overall rate is closer to $30\\%$, so the morning group is larger."
+   },
+   "source": "original",
+   "reject_reason": "[template] Use two group rates and the overall rate to recover the group sizes. 0075 is the direct form and 0185 adds a second condition that fixes the total. 0218 repeats the first step with 0185's rates (30% and 50%) and then adds a re-weighting that is mostly longer arithmetic."
+  },
+  {
+   "id": "b-percentages-0245",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "At the start of $2022$, a museum had $M$ members. During $2022$, membership increased by $20\\%$. During $2023$, the museum gained a number of members equal to $r\\%$ of $M$, and no members left. During $2024$, membership decreased by $r\\%$ of its value at the start of $2024$. At the end of $2024$, membership was $17\\%$ greater than $M$, and $r > 0$. What is the value of $r$?",
+   "choices": {
+    "A": "$30$",
+    "B": "$15.8$",
+    "C": "$17.3$",
+    "D": "$10$"
+   },
+   "answer": "D",
+   "explanation": "Let $u = \\frac{r}{100}$. After $2022$ there are $1.2M$ members. The $2023$ gain is $uM$, giving $(1.2 + u)M$. The $2024$ decrease multiplies by $(1 - u)$, so $(1.2 + u)(1 - u) = 1.17$. Expanding, $1.2 - 0.2u - u^2 = 1.17$, so $u^2 + 0.2u - 0.03 = 0$, which factors as $(u - 0.1)(u + 0.3) = 0$. Since $u > 0$, $u = 0.1$ and $r = 10$. Check: $1.3(0.9) = 1.17$.",
+   "rationales": {
+    "A": "This takes the wrong root of $u^2 + 0.2u - 0.03 = 0$, dropping the negative sign of $u = -0.3$; that root would make $r$ negative.",
+    "B": "This treats the $2023$ gain as $r\\%$ of the current membership, solving $1.2(1 + u)(1 - u) = 1.17$, so it applies the percent to the wrong base.",
+    "C": "This expands $(1.2 + u)(1 - u)$ as $1.2 - u^2$, dropping the $-0.2u$ term that comes from the two different bases."
+   },
+   "source": "original",
+   "reject_reason": "[template] Successive changes written with one unknown rate, giving a quadratic in the rate. 0135 (equal rates), 0169 (a decrease to recover from in two equal steps) and 0211 (rates that differ by 15 points) each need a different set-up. 0191 is 0211 with 2r in place of r + 15. 0245 reduces to (1.2 + r)(1 - r) = 1.17, the same equation as 0211's (1.15 + r)(1 - r) = 1.08, behind a four-event story; 0246 keeps its idea of a percent of the original amount."
+  },
+  {
+   "id": "b-percentages-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "Fresh kelp is $96\\%$ water by mass. A harvest of fresh kelp is dried until it is $90\\%$ water by mass, and only water is lost during drying. By what percent did the mass of the kelp decrease?",
+   "type": "free-response",
+   "answer": "60",
+   "explanation": "Let the fresh mass be $100$ kilograms. It contains $4$ kilograms of non-water material, which does not change. After drying, this material is $10\\%$ of the mass, so the dried mass is $\\frac{4}{0.10} = 40$ kilograms. The mass decreased from $100$ to $40$ kilograms, a decrease of $60\\%$. The water percent fell by only $6$ points, but the mass fell by far more because the non-water share went from $4\\%$ to $10\\%$.",
+   "source": "original",
+   "reject_reason": "[template] The solute stays fixed while water is added or lost, so solve for the change in the total. 0072 is the clear numeric form and 0255 the same relation in constants. 0128 only runs it with evaporation, which 0216 also has, and 0247 follows the well-known puzzle about drying a food that is 99% water."
+  },
+  {
+   "id": "b-percentages-0262",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "A salesperson earns a commission of $4\\%$ on the first $\\$50{,}000$ of sales each month and $7\\%$ on the amount of sales above $\\$50{,}000$. In March, the salesperson earned a commission of $\\$4{,}100$. In April, the salesperson's sales were $20\\%$ greater than in March. What was the salesperson's commission, in dollars, in April?",
+   "type": "free-response",
+   "answer": "5220",
+   "explanation": "In March, the first $\\$50{,}000$ earned $0.04(50{,}000) = \\$2{,}000$, so the $7\\%$ tier earned $\\$4{,}100 - \\$2{,}000 = \\$2{,}100$, which means sales above $\\$50{,}000$ were $\\frac{2{,}100}{0.07} = \\$30{,}000$. March sales were $\\$80{,}000$. April sales were $1.2(80{,}000) = \\$96{,}000$, so the April commission was $2{,}000 + 0.07(96{,}000 - 50{,}000) = 2{,}000 + 3{,}220 = \\$5{,}220$. Note that a $20\\%$ increase in sales does not give a $20\\%$ increase in commission, because only the top tier grows.",
+   "source": "original",
+   "reject_reason": "[template] Tiered commission: a different percent applies above a sales threshold. Five questions use one commission structure. 0099 works forward, 0165 works back and 0223 turns an average rate into an equation. 0166 is 0099 with a third tier, and 0262 does 0165 and then 0099."
+  },
+  {
+   "id": "b-two-variable-data-0165",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "A transportation survey of 400 residents of a town found that $55\\%$ of the residents own a bicycle. Of the residents who own a bicycle, $30\\%$ usually commute by bicycle, and of the residents who do not own a bicycle, $5\\%$ usually commute by bicycle (using a bike-share program). What percent of all 400 residents usually commute by bicycle?",
+   "choices": {
+    "A": "$18.75\\%$",
+    "B": "$16.5\\%$",
+    "C": "$17.5\\%$",
+    "D": "$35\\%$"
+   },
+   "answer": "A",
+   "explanation": "Owners: $0.55 \\times 400 = 220$, and $0.30 \\times 220 = 66$ of them commute by bicycle. Non-owners: $400 - 220 = 180$, and $0.05 \\times 180 = 9$ commute by bicycle. In all, $66 + 9 = 75$ residents commute by bicycle, and $\\frac{75}{400} = 18.75\\%$.",
+   "rationales": {
+    "B": "This counts only the 66 bicycle owners who commute by bicycle and leaves out the 9 non-owners who use bike-share.",
+    "C": "This averages $30\\%$ and $5\\%$, ignoring that the two groups are different sizes (220 owners and 180 non-owners).",
+    "D": "This adds the two percents, but each percent applies to a different group, so they cannot be added directly."
+   },
+   "reject_reason": "[template] Find an overall percent by weighting two groups' percents by their sizes. 0074 gives counts and rates for two groups and 0071 does it with a mixture; two-variable-data-0165 repeats 0074 with commuters."
   }
  ]
 }

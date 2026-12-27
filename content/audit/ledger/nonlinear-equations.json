@@ -2,21 +2,12 @@
  "topic": "nonlinear-equations",
  "keep": {
   "1227": [
-   "c-nonlinear-equations-003",
-   "c-nonlinear-equations-005",
-   "c-nonlinear-equations-007",
-   "c-nonlinear-equations-010",
-   "c-nonlinear-equations-012",
    "c-nonlinear-equations-013",
    "c-nonlinear-equations-017",
-   "c-nonlinear-equations-019",
-   "c-nonlinear-equations-021",
    "b-nonlinear-equations-0121",
-   "b-nonlinear-equations-0122",
    "b-nonlinear-equations-0124",
    "b-nonlinear-equations-0125",
    "b-nonlinear-equations-0126",
-   "b-nonlinear-equations-0127",
    "b-nonlinear-equations-0130",
    "b-nonlinear-equations-0134",
    "b-nonlinear-equations-0135",
@@ -49,7 +40,6 @@
    "b-nonlinear-equations-0078",
    "b-nonlinear-equations-0092",
    "b-nonlinear-equations-0093",
-   "b-nonlinear-equations-0094",
    "b-nonlinear-equations-0095",
    "b-nonlinear-equations-0096",
    "b-nonlinear-equations-0097",
@@ -70,7 +60,6 @@
    "b-nonlinear-equations-0005",
    "b-nonlinear-equations-0008",
    "b-nonlinear-equations-0010",
-   "b-nonlinear-equations-0011",
    "b-nonlinear-equations-0012",
    "b-nonlinear-equations-0014",
    "b-nonlinear-equations-0016",
@@ -498,10 +487,16 @@
    "night": "1227"
   },
   "b-nonlinear-equations-0009": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Rewrite both sides with a common base and equate linear exponents. 9^x = 27 uses only part of the work in 0096 (powers of 2 on both sides). The kept four differ: one-step, variable on both sides, negative exponent, and a radical as a fractional exponent.",
+   "dup_of": [
+    "c-nonlinear-equations-016",
+    "b-nonlinear-equations-0096",
+    "b-nonlinear-equations-0097",
+    "b-nonlinear-equations-0099"
    ],
    "night": "1227"
   },
@@ -562,10 +557,13 @@
    "night": "1227"
   },
   "b-nonlinear-equations-0034": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Isolate a squared binomial, take both roots and solve. 0031 asks for both solutions in the clean form, and PR 0228 has the constant multiple to undo first. 0034 repeats those same steps with new numbers.",
+   "dup_of": [
+    "b-nonlinear-equations-0031"
    ],
    "night": "1227"
   },
@@ -648,12 +646,15 @@
    "night": "1227"
   },
   "c-nonlinear-equations-011": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "Routine factoring with integer roots; asks for the positive one, so nothing to misread. Desmos shows it.",
+   "why": "Solve a monic quadratic by factoring and pick one root. Four questions factor a monic quadratic. 0001 is the plain form, 015 needs a rearrangement or completing the square, and PR 029 needs expansion first; 011 adds nothing to 0001 except 'positive'.",
+   "dup_of": [
+    "b-nonlinear-equations-0001",
+    "c-nonlinear-equations-015"
+   ],
    "night": "1227"
   },
   "c-nonlinear-equations-016": {
@@ -715,6 +716,215 @@
     "c-nonlinear-equations-028"
    ],
    "night": "1227"
+  },
+  "c-nonlinear-equations-010": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Solve a factorable quadratic with a leading coefficient of 2 and report both solutions. 2x^2 + 5x - 3 = 0 and 2x^2 - 3x - 5 = 0 are the same one-step form with the same stem. 0005 has the correct level (1) and covers it.",
+   "dup_of": [
+    "b-nonlinear-equations-0005"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-005": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Read a solution straight from a product of two linear factors set equal to zero. Both use one monic factor and one 2x - n factor. This is a one-step form that needs one question, and 0003 also makes the student use a sign condition.",
+   "dup_of": [
+    "b-nonlinear-equations-0003"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-007": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A perfect-square quadratic has one repeated solution. 007 gives (x - 6)^2 = 0 already factored, so there is nothing to decide. 0004 makes the student see the square, and 0035 asks for the count.",
+   "dup_of": [
+    "b-nonlinear-equations-0004",
+    "b-nonlinear-equations-0035"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-003": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Isolate a square, take the root and choose the sign (no context). 2x^2 - 50 = 0 is exactly the equation behind the rug question 0017 (2w^2 = 50), and 002 already covers choosing the sign. PRs 0208 (kinetic energy) and 0226 (orchard) do the same work again.",
+   "dup_of": [
+    "c-nonlinear-equations-002",
+    "b-nonlinear-equations-0017",
+    "b-nonlinear-equations-0033"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-021": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Count solutions or intersections when the equation reduces to a perfect square, so the count is one. 021 rearranges to x^2 - 6x + 9 = 0, the exact equation in 0035, with the same answer. 0043 already gives the graph version.",
+   "dup_of": [
+    "b-nonlinear-equations-0035",
+    "b-nonlinear-equations-0043"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0080": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two unknown numbers related by a square or a product: write x^2 + x = n and take the positive root. A number plus its square equal to 72 is x(x + 1) = 72, the consecutive-integer product of 0016 again. 0081 has a different equation (a sum of squares).",
+   "dup_of": [
+    "b-nonlinear-equations-0016",
+    "b-nonlinear-equations-0081"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Solve |ax + b| = c by splitting into two linear equations. 0010 is the one-step form and 0100 has a term to isolate first and asks for a product. 0011 sits between them with no new decision.",
+   "dup_of": [
+    "b-nonlinear-equations-0010",
+    "b-nonlinear-equations-0100"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-012": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Solve sqrt(linear) = linear, square, factor, and reject the one extraneous root. 012 is the same as 0069 with other numbers. 0069 offers the extraneous root in its choices, and 0071 makes the student isolate the radical first. 0072 and 0153 test the idea as a statement and stay.",
+   "dup_of": [
+    "b-nonlinear-equations-0069",
+    "b-nonlinear-equations-0071"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-019": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Clear the denominators, get a quadratic with two roots, and reject the root that makes a denominator zero. 019 is 0091's shared-denominator set-up with an extra x. 0094 has the same left-side structure as 0204, which asks the deeper question with a constant, and its excluded-root step is also in 0136, where the student must factor x^2 - 1. PR 0504 adds another of the cancelled-factor kind (0135).",
+   "dup_of": [
+    "b-nonlinear-equations-0091",
+    "b-nonlinear-equations-0136",
+    "b-nonlinear-equations-0135",
+    "b-nonlinear-equations-0204"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0094": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Clear the denominators, get a quadratic with two roots, and reject the root that makes a denominator zero. 019 is 0091's shared-denominator set-up with an extra x. 0094 has the same left-side structure as 0204, which asks the deeper question with a constant, and its excluded-root step is also in 0136, where the student must factor x^2 - 1. PR 0504 adds another of the cancelled-factor kind (0135).",
+   "dup_of": [
+    "b-nonlinear-equations-0091",
+    "b-nonlinear-equations-0136",
+    "b-nonlinear-equations-0135",
+    "b-nonlinear-equations-0204"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-024": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Solve a biquadratic x^4 + px^2 + q = 0 by factoring in x^2. 024 is 0105 with other numbers, and its stem is awkward ('the positive value ... and x > 2'). 0104 rejects a negative value of x^2 and 0105 has four real solutions. PRs 0506 and 032 also use this form.",
+   "dup_of": [
+    "b-nonlinear-equations-0104",
+    "b-nonlinear-equations-0105"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0169": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Factor a quadratic in a repeated bracket, then solve for x. 0169's bracket is linear, so expanding it gives an ordinary quadratic and the substitution isn't needed. 0106 and 0201 need a second quadratic step, and 0205 uses the same bracket 2x - 1 for a real structural insight.",
+   "dup_of": [
+    "b-nonlinear-equations-0106",
+    "b-nonlinear-equations-0201",
+    "b-nonlinear-equations-0205"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0167": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Solve an exponential equation that is quadratic in b^x. 0167 has the same left side as 0184 (2^(2x) - 6*2^x + constant) and the same easy factoring as 0168. 0170 needs 2^(x+1) rewritten and rejects a root; 0184 asks about the constant.",
+   "dup_of": [
+    "b-nonlinear-equations-0168",
+    "b-nonlinear-equations-0170",
+    "b-nonlinear-equations-0184"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0155": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Factor a cubic by grouping into a linear factor and a difference of squares, then combine the three roots. Four questions group the same way and differ only in which roots are added or multiplied. 0157 needs a rearrangement and a filter on the roots, and 0158 has a quadratic factor with no real roots. PR 0516 adds a version with a constant.",
+   "dup_of": [
+    "b-nonlinear-equations-0157",
+    "b-nonlinear-equations-0158"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0156": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Factor a cubic by grouping into a linear factor and a difference of squares, then combine the three roots. Four questions group the same way and differ only in which roots are added or multiplied. 0157 needs a rearrangement and a filter on the roots, and 0158 has a quadratic factor with no real roots. PR 0516 adds a version with a constant.",
+   "dup_of": [
+    "b-nonlinear-equations-0157",
+    "b-nonlinear-equations-0158"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0122": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The constant term is unknown and there is no real solution or intersection: make the discriminant negative and solve a linear inequality. 0063 is the plain equation at level 2 and 0164 asks for the full range with a downward parabola at level 3. 0122 repeats the graph version but asks only for one possible value.",
+   "dup_of": [
+    "b-nonlinear-equations-0063",
+    "b-nonlinear-equations-0164"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0127": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The unknown is squared in the discriminant, so the condition becomes k^2 greater or less than a number, with both signs to consider. All three compare k^2 with a square number, and 0127 and 0125 both hide the answer as the only listed negative value beyond the bound. 025 asks for the whole range and 0125 brings a line and a parabola.",
+   "dup_of": [
+    "c-nonlinear-equations-025",
+    "b-nonlinear-equations-0125"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -750,7 +960,8 @@
   "03",
   "04",
   "05",
-  "91"
+  "91",
+  "90"
  ],
  "ratings": {
   "c-nonlinear-equations-019": [

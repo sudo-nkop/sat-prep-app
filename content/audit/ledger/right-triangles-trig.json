@@ -3,10 +3,8 @@
  "keep": {
   "1227": [
    "c-right-triangles-trig-002",
-   "c-right-triangles-trig-005",
    "c-right-triangles-trig-006",
    "c-right-triangles-trig-008",
-   "b-right-triangles-trig-0126",
    "b-right-triangles-trig-0128",
    "b-right-triangles-trig-0129",
    "b-right-triangles-trig-0130",
@@ -48,11 +46,9 @@
    "b-right-triangles-trig-0050",
    "b-right-triangles-trig-0061",
    "b-right-triangles-trig-0062",
-   "b-right-triangles-trig-0063",
    "b-right-triangles-trig-0065",
    "b-right-triangles-trig-0068",
    "b-right-triangles-trig-0069",
-   "b-right-triangles-trig-0073",
    "b-right-triangles-trig-0075",
    "b-right-triangles-trig-0078",
    "b-right-triangles-trig-0079",
@@ -67,7 +63,6 @@
    "b-right-triangles-trig-0097",
    "b-right-triangles-trig-0098",
    "b-right-triangles-trig-0099",
-   "b-right-triangles-trig-0100",
    "b-right-triangles-trig-0102",
    "b-right-triangles-trig-0103",
    "b-right-triangles-trig-0105",
@@ -90,7 +85,6 @@
    "b-right-triangles-trig-0165",
    "b-right-triangles-trig-0166",
    "b-right-triangles-trig-0168",
-   "b-right-triangles-trig-0170",
    "b-right-triangles-trig-0171",
    "b-right-triangles-trig-0173",
    "b-right-triangles-trig-0190",
@@ -110,9 +104,6 @@
    "b-right-triangles-trig-0038",
    "b-right-triangles-trig-0040",
    "b-right-triangles-trig-0041",
-   "b-right-triangles-trig-0042",
-   "b-right-triangles-trig-0044",
-   "b-right-triangles-trig-0049",
    "b-right-triangles-trig-0052",
    "b-right-triangles-trig-0053",
    "b-right-triangles-trig-0076",
@@ -725,10 +716,16 @@
    "night": "1227"
   },
   "b-right-triangles-trig-0034": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "In an isosceles right triangle, move between leg and hypotenuse with the factor of root 2, then read off a perimeter or area. 0034 is 0031 plus one addition, and 0108 asks for the same perimeter after a real first step from the area. c-005 repeats the hypotenuse-to-leg step of 0032 and 0107 with the most transparent number (10 root 2). The kept four cover both directions, a square in context and a start from area.",
+   "dup_of": [
+    "b-right-triangles-trig-0031",
+    "b-right-triangles-trig-0032",
+    "b-right-triangles-trig-0107",
+    "b-right-triangles-trig-0108"
    ],
    "night": "1227"
   },
@@ -864,6 +861,159 @@
    ],
    "why": "Desmos, in its default radian mode, returns -0.5 directly; one keystroke-level step.",
    "night": "1227"
+  },
+  "b-right-triangles-trig-0044": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Use the Pythagorean theorem once to find a missing leg, given the hypotenuse and the other leg. 0011 and 0044 are the same story: a straight sloping length and a horizontal distance, find the vertical height, both with a scaled Pythagorean triple at level 1. 0006 is the bare version with a radical answer. One story and one bare form are enough.",
+   "dup_of": [
+    "b-right-triangles-trig-0006",
+    "b-right-triangles-trig-0011"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0049": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Use the Pythagorean theorem once to find a hypotenuse from two given legs. The rectangle in 0049 adds only a label: the student still squares two legs, adds and simplifies a radical, as in 0002. Rectangle diagonals are already used with a real second step in 0048 and 0050.",
+   "dup_of": [
+    "b-right-triangles-trig-0002",
+    "b-right-triangles-trig-0004"
+   ],
+   "night": "1227"
+  },
+  "c-right-triangles-trig-005": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "In an isosceles right triangle, move between leg and hypotenuse with the factor of root 2, then read off a perimeter or area. 0034 is 0031 plus one addition, and 0108 asks for the same perimeter after a real first step from the area. c-005 repeats the hypotenuse-to-leg step of 0032 and 0107 with the most transparent number (10 root 2). The kept four cover both directions, a square in context and a start from area.",
+   "dup_of": [
+    "b-right-triangles-trig-0031",
+    "b-right-triangles-trig-0032",
+    "b-right-triangles-trig-0107",
+    "b-right-triangles-trig-0108"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0042": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Convert a common angle between radians and degrees in one step. 0040 and 0042 both ask for radians to degrees. The clock in 0042 changes nothing the student does. 0040 and 0041 cover the two directions once each.",
+   "dup_of": [
+    "b-right-triangles-trig-0040",
+    "b-right-triangles-trig-0041"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0073": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Given one trigonometric ratio of an acute angle in a right triangle, build the triangle, find the third side and read another ratio. The bank has four of these at level 2, and open pull request 0535 adds another. 0073 and 0075 both move to the other acute angle; 0075 is cleaner because the radical disappears when the third side is found. 0068 and 0069 stay for the same-angle version, one with a fraction and one with a decimal.",
+   "dup_of": [
+    "b-right-triangles-trig-0068",
+    "b-right-triangles-trig-0069",
+    "b-right-triangles-trig-0075"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0063": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two linear angle expressions in an equation of the form sine equals cosine add to 90 degrees; solve for the constant. 0062 and 0063 are the same one-line equation with sine and cosine swapped. 0167 needs a system in radians and 0196 a quadratic with a domain check, so each of those tests a further decision; 0063 does not.",
+   "dup_of": [
+    "b-right-triangles-trig-0062",
+    "b-right-triangles-trig-0167",
+    "b-right-triangles-trig-0196"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0170": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Trigonometric ratios do not change when a right triangle is scaled. 0170 tells the student the scale factor and asks for a ratio that ignores it, the point 0169 makes more directly. Finding the hypotenuse and matching the angle to its side is covered by 0173, which also contrasts a length that scales with a ratio that does not, and 0081 tests vertex correspondence.",
+   "dup_of": [
+    "b-right-triangles-trig-0081",
+    "b-right-triangles-trig-0169",
+    "b-right-triangles-trig-0173"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0100": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find a triangle's area from two sides and the included angle by dropping a height in a special right triangle. Three level 2 questions use the same move. 0100 is 0097 with a 60 degree angle and a sail that adds no decision. 0097 is the plain form, and 0098 adds the obtuse, isosceles case.",
+   "dup_of": [
+    "b-right-triangles-trig-0097",
+    "b-right-triangles-trig-0098"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0101": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two right triangles share an altitude; use the Pythagorean theorem in each and add the two bases. 0101 and 0103 do the same two calculations and the same addition; 0103 gives them a natural context. 0105 stays because the lengths are subtracted. The 13-14-15 triangle of 0101 is also solved in full inside the harder 0262, and open pull request 0500 adds another altitude question.",
+   "dup_of": [
+    "b-right-triangles-trig-0103",
+    "b-right-triangles-trig-0105"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0125": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The altitude to the hypotenuse makes similar right triangles that link the two segments, the altitude and a trigonometric ratio. Six level 3 questions rest on this one figure. 0125 goes from the two segments to a ratio, as 0129 does with a relationship instead of handed-over numbers. 0126 goes from a ratio and a length to a segment, as 0127 does. The kept four differ in what is known: a length and a tangent, no numbers at all, a segment relationship, and an altitude-to-hypotenuse relationship.",
+   "dup_of": [
+    "b-right-triangles-trig-0127",
+    "b-right-triangles-trig-0128",
+    "b-right-triangles-trig-0129",
+    "b-right-triangles-trig-0244"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0126": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The altitude to the hypotenuse makes similar right triangles that link the two segments, the altitude and a trigonometric ratio. Six level 3 questions rest on this one figure. 0125 goes from the two segments to a ratio, as 0129 does with a relationship instead of handed-over numbers. 0126 goes from a ratio and a length to a segment, as 0127 does. The kept four differ in what is known: a length and a tangent, no numbers at all, a segment relationship, and an altitude-to-hypotenuse relationship.",
+   "dup_of": [
+    "b-right-triangles-trig-0127",
+    "b-right-triangles-trig-0128",
+    "b-right-triangles-trig-0129",
+    "b-right-triangles-trig-0244"
+   ],
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0183": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the side opposite a 120 degree angle by extending one side to make a 60 degree right triangle. 0183 is the bare calculation, close to a law of cosines drill. 0258 needs the same last step after the student finds the angle from the area and chooses the longer diagonal; 0229 makes the student find the 120 degree angle in a hillside figure; open pull request 0502 puts it in a two-leg flight path.",
+   "dup_of": [
+    "b-right-triangles-trig-0258",
+    "b-right-triangles-trig-0229"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -910,7 +1060,8 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "90"
  ],
  "ratings": {
   "b-right-triangles-trig-0198": [

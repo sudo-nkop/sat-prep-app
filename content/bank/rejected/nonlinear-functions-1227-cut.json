@@ -515,6 +515,240 @@
    },
    "source": "original",
    "reject_reason": "[template] Third item that only reads zeros off a factored form. Its wrong choices (all signs flipped, one sign dropped, product of constants 'only') copy those of the (x-4)(x+6) item; the third factor adds no new idea."
+  },
+  {
+   "id": "c-nonlinear-functions-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A ball is thrown upward, and its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t + 4$. What is the maximum height of the ball?",
+   "choices": {
+    "A": "4 feet",
+    "B": "52 feet",
+    "C": "40 feet",
+    "D": "1.5 seconds"
+   },
+   "answer": "C",
+   "explanation": "The maximum occurs at $t = -\\frac{48}{2(-16)} = 1.5$ seconds. The height then is $h(1.5) = -16(2.25) + 48(1.5) + 4 = -36 + 72 + 4 = 40$ feet.",
+   "rationales": {
+    "A": "This is the starting height at $t = 0$, not the maximum.",
+    "B": "This adds $48 + 4$, ignoring the $-16t^2$ term when evaluating at the vertex.",
+    "D": "This is the time at which the maximum occurs, not the maximum height."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else."
+  },
+  {
+   "id": "c-nonlinear-functions-015",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "Which function has zeros at $x = -3$ and $x = 5$ and passes through the point $(1, -32)$?",
+   "choices": {
+    "A": "$f(x) = 2(x + 3)(x - 5)$",
+    "B": "$f(x) = (x + 3)(x - 5)$",
+    "C": "$f(x) = -2(x + 3)(x - 5)$",
+    "D": "$f(x) = 2(x - 3)(x + 5)$"
+   },
+   "answer": "A",
+   "explanation": "Zeros at $-3$ and 5 mean $f(x) = a(x + 3)(x - 5)$. At $x = 1$: $a(4)(-4) = -16a = -32$, so $a = 2$. The function is $f(x) = 2(x + 3)(x - 5)$.",
+   "rationales": {
+    "B": "This has the right zeros but gives $f(1) = -16$, not $-32$.",
+    "C": "This gives $f(1) = +32$; the sign of $a$ is wrong.",
+    "D": "This has zeros at 3 and $-5$; each factor's sign is reversed."
+   },
+   "source": "original",
+   "reject_reason": "[template] A quadratic's two zeros and one more value are given: write a(x-r)(x-s) and solve for a. c-015 and 0123 have the same numbers in disguise: zeros 8 apart, the vertex value -32, and a = 2. c-015 stops at the equation, and its choices can be tested by substituting (1, -32). 0123 goes on to f(0), and 0129 hides the extra point in a minimum value."
+  },
+  {
+   "id": "c-nonlinear-functions-021",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f(x) = 80(0.9)^x$ and the function $g(x) = 80 - 8x$ both start at 80 when $x = 0$. Which statement is true for $x = 3$?",
+   "choices": {
+    "A": "$f(3) = 0$",
+    "B": "$f(3) < g(3)$",
+    "C": "$f(3) = g(3)$",
+    "D": "$f(3) > g(3)$"
+   },
+   "answer": "D",
+   "explanation": "Compute each value. $f(3) = 80(0.9)^3 = 80(0.729) = 58.32$. $g(3) = 80 - 24 = 56$. So $f(3) > g(3)$. Both lose 8 in the first step, but the exponential loses 10% of a shrinking amount, so its later drops are smaller.",
+   "rationales": {
+    "A": "An exponential decay function never reaches 0; $f(3) = 58.32$.",
+    "B": "This assumes a 10% decrease always matches or exceeds the linear decrease, but after the first step the exponential loses less than 8 per step.",
+    "C": "The functions are equal at $x = 0$ and $x = 1$ ($72 = 72$), but not at $x = 3$."
+   },
+   "source": "original",
+   "reject_reason": "[template] An exponential and a linear model start equal and change by the same amount in the first step: compare them later. c-021 (80(0.9)^x against 80-8x) is 0170 (4,000(0.96)^t against 4,000-160t) with smaller numbers, and at x = 3 it is only two substitutions. 0168 asks for a claim about all x, and 0170 asks for the size of the gap in a context."
+  },
+  {
+   "id": "c-nonlinear-functions-029",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "For the exponential function $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants, $f(1) = 6$ and $f(3) = 54$. What is the value of $f(0)$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$-18$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "answer": "C",
+   "explanation": "Dividing, $\\frac{f(3)}{f(1)} = b^2 = \\frac{54}{6} = 9$, so $b = 3$. Then $3a = 6$ gives $a = 2$, and $f(0) = a \\cdot b^0 = 2$. Check: $2 \\cdot 3^3 = 54$.",
+   "rationales": {
+    "A": "This is $f(1)$, the output at $x = 1$, not the initial value at $x = 0$.",
+    "B": "This treats the function as linear, using a constant change of 24 per unit; exponential functions change by a constant factor.",
+    "D": "This is the growth factor $b$, not the value of the function at $x = 0$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two points of a(b)^x whose inputs are two apart are given: divide to get b squared, take the root, step back to f(0) or a. c-029 (6 and 54) is 0073 (12 and 108) with every output halved: the same inputs 1 and 3, ratio 9, b = 3, and a is f(0). 0074 gives the move a context and 0186 does it with letters, so those three show three levels of the idea."
+  },
+  {
+   "id": "b-nonlinear-functions-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The value, in dollars, of a printing machine $t$ years after it was purchased is modeled by $V(t)=12{,}000(0.85)^t$. According to the model, the value of the machine decreases by $p\\%$ each year. What is the value of $p$?",
+   "answer": "15",
+   "explanation": "Each year the value is multiplied by $0.85$, which means the machine keeps $85\\%$ of its value from the year before. It therefore loses $100\\%-85\\%=15\\%$ of its value each year, so $p=15$.",
+   "source": "original",
+   "reject_reason": "[template] Read the percent change per period straight from the base of a(b)^t. 0006 (0.85, so 15%) and 0061 (0.82, so 18%) are the same reading of a decay base, and c-014 is the growth version. 0061 is the better decay question: its choices separate 82% from 18% and percent from units, while the stem of 0006 already says the value falls by p% a year."
+  },
+  {
+   "id": "b-nonlinear-functions-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A beekeeper estimates that a colony of $5{,}000$ bees grows by $8\\%$ each month. If this rate holds, which expression gives the estimated number of bees in the colony $12$ months from now?",
+   "choices": {
+    "A": "$5{,}000(1.08)^{12}$",
+    "B": "$5{,}000(1.96)$",
+    "C": "$5{,}000(0.08)^{12}$",
+    "D": "$5{,}000(1.08)^{1/12}$"
+   },
+   "answer": "A",
+   "explanation": "Growing by $8\\%$ means each month's total is $100\\%+8\\%=108\\%$ of the previous month's, so the colony is multiplied by $1.08$ once per month. After $12$ months it has been multiplied by $1.08$ twelve times: $5{,}000(1.08)^{12}$.",
+   "rationales": {
+    "B": "This adds $8\\%$ twelve times to the original amount ($12\\times 8\\%=96\\%$), which is simple growth; compound growth applies $8\\%$ to each new total.",
+    "C": "Multiplying by $0.08$ keeps only $8\\%$ of the colony each month; growth by $8\\%$ means multiplying by $1+0.08=1.08$.",
+    "D": "The exponent should count the number of months that pass, which is $12$, not the fraction $\\frac{1}{12}$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different."
+  },
+  {
+   "id": "b-nonlinear-functions-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A culture starts with $250$ bacteria, and the number of bacteria increases by $40\\%$ every hour. According to this description, how many bacteria will be in the culture $2$ hours after it starts?",
+   "answer": "490",
+   "explanation": "An increase of $40\\%$ per hour multiplies the count by $1.4$ each hour, so the count after $t$ hours is $250(1.4)^t$. After $2$ hours: $250(1.4)^2=250(1.96)=490$. (Adding $40\\%$ of $250$ twice would give $450$, which ignores that the second increase is applied to $350$.)",
+   "source": "original",
+   "reject_reason": "[template] Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different."
+  },
+  {
+   "id": "b-nonlinear-functions-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x)=x^2-8x+21$. What are the coordinates of the vertex of the graph of $y=f(x)$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(4,5)$",
+    "B": "$(-4,5)$",
+    "C": "$(-4,69)$",
+    "D": "$(8,21)$"
+   },
+   "answer": "A",
+   "explanation": "For $y=ax^2+bx+c$, the vertex has $x=-\\frac{b}{2a}=-\\frac{-8}{2(1)}=4$. Then $f(4)=16-32+21=5$. Completing the square confirms it: $x^2-8x+21=(x-4)^2+5$, so the vertex is $(4,5)$.",
+   "rationales": {
+    "B": "The $x$-coordinate of the vertex is $-\\frac{b}{2a}=-\\frac{-8}{2}=4$; dropping the negative sign in that formula gives $-4$.",
+    "C": "This uses $x=-4$ for the vertex and then evaluates $f(-4)=69$; the sign error in $-\\frac{b}{2a}$ leads to a point that is not the minimum.",
+    "D": "This reads the coefficient $-8$ and the constant $21$ straight from the equation; neither gives the vertex of a standard-form quadratic."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else."
+  },
+  {
+   "id": "b-nonlinear-functions-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The graph of $y=f(x)$ in the $xy$-plane passes through the point $(2,-3)$. The function $g$ is defined by $g(x)=2f(x-1)+4$. What is the value of $g(3)$?",
+   "answer": "-2",
+   "explanation": "Substitute $x=3$: $g(3)=2f(3-1)+4=2f(2)+4$. The point $(2,-3)$ on the graph of $f$ means $f(2)=-3$. So $g(3)=2(-3)+4=-6+4=-2$.",
+   "source": "original",
+   "reject_reason": "[template] One point of y = f(x) is given; carry it through a shift right combined with a multiplier and a vertical shift. 0098 (2f(x-1)+4) and 0157 (-f(x-1)+4) are the same transformation with another multiplier. 0157 is better because the student must work out which input is known; 0098 hands over that input. 0160 (reflection of the input) and 0156 (table values in a context) test different decisions."
+  },
+  {
+   "id": "b-nonlinear-functions-0107",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The amount of a medication, in milligrams, in a patient's body $t$ hours after a dose is modeled by $M(t)=80(0.5)^{t/4}$. Which of the following is closest to the percent by which the amount of medication decreases each hour?",
+   "choices": {
+    "A": "$12.5\\%$",
+    "B": "$50\\%$",
+    "C": "$16\\%$",
+    "D": "$84\\%$"
+   },
+   "answer": "C",
+   "explanation": "Rewrite the model with a one-hour exponent: $(0.5)^{t/4}=\\left((0.5)^{1/4}\\right)^t\\approx(0.8409)^t$. Each hour the amount is multiplied by about $0.8409$, so about $1-0.8409=0.1591$, or approximately $16\\%$, is lost each hour.",
+   "rationales": {
+    "A": "This divides the $50\\%$ drop over $4$ hours evenly among the hours, which treats the decrease as linear rather than exponential.",
+    "B": "$50\\%$ is the decrease over $4$ hours, since the exponent is $\\frac{t}{4}$; one hour is a quarter of that period.",
+    "D": "$0.84$ is about the fraction of medication that remains each hour; the hourly decrease is about $1-0.84=0.16$."
+   },
+   "source": "original",
+   "reject_reason": "[template] A decay over several periods is known: take a root of the factor to get the percent lost in one period. 0075 (square root of 0.64), 0132 (cube root of 0.729) and 0107 (fourth root of 0.5) all ask 'by what percent does it decrease each year/hour'. 0075 and 0132 come out exactly and sit at two levels. 0107 gives the model, so it needs one calculator entry and a 'closest to' choice."
+  },
+  {
+   "id": "b-nonlinear-functions-0163",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A company sells a water bottle at a price of $p$ dollars and expects to sell $500-20p$ bottles per month. Each bottle costs the company $\\$5$ to make, and the company has fixed monthly costs of $\\$800$. The monthly profit is $P(p)=(p-5)(500-20p)-800$. What price maximizes the company's monthly profit?",
+   "choices": {
+    "A": "$\\$15.00$",
+    "B": "$\\$12.50$",
+    "C": "$\\$25.00$",
+    "D": "$\\$5.00$"
+   },
+   "answer": "A",
+   "explanation": "The fixed cost $\\$800$ shifts the graph down but does not move the vertex horizontally, so maximize $(p-5)(500-20p)$. Its zeros are $p=5$ and $p=25$, so the maximum is at the midpoint, $p=15$. Then $P(15)=(10)(200)-800=1{,}200$ dollars, the greatest monthly profit.",
+   "rationales": {
+    "B": "This maximizes revenue, $p(500-20p)$, and ignores the $\\$5$ cost of each bottle, which shifts the best price higher.",
+    "C": "At this price the company sells $500-20(25)=0$ bottles, so it is a zero of the profit before fixed costs, not the maximum.",
+    "D": "At this price each bottle earns no profit over its cost; it is the other zero of $(p-5)(500-20p)$, not the best price."
+   },
+   "source": "original",
+   "reject_reason": "[template] The model for profit or revenue is a quadratic in the price: find the price or the amount at the vertex. 0163 asks the same question as 0070: which price gives the greatest profit, with the profit function supplied. The unit cost and the $800 fixed cost make it longer without adding a decision, since P(p) is already written out. 0162 asks for the revenue itself and 0161 makes the student build both factors."
   }
  ]
 }

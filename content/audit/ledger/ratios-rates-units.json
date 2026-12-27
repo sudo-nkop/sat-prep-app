@@ -3,7 +3,6 @@
  "keep": {
   "1227": [
    "c-ratios-rates-units-001",
-   "c-ratios-rates-units-005",
    "c-ratios-rates-units-006",
    "c-ratios-rates-units-007",
    "b-ratios-rates-units-0125",
@@ -18,12 +17,10 @@
    "b-ratios-rates-units-0161",
    "b-ratios-rates-units-0162",
    "b-ratios-rates-units-0168",
-   "b-ratios-rates-units-0169",
    "b-ratios-rates-units-0173",
    "b-ratios-rates-units-0184",
    "b-ratios-rates-units-0185",
    "b-ratios-rates-units-0188",
-   "b-ratios-rates-units-0198",
    "b-ratios-rates-units-0201",
    "b-ratios-rates-units-0202",
    "b-ratios-rates-units-0211",
@@ -68,7 +65,6 @@
    "b-ratios-rates-units-0084",
    "b-ratios-rates-units-0092",
    "b-ratios-rates-units-0093",
-   "b-ratios-rates-units-0094",
    "b-ratios-rates-units-0096",
    "b-ratios-rates-units-0097",
    "b-ratios-rates-units-0098",
@@ -83,9 +79,6 @@
    "b-ratios-rates-units-0112",
    "b-ratios-rates-units-0113",
    "b-ratios-rates-units-0114",
-   "b-ratios-rates-units-0121",
-   "b-ratios-rates-units-0122",
-   "b-ratios-rates-units-0123",
    "b-ratios-rates-units-0131",
    "b-ratios-rates-units-0133",
    "b-ratios-rates-units-0135",
@@ -107,7 +100,6 @@
    "b-ratios-rates-units-0003",
    "b-ratios-rates-units-0004",
    "b-ratios-rates-units-0005",
-   "b-ratios-rates-units-0006",
    "b-ratios-rates-units-0007",
    "b-ratios-rates-units-0008",
    "b-ratios-rates-units-0009",
@@ -127,18 +119,14 @@
    "b-ratios-rates-units-0189",
    "b-ratios-rates-units-0190",
    "b-ratios-rates-units-0194",
-   "b-ratios-rates-units-0212",
-   "b-ratios-rates-units-0213",
    "b-ratios-rates-units-0215",
    "b-ratios-rates-units-0248",
    "b-ratios-rates-units-0249",
    "b-ratios-rates-units-0250",
-   "b-ratios-rates-units-0253",
    "b-ratios-rates-units-0259",
    "b-ratios-rates-units-0024",
    "b-ratios-rates-units-0031",
    "b-ratios-rates-units-0032",
-   "b-ratios-rates-units-0033",
    "b-ratios-rates-units-0036",
    "b-ratios-rates-units-0038",
    "b-ratios-rates-units-0039",
@@ -147,8 +135,6 @@
    "b-ratios-rates-units-0044",
    "b-ratios-rates-units-0046",
    "b-ratios-rates-units-0064",
-   "b-ratios-rates-units-0073",
-   "b-ratios-rates-units-0081",
    "b-ratios-rates-units-0104",
    "b-ratios-rates-units-0107"
   ]
@@ -211,24 +197,14 @@
    "replaced_by": "b-ratios-rates-units-1001"
   },
   "b-ratios-rates-units-0128": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "near-duplicate"
+    "template"
    ],
-   "why": "Repeats 0076 number for number (250 milligrams in 500 milliliters, 15 milligrams per hour), so its first two steps and the 30 milliliters per hour are already known. The added drops-per-minute step is worth keeping, so change the numbers.",
-   "patch": {
-    "prompt": "A nurse prepares an IV bag in which $400$ milligrams of a medication are dissolved in $1{,}000$ milliliters of fluid. The patient is to receive $18$ milligrams of the medication per hour, and the IV tubing delivers $20$ drops per milliliter. At what rate, in drops per minute, should the IV be set?",
-    "choices.A": "$900$",
-    "choices.B": "$2.4$",
-    "choices.C": "$15$",
-    "choices.D": "$2.25$",
-    "explanation": "The concentration is $\\frac{400}{1{,}000} = 0.4$ milligram per milliliter. To deliver $18$ milligrams per hour, the bag must supply $\\frac{18}{0.4} = 45$ milliliters per hour. That is $45 \\cdot 20 = 900$ drops per hour, and $\\frac{900}{60} = 15$ drops per minute.",
-    "rationales.A": "This is the correct number of drops per hour; it was never divided by $60$ to convert to drops per minute.",
-    "rationales.B": "This multiplies $18$ milligrams by the concentration $0.4$ milligram per milliliter instead of dividing, giving $7.2$ milliliters per hour.",
-    "rationales.D": "This divides the $45$ milliliters per hour by $20$ drops per milliliter and stops there; the number of drops comes from multiplying by $20$, and hours must still be converted to minutes."
-   },
+   "why": "A drug dose per hour and the concentration of an IV solution give the flow rate of the drip. 0076 is the clear medium form and 0255 the hard form with constants and unit changes. 0128 is 0076 with a drops-per-milliliter and an hours-to-minutes factor added, and the skill already has five medical-dose questions.",
    "dup_of": [
-    "b-ratios-rates-units-0076"
+    "b-ratios-rates-units-0076",
+    "b-ratios-rates-units-0255"
    ],
    "night": "1227"
   },
@@ -390,10 +366,14 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0111": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A map or model scale is squared to move between a drawn area and a real area. 0135 squares the scale and 0188 runs it backwards with a square root. 0111 is 0135 with a unitless scale and an extra unit change. 0235 stays because the scale must first be found from a second map.",
+   "dup_of": [
+    "b-ratios-rates-units-0135",
+    "b-ratios-rates-units-0188"
    ],
    "night": "1227"
   },
@@ -466,22 +446,14 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0263": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "wrong-explanation"
+    "template"
    ],
-   "why": "The explanation says 'the medication balances', but the question never mentions a medication; the solutions contain an unnamed substance.",
-   "patch": {
-    "explanation": [
-     [
-      "the medication balances as",
-      "the number of milligrams of the dissolved substance balances as"
-     ]
-    ]
-   },
-   "relabel": [
-    2,
-    3
+   "why": "Two materials of known concentration or density are blended to a target value, and the student solves one weighted-average equation for an amount. 0127 is the medium form with concentrations given directly and 0260 the hard form in which part-to-part ratios must first become fractions of the whole. 0213 is 0260 with alloys, 0192 is the equation of 0127 with densities, and 0263 puts one dilution in front of the equation of 0127. An open pull request (0299) adds one more of these.",
+   "dup_of": [
+    "b-ratios-rates-units-0127",
+    "b-ratios-rates-units-0260"
    ],
    "night": "1227"
   },
@@ -570,10 +542,14 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0192": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two materials of known concentration or density are blended to a target value, and the student solves one weighted-average equation for an amount. 0127 is the medium form with concentrations given directly and 0260 the hard form in which part-to-part ratios must first become fractions of the whole. 0213 is 0260 with alloys, 0192 is the equation of 0127 with densities, and 0263 puts one dilution in front of the equation of 0127. An open pull request (0299) adds one more of these.",
+   "dup_of": [
+    "b-ratios-rates-units-0127",
+    "b-ratios-rates-units-0260"
    ],
    "night": "1227"
   },
@@ -726,10 +702,14 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0052": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A constant speed or flow divides a total, and the time is then converted to another unit of time. 0052 is c-006 again: distance over speed in hours, then times 60. c-006 is the clearer easy version, and 0045 converts the other way, from minutes to hours, in a filling context.",
+   "dup_of": [
+    "c-ratios-rates-units-006",
+    "b-ratios-rates-units-0045"
    ],
    "night": "1227"
   },
@@ -763,12 +743,207 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0091": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "Textbook ratio template: divide 75 by 15 parts, multiply by 4; nothing hidden.",
+   "why": "A total is split by a given ratio, and the student multiplies one part by total over number of parts. 0091 divides 75 by 15 parts and multiplies by 4, the same steps as 0013. 0054 keeps the three-part version and asks for a difference, so it needs one more decision.",
+   "dup_of": [
+    "b-ratios-rates-units-0013",
+    "b-ratios-rates-units-0054"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0006": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two quantities are proportional, one pair is given, and the student scales it to a third value. All five are one proportion with new numbers. 0022 is the easy form in a similar-figure setting with the add-the-difference trap among its choices, and 0034 is the medium form with a fractional amount. 0033 is a second recipe, 0081 only changes the story, and the miles-per-gallon step in 0006 is done again, with more to it, in c-003. The map (0004), rate-from-several-pairs (0011) and abstract direct-variation (0104) forms stay outside this group.",
+   "dup_of": [
+    "b-ratios-rates-units-0022",
+    "b-ratios-rates-units-0034"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0033": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two quantities are proportional, one pair is given, and the student scales it to a third value. All five are one proportion with new numbers. 0022 is the easy form in a similar-figure setting with the add-the-difference trap among its choices, and 0034 is the medium form with a fractional amount. 0033 is a second recipe, 0081 only changes the story, and the miles-per-gallon step in 0006 is done again, with more to it, in c-003. The map (0004), rate-from-several-pairs (0011) and abstract direct-variation (0104) forms stay outside this group.",
+   "dup_of": [
+    "b-ratios-rates-units-0022",
+    "b-ratios-rates-units-0034"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0081": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two quantities are proportional, one pair is given, and the student scales it to a third value. All five are one proportion with new numbers. 0022 is the easy form in a similar-figure setting with the add-the-difference trap among its choices, and 0034 is the medium form with a fractional amount. 0033 is a second recipe, 0081 only changes the story, and the miles-per-gallon step in 0006 is done again, with more to it, in c-003. The map (0004), rate-from-several-pairs (0011) and abstract direct-variation (0104) forms stay outside this group.",
+   "dup_of": [
+    "b-ratios-rates-units-0022",
+    "b-ratios-rates-units-0034"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0073": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two package sizes and prices are turned into unit prices and compared. 0005 is the clean easy comparison and 0074 makes the student match liters and milliliters first. 0073 is the same two divisions with the difference asked for, which 0074 already asks. The buy-four-get-one offer in 0084 tests a different decision and stays.",
+   "dup_of": [
+    "b-ratios-rates-units-0005",
+    "b-ratios-rates-units-0074"
+   ],
+   "night": "1227"
+  },
+  "c-ratios-rates-units-005": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two single-worker completion times are combined into one time by adding rates. c-005 is 0102 with 6 and 3 in place of 10 and 15. 0102 covers the numeric form at medium level and 0139 the same reasoning with constants at hard level. Finding the unknown worker (0103, 0168) and netting a drain (0101) are different questions.",
+   "dup_of": [
+    "b-ratios-rates-units-0102",
+    "b-ratios-rates-units-0139"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-1001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One pipe or machine works alone for a stated time, then a second one joins or opposes it, and the student finds the finishing time. 1001 is a two-phase fill whose parts are both in the kept pair: the head start is 0125 and the inlet-minus-drain rate is 0101. An open pull request (0274, the quarter-full pool) also asks nearly the same thing. 0246, 0247 and 0248 stay because their unknown is a working time or a missing rate.",
+   "dup_of": [
+    "b-ratios-rates-units-0125",
+    "b-ratios-rates-units-0101"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0123": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two amounts start in a given ratio, known numbers are added or removed, and the new ratio is used to find the originals. All five write the amounts as multiples of one unknown and solve one equation. 0068 (only one amount changes) is the clean medium form and 0067 (both change, with the additive trap) the clean hard form. 0123 sets the new amounts equal, 0124 adds a second sale and 0212 chains three changes, so the extra steps are arithmetic, not a new idea. 0211 stays because its two separate what-ifs need a system.",
+   "dup_of": [
+    "b-ratios-rates-units-0068",
+    "b-ratios-rates-units-0067"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0124": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two amounts start in a given ratio, known numbers are added or removed, and the new ratio is used to find the originals. All five write the amounts as multiples of one unknown and solve one equation. 0068 (only one amount changes) is the clean medium form and 0067 (both change, with the additive trap) the clean hard form. 0123 sets the new amounts equal, 0124 adds a second sale and 0212 chains three changes, so the extra steps are arithmetic, not a new idea. 0211 stays because its two separate what-ifs need a system.",
+   "dup_of": [
+    "b-ratios-rates-units-0068",
+    "b-ratios-rates-units-0067"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0212": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two amounts start in a given ratio, known numbers are added or removed, and the new ratio is used to find the originals. All five write the amounts as multiples of one unknown and solve one equation. 0068 (only one amount changes) is the clean medium form and 0067 (both change, with the additive trap) the clean hard form. 0123 sets the new amounts equal, 0124 adds a second sale and 0212 chains three changes, so the extra steps are arithmetic, not a new idea. 0211 stays because its two separate what-ifs need a system.",
+   "dup_of": [
+    "b-ratios-rates-units-0068",
+    "b-ratios-rates-units-0067"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0213": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two materials of known concentration or density are blended to a target value, and the student solves one weighted-average equation for an amount. 0127 is the medium form with concentrations given directly and 0260 the hard form in which part-to-part ratios must first become fractions of the whole. 0213 is 0260 with alloys, 0192 is the equation of 0127 with densities, and 0263 puts one dilution in front of the equation of 0127. An open pull request (0299) adds one more of these.",
+   "dup_of": [
+    "b-ratios-rates-units-0127",
+    "b-ratios-rates-units-0260"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0169": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two ratios share a middle term, and the student rescales them to join them into one. 0169 repeats 0152 step for step: join two ratios, then take one part of a known total. 0152 is the more natural story, and 0151 is the medium form that stops at the joined ratio.",
+   "dup_of": [
+    "b-ratios-rates-units-0151",
+    "b-ratios-rates-units-0152"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0121": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The area of a rectangle is converted between square units and multiplied or divided by a price or coverage per square unit. c-007 is the plain form with the linear-factor trap (dividing by 3, not 9), and 0133 converts the other way and must round up to whole pallets. 0121 is c-007 with two prices to add, and 0122 is one more rectangle with a price.",
+   "dup_of": [
+    "c-ratios-rates-units-007",
+    "b-ratios-rates-units-0133"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0122": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The area of a rectangle is converted between square units and multiplied or divided by a price or coverage per square unit. c-007 is the plain form with the linear-factor trap (dividing by 3, not 9), and 0133 converts the other way and must round up to whole pallets. 0121 is c-007 with two prices to add, and 0122 is one more rectangle with a price.",
+   "dup_of": [
+    "c-ratios-rates-units-007",
+    "b-ratios-rates-units-0133"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0253": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The volume of a rectangular box in converted units is linked to mass by a density. 0158 finds a mass from the dimensions and 0173 finds a dimension from a mass. 0253 is 0158 again with a three-quarters factor, a jar size and a price added, so it is a long story with routine arithmetic.",
+   "dup_of": [
+    "b-ratios-rates-units-0158",
+    "b-ratios-rates-units-0173"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0198": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A slower traveler has a head start on the same route, and the student finds when the faster one catches up. 0136 is the clear form and 0250 adds speeds in different units. 0198 is 0136 with a stop to track and clock times to add, and an open pull request (0294) has the same delayed-start-and-stop plot.",
+   "dup_of": [
+    "b-ratios-rates-units-0136",
+    "b-ratios-rates-units-0250"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0094": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A trip distance becomes an amount of fuel and then a cost, with a unit or currency change on the way. c-003 is the plain chain from miles per gallon to cost, and 0134 is the hard form with mixed metric and US units. 0094 is the same chain with an exchange rate as the last step, and currency changes already have their own questions (0042, 0043, 0097, 0140).",
+   "dup_of": [
+    "c-ratios-rates-units-003",
+    "b-ratios-rates-units-0134"
+   ],
    "night": "1227"
   }
  },
@@ -822,7 +997,9 @@
   "05",
   "07",
   "06",
-  "08"
+  "08",
+  "90",
+  "91"
  ],
  "ratings": {
   "c-ratios-rates-units-007": [
