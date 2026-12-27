@@ -13,7 +13,6 @@
    "c-linear-equations-one-var-012",
    "c-linear-equations-one-var-014",
    "b-linear-equations-one-var-0121",
-   "b-linear-equations-one-var-0122",
    "b-linear-equations-one-var-0123",
    "b-linear-equations-one-var-0129",
    "b-linear-equations-one-var-0131",
@@ -21,14 +20,11 @@
    "b-linear-equations-one-var-0137",
    "b-linear-equations-one-var-0138",
    "b-linear-equations-one-var-0141",
-   "b-linear-equations-one-var-0152",
-   "b-linear-equations-one-var-0153",
    "b-linear-equations-one-var-0154",
    "b-linear-equations-one-var-0155",
    "b-linear-equations-one-var-0156",
    "b-linear-equations-one-var-0165",
    "b-linear-equations-one-var-0168",
-   "b-linear-equations-one-var-0172",
    "b-linear-equations-one-var-0181",
    "b-linear-equations-one-var-0191",
    "b-linear-equations-one-var-0211",
@@ -36,7 +32,6 @@
    "b-linear-equations-one-var-0213",
    "b-linear-equations-one-var-0215",
    "b-linear-equations-one-var-0220",
-   "b-linear-equations-one-var-0221",
    "b-linear-equations-one-var-0223",
    "b-linear-equations-one-var-0229",
    "b-linear-equations-one-var-0234",
@@ -47,11 +42,9 @@
    "b-linear-equations-one-var-0251",
    "b-linear-equations-one-var-0252",
    "b-linear-equations-one-var-0255",
-   "b-linear-equations-one-var-0258",
    "b-linear-equations-one-var-0259",
    "b-linear-equations-one-var-0061",
    "b-linear-equations-one-var-0062",
-   "b-linear-equations-one-var-0063",
    "b-linear-equations-one-var-0067",
    "b-linear-equations-one-var-0068",
    "b-linear-equations-one-var-0069",
@@ -61,12 +54,10 @@
    "b-linear-equations-one-var-0073",
    "b-linear-equations-one-var-0080",
    "b-linear-equations-one-var-0081",
-   "b-linear-equations-one-var-0083",
    "b-linear-equations-one-var-0092",
    "b-linear-equations-one-var-0094",
    "b-linear-equations-one-var-0095",
    "b-linear-equations-one-var-0098",
-   "b-linear-equations-one-var-0099",
    "b-linear-equations-one-var-0100",
    "b-linear-equations-one-var-0101",
    "b-linear-equations-one-var-0103",
@@ -85,7 +76,6 @@
    "b-linear-equations-one-var-0214",
    "b-linear-equations-one-var-0218",
    "b-linear-equations-one-var-0224",
-   "b-linear-equations-one-var-0225",
    "b-linear-equations-one-var-0227",
    "b-linear-equations-one-var-0246",
    "b-linear-equations-one-var-0248",
@@ -94,7 +84,6 @@
    "b-linear-equations-one-var-0003",
    "b-linear-equations-one-var-0038",
    "b-linear-equations-one-var-0040",
-   "b-linear-equations-one-var-0042",
    "b-linear-equations-one-var-0044",
    "b-linear-equations-one-var-0045",
    "b-linear-equations-one-var-0047",
@@ -124,12 +113,9 @@
    "b-linear-equations-one-var-0190",
    "b-linear-equations-one-var-0195",
    "b-linear-equations-one-var-0196",
-   "b-linear-equations-one-var-0198",
    "b-linear-equations-one-var-0004",
    "b-linear-equations-one-var-0006",
-   "b-linear-equations-one-var-0007",
    "b-linear-equations-one-var-0008",
-   "b-linear-equations-one-var-0009",
    "b-linear-equations-one-var-0012",
    "b-linear-equations-one-var-0013",
    "b-linear-equations-one-var-0015",
@@ -160,15 +146,16 @@
    "night": "1227"
   },
   "c-linear-equations-one-var-002": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "wrong-explanation"
+    "template"
    ],
-   "why": "The rationale for the choice 3 says it comes from treating n/3 as n - 3, but n - 3 + 2 = 7 gives n = 8, not 3. No natural slip leads to 3, so replace it with 19, which comes from multiplying the 7 by 3 but not the 2.",
-   "patch": {
-    "choices.A": "$19$",
-    "rationales.A": "This multiplies the 7 by 3 but not the 2, giving $n + 2 = 21$ and $n = 19$; substituting 19 gives $\\frac{19}{3} + 2 = \\frac{25}{3}$, not 7."
-   },
+   "why": "Solve a two-step equation of the form ax + b = c with nothing else to decide. Five plain two-step drills. 0001 keeps the negative-coefficient trap, 0031 the decimal and 0053 the fraction; 0005 is only an integer version with the sides swapped, and c-002 is an easier fraction version of 0053.",
+   "dup_of": [
+    "b-linear-equations-one-var-0001",
+    "b-linear-equations-one-var-0031",
+    "b-linear-equations-one-var-0053"
+   ],
    "night": "1227"
   },
   "c-linear-equations-one-var-009": {
@@ -349,18 +336,27 @@
    "night": "1227"
   },
   "b-linear-equations-one-var-0065": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the constant that makes a linear equation have no solution by matching the x-coefficients. c-006 is the clean level-2 form and 0181 the hard one, where the constant sits on both sides. 0065 is c-006 with one distribution added. 0123, 0212 and 0234 use the condition inside a second idea and stay.",
+   "dup_of": [
+    "c-linear-equations-one-var-006",
+    "b-linear-equations-one-var-0181"
    ],
    "night": "1227"
   },
   "b-linear-equations-one-var-0066": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the constant or constants that make a linear equation true for every x by matching coefficients and constant terms. Five versions of one match-both-sides exercise. c-008 is the basic level-2 form, 0121 needs two constants and c-015 hides the match behind fractions. 0122 is 0121 again with a product in place of a sum, and 0066 matches a single constant, which c-015 does in a less routine setting.",
+   "dup_of": [
+    "c-linear-equations-one-var-008",
+    "b-linear-equations-one-var-0121",
+    "c-linear-equations-one-var-015"
    ],
    "night": "1227"
   },
@@ -751,10 +747,15 @@
    "night": "1227"
   },
   "b-linear-equations-one-var-0193": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Track the amount of solute through mixing or evaporation to reach a target percent. Six solution-concentration problems. c-011 (add), 0187 (drain and replace), 0128 (evaporate) and PR 0286 (evaporate, then mix) are four different decisions. 0193 is c-011 with an artificial relation between the volumes, and 0221 is another evaporate-and-add problem like PR 0286, with an artificial link between the two amounts.",
+   "dup_of": [
+    "c-linear-equations-one-var-011",
+    "b-linear-equations-one-var-0187",
+    "b-linear-equations-one-var-0128"
    ],
    "night": "1227"
   },
@@ -888,6 +889,184 @@
     "b-linear-equations-one-var-0227"
    ],
    "night": "1227"
+  },
+  "b-linear-equations-one-var-0063": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Clear several integer brackets with sign traps, collect terms and solve. Four long distribution drills test the same minus-sign-before-a-bracket slip. 0061 (nested brackets) and 0062 (brackets on both sides) cover it; 0063 and 0083 repeat the two shapes with other numbers. The fraction and decimal versions (c-010, 0094, 0164) are left alone.",
+   "dup_of": [
+    "b-linear-equations-one-var-0061",
+    "b-linear-equations-one-var-0062"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0083": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Clear several integer brackets with sign traps, collect terms and solve. Four long distribution drills test the same minus-sign-before-a-bracket slip. 0061 (nested brackets) and 0062 (brackets on both sides) cover it; 0063 and 0083 repeat the two shapes with other numbers. The fraction and decimal versions (c-010, 0094, 0164) are left alone.",
+   "dup_of": [
+    "b-linear-equations-one-var-0061",
+    "b-linear-equations-one-var-0062"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0007": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Shift a known expression by a constant to get the requested expression, without needing x. 0007 (x - 6 to x + 6) is the bare version of 0006 (2x + 5 to 2x - 5). c-009 adds a doubling step at level 2, so the two kept ones step up in demand.",
+   "dup_of": [
+    "b-linear-equations-one-var-0006",
+    "c-linear-equations-one-var-009"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0009": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The requested expression is a constant multiple of one side of the given equation. Five questions rest on seeing one multiplier. 0008 (divide by 5), 0074 (multiply by 2.5) and 0076 (multiply by -2) cover the useful cases; 0010 is another divide-by-an-integer and 0009 is the multiply-by-(-1) case of 0076.",
+   "dup_of": [
+    "b-linear-equations-one-var-0008",
+    "b-linear-equations-one-var-0074",
+    "b-linear-equations-one-var-0076"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0042": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Substitute one value into a given linear formula of the form constant + product and solve for the remaining variable. Three formula plug-ins with the same two steps. 0051 has the more exam-like science context and 0102 solves for the rate instead. The Fahrenheit formula already appears in 0043 with a better question, and many students know 77 F = 25 C by heart.",
+   "dup_of": [
+    "b-linear-equations-one-var-0051",
+    "b-linear-equations-one-var-0102"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0099": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Isolate a letter in a formula by subtracting one term and dividing by a coefficient. 0099 (cylinder surface area) is 0048 (rectangle perimeter) with 2*pi*r in place of 2. 0098 needs the factor P handled and 0103 has a shifted variable, so each keeps its own trap.",
+   "dup_of": [
+    "b-linear-equations-one-var-0048",
+    "b-linear-equations-one-var-0098",
+    "b-linear-equations-one-var-0103"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0152": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide.",
+   "dup_of": [
+    "b-linear-equations-one-var-0202",
+    "b-linear-equations-one-var-0185",
+    "b-linear-equations-one-var-0151",
+    "b-linear-equations-one-var-0154"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0153": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide.",
+   "dup_of": [
+    "b-linear-equations-one-var-0202",
+    "b-linear-equations-one-var-0185",
+    "b-linear-equations-one-var-0151",
+    "b-linear-equations-one-var-0154"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0172": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide.",
+   "dup_of": [
+    "b-linear-equations-one-var-0202",
+    "b-linear-equations-one-var-0185",
+    "b-linear-equations-one-var-0151",
+    "b-linear-equations-one-var-0154"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0122": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the constant or constants that make a linear equation true for every x by matching coefficients and constant terms. Five versions of one match-both-sides exercise. c-008 is the basic level-2 form, 0121 needs two constants and c-015 hides the match behind fractions. 0122 is 0121 again with a product in place of a sum, and 0066 matches a single constant, which c-015 does in a less routine setting.",
+   "dup_of": [
+    "c-linear-equations-one-var-008",
+    "b-linear-equations-one-var-0121",
+    "c-linear-equations-one-var-015"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0258": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A student makes a named slip and gets a wrong solution; use it to recover the constant, then solve the correct equation. 0241 and 0245 each rest on a slip real students make (not multiplying the other side, not distributing fully). 0258 repeats the move with two students and two copying errors, which adds bookkeeping and reads like a contest puzzle.",
+   "dup_of": [
+    "b-linear-equations-one-var-0241",
+    "b-linear-equations-one-var-0245"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0221": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Track the amount of solute through mixing or evaporation to reach a target percent. Six solution-concentration problems. c-011 (add), 0187 (drain and replace), 0128 (evaporate) and PR 0286 (evaporate, then mix) are four different decisions. 0193 is c-011 with an artificial relation between the volumes, and 0221 is another evaporate-and-add problem like PR 0286, with an artificial link between the two amounts.",
+   "dup_of": [
+    "c-linear-equations-one-var-011",
+    "b-linear-equations-one-var-0187",
+    "b-linear-equations-one-var-0128"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0198": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A base charge covers the use up to a threshold and a rate applies beyond it; find the total use from the total paid. Four questions solve base + rate(amount - threshold) = total, with the same trap of forgetting to add the threshold back. 0081 and 0130 test it cleanly. 0198 adds only a multiplication by days and 0225 piles a unit change and a tax on the same equation. The questions comparing two plans (0220, PR 0269) test something else.",
+   "dup_of": [
+    "b-linear-equations-one-var-0081",
+    "b-linear-equations-one-var-0130"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0225": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A base charge covers the use up to a threshold and a rate applies beyond it; find the total use from the total paid. Four questions solve base + rate(amount - threshold) = total, with the same trap of forgetting to add the threshold back. 0081 and 0130 test it cleanly. 0198 adds only a multiplication by days and 0225 piles a unit change and a tax on the same equation. The questions comparing two plans (0220, PR 0269) test something else.",
+   "dup_of": [
+    "b-linear-equations-one-var-0081",
+    "b-linear-equations-one-var-0130"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -941,7 +1120,8 @@
   "08",
   "05",
   "07",
-  "91"
+  "91",
+  "90"
  ],
  "ratings": {
   "c-linear-equations-one-var-012": [

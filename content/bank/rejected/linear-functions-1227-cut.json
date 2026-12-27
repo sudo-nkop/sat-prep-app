@@ -422,6 +422,307 @@
     "D": "This line passes through $(2, 3)$ but uses the negative reciprocal slope, which makes it perpendicular, not parallel."
    },
    "reject_reason": "[template] Same task as two stronger items: copy the slope of a given line, substitute one point, solve for the intercept. The version with slope 2/3 and the typed-answer version with slope -2 already cover it."
+  },
+  {
+   "id": "c-linear-functions-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 1,
+   "prompt": "What is the $x$-intercept of the graph of $y = -2x + 10$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(10, 0)$",
+    "B": "$(5, 0)$",
+    "C": "$(0, 10)$",
+    "D": "$(-5, 0)$"
+   },
+   "answer": "B",
+   "explanation": "The $x$-intercept is where $y = 0$. Set $0 = -2x + 10$, so $2x = 10$ and $x = 5$. The graph crosses the $x$-axis at $(5, 0)$.",
+   "rationales": {
+    "A": "This reads the constant 10 as the $x$-intercept without dividing by the slope's magnitude 2.",
+    "C": "This is the $y$-intercept, found by setting $x = 0$, not the $x$-intercept.",
+    "D": "This comes from a sign error when solving $0 = -2x + 10$, giving $x = -5$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the zero of a function given in slope-intercept form. c-005 and 0013 are the same one-step form: set a given linear rule equal to 0. 0013 is the better one (fractional slope, negative answer, intercept named as a point), and 0102 tests it again after a vertical shift."
+  },
+  {
+   "id": "c-linear-functions-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 1,
+   "prompt": "For a linear function $h$, $h(2) = 11$, $h(4) = 17$, and $h(6) = 23$. Which equation defines $h$?",
+   "choices": {
+    "A": "$h(x) = 6x - 1$",
+    "B": "$h(x) = 3x + 11$",
+    "C": "$h(x) = 2x + 7$",
+    "D": "$h(x) = 3x + 5$"
+   },
+   "answer": "D",
+   "explanation": "Each time $x$ increases by 2, $h(x)$ increases by 6, so the slope is $\\frac{6}{2} = 3$. Using $h(2) = 11$: $11 = 3(2) + b$, so $b = 5$. Thus $h(x) = 3x + 5$, and it also gives $h(4) = 17$ and $h(6) = 23$.",
+   "rationales": {
+    "A": "This uses the change in output, 6, as the slope without dividing by the change in input, 2; it gives $h(4) = 23$, not 17.",
+    "B": "This uses the first output, 11, as the $y$-intercept, but 11 is the value at $x = 2$, not at $x = 0$.",
+    "C": "This works for $h(2) = 11$ but gives $h(4) = 15$, so the slope 2 is wrong."
+   },
+   "source": "original",
+   "reject_reason": "[template] Choose the equation of a linear function from listed input-output pairs: find the slope, then the intercept. Six questions run the same two steps. The kept three differ in what must be decided: 0032 has the starting value in the table, 0040 makes the student work back to a hidden fee with x-steps of 100, and 0096 has a negative fractional slope and no zero row. 0031 is 0032 without a context, c-006 is 0096 with an easier slope, and 0046 is 0040 with two pairs in function notation and yet another gym."
+  },
+  {
+   "id": "b-linear-functions-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A sunflower grew at a constant rate. It was 11 centimeters tall on day 3 of an experiment and 21 centimeters tall on day 8. At what rate, in centimeters per day, did the sunflower grow?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$4.2$",
+    "C": "$10$",
+    "D": "$2$"
+   },
+   "answer": "D",
+   "explanation": "The rate of growth is the change in height divided by the change in time: $\\frac{21 - 11}{8 - 3} = \\frac{10}{5} = 2$. The sunflower grew 2 centimeters per day.",
+   "rationales": {
+    "A": "This is $\\frac{8 - 3}{21 - 11}$, the change in days over the change in height, so rise and run are swapped.",
+    "B": "This divides the final height 21 by the 5 elapsed days, ignoring that the plant was already 11 centimeters tall.",
+    "C": "This is the total height gained over the 5 days, not the amount gained per day."
+   },
+   "reject_reason": "[template] Find a constant rate of change in context from two data pairs by dividing the differences. Each is one subtraction, one subtraction and a division. 0010 reads the pairs from a table whose rows are two months apart and 0023 is the exam's phrasing of a linear function described in words; 0006 is the same calculation with a plant."
+  },
+  {
+   "id": "b-linear-functions-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 1,
+   "passage": "| $x$ | $f(x)$ |\n| 0 | $-4$ |\n| 1 | $-1$ |\n| 2 | $2$ |\n| 3 | $5$ |",
+   "prompt": "The table shows four values of $x$ and their corresponding values of $f(x)$ for the linear function $f$. Which equation defines $f$?",
+   "choices": {
+    "A": "$f(x) = -4x + 3$",
+    "B": "$f(x) = 3x - 4$",
+    "C": "$f(x) = \\frac{1}{3}x - 4$",
+    "D": "$f(x) = 3x - 1$"
+   },
+   "answer": "B",
+   "explanation": "Each time $x$ increases by 1, $f(x)$ increases by 3 (from $-4$ to $-1$ to $2$ to $5$), so the slope is 3. The row $x = 0$ gives the $y$-intercept, $f(0) = -4$. So $f(x) = 3x - 4$. Check: $f(3) = 9 - 4 = 5$.",
+   "rationales": {
+    "A": "This swaps the slope and the intercept, using $-4$ as the slope; then $f(1)$ would be $-1$ but $f(2)$ would be $-5$, not 2.",
+    "C": "This uses the reciprocal of the slope; $y$ changes by 3 for each change of 1 in $x$, not by $\\frac{1}{3}$.",
+    "D": "This uses $f(1) = -1$ as the intercept, an off-by-one error; the intercept is the value at $x = 0$, which is $-4$."
+   },
+   "reject_reason": "[template] Choose the equation of a linear function from listed input-output pairs: find the slope, then the intercept. Six questions run the same two steps. The kept three differ in what must be decided: 0032 has the starting value in the table, 0040 makes the student work back to a hidden fee with x-steps of 100, and 0096 has a negative fractional slope and no zero row. 0031 is 0032 without a context, c-006 is 0096 with an easier slope, and 0046 is 0040 with two pairs in function notation and yet another gym."
+  },
+  {
+   "id": "b-linear-functions-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A hiker climbs a trail at a steady rate. The hiker's elevation $E$, in feet above sea level, $t$ hours after starting the hike is modeled by $E(t) = 1{,}350 + 450t$. What is the best interpretation of 1,350 in this context?",
+   "choices": {
+    "A": "The hiker started the hike at an elevation of 1,350 feet.",
+    "B": "The hiker gains 1,350 feet of elevation each hour.",
+    "C": "The hiker's elevation 1 hour after starting is 1,350 feet.",
+    "D": "The highest elevation the hiker reaches is 1,350 feet."
+   },
+   "answer": "A",
+   "explanation": "The constant term is the value of $E$ when $t = 0$: $E(0) = 1{,}350 + 450(0) = 1{,}350$. Time $t = 0$ is the start of the hike, so the hiker began at 1,350 feet above sea level. The 450 is the climbing rate in feet per hour.",
+   "rationales": {
+    "B": "The hourly gain in elevation is the coefficient of $t$, which is 450 feet per hour, not 1,350.",
+    "C": "After 1 hour the elevation is $E(1) = 1{,}350 + 450 = 1{,}800$ feet; 1,350 is the elevation at $t = 0$.",
+    "D": "The elevation keeps increasing as $t$ increases, so 1,350 feet is the lowest point of the climb, not the highest."
+   },
+   "reject_reason": "[template] Interpret the constant term of a given linear model as the starting or no-use amount. All three show a slope-intercept model and ask what the constant means, with the same slope-for-intercept wrong choices. 0002 is the standard exam form and 0049 asks it through a point on the graph; 0034 adds only a new story."
+  },
+  {
+   "id": "b-linear-functions-0036",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A water tank that holds 900 liters when full currently contains 150 liters. Water is added at a constant rate of 25 liters per minute. How many minutes will it take for the tank to become full?",
+   "type": "free-response",
+   "answer": "30",
+   "explanation": "The amount in the tank after $t$ minutes is $V(t) = 150 + 25t$. The tank is full when $150 + 25t = 900$. Subtract 150: $25t = 750$. Divide by 25: $t = 30$ minutes. Using $900 \\div 25 = 36$ would ignore the 150 liters already in the tank.",
+   "reject_reason": "[template] Solve start plus rate times time equals target for the time, in context. 0021 is the increasing case with the model given and c-008 the decreasing case with the model to be written. 0036 is 150 + 25t = 900, the same equation as 0021 (even the same rate of 25)."
+  },
+  {
+   "id": "b-linear-functions-0041",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| $x$ | $p(x)$ |\n| $-1$ | 1 |\n| 1 | 5 |\n| 3 | 9 |\n| 5 | 13 |",
+   "prompt": "The table shows four values of $x$ and their corresponding values of $p(x)$ for the linear function $p$. What is the value of $p(10)$?",
+   "type": "free-response",
+   "answer": "23",
+   "explanation": "From one row to the next, $x$ increases by 2 and $p(x)$ increases by 4, so the slope is $\\frac{4}{2} = 2$. Using $p(1) = 5$: $5 = 2(1) + b$, so $b = 3$ and $p(x) = 2x + 3$. Then $p(10) = 2(10) + 3 = 23$.",
+   "reject_reason": "[template] Extend a linear pattern from given values to the output at a new input. 0041, 0171 and c-004 (and open-PR question 0238) all find a slope and step forward. c-004 is the clean notation version and 0171 sits in a data context with a shifted year; 0041 adds nothing to them."
+  },
+  {
+   "id": "b-linear-functions-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "At the same moment, elevator $P$ starts descending from a height of 120 meters at a constant 4 meters per second, and elevator $Q$ starts rising from ground level (height 0 meters) at a constant 2 meters per second. After how many seconds will the two elevators be at the same height?",
+   "type": "free-response",
+   "answer": "20",
+   "explanation": "After $t$ seconds, elevator $P$ is at height $120 - 4t$ and elevator $Q$ is at height $2t$. Set them equal: $120 - 4t = 2t$. Add $4t$ to both sides: $120 = 6t$, so $t = 20$. Check: both are at 40 meters after 20 seconds.",
+   "reject_reason": "[template] Find when a quantity with a start value and a rate equals one that is just a rate times the input. 0038, 0044 and 0092 all collapse to start = (combined rate) times input: 60 = 15x, 120 = 6x, 2700 = 18x. 0038 is the clearest, with the model to be written from words; 0093 has two starting values, two falling rates and asks for the height, not the time. 0092 gives both rules, so it is easier than 0038 despite its higher label, and 0044 is the same equation with elevators."
+  },
+  {
+   "id": "b-linear-functions-0046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A climbing gym charges a sign-up fee plus the same amount each month. The total amount paid, in dollars, for $m$ months of membership is given by a linear function $T$. If $T(3) = 170$ and $T(8) = 370$, which equation defines $T$?",
+   "choices": {
+    "A": "$T(m) = 40m + 170$",
+    "B": "$T(m) = 40m + 50$",
+    "C": "$T(m) = 50m + 40$",
+    "D": "$T(m) = 46.25m$"
+   },
+   "answer": "B",
+   "explanation": "The monthly charge is the slope: $\\frac{370 - 170}{8 - 3} = \\frac{200}{5} = 40$. Then $T(3) = 40(3) + b = 170$ gives $b = 170 - 120 = 50$, the sign-up fee. So $T(m) = 40m + 50$. Check: $T(8) = 320 + 50 = 370$.",
+   "rationales": {
+    "A": "This uses $T(3) = 170$ as the constant term, but 170 is the total after 3 months, not at $m = 0$.",
+    "C": "This swaps the monthly charge and the sign-up fee; it gives $T(3) = 190$, not 170.",
+    "D": "This divides $370$ by $8$ as though there were no sign-up fee, so it does not give $T(3) = 170$."
+   },
+   "reject_reason": "[template] Choose the equation of a linear function from listed input-output pairs: find the slope, then the intercept. Six questions run the same two steps. The kept three differ in what must be decided: 0032 has the starting value in the table, 0040 makes the student work back to a hidden fee with x-steps of 100, and 0096 has a negative fractional slope and no zero row. 0031 is 0032 without a context, c-006 is 0096 with an easier slope, and 0046 is 0040 with two pairs in function notation and yet another gym."
+  },
+  {
+   "id": "b-linear-functions-0069",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "The function $f$ is defined by $f(x) = -\\frac{2}{3}x + 4$. The graph of the linear function $g$ in the $xy$-plane is perpendicular to the graph of $f$, and $g(0) = -1$. What is the value of $g(6)$?",
+   "choices": {
+    "A": "$-5$",
+    "B": "$8$",
+    "C": "$-10$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "The slope of $f$ is $-\\frac{2}{3}$, so the slope of the perpendicular line is its negative reciprocal, $\\frac{3}{2}$. With $g(0) = -1$ as the $y$-intercept, $g(x) = \\frac{3}{2}x - 1$. Then $g(6) = \\frac{3}{2}(6) - 1 = 9 - 1 = 8$.",
+   "rationales": {
+    "A": "This uses the slope of $f$ itself, $-\\frac{2}{3}$, which would make the lines parallel rather than perpendicular.",
+    "C": "This takes the reciprocal $\\frac{3}{2}$ but keeps the negative sign, so the slope $-\\frac{3}{2}$ is not perpendicular to $-\\frac{2}{3}$.",
+    "D": "This changes the sign of the slope to $\\frac{2}{3}$ but forgets to take the reciprocal, so the lines are not perpendicular."
+   },
+   "source": "original",
+   "reject_reason": "[template] Take the negative reciprocal slope, build the perpendicular line through a given point, and use it. 0067 asks for the equation and 0068 first needs the slope from two points, so they differ. 0069 hands over both the slope and the intercept and then only evaluates, which is a lighter version of 0068."
+  },
+  {
+   "id": "b-linear-functions-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 1,
+   "prompt": "A theater company's cost, in dollars, to stage a show and sell $n$ tickets is $C(n) = 2{,}700 + 6n$. The revenue, in dollars, from selling $n$ tickets is $R(n) = 24n$. How many tickets must be sold for the revenue to equal the cost?",
+   "choices": {
+    "A": "$90$",
+    "B": "$112.5$",
+    "C": "$450$",
+    "D": "$150$"
+   },
+   "answer": "D",
+   "explanation": "Set $R(n) = C(n)$: $24n = 2{,}700 + 6n$. Subtract $6n$: $18n = 2{,}700$, so $n = 150$. Check: $R(150) = 3{,}600$ and $C(150) = 2{,}700 + 900 = 3{,}600$. Each ticket brings in $24 - 6 = 18$ dollars toward the fixed cost.",
+   "rationales": {
+    "A": "This adds the two per-ticket amounts, $24 + 6 = 30$, but the cost per ticket must be subtracted from the price.",
+    "B": "This ignores the $\\$6$ cost per ticket and divides the fixed cost by the full price of $\\$24$.",
+    "C": "This divides the fixed cost by the cost per ticket, $\\$6$, instead of by the net amount earned per ticket."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find when a quantity with a start value and a rate equals one that is just a rate times the input. 0038, 0044 and 0092 all collapse to start = (combined rate) times input: 60 = 15x, 120 = 6x, 2700 = 18x. 0038 is the clearest, with the model to be written from words; 0093 has two starting values, two falling rates and asks for the height, not the time. 0092 gives both rules, so it is easier than 0038 despite its higher label, and 0044 is the same equation with elevators."
+  },
+  {
+   "id": "b-linear-functions-0111",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "The value $V$, in dollars, of a printing press $t$ years after it was purchased is modeled by $V(t) = 24{,}000 - 1{,}500t$. According to the model, how many years after purchase will the press be worth 40% of its original value?",
+   "choices": {
+    "A": "$6.4$",
+    "B": "$9.6$",
+    "C": "$14.4$",
+    "D": "$16$"
+   },
+   "answer": "B",
+   "explanation": "The original value is $V(0) = 24{,}000$, and 40% of it is $0.4 \\times 24{,}000 = 9{,}600$. Set $24{,}000 - 1{,}500t = 9{,}600$: then $1{,}500t = 14{,}400$ and $t = 9.6$ years. Check: $1{,}500(9.6) = 14{,}400$, and $24{,}000 - 14{,}400 = 9{,}600$.",
+   "rationales": {
+    "A": "This is when the press has lost 40% of its value ($\\$9{,}600$ lost), leaving 60% of the original value, not 40%.",
+    "C": "This is the amount of value lost, $\\$14{,}400$, written in thousands of dollars instead of being divided by the yearly loss.",
+    "D": "This is when the model reaches a value of 0, found by dividing the full original value by the yearly loss."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find when a value falling at a constant rate reaches a stated percent of its original amount. 0111 and 0203 both ask when an asset is worth 40% of its purchase price. 0203 contains all of 0111's work and also makes the student recover the original price; 0197 finds the original amount from a standard-form equation. 0111 hands over the model and leaves a routine solve."
+  },
+  {
+   "id": "b-linear-functions-0135",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, a line with slope 3 passes through the points $(2, k)$ and $(k, 8)$, where $k$ is a constant. What is the value of $k$?",
+   "type": "free-response",
+   "answer": "7/2",
+   "explanation": "The slope between the points is $\\frac{8 - k}{k - 2}$. Setting this equal to 3: $8 - k = 3(k - 2) = 3k - 6$, so $14 = 4k$ and $k = \\frac{7}{2}$. Check: the points are $(2, 3.5)$ and $(3.5, 8)$, and $\\frac{8 - 3.5}{3.5 - 2} = \\frac{4.5}{1.5} = 3$.",
+   "accept": [
+    "3.5"
+   ],
+   "source": "original",
+   "reject_reason": "[template] Use a stated slope and two points whose coordinates share an unknown constant to solve for the constant. 0135 is slope 3 through (2, k) and (k, 8); 0183 is the same set-up through (k, 2) and (4, k), but the slope must first be found from a perpendicular line in standard form. c-011 is the direct version with multiples of p. 0135 sits between them and adds no decision."
+  },
+  {
+   "id": "b-linear-functions-0141",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "For the linear function $f$, $f(3) = f(7) + 8$ and $f(0) = 3f(4)$. Which equation defines $f$?",
+   "choices": {
+    "A": "$f(x) = -2x + 12$",
+    "B": "$f(x) = 2x - 12$",
+    "C": "$f(x) = -2x - 4$",
+    "D": "$f(x) = -\\frac{1}{2}x + 3$"
+   },
+   "answer": "A",
+   "explanation": "From $f(3) - f(7) = 8$, the slope is $\\frac{f(7) - f(3)}{7 - 3} = \\frac{-8}{4} = -2$, so $f(x) = -2x + b$. Then $f(4) = b - 8$, and $f(0) = 3f(4)$ gives $b = 3(b - 8) = 3b - 24$, so $b = 12$. Check: $f(4) = 4$ and $f(0) = 12 = 3 \\cdot 4$.",
+   "rationales": {
+    "B": "This takes the slope as $+2$, reversing which output is larger; it satisfies $f(0) = 3f(4)$ but gives $f(3) - f(7) = -8$.",
+    "C": "This swaps the second condition to $f(4) = 3f(0)$; with slope $-2$ that gives $b = -4$, which fails $f(0) = 3f(4)$.",
+    "D": "This uses slope $-\\frac{1}{2}$, dividing the change in $x$ by the change in output, so it fails $f(3) = f(7) + 8$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Recover a linear function from one difference of outputs (the slope) and one relation between two outputs (the intercept). In all three the first condition gives the slope and the second gives the constant. 0130 has a multiple relation and 0121 a sum, and both ask for a new value. 0141 repeats 0130's multiple relation and, by listing equations, lets a student test the choices instead of reasoning."
   }
  ]
 }

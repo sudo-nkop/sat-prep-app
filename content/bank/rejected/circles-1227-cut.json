@@ -488,6 +488,412 @@
    },
    "source": "original",
    "reject_reason": "[template] Set up an equation from two circle-angle expressions in x, solve it, then turn the angle into an arc length. 0189 uses the inscribed and central angle relationship and 0255 an inscribed quadrilateral. 0252 runs the same steps through the tangent-chord angle theorem, which the exam hardly ever needs."
+  },
+  {
+   "id": "c-circles-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "prompt": "A circle has a diameter of 10 centimeters. What is the area of the circle, in square centimeters?",
+   "choices": {
+    "A": "$100\\pi$",
+    "B": "$25\\pi$",
+    "C": "$20\\pi$",
+    "D": "$10\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The radius is half the diameter, $r = 5$. The area is $\\pi r^2 = \\pi (5)^2 = 25\\pi$ square centimeters. A common error is to square the diameter instead of the radius, which gives an area four times too large.",
+   "rationales": {
+    "A": "This uses the diameter as the radius: $\\pi (10)^2$.",
+    "C": "This is $2\\pi d$, which doubles the circumference.",
+    "D": "This is the circumference, $\\pi d$, not the area."
+   },
+   "source": "original",
+   "reject_reason": "[template] Area of a circle from a stated radius or diameter. Four questions stop at pi r squared. 0001 is the bare one-step form and 0002 adds the halve-the-diameter decision in a context. c-circles-001 is 0002 without the pizza, and 0015 is 0001 with a decimal estimate."
+  },
+  {
+   "id": "c-circles-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "prompt": "What are the center and radius of the circle with equation $(x - 2)^2 + (y + 5)^2 = 36$?",
+   "choices": {
+    "A": "Center $(2, -5)$, radius 36",
+    "B": "Center $(2, 5)$, radius 6",
+    "C": "Center $(2, -5)$, radius 6",
+    "D": "Center $(-2, 5)$, radius 6"
+   },
+   "answer": "C",
+   "explanation": "The standard form is $(x - h)^2 + (y - k)^2 = r^2$ with center $(h, k)$ and radius $r$. Here $h = 2$, $k = -5$ (since $y + 5 = y - (-5)$), and $r^2 = 36$, so $r = 6$.",
+   "rationales": {
+    "A": "This uses $r^2 = 36$ as the radius instead of taking its square root.",
+    "B": "This reverses the sign of the $y$-coordinate only; $y + 5$ means $k = -5$.",
+    "D": "This reverses the signs of both coordinates of the center."
+   },
+   "source": "original",
+   "reject_reason": "[template] Read the center or the radius straight from a circle equation in standard form. 0031 asks for the center, 0034 has a radius that isn't a whole number, and 0045 asks for both with sign, axis and squared-radius errors as choices. c-circles-002 asks for the same pair of facts as 0045, and 0044 only takes the square root of 36 behind a story that isn't used."
+  },
+  {
+   "id": "b-circles-0004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The wheel on a child's bicycle has a diameter of $26$ inches. When the wheel makes one full revolution without slipping, the bicycle moves forward a distance of $k\\pi$ inches. What is the value of $k$?",
+   "answer": "26",
+   "explanation": "In one full revolution, the bicycle moves forward a distance equal to the wheel's circumference. The circumference is $C = \\pi d = \\pi(26) = 26\\pi$ inches. Since this equals $k\\pi$, the value of $k$ is $26$. (Using $2\\pi r$ with $r = 13$ gives the same result.)",
+   "reject_reason": "[template] Distance travelled equals a whole number of turns times one circumference. In all three the student works out one circumference and multiplies by the number of turns. In 0010 the student must see that one hour is one full turn, and 0024 needs several turns. 0004 states the single turn, so it is only the circumference of a circle with diameter 26."
+  },
+  {
+   "id": "b-circles-0015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "A lawn sprinkler rotates in a full circle and waters all the grass within $5$ meters of the sprinkler. Which of the following is closest to the area of the watered region, in square meters?",
+   "choices": {
+    "A": "$31.4$",
+    "B": "$78.5$",
+    "C": "$314$",
+    "D": "$15.7$"
+   },
+   "answer": "B",
+   "explanation": "The watered region is a circle with radius $5$ meters. Its area is $\\pi r^2 = 25\\pi \\approx 25(3.14) = 78.5$ square meters.",
+   "rationales": {
+    "A": "This is $2\\pi(5) \\approx 31.4$, the circumference of the watered region, not its area.",
+    "C": "This is $\\pi(10)^2 \\approx 314$, which uses the diameter $10$ in place of the radius.",
+    "D": "This is $\\pi(5) \\approx 15.7$, which forgets to square the radius."
+   },
+   "reject_reason": "[template] Area of a circle from a stated radius or diameter. Four questions stop at pi r squared. 0001 is the bare one-step form and 0002 adds the halve-the-diameter decision in a context. c-circles-001 is 0002 without the pizza, and 0015 is 0001 with a decimal estimate."
+  },
+  {
+   "id": "b-circles-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the graph of $(x-8)^2+(y-2)^2=36$ is a circle. What is the diameter of the circle?",
+   "answer": "12",
+   "explanation": "Comparing with $(x-h)^2+(y-k)^2=r^2$ gives $r^2 = 36$, so the radius is $r = 6$. The diameter is twice the radius: $2(6) = 12$. The center $(8, 2)$ does not affect the size of the circle.",
+   "reject_reason": "[template] Read the radius from a standard-form equation, then apply one basic formula (diameter, area or circumference). All three take a square root and do one more step. Area and circumference link two formulas. 0035 only doubles the radius, which 0034 and 0052 already cover."
+  },
+  {
+   "id": "b-circles-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "On a map measured in kilometers, a radio tower is at the center of the circular region it serves, and the boundary of the region is modeled by $(x+5)^2+(y-2)^2=36$. How far from the tower, in kilometers, does the boundary lie?",
+   "choices": {
+    "A": "$36$",
+    "B": "$6$",
+    "C": "$18$",
+    "D": "$12$"
+   },
+   "answer": "B",
+   "explanation": "The tower is at the center, $(-5, 2)$, and the boundary is every point at distance $r$ from it. Since $r^2 = 36$, the boundary is $r = 6$ kilometers from the tower.",
+   "rationales": {
+    "A": "This is $r^2$; the distance from the center is the square root of $36$.",
+    "C": "This halves $36$ instead of taking its square root to find the radius.",
+    "D": "This is the diameter of the region, $2r = 12$, which is twice the distance from the tower."
+   },
+   "reject_reason": "[template] Read the center or the radius straight from a circle equation in standard form. 0031 asks for the center, 0034 has a radius that isn't a whole number, and 0045 asks for both with sign, axis and squared-radius errors as choices. c-circles-002 asks for the same pair of facts as 0045, and 0044 only takes the square root of 36 behind a story that isn't used."
+  },
+  {
+   "id": "b-circles-0048",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "A town map uses a coordinate grid in which each unit is $10$ meters. A circular walking path around a fountain is modeled by $(x+1)^2+(y-3)^2=13$. Which of the following points on the map lies on the path?",
+   "choices": {
+    "A": "$(2, 5)$",
+    "B": "$(3, 0)$",
+    "C": "$(-1, 16)$",
+    "D": "$(2, 3)$"
+   },
+   "answer": "A",
+   "explanation": "A point lies on the path if it satisfies the equation. For $(2, 5)$: $(2+1)^2+(5-3)^2 = 9+4 = 13$, so this point is on the path. The other points give values other than $13$.",
+   "rationales": {
+    "B": "This point fits a circle centered at $(1, -3)$, which reverses the signs of the center; in the actual equation it gives $(3+1)^2+(0-3)^2 = 25$, not $13$.",
+    "C": "This adds $13$ to the $y$-coordinate of the center, treating $13$ as the radius instead of $r^2$.",
+    "D": "Here $(2+1)^2+(3-3)^2 = 9$, which is less than $13$, so the point lies inside the path."
+   },
+   "reject_reason": "[template] Decide which listed point lies on a circle by testing each point. 0039 is the clean standard form, and in 0104 the circle has to be built from a diameter first. 0048 is 0039 with a map whose scale is never used. 0108 gives the expanded equation, but the student still only substitutes four points."
+  },
+  {
+   "id": "b-circles-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A cart wheel has a radius of $0.35$ meter. Using $\\frac{22}{7}$ as an approximation for $\\pi$, how many revolutions does the wheel make while rolling, without slipping, a distance of $1{,}100$ meters?",
+   "answer": "500",
+   "explanation": "The distance covered in one revolution is the circumference: $2\\pi r \\approx 2\\left(\\frac{22}{7}\\right)(0.35) = 2.2$ meters. The number of revolutions is $\\frac{1{,}100}{2.2} = 500$.",
+   "reject_reason": "[template] Rolling wheel worked backwards: divide a distance by the circumference or by the number of revolutions. 0077 finds the number of revolutions and 0079 finds the diameter, so the kept pair covers both directions. 0078 repeats 0077 with 22/7 for pi, an approximation the exam doesn't ask for."
+  },
+  {
+   "id": "b-circles-0108",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "The graph of $x^2 + y^2 - 4x + 2y = 20$ in the $xy$-plane is a circle. Which of the following points lies on the circle?",
+   "choices": {
+    "A": "$(-2, 1)$",
+    "B": "$(7, 4)$",
+    "C": "$(5, 3)$",
+    "D": "$(1, -3)$"
+   },
+   "answer": "C",
+   "explanation": "Complete the square: $(x^2 - 4x + 4) + (y^2 + 2y + 1) = 20 + 4 + 1$, so $(x - 2)^2 + (y + 1)^2 = 25$. For $(5, 3)$: $(5 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$, so the point lies on the circle.",
+   "rationales": {
+    "A": "This point's squared distance from the center $(2, -1)$ is $16 + 4 = 20$; it satisfies the original constant, not $r^2 = 25$, so it is inside.",
+    "B": "This point's squared distance from $(2, -1)$ is $25 + 25 = 50$, so it is outside the circle, not on it.",
+    "D": "This point is $5$ units from $(-2, 1)$, the center found with a sign error; from the true center it is inside the circle."
+   },
+   "reject_reason": "[template] Decide which listed point lies on a circle by testing each point. 0039 is the clean standard form, and in 0104 the circle has to be built from a diameter first. 0048 is 0039 with a map whose scale is never used. 0108 gives the expanded equation, but the student still only substitutes four points."
+  },
+  {
+   "id": "b-circles-0109",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "In a circle with radius $3$, an arc has length $\\frac{7\\pi}{2}$. What is the measure, in degrees, of the central angle that intercepts the arc?",
+   "answer": "210",
+   "explanation": "With the angle in radians, $s = r\\theta$, so $\\theta = \\frac{s}{r} = \\frac{7\\pi/2}{3} = \\frac{7\\pi}{6}$ radians. Converting with $180^\\circ = \\pi$ radians gives $\\frac{7\\pi}{6} \\cdot \\frac{180^\\circ}{\\pi} = 210^\\circ$.",
+   "reject_reason": "[template] Find a central angle by comparing a given arc length with the radius. 0063 is the degree form, 0142 the radian form with no pi in the arc length, and 0139 must get the radius from an area first. 0109 repeats 0063 with a longer arc, and 0110 repeats 0142 with another ride."
+  },
+  {
+   "id": "b-circles-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A carousel horse is mounted $6$ meters from the center of a carousel. During one part of a ride, the horse travels $9\\pi$ meters along its circular path. Through what angle, in radians, does the carousel turn during this part of the ride?",
+   "choices": {
+    "A": "$270$",
+    "B": "$\\frac{3\\pi}{2}$",
+    "C": "$\\frac{3\\pi}{4}$",
+    "D": "$54\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The horse moves along a circle of radius $6$ meters. Since $s = r\\theta$ with $\\theta$ in radians, $\\theta = \\frac{s}{r} = \\frac{9\\pi}{6} = \\frac{3\\pi}{2}$ radians, which is three-quarters of a full turn.",
+   "rationales": {
+    "A": "This is the angle in degrees; $\\frac{3\\pi}{2}$ radians equals $270^\\circ$, but the question asks for radians.",
+    "C": "This divides the arc length by $12$, using the diameter of the path in place of its radius.",
+    "D": "This multiplies the arc length by the radius instead of dividing, reversing the relationship $\\theta = \\frac{s}{r}$."
+   },
+   "reject_reason": "[template] Find a central angle by comparing a given arc length with the radius. 0063 is the degree form, 0142 the radian form with no pi in the arc length, and 0139 must get the radius from an area first. 0109 repeats 0063 with a longer arc, and 0110 repeats 0142 with another ride."
+  },
+  {
+   "id": "b-circles-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In the $xy$-plane, a circle has equation $x^2 + y^2 + 4x - 10y + 9 = 0$. What is the diameter of the circle?",
+   "choices": {
+    "A": "$2\\sqrt{5}$",
+    "B": "$2\\sqrt{38}$",
+    "C": "$20$",
+    "D": "$4\\sqrt{5}$"
+   },
+   "answer": "D",
+   "explanation": "Move the constant and complete the square: $(x^2 + 4x + 4) + (y^2 - 10y + 25) = -9 + 4 + 25$, so $(x + 2)^2 + (y - 5)^2 = 20$. The radius is $\\sqrt{20} = 2\\sqrt{5}$, and the diameter is $2 \\cdot 2\\sqrt{5} = 4\\sqrt{5}$.",
+   "rationales": {
+    "A": "This is the radius, $\\sqrt{20}$; the question asks for the diameter, which is twice the radius.",
+    "B": "This adds $9$ to $4 + 25$ instead of subtracting it, a sign error when moving the constant to the right side.",
+    "C": "This is $r^2$ from the standard form, not the diameter; the radius is $\\sqrt{20}$, so the diameter is $2\\sqrt{20}$."
+   },
+   "reject_reason": "[template] Complete the square in an expanded circle equation, then read off the center or a length that depends on the radius. The kept ones ask for different things or levels: radius (0091), center (0092), area in context (0095) and radius with odd coefficients (0121). 0125 is 0091 with the radius doubled at the end."
+  },
+  {
+   "id": "b-circles-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "In the $xy$-plane, line $\\ell$ is tangent to the circle $x^2 + y^2 = 10$ at the point $(3, 1)$. Which equation represents line $\\ell$?",
+   "choices": {
+    "A": "$y = \\frac{1}{3}x$",
+    "B": "$y = -3x + 10$",
+    "C": "$y = 3x - 8$",
+    "D": "$y = -\\frac{1}{3}x + 2$"
+   },
+   "answer": "B",
+   "explanation": "The radius from the center $(0, 0)$ to $(3, 1)$ has slope $\\frac{1}{3}$. The tangent line is perpendicular to this radius, so its slope is $-3$. Using point-slope form through $(3, 1)$: $y - 1 = -3(x - 3)$, so $y = -3x + 10$.",
+   "rationales": {
+    "A": "This is the line through the center and $(3, 1)$, which contains the radius rather than being perpendicular to it.",
+    "C": "This uses slope $3$, the reciprocal of the radius's slope without the sign change, so the line is not perpendicular to the radius.",
+    "D": "This uses slope $-\\frac{1}{3}$, changing the sign of the radius's slope without taking its reciprocal."
+   },
+   "reject_reason": "[template] Slope of a tangent at a given point as the negative reciprocal of the radius slope, taken from the center to that point. All three find the radius slope and take the negative reciprocal. 0131 asks for that slope alone and 0133 carries the line on to a y-intercept with the center away from the origin. 0132 sits between them, and its choices can be checked by graphing."
+  },
+  {
+   "id": "b-circles-0174",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In the $xy$-plane, a circle has center $(2, 3)$ and radius $10$. What is the greatest possible distance between the point $(5, 7)$ and a point on the circle?",
+   "choices": {
+    "A": "$5$",
+    "B": "$20$",
+    "C": "$15$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "The distance from $(5, 7)$ to the center $(2, 3)$ is $\\sqrt{3^2 + 4^2} = 5$, which is less than $10$, so the point is inside the circle. The farthest point on the circle lies on the line through $(5, 7)$ and the center, on the opposite side of the center, at a distance of $5 + 10 = 15$.",
+   "rationales": {
+    "A": "This is the shortest distance from $(5, 7)$ to the circle, $10 - 5$, which also equals the distance to the center.",
+    "B": "This is the diameter, which would be the greatest distance only from a point on the circle itself, not from an interior point.",
+    "D": "This is the radius, the greatest distance from the center; the point $(5, 7)$ is not at the center."
+   },
+   "reject_reason": "[template] Nearest or farthest distance from a point to a circle: distance to the center, minus or plus the radius. 0171 covers the subtraction and 0172 covers the addition after completing the square. 0174 is the same addition as 0172 with the center and radius handed over."
+  },
+  {
+   "id": "b-circles-0192",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "How many points $(x, y)$, where $x$ and $y$ are both positive integers, satisfy the inequality $(x-3)^2+y^2\\le10$?",
+   "choices": {
+    "A": "$11$",
+    "B": "$14$",
+    "C": "$22$",
+    "D": "$37$"
+   },
+   "answer": "B",
+   "explanation": "The region is the circle with center $(3, 0)$ and radius $\\sqrt{10}$ together with its interior. Since $y$ is a positive integer and $y^2\\le10$, $y$ can be $1$, $2$, or $3$. For $y=1$: $(x-3)^2\\le9$, so $0\\le x\\le6$, and the positive values are $x=1,\\ldots,6$, which is $6$ points. For $y=2$: $(x-3)^2\\le6$, so $|x-3|\\le2$ and $x=1,\\ldots,5$, which is $5$ points. For $y=3$: $(x-3)^2\\le1$, so $x=2,3,4$, which is $3$ points. The total is $6+5+3=14$.",
+   "rationales": {
+    "A": "This uses a strict inequality, dropping the points that lie on the circle itself, $(6,1)$, $(2,3)$, and $(4,3)$; the symbol $\\le$ includes the boundary.",
+    "C": "This also counts points with $x=0$ or $y=0$, but zero is not a positive integer, so points on the axes must be excluded.",
+    "D": "This counts every lattice point in the whole disk, including those with negative or zero coordinates, instead of only those with both coordinates positive."
+   },
+   "source": "original",
+   "reject_reason": "[template] Count integer values or lattice points that satisfy a circle inequality. 0106 is the direct version and 0193 leads to a quadratic inequality in one constant. 0192 counts lattice points case by case, which is contest work, not exam reasoning."
+  },
+  {
+   "id": "b-circles-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, a circle has radius $5$ and passes through the point $(4, 3)$. Its center lies on the line $y=2x$ and in Quadrant I. The circle intersects the $y$-axis at two points. What is the product of the $y$-coordinates of these two points?",
+   "answer": "55",
+   "explanation": "Write the center as $(h, 2h)$. The distance to $(4, 3)$ is $5$, so $(4-h)^2+(3-2h)^2=25$. Expanding, $16-8h+h^2+9-12h+4h^2=25$, so $5h^2-20h=0$ and $h=0$ or $h=4$. The center $(0, 0)$ is not in Quadrant I, so the center is $(4, 8)$, and the circle is $(x-4)^2+(y-8)^2=25$. On the $y$-axis, $x=0$: $16+(y-8)^2=25$, so $y-8=\\pm3$ and $y=11$ or $y=5$. The product is $11\\cdot5=55$.",
+   "source": "original",
+   "reject_reason": "[template] Locate a circle's center from a point or points on it and a line through the center, then use where the circle meets an axis. All three fix the center and radius, then find intercepts. 0214 works from the x-intercepts to the y-intercepts and 0219 uses the perpendicular bisector. 0216 has the longest list of conditions and ends in an artificial product of coordinates."
+  },
+  {
+   "id": "b-circles-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, circle $C$ has equation $x^2+y^2=36$ and circle $D$ has equation $x^2+y^2-12x=0$. What is the area of the region that lies inside both circles?",
+   "choices": {
+    "A": "$24\\pi-18\\sqrt{3}$",
+    "B": "$12\\pi-9\\sqrt{3}$",
+    "C": "$24\\pi-36\\sqrt{3}$",
+    "D": "$12\\pi-18\\sqrt{3}$"
+   },
+   "answer": "A",
+   "explanation": "Circle $D$ is $(x-6)^2+y^2=36$: center $(6, 0)$, radius $6$. Subtracting the equations gives $12x=36$, so the circles meet where $x=3$, at $(3, \\pm3\\sqrt{3})$. From the origin, these points make angles of $\\pm60^\\circ$ with the positive $x$-axis, so the common chord subtends $120^\\circ$ at the center of $C$, and by symmetry also at the center of $D$. The part of each circle on the far side of the chord is a segment: a $120^\\circ$ sector, $\\frac{1}{3}(36\\pi)=12\\pi$, minus a triangle with two sides $6$ and base $6\\sqrt{3}$, height $3$, area $9\\sqrt{3}$. The shared region is two such segments: $2(12\\pi-9\\sqrt{3})=24\\pi-18\\sqrt{3}$.",
+   "rationales": {
+    "B": "This is the area of only one of the two congruent segments; the shared region is made of one segment from each circle.",
+    "C": "This drops the $\\frac{1}{2}$ from each triangle's area, computing $6\\sqrt{3}\\cdot3=18\\sqrt{3}$ per triangle instead of $9\\sqrt{3}$.",
+    "D": "This uses $60^\\circ$ sectors, taking the angle from the $x$-axis to one intersection point instead of the full $120^\\circ$ angle between them."
+   },
+   "source": "original",
+   "reject_reason": "[template] Area of a region cut off by chords: a sector combined with a triangle on the chord. 0194 is the direct segment, 0212 has to recognise a semicircle and a line, and 0234 adds a triangle to a semicircle. 0225 is two copies of the 0194 segment, in the same two-circle figure as 0263. 0248 is four copies of the 0234 region behind absolute values, so it is a contest version of it."
+  },
+  {
+   "id": "b-circles-0228",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, circle $C$ has equation $x^2+y^2=r^2$, where $r$ is a positive integer, and circle $D$ has equation $x^2+y^2-12x-16y+75=0$. For how many values of $r$ do circles $C$ and $D$ intersect at exactly two points?",
+   "choices": {
+    "A": "$9$",
+    "B": "$10$",
+    "C": "$11$",
+    "D": "$14$"
+   },
+   "answer": "A",
+   "explanation": "Completing the square for $D$: $(x-6)^2+(y-8)^2=-75+36+64=25$, so $D$ has center $(6, 8)$ and radius $5$. Circle $C$ has center $(0, 0)$ and radius $r$, and the centers are $\\sqrt{36+64}=10$ apart. Two circles meet at exactly two points when the distance between centers is strictly between the difference and the sum of the radii: $|r-5|<10<r+5$. The right inequality gives $r>5$, and the left gives $-5<r<15$. So $5<r<15$, and the integers $6, 7, \\ldots, 14$ work: $9$ values. (At $r=5$ and $r=15$ the circles are tangent and share only one point.)",
+   "rationales": {
+    "B": "This includes one of the endpoints $r=5$ or $r=15$, but at each endpoint the circles are tangent and meet at only one point.",
+    "C": "This includes both endpoints, $5$ through $15$, where the circles are tangent and share only one point instead of two.",
+    "D": "This counts every $r$ from $1$ to $14$, ignoring that for $r\\leq5$ circle $C$ is too small to reach circle $D$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Circles that touch or cross: compare the distance between the centers with the sum and difference of the radii. 0187 needs both ways of touching and 0221 solves for a constant from external tangency. 0228 makes the same comparison and then counts integers, which is a contest ending on a set-up the exam rarely uses."
+  },
+  {
+   "id": "b-circles-0262",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "prompt": "A pendulum consists of a small bob on a rod of length $30$ centimeters that swings from a fixed pivot. In each swing, the bob moves along an arc from one end of its path to the other, and at each end the bob is $15$ centimeters higher than at the lowest point of its path. What is the length, in centimeters, of the arc the bob travels in one swing from end to end?",
+   "choices": {
+    "A": "$10\\pi$",
+    "B": "$30\\sqrt{3}$",
+    "C": "$20\\pi$",
+    "D": "$15\\pi$"
+   },
+   "answer": "C",
+   "explanation": "At an end of the swing, the bob is $15$ centimeters above the lowest point, so it is $30-15=15$ centimeters below the pivot. In the right triangle formed by the rod, the vertical through the pivot, and the horizontal through the bob, the vertical leg is $15$ and the hypotenuse is $30$, so the rod makes a $60^\\circ$ angle with the vertical. The swing covers $60^\\circ$ on each side, $120^\\circ$ in all, so the arc length is $\\frac{120}{360}\\cdot2\\pi(30)=20\\pi$.",
+   "rationales": {
+    "A": "This is the arc from the lowest point to one end, a $60^\\circ$ turn; a full swing goes from one end to the other, through $120^\\circ$.",
+    "B": "This is the straight-line distance between the two ends of the swing, the chord, rather than the length of the arc.",
+    "D": "This assumes the rod turns $45^\\circ$ to each side; a rise of half the rod's length corresponds to $60^\\circ$ on each side."
+   },
+   "source": "original",
+   "reject_reason": "[template] Half the central angle has cosine one half, so an arc of 60 or 120 degrees follows from a chord or a distance. 0143 is the basic equilateral-triangle case, 0264 works in the coordinate plane and asks for the major arc, and 0199 has to find the radius first. 0258 is 0143 drawn as a graph (a chord equal to the radius), and 0262 reaches the same 120 degree arc as 0199 and 0264 with a wordier swing."
   }
  ]
 }

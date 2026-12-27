@@ -457,6 +457,72 @@
    "answer": "5",
    "explanation": "Move everything to one side: $x^3 - 5x^2 = 0$. Factor out $x^2$: $x^2(x - 5) = 0$. So $x = 0$ or $x = 5$. The positive solution is $5$; check: $5^3 = 125$ and $5(5^2) = 125$.",
    "reject_reason": "[template] Another 'factor out the common power of x' equation; asking only for the positive solution removes the lost-zero trap that makes the ones that stay worthwhile."
+  },
+  {
+   "id": "c-nonlinear-equations-020",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "In the equation $x^2 - 8x + c = 0$, $c$ is a constant. If one solution is 3 more than the other, what is the value of $c$?",
+   "choices": {
+    "A": "$\\frac{39}{4}$",
+    "B": "$\\frac{55}{4}$",
+    "C": "$12$",
+    "D": "$15$"
+   },
+   "answer": "B",
+   "explanation": "The solutions add to 8. If they are $r$ and $r + 3$, then $2r + 3 = 8$, so $r = \\frac{5}{2}$ and the solutions are $\\frac{5}{2}$ and $\\frac{11}{2}$. Their product is $c = \\frac{5}{2} \\cdot \\frac{11}{2} = \\frac{55}{4}$.",
+   "rationales": {
+    "A": "This corresponds to solutions $\\frac{3}{2}$ and $\\frac{13}{2}$, which add to 8 but differ by 5, not 3.",
+    "C": "This uses solutions 2 and 6, which differ by 4.",
+    "D": "This uses solutions 3 and 5, which differ by 2, not 3."
+   },
+   "source": "original",
+   "reject_reason": "[template] The two solutions have a known relation and one coefficient is missing: use the sum or the product to find both. 020 and 0131 have the same set-up (known sum, one relation, find c). 0131 has cleaner numbers, 0132 works from the product with a sign condition, and 0203 gives two possible values."
+  },
+  {
+   "id": "b-nonlinear-equations-0123",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the graph of $y = ax^2 + 6x - 1$, where $a$ is a nonzero constant, and the line $y = 2x + 3$ intersect at exactly one point. What is the value of $a$?",
+   "answer": "-1",
+   "explanation": "Set the expressions equal: $ax^2 + 6x - 1 = 2x + 3$, so $ax^2 + 4x - 4 = 0$. Because $a \\ne 0$, this is a quadratic, and it has exactly one real solution when its discriminant is 0: $4^2 - 4(a)(-4) = 16 + 16a = 0$, so $a = -1$. Check: $-x^2 + 4x - 4 = -(x - 2)^2$, which is 0 only at $x = 2$, so the graphs meet only at $(2, 7)$. Note that $a$ must be negative: the parabola opens downward and touches the line from below.",
+   "reject_reason": "[template] A line or parabola with one unknown constant meets a parabola at exactly one point: set equal and make the discriminant zero. 0121 (unknown slope, two candidates) and 0124 (two parabolas, unknown shift) cover the idea. 0123 is the same procedure and gives a simple linear equation in a. A pull-request question (y = mx - 6 with x^2 - 4x + 3) is already a second copy of 0121, and PR 0221 is a contextual one."
+  },
+  {
+   "id": "b-nonlinear-equations-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $x^2 + bx + c = 0$, $b$ and $c$ are constants, $b > 0$, and $b + c = 8$. If the equation has exactly one real solution, what is that solution?",
+   "answer": "-2",
+   "explanation": "Exactly one real solution means the discriminant is 0: $b^2 - 4c = 0$, so $c = \\frac{b^2}{4}$. Substituting into $b + c = 8$ gives $b + \\frac{b^2}{4} = 8$, or $b^2 + 4b - 32 = 0$, which factors as $(b + 8)(b - 4) = 0$. Since $b > 0$, $b = 4$ and $c = 4$. The equation is $x^2 + 4x + 4 = (x + 2)^2 = 0$, so the only solution is $x = -2$.",
+   "reject_reason": "[template] Exactly one solution: set the discriminant to zero, get a quadratic in the constant, and choose by a condition. 0128 and 0130 both find the constant and then report the double root. 0130's product form set equal to -1 invites a real structural mistake, while the added condition b + c = 8 in 0128 is artificial. 0126 asks about the two constants themselves."
+  },
+  {
+   "id": "b-nonlinear-equations-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "If $r$ and $s$ are the two solutions to $x^2 - 5x + 3 = 0$, what is the value of $r^2 + s^2$?",
+   "answer": "19",
+   "explanation": "For $x^2 - 5x + 3 = 0$, the sum of the solutions is $r + s = 5$ and the product is $rs = 3$ (the discriminant $25 - 12 = 13$ is positive, so both solutions are real). Since $(r + s)^2 = r^2 + 2rs + s^2$, we get $r^2 + s^2 = (r + s)^2 - 2rs = 25 - 6 = 19$. The same result comes from the quadratic formula: the solutions are $\\frac{5 \\pm \\sqrt{13}}{2}$, and their squares add to $\\frac{(25 + 13) \\cdot 2}{4} = 19$.",
+   "reject_reason": "[template] Use (r + s)^2 - 2rs to evaluate a symmetric expression in the solutions. The whole of 0133 is the middle step of 0185, and 028 is the same identity run backwards to find a constant. 0110 covers the (r - s)^2 form at level 2. This is rare on the exam, so four is too many."
   }
  ]
 }

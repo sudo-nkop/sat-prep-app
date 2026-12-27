@@ -752,6 +752,398 @@
    },
    "source": "original",
    "reject_reason": "[template] A whole is split into two parts, one described in terms of the other; find the parts. 0018 is the basic form, 0107 adds a unit change, and 0214 uses 'more than a fraction of' with a meaningful rounding at the end. 0216 has the same 'more than a fraction of' split as 0214, then asks for the distance from the cut to the midpoint, a puzzle ending with no real purpose."
+  },
+  {
+   "id": "c-linear-equations-one-var-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 1,
+   "prompt": "What value of $n$ satisfies the equation $\\frac{n}{3} + 2 = 7$?",
+   "choices": {
+    "A": "$19$",
+    "B": "$15$",
+    "C": "$\\frac{5}{3}$",
+    "D": "$27$"
+   },
+   "answer": "B",
+   "explanation": "Subtract 2 from both sides: $\\frac{n}{3} = 5$. Multiply both sides by 3: $n = 15$. Check: $\\frac{15}{3} + 2 = 5 + 2 = 7$, so $n = 15$ is the solution.",
+   "rationales": {
+    "A": "This multiplies the 7 by 3 but not the 2, giving $n + 2 = 21$ and $n = 19$; substituting 19 gives $\\frac{19}{3} + 2 = \\frac{25}{3}$, not 7.",
+    "C": "This divides 5 by 3 instead of multiplying, which undoes the division by 3 in the wrong direction.",
+    "D": "This comes from adding 2 to 7 before multiplying by 3, giving $9 \\cdot 3 = 27$, instead of subtracting 2."
+   },
+   "source": "original",
+   "reject_reason": "[template] Solve a two-step equation of the form ax + b = c with nothing else to decide. Five plain two-step drills. 0001 keeps the negative-coefficient trap, 0031 the decimal and 0053 the fraction; 0005 is only an integer version with the sides swapped, and c-002 is an easier fraction version of 0053."
+  },
+  {
+   "id": "b-linear-equations-one-var-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 1,
+   "prompt": "If $x - 6 = 10$, what is the value of $x + 6$?",
+   "choices": {
+    "A": "$22$",
+    "B": "$16$",
+    "C": "$10$",
+    "D": "$4$"
+   },
+   "answer": "A",
+   "explanation": "Add 6 to both sides of $x - 6 = 10$ to get $x = 16$. Then $x + 6 = 16 + 6 = 22$. Another way: $x + 6$ is 12 more than $x - 6$, so it equals $10 + 12 = 22$.",
+   "rationales": {
+    "B": "This is the value of $x$; the question asks for $x + 6$, which is 6 more.",
+    "C": "This subtracts 6 from 10 to get $x = 4$, a sign error, and then adds 6.",
+    "D": "This is the value of $x$ found by subtracting 6 instead of adding it."
+   },
+   "source": "original",
+   "reject_reason": "[template] Shift a known expression by a constant to get the requested expression, without needing x. 0007 (x - 6 to x + 6) is the bare version of 0006 (2x + 5 to 2x - 5). c-009 adds a doubling step at level 2, so the two kept ones step up in demand."
+  },
+  {
+   "id": "b-linear-equations-one-var-0009",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 1,
+   "prompt": "If $10 - x = 3$, what is the value of $x - 10$?",
+   "choices": {
+    "A": "$7$",
+    "B": "$-7$",
+    "C": "$3$",
+    "D": "$-3$"
+   },
+   "answer": "D",
+   "explanation": "The expression $x - 10$ is the opposite of $10 - x$, because $x - 10 = -(10 - x)$. Since $10 - x = 3$, it follows that $x - 10 = -3$. Check: $x = 7$, and $7 - 10 = -3$.",
+   "rationales": {
+    "A": "This is the value of $x$, not the value of the expression $x - 10$.",
+    "B": "This takes $x = 7$ and negates it, which is not the same as computing $7 - 10$.",
+    "C": "This assumes $x - 10$ equals $10 - x$, ignoring that reversing a subtraction changes the sign."
+   },
+   "source": "original",
+   "reject_reason": "[template] The requested expression is a constant multiple of one side of the given equation. Five questions rest on seeing one multiplier. 0008 (divide by 5), 0074 (multiply by 2.5) and 0076 (multiply by -2) cover the useful cases; 0010 is another divide-by-an-integer and 0009 is the multiply-by-(-1) case of 0076."
+  },
+  {
+   "id": "b-linear-equations-one-var-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 1,
+   "prompt": "A temperature of $F$ degrees Fahrenheit is equal to $C$ degrees Celsius, where $F = \\frac{9}{5}C + 32$. What Celsius temperature is equal to $77$ degrees Fahrenheit?",
+   "choices": {
+    "A": "$45$",
+    "B": "$25$",
+    "C": "$81$",
+    "D": "$170.6$"
+   },
+   "answer": "B",
+   "explanation": "Substitute $F = 77$: $77 = \\frac{9}{5}C + 32$. Subtract 32 to get $45 = \\frac{9}{5}C$. Multiply by $\\frac{5}{9}$ to get $C = 25$. Check: $\\frac{9}{5}(25) + 32 = 45 + 32 = 77$.",
+   "rationales": {
+    "A": "This subtracts 32 but never undoes the multiplication by $\\frac{9}{5}$.",
+    "C": "This multiplies 45 by $\\frac{9}{5}$ instead of by the reciprocal $\\frac{5}{9}$.",
+    "D": "This substitutes 77 for $C$ instead of for $F$, converting in the wrong direction."
+   },
+   "source": "original",
+   "reject_reason": "[template] Substitute one value into a given linear formula of the form constant + product and solve for the remaining variable. Three formula plug-ins with the same two steps. 0051 has the more exam-like science context and 0102 solves for the rate instead. The Fahrenheit formula already appears in 0043 with a better question, and many students know 77 F = 25 C by heart."
+  },
+  {
+   "id": "b-linear-equations-one-var-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the solution to the equation $4(x + 3) - 3(2x - 5) = 7 - (x - 8)$?",
+   "answer": "12",
+   "explanation": "Simplify each side. Left: $4x + 12 - 6x + 15 = -2x + 27$. Right: $7 - x + 8 = 15 - x$. So $-2x + 27 = 15 - x$. Add $2x$ to both sides: $27 = 15 + x$, so $x = 12$. Check: $4(15) - 3(19) = 60 - 57 = 3$ and $7 - (12 - 8) = 3$.",
+   "source": "original",
+   "reject_reason": "[template] Clear several integer brackets with sign traps, collect terms and solve. Four long distribution drills test the same minus-sign-before-a-bracket slip. 0061 (nested brackets) and 0062 (brackets on both sides) cover it; 0063 and 0083 repeat the two shapes with other numbers. The fraction and decimal versions (c-010, 0094, 0164) are left alone."
+  },
+  {
+   "id": "b-linear-equations-one-var-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "In the equation $3(2x - 5) + kx = 4(x + 2)$, $k$ is a constant. For what value of $k$ does the equation have no solution?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$-2$",
+    "D": "$-6$"
+   },
+   "answer": "C",
+   "explanation": "Expand both sides: $6x - 15 + kx = 4x + 8$, or $(6 + k)x - 15 = 4x + 8$. A linear equation has no solution when the $x$-coefficients are equal but the constants differ. Setting $6 + k = 4$ gives $k = -2$. Then the equation is $4x - 15 = 4x + 8$, which simplifies to $-15 = 8$, a false statement, so there is no solution.",
+   "rationales": {
+    "A": "This solves $6 + k = 4$ with a sign error, computing $6 - 4$ instead of $4 - 6$; with $k = 2$ the $x$-coefficients are 8 and 4, so there is exactly one solution.",
+    "B": "This matches $k$ itself to the 4 on the right side and ignores the $6x$ that comes from $3(2x - 5)$; then the $x$-coefficient on the left is 10, not 4.",
+    "D": "This makes the $x$-term on the left disappear, giving $-15 = 4x + 8$, which still has exactly one solution because $x$ remains on the right."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the constant that makes a linear equation have no solution by matching the x-coefficients. c-006 is the clean level-2 form and 0181 the hard one, where the constant sits on both sides. 0065 is c-006 with one distribution added. 0123, 0212 and 0234 use the condition inside a second idea and stay."
+  },
+  {
+   "id": "b-linear-equations-one-var-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $5(x - 2) + 3x = 2(4x + c)$, $c$ is a constant. If the equation has infinitely many solutions, what is the value of $c$?",
+   "answer": "-5",
+   "explanation": "Expand both sides: the left side is $5x - 10 + 3x = 8x - 10$ and the right side is $8x + 2c$. The $x$-coefficients already match (8 and 8), so the equation has infinitely many solutions exactly when the constants also match: $-10 = 2c$, so $c = -5$. Then both sides equal $8x - 10$ for every $x$.",
+   "source": "original",
+   "reject_reason": "[template] Find the constant or constants that make a linear equation true for every x by matching coefficients and constant terms. Five versions of one match-both-sides exercise. c-008 is the basic level-2 form, 0121 needs two constants and c-015 hides the match behind fractions. 0122 is 0121 again with a product in place of a sum, and 0066 matches a single constant, which c-015 does in a less routine setting."
+  },
+  {
+   "id": "b-linear-equations-one-var-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "What value of $x$ satisfies the equation $x - [3 - (2x - 5)] = 4 - (x - 6)$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$\\frac{3}{2}$",
+    "C": "$9$",
+    "D": "$\\frac{9}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Simplify the inner bracket: $3 - (2x - 5) = 3 - 2x + 5 = 8 - 2x$. The left side is $x - (8 - 2x) = 3x - 8$. The right side is $4 - x + 6 = 10 - x$. Solve $3x - 8 = 10 - x$: $4x = 18$, so $x = \\frac{9}{2}$. Check: left $\\frac{27}{2} - 8 = \\frac{11}{2}$; right $10 - \\frac{9}{2} = \\frac{11}{2}$.",
+   "rationales": {
+    "A": "This writes $-(2x - 5)$ as $-2x - 5$, so the bracket becomes $-2 - 2x$ and the equation becomes $3x + 2 = 10 - x$.",
+    "B": "This writes $-(x - 6)$ as $-x - 6$ on the right side, so the right side becomes $-2 - x$ instead of $10 - x$.",
+    "C": "This reaches $3x - 8 = 10 - x$ but subtracts $x$ from $3x$ instead of adding, getting $2x = 18$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Clear several integer brackets with sign traps, collect terms and solve. Four long distribution drills test the same minus-sign-before-a-bracket slip. 0061 (nested brackets) and 0062 (brackets on both sides) cover it; 0063 and 0083 repeat the two shapes with other numbers. The fraction and decimal versions (c-010, 0094, 0164) are left alone."
+  },
+  {
+   "id": "b-linear-equations-one-var-0099",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "The surface area $S$ of a closed cylinder with radius $r$ and height $h$ is $S = 2\\pi r^2 + 2\\pi rh$. Which equation gives $h$ in terms of $S$ and $r$?",
+   "choices": {
+    "A": "$h = \\frac{S}{2\\pi r} - 2\\pi r^2$",
+    "B": "$h = \\frac{S - 2\\pi r^2}{2\\pi}$",
+    "C": "$h = \\frac{S - 2\\pi r^2}{2\\pi r}$",
+    "D": "$h = S - 2\\pi r^2 - 2\\pi r$"
+   },
+   "answer": "C",
+   "explanation": "Isolate the term containing $h$: subtract $2\\pi r^2$ from both sides to get $S - 2\\pi r^2 = 2\\pi rh$. The factor multiplying $h$ is $2\\pi r$, so divide both sides by it: $h = \\frac{S - 2\\pi r^2}{2\\pi r}$.",
+   "rationales": {
+    "A": "This divides only $S$ by $2\\pi r$ and leaves $2\\pi r^2$ undivided; both terms on that side must be divided.",
+    "B": "This divides by $2\\pi$ but forgets the factor $r$ that also multiplies $h$ in the term $2\\pi rh$.",
+    "D": "This subtracts $2\\pi r$ instead of dividing by it, even though $2\\pi r$ multiplies $h$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Isolate a letter in a formula by subtracting one term and dividing by a coefficient. 0099 (cylinder surface area) is 0048 (rectangle perimeter) with 2*pi*r in place of 2. 0098 needs the factor P handled and 0103 has a shifted variable, so each keeps its own trap."
+  },
+  {
+   "id": "b-linear-equations-one-var-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $\\frac{1}{2}(8x + p) = qx - 3$, $p$ and $q$ are constants. If the equation has infinitely many solutions, what is the value of $pq$?",
+   "answer": "-24",
+   "explanation": "Distribute the $\\frac{1}{2}$: $4x + \\frac{p}{2} = qx - 3$. An equation in $x$ has infinitely many solutions only when both sides are identical, so the coefficients of $x$ must match, giving $q = 4$, and the constants must match, giving $\\frac{p}{2} = -3$, so $p = -6$. Therefore $pq = (-6)(4) = -24$.",
+   "source": "original",
+   "reject_reason": "[template] Find the constant or constants that make a linear equation true for every x by matching coefficients and constant terms. Five versions of one match-both-sides exercise. c-008 is the basic level-2 form, 0121 needs two constants and c-015 hides the match behind fractions. 0122 is 0121 again with a product in place of a sum, and 0066 matches a single constant, which c-015 does in a less routine setting."
+  },
+  {
+   "id": "b-linear-equations-one-var-0152",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "A student's mean score on $n$ tests is $M$. After the student earns a score of $s$ on one more test, the mean of all $n + 1$ scores is $N$, so $N = \\frac{nM + s}{n + 1}$, where $N \\ne M$. Which expression gives $n$ in terms of $M$, $N$, and $s$?",
+   "choices": {
+    "A": "$\\frac{N - s}{N - M}$",
+    "B": "$\\frac{s - N}{N - M}$",
+    "C": "$\\frac{s - M}{N - M}$",
+    "D": "$\\frac{s}{N - M}$"
+   },
+   "answer": "B",
+   "explanation": "Multiply both sides by $n + 1$: $Nn + N = nM + s$. Collect the terms with $n$ on the left and the rest on the right: $Nn - Mn = s - N$. Factor out $n$: $n(N - M) = s - N$, so $n = \\frac{s - N}{N - M}$. Check: if 4 tests average 82 and the next score is 97, the new mean is 85, and $\\frac{97 - 85}{85 - 82} = 4$.",
+   "rationales": {
+    "A": "This makes a sign error when moving $N$ to the right side, which flips the numerator to $N - s$ and makes $n$ negative.",
+    "C": "This expression equals $n + 1$, the total number of tests after the new one, rather than $n$.",
+    "D": "This drops the $N$ that comes from multiplying $N$ by the 1 in $n + 1$, leaving only $s$ in the numerator."
+   },
+   "source": "original",
+   "reject_reason": "[template] The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide."
+  },
+  {
+   "id": "b-linear-equations-one-var-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "A plank of length $L$ rests on a support. A box of weight $w_1$ sits at one end and a box of weight $w_2$ sits at the other end. The plank balances when $w_1 d = w_2(L - d)$, where $d$ is the distance from the first box to the support. Which equation gives $d$ in terms of $w_1$, $w_2$, and $L$?",
+   "choices": {
+    "A": "$d = \\frac{w_2 L}{w_1 - w_2}$",
+    "B": "$d = \\frac{w_1 L}{w_1 + w_2}$",
+    "C": "$d = \\frac{w_2 L}{w_1}$",
+    "D": "$d = \\frac{w_2 L}{w_1 + w_2}$"
+   },
+   "answer": "D",
+   "explanation": "Distribute on the right: $w_1 d = w_2 L - w_2 d$. Add $w_2 d$ to both sides so all terms with $d$ are together: $w_1 d + w_2 d = w_2 L$. Factor out $d$: $d(w_1 + w_2) = w_2 L$, so $d = \\frac{w_2 L}{w_1 + w_2}$. Check: with $w_1 = 30$, $w_2 = 20$, and $L = 5$, $d = 2$, and $30(2) = 20(3)$.",
+   "rationales": {
+    "A": "This subtracts $w_2 d$ instead of adding it when collecting the $d$-terms, producing $w_1 - w_2$ in the denominator.",
+    "B": "This swaps the weights in the numerator; the heavier box should be closer to the support, but this puts it farther away.",
+    "C": "This divides by $w_1$ without first moving the $-w_2 d$ term, so $d$ still appears on the other side and is ignored."
+   },
+   "source": "original",
+   "reject_reason": "[template] The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide."
+  },
+  {
+   "id": "b-linear-equations-one-var-0172",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "An online store sells an item with an original price of $p$ dollars at a discount rate $d$, written as a decimal. Shipping costs 10% of the original price and is not discounted. The total cost $T$, in dollars, is given by $T = (1 - d)p + 0.1p$. Which expression gives $p$ in terms of $T$ and $d$?",
+   "choices": {
+    "A": "$\\frac{T}{1.1 - d}$",
+    "B": "$\\frac{T}{0.9 - d}$",
+    "C": "$\\frac{T}{1.1 + d}$",
+    "D": "$\\frac{T - 0.1}{1 - d}$"
+   },
+   "answer": "A",
+   "explanation": "Both terms on the right contain $p$, so factor it out: $T = p[(1 - d) + 0.1] = p(1.1 - d)$. Divide both sides by $1.1 - d$: $p = \\frac{T}{1.1 - d}$. Check: with $p = 100$ and $d = 0.2$, $T = 80 + 10 = 90$, and $\\frac{90}{0.9} = 100$.",
+   "rationales": {
+    "B": "This subtracts the shipping term instead of adding it, combining $1 - d$ and $0.1$ as $0.9 - d$.",
+    "C": "This makes a sign error on the discount, treating $1 - d$ as $1 + d$ when combining coefficients.",
+    "D": "This treats the shipping as a flat 0.1 dollar rather than $0.1p$, so $p$ is not factored out of both terms."
+   },
+   "source": "original",
+   "reject_reason": "[template] The wanted letter appears in two terms: expand, collect them, factor it out and divide. Nine live questions (and PR 0500) make the same collect-and-factor move. 0153 (balanced plank) is algebraically the same equation as 0202 (mixed water): w1*d = w2(L - d) against m1(T - T1) = m2(T2 - T) with one term zero. 0152 repeats 0151's clear-the-denominator version, and 0172 only factors out p and divides, which c-012 and 0185 do with more to decide."
+  },
+  {
+   "id": "b-linear-equations-one-var-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "A chemist mixes a 20% acid solution with a 50% acid solution. The volume of the 50% solution used is 4 liters more than $\\frac{2}{3}$ of the volume of the 20% solution used. The resulting mixture is 35% acid. How many liters of the 20% solution did the chemist use?",
+   "choices": {
+    "A": "$12$",
+    "B": "$8$",
+    "C": "$24$",
+    "D": "$40$"
+   },
+   "answer": "A",
+   "explanation": "Let $x$ be the liters of 20% solution. Then $\\frac{2}{3}x + 4$ liters of 50% solution are used, and the mixture has $\\frac{5}{3}x + 4$ liters. Acid: $0.2x + 0.5\\left(\\frac{2}{3}x + 4\\right) = 0.35\\left(\\frac{5}{3}x + 4\\right)$, so $\\frac{1}{5}x + \\frac{1}{3}x + 2 = \\frac{7}{12}x + 1.4$. Multiply by 60: $12x + 20x + 120 = 35x + 84$, so $36 = 3x$ and $x = 12$. Check: 12 liters of each solution give $\\frac{2.4 + 6}{24} = 0.35$.",
+   "rationales": {
+    "B": "This reads the condition as $\\frac{2}{3}(x + 4)$ instead of $\\frac{2}{3}x + 4$, taking $\\frac{2}{3}$ of the 4 liters as well.",
+    "C": "This is the total volume of the mixture, not the volume of the 20% solution.",
+    "D": "This includes the extra 4 liters in the 50% solution but leaves them out of the mixture's total volume."
+   },
+   "source": "original",
+   "reject_reason": "[template] Track the amount of solute through mixing or evaporation to reach a target percent. Six solution-concentration problems. c-011 (add), 0187 (drain and replace), 0128 (evaporate) and PR 0286 (evaporate, then mix) are four different decisions. 0193 is c-011 with an artificial relation between the volumes, and 0221 is another evaporate-and-add problem like PR 0286, with an artificial link between the two amounts."
+  },
+  {
+   "id": "b-linear-equations-one-var-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "A car rental company charges $\\$35$ per day plus $\\$0.25$ per mile for every mile driven beyond 100 miles per day of the rental. For example, a 2-day rental includes 200 miles at no mileage charge. Ines rented a car for 4 days and paid $\\$197.50$. How many miles did Ines drive?",
+   "choices": {
+    "A": "$230$",
+    "B": "$330$",
+    "C": "$1{,}050$",
+    "D": "$630$"
+   },
+   "answer": "D",
+   "explanation": "For 4 days, the daily charges are $4(35) = 140$ dollars and the first $4(100) = 400$ miles have no mileage charge. If Ines drove $m$ miles, then $140 + 0.25(m - 400) = 197.50$, so $0.25(m - 400) = 57.50$, $m - 400 = 230$, and $m = 630$ miles. Check: $140 + 0.25(230) = 140 + 57.50 = 197.50$.",
+   "rationales": {
+    "A": "This is the number of miles charged at $\\$0.25$; it forgets to add the 400 free miles back to get the total driven.",
+    "B": "This allows only 100 free miles for the whole rental instead of 100 miles for each of the 4 days.",
+    "C": "This charges the $\\$35$ daily rate only once instead of for all 4 days, leaving too much money for mileage."
+   },
+   "source": "original",
+   "reject_reason": "[template] A base charge covers the use up to a threshold and a rate applies beyond it; find the total use from the total paid. Four questions solve base + rate(amount - threshold) = total, with the same trap of forgetting to add the threshold back. 0081 and 0130 test it cleanly. 0198 adds only a multiplication by days and 0225 piles a unit change and a tax on the same equation. The questions comparing two plans (0220, PR 0269) test something else."
+  },
+  {
+   "id": "b-linear-equations-one-var-0221",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A chemist has 200 grams of a salt solution that is 8% salt by mass. The chemist adds some pure salt to the solution and also evaporates an amount of water whose mass is twice the mass of the salt added. No salt is lost. The resulting solution is 20% salt by mass. How many grams of salt did the chemist add?",
+   "answer": "20",
+   "explanation": "The original solution contains $0.08(200) = 16$ grams of salt. Let $s$ be the grams of salt added. The new mass of salt is $16 + s$, and the total mass is $200 + s - 2s = 200 - s$, because $2s$ grams of water evaporate. The new solution is 20% salt: $16 + s = 0.2(200 - s) = 40 - 0.2s$. Then $1.2s = 24$, so $s = 20$. Check: 36 grams of salt in 180 grams of solution is $\\frac{36}{180} = 20\\%$.",
+   "source": "original",
+   "reject_reason": "[template] Track the amount of solute through mixing or evaporation to reach a target percent. Six solution-concentration problems. c-011 (add), 0187 (drain and replace), 0128 (evaporate) and PR 0286 (evaporate, then mix) are four different decisions. 0193 is c-011 with an artificial relation between the volumes, and 0221 is another evaporate-and-add problem like PR 0286, with an artificial link between the two amounts."
+  },
+  {
+   "id": "b-linear-equations-one-var-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 2,
+   "prompt": "A phone plan costs $\\$25$ per month and includes 8 gigabytes (GB) of data. Each megabyte (MB) of data used beyond 8 GB costs $\\$0.004$, where 1 GB = 1,000 MB. A 5% tax is added to the entire monthly charge. One month, Lin's total bill, including tax, was $\\$37.80$. How many gigabytes of data did Lin use that month?",
+   "choices": {
+    "A": "$2.75$",
+    "B": "$10.75$",
+    "C": "$11.20$",
+    "D": "$35.50$"
+   },
+   "answer": "B",
+   "explanation": "Let $m$ be the number of megabytes used beyond 8 GB. The charge before tax is $25 + 0.004m$, and the tax multiplies it by 1.05: $1.05(25 + 0.004m) = 37.80$. Dividing by 1.05 gives $25 + 0.004m = 36$, so $0.004m = 11$ and $m = 2{,}750$ MB, which is 2.75 GB. Adding the 8 included gigabytes, Lin used $8 + 2.75 = 10.75$ GB.",
+   "rationales": {
+    "A": "This is only the extra data beyond the plan, 2,750 MB; it forgets to add the 8 GB included in the monthly price.",
+    "C": "This ignores the tax, solving $25 + 0.004m = 37.80$, which gives 3,200 extra MB and 11.2 GB in all.",
+    "D": "This converts 2,750 MB to gigabytes by dividing by 100 instead of 1,000, giving 27.5 extra GB."
+   },
+   "source": "original",
+   "reject_reason": "[template] A base charge covers the use up to a threshold and a rate applies beyond it; find the total use from the total paid. Four questions solve base + rate(amount - threshold) = total, with the same trap of forgetting to add the threshold back. 0081 and 0130 test it cleanly. 0198 adds only a multiplication by days and 0225 piles a unit change and a tax on the same equation. The questions comparing two plans (0220, PR 0269) test something else."
+  },
+  {
+   "id": "b-linear-equations-one-var-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "In the equation $ax + b = 3x + 20$, $a$ and $b$ are constants. Rosa copied the equation correctly except that she wrote $-b$ in place of $b$, and she solved her equation correctly to get $x = 12$. Theo copied the equation correctly except that he wrote $-3x$ in place of $3x$, and he solved his equation correctly to get $x = 2$. What is the solution to the original equation?",
+   "choices": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$5$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Rosa solved $ax - b = 3x + 20$, so $(a - 3)x = 20 + b$, and $x = 12$ gives $12a - 36 = 20 + b$. Theo solved $ax + b = -3x + 20$, so $(a + 3)x = 20 - b$, and $x = 2$ gives $2a + 6 = 20 - b$. Adding the two equations eliminates $b$: $14a - 30 = 40$, so $a = 5$ and then $b = 4$. The original equation is $5x + 4 = 3x + 20$, so $2x = 16$ and $x = 8$.",
+   "rationales": {
+    "A": "This solves the equation with both students' errors at once, $5x - 4 = -3x + 20$, instead of with neither error.",
+    "B": "This is the value of the constant $b$, found along the way, not the solution of the original equation.",
+    "C": "This is the value of the constant $a$, found along the way, not the solution of the original equation."
+   },
+   "source": "original",
+   "reject_reason": "[template] A student makes a named slip and gets a wrong solution; use it to recover the constant, then solve the correct equation. 0241 and 0245 each rest on a slip real students make (not multiplying the other side, not distributing fully). 0258 repeats the move with two students and two copying errors, which adds bookkeeping and reads like a contest puzzle."
   }
  ]
 }

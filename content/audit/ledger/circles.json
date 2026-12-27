@@ -2,8 +2,6 @@
  "topic": "circles",
  "keep": {
   "1227": [
-   "c-circles-001",
-   "c-circles-002",
    "c-circles-008",
    "b-circles-0121",
    "b-circles-0122",
@@ -41,7 +39,6 @@
    "b-circles-0256",
    "b-circles-0259",
    "b-circles-0261",
-   "b-circles-0262",
    "b-circles-0264",
    "b-circles-0062",
    "b-circles-0063",
@@ -74,14 +71,10 @@
    "b-circles-0105",
    "b-circles-0106",
    "b-circles-0107",
-   "b-circles-0108",
-   "b-circles-0109",
-   "b-circles-0110",
    "b-circles-0111",
    "b-circles-0112",
    "b-circles-0113",
    "b-circles-0114",
-   "b-circles-0125",
    "b-circles-0126",
    "b-circles-0127",
    "b-circles-0128",
@@ -104,22 +97,18 @@
    "b-circles-0168",
    "b-circles-0170",
    "b-circles-0171",
-   "b-circles-0174",
    "b-circles-0185",
    "b-circles-0001",
    "b-circles-0002",
    "b-circles-0003",
-   "b-circles-0004",
    "b-circles-0005",
    "b-circles-0006",
    "b-circles-0007",
    "b-circles-0010",
    "b-circles-0012",
-   "b-circles-0015",
    "b-circles-0019",
    "b-circles-0031",
    "b-circles-0034",
-   "b-circles-0035",
    "b-circles-0036",
    "b-circles-0038",
    "b-circles-0039",
@@ -128,7 +117,6 @@
    "b-circles-0042",
    "b-circles-0045",
    "b-circles-0047",
-   "b-circles-0048",
    "b-circles-0051",
    "b-circles-0052",
    "b-circles-0054",
@@ -439,10 +427,14 @@
    "night": "1227"
   },
   "b-circles-0216": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Locate a circle's center from a point or points on it and a line through the center, then use where the circle meets an axis. All three fix the center and radius, then find intercepts. 0214 works from the x-intercepts to the y-intercepts and 0219 uses the perpendicular bisector. 0216 has the longest list of conditions and ends in an artificial product of coordinates.",
+   "dup_of": [
+    "b-circles-0214",
+    "b-circles-0219"
    ],
    "night": "1227"
   },
@@ -665,19 +657,16 @@
    "night": "1227"
   },
   "b-circles-0044": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "ambiguous"
+    "template"
    ],
-   "why": "The stem never says that the tower is at the center of the region, but the answer depends on it; the explanation simply asserts it. If the tower were elsewhere, its distance to the boundary would not be a single number.",
-   "patch": {
-    "prompt": [
-     [
-      "the boundary of the region served by a radio tower is modeled by",
-      "a radio tower is at the center of the circular region it serves, and the boundary of the region is modeled by"
-     ]
-    ]
-   },
+   "why": "Read the center or the radius straight from a circle equation in standard form. 0031 asks for the center, 0034 has a radius that isn't a whole number, and 0045 asks for both with sign, axis and squared-radius errors as choices. c-circles-002 asks for the same pair of facts as 0045, and 0044 only takes the square root of 36 behind a story that isn't used.",
+   "dup_of": [
+    "b-circles-0031",
+    "b-circles-0034",
+    "b-circles-0045"
+   ],
    "night": "1227"
   },
   "b-circles-0046": {
@@ -768,6 +757,217 @@
     "b-circles-0255"
    ],
    "night": "1227"
+  },
+  "b-circles-0015": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Area of a circle from a stated radius or diameter. Four questions stop at pi r squared. 0001 is the bare one-step form and 0002 adds the halve-the-diameter decision in a context. c-circles-001 is 0002 without the pizza, and 0015 is 0001 with a decimal estimate.",
+   "dup_of": [
+    "b-circles-0001",
+    "b-circles-0002"
+   ],
+   "night": "1227"
+  },
+  "c-circles-001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Area of a circle from a stated radius or diameter. Four questions stop at pi r squared. 0001 is the bare one-step form and 0002 adds the halve-the-diameter decision in a context. c-circles-001 is 0002 without the pizza, and 0015 is 0001 with a decimal estimate.",
+   "dup_of": [
+    "b-circles-0001",
+    "b-circles-0002"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Distance travelled equals a whole number of turns times one circumference. In all three the student works out one circumference and multiplies by the number of turns. In 0010 the student must see that one hour is one full turn, and 0024 needs several turns. 0004 states the single turn, so it is only the circumference of a circle with diameter 26.",
+   "dup_of": [
+    "b-circles-0010",
+    "b-circles-0024"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0078": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Rolling wheel worked backwards: divide a distance by the circumference or by the number of revolutions. 0077 finds the number of revolutions and 0079 finds the diameter, so the kept pair covers both directions. 0078 repeats 0077 with 22/7 for pi, an approximation the exam doesn't ask for.",
+   "dup_of": [
+    "b-circles-0077",
+    "b-circles-0079"
+   ],
+   "night": "1227"
+  },
+  "c-circles-002": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read the center or the radius straight from a circle equation in standard form. 0031 asks for the center, 0034 has a radius that isn't a whole number, and 0045 asks for both with sign, axis and squared-radius errors as choices. c-circles-002 asks for the same pair of facts as 0045, and 0044 only takes the square root of 36 behind a story that isn't used.",
+   "dup_of": [
+    "b-circles-0031",
+    "b-circles-0034",
+    "b-circles-0045"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0035": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read the radius from a standard-form equation, then apply one basic formula (diameter, area or circumference). All three take a square root and do one more step. Area and circumference link two formulas. 0035 only doubles the radius, which 0034 and 0052 already cover.",
+   "dup_of": [
+    "b-circles-0051",
+    "b-circles-0052"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0048": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Decide which listed point lies on a circle by testing each point. 0039 is the clean standard form, and in 0104 the circle has to be built from a diameter first. 0048 is 0039 with a map whose scale is never used. 0108 gives the expanded equation, but the student still only substitutes four points.",
+   "dup_of": [
+    "b-circles-0039",
+    "b-circles-0104"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0108": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Decide which listed point lies on a circle by testing each point. 0039 is the clean standard form, and in 0104 the circle has to be built from a diameter first. 0048 is 0039 with a map whose scale is never used. 0108 gives the expanded equation, but the student still only substitutes four points.",
+   "dup_of": [
+    "b-circles-0039",
+    "b-circles-0104"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0125": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Complete the square in an expanded circle equation, then read off the center or a length that depends on the radius. The kept ones ask for different things or levels: radius (0091), center (0092), area in context (0095) and radius with odd coefficients (0121). 0125 is 0091 with the radius doubled at the end.",
+   "dup_of": [
+    "b-circles-0091",
+    "b-circles-0092",
+    "b-circles-0095",
+    "b-circles-0121"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0109": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find a central angle by comparing a given arc length with the radius. 0063 is the degree form, 0142 the radian form with no pi in the arc length, and 0139 must get the radius from an area first. 0109 repeats 0063 with a longer arc, and 0110 repeats 0142 with another ride.",
+   "dup_of": [
+    "b-circles-0063",
+    "b-circles-0139",
+    "b-circles-0142"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0110": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find a central angle by comparing a given arc length with the radius. 0063 is the degree form, 0142 the radian form with no pi in the arc length, and 0139 must get the radius from an area first. 0109 repeats 0063 with a longer arc, and 0110 repeats 0142 with another ride.",
+   "dup_of": [
+    "b-circles-0063",
+    "b-circles-0139",
+    "b-circles-0142"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0132": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Slope of a tangent at a given point as the negative reciprocal of the radius slope, taken from the center to that point. All three find the radius slope and take the negative reciprocal. 0131 asks for that slope alone and 0133 carries the line on to a y-intercept with the center away from the origin. 0132 sits between them, and its choices can be checked by graphing.",
+   "dup_of": [
+    "b-circles-0131",
+    "b-circles-0133"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0174": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Nearest or farthest distance from a point to a circle: distance to the center, minus or plus the radius. 0171 covers the subtraction and 0172 covers the addition after completing the square. 0174 is the same addition as 0172 with the center and radius handed over.",
+   "dup_of": [
+    "b-circles-0171",
+    "b-circles-0172"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0228": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Circles that touch or cross: compare the distance between the centers with the sum and difference of the radii. 0187 needs both ways of touching and 0221 solves for a constant from external tangency. 0228 makes the same comparison and then counts integers, which is a contest ending on a set-up the exam rarely uses.",
+   "dup_of": [
+    "b-circles-0187",
+    "b-circles-0221"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0192": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Count integer values or lattice points that satisfy a circle inequality. 0106 is the direct version and 0193 leads to a quadratic inequality in one constant. 0192 counts lattice points case by case, which is contest work, not exam reasoning.",
+   "dup_of": [
+    "b-circles-0106",
+    "b-circles-0193"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0262": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Half the central angle has cosine one half, so an arc of 60 or 120 degrees follows from a chord or a distance. 0143 is the basic equilateral-triangle case, 0264 works in the coordinate plane and asks for the major arc, and 0199 has to find the radius first. 0258 is 0143 drawn as a graph (a chord equal to the radius), and 0262 reaches the same 120 degree arc as 0199 and 0264 with a wordier swing.",
+   "dup_of": [
+    "b-circles-0143",
+    "b-circles-0199",
+    "b-circles-0264"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0225": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Area of a region cut off by chords: a sector combined with a triangle on the chord. 0194 is the direct segment, 0212 has to recognise a semicircle and a line, and 0234 adds a triangle to a semicircle. 0225 is two copies of the 0194 segment, in the same two-circle figure as 0263. 0248 is four copies of the 0234 region behind absolute values, so it is a contest version of it.",
+   "dup_of": [
+    "b-circles-0194",
+    "b-circles-0212",
+    "b-circles-0234"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -821,7 +1021,8 @@
   "06",
   "07",
   "08",
-  "91"
+  "91",
+  "90"
  ],
  "ratings": {
   "c-circles-005": [

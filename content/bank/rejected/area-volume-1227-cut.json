@@ -429,6 +429,322 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style, wrong-explanation] A story with too many conditions: box dimensions, a partly submerged cube, a turn onto a new face, the cube landing flat again, and a depth case to check, all ending in 9800/600. The difficulty is bookkeeping, not an idea. The rationale for 43/3 is also incomplete, because subtracting the whole cube at the start gives 43/3 only if the cube is then forgotten after the turn."
+  },
+  {
+   "id": "c-area-volume-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A right circular cylinder has a radius of 3 inches and a height of 10 inches. What is its volume, in cubic inches?",
+   "choices": {
+    "A": "$90\\pi$",
+    "B": "$30\\pi$",
+    "C": "$60\\pi$",
+    "D": "$900\\pi$"
+   },
+   "answer": "A",
+   "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. Substituting gives $V = \\pi (3)^2 (10) = \\pi \\cdot 9 \\cdot 10 = 90\\pi$ cubic inches.",
+   "rationales": {
+    "B": "This uses $r$ instead of $r^2$: $\\pi \\cdot 3 \\cdot 10$.",
+    "C": "This is the lateral surface area, $2\\pi r h$, not the volume.",
+    "D": "This squares the product $3 \\times 10$ instead of squaring only the radius."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Substitute into the cylinder volume formula. Same one-step form. 0035 gives a diameter, so it includes everything in c-area-volume-002 plus the usual slip. 0034 and 0051 cover the reverse."
+  },
+  {
+   "id": "b-area-volume-0001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A rectangular vegetable garden is $12$ feet long and $9$ feet wide. What is the area of the garden, in square feet?",
+   "choices": {
+    "A": "$42$",
+    "B": "$21$",
+    "C": "$108$",
+    "D": "$216$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This is the perimeter, $2(12)+2(9)=42$ feet, which measures the distance around the garden rather than the space inside it.",
+    "B": "This adds the length and width, $12+9=21$, instead of multiplying them to find the area of the rectangle.",
+    "D": "This doubles the correct product, as if the area formula for a rectangle were $2\\ell w$ instead of $\\ell w$."
+   },
+   "explanation": "The area of a rectangle is length times width. The garden is $12$ feet by $9$ feet, so its area is $12 \\times 9 = 108$ square feet. Perimeter would add the sides, but the question asks for the space covered.",
+   "source": "original",
+   "reject_reason": "[template] Area of a triangle or rectangle from a base and height that are both stated. 0046 is half of 16 times 9 with nothing to decide, while 0002 reads the base and height from coordinates and 0016 halves a rectangle. 0001 is 12 times 9, which is below exam level; 0017 needs the length worked out first."
+  },
+  {
+   "id": "b-area-volume-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A rectangular fish tank is $30$ inches long, $12$ inches wide, and $16$ inches tall. What is the volume of the tank, in cubic inches?",
+   "type": "free-response",
+   "answer": "5760",
+   "explanation": "The volume of a rectangular prism is length times width times height. For this tank, $V = 30 \\times 12 \\times 16 = 360 \\times 16 = 5{,}760$ cubic inches.",
+   "source": "original",
+   "reject_reason": "[template] Multiply three given edges to get the volume of a rectangular tank or box. 0007 is the bare product. 0012 makes the student choose water depth over tank height, 0024 compares two boxes and 0041 converts to liters, so each already contains 0007 with a decision added."
+  },
+  {
+   "id": "b-area-volume-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A right circular cone has a base radius of $3$ and a height of $8$. What is the volume of the cone?",
+   "choices": {
+    "A": "$72\\pi$",
+    "B": "$24\\pi$",
+    "C": "$96\\pi$",
+    "D": "$8\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is $\\pi r^2 h$, the volume of a cylinder; it leaves out the factor of $\\frac{1}{3}$ in the cone formula.",
+    "C": "This uses $6$, the diameter, in place of the radius, giving $\\frac{1}{3}\\pi(6)^2(8)$.",
+    "D": "This forgets to square the radius, computing $\\frac{1}{3}\\pi(3)(8)$ instead of $\\frac{1}{3}\\pi(3)^2(8)$."
+   },
+   "explanation": "The volume of a cone is $V = \\frac{1}{3}\\pi r^2 h$. With $r = 3$ and $h = 8$, $V = \\frac{1}{3}\\pi(9)(8) = \\frac{1}{3}(72\\pi) = 24\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Substitute a given radius and height into the cone volume formula. Same one-step form with no twist in either. 0048 has a natural context, so it stays as the single direct cone question; 0042 covers the reverse."
+  },
+  {
+   "id": "b-area-volume-0046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A flower bed is shaped like a triangle with a base of $16$ feet and a height of $9$ feet. What is the area of the flower bed, in square feet?",
+   "choices": {
+    "A": "$144$",
+    "B": "$72$",
+    "C": "$25$",
+    "D": "$36$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This multiplies base by height but forgets the $\\frac{1}{2}$ in the triangle area formula.",
+    "C": "This adds the base and height, $16 + 9$, instead of using $\\frac{1}{2}bh$.",
+    "D": "This takes half of the product twice, dividing $144$ by $4$ instead of by $2$."
+   },
+   "explanation": "The area of a triangle is $A = \\frac{1}{2}bh$. With $b = 16$ and $h = 9$, $A = \\frac{1}{2}(16)(9) = \\frac{1}{2}(144) = 72$ square feet.",
+   "source": "original",
+   "reject_reason": "[template] Area of a triangle or rectangle from a base and height that are both stated. 0046 is half of 16 times 9 with nothing to decide, while 0002 reads the base and height from coordinates and 0016 halves a rectangle. 0001 is 12 times 9, which is below exam level; 0017 needs the length worked out first."
+  },
+  {
+   "id": "b-area-volume-0075",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "Cylinder $Q$ is similar to cylinder $P$. The lateral surface area of cylinder $Q$ is $\\frac{9}{4}$ times the lateral surface area of cylinder $P$. If the volume of cylinder $P$ is $32\\pi$ cubic inches, what is the volume of cylinder $Q$, in cubic inches?",
+   "choices": {
+    "A": "$108\\pi$",
+    "B": "$72\\pi$",
+    "C": "$48\\pi$",
+    "D": "$364.5\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This multiplies the volume by the area ratio $\\frac{9}{4}$; volumes scale by the cube of the length ratio, not by the area ratio.",
+    "C": "This finds the length ratio $\\frac{3}{2}$ correctly but multiplies the volume by it once instead of cubing it.",
+    "D": "This cubes the area ratio $\\frac{9}{4}$; the area ratio must first be square-rooted to get the length ratio."
+   },
+   "explanation": "For similar solids, the ratio of areas is the square of the length ratio. Since $\\frac{9}{4} = \\left(\\frac{3}{2}\\right)^2$, every length of $Q$ is $\\frac{3}{2}$ times that of $P$. Volumes scale by the cube: $\\left(\\frac{3}{2}\\right)^3 = \\frac{27}{8}$. So the volume of $Q$ is $\\frac{27}{8}(32\\pi) = 108\\pi$ cubic inches.",
+   "source": "original",
+   "reject_reason": "[template] Similar solids: take the square root of an area ratio, then cube it to get the volume. 0075 and PR 0237 use the same linear ratio (3 to 2), the same direction and the same numerical answer (108), so doing one is doing the other. 0122 gives the two areas themselves, and 0166 has an irrational scale factor with no lengths given."
+  },
+  {
+   "id": "b-area-volume-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An empty aquarium shaped like a rectangular prism is $60$ centimeters long, $30$ centimeters wide, and $40$ centimeters tall. It is filled with water at a constant rate of $2$ liters per minute. How many minutes will it take to fill the aquarium completely? ($1$ liter $= 1{,}000$ cubic centimeters)",
+   "choices": {
+    "A": "$36{,}000$",
+    "B": "$144$",
+    "C": "$36$",
+    "D": "$360$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This divides the volume in cubic centimeters by $2$ without first converting cubic centimeters to liters.",
+    "B": "This multiplies the $72$ liters by the rate instead of dividing the volume by the rate.",
+    "D": "This converts with $1$ liter $= 100$ cubic centimeters, which makes the volume ten times too large."
+   },
+   "explanation": "The aquarium's volume is $60 \\times 30 \\times 40 = 72{,}000$ cubic centimeters, which is $72{,}000 \\div 1{,}000 = 72$ liters. At $2$ liters per minute, filling it takes $72 \\div 2 = 36$ minutes.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A waffle cone is shaped like a right circular cone. The radius of its circular opening is $5$ centimeters, and its slant height, the distance from the tip to any point on the edge of the opening, is $13$ centimeters. What is the volume of the cone, in cubic centimeters?",
+   "choices": {
+    "A": "$\\frac{325}{3}\\pi$",
+    "B": "$300\\pi$",
+    "C": "$100\\pi$",
+    "D": "$400\\pi$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This uses the slant height, $13$, as the height; the height is measured straight from the tip to the center of the opening.",
+    "B": "This finds the height correctly but leaves out the factor of $\\frac{1}{3}$ in the cone volume formula.",
+    "D": "This uses the diameter, $10$, in place of the radius when computing the area of the circular base."
+   },
+   "explanation": "The radius, height, and slant height form a right triangle with the slant height as hypotenuse, so $h = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ centimeters. The volume is $\\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi(25)(12) = 100\\pi$ cubic centimeters.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A slant height of 13 (or 26) and a radius or half-base of 5 (or 10) give the height, then the volume of a cone or pyramid. All three rest on the 5-12-13 triangle. 0099 adds the trap of halving the base side, and PR 0244 uses the cone version inside a two-step equal-volume problem, so the plain cone in 0098 adds nothing."
+  },
+  {
+   "id": "b-area-volume-0106",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An empty water tank is shaped like a right circular cylinder standing on its circular base, with a radius of $2$ meters. Water flows into the tank at a constant rate of $0.5\\pi$ cubic meters per minute. How many minutes will it take for the water in the tank to reach a depth of $3$ meters?",
+   "choices": {
+    "A": "$12$",
+    "B": "$96$",
+    "C": "$24$",
+    "D": "$6$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This uses $\\pi r$ instead of $\\pi r^2$ for the base area, so the water volume needed is only half as large as it should be.",
+    "B": "This uses the diameter, $4$, as the radius, which makes the base area four times too large.",
+    "D": "This divides the depth by the flow rate, ignoring that each meter of depth needs $4\\pi$ cubic meters of water."
+   },
+   "explanation": "Water $3$ meters deep forms a cylinder with volume $\\pi(2)^2(3) = 12\\pi$ cubic meters. At $0.5\\pi$ cubic meters per minute, it takes $\\frac{12\\pi}{0.5\\pi} = 24$ minutes to reach that depth.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An ice cream treat consists of a right circular cone with a radius of $3$ centimeters and a height of $10$ centimeters, completely filled with ice cream and topped with a hemisphere of ice cream whose flat face exactly covers the cone's opening. What is the total volume of ice cream, in cubic centimeters?",
+   "choices": {
+    "A": "$48\\pi$",
+    "B": "$66\\pi$",
+    "C": "$108\\pi$",
+    "D": "$36\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This adds a full sphere of volume $36\\pi$ on top; a hemisphere is only half of a sphere.",
+    "C": "This leaves out the factor of $\\frac{1}{3}$ in the cone volume, using $90\\pi$ for the cone.",
+    "D": "This squares the radius instead of cubing it when finding the hemisphere's volume, getting $6\\pi$."
+   },
+   "explanation": "The cone holds $\\frac{1}{3}\\pi(3)^2(10) = 30\\pi$. The hemisphere has radius $3$, so its volume is half of $\\frac{4}{3}\\pi(3)^3 = 36\\pi$, which is $18\\pi$. The total is $30\\pi + 18\\pi = 48\\pi$ cubic centimeters, about $151$ cubic centimeters.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a composite solid found by adding two standard solids that share a radius (cylinder, cone, hemisphere). Four level 2 questions add two formula volumes. In 0101 and 0160 the student must first find a hidden height from the total length. 0110 and 0155 give every dimension, so they are plain substitution, and hemisphere-on-cylinder reappears in 0160 and 0212."
+  },
+  {
+   "id": "b-area-volume-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A square is drawn so that its four vertices lie on circle $P$, and circle $Q$ is drawn inside the square so that it touches all four sides. The area of circle $P$ is $50\\pi$. What is the area of circle $Q$?",
+   "choices": {
+    "A": "$100\\pi$",
+    "B": "$12.5\\pi$",
+    "C": "$25\\sqrt{2}\\pi$",
+    "D": "$25\\pi$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This uses the side length of the square, $10$, as the radius of circle $Q$ instead of half the side.",
+    "B": "This takes the radius of circle $Q$ to be half the radius of circle $P$; the correct ratio is $\\frac{1}{\\sqrt{2}}$.",
+    "C": "This divides the area $50\\pi$ by $\\sqrt{2}$, but areas scale by the square of the radius ratio, $\\frac{1}{2}$."
+   },
+   "explanation": "Circle $P$ has $r^2 = 50$, so its radius is $5\\sqrt{2}$ and its diameter is $10\\sqrt{2}$. That diameter is the square's diagonal, so the side is $\\frac{10\\sqrt{2}}{\\sqrt{2}} = 10$. Circle $Q$ has a diameter equal to the side, $10$, so its radius is $5$ and its area is $25\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Nested circles and squares, each inscribed in the next; compare the outer and inner areas. 0132 and PR 0245 have exactly the same figure (circle, square, circle), and 0157 is the same halving argument with square, circle, square. 0157 is the direct question at level 2 and 0245 works backwards from the ring at level 3."
+  },
+  {
+   "id": "b-area-volume-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A full water trough is shaped like a rectangular prism that is $6$ feet long, $4$ feet wide, and $2.5$ feet deep. One cubic foot holds approximately $7.5$ gallons of water. If water drains from the full trough at a constant rate of $15$ gallons per minute, how many minutes will it take for the trough to empty?",
+   "type": "free-response",
+   "answer": "30",
+   "explanation": "The trough's volume is $6 \\times 4 \\times 2.5 = 60$ cubic feet. In gallons, that is $60 \\times 7.5 = 450$ gallons. At $15$ gallons per minute, draining takes $\\frac{450}{15} = 30$ minutes.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A silo consists of a right circular cylinder topped by a hemisphere (half of a sphere). The cylinder has a diameter of $20$ feet and a height of $30$ feet, and the hemisphere has the same diameter as the cylinder. What is the total volume, in cubic feet, of the silo?",
+   "choices": {
+    "A": "$\\frac{11{,}000}{3}\\pi$",
+    "B": "$\\frac{13{,}000}{3}\\pi$",
+    "C": "$\\frac{52{,}000}{3}\\pi$",
+    "D": "$3{,}000\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This adds the volume of a full sphere on top of the cylinder instead of half of a sphere.",
+    "C": "This uses the diameter, $20$ feet, as the radius in both the cylinder and the hemisphere formulas.",
+    "D": "This is the volume of the cylinder alone; it leaves out the hemisphere on top."
+   },
+   "explanation": "The radius is $10$ feet. The cylinder's volume is $\\pi(10)^2(30) = 3{,}000\\pi$. The hemisphere's volume is half of $\\frac{4}{3}\\pi(10)^3$, which is $\\frac{2{,}000}{3}\\pi$. The total is $3{,}000\\pi + \\frac{2{,}000}{3}\\pi = \\frac{11{,}000}{3}\\pi$ cubic feet.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a composite solid found by adding two standard solids that share a radius (cylinder, cone, hemisphere). Four level 2 questions add two formula volumes. In 0101 and 0160 the student must first find a hidden height from the total length. 0110 and 0155 give every dimension, so they are plain substitution, and hemisphere-on-cylinder reappears in 0160 and 0212."
+  },
+  {
+   "id": "b-area-volume-0156",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "The radius of a right circular cylinder is increased by $20\\%$, and its height is decreased by $25\\%$. How does the volume of the new cylinder compare with the volume of the original cylinder?",
+   "choices": {
+    "A": "It is $5\\%$ less.",
+    "B": "It is $10\\%$ less.",
+    "C": "It is $8\\%$ greater.",
+    "D": "It is $44\\%$ greater."
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This adds the percent changes, $20\\% - 25\\%$, but the changes multiply, and the radius is squared.",
+    "B": "This multiplies $1.2$ by $0.75$ without squaring the radius factor, even though volume depends on $r^2$.",
+    "D": "This accounts for the squared radius factor $1.44$ but ignores the $25\\%$ decrease in height."
+   },
+   "explanation": "Volume is $\\pi r^2 h$. The new radius is $1.2r$ and the new height is $0.75h$, so the new volume is $\\pi(1.2r)^2(0.75h) = (1.44)(0.75)\\pi r^2 h = 1.08\\pi r^2 h$. The new volume is $108\\%$ of the original, an increase of $8\\%$.",
+   "source": "original",
+   "reject_reason": "[template] Percent change in volume when the radius (or length and width) goes up and the height goes down. All three square one multiplier and multiply by the other. 0161 is the prism version at level 2. c-area-volume-008 has the plainest stem for the cylinder at level 3; 0156 repeats it with 20% and 25% and reuses the wording of 0161."
   }
  ]
 }

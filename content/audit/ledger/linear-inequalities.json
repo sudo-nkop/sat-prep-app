@@ -18,29 +18,23 @@
    "b-linear-inequalities-0194",
    "b-linear-inequalities-0198",
    "b-linear-inequalities-0201",
-   "c-linear-inequalities-002",
    "c-linear-inequalities-006",
    "c-linear-inequalities-009",
    "c-linear-inequalities-010",
    "c-linear-inequalities-013",
    "b-linear-inequalities-0121",
    "b-linear-inequalities-0122",
-   "b-linear-inequalities-0123",
    "b-linear-inequalities-0124",
    "b-linear-inequalities-0128",
    "b-linear-inequalities-0135",
-   "b-linear-inequalities-0136",
    "b-linear-inequalities-0142",
-   "b-linear-inequalities-0205",
    "b-linear-inequalities-0211",
    "b-linear-inequalities-0213",
-   "b-linear-inequalities-0214",
    "b-linear-inequalities-0216",
    "b-linear-inequalities-0217",
    "b-linear-inequalities-0218",
    "b-linear-inequalities-0219",
    "b-linear-inequalities-0221",
-   "b-linear-inequalities-0222",
    "b-linear-inequalities-0224",
    "b-linear-inequalities-0225",
    "b-linear-inequalities-0226",
@@ -50,19 +44,15 @@
    "b-linear-inequalities-0230",
    "b-linear-inequalities-0231",
    "b-linear-inequalities-0234",
-   "b-linear-inequalities-0237",
    "b-linear-inequalities-0062",
    "b-linear-inequalities-0063",
    "b-linear-inequalities-0064",
    "b-linear-inequalities-0066",
-   "b-linear-inequalities-0069",
    "b-linear-inequalities-0070",
    "b-linear-inequalities-0076",
    "b-linear-inequalities-0078",
    "b-linear-inequalities-0079",
-   "b-linear-inequalities-0092",
    "b-linear-inequalities-0094",
-   "b-linear-inequalities-0095",
    "b-linear-inequalities-0097",
    "b-linear-inequalities-0098",
    "b-linear-inequalities-0100",
@@ -92,7 +82,6 @@
    "b-linear-inequalities-0170",
    "b-linear-inequalities-0203",
    "b-linear-inequalities-0236",
-   "b-linear-inequalities-0001",
    "b-linear-inequalities-0002",
    "b-linear-inequalities-0003",
    "b-linear-inequalities-0004",
@@ -104,21 +93,18 @@
    "b-linear-inequalities-0010",
    "b-linear-inequalities-0011",
    "b-linear-inequalities-0012",
-   "b-linear-inequalities-0013",
    "b-linear-inequalities-0017",
    "b-linear-inequalities-0018",
    "b-linear-inequalities-0019",
    "b-linear-inequalities-0020",
    "b-linear-inequalities-0021",
    "b-linear-inequalities-0022",
-   "b-linear-inequalities-0023",
    "b-linear-inequalities-0031",
    "b-linear-inequalities-0033",
    "b-linear-inequalities-0034",
    "b-linear-inequalities-0037",
    "b-linear-inequalities-0041",
    "b-linear-inequalities-0042",
-   "b-linear-inequalities-0043",
    "b-linear-inequalities-0044",
    "b-linear-inequalities-0047",
    "b-linear-inequalities-0048",
@@ -706,10 +692,14 @@
    "night": "1227"
   },
   "b-linear-inequalities-0233": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One given value is a solution and another is not; turn both facts into bounds on a constant. 0233 repeats 0202: substitute the solution, substitute the non-solution, combine the bounds on a. 0202 asks for the full range, and 0197 adds an interval and a two-sided inequality.",
+   "dup_of": [
+    "b-linear-inequalities-0202",
+    "b-linear-inequalities-0197"
    ],
    "night": "1227"
   },
@@ -750,10 +740,14 @@
    "night": "1227"
   },
   "b-linear-inequalities-0015": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Starting amount plus a rate per item against a limit or goal; solve and round to a whole number. 0013 repeats 0038 (fixed amount used up, round down) and 0015 repeats 0041 (amount already in hand, round up). Keeping one of each rounding direction, 0041 at level 1 and 0038 at level 2, is enough; 0040, 0094 and PR 0500 have their own twists and are left alone.",
+   "dup_of": [
+    "b-linear-inequalities-0041",
+    "b-linear-inequalities-0038"
    ],
    "night": "1227"
   },
@@ -937,6 +931,198 @@
    ],
    "why": "Inequality is given; one substitution yields the whole number 21 with no rounding.",
    "night": "1227"
+  },
+  "b-linear-inequalities-0001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Solve a bare one-variable inequality in two routine steps with no sign flip. All three are the same undo-two-operations drill. 0003 adds a distribution and 0006 a fraction, so 0001 is the one that tests nothing extra.",
+   "dup_of": [
+    "b-linear-inequalities-0003",
+    "b-linear-inequalities-0006"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-002": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Pick the listed number that satisfies -ax + b < c, where dividing by a negative flips the sign. 002 is 0007 with new numbers and the same stem. 0002 asks for the solution set and 0007 for a value (with the boundary value as a trap), which covers the flip twice.",
+   "dup_of": [
+    "b-linear-inequalities-0002",
+    "b-linear-inequalities-0007"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0095": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Divide a three-part inequality by a negative number, flipping both signs. Same isolate-and-flip routine three times. 0053 is the clean version and 0137 the one with a fraction; 0095 only adds reading off the least integer.",
+   "dup_of": [
+    "b-linear-inequalities-0053",
+    "b-linear-inequalities-0137"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0092": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Count the integers that satisfy a pair of numerical bounds. 0092 is 0032 with a fraction: solve a three-part inequality with one closed and one open end, then count. 0093 makes the student combine two separate inequalities, so it tests one more decision.",
+   "dup_of": [
+    "b-linear-inequalities-0032",
+    "b-linear-inequalities-0093"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0013": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Starting amount plus a rate per item against a limit or goal; solve and round to a whole number. 0013 repeats 0038 (fixed amount used up, round down) and 0015 repeats 0041 (amount already in hand, round up). Keeping one of each rounding direction, 0041 at level 1 and 0038 at level 2, is enough; 0040, 0094 and PR 0500 have their own twists and are left alone.",
+   "dup_of": [
+    "b-linear-inequalities-0041",
+    "b-linear-inequalities-0038"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0023": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Interpret the coefficient of a variable in a linear inequality as a per-item amount. 0023 and 0073 both ask what the coefficient of the second variable means in ax + by. 0073 is the clearer level 2 version and 0021 covers a decreasing rate at level 1.",
+   "dup_of": [
+    "b-linear-inequalities-0021",
+    "b-linear-inequalities-0073"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0043": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Test listed pairs in a real-life context against two or three conditions. All three are plug-in-each-pair checks. 0044 makes the student translate the conditions first and 0068 has three constraints at level 2; 0043 gives both inequalities and is plain substitution.",
+   "dup_of": [
+    "b-linear-inequalities-0044",
+    "b-linear-inequalities-0068"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0069": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two limits, one of the two quantities already fixed: substitute it and compare the two bounds on the other. Same routine five times. 011 is 0066 with simpler numbers and is labelled hard; in 0069 the 40-hour limit never matters. 0066 is the clean 'stricter limit wins' item, 0134 has the lower and upper bounds meet at one value, and 015 is a pull-request question.",
+   "dup_of": [
+    "b-linear-inequalities-0066",
+    "b-linear-inequalities-0134"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two limits, one of the two quantities already fixed: substitute it and compare the two bounds on the other. Same routine five times. 011 is 0066 with simpler numbers and is labelled hard; in 0069 the 40-hour limit never matters. 0066 is the clean 'stricter limit wins' item, 0134 has the lower and upper bounds meet at one value, and 015 is a pull-request question.",
+   "dup_of": [
+    "b-linear-inequalities-0066",
+    "b-linear-inequalities-0134"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0136": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A limit on the total number of items and a limit or goal on total value: push the item count to its limit to bound the other quantity. 0136 is 0070 with prices for protein: at most N items, reach at least a value, find the least number of the higher-value item. 0070 stays as the level 2 version and 0135 as the level 3 one with both directions reversed.",
+   "dup_of": [
+    "b-linear-inequalities-0070",
+    "b-linear-inequalities-0135"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0205": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A resource limit combined with 'at least a multiple of the other': replace one variable by its ratio bound to find a maximum. Same substitution three times. 0205 adds a second resource limit and decimals, which makes it a long optimisation story rather than a harder idea. 0111 is the abstract level 2 form and 0129 the clean context at level 3.",
+   "dup_of": [
+    "b-linear-inequalities-0111",
+    "b-linear-inequalities-0129"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-014": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the extreme coordinate of a two-inequality region, which sits where the boundary lines meet. In 014, as in 0103, chaining the two bounds on y gives the extreme x at once. 0103 covers that at level 2, and 0131 asks for the greatest y at level 3, where the student has to see why the intersection is the top.",
+   "dup_of": [
+    "b-linear-inequalities-0103",
+    "b-linear-inequalities-0131"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0123": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Use the direction of the solution set to decide the sign of (coefficient - 2) after collecting x-terms. All three compare an unknown coefficient of x with 2 after a sign flip. 0077 finds the exact value from the boundary, and 0216 needs both the sign and the boundary; 0123 tests only the sign step that 0216 already contains.",
+   "dup_of": [
+    "b-linear-inequalities-0077",
+    "b-linear-inequalities-0216"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0237": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The inequality must hold for every x in a closed interval, so test both endpoints to bound the constant. 0237 rewrites as a two-sided inequality in 2x - c that must hold on an interval, which is exactly 0197's endpoint work. 0197 adds a non-solution and 0221 puts the idea in function form.",
+   "dup_of": [
+    "b-linear-inequalities-0221",
+    "b-linear-inequalities-0197"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0214": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The inequality must hold for every x beyond a given number, so the sign of the coefficient and the endpoint both matter. All three need the right slope sign and a check at the end of the ray. 0201 and 0230 do it with a clean linear coefficient; 0214 hides it behind x/k, so it turns into a case chase on the sign of k that the exam would not set.",
+   "dup_of": [
+    "b-linear-inequalities-0201",
+    "b-linear-inequalities-0230"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0222": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A quantity varies in a range and a requirement must be guaranteed, so use the worst end of the range. Same worst-case choice three times. 0225 (one tolerance) and 0229 (both ends needed) isolate the idea; 0222 buries it under a speed-to-minutes conversion and two price rules.",
+   "dup_of": [
+    "b-linear-inequalities-0225",
+    "b-linear-inequalities-0229"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -989,7 +1175,8 @@
   "05",
   "06",
   "07",
-  "08"
+  "08",
+  "90"
  ],
  "ratings": {
   "b-linear-inequalities-0143": [
