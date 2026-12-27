@@ -1,0 +1,166 @@
+{
+ "questions": [
+  {
+   "id": "c-right-triangles-trig-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 1,
+   "prompt": "A right triangle has legs of lengths 9 and 12. What is the length of the hypotenuse?",
+   "choices": {
+    "A": "$15$",
+    "B": "$21$",
+    "C": "$225$",
+    "D": "$\\sqrt{63}$"
+   },
+   "answer": "A",
+   "explanation": "By the Pythagorean theorem, $c^2 = 9^2 + 12^2 = 81 + 144 = 225$, so $c = \\sqrt{225} = 15$. This is a 3-4-5 right triangle scaled by 3.",
+   "rationales": {
+    "B": "This adds the legs, but the hypotenuse is found from the sum of their squares.",
+    "C": "This is $c^2$; the hypotenuse is its square root.",
+    "D": "This subtracts the squares, $144 - 81$, which would find a leg, not the hypotenuse."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same bare question as b-0001 (legs 6 and 8, find the hypotenuse), and b-0003 already uses these exact legs 9 and 12 with the same answer 15; all are scaled 3-4-5 triangles."
+  },
+  {
+   "id": "c-right-triangles-trig-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 1,
+   "prompt": "A ladder 13 feet long leans against a vertical wall. The bottom of the ladder is 5 feet from the base of the wall on level ground. How many feet up the wall does the ladder reach?",
+   "type": "free-response",
+   "answer": "12",
+   "explanation": "The ladder, wall, and ground form a right triangle with hypotenuse 13 and one leg 5. The other leg satisfies $h^2 + 5^2 = 13^2$, so $h^2 = 169 - 25 = 144$ and $h = 12$ feet.",
+   "source": "original",
+   "reject_reason": "[template] Ladder, pole or ramp as hypotenuse with one leg given, find the other leg: b-0043 is the same ladder story with 8-15-17, b-0044 the same maths on a ramp, and b-0005 already uses this 5-12-13 triangle."
+  },
+  {
+   "id": "c-right-triangles-trig-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 2,
+   "prompt": "In right triangle $PQR$, angle $R$ is a right angle and $\\cos P = \\frac{5}{13}$. What is $\\sin Q$?",
+   "choices": {
+    "A": "$\\frac{13}{5}$",
+    "B": "$\\frac{5}{12}$",
+    "C": "$\\frac{5}{13}$",
+    "D": "$\\frac{12}{13}$"
+   },
+   "answer": "C",
+   "explanation": "Angles $P$ and $Q$ are complementary because they are the two acute angles of a right triangle. For complementary angles, $\\sin Q = \\cos P$. The side adjacent to $P$ is the side opposite $Q$, so $\\sin Q = \\frac{5}{13}$.",
+   "rationales": {
+    "A": "This is the reciprocal of $\\cos P$, not $\\sin Q$.",
+    "B": "This is $\\tan P$, the ratio of the two legs.",
+    "D": "This is $\\sin P$ (and $\\cos Q$), found from the missing leg 12."
+   },
+   "source": "original",
+   "reject_reason": "[template] Only tests that the sine of one acute angle equals the cosine of the other, by copying the given ratio. b-0061 asks the same of sin x and cos y, and b-0168 tests the same identity again."
+  },
+  {
+   "id": "c-right-triangles-trig-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "For an acute angle $\\theta$, $\\sin \\theta = \\cos(2\\theta - 30^\\circ)$. What is the value of $\\theta$?",
+   "choices": {
+    "A": "$20^\\circ$",
+    "B": "$40^\\circ$",
+    "C": "$60^\\circ$",
+    "D": "$30^\\circ$"
+   },
+   "answer": "B",
+   "explanation": "For acute angles, $\\sin a = \\cos b$ exactly when $a + b = 90^\\circ$. So $\\theta + 2\\theta - 30 = 90$, giving $3\\theta = 120$ and $\\theta = 40^\\circ$. Check: $2(40) - 30 = 50$, and $40 + 50 = 90$.",
+   "rationales": {
+    "A": "This solves $3\\theta - 30 = 30$; the complementary-angle sum must be 90.",
+    "C": "This solves $3\\theta = 180$, using a supplementary relationship instead of a complementary one.",
+    "D": "This sets $\\theta = 2\\theta - 30$, which would make sine equal sine, not sine equal cosine."
+   },
+   "source": "original",
+   "reject_reason": "[template] Set two linear expressions to a sum of 90 and solve in one step. b-0062 and b-0063 are the same sine-equals-cosine equation in one unknown with other numbers, so this third copy adds nothing."
+  },
+  {
+   "id": "c-right-triangles-trig-009",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In right triangle $ABC$, angle $C$ is the right angle and $\\sin A = 0.6$. What is the value of $\\tan(90^\\circ - A)$?",
+   "choices": {
+    "A": "$\\frac{4}{3}$",
+    "B": "$\\frac{4}{5}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "A",
+   "explanation": "Angle $90^\\circ - A$ is angle $B$. With $\\sin A = \\frac{3}{5}$, the side opposite $A$ is 3, the hypotenuse is 5, and the side adjacent to $A$ is 4. For angle $B$, the opposite side is 4 and the adjacent side is 3, so $\\tan B = \\frac{4}{3}$.",
+   "rationales": {
+    "B": "This is $\\cos A$, or equivalently $\\sin B$, not $\\tan B$.",
+    "C": "This is $\\sin A$, or equivalently $\\cos B$, not $\\tan B$.",
+    "D": "This is $\\tan A$, not the tangent of the complementary angle."
+   },
+   "source": "original",
+   "reject_reason": "[template] Given one ratio for angle A, build the triangle and read a ratio at the other acute angle. b-0071 does exactly this (sine given, tangent of the other angle), and b-0073 repeats it with tangent and sine."
+  },
+  {
+   "id": "c-right-triangles-trig-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "prompt": "In triangle $ABC$, angle $A$ measures $30^\\circ$ and angle $B$ measures $45^\\circ$. The altitude from $C$ to $\\overline{AB}$ has length 6. What is the length of $\\overline{AB}$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$6 + 2\\sqrt{3}$",
+    "C": "$12\\sqrt{3}$",
+    "D": "$6 + 6\\sqrt{3}$"
+   },
+   "answer": "D",
+   "explanation": "Let $D$ be the foot of the altitude. In right triangle $ACD$, angle $A$ is $30^\\circ$, so $AD = \\frac{6}{\\tan 30^\\circ} = 6\\sqrt{3}$. In right triangle $BCD$, angle $B$ is $45^\\circ$, so $BD = 6$. So $AB = AD + BD = 6 + 6\\sqrt{3}$.",
+   "rationales": {
+    "A": "This doubles the altitude, which would be the hypotenuse $AC$, not the base $AB$.",
+    "B": "This uses $AD = 6\\tan 30^\\circ = 2\\sqrt{3}$, confusing the opposite and adjacent sides for angle $A$.",
+    "C": "This is $2 \\times AD$, which doubles only the longer segment and leaves out $BD$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Identical to b-0159: a triangle with 30 and 45 degree angles, an altitude of 6 to the side between them, find that side. Both answers are 6 + 6*sqrt(3); only the vertex letters differ."
+  },
+  {
+   "id": "b-right-triangles-trig-0131",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The positive numbers $a$ and $b$ satisfy $\\sin\\left((a+2b)^\\circ\\right)=\\cos\\left((2a+b)^\\circ\\right)$, where $a+2b<90$ and $2a+b<90$. If $a-b=6$, what is the value of $a$?",
+   "answer": "18",
+   "explanation": "Both angles are between $0^\\circ$ and $90^\\circ$, and the sine of one acute angle equals the cosine of another only when the two angles are complementary. So $(a+2b)+(2a+b)=90$, which gives $3a+3b=90$, or $a+b=30$. Adding this to $a-b=6$ gives $2a=36$, so $a=18$ and $b=12$. Check: $a+2b=42$ and $2a+b=48$, which sum to $90$.",
+   "source": "original",
+   "reject_reason": "[template] Its expressions a+2b and 2a+b are the ones in b-0132 (2p+q and p+2q), and both reduce at once to a sum of 30 plus a second linear equation. b-0130 is another complementary-angles system, and those two stay in a real triangle."
+  },
+  {
+   "id": "b-right-triangles-trig-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "right-triangles-trig",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A hiker walks at a constant speed across level ground, straight toward the base of a vertical cliff. At one moment, the angle of elevation from the hiker to the top of the cliff is $30^\\circ$. Exactly $40$ seconds later, the angle of elevation is $60^\\circ$. If the hiker continues at the same speed, how many more seconds will it take to reach the base of the cliff?",
+   "answer": "20",
+   "explanation": "Let $h$ be the cliff's height. At $30^\\circ$ the hiker is $\\frac{h}{\\tan 30^\\circ}=h\\sqrt{3}$ from the base; at $60^\\circ$ the hiker is $\\frac{h}{\\tan 60^\\circ}=\\frac{h}{\\sqrt{3}}$ from the base. In $40$ seconds the hiker covered $h\\sqrt{3}-\\frac{h}{\\sqrt{3}}=\\frac{3h-h}{\\sqrt{3}}=\\frac{2h}{\\sqrt{3}}$. The remaining distance, $\\frac{h}{\\sqrt{3}}$, is exactly half of that, so at the same speed it takes $\\frac{40}{2}=20$ more seconds. The height $h$ never needs to be known.",
+   "source": "original",
+   "reject_reason": "[published] Follows the well-known NCERT Class 10 'Some Applications of Trigonometry' exercise: a car approaches a tower at uniform speed, the angle goes from 30 to 60 degrees in six seconds, find the remaining time. Same angles, same question and same halving step; only the story and the time (40 s for 6 s) are changed."
+  }
+ ]
+}

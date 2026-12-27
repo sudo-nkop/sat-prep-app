@@ -1,0 +1,201 @@
+{
+ "topic": "area-volume",
+ "keep": {
+  "1227": [
+   "c-area-volume-002",
+   "c-area-volume-006",
+   "c-area-volume-007",
+   "c-area-volume-009",
+   "c-area-volume-011",
+   "b-area-volume-0121",
+   "b-area-volume-0126",
+   "b-area-volume-0130",
+   "b-area-volume-0132",
+   "b-area-volume-0142",
+   "b-area-volume-0152",
+   "b-area-volume-0156",
+   "b-area-volume-0168",
+   "b-area-volume-0173",
+   "b-area-volume-0185",
+   "b-area-volume-0189",
+   "b-area-volume-0190"
+  ]
+ },
+ "changed": {
+  "c-area-volume-001": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Bare one-step rectangle area, 12 by 5. b-area-volume-0001 asks the same one-step length-times-width question with 12 by 9 and gives it a context.",
+   "dup_of": [
+    "b-area-volume-0001"
+   ],
+   "night": "1227"
+  },
+  "c-area-volume-003": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Bare one-step triangle area with base 14 and height 9. b-area-volume-0046 is the same half-base-times-height step with base 16 and the same height, 9.",
+   "dup_of": [
+    "b-area-volume-0046"
+   ],
+   "night": "1227"
+  },
+  "c-area-volume-004": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Surface area of a cube from its edge, 6 times 4 squared. b-area-volume-0008 is the same single step with edge 5 and a wrapping-paper context, and b-area-volume-0019 repeats the step after finding the edge.",
+   "dup_of": [
+    "b-area-volume-0008"
+   ],
+   "night": "1227"
+  },
+  "c-area-volume-005": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Square with perimeter 36, find the area, 81. b-area-volume-0011 is the same problem with the same numbers and the same answer: 36 meters of fencing around a square garden.",
+   "dup_of": [
+    "b-area-volume-0011"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0122": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "The smaller box cannot exist: with surface area 50 the largest possible volume is (50/6)^1.5, about 24, not 250. Surface areas of 250 and 360 keep the ratio 25 to 36 and the answer 432, and fit real boxes: 5 by 5 by 10 and 6 by 6 by 12.",
+   "patch": {
+    "prompt": [
+     [
+      "$50$ square inches",
+      "$250$ square inches"
+     ],
+     [
+      "$72$ square inches",
+      "$360$ square inches"
+     ]
+    ],
+    "explanation": [
+     [
+      "\\frac{72}{50}",
+      "\\frac{360}{250}"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0128": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third question with the same steps: cube-root a volume ratio, square it, scale a surface area, with the same three distractors. The similar-cylinders and can-label versions stay; this one is the barest, since it hands over the volume ratio with perfect cubes.",
+   "dup_of": [
+    "c-area-volume-011",
+    "b-area-volume-0142"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0187": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A worksheet drill: four vertices listed in scrambled order as a trap, then a five-part box-and-triangles subtraction. The difficulty is tidy bookkeeping, not an idea, and choices 76 and 1 only arise from misusing the shoelace formula, which the SAT does not expect.",
+   "night": "1227"
+  },
+  "b-area-volume-0199": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Area of a region bounded by three inequalities, two with absolute values, is a contest set-up that the SAT never uses. Desmos draws the region at once, so what remains is cutting a tip off a kite.",
+   "night": "1227"
+  },
+  "b-area-volume-0204": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The work is the system x^2 + h^2 = 100 and xh = 48, exactly the one in b-area-volume-0159 (hypotenuse 10, area 24), and b-area-volume-0151 repeats it with 13 and 60. The only addition is comparing two cases for a greatest perimeter, which is contest-like.",
+   "dup_of": [
+    "b-area-volume-0159",
+    "b-area-volume-0151"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0211": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Contest case-chasing: the line may leave through the right side or the top, each case needs its own area formula and range check, and the stem then asks for the sum of all possible slopes. The two partial answers are choices only to punish a missed case.",
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "area-volume-01",
+   "text": "The core one-step items repeat book items almost number for number, and similar-solid scaling is overused: volume ratio to area appears three times here, with more area-to-volume versions elsewhere. The best questions turn a condition into an equation (4xy = 96 with x squared y = 72; equal lateral and sphere areas) and have distractors from real slips. Replacements should avoid contest regions, scrambled vertices and case sums. The skill is short of answers written in terms of constants, given-formula questions, density or unit changes linked to volume, and easy items with a real context. Check that invented solids can exist, since one box here could not."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-area-volume-009": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0121": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0126": [
+   3,
+   2,
+   3
+  ],
+  "b-area-volume-0130": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0142": [
+   3,
+   2,
+   3
+  ],
+  "b-area-volume-0152": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0156": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0168": [
+   3,
+   2,
+   2
+  ],
+  "b-area-volume-0173": [
+   3,
+   2,
+   3
+  ]
+ }
+}

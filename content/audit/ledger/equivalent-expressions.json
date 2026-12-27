@@ -1,0 +1,208 @@
+{
+ "topic": "equivalent-expressions",
+ "keep": {
+  "1227": [
+   "c-equivalent-expressions-001",
+   "c-equivalent-expressions-005",
+   "c-equivalent-expressions-006",
+   "c-equivalent-expressions-008",
+   "c-equivalent-expressions-010",
+   "c-equivalent-expressions-011",
+   "c-equivalent-expressions-014",
+   "c-equivalent-expressions-015",
+   "c-equivalent-expressions-017",
+   "c-equivalent-expressions-021",
+   "b-equivalent-expressions-0122",
+   "b-equivalent-expressions-0124"
+  ]
+ },
+ "changed": {
+  "c-equivalent-expressions-002": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same product with one digit changed: (x + 5)(x - 2) here and (x + 5)(x - 3) in the question that stays, with the same sign and missing-middle-term traps.",
+   "dup_of": [
+    "b-equivalent-expressions-0003"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-003": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same difference of squares, x^2 - 49, that the other live question already factors as (x + a)(x - a); 4x^2 - 25 also covers the pattern with a coefficient.",
+   "dup_of": [
+    "b-equivalent-expressions-0040",
+    "b-equivalent-expressions-0041"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-004": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The condition 'a is as large as possible' does nothing: ax(x + b) = ax^2 + abx already forces a = 4 and b = 3, so it wrongly suggests that several values of a would work.",
+   "patch": {
+    "prompt": [
+     [
+      "where $a$ and $b$ are positive integers and $a$ is as large as possible,",
+      "where $a$ and $b$ are constants,"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "c-equivalent-expressions-007": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same quadratic and same step as the question that stays: x^2 - 9 divided by x + 3 here, by x - 3 there; both only cancel one factor of the difference of squares.",
+   "dup_of": [
+    "b-equivalent-expressions-0035"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-009": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Completing the square on a monic quadratic with new numbers. x^2 + 5x + 3 asks for the same k in the same form, and x^2 - 10x + 7 asks for the rewritten expression.",
+   "dup_of": [
+    "b-equivalent-expressions-0099",
+    "b-equivalent-expressions-0097"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-012": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same sum with one numerator changed: 1/x + 2/(x + 1) here and 3/x + 2/(x + 1) in the question that stays, which also states a domain that this one omits.",
+   "dup_of": [
+    "b-equivalent-expressions-0069"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-013": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another match-the-coefficients product: the first and last terms give a and b, exactly as in the two that stay. Here the middle term is given, so it takes less work than they do.",
+   "dup_of": [
+    "b-equivalent-expressions-0061",
+    "b-equivalent-expressions-0062"
+   ],
+   "night": "1227"
+  },
+  "c-equivalent-expressions-018": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 1/(x + y) describes replacing 1/x + 1/y with 1/(x + y); the reciprocal of that is x + y, a different choice, so the described mistake does not produce this one.",
+   "patch": {
+    "rationales.C": "This replaces the denominator $\\frac{1}{x} + \\frac{1}{y}$ with $x + y$, as if the inner reciprocals were not there. With $x = 2$ and $y = 3$ it gives $\\frac{1}{5}$, not $\\frac{6}{5}$."
+   },
+   "night": "1227"
+  },
+  "c-equivalent-expressions-019": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "template"
+   ],
+   "why": "Same set-up as (3x + 5)(2x - b) = 6x^2 + cx - 20: use the first and last terms, then find the middle coefficient. The polynomial, 6x^2 - 7x - 20, is also the one factored in another live question.",
+   "dup_of": [
+    "b-equivalent-expressions-0061",
+    "b-equivalent-expressions-0067"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0123": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "Asks when an equation has no solution, which is a number-of-solutions question about an equation with x^2 terms. Expanding is only the first step, and no equivalent expression is asked for.",
+   "patch": {
+    "topic": "nonlinear-equations"
+   },
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0125": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Routine division of a quadratic by a linear binomial with new numbers; two others that stay use the same quotient-plus-remainder form, one as an expression and one asking for the remainder.",
+   "dup_of": [
+    "b-equivalent-expressions-0103",
+    "b-equivalent-expressions-0104"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0128": {
+   "verdict": "cut",
+   "flags": [
+    "published",
+    "template"
+   ],
+   "why": "Follows the released SAT Practice Test 1 (2015) item on 1/(1/(x + 2) + 1/(x + 3)), with the same choice set: the inverted fraction, the correct fraction and the bare numerator or denominator. The bank also has the x, y version and the parallel-resistor version.",
+   "dup_of": [
+    "c-equivalent-expressions-018",
+    "b-equivalent-expressions-0129"
+   ],
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-01",
+   "text": "This batch over-uses one-step drills: expand two binomials, factor a difference of squares, complete the square, add two simple fractions, match first and last coefficients. Many repeat a newer bank question with one digit changed. Its best questions make structure do the work: the identity that must be constant for all x, the constant that leaves a given remainder, and the quadratic rewritten in powers of x + 2. Replacements should be medium to hard: unknown constants in rational expressions, factoring by treating an expression as one variable, two-variable factoring, rational exponents in context, and equivalent forms chosen because they reveal a quantity. Avoid further monic squares, simple long divisions and reciprocal-of-a-sum fractions."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-equivalent-expressions-008": [
+   2,
+   1,
+   1
+  ],
+  "c-equivalent-expressions-010": [
+   2,
+   1,
+   1
+  ],
+  "c-equivalent-expressions-017": [
+   3,
+   2,
+   2
+  ],
+  "c-equivalent-expressions-018": [
+   3,
+   2,
+   2
+  ],
+  "c-equivalent-expressions-021": [
+   3,
+   2,
+   3
+  ],
+  "b-equivalent-expressions-0124": [
+   3,
+   2,
+   3
+  ]
+ }
+}

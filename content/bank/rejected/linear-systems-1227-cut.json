@@ -1,0 +1,224 @@
+{
+ "questions": [
+  {
+   "id": "c-linear-systems-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "What is the solution $(x, y)$ to the system of equations below?\n\n$x + y = 10$\n$x - y = 4$",
+   "choices": {
+    "A": "$(14, -4)$",
+    "B": "$(3, 7)$",
+    "C": "$(6, 4)$",
+    "D": "$(7, 3)$"
+   },
+   "answer": "D",
+   "explanation": "Add the two equations to eliminate $y$: $2x = 14$, so $x = 7$. Substitute into $x + y = 10$: $7 + y = 10$, so $y = 3$. Check in the second equation: $7 - 3 = 4$.",
+   "rationales": {
+    "A": "This uses the sum 14 as $x$ without dividing by 2.",
+    "B": "This swaps $x$ and $y$; $(3, 7)$ gives $3 - 7 = -4$, not 4.",
+    "C": "This satisfies $x + y = 10$ but gives $6 - 4 = 2$ in the second equation."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The system x + y = 10, x - y = 4 is identical, number for number, to the one in 0003; only the form of the answer (the pair instead of x) differs."
+  },
+  {
+   "id": "c-linear-systems-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "If $y = 2x - 1$ and $3x + y = 14$, what is the value of $x$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$4$",
+    "C": "$3$",
+    "D": "$\\frac{13}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $y = 2x - 1$ into the second equation: $3x + (2x - 1) = 14$, so $5x - 1 = 14$, $5x = 15$, and $x = 3$. Then $y = 5$, and $3(3) + 5 = 14$ checks.",
+   "rationales": {
+    "A": "This is the value of $y$, not the value of $x$ that the question asks for.",
+    "B": "This adds 1 after dividing; substituting $x = 4$ gives $y = 7$ and $3(4) + 7 = 19$, not 14.",
+    "D": "This substitutes $y = 2x + 1$, a sign error, which gives $5x + 1 = 14$ and $x = \\frac{13}{5}$."
+   },
+   "source": "original",
+   "reject_reason": "[template, wrong-explanation] Substitute y = (expression in x) into a linear equation: the same one-idea drill as 0014, 0101 and 0103. The rationale for 4 is also false: adding 1 after dividing gives 14/5 + 1 = 3.8, not 4."
+  },
+  {
+   "id": "c-linear-systems-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "A shop sold 40 items, some candles at $\\$5$ each and some cards at $\\$2$ each, for a total of $\\$128$. How many candles did the shop sell?",
+   "choices": {
+    "A": "$16$",
+    "B": "$24$",
+    "C": "$20$",
+    "D": "$25.6$"
+   },
+   "answer": "A",
+   "explanation": "Let $c$ be candles and $k$ cards: $c + k = 40$ and $5c + 2k = 128$. From the first equation $k = 40 - c$. Substitute: $5c + 80 - 2c = 128$, so $3c = 48$ and $c = 16$. Then $k = 24$, and $80 + 48 = 128$ checks.",
+   "rationales": {
+    "B": "This is the number of cards, not candles.",
+    "C": "This splits the 40 items evenly; 20 candles and 20 cards bring in $\\$140$, not $\\$128$.",
+    "D": "This divides the total revenue by the candle price, $128 \\div 5$, as if only candles were sold."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two item types, a total count and a total value, find one count: the same maths as the tickets (0009), wheels (0011) and meals (0070) questions with only the story and numbers changed."
+  },
+  {
+   "id": "c-linear-systems-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "What is the value of $y$ in the solution to the system below?\n\n$3x + 2y = 16$\n$x = 2$",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Substitute $x = 2$ into the first equation: $3(2) + 2y = 16$, so $6 + 2y = 16$. Subtract 6 to get $2y = 10$, then divide by 2: $y = 5$. The solution is $(2, 5)$.",
+   "source": "original",
+   "reject_reason": "[template] One variable is given outright and is put into the other equation. 0005 is this question with x and y swapped (y = 5, 2x + 3y = 21), and 0015 is the same step again."
+  },
+  {
+   "id": "c-linear-systems-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "What is the solution $(x, y)$ to the system below?\n\n$3x + 2y = 7$\n$5x - 4y = -3$",
+   "choices": {
+    "A": "$(3, -1)$",
+    "B": "$(2, \\frac{1}{2})$",
+    "C": "$(-1, 5)$",
+    "D": "$(1, 2)$"
+   },
+   "answer": "D",
+   "explanation": "Multiply the first equation by 2: $6x + 4y = 14$. Add it to the second equation to eliminate $y$: $11x = 11$, so $x = 1$. Then $3(1) + 2y = 7$ gives $y = 2$. Check: $5(1) - 4(2) = -3$.",
+   "rationales": {
+    "A": "This satisfies the first equation ($9 - 2 = 7$) but gives $15 + 4 = 19$ in the second.",
+    "B": "This satisfies the first equation ($6 + 1 = 7$) but gives $10 - 2 = 8$ in the second.",
+    "C": "This satisfies the first equation ($-3 + 10 = 7$) but gives $-5 - 20 = -25$ in the second."
+   },
+   "source": "original",
+   "reject_reason": "[template] Bare elimination after doubling one equation, with no context or twist; 0168 and 0023 use exactly the same step, and Desmos gives the point at once."
+  },
+  {
+   "id": "c-linear-systems-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "A chemist mixes a 40% saline solution with a 10% saline solution to make 30 liters of a solution containing 8.4 liters of salt. How many liters of the 40% solution are used?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "Let $a$ be liters of 40% solution and $b$ liters of 10% solution. Then $a + b = 30$ and $0.4a + 0.1b = 8.4$. Multiply the second equation by 10: $4a + b = 84$. Subtract the first: $3a = 54$, so $a = 18$. Check: $0.4(18) + 0.1(12) = 7.2 + 1.2 = 8.4$.",
+   "source": "original",
+   "reject_reason": "[template, unrealistic] Third two-solution mixture question after 0065 and 0071, with the same two equations. The set-up is also impossible: salt water saturates near 26% by mass, so there is no 40% saline solution, and salt is not measured in liters."
+  },
+  {
+   "id": "c-linear-systems-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "In the system below, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?\n\n$4x + ay = 10$\n$bx + 6y = 15$",
+   "choices": {
+    "A": "$12$",
+    "B": "$10$",
+    "C": "$\\frac{35}{3}$",
+    "D": "$8$"
+   },
+   "answer": "B",
+   "explanation": "Infinitely many solutions means the second equation is a multiple of the first. The constants give the multiplier: $\\frac{15}{10} = \\frac{3}{2}$. So $b = \\frac{3}{2} \\cdot 4 = 6$ and $6 = \\frac{3}{2}a$, giving $a = 4$. Therefore $a + b = 4 + 6 = 10$.",
+   "rationales": {
+    "A": "This sets $a = 6$ to match the 6 in the second equation, but proportional equations need $\\frac{3}{2}a = 6$, so $a = 4$.",
+    "C": "This inverts the multiplier, using $\\frac{2}{3}$ instead of $\\frac{3}{2}$, which gives $b = \\frac{8}{3}$ and $a = 9$; but $10 \\cdot \\frac{2}{3} \\ne 15$.",
+    "D": "This finds $a = 4$ correctly but copies $b = 4$ from the first equation instead of scaling it: $b = \\frac{3}{2} \\cdot 4 = 6$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Constants a and b sit in different equations of a system with infinitely many solutions, exactly as in 0091 and 0092. Asking for a + b also hides an error: adding 5 instead of scaling by 3/2 gives b = 9, a = 1 and still the keyed 10."
+  },
+  {
+   "id": "c-linear-systems-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the system below, $a$ and $b$ are constants. The system has no solution. Which of the following could be the values of $a$ and $b$?\n\n$ax + 3y = 7$\n$4x + 6y = b$",
+   "choices": {
+    "A": "$a = 2$ and $b = 10$",
+    "B": "$a = 8$ and $b = 28$",
+    "C": "$a = 2$ and $b = 14$",
+    "D": "$a = 4$ and $b = 7$"
+   },
+   "answer": "A",
+   "explanation": "No solution means the lines are parallel but distinct. The $y$-coefficient doubles from 3 to 6, so the $x$-coefficient must also double: $4 = 2a$, so $a = 2$. The lines are distinct only if the constant does not double, so $b \\ne 14$. Of the choices, only $a = 2$ and $b = 10$ meets both conditions.",
+   "rationales": {
+    "B": "With $a = 8$ the slopes are $-\\frac{8}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once.",
+    "C": "With $b = 14$ the second equation is exactly twice the first, so the lines coincide and there are infinitely many solutions.",
+    "D": "With $a = 4$ the slopes are $-\\frac{4}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] 0079 has the same set-up almost symbol for symbol (ax + 4y = 7 and 3x + 2y = b, no solution, choose a and b); here it is ax + 3y = 7 and 4x + 6y = b with the same two conditions."
+  },
+  {
+   "id": "b-linear-systems-0134",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$3x + 4y = 2a$\n$2x + 3y = a$\n\nIn the given system of equations, $a$ is a constant. If $(x, y)$ is the solution to the system, which expression is equal to $x + y$?",
+   "choices": {
+    "A": "$3a$",
+    "B": "$a$",
+    "C": "$-a$",
+    "D": "$2a$"
+   },
+   "answer": "B",
+   "explanation": "Subtracting the second equation from the first gives $x + y = 2a - a = a$ directly. Solving fully confirms it: multiply the second equation by 4 and the first by 3, then subtract to get $x = 2a$; substituting into $2x + 3y = a$ gives $3y = -3a$, so $y = -a$. Then $x + y = 2a - a = a$.",
+   "rationales": {
+    "A": "This adds the two equations' constants, $2a + a$, but adding the equations gives $5x + 7y$, not $x + y$.",
+    "C": "This is the value of $y$ alone; it still has to be added to $x = 2a$.",
+    "D": "This is the value of $x$ alone; the question asks for the sum $x + y$, and $y = -a$."
+   },
+   "reject_reason": "[near-duplicate] The left sides 3x + 4y and 2x + 3y and the target x + y are identical to 0032; the same single subtraction answers both, and replacing 20 and 13 by 2a and a adds no new step."
+  },
+  {
+   "id": "b-linear-systems-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$5x - 2y = 11$\n$3x + 4y = 4$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $2x - 6y$?",
+   "choices": {
+    "A": "$15$",
+    "B": "$7$",
+    "C": "$-7$",
+    "D": "$2$"
+   },
+   "answer": "B",
+   "explanation": "Subtract the second equation from the first: $(5x - 3x) + (-2y - 4y) = 11 - 4$, which is $2x - 6y = 7$. Solving the system confirms this: doubling the first equation and adding the second gives $13x = 26$, so $x = 2$ and $y = -\\frac{1}{2}$; then $2(2) - 6(-\\frac{1}{2}) = 4 + 3 = 7$.",
+   "rationales": {
+    "A": "This subtracts the left sides but adds the constants ($11 + 4$), so the right side does not match the combined left side.",
+    "C": "This subtracts in the wrong order, giving $-2x + 6y = -7$, which is the negative of the requested expression.",
+    "D": "This is the value of $x$, not of the expression $2x - 6y$."
+   },
+   "reject_reason": "[template] The requested expression is just the first equation minus the second, the same one-step trick as 0104 (2x + 3y) and 0047 (2x + 2y), with new coefficients."
+  }
+ ]
+}

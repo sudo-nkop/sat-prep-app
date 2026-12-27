@@ -1,0 +1,210 @@
+{
+ "questions": [
+  {
+   "id": "c-equivalent-expressions-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 1,
+   "prompt": "Which expression is equivalent to $(x + 5)(x - 2)$?",
+   "choices": {
+    "A": "$x^2 + 3x + 10$",
+    "B": "$x^2 + 3x - 10$",
+    "C": "$x^2 - 3x - 10$",
+    "D": "$x^2 - 10$"
+   },
+   "answer": "B",
+   "explanation": "Multiply each term of the first binomial by each term of the second: $x \\cdot x = x^2$, $x \\cdot (-2) = -2x$, $5 \\cdot x = 5x$, and $5 \\cdot (-2) = -10$. Combine: $x^2 + 3x - 10$.",
+   "rationales": {
+    "A": "This multiplies $5 \\cdot (-2)$ as $+10$, dropping the negative sign.",
+    "C": "This combines $-2x + 5x$ as $-3x$, a sign error in the middle term.",
+    "D": "This multiplies only the first terms and the last terms, skipping the middle terms $5x - 2x$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same product with one digit changed: (x + 5)(x - 2) here and (x + 5)(x - 3) in the question that stays, with the same sign and missing-middle-term traps."
+  },
+  {
+   "id": "c-equivalent-expressions-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 1,
+   "prompt": "Which expression is equivalent to $x^2 - 49$?",
+   "choices": {
+    "A": "$(x - 49)(x + 1)$",
+    "B": "$(x - 7)(x + 7)$",
+    "C": "$(x + 7)^2$",
+    "D": "$(x - 7)^2$"
+   },
+   "answer": "B",
+   "explanation": "This is a difference of squares: $a^2 - b^2 = (a - b)(a + b)$ with $a = x$ and $b = 7$. So $x^2 - 49 = (x - 7)(x + 7)$. Expanding confirms: $x^2 + 7x - 7x - 49 = x^2 - 49$.",
+   "rationales": {
+    "A": "Expanding gives $x^2 - 48x - 49$, which has a large middle term.",
+    "C": "Expanding gives $x^2 + 14x + 49$, which has a middle term and a positive constant.",
+    "D": "Expanding gives $x^2 - 14x + 49$, which has a middle term and a positive constant."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same difference of squares, x^2 - 49, that the other live question already factors as (x + a)(x - a); 4x^2 - 25 also covers the pattern with a coefficient."
+  },
+  {
+   "id": "c-equivalent-expressions-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 1,
+   "prompt": "For $x \\ne -3$, the expression $\\frac{x^2 - 9}{x + 3}$ is equivalent to $x + k$, where $k$ is a constant. What is the value of $k$?",
+   "type": "free-response",
+   "answer": "-3",
+   "explanation": "Factor the numerator as a difference of squares: $x^2 - 9 = (x - 3)(x + 3)$. Cancel the common factor $x + 3$ (allowed since $x \\ne -3$) to get $x - 3$. So $x + k = x - 3$ and $k = -3$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same quadratic and same step as the question that stays: x^2 - 9 divided by x + 3 here, by x - 3 there; both only cancel one factor of the difference of squares."
+  },
+  {
+   "id": "c-equivalent-expressions-009",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "The expression $x^2 + 8x + 11$ can be written as $(x + h)^2 + k$. What is the value of $k$?",
+   "choices": {
+    "A": "$27$",
+    "B": "$-5$",
+    "C": "$5$",
+    "D": "$11$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: half of 8 is 4, and $4^2 = 16$. So $x^2 + 8x + 11 = (x^2 + 8x + 16) - 16 + 11 = (x + 4)^2 - 5$. Thus $h = 4$ and $k = -5$.",
+   "rationales": {
+    "A": "This adds 16 instead of subtracting it: $11 + 16 = 27$.",
+    "C": "This has the right size but the wrong sign; $11 - 16 = -5$.",
+    "D": "This keeps the original constant, forgetting that adding 16 to complete the square must be balanced."
+   },
+   "source": "original",
+   "reject_reason": "[template] Completing the square on a monic quadratic with new numbers. x^2 + 5x + 3 asks for the same k in the same form, and x^2 - 10x + 7 asks for the rewritten expression."
+  },
+  {
+   "id": "c-equivalent-expressions-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $\\frac{1}{x} + \\frac{2}{x + 1}$?",
+   "choices": {
+    "A": "$\\frac{3}{x(x + 1)}$",
+    "B": "$\\frac{3}{2x + 1}$",
+    "C": "$\\frac{x + 3}{x(x + 1)}$",
+    "D": "$\\frac{3x + 1}{x(x + 1)}$"
+   },
+   "answer": "D",
+   "explanation": "Use the common denominator $x(x + 1)$: $\\frac{x + 1}{x(x + 1)} + \\frac{2x}{x(x + 1)} = \\frac{3x + 1}{x(x + 1)}$. Check with $x = 1$: $1 + 1 = 2$ and $\\frac{4}{2} = 2$.",
+   "rationales": {
+    "A": "This uses the common denominator but forgets to multiply the numerators by the missing factors.",
+    "B": "This adds numerators and denominators separately, which is not how fractions add.",
+    "C": "This multiplies only one numerator by its missing factor: $(x + 1) + 2$ instead of $(x + 1) + 2x$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same sum with one numerator changed: 1/x + 2/(x + 1) here and 3/x + 2/(x + 1) in the question that stays, which also states a domain that this one omits."
+  },
+  {
+   "id": "c-equivalent-expressions-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "If $(ax + 5)(2x + b) = 6x^2 + 19x + 15$ for all values of $x$, where $a$ and $b$ are constants, what is the value of $a + b$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$8$",
+    "D": "$9$"
+   },
+   "answer": "A",
+   "explanation": "Expand: $(ax + 5)(2x + b) = 2ax^2 + (ab + 10)x + 5b$. Matching coefficients: $2a = 6$ gives $a = 3$, and $5b = 15$ gives $b = 3$. The middle term checks: $ab + 10 = 9 + 10 = 19$. So $a + b = 6$.",
+   "rationales": {
+    "B": "This takes $b = 2$ from the factor $2x$ rather than solving $5b = 15$.",
+    "C": "This takes $a = 5$ and $b = 3$, confusing the constant 5 with the coefficient $a$; the leading term would then be $10x^2$, not $6x^2$.",
+    "D": "This uses $a = 6$ and $b = 3$, but then the leading coefficient would be $2 \\cdot 6 = 12$, not 6."
+   },
+   "source": "original",
+   "reject_reason": "[template] Another match-the-coefficients product: the first and last terms give a and b, exactly as in the two that stay. Here the middle term is given, so it takes less work than they do."
+  },
+  {
+   "id": "c-equivalent-expressions-019",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "The expression $6x^2 + kx - 20$, where $k$ is a constant, can be written as $(2x - 5)(ax + b)$, where $a$ and $b$ are constants. What is the value of $k$?",
+   "choices": {
+    "A": "$-23$",
+    "B": "$-7$",
+    "C": "$4$",
+    "D": "$7$"
+   },
+   "answer": "B",
+   "explanation": "Matching the $x^2$-terms, $2a = 6$, so $a = 3$. Matching constants, $-5b = -20$, so $b = 4$. Then $(2x - 5)(3x + 4) = 6x^2 + 8x - 15x - 20 = 6x^2 - 7x - 20$, so $k = -7$.",
+   "rationales": {
+    "A": "This uses $b = -4$, which gives a constant of $+20$ instead of $-20$, and a middle term of $-8x - 15x$.",
+    "C": "This is the value of $b$, not the coefficient $k$.",
+    "D": "This has the right size but the wrong sign; the middle terms are $8x$ and $-15x$, which sum to $-7x$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Same set-up as (3x + 5)(2x - b) = 6x^2 + cx - 20: use the first and last terms, then find the middle coefficient. The polynomial, 6x^2 - 7x - 20, is also the one factored in another live question."
+  },
+  {
+   "id": "b-equivalent-expressions-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "Which expression is equivalent to $\\dfrac{3x^2 + 4x - 1}{x + 2}$, for $x > -2$?",
+   "choices": {
+    "A": "$3x - 2 + \\dfrac{3}{x + 2}$",
+    "B": "$3x + 10 + \\dfrac{19}{x + 2}$",
+    "C": "$3x - 2 - \\dfrac{5}{x + 2}$",
+    "D": "$3x - 2 - \\dfrac{1}{x + 2}$"
+   },
+   "answer": "A",
+   "explanation": "Divide: $3x(x + 2) = 3x^2 + 6x$, and subtracting leaves $-2x - 1$. Then $-2(x + 2) = -2x - 4$, and subtracting leaves $-1 - (-4) = 3$. So the quotient is $3x - 2$ with remainder $3$. Check: $(x + 2)(3x - 2) + 3 = 3x^2 + 4x - 4 + 3 = 3x^2 + 4x - 1$.",
+   "rationales": {
+    "B": "These are the quotient and remainder for division by $x - 2$, which results from using $x = 2$ instead of $x = -2$.",
+    "C": "This makes a sign error at the last subtraction step, computing $-1 - (-4)$ as $-5$ instead of $3$.",
+    "D": "This keeps the original constant $-1$ as the remainder, ignoring the $-4$ produced by multiplying $x + 2$ by $-2$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Routine division of a quadratic by a linear binomial with new numbers; two others that stay use the same quotient-plus-remainder form, one as an expression and one asking for the remainder."
+  },
+  {
+   "id": "b-equivalent-expressions-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "Which expression is equivalent to $\\dfrac{1}{\\frac{1}{x} + \\frac{1}{x+2}}$, for $x > 0$?",
+   "choices": {
+    "A": "$2x + 2$",
+    "B": "$\\dfrac{x^2 + 2x}{2x + 2}$",
+    "C": "$\\dfrac{2x + 2}{x^2 + 2x}$",
+    "D": "$\\dfrac{x^2 + 2x}{2}$"
+   },
+   "answer": "B",
+   "explanation": "First combine the fractions in the denominator using the common denominator $x(x+2)$: $\\frac{1}{x} + \\frac{1}{x+2} = \\frac{(x+2) + x}{x(x+2)} = \\frac{2x + 2}{x^2 + 2x}$. The original expression is the reciprocal of this sum, which is $\\frac{x^2 + 2x}{2x + 2}$.",
+   "rationales": {
+    "A": "This treats the reciprocal of a sum as the sum of the reciprocals, giving $x + (x + 2)$, which is not valid.",
+    "C": "This correctly adds the two fractions in the denominator but forgets to take the reciprocal of that sum.",
+    "D": "This adds the fractions by adding the numerators $1 + 1$ without rewriting them over a common denominator first."
+   },
+   "source": "original",
+   "reject_reason": "[published, template] Follows the released SAT Practice Test 1 (2015) item on 1/(1/(x + 2) + 1/(x + 3)), with the same choice set: the inverted fraction, the correct fraction and the bare numerator or denominator. The bank also has the x, y version and the parallel-resistor version."
+  }
+ ]
+}

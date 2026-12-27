@@ -93,6 +93,216 @@
    "explanation": "The constraints are $6x + 4y \\le 49$ and $x + y \\le 10$, and the profit is $30x + 20y = 5(6x + 4y)$. So the profit is at most $5 \\cdot 49 = 245$, and this bound is reached along the whole edge $6x + 4y = 49$ (between its corners), so the two corners tie. But $6x + 4y$ is even for whole numbers, so $6x + 4y \\le 48$ and the profit is at most $5 \\cdot 48 = 240$. This is reachable, for example with $x = 4$, $y = 6$ ($24 + 24 = 48$ units, 10 trays) or $x = 8$, $y = 0$. Rounding the corner $(4.5, 5.5)$ to $(5, 5)$ would need 50 units, which is too many. The greatest profit is $\\$240$.",
    "source": "original",
    "reject_reason": "[not-sat-style] A linear-programming puzzle whose only trap is parity: profit is $5(6x + 4y)$ and $6x + 4y$ can't equal 49. The exam doesn't ask students to maximise a quantity over a region of whole-number points. It is also not hard as intended, since filling the time with sandwich trays gives 8 trays and $240 at once, and \"6 half-hour units of kitchen time\" is unnatural."
+  },
+  {
+   "id": "c-linear-inequalities-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which inequality is equivalent to $3x - 4 > 11$?",
+   "choices": {
+    "A": "$x > 15$",
+    "B": "$x > 5$",
+    "C": "$x < 5$",
+    "D": "$x > \\frac{7}{3}$"
+   },
+   "answer": "B",
+   "explanation": "Add 4 to both sides: $3x > 15$. Divide both sides by 3, a positive number, so the inequality sign stays the same: $x > 5$. Check with $x = 6$: $18 - 4 = 14 > 11$.",
+   "rationales": {
+    "A": "This stops at $3x > 15$ and forgets to divide by 3.",
+    "C": "This flips the inequality sign, which is only necessary when multiplying or dividing by a negative number.",
+    "D": "This subtracts 4 from 11 instead of adding 4 to both sides, giving $3x > 7$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same bare two-step solve as $3x + 7 > 22$: same coefficient, both reach $3x > 15$, and the answer $x > 5$ is identical."
+  },
+  {
+   "id": "c-linear-inequalities-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "A van can carry at most 1,200 pounds. The driver weighs 180 pounds, and each package weighs 30 pounds. Which inequality represents the number of packages $p$ the van can carry along with the driver?",
+   "choices": {
+    "A": "$30 + 180p \\le 1200$",
+    "B": "$180 + 30p \\ge 1200$",
+    "C": "$180 + 30p \\le 1200$",
+    "D": "$180p + 30 \\ge 1200$"
+   },
+   "answer": "C",
+   "explanation": "The total weight is the driver's 180 pounds plus 30 pounds for each of $p$ packages, $180 + 30p$. \"At most 1,200\" means the total must be less than or equal to 1,200, so $180 + 30p \\le 1200$.",
+   "rationales": {
+    "A": "This swaps the weights, treating each package as 180 pounds and the driver as 30 pounds.",
+    "B": "This uses \"at least\" instead of \"at most,\" which would require the van to be overloaded.",
+    "D": "This both swaps the weights and reverses the direction of the inequality."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fixed amount plus a rate times the unknown, compared with a limit, choose the inequality: the calorie and phone-data questions already do exactly this, and other modelling items repeat it."
+  },
+  {
+   "id": "c-linear-inequalities-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "What is the greatest integer $n$ that satisfies $5n + 2 < 40$?",
+   "type": "free-response",
+   "answer": "7",
+   "explanation": "Subtract 2: $5n < 38$. Divide by 5: $n < 7.6$. The greatest integer less than 7.6 is 7. Check: $5(7) + 2 = 37 < 40$, but $5(8) + 2 = 42$, which is not less than 40.",
+   "source": "original",
+   "reject_reason": "[template] Bare drill for the greatest integer satisfying a two-step inequality; 0012 asks the same with $4n + 6 < 50$ plus a translation, and 0005 asks it with a sign reversal."
+  },
+  {
+   "id": "c-linear-inequalities-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which point $(x, y)$ is a solution to $y > 2x + 1$?",
+   "choices": {
+    "A": "$(2, 5)$",
+    "B": "$(1, 4)$",
+    "C": "$(3, 6)$",
+    "D": "$(0, 0)$"
+   },
+   "answer": "B",
+   "explanation": "Test each point. For $(1, 4)$: $2(1) + 1 = 3$, and $4 > 3$ is true. For the others, $5 > 5$, $0 > 1$, and $6 > 7$ are all false.",
+   "rationales": {
+    "A": "This point lies on the boundary line $y = 2x + 1$; since the inequality is strict, boundary points are not solutions.",
+    "C": "Substituting gives $6 > 7$, which is false; this point lies below the line.",
+    "D": "Substituting gives $0 > 1$, which is false; the origin lies below the line."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same one-step point check on a strict inequality of the form $y > 2x + b$; only the constant differs from $y > 2x - 3$, and this standard form should appear once."
+  },
+  {
+   "id": "c-linear-inequalities-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "Each month, Rosa pays a $\\$15$ membership fee plus $\\$4.50$ per class at a gym. She wants to spend no more than $\\$100$ per month. What is the maximum number of classes she can take in a month?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "Let $c$ be the number of classes: $15 + 4.5c \\le 100$. Subtract 15: $4.5c \\le 85$. Divide: $c \\le 18.\\overline{8}$. Since she can only take a whole number of classes, the maximum is 18. Check: $15 + 4.5(18) = 96 \\le 100$, but 19 classes cost $\\$100.50$.",
+   "source": "original",
+   "reject_reason": "[template] Flat fee plus a price per item within a budget, round down: the warehouse store and T-shirt questions are the same maths with new numbers, and the suitcase item repeats it again."
+  },
+  {
+   "id": "c-linear-inequalities-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "The solutions to $-3 < 2x + 5 \\le 11$ are all values of $x$ that satisfy which inequality?",
+   "choices": {
+    "A": "$-8 < x \\le 6$",
+    "B": "$-4 \\le x < 3$",
+    "C": "$-4 < x \\le 3$",
+    "D": "$-1 < x \\le 8$"
+   },
+   "answer": "C",
+   "explanation": "Subtract 5 from all three parts: $-8 < 2x \\le 6$. Divide all three parts by 2: $-4 < x \\le 3$. The endpoint $-4$ is excluded and 3 is included, matching the original strict and non-strict signs.",
+   "rationales": {
+    "A": "This stops after subtracting 5 and forgets to divide each part by 2.",
+    "B": "This swaps which endpoint is included; the original $<$ and $\\le$ must stay with the same sides.",
+    "D": "This divides by 2 before subtracting 5 from each part, mishandling the order of operations."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-explanation] Same solve as $-1 < 2x + 3 \\le 9$: same coefficient, same sign pattern, same upper bound 3. Also, the mistake described for $-1 < x \\le 8$ (dividing by 2 before subtracting 5) gives $-6.5 < x \\le 0.5$, not that choice."
+  },
+  {
+   "id": "b-linear-inequalities-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The point $(x, y)$ satisfies all three inequalities $x + y \\le 10$, $x - y \\ge 2$, and $y \\ge 1$. What is the greatest possible value of $2x + y$?",
+   "choices": {
+    "A": "$19$",
+    "B": "$16$",
+    "C": "$20$",
+    "D": "$7$"
+   },
+   "answer": "A",
+   "explanation": "The region is a triangle. Its corners come from pairs of boundary lines: $x + y = 10$ and $y = 1$ give $(9, 1)$; $x + y = 10$ and $x - y = 2$ give $(6, 4)$; $x - y = 2$ and $y = 1$ give $(3, 1)$. A linear expression is greatest at a corner. The values of $2x + y$ are $19$, $16$, and $7$, so the greatest possible value is 19. Another way: $2x + y = (x + y) + x \\le 10 + 9 = 19$, using $x \\le 10 - y \\le 9$.",
+   "rationales": {
+    "B": "This evaluates $2x + y$ at $(6, 4)$, where the two slanted boundary lines meet, but that corner is not where $2x + y$ is greatest.",
+    "C": "This takes $x = 10$ from the first inequality, but $y \\ge 1$ forces $x \\le 9$, so $x$ can never be 10.",
+    "D": "This is the value at the corner $(3, 1)$, which gives the least value of $2x + y$ in the region, not the greatest."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Maximising the objective $2x + y$ over a triangle by comparing its corners is linear programming, an optimisation puzzle the SAT doesn't set; it asks for the extreme of one variable in a system, which the bank already covers."
+  },
+  {
+   "id": "b-linear-inequalities-0130",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The integers $x$ and $y$ are both nonnegative and satisfy $x \\ge 2y$ and $x + y \\ge 7$. What is the least possible value of $3x + 2y$?",
+   "answer": "19",
+   "explanation": "Because $y$ has the smaller coefficient, use as much $y$ as possible. With $x + y \\ge 7$ and $x \\ge 2y$, the smallest $x$ for a given $y$ is the larger of $2y$ and $7 - y$. Check: $y = 0$ needs $x = 7$, giving 21; $y = 1$ needs $x = 6$, giving 20; $y = 2$ needs $x = 5$, giving 19; $y = 3$ needs $x = 6$, giving 24, and larger $y$ only gives more. The least value is 19, at $x = 5$ and $y = 2$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Abstract integer optimisation with no context: minimise $3x + 2y$ over lattice points by testing $y = 0, 1, 2, 3$ in turn. The difficulty is only chasing cases, as the explanation's own list shows, which the exam doesn't ask for."
+  },
+  {
+   "id": "b-linear-inequalities-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A school needs seats for 220 people on a field trip. It can rent vans that seat 12 people for $\\$150$ each and buses that seat 40 people for $\\$460$ each, but only 4 buses are available. What is the least possible total rental cost for enough vehicles to seat everyone?",
+   "choices": {
+    "A": "$\\$2{,}440$",
+    "B": "$\\$2{,}730$",
+    "C": "$\\$2{,}590$",
+    "D": "$\\$2{,}760$"
+   },
+   "answer": "C",
+   "explanation": "A bus costs $\\$460 \\div 40 = \\$11.50$ per seat and a van costs $\\$150 \\div 12 = \\$12.50$ per seat, so use as many buses as allowed. Four buses seat 160 people, leaving 60. Vans must satisfy $12v \\ge 60$, so $v \\ge 5$. The cost is $4(460) + 5(150) = 1{,}840 + 750 = \\$2{,}590$. With 3 buses, 9 vans are needed and the cost is $\\$2{,}730$, which is more.",
+   "rationales": {
+    "A": "This pairs the 4 buses with only 4 vans, which seat $160 + 48 = 208$ people, fewer than the 220 who need seats.",
+    "B": "This uses only 3 buses and 9 vans; a bus seats 40 for less per seat than vans do, so using all 4 buses is cheaper.",
+    "D": "This rents 6 buses, ignoring the condition that only 4 buses are available."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A cost-minimising puzzle: compare cost per seat, use up the bus limit, round up the vans, then rule out other vehicle combinations case by case. That is optimisation with a story of many numbers, not a linear inequality to set up or solve."
+  },
+  {
+   "id": "b-linear-inequalities-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A snack mix is made from $a$ ounces of almonds and $c$ ounces of dried cherries. Each ounce of almonds has 6 grams of protein and 1 gram of sugar, and each ounce of dried cherries has 1 gram of protein and 9 grams of sugar. The mix must weigh at most 10 ounces, contain at least 30 grams of protein, and contain at most 40 grams of sugar. Which of the following mixes meets all three requirements?",
+   "choices": {
+    "A": "5 ounces of almonds and 3 ounces of cherries",
+    "B": "4 ounces of almonds and 4 ounces of cherries",
+    "C": "6 ounces of almonds and 4 ounces of cherries",
+    "D": "7 ounces of almonds and 3.5 ounces of cherries"
+   },
+   "answer": "A",
+   "explanation": "The requirements are $a + c \\le 10$, $6a + c \\ge 30$, and $a + 9c \\le 40$. For 5 ounces of almonds and 3 ounces of cherries: the weight is $5 + 3 = 8 \\le 10$, the protein is $6(5) + 3 = 33 \\ge 30$, and the sugar is $5 + 9(3) = 32 \\le 40$. All three hold. Each other mix fails exactly one requirement.",
+   "rationales": {
+    "B": "This mix has only $6(4) + 4 = 28$ grams of protein, which is less than the required 30 grams.",
+    "C": "This mix meets the weight and protein limits but has $6 + 9(4) = 42$ grams of sugar, more than 40 grams.",
+    "D": "This mix has enough protein and little enough sugar, but it weighs 10.5 ounces, more than the 10-ounce limit."
+   },
+   "source": "original",
+   "reject_reason": "[template, unrealistic] Checks four listed pairs against several constraints, as the bakery and greenhouse questions and others do; a third condition only adds arithmetic. Dried cherries also have roughly twice the 9 grams of sugar per ounce stated here."
   }
  ]
 }

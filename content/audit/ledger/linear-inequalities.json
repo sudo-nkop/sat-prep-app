@@ -17,7 +17,20 @@
    "b-linear-inequalities-0190",
    "b-linear-inequalities-0194",
    "b-linear-inequalities-0198",
-   "b-linear-inequalities-0201"
+   "b-linear-inequalities-0201",
+   "c-linear-inequalities-002",
+   "c-linear-inequalities-006",
+   "c-linear-inequalities-009",
+   "c-linear-inequalities-010",
+   "c-linear-inequalities-013",
+   "b-linear-inequalities-0121",
+   "b-linear-inequalities-0122",
+   "b-linear-inequalities-0123",
+   "b-linear-inequalities-0124",
+   "b-linear-inequalities-0128",
+   "b-linear-inequalities-0135",
+   "b-linear-inequalities-0136",
+   "b-linear-inequalities-0142"
   ]
  },
  "changed": {
@@ -115,6 +128,140 @@
    ],
    "why": "A linear-programming puzzle whose only trap is parity: profit is $5(6x + 4y)$ and $6x + 4y$ can't equal 49. The exam doesn't ask students to maximise a quantity over a region of whole-number points. It is also not hard as intended, since filling the time with sandwich trays gives 8 trays and $240 at once, and \"6 half-hour units of kitchen time\" is unnatural.",
    "night": "1227"
+  },
+  "c-linear-inequalities-001": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same bare two-step solve as $3x + 7 > 22$: same coefficient, both reach $3x > 15$, and the answer $x > 5$ is identical.",
+   "dup_of": [
+    "b-linear-inequalities-0001"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-003": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fixed amount plus a rate times the unknown, compared with a limit, choose the inequality: the calorie and phone-data questions already do exactly this, and other modelling items repeat it.",
+   "dup_of": [
+    "b-linear-inequalities-0035",
+    "b-linear-inequalities-0036"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Bare drill for the greatest integer satisfying a two-step inequality; 0012 asks the same with $4n + 6 < 50$ plus a translation, and 0005 asks it with a sign reversal.",
+   "dup_of": [
+    "b-linear-inequalities-0012",
+    "b-linear-inequalities-0005"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-005": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same one-step point check on a strict inequality of the form $y > 2x + b$; only the constant differs from $y > 2x - 3$, and this standard form should appear once.",
+   "dup_of": [
+    "b-linear-inequalities-0017"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-007": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Flat fee plus a price per item within a budget, round down: the warehouse store and T-shirt questions are the same maths with new numbers, and the suitcase item repeats it again.",
+   "dup_of": [
+    "b-linear-inequalities-0013",
+    "b-linear-inequalities-0014"
+   ],
+   "night": "1227"
+  },
+  "c-linear-inequalities-008": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "wrong-explanation"
+   ],
+   "why": "Same solve as $-1 < 2x + 3 \\le 9$: same coefficient, same sign pattern, same upper bound 3. Also, the mistake described for $-1 < x \\le 8$ (dividing by 2 before subtracting 5) gives $-6.5 < x \\le 0.5$, not that choice.",
+   "dup_of": [
+    "b-linear-inequalities-0031"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0125": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The stem asks what 'must be true'. Since $p = 3$ and $q < 8$ always hold, the weaker statement '$p = 3$ and $q \\le 8$' must also be true, so two choices are defensible. Asking for all possible values leaves only the exact description.",
+   "patch": {
+    "prompt": [
+     [
+      "which of the following must be true?",
+      "which of the following describes all possible values of $p$ and $q$?"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0127": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Maximising the objective $2x + y$ over a triangle by comparing its corners is linear programming, an optimisation puzzle the SAT doesn't set; it asks for the extreme of one variable in a system, which the bank already covers.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0129": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 10 calls $v \\le 2b$ 'at least twice as many vases as bowls', but that phrase means $v \\ge 2b$, which would give 12, not 10. It also never shows how 10 arises or why it fails.",
+   "patch": {
+    "rationales.C": "This puts the 2 on the wrong side, using $v \\le 2b$ instead of $b \\ge 2v$. Then $2b$ can be as small as $v$, so $v + 5v \\le 60$ gives $v \\le 10$. In fact, 10 vases require at least 20 bowls, which would take $40 + 50 = 90$ pounds of clay."
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0130": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Abstract integer optimisation with no context: minimise $3x + 2y$ over lattice points by testing $y = 0, 1, 2, 3$ in turn. The difficulty is only chasing cases, as the explanation's own list shows, which the exam doesn't ask for.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0132": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A cost-minimising puzzle: compare cost per seat, use up the bus limit, round up the vans, then rule out other vehicle combinations case by case. That is optimisation with a story of many numbers, not a linear inequality to set up or solve.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0133": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "unrealistic"
+   ],
+   "why": "Checks four listed pairs against several constraints, as the bakery and greenhouse questions and others do; a third condition only adds arithmetic. Dried cherries also have roughly twice the 9 grams of sugar per ounce stated here.",
+   "dup_of": [
+    "b-linear-inequalities-0068",
+    "b-linear-inequalities-0071"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -122,10 +269,16 @@
    "night": "1227",
    "batch": "linear-inequalities-02",
    "text": "Over-used: whole-number puzzles. Six items (0181, 0191, 0193, 0195, 0199, 0200) are solved by listing cases or maximising over integers, and the skill has many more optimisation stories, so don't replace them with another. The best items turn a statement about a solution set into a condition on a constant: 0185 (region reaches Quadrant I), 0194 (a whole line inside the graph), 0198 (slope from three bounds), 0201 (true for every nonnegative x). Missing: testing the rows of a table of values against an inequality, and comparing two models in context at the hard level. 0193 without the integer condition on x (answer 10) would make a sound hard item."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-inequalities-01",
+   "text": "The batch over-uses bare two-step solves, fee-plus-rate budgets with rounding, listed-pair checks and integer optimisation dressed up as hard. Its best questions turn a condition on a constant into an equation or inequality: every solution of one inequality also solving another (10), a solution set that forces a negative coefficient (14), exactly four integer solutions (15), and a two-constraint story whose conclusion must hold in every plan (24). Replacements should use unknown constants, solution sets linked across two inequalities, tables or graphs of solution regions, and short contexts where one substitution between two constraints decides. Avoid objective functions, case lists and another flat-fee budget."
   }
  ],
  "batches": [
-  "02"
+  "02",
+  "01"
  ],
  "ratings": {
   "b-linear-inequalities-0143": [
@@ -182,6 +335,36 @@
    3,
    2,
    2
+  ],
+  "c-linear-inequalities-013": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0121": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0122": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0124": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0125": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0129": [
+   3,
+   2,
+   3
   ]
  }
 }

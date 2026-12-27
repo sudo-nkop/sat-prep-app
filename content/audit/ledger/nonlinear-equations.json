@@ -1,0 +1,175 @@
+{
+ "topic": "nonlinear-equations",
+ "keep": {
+  "1227": [
+   "c-nonlinear-equations-003",
+   "c-nonlinear-equations-005",
+   "c-nonlinear-equations-007",
+   "c-nonlinear-equations-010",
+   "c-nonlinear-equations-011",
+   "c-nonlinear-equations-012",
+   "c-nonlinear-equations-013",
+   "c-nonlinear-equations-016",
+   "c-nonlinear-equations-017",
+   "c-nonlinear-equations-019",
+   "c-nonlinear-equations-021",
+   "b-nonlinear-equations-0121",
+   "b-nonlinear-equations-0122",
+   "b-nonlinear-equations-0123",
+   "b-nonlinear-equations-0124",
+   "b-nonlinear-equations-0125"
+  ]
+ },
+ "changed": {
+  "c-nonlinear-equations-001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Factoring a monic quadratic with integer roots and reading off the solutions; b-0001 and c-011 ask exactly this with new numbers, and x^2 - 5x + 6 is the stock worksheet example.",
+   "dup_of": [
+    "b-nonlinear-equations-0001",
+    "c-nonlinear-equations-011"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-002": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Dividing 49 by 2 gives 24.5, not -24.5, and the rationale for -49 never says how -49 arises; both leave out the step where the sign is changed to fit x < 0.",
+   "patch": {
+    "rationales.C": "This divides 49 by 2 to get 24.5 instead of taking a square root, then makes the result negative to fit $x < 0$; $(-24.5)^2 = 600.25$, not 49.",
+    "rationales.D": "This treats $x^2 = 49$ as if it were $x = 49$, then makes the result negative to get $-49$; $(-49)^2 = 2401$, not 49."
+   },
+   "night": "1227"
+  },
+  "c-nonlinear-equations-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The equation sqrt(x + 5) = 4 in b-0018 is this question with two numbers changed, and b-0021 repeats the same square-then-subtract routine with a coefficient; the one-step radical form needs to appear only once.",
+   "dup_of": [
+    "b-nonlinear-equations-0018",
+    "b-nonlinear-equations-0021"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-006": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "12/x = 3 is the first step of b-0049, 12/(x + 1) = 3, with the same 12 and 3; a student who has done b-0049 has done this one and more.",
+   "dup_of": [
+    "b-nonlinear-equations-0049"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-008": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "3^x = 81 is b-0007 (3^(2x) = 81) without the last division: the same base, the same 81 and the same rewriting as 3^4, so it adds nothing to that question.",
+   "dup_of": [
+    "b-nonlinear-equations-0007"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-009": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Sum of the solutions of a quadratic by the -b/a rule; b-0065 and b-0068 test the same rule and each adds a real step (a leading coefficient, a rearrangement) that this one lacks.",
+   "dup_of": [
+    "b-nonlinear-equations-0065",
+    "b-nonlinear-equations-0068"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-014": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "b-0041 uses the identical pair y = x^2 - 1 and y = x + 1 and also asks for a common point, so the equations, the work and the solution set are all the same.",
+   "dup_of": [
+    "b-nonlinear-equations-0041"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Set a parabola equal to a second graph and solve discriminant = 0 for one constant; b-0121, b-0123 and b-0124 do exactly this with a harder place for the constant, and this is the plainest of the four.",
+   "dup_of": [
+    "b-nonlinear-equations-0121",
+    "b-nonlinear-equations-0123",
+    "b-nonlinear-equations-0124"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-022": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Isolate the radical, square, factor and reject the extraneous root: the same routine as b-0071 (sqrt(4x + 1) + 1 = x), and c-012 tests the same extraneous-root check, with b-0069 and b-0070 as well.",
+   "dup_of": [
+    "b-nonlinear-equations-0071",
+    "c-nonlinear-equations-012"
+   ],
+   "night": "1227"
+  },
+  "c-nonlinear-equations-026": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A parabola and a line that do not intersect, discriminant < 0, find the constant; b-0122 has almost the same stem and b-0164 the same condition, both with a leading coefficient that makes the algebra less automatic.",
+   "dup_of": [
+    "b-nonlinear-equations-0122",
+    "b-nonlinear-equations-0164"
+   ],
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "nonlinear-equations-01",
+   "text": "All keys are right and the rationales mostly hold up; the problem is repetition. The batch over-uses one-step drills (square root, reciprocal, same-base power, monic factoring) and 'set equal, use the discriminant' with a line and a parabola. Its best questions move the constant somewhere less routine (slope in 22, leading coefficient in 24) or plant an honest trap (dividing by x in 16, the excluded value in 18, a negative slope in 26). Replacements should avoid the bare 'What is the solution to' stem: use formulas rearranged for one variable, systems read from a graph or table, constants tied to a condition other than tangency, solutions in terms of another constant, and short contexts that ask what a solution means."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-nonlinear-equations-011": [
+   2,
+   1,
+   1
+  ],
+  "c-nonlinear-equations-016": [
+   2,
+   1,
+   1
+  ],
+  "c-nonlinear-equations-019": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0122": [
+   3,
+   2,
+   3
+  ]
+ }
+}
