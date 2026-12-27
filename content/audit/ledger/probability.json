@@ -1,0 +1,203 @@
+{
+ "topic": "probability",
+ "keep": {
+  "1227": [
+   "c-probability-003",
+   "b-probability-0139",
+   "b-probability-0154",
+   "b-probability-0157",
+   "b-probability-0162",
+   "b-probability-0170",
+   "b-probability-0182",
+   "b-probability-0186",
+   "b-probability-0187",
+   "b-probability-0189",
+   "b-probability-0192",
+   "b-probability-0194",
+   "b-probability-0195"
+  ]
+ },
+ "changed": {
+  "c-probability-001": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same one-step draw of a blue object from a bag of red, blue and green objects as b-probability-0001 (6 red, 4 blue, 10 green). It is also weaker: choices B and C are the same number, since 3/9 = 1/3.",
+   "dup_of": [
+    "b-probability-0001"
+   ],
+   "night": "1227"
+  },
+  "c-probability-002": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same maths and set-up as b-probability-0002 (equal outcomes 1 to 8, greater than 5): count the outcomes above a cutoff. b-probability-0012 uses this exact event, a cube showing more than 4. The line 'Give your answer as a fraction' is also not SAT wording and contradicts the accepted decimals.",
+   "dup_of": [
+    "b-probability-0002"
+   ],
+   "night": "1227"
+  },
+  "c-probability-005": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Needs two draws without replacement and a product of probabilities. The Digital SAT only asks about one random selection, so no small edit saves the idea.",
+   "night": "1227"
+  },
+  "b-probability-0124": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Needs a product over three successive draws without replacement (first faulty chip on the third test). The Digital SAT only asks about one random selection.",
+   "night": "1227"
+  },
+  "b-probability-0127": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Solves a one-variable quadratic inequality and then compares interval lengths for a randomly chosen real number. SAT probability uses counts, tables or areas, and the exam does not ask for solution intervals of quadratic inequalities; this is a contest-style hybrid.",
+   "night": "1227"
+  },
+  "b-probability-0135": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Depends on two independent draws with replacement and squaring the single-draw probability. The Digital SAT only asks about one random selection; with one draw the question loses its idea.",
+   "night": "1227"
+  },
+  "b-probability-0136": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Asks for the probability on the second of two draws without replacement, solved by a case tree or a symmetry trick. The Digital SAT only asks about one random selection.",
+   "night": "1227"
+  },
+  "b-probability-0138": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Total, two group totals and one overlap given in words, then fill the two-way table and condition on a complement: the same maths as b-probability-0122 (400 app users) and b-probability-0133 (1,200 emails), with a new story. Only the 45% step differs, and that is routine.",
+   "dup_of": [
+    "b-probability-0122",
+    "b-probability-0133"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0141": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "An 'at least one success' question over repeated independent trials, solved with 1 - 0.4^n. The Digital SAT does not test repeated trials or the at-least-one complement trick.",
+   "night": "1227"
+  },
+  "b-probability-0159": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two groups with a success rate each, then find one group's share of the successes: the same weighted-parts calculation as b-probability-0164 (home and away wins) and b-probability-0172 (two orchard crews). Giving a 5:3 ratio in place of the counts adds only a routine step.",
+   "dup_of": [
+    "b-probability-0164",
+    "b-probability-0172"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0181": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The answer 1/4 is the 0.25 printed in the stem, so a student who just copies the given number scores the point. Changing the difference to 0.20 keeps the reasoning and whole-number counts (48 and 48) and makes the answer 4/13.",
+   "patch": {
+    "prompt": [
+     [
+      "is $0.25$ greater",
+      "is $0.20$ greater"
+     ]
+    ],
+    "answer": "4/13",
+    "accept": [
+     ".3076",
+     ".3077",
+     "0.307",
+     "0.308",
+     "0.3076",
+     "0.3077"
+    ],
+    "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.20$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.20$, so $a=b=48$. Then $80-48=32$ burned plots and $120-48=72$ unburned plots have no seedlings, so 104 plots have no seedlings. The probability is $\\frac{32}{104}=\\frac{4}{13}$."
+   },
+   "night": "1227",
+   "old_answer": "1/4"
+  },
+  "b-probability-0191": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Choice 75 satisfies both stated inequalities and fails only because 37.5 students cannot pass, a hidden parity trick that punishes a student who did all the intended maths. Replacing it with 120, which fails the 60% condition, lets the two inequalities decide.",
+   "patch": {
+    "choices.C": "120",
+    "rationales.C": "With 120 students, only 105 of 180 students passed, about $58.3\\%$. Averaging $75\\%$ and $50\\%$ to get $62.5\\%$ ignores the different section sizes.",
+    "explanation": [
+     [
+      "Also $0.5y$ must be a whole number, so $y$ is even. Of the choices, only 72 is even and between 45 and 90.",
+      "Of the choices, only 72 is greater than 45 and at most 90."
+     ]
+    ]
+   },
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "probability-01",
+   "text": "The batch over-uses compound events (two or more draws, repeated trials), which the exam does not test, and two-way tables told in words with a new story each time. Its best questions turn a condition into an equation and then ask a separate conditional question: 19, 20 and 25, and 21, 23 and 24 test structure and must-be-true reasoning without heavy arithmetic. Watch 18: b-probability-0197 and b-probability-0199 look like the same k-table, so at most one of those two should stay beside it. The skill needs more single-selection questions with unknown counts, answers in terms of constants, interpretation of a stated conditional probability in context, and simple area models."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-probability-003": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0139": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0154": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0157": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0162": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0170": [
+   3,
+   2,
+   2
+  ]
+ }
+}

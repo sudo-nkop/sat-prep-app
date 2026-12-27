@@ -9,13 +9,17 @@
    "difficulty": 3,
    "passage": "| Plot type | Seedlings present | No seedlings | Total |\n| Burned |  |  | 80 |\n| Unburned |  |  | 120 |\n| Total |  |  | 200 |",
    "type": "free-response",
-   "prompt": "After a wildfire season, an ecologist surveyed 200 forest plots and recorded whether each plot had burned and whether fireweed seedlings were present. Some entries in the table are missing. The probability that a randomly selected burned plot has seedlings is $0.25$ greater than the probability that a randomly selected unburned plot has seedlings. Also, exactly half of the plots with seedlings are burned plots. If one of the plots with no seedlings is selected at random, what is the probability that it is a burned plot?",
-   "answer": "1/4",
+   "prompt": "After a wildfire season, an ecologist surveyed 200 forest plots and recorded whether each plot had burned and whether fireweed seedlings were present. Some entries in the table are missing. The probability that a randomly selected burned plot has seedlings is $0.20$ greater than the probability that a randomly selected unburned plot has seedlings. Also, exactly half of the plots with seedlings are burned plots. If one of the plots with no seedlings is selected at random, what is the probability that it is a burned plot?",
+   "answer": "4/13",
    "accept": [
-    ".25",
-    "0.25"
+    ".3076",
+    ".3077",
+    "0.307",
+    "0.308",
+    "0.3076",
+    "0.3077"
    ],
-   "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.25$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.25$, so $a=b=60$. Then $80-60=20$ burned plots and $120-60=60$ unburned plots have no seedlings, so 80 plots have no seedlings. The probability is $\\frac{20}{80}=\\frac{1}{4}$.",
+   "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.20$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.20$, so $a=b=48$. Then $80-48=32$ burned plots and $120-48=72$ unburned plots have no seedlings, so 104 plots have no seedlings. The probability is $\\frac{32}{104}=\\frac{4}{13}$.",
    "source": "original"
   },
   {
@@ -193,14 +197,14 @@
    "choices": {
     "A": "72",
     "B": "40",
-    "C": "75",
+    "C": "120",
     "D": "96"
    },
    "answer": "A",
-   "explanation": "Section 1 has $0.75(60)=45$ students who passed and section 2 has $0.5y$. The combined condition $\\frac{45+0.5y}{60+y}\\ge0.6$ gives $45+0.5y\\ge36+0.6y$, so $y\\le90$. The second condition $\\frac{0.5y}{45+0.5y}>\\frac{1}{3}$ gives $1.5y>45+0.5y$, so $y>45$. Also $0.5y$ must be a whole number, so $y$ is even. Of the choices, only 72 is even and between 45 and 90.",
+   "explanation": "Section 1 has $0.75(60)=45$ students who passed and section 2 has $0.5y$. The combined condition $\\frac{45+0.5y}{60+y}\\ge0.6$ gives $45+0.5y\\ge36+0.6y$, so $y\\le90$. The second condition $\\frac{0.5y}{45+0.5y}>\\frac{1}{3}$ gives $1.5y>45+0.5y$, so $y>45$. Of the choices, only 72 is greater than 45 and at most 90.",
    "rationales": {
     "B": "With 40 students, section 2 has only 20 of the 65 students who passed, less than one-third of them.",
-    "C": "This value fits both inequalities, but exactly half of 75 students is 37.5, which cannot be a number of students.",
+    "C": "With 120 students, only 105 of 180 students passed, about $58.3\\%$. Averaging $75\\%$ and $50\\%$ to get $62.5\\%$ ignores the different section sizes.",
     "D": "With 96 students, only 93 of 156 students passed, about $59.6\\%$, which is below the required $60\\%$."
    },
    "source": "original"

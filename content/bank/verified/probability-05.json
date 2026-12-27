@@ -65,29 +65,6 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0124",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "A tray holds 8 microchips, and 3 of them are faulty. A technician tests the chips one at a time, in a random order, without putting any tested chip back, and stops as soon as a faulty chip is found. What is the probability that the third chip tested is the first faulty chip found?",
-   "choices": {
-    "A": "$\\frac{75}{512}$",
-    "B": "$\\frac{5}{28}$",
-    "C": "$\\frac{15}{56}$",
-    "D": "$\\frac{5}{14}$"
-   },
-   "answer": "B",
-   "explanation": "The first two chips must work and the third must be faulty. The first chip works with probability $\\frac{5}{8}$; then 4 of the remaining 7 work, so $\\frac{4}{7}$; then 3 of the remaining 6 are faulty, so $\\frac{3}{6}$. The product is $\\frac{5}{8}\\cdot\\frac{4}{7}\\cdot\\frac{3}{6}=\\frac{60}{336}=\\frac{5}{28}$.",
-   "rationales": {
-    "A": "This is $\\left(\\frac{5}{8}\\right)^2\\cdot\\frac{3}{8}$, which treats the tests as if each chip were put back, ignoring that the tray shrinks after each test.",
-    "C": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, the probability that the second chip is the first faulty one, which stops one chip too early.",
-    "D": "This is $\\frac{5}{8}\\cdot\\frac{4}{7}$, the probability that the first two chips work. It leaves out the requirement that the third chip is faulty."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-probability-0125",
    "tier": "bank",
    "section": "math",
@@ -130,29 +107,6 @@
     "A": "This uses a circle of radius 6 meters, as if the 3 meters were a radius doubled into a diameter, giving area $36\\pi$.",
     "C": "This compares lengths, 3 meters out of 10 meters, instead of comparing the areas of the watered circle and the square.",
     "D": "This uses $3^2=9$ as the circle's area, forgetting to multiply the squared radius by $\\pi$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0127",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "A real number $x$ is selected at random from the interval $-5\\le x\\le 10$. What is the probability that $x^2<3x+10$?",
-   "choices": {
-    "A": "$\\frac{7}{15}$",
-    "B": "$\\frac{8}{15}$",
-    "C": "$\\frac{1}{2}$",
-    "D": "$\\frac{1}{3}$"
-   },
-   "answer": "A",
-   "explanation": "Rewrite the inequality as $x^2-3x-10<0$, which factors as $(x-5)(x+2)<0$. The product is negative between the roots, so $-2<x<5$, an interval of length 7. The whole interval from $-5$ to $10$ has length 15, so the probability is $\\frac{7}{15}$.",
-   "rationales": {
-    "B": "This is the probability that $x^2\\ge 3x+10$, the length outside the solution interval, which is the complement of what is asked.",
-    "C": "This uses only the nonnegative part of the solution, $0<x<5$, and divides by 10, ignoring the negative values in both.",
-    "D": "This uses only $0<x<5$, a length of 5, out of 15. It drops the solutions between $-2$ and $0$."
    },
    "source": "original"
   },
@@ -302,52 +256,6 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0135",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "A podcast app's shuffle feature chooses items from a list that contains 4 podcast episodes and $m$ music tracks. The app chooses one item at random, plays it, and then chooses again at random from the full list, so an item can repeat. If the probability that both chosen items are podcast episodes is $\\frac{1}{9}$, what is the value of $m$?",
-   "choices": {
-    "A": "$12$",
-    "B": "$32$",
-    "C": "$36$",
-    "D": "$8$"
-   },
-   "answer": "D",
-   "explanation": "Because the item can repeat, the two choices are independent, and each is a podcast with probability $\\frac{4}{4+m}$. So $\\left(\\frac{4}{4+m}\\right)^2=\\frac{1}{9}$, which gives $\\frac{4}{4+m}=\\frac{1}{3}$. Then $4+m=12$, so $m=8$.",
-   "rationales": {
-    "A": "This is the total number of items in the list, $4+8$, rather than the number of music tracks $m$.",
-    "B": "This solves $\\frac{4}{4+m}=\\frac{1}{9}$, using one choice instead of squaring the probability for two independent choices.",
-    "C": "This is the list total that would make one choice have probability $\\frac{1}{9}$; it never accounts for the two choices."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0136",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "An office has 12 laptops available to lend, and 3 of them are refurbished. A manager lends one laptop chosen at random and then lends a second laptop chosen at random from those remaining. What is the probability that the second laptop lent is refurbished?",
-   "choices": {
-    "A": "$\\frac{1}{4}$",
-    "B": "$\\frac{2}{11}$",
-    "C": "$\\frac{3}{11}$",
-    "D": "$\\frac{1}{22}$"
-   },
-   "answer": "A",
-   "explanation": "Split by the first laptop. Refurbished first, then refurbished: $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}$. Not refurbished first, then refurbished: $\\frac{9}{12}\\cdot\\frac{3}{11}=\\frac{27}{132}$. The total is $\\frac{33}{132}=\\frac{1}{4}$, the same as the chance for the first laptop, since before any laptop is seen each position is equally likely to hold any laptop.",
-   "rationales": {
-    "B": "This is $\\frac{2}{11}$, which assumes the first laptop was refurbished. The first laptop is unknown, so both cases must be counted.",
-    "C": "This is $\\frac{3}{11}$, which assumes the first laptop was not refurbished instead of weighting both possible first laptops.",
-    "D": "This is $\\frac{3}{12}\\cdot\\frac{2}{11}$, the probability that both laptops are refurbished, not just the second one."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-probability-0137",
    "tier": "bank",
    "section": "math",
@@ -364,29 +272,6 @@
     "0.767"
    ],
    "explanation": "There are $\\frac{150}{6}=25$ multiples of 6 and $\\frac{150}{10}=15$ multiples of 10. Numbers that are multiples of both are multiples of 30, and there are 5 of them, so $25+15-5=35$ integers are multiples of 6 or 10. That leaves $150-35=115$, so the probability is $\\frac{115}{150}=\\frac{23}{30}$.",
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0138",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "In a sleep study, 500 adults were asked about their habits. Of these adults, 220 drink coffee every day, and $45\\%$ of all 500 adults reported sleeping fewer than 7 hours per night. Of the daily coffee drinkers, 121 reported sleeping fewer than 7 hours per night. If one of the adults who reported sleeping at least 7 hours per night is selected at random, what is the probability that the adult does NOT drink coffee every day?",
-   "choices": {
-    "A": "$\\frac{22}{35}$",
-    "B": "$\\frac{16}{25}$",
-    "C": "$\\frac{44}{125}$",
-    "D": "$\\frac{9}{25}$"
-   },
-   "answer": "B",
-   "explanation": "Adults sleeping fewer than 7 hours: $0.45(500)=225$, so $500-225=275$ sleep at least 7 hours. Non-coffee drinkers: $500-220=280$. Of the 225 short sleepers, $225-121=104$ are non-coffee drinkers, so $280-104=176$ non-coffee drinkers sleep at least 7 hours. The probability is $\\frac{176}{275}=\\frac{16}{25}$.",
-   "rationales": {
-    "A": "This is $\\frac{176}{280}$, the probability that a non-coffee drinker sleeps at least 7 hours. It reverses the condition.",
-    "C": "This is $\\frac{176}{500}$, which divides by all 500 adults instead of only the 275 adults who sleep at least 7 hours.",
-    "D": "This is $\\frac{99}{275}$, the share of the at-least-7-hours group who are daily coffee drinkers, the opposite group."
-   },
    "source": "original"
   },
   {
@@ -433,19 +318,6 @@
     "B": "This uses 12 lizards for both catches, as if the first lizard were returned before the second catch.",
     "D": "This is 1 minus the probability that both are tagged, which wrongly includes the case where neither lizard is tagged."
    },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0141",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "Each time a smart thermostat tries to connect to a home network, the attempt succeeds with probability $0.6$, independently of other attempts. What is the fewest number of attempts for which the probability that at least one attempt succeeds is greater than $0.95$?",
-   "type": "free-response",
-   "answer": "4",
-   "explanation": "The probability that all $n$ attempts fail is $0.4^n$, so the probability of at least one success is $1-0.4^n$. For 3 attempts, $1-0.4^3=1-0.064=0.936$, which is not greater than $0.95$. For 4 attempts, $1-0.4^4=1-0.0256=0.9744$, which is. So the fewest number is 4.",
    "source": "original"
   },
   {

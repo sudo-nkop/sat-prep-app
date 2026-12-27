@@ -1,0 +1,238 @@
+{
+ "topic": "two-variable-data",
+ "keep": {
+  "1227": [
+   "c-two-variable-data-003",
+   "c-two-variable-data-005",
+   "b-two-variable-data-0121",
+   "b-two-variable-data-0122",
+   "b-two-variable-data-0123",
+   "b-two-variable-data-0127",
+   "b-two-variable-data-0130",
+   "b-two-variable-data-0144",
+   "b-two-variable-data-0152",
+   "b-two-variable-data-0155",
+   "b-two-variable-data-0157",
+   "b-two-variable-data-0160"
+  ]
+ },
+ "changed": {
+  "c-two-variable-data-001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step substitution into a given line of best fit. The lemonade (0003) and city temperature (0007) questions already ask exactly this, with better contexts, so this is a third copy.",
+   "dup_of": [
+    "b-two-variable-data-0003",
+    "b-two-variable-data-0007"
+   ],
+   "night": "1227"
+  },
+  "c-two-variable-data-002": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Bare 'actual minus predicted at a given x' from a given line. The car, trout, heart-rate and wetland questions (0047, 0048, 0078, 0079) ask the same residual computation in context.",
+   "dup_of": [
+    "b-two-variable-data-0048",
+    "b-two-variable-data-0078",
+    "b-two-variable-data-0079"
+   ],
+   "night": "1227"
+  },
+  "c-two-variable-data-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step evaluation of a given exponential model at a given time. The beehive, console and wetland frogs questions (0037, 0051, 0076) do the same; 0076 even uses the same factor 1.12.",
+   "dup_of": [
+    "b-two-variable-data-0037",
+    "b-two-variable-data-0051",
+    "b-two-variable-data-0076"
+   ],
+   "night": "1227"
+  },
+  "c-two-variable-data-006": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Table from x = 0 in steps of 2 with a constant ratio, pick the equation with x/2 in the exponent. The medication (0068), colony (0126) and radioactive sample (0128) questions are the same task in context; this one is a bare table.",
+   "dup_of": [
+    "b-two-variable-data-0068",
+    "b-two-variable-data-0126",
+    "b-two-variable-data-0128"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0131": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "A single random selection with a condition from a table of counts is conditional probability; no model or association between two variables is involved.",
+   "patch": {
+    "topic": "probability"
+   },
+   "night": "1227"
+  },
+  "b-two-variable-data-0136": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Rewrite a yearly factor as a square so the base shows 6-month growth, with the same trap choices. Three questions already ask this: hiking club and investment (1.21) in equivalent-expressions and the centrifuge (0.64) in nonlinear-functions.",
+   "dup_of": [
+    "b-equivalent-expressions-0110",
+    "b-equivalent-expressions-0130",
+    "b-nonlinear-functions-0140"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0138": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "A two-step factor of 0.64, square root 0.8, answer 20% per step. The car question (28,000 to 17,920 in two years) and the lab sample question (0.64 to the power t/2) use the same ratio, reasoning and answer.",
+   "dup_of": [
+    "b-nonlinear-functions-0075",
+    "b-percentages-0157"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0140": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Raise the factor to the number of periods, then turn it into an overall percent change. The delivery van question (0144) and the rare-coin question (nonlinear 0135) do the same maths, and the van version has choices that catch the usual slips.",
+   "dup_of": [
+    "b-two-variable-data-0144",
+    "b-nonlinear-functions-0135"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0143": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "The whole question is conditional probability from a table with a missing count, which belongs to Probability, not to two-variable models.",
+   "patch": {
+    "topic": "probability"
+   },
+   "night": "1227"
+  },
+  "b-two-variable-data-0156": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "y = 2x + 5 is not the line of best fit for these eight points: least squares gives about y = 1.79x + 5.71, and the residuals from 2x + 5 sum to -2. A student who runs a regression in Desmos sees the contradiction. The new y-values make y = 2x + 5 exactly the least-squares line and keep 3 positive residuals.",
+   "patch": {
+    "passage": [
+     [
+      "| 8 | 8 | 12 | 12 | 16 | 16 | 18 | 20 |",
+      "| 6 | 8 | 13 | 12 | 17 | 18 | 18 | 20 |"
+     ]
+    ],
+    "explanation": [
+     [
+      "$1, -1, 1, -1, 1, -1, -1, -1$",
+      "$-1, -1, 2, -1, 2, 1, -1, -1$"
+     ]
+    ],
+    "rationales.C": "This assumes half of the points must lie above a line of best fit, but only 3 of the 8 residuals here are positive."
+   },
+   "night": "1227"
+  },
+  "b-two-variable-data-0159": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "The unknown k is found from the probability of a random selection from a table of counts; nothing here is a scatterplot or a model.",
+   "patch": {
+    "topic": "probability"
+   },
+   "night": "1227"
+  },
+  "b-two-variable-data-0165": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "A weighted percent of a whole from two subgroup percents, with no data model; its twin about a science club poll is filed under percentages.",
+   "patch": {
+    "topic": "percentages"
+   },
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "two-variable-data-01",
+   "text": "The batch over-uses one-step substitution into a given line or exponential model, bare residual computations, and rewriting a growth factor for a different time unit, all repeated in this skill, percentages, nonlinear functions and equivalent expressions. Its best questions turn a residual into an equation for an unknown slope (18), compare two residuals at the same x (23), or make a monthly rate compete with dividing by 12 (7). Several probability items were filed here. Missing: reading a described scatterplot, choosing a line of best fit from candidates, judging linear against exponential from imperfect data, and what one unusual point does to a line. Check that any stated line of best fit really fits its table."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-two-variable-data-003": [
+   2,
+   1,
+   1
+  ],
+  "c-two-variable-data-005": [
+   3,
+   2,
+   2
+  ],
+  "b-two-variable-data-0122": [
+   3,
+   2,
+   3
+  ],
+  "b-two-variable-data-0127": [
+   3,
+   2,
+   2
+  ],
+  "b-two-variable-data-0144": [
+   3,
+   2,
+   2
+  ],
+  "b-two-variable-data-0155": [
+   3,
+   2,
+   2
+  ],
+  "b-two-variable-data-0156": [
+   3,
+   2,
+   2
+  ],
+  "b-two-variable-data-0157": [
+   3,
+   2,
+   3
+  ],
+  "b-two-variable-data-0160": [
+   3,
+   2,
+   3
+  ],
+  "b-two-variable-data-0165": [
+   3,
+   2,
+   2
+  ]
+ }
+}

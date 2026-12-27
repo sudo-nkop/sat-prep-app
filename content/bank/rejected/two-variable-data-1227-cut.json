@@ -1,0 +1,154 @@
+{
+ "questions": [
+  {
+   "id": "c-two-variable-data-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 1,
+   "prompt": "A scatterplot of the hours studied, $x$, and test scores, $y$, of 30 students has a line of best fit $y = 4.5x + 62$. What does the line predict for a student who studied 6 hours?",
+   "choices": {
+    "A": "$68$",
+    "B": "$27$",
+    "C": "$89$",
+    "D": "$72.5$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $x = 6$: $y = 4.5(6) + 62 = 27 + 62 = 89$. The model predicts a score of 89. The slope 4.5 means each extra hour of study is associated with 4.5 more points, and 62 is the predicted score for 0 hours.",
+   "rationales": {
+    "A": "This adds 6 to 62, ignoring the slope.",
+    "B": "This is $4.5 \\times 6$ alone, forgetting to add the intercept 62.",
+    "D": "This adds 4.5, 6, and 62 instead of multiplying 4.5 by 6."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step substitution into a given line of best fit. The lemonade (0003) and city temperature (0007) questions already ask exactly this, with better contexts, so this is a third copy."
+  },
+  {
+   "id": "c-two-variable-data-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "prompt": "A line of best fit for a data set is $y = -1.5x + 40$. One data point is $(10, 22)$. What is the difference between the actual $y$-value and the predicted $y$-value at $x = 10$ (actual minus predicted)?",
+   "type": "free-response",
+   "answer": "-3",
+   "explanation": "The predicted value at $x = 10$ is $-1.5(10) + 40 = 25$. The actual value is 22. The residual, actual minus predicted, is $22 - 25 = -3$, so the point lies 3 units below the line.",
+   "source": "original",
+   "reject_reason": "[template] Bare 'actual minus predicted at a given x' from a given line. The car, trout, heart-rate and wetland questions (0047, 0048, 0078, 0079) ask the same residual computation in context."
+  },
+  {
+   "id": "c-two-variable-data-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 1,
+   "prompt": "The function $P(t) = 250(1.12)^t$ models the number of members of an online forum $t$ months after it launched. According to the model, which is closest to the number of members 6 months after launch?",
+   "choices": {
+    "A": "$1{,}680$",
+    "B": "$268$",
+    "C": "$430$",
+    "D": "$493$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $t = 6$: $P(6) = 250(1.12)^6$. Since $1.12^6 \\approx 1.974$, $P(6) \\approx 250 \\times 1.974 \\approx 493$ members.",
+   "rationales": {
+    "A": "This multiplies $250 \\times 1.12 \\times 6$, treating the exponent as a factor.",
+    "B": "This reads the 12% monthly growth as 1.2%, computing $250(1.012)^6 \\approx 268$; the factor 1.12 means each month the count is multiplied by 1.12, so six months nearly double it.",
+    "C": "This uses simple growth, $250 + 6 \\times 0.12 \\times 250 = 430$, ignoring compounding."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step evaluation of a given exponential model at a given time. The beehive, console and wetland frogs questions (0037, 0051, 0076) do the same; 0076 even uses the same factor 1.12."
+  },
+  {
+   "id": "c-two-variable-data-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "passage": "| $x$ | $y$ |\n| 0 | 3 |\n| 2 | 6 |\n| 4 | 12 |\n| 6 | 24 |",
+   "prompt": "The table shows values of $y$ for several values of $x$. Which equation could model this relationship?",
+   "choices": {
+    "A": "$y = 3(2)^{2x}$",
+    "B": "$y = 3(2)^x$",
+    "C": "$y = \\frac{3}{2}x + 3$",
+    "D": "$y = 3(2)^{\\frac{x}{2}}$"
+   },
+   "answer": "D",
+   "explanation": "Each time $x$ increases by 2, $y$ doubles, so the relationship is exponential with a doubling period of 2. With initial value 3, $y = 3(2)^{\\frac{x}{2}}$. Check: at $x = 4$, $3(2)^2 = 12$; at $x = 6$, $3(2)^3 = 24$.",
+   "rationales": {
+    "A": "This doubles $y$ twice for every unit increase in $x$, giving 48 at $x = 2$.",
+    "B": "This doubles $y$ every time $x$ increases by 1, giving 12 at $x = 2$ instead of 6.",
+    "C": "This linear model fits $(0, 3)$ and $(2, 6)$ but predicts 9 at $x = 4$; the differences in $y$ are not constant, so the data are not linear."
+   },
+   "source": "original",
+   "reject_reason": "[template] Table from x = 0 in steps of 2 with a constant ratio, pick the equation with x/2 in the exponent. The medication (0068), colony (0126) and radioactive sample (0128) questions are the same task in context; this one is a bare table."
+  },
+  {
+   "id": "b-two-variable-data-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "The balance of a savings account, in dollars, is modeled by $B = 1{,}500(1.0816)^t$, where $t$ is the number of years since the account was opened. Which equivalent equation shows, as a constant or coefficient, the percent by which the balance increases every 6 months?",
+   "choices": {
+    "A": "$B = 1{,}500(1.04)^{2t}$",
+    "B": "$B = 1{,}500(1.0408)^{2t}$",
+    "C": "$B = 1{,}500(1.04)^{t/2}$",
+    "D": "$B = 1{,}500(1.0816)^{2t}$"
+   },
+   "answer": "A",
+   "explanation": "There are two 6-month periods in a year, so look for a factor $b$ with $b^2 = 1.0816$. Since $1.04^2 = 1.0816$, $b = 1.04$, and $1{,}500(1.0816)^t = 1{,}500\\left((1.04)^2\\right)^t = 1{,}500(1.04)^{2t}$. The base $1.04$ shows a $4\\%$ increase every 6 months.",
+   "rationales": {
+    "B": "This splits the yearly increase of $8.16\\%$ in half, but $(1.0408)^2 \\approx 1.0833$, so this equation is not equivalent to the original.",
+    "C": "This has the right base but divides the exponent by 2, so it applies the increase once every 2 years instead of twice a year.",
+    "D": "This doubles the exponent without changing the base, which would apply the full yearly increase twice each year."
+   },
+   "reject_reason": "[template] Rewrite a yearly factor as a square so the base shows 6-month growth, with the same trap choices. Three questions already ask this: hiking club and investment (1.21) in equivalent-expressions and the centrifuge (0.64) in nonlinear-functions."
+  },
+  {
+   "id": "b-two-variable-data-0138",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "passage": "| $x$ (panels) | $y$ (percent) |\n| 2 | 100 |\n| 4 | 64 |\n| 6 | 40.96 |",
+   "prompt": "An acoustics researcher stacked identical foam panels between a speaker and a sound meter. The table shows the measured sound intensity $y$, as a percent of the intensity measured with 2 panels, when $x$ panels were used. The data fit the model $y = a(b)^x$ exactly. According to the model, by what percent does the sound intensity decrease with each additional panel?",
+   "choices": {
+    "A": "$36\\%$",
+    "B": "$64\\%$",
+    "C": "$20\\%$",
+    "D": "$18\\%$"
+   },
+   "answer": "C",
+   "explanation": "Every 2 panels the intensity is multiplied by $\\frac{64}{100} = \\frac{40.96}{64} = 0.64$. So $b^2 = 0.64$ and $b = 0.8$. Each panel leaves $80\\%$ of the intensity, so the intensity decreases by $20\\%$ with each additional panel.",
+   "rationales": {
+    "A": "This is the decrease over two panels, from 100 to 64; the table goes up in steps of 2 panels, so this is not the decrease per panel.",
+    "B": "This is the fraction that remains after two more panels, not the fraction of intensity lost with each single panel.",
+    "D": "This divides the two-panel decrease of $36\\%$ by 2, but percent decreases compound, so the per-panel decrease is found with a square root."
+   },
+   "reject_reason": "[near-duplicate] A two-step factor of 0.64, square root 0.8, answer 20% per step. The car question (28,000 to 17,920 in two years) and the lab sample question (0.64 to the power t/2) use the same ratio, reasoning and answer."
+  },
+  {
+   "id": "b-two-variable-data-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "After a pond was treated, the concentration of algae was modeled by $C = 1{,}200(0.85)^t$, where $C$ is the concentration, in cells per milliliter, $t$ days after treatment. According to the model, by what percent does the concentration decrease during the first 7 days after treatment? (Round your answer to the nearest whole percent.)",
+   "type": "free-response",
+   "answer": "68",
+   "explanation": "After 7 days the concentration is $1{,}200(0.85)^7 \\approx 1{,}200(0.3206) \\approx 384.7$, so about $32\\%$ of the original concentration remains. The decrease is about $100\\% - 32.06\\% \\approx 67.9\\%$, which rounds to $68\\%$. Multiplying $15\\%$ by 7 to get $105\\%$ is wrong, because each day's decrease applies to a smaller amount.",
+   "reject_reason": "[template] Raise the factor to the number of periods, then turn it into an overall percent change. The delivery van question (0144) and the rare-coin question (nonlinear 0135) do the same maths, and the van version has choices that catch the usual slips."
+  }
+ ]
+}

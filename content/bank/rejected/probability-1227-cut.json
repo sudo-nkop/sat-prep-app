@@ -1,0 +1,230 @@
+{
+ "questions": [
+  {
+   "id": "c-probability-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A bag contains 5 red marbles, 3 blue marbles, and 4 green marbles. If one marble is chosen at random, what is the probability that it is blue?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{3}{9}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "A",
+   "explanation": "There are $5 + 3 + 4 = 12$ marbles in all, and 3 are blue. The probability is $\\frac{3}{12} = \\frac{1}{4}$. Each of the 12 marbles is equally likely to be chosen, so count favorable outcomes over total outcomes.",
+   "rationales": {
+    "B": "This treats the three colors as equally likely, but there are different numbers of each color.",
+    "C": "This divides the blue marbles by the non-blue marbles, $\\frac{3}{9}$, instead of by the total.",
+    "D": "This is the probability of not choosing blue, $\\frac{9}{12}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same one-step draw of a blue object from a bag of red, blue and green objects as b-probability-0001 (6 red, 4 blue, 10 green). It is also weaker: choices B and C are the same number, since 3/9 = 1/3."
+  },
+  {
+   "id": "c-probability-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A fair six-sided number cube has faces numbered 1 through 6. What is the probability of rolling a number greater than 4? Give your answer as a fraction.",
+   "type": "free-response",
+   "answer": "1/3",
+   "accept": [
+    ".3333",
+    "0.333",
+    ".333",
+    "2/6"
+   ],
+   "explanation": "The numbers greater than 4 are 5 and 6, which is 2 outcomes out of 6 equally likely outcomes. The probability is $\\frac{2}{6} = \\frac{1}{3}$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and set-up as b-probability-0002 (equal outcomes 1 to 8, greater than 5): count the outcomes above a cutoff. b-probability-0012 uses this exact event, a cube showing more than 4. The line 'Give your answer as a fraction' is also not SAT wording and contradicts the accepted decimals."
+  },
+  {
+   "id": "c-probability-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A box holds 4 defective and 16 working batteries. Two batteries are chosen at random without replacement. What is the probability that both are defective?",
+   "choices": {
+    "A": "$\\frac{12}{400}$",
+    "B": "$\\frac{1}{5}$",
+    "C": "$\\frac{1}{25}$",
+    "D": "$\\frac{3}{95}$"
+   },
+   "answer": "D",
+   "explanation": "The first battery is defective with probability $\\frac{4}{20}$. Given that, 3 of the remaining 19 are defective, so the second is defective with probability $\\frac{3}{19}$. Multiply: $\\frac{4}{20} \\times \\frac{3}{19} = \\frac{12}{380} = \\frac{3}{95}$.",
+   "rationales": {
+    "A": "This reduces the numerator for the second draw but not the denominator: $\\frac{4}{20} \\times \\frac{3}{20}$.",
+    "B": "This is the probability that only the first battery is defective.",
+    "C": "This treats the draws as if with replacement: $\\frac{4}{20} \\times \\frac{4}{20} = \\frac{1}{25}$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Needs two draws without replacement and a product of probabilities. The Digital SAT only asks about one random selection, so no small edit saves the idea."
+  },
+  {
+   "id": "b-probability-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A tray holds 8 microchips, and 3 of them are faulty. A technician tests the chips one at a time, in a random order, without putting any tested chip back, and stops as soon as a faulty chip is found. What is the probability that the third chip tested is the first faulty chip found?",
+   "choices": {
+    "A": "$\\frac{75}{512}$",
+    "B": "$\\frac{5}{28}$",
+    "C": "$\\frac{15}{56}$",
+    "D": "$\\frac{5}{14}$"
+   },
+   "answer": "B",
+   "explanation": "The first two chips must work and the third must be faulty. The first chip works with probability $\\frac{5}{8}$; then 4 of the remaining 7 work, so $\\frac{4}{7}$; then 3 of the remaining 6 are faulty, so $\\frac{3}{6}$. The product is $\\frac{5}{8}\\cdot\\frac{4}{7}\\cdot\\frac{3}{6}=\\frac{60}{336}=\\frac{5}{28}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{5}{8}\\right)^2\\cdot\\frac{3}{8}$, which treats the tests as if each chip were put back, ignoring that the tray shrinks after each test.",
+    "C": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, the probability that the second chip is the first faulty one, which stops one chip too early.",
+    "D": "This is $\\frac{5}{8}\\cdot\\frac{4}{7}$, the probability that the first two chips work. It leaves out the requirement that the third chip is faulty."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Needs a product over three successive draws without replacement (first faulty chip on the third test). The Digital SAT only asks about one random selection."
+  },
+  {
+   "id": "b-probability-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A real number $x$ is selected at random from the interval $-5\\le x\\le 10$. What is the probability that $x^2<3x+10$?",
+   "choices": {
+    "A": "$\\frac{7}{15}$",
+    "B": "$\\frac{8}{15}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{3}$"
+   },
+   "answer": "A",
+   "explanation": "Rewrite the inequality as $x^2-3x-10<0$, which factors as $(x-5)(x+2)<0$. The product is negative between the roots, so $-2<x<5$, an interval of length 7. The whole interval from $-5$ to $10$ has length 15, so the probability is $\\frac{7}{15}$.",
+   "rationales": {
+    "B": "This is the probability that $x^2\\ge 3x+10$, the length outside the solution interval, which is the complement of what is asked.",
+    "C": "This uses only the nonnegative part of the solution, $0<x<5$, and divides by 10, ignoring the negative values in both.",
+    "D": "This uses only $0<x<5$, a length of 5, out of 15. It drops the solutions between $-2$ and $0$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Solves a one-variable quadratic inequality and then compares interval lengths for a randomly chosen real number. SAT probability uses counts, tables or areas, and the exam does not ask for solution intervals of quadratic inequalities; this is a contest-style hybrid."
+  },
+  {
+   "id": "b-probability-0135",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A podcast app's shuffle feature chooses items from a list that contains 4 podcast episodes and $m$ music tracks. The app chooses one item at random, plays it, and then chooses again at random from the full list, so an item can repeat. If the probability that both chosen items are podcast episodes is $\\frac{1}{9}$, what is the value of $m$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$32$",
+    "C": "$36$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Because the item can repeat, the two choices are independent, and each is a podcast with probability $\\frac{4}{4+m}$. So $\\left(\\frac{4}{4+m}\\right)^2=\\frac{1}{9}$, which gives $\\frac{4}{4+m}=\\frac{1}{3}$. Then $4+m=12$, so $m=8$.",
+   "rationales": {
+    "A": "This is the total number of items in the list, $4+8$, rather than the number of music tracks $m$.",
+    "B": "This solves $\\frac{4}{4+m}=\\frac{1}{9}$, using one choice instead of squaring the probability for two independent choices.",
+    "C": "This is the list total that would make one choice have probability $\\frac{1}{9}$; it never accounts for the two choices."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Depends on two independent draws with replacement and squaring the single-draw probability. The Digital SAT only asks about one random selection; with one draw the question loses its idea."
+  },
+  {
+   "id": "b-probability-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An office has 12 laptops available to lend, and 3 of them are refurbished. A manager lends one laptop chosen at random and then lends a second laptop chosen at random from those remaining. What is the probability that the second laptop lent is refurbished?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{2}{11}$",
+    "C": "$\\frac{3}{11}$",
+    "D": "$\\frac{1}{22}$"
+   },
+   "answer": "A",
+   "explanation": "Split by the first laptop. Refurbished first, then refurbished: $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}$. Not refurbished first, then refurbished: $\\frac{9}{12}\\cdot\\frac{3}{11}=\\frac{27}{132}$. The total is $\\frac{33}{132}=\\frac{1}{4}$, the same as the chance for the first laptop, since before any laptop is seen each position is equally likely to hold any laptop.",
+   "rationales": {
+    "B": "This is $\\frac{2}{11}$, which assumes the first laptop was refurbished. The first laptop is unknown, so both cases must be counted.",
+    "C": "This is $\\frac{3}{11}$, which assumes the first laptop was not refurbished instead of weighting both possible first laptops.",
+    "D": "This is $\\frac{3}{12}\\cdot\\frac{2}{11}$, the probability that both laptops are refurbished, not just the second one."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Asks for the probability on the second of two draws without replacement, solved by a case tree or a symmetry trick. The Digital SAT only asks about one random selection."
+  },
+  {
+   "id": "b-probability-0138",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a sleep study, 500 adults were asked about their habits. Of these adults, 220 drink coffee every day, and $45\\%$ of all 500 adults reported sleeping fewer than 7 hours per night. Of the daily coffee drinkers, 121 reported sleeping fewer than 7 hours per night. If one of the adults who reported sleeping at least 7 hours per night is selected at random, what is the probability that the adult does NOT drink coffee every day?",
+   "choices": {
+    "A": "$\\frac{22}{35}$",
+    "B": "$\\frac{16}{25}$",
+    "C": "$\\frac{44}{125}$",
+    "D": "$\\frac{9}{25}$"
+   },
+   "answer": "B",
+   "explanation": "Adults sleeping fewer than 7 hours: $0.45(500)=225$, so $500-225=275$ sleep at least 7 hours. Non-coffee drinkers: $500-220=280$. Of the 225 short sleepers, $225-121=104$ are non-coffee drinkers, so $280-104=176$ non-coffee drinkers sleep at least 7 hours. The probability is $\\frac{176}{275}=\\frac{16}{25}$.",
+   "rationales": {
+    "A": "This is $\\frac{176}{280}$, the probability that a non-coffee drinker sleeps at least 7 hours. It reverses the condition.",
+    "C": "This is $\\frac{176}{500}$, which divides by all 500 adults instead of only the 275 adults who sleep at least 7 hours.",
+    "D": "This is $\\frac{99}{275}$, the share of the at-least-7-hours group who are daily coffee drinkers, the opposite group."
+   },
+   "source": "original",
+   "reject_reason": "[template] Total, two group totals and one overlap given in words, then fill the two-way table and condition on a complement: the same maths as b-probability-0122 (400 app users) and b-probability-0133 (1,200 emails), with a new story. Only the 45% step differs, and that is routine."
+  },
+  {
+   "id": "b-probability-0141",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Each time a smart thermostat tries to connect to a home network, the attempt succeeds with probability $0.6$, independently of other attempts. What is the fewest number of attempts for which the probability that at least one attempt succeeds is greater than $0.95$?",
+   "type": "free-response",
+   "answer": "4",
+   "explanation": "The probability that all $n$ attempts fail is $0.4^n$, so the probability of at least one success is $1-0.4^n$. For 3 attempts, $1-0.4^3=1-0.064=0.936$, which is not greater than $0.95$. For 4 attempts, $1-0.4^4=1-0.0256=0.9744$, which is. So the fewest number is 4.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] An 'at least one success' question over repeated independent trials, solved with 1 - 0.4^n. The Digital SAT does not test repeated trials or the at-least-one complement trick."
+  },
+  {
+   "id": "b-probability-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a board-game cafe, every game is either a strategy game or a party game, and the ratio of strategy games to party games is $5:3$. Of the strategy games, $40\\%$ take less than 30 minutes to play, and of the party games, $75\\%$ take less than 30 minutes to play. If one of the games that take less than 30 minutes is selected at random, what is the probability that it is a party game?",
+   "choices": {
+    "A": "$\\frac{3}{4}$",
+    "B": "$\\frac{3}{8}$",
+    "C": "$\\frac{9}{17}$",
+    "D": "$\\frac{9}{32}$"
+   },
+   "answer": "C",
+   "explanation": "Suppose there are 160 games, so $\\frac{5}{8}(160)=100$ are strategy games and 60 are party games. Short strategy games: $0.40(100)=40$. Short party games: $0.75(60)=45$. Of the $40+45=85$ short games, 45 are party games, so the probability is $\\frac{45}{85}=\\frac{9}{17}$. Any total gives the same ratio.",
+   "rationales": {
+    "A": "This is $0.75$, the probability that a party game is short, which reverses the condition stated in the question.",
+    "B": "This is the share of all games that are party games, $\\frac{3}{8}$, which ignores the condition that the game is short.",
+    "D": "This is $\\frac{3}{8}\\cdot\\frac{3}{4}$, the probability that a game is both a party game and short, divided by all games."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two groups with a success rate each, then find one group's share of the successes: the same weighted-parts calculation as b-probability-0164 (home and away wins) and b-probability-0172 (two orchard crews). Giving a 5:3 ratio in place of the counts adds only a routine step."
+  }
+ ]
+}

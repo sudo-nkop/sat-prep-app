@@ -11,6 +11,7 @@ Agents:
   reveal <batch> <role>          key, explanation, rationales, claims (only after answer)
   submit <batch> <role> [file]   store the verdict JSON (stdin or file) after validating it
   inventory <topic>              one line per question the skill already has (live + open PRs)
+  text <id> [<id> ...]           the full text of up to 12 live questions, without keys
   findings <topic>               what the audit cut and fixed in the skill, and the auditors' notes
   lint <incoming file>           strict check, doubled words, similarity, key-length tells
 
@@ -479,8 +480,9 @@ def cmd_submit(a):
         except (ValueError, AttributeError) as e:
             problems.append(f"[{n}] {e}")
             return
-        if new.get("answer") != q.get("answer") and "wrong-key" not in flags and q.get("choices"):
-            problems.append(f"[{n}] changes the answer but isn't flagged wrong-key")
+        if new.get("answer") != q.get("answer") and "wrong-key" not in flags:
+            problems.append(f"[{n}] changes the answer but isn't flagged wrong-key. Past tests are marked again from the current "
+                            "question, so a fix must keep the answer; if the numbers have to change, cut it instead")
         problems.extend(f"[{n}] {m}" for m in strict_problems([new]))
 
     if a.role == "trim":
@@ -591,6 +593,18 @@ def cmd_inventory(a):
         ask = " ".join(q["prompt"].split())
         body = (text[:a.chars] + "… | " + ask[:90]) if q["section"] == "rw" else (text + " " + ask).strip()[:a.chars + 60]
         print(f"d{q['difficulty']} {q['id']}{where}: {body}")
+    print("Lines are cut short. Full text of any of them: nightly.py text <id> <id> ...")
+
+
+def cmd_text(a):
+    qs = live()
+    for i in a.ids[:12]:
+        q = qs.get(i) or next((x for x in pr_data()["added"] if x["id"] == i), None)
+        if not q:
+            print(f"{i}: not live\n")
+            continue
+        choices = "".join(f"\n  {k}) {v}" for k, v in (q.get("choices") or {}).items()) or "\n  (student types a number)"
+        print(f"{i} d{q['difficulty']}: {(q.get('passage') or '').strip()} {q['prompt']}{choices}\n")
 
 
 def cmd_findings(a):
@@ -863,19 +877,22 @@ def cmd_accept(a):
     tally = Counter()
     for p in sorted((BANK / "incoming").glob("*.json")):
         stem = p.stem
-        c1, c2 = load(stored(stem, "check1")), load(stored(stem, "check2"))
-        if not c1 or not c2:
-            continue
         qs = incoming(stem)
-        d1, d2 = ({d["n"]: d for d in c["decisions"]} for c in (c1, c2))
-        r1, r2 = ratings(stem, "check1"), ratings(stem, "check2")
+        # reading questions need two checkers, because a second defensible answer is the risk; maths needs one
+        roles = ["check1", "check2"] if any(q["section"] == "rw" for q in qs) else ["check1"]
+        done = [load(stored(stem, r)) for r in roles]
+        if not all(done):
+            continue
+        said = [{d["n"]: d for d in c["decisions"]} for c in done]
+        rated = [ratings(stem, r) for r in roles]
         good, bad = [], []
         for n, q in enumerate(qs, 1):
-            fails = [d["why"] for d in (d1[n], d2[n]) if d["decision"] == "reject"]
-            for d in (d1[n], d2[n]):
-                if d["decision"] == "fix" and not fails:
-                    q = patched(q, d["patch"])
-            level = sorted([q["difficulty"], r1[n], r2[n]])[1]
+            fails = [d[n]["why"] for d in said if d[n]["decision"] == "reject"]
+            for d in said:
+                if d[n]["decision"] == "fix" and not fails:
+                    q = patched(q, d[n]["patch"])
+            levels = [r[n] for r in rated]
+            level = sorted([q["difficulty"], *levels])[1] if len(levels) == 2 else levels[0]
             if fails:
                 bad.append(dict(q, reject_reason=" / ".join(fails)))
                 tally["rejected"] += 1
@@ -1007,6 +1024,7 @@ def main():
             x.add_argument("file", nargs="?")
         x.set_defaults(fn=fn)
     x = s.add_parser("inventory"); x.add_argument("topic", choices=list(SKILLS)); x.add_argument("--chars", type=int, default=150); x.set_defaults(fn=cmd_inventory)
+    x = s.add_parser("text"); x.add_argument("ids", nargs="+"); x.set_defaults(fn=cmd_text)
     x = s.add_parser("findings"); x.add_argument("topic", choices=list(SKILLS)); x.set_defaults(fn=cmd_findings)
     x = s.add_parser("lint"); x.add_argument("file"); x.set_defaults(fn=cmd_lint)
     x = s.add_parser("prep"); x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_prep)
