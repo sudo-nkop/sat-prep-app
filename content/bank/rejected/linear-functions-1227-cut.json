@@ -140,6 +140,164 @@
    "explanation": "The profit rises by $268 - 118 = 150$ dollars for 60 more loaves, so the slope is 2.5 dollars per loaf. Then $P = 2.5n + b$ with $2.5(140) + b = 118$, so $b = -232$. Profit is zero when $2.5n = 232$, or $n = 92.8$. Since loaves are whole, 92 loaves give $P = -2$ and 93 loaves give $P = 0.5$, so the least number is 93.",
    "source": "original",
    "reject_reason": "[template] Correct, but it is the bank's most repeated story template: two data points in a context, find the linear rule, then solve for the input that reaches a target output. The cost-of-units item and the laptop-battery item already do exactly this; rounding 92.8 up to 93 is the only addition, and Desmos settles it at once."
+  },
+  {
+   "id": "b-linear-functions-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "The value of a commercial espresso machine decreases by the same amount each year. The machine was worth $\\$8{,}400$ two years after it was purchased and $\\$5{,}600$ six years after it was purchased. What was the value of the machine, in dollars, when it was purchased?",
+   "choices": {
+    "A": "$7{,}000$",
+    "B": "$9{,}100$",
+    "C": "$9{,}800$",
+    "D": "$11{,}200$"
+   },
+   "answer": "C",
+   "explanation": "From year 2 to year 6, the value fell by $8{,}400 - 5{,}600 = 2{,}800$ dollars over 4 years, which is $700$ dollars per year. The purchase was 2 years before the $\\$8{,}400$ value, so the original value was $8{,}400 + 2(700) = 9{,}800$ dollars. Model: $V(t) = 9{,}800 - 700t$, and $V(6) = 5{,}600$ checks.",
+   "rationales": {
+    "A": "This subtracts two years of decline from $\\$8{,}400$ instead of adding it back; going back in time, the value was higher.",
+    "B": "This goes back only one year from the year-2 value, but the purchase was two years before that value.",
+    "D": "This adds the full 4-year drop of $\\$2{,}800$, treating the change between the given years as the change since purchase."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two data points, find the constant rate, step back to time zero: the same maths as the glacier table and the hiker table. The truck item also opens with the same story (worth X two years after purchase) and needs this whole solution as its first half."
+  },
+  {
+   "id": "b-linear-functions-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "A phone's battery is at 22% charge when it is plugged in. While charging, the battery's charge increases at a constant rate of 1.5 percentage points per minute. According to this model, how many minutes after being plugged in will the battery reach 100% charge?",
+   "choices": {
+    "A": "$66\\frac{2}{3}$",
+    "B": "$78$",
+    "C": "$52$",
+    "D": "$117$"
+   },
+   "answer": "C",
+   "explanation": "The charge after $m$ minutes is $C(m) = 22 + 1.5m$. Set $22 + 1.5m = 100$: then $1.5m = 78$ and $m = \\frac{78}{1.5} = 52$ minutes. Check: $22 + 1.5(52) = 22 + 78 = 100$.",
+   "rationales": {
+    "A": "This divides 100 by 1.5, which ignores the 22% charge the battery already had when it was plugged in.",
+    "B": "This is the number of percentage points the battery must gain, not the number of minutes needed to gain them.",
+    "D": "This multiplies the 78 points needed by 1.5 instead of dividing by the rate of 1.5 points per minute."
+   },
+   "source": "original",
+   "reject_reason": "[template] Start value plus constant rate, solve for the time a target is reached: one-equation maths identical to the water tank filling from 150 to 900 liters and the oven heating from 70 to 395 degrees; only the story and numbers change."
+  },
+  {
+   "id": "b-linear-functions-0108",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "The depth $S$, in centimeters, of the snowpack at a mountain station $t$ days after March 1 is modeled by $S(t) = 140 - 2.5t$. Which statement is the best interpretation of the number 2.5 in this context?",
+   "choices": {
+    "A": "The snowpack depth on March 1 was 2.5 centimeters.",
+    "B": "The snowpack depth decreases by 2.5 centimeters each day.",
+    "C": "The snowpack depth increases by 2.5 centimeters each day.",
+    "D": "The snowpack depth decreases by 2.5 percent each day."
+   },
+   "answer": "B",
+   "explanation": "In $S(t) = 140 - 2.5t$, the coefficient of $t$ is $-2.5$, so each additional day lowers the depth by 2.5 centimeters: $S(t + 1) - S(t) = -2.5$. The model is linear, so the change is a fixed number of centimeters per day, and the depth on March 1 is $S(0) = 140$ centimeters.",
+   "rationales": {
+    "A": "The depth on March 1 is $S(0) = 140$ centimeters, the constant term; 2.5 is the coefficient of $t$.",
+    "C": "This ignores the minus sign in front of $2.5t$; as $t$ increases, the depth gets smaller, not larger.",
+    "D": "A linear model subtracts the same number of centimeters each day; a fixed percent decrease would be exponential."
+   },
+   "source": "original",
+   "reject_reason": "[template] Interpret the slope of a given linear model, with the same choice set (starting value, right rate, wrong direction) as the atmosphere item with slope -6.5; the bean plant and kayak items ask the same thing too."
+  },
+  {
+   "id": "b-linear-functions-0109",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "A bike rental shop charges a fixed fee plus an hourly rate. The table shows the total cost $C$, in dollars, of renting a bike for $h$ hours.\n\n| $h$ | $C$ |\n| 2 | 19.00 |\n| 5 | 32.50 |\n| 8 | 46.00 |\n\nWhich equation gives $C$ in terms of $h$?",
+   "choices": {
+    "A": "$C = 4.5h + 10$",
+    "B": "$C = 13.5h + 10$",
+    "C": "$C = 4.5h + 19$",
+    "D": "$C = 9.5h$"
+   },
+   "answer": "A",
+   "explanation": "Between rows, $h$ increases by 3 hours and $C$ increases by $\\$13.50$, so the hourly rate is $\\frac{13.50}{3} = 4.50$ dollars per hour. Substitute $(2, 19)$: $19 = 4.5(2) + b$, so $b = 10$. Then $C = 4.5h + 10$; check: $4.5(8) + 10 = 46$.",
+   "rationales": {
+    "B": "This uses the cost increase between rows, $\\$13.50$, as the hourly rate, but each row adds 3 hours, not 1 hour.",
+    "C": "This uses the first table value, $\\$19$, as the fixed fee, but that cost is for 2 hours, not for 0 hours.",
+    "D": "This treats the cost as proportional, $\\frac{19}{2}$ per hour, but then 5 hours would cost $\\$47.50$, not $\\$32.50$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fixed fee plus rate from a three-row cost table, with the same traps as the print-shop table (row change used as the rate, first cost used as the fee); the climbing gym item T(3), T(8) is the same maths again."
+  },
+  {
+   "id": "b-linear-functions-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "The linear functions $f$ and $g$ satisfy $f(x) + g(2x) = 7x + 4$ and $f(2x) - g(x) = 4x - 2$ for all values of $x$. In the $xy$-plane, the graphs of $y = f(x)$ and $y = g(x)$ intersect at the point $(a, b)$. What is the value of $b$?",
+   "explanation": "Write $f(x) = px + q$ and $g(x) = rx + s$. Then $f(x) + g(2x) = (p + 2r)x + (q + s)$ and $f(2x) - g(x) = (2p - r)x + (q - s)$. Matching coefficients: $p + 2r = 7$ and $2p - r = 4$, so $p = 3$ and $r = 2$; $q + s = 4$ and $q - s = -2$, so $q = 1$ and $s = 3$. Thus $f(x) = 3x + 1$ and $g(x) = 2x + 3$. They meet where $3x + 1 = 2x + 3$, so $x = 2$ and $b = 3(2) + 1 = 7$.",
+   "source": "original",
+   "answer": "C",
+   "choices": {
+    "A": "$6$",
+    "B": "$\\frac{26}{3}$",
+    "C": "$7$",
+    "D": "$2$"
+   },
+   "rationales": {
+    "A": "This treats $g(2x)$ as $2g(x)$, doubling the constant term of $g$, which gives $g(x) = 2x + 2$ and the wrong intersection.",
+    "B": "This treats $f(2x)$ as $2f(x)$, doubling the constant term of $f$ in the second identity, so the constants come out wrong.",
+    "D": "This is the $x$-coordinate $a$ of the intersection point, not the $y$-coordinate $b$ the question asks for."
+   },
+   "reject_reason": "[not-sat-style] Two functional identities in f(x), g(2x), f(2x) and g(x) create four unknown coefficients, so the student solves one 2-by-2 system for the slopes, another for the constants and then a third equation for the intersection. That is long bookkeeping in a contest format, not one linked insight; the single matching-coefficients idea is already tested cleanly by b-linear-functions-0199."
+  },
+  {
+   "id": "b-linear-functions-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $y = (k - 3)x + k + 1$, where $k$ is an integer, is a line. For how many integer values of $k$ does the line contain no points in the third quadrant (where $x < 0$ and $y < 0$)?",
+   "explanation": "If the slope $k - 3$ is positive, $y$ becomes negative for large negative $x$, so the line enters the third quadrant; thus $k \\le 3$. For $k \\le 3$, when $x < 0$ the value $(k - 3)x$ is nonnegative, so $y \\ge k + 1$; the line avoids the third quadrant exactly when $y$ is not negative just to the left of the $y$-axis, which requires the $y$-intercept $k + 1 \\ge 0$, so $k \\ge -1$. The integers are $k = -1, 0, 1, 2, 3$ (for $k = 3$ the line is $y = 4$, and for $k = -1$ it is $y = -4x$ through the origin): 5 values.",
+   "source": "original",
+   "type": "free-response",
+   "answer": "5",
+   "reject_reason": "[not-sat-style] Counting the integers k for which a line has no points in the third quadrant is a contest count: the answer 5 depends on two boundary cases, the horizontal line at k = 3 and the line through the origin at k = -1. The exam asks for a value or a possible value under a condition, not for a count that turns on chasing edge cases."
+  },
+  {
+   "id": "b-linear-functions-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "For the linear function $f$, $f(x + 1) - f(x - 1) = 4$ for all values of $x$, and $f(3) \\cdot f(-1) = -15$. What is the sum of all possible values of $f(5)$?",
+   "explanation": "Increasing the input by 2 increases the output by 4, so the slope of $f$ is 2. Let $u = f(-1)$; then $f(3) = u + 2(4) = u + 8$. The condition gives $u(u + 8) = -15$, so $u^2 + 8u + 15 = 0$ and $(u + 3)(u + 5) = 0$; $u = -3$ or $u = -5$. Then $f(5) = u + 2(6) = u + 12$, which is 9 or 7. (The functions are $f(x) = 2x - 1$ and $f(x) = 2x - 3$.) The sum of the possible values is $9 + 7 = 16$.",
+   "source": "original",
+   "answer": "B",
+   "choices": {
+    "A": "$32$",
+    "B": "$16$",
+    "C": "$8$",
+    "D": "$63$"
+   },
+   "rationales": {
+    "A": "This takes the slope to be 4, but the difference of 4 is over an input change of 2, so the slope is 2.",
+    "C": "This adds the possible values of $f(3)$, 5 and 3, instead of the possible values of $f(5)$.",
+    "D": "This multiplies the two possible values of $f(5)$, 9 and 7, instead of adding them."
+   },
+   "reject_reason": "[not-sat-style] A functional difference identity, a product condition f(3)f(-1) = -15, a quadratic with two valid functions, and then a sum over all possible values of a third output f(5) form a stacked contest problem. The final sum adds only another step, and the usable part, reading the slope from a difference identity, is already covered by b-linear-functions-0130."
   }
  ]
 }

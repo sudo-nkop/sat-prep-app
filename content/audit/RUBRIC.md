@@ -38,8 +38,8 @@ For every question ask: would a College Board editor let this through? If not, n
 | `wrong-skill` | Tests a different skill from the one it's filed under. Patch `topic`. |
 | `format` | Breaks the format in `content/CONTENT_SPEC.md`. |
 
-A wrong difficulty label is not a flag. You rate difficulty before you see the label. The tool moves a label only on
-strong evidence from two independent blind ratings, and records the close calls for a separate calibration of each skill.
+A wrong difficulty label is not a flag. You rate difficulty before you see the label. The tool raises a label on
+two independent blind ratings that are both higher; lower ratings go to a separate calibration of each skill.
 
 ## What the exam tests
 

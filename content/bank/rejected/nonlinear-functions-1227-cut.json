@@ -233,6 +233,106 @@
    "explanation": "Rewrite the base: $27=3^3$, so $27^{t/6}=(3^3)^{t/6}=3^{t/2}$. Thus $N(t)=500(3)^{t/2}$. The exponent $\\frac{t}{2}$ increases by $1$ each time $t$ increases by $2$, so the number of bacteria is multiplied by $3$ every $2$ hours. Therefore $k=2$.",
    "source": "original",
    "reject_reason": "[near-duplicate] Same bacteria story, same exponent t/6 and same answer 2 as 0106, which asks when 400(8)^(t/6) doubles; here 500(27)^(t/6) triples. In both, the base is a cube, so the exponent becomes t/2."
+  },
+  {
+   "id": "b-nonlinear-functions-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The function $g$ is defined by $g(x)=2x^2+12x+7$. What is the minimum value of $g(x)$?",
+   "answer": "-11",
+   "explanation": "The parabola opens upward because $a=2>0$, so its minimum is at the vertex. The vertex has $x=-\\frac{b}{2a}=-\\frac{12}{4}=-3$. Then $g(-3)=2(9)+12(-3)+7=18-36+7=-11$. Equivalently, $g(x)=2(x+3)^2-11$, so the minimum value is $-11$.",
+   "source": "original",
+   "reject_reason": "[template] Same routine as two stronger items that stay: take a standard-form quadratic with numeric coefficients, find x = -b/(2a), and evaluate to get the extreme value. Only the numbers and the direction of opening differ, and Desmos reads it off at once."
+  },
+  {
+   "id": "b-nonlinear-functions-0104",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The population of a species of beetle in a nature reserve is modeled by $P(t)=2{,}000(1.44)^t$, where $t$ is the number of years since the population was first counted. According to the model, by what percent does the population increase every $6$ months?",
+   "choices": {
+    "A": "$22\\%$",
+    "B": "$44\\%$",
+    "C": "$12\\%$",
+    "D": "$20\\%$"
+   },
+   "answer": "D",
+   "explanation": "Six months is $\\frac{1}{2}$ year, so the factor for $6$ months is $(1.44)^{1/2}=1.2$. Indeed $P(t)=2{,}000(1.2)^{2t}$, where $2t$ counts half-years. A factor of $1.2$ is a $20\\%$ increase every $6$ months.",
+   "rationales": {
+    "A": "This splits the yearly $44\\%$ evenly between two half-years; percent growth compounds, so each half-year factor is $\\sqrt{1.44}$, not $1.22$.",
+    "B": "$44\\%$ is the increase over a full year, since $t$ is measured in years; $6$ months is half of that period.",
+    "C": "This takes the square root of $144$ instead of $1.44$; the half-year factor is $\\sqrt{1.44}=1.2$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Rewriting a yearly factor as a half-year factor by taking the square root of a perfect-square decimal (1.44 to 1.2) is already asked three more times: 0.64 every 6 months, and 1.21 per half-year twice in equivalent expressions."
+  },
+  {
+   "id": "b-nonlinear-functions-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The balance, in dollars, of a savings account $t$ years after it was opened is $A(t)=5{,}000(1.02)^t$. Which of the following functions gives the balance $B(m)$, in dollars, $m$ months after the account was opened?",
+   "choices": {
+    "A": "$B(m)=5{,}000(1.02)^{12m}$",
+    "B": "$B(m)=5{,}000(1.02)^{m/12}$",
+    "C": "$B(m)=5{,}000(1.02)^m$",
+    "D": "$B(m)=5{,}000(1.02)^{m-12}$"
+   },
+   "answer": "B",
+   "explanation": "Since $12$ months make a year, $m$ months is $t=\\frac{m}{12}$ years. Substituting into $A(t)$: $B(m)=A\\left(\\frac{m}{12}\\right)=5{,}000(1.02)^{m/12}$. Check: $m=12$ gives $5{,}000(1.02)=5{,}100$, the balance after one year.",
+   "rationales": {
+    "A": "This multiplies months by $12$, but to convert months to years we divide by $12$: $m$ months is $\\frac{m}{12}$ years.",
+    "C": "This uses the yearly factor once per month, so it would give a full year's growth every month.",
+    "D": "Subtracting $12$ shifts the graph instead of rescaling time; at $m=12$ it gives $5{,}000$, but after $12$ months the balance is $5{,}100$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same task as the streaming-subscribers question: convert a yearly model in t to months m, with the same key form (exponent m/12) and the same 12m trap. That one has the stronger monthly-rate distractor, 1.015; this one's m-12 choice is weak."
+  },
+  {
+   "id": "b-nonlinear-functions-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The function $p$ is defined by $p(x)=(x-k)(x^2-9)$, where $k$ is a positive constant. If $p$ has exactly two distinct zeros, what is the value of $k$?",
+   "answer": "3",
+   "explanation": "Factor completely: $p(x)=(x-k)(x-3)(x+3)$, so the zeros are $k$, $3$, and $-3$. These are only two distinct numbers when $k$ equals $3$ or $-3$. Since $k$ is positive, $k=3$, and then $p(x)=(x-3)^2(x+3)$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] The cubic (x-k)(x^2-9) with exactly two distinct zeros is the set-up of the question on (x^2-9)(x+k): same quadratic factor, same idea that k must repeat a zero at 3 or -3, and a sign condition that picks one. The other goes one step further."
+  },
+  {
+   "id": "b-nonlinear-functions-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=-x^2+6x+k$, where $k$ is a constant. If $f(x)>0$ for exactly $7$ integer values of $x$, how many integer values of $k$ are possible?",
+   "choices": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$8$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: $f(x)=-(x-3)^2+9+k$, so $f(x)>0$ exactly when $(x-3)^2<9+k$. The integers satisfying this are centered at $x=3$; exactly $7$ of them means $x=0,1,\\ldots,6$, so $|x-3|=3$ works but $|x-3|=4$ does not. That requires $9<9+k$ and $16\\ge 9+k$, so $0<k\\le7$. The integer values are $k=1,2,\\ldots,7$: $7$ values. Check the ends: $k=7$ gives $(x-3)^2<16$, so $x=0$ to $6$; $k=0$ gives $(x-3)^2<9$, only $5$ integers.",
+   "rationales": {
+    "A": "This treats the upper boundary as strict and drops $k=7$, but at $k=7$ the inequality $(x-3)^2<16$ still excludes $x=-1$ and $x=7$, leaving exactly $7$ integers.",
+    "C": "This includes $k=0$, but then $f(0)=0$ and $f(6)=0$ are not greater than $0$, leaving only $5$ integers.",
+    "D": "This sets $9+k=16$ so that $x=-1$ and $x=7$ are exactly the zeros, finding only $k=7$; any $k$ with $0<k\\le7$ also leaves exactly $7$ integers."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Counts integers inside a count of integers: the student must bound k so that exactly 7 lattice points satisfy the inequality, then count the integer k. All the difficulty is in which endpoint is strict (k=0 fails, k=7 works), which is a contest device and not something the SAT asks of a quadratic function."
   }
  ]
 }

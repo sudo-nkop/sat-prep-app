@@ -233,6 +233,202 @@
    "explanation": "The water's volume is $25 \\times 10 \\times 2 = 500$ cubic meters, which is $500 \\times 1{,}000 = 500{,}000$ liters. At $2{,}500$ liters per minute, the pump needs $500{,}000 \\div 2{,}500 = 200$ minutes to empty the pool.",
    "source": "original",
    "reject_reason": "[template] Prism volume, convert to liters, divide by a flow rate: the same three steps as the aquarium that fills (0094) and the aquarium that drains (0095), with only the pool story and numbers new. The trough in b-area-volume-0153 is a further copy, and this item adds no decision that the others lack."
+  },
+  {
+   "id": "b-area-volume-0005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circle has a radius of $6$. What is the area of the circle?",
+   "choices": {
+    "A": "$12\\pi$",
+    "B": "$36\\pi$",
+    "C": "$144\\pi$",
+    "D": "$6\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the circumference, $2\\pi r = 12\\pi$, which is the distance around the circle, not its area.",
+    "C": "This squares the diameter, $12^2 = 144$, instead of squaring the radius in $\\pi r^2$.",
+    "D": "This multiplies the radius by $\\pi$ without squaring it, so it leaves out a factor of $6$."
+   },
+   "explanation": "The area of a circle is $A = \\pi r^2$. With $r = 6$, the area is $\\pi(6)^2 = 36\\pi$. Be careful not to use the circumference formula $2\\pi r$ or the diameter in place of the radius.",
+   "source": "original",
+   "reject_reason": "[template] Bare one-step 'radius given, find the area of the circle'. b-circles-0001 asks exactly this with radius 7 instead of 6, and c-circles-001 and b-circles-0002 ask it again from a diameter, so this copy adds nothing."
+  },
+  {
+   "id": "b-area-volume-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A carpenter is attaching decorative trim around the edge of a circular tabletop. The tabletop has a diameter of $42$ inches. What length of trim, in inches, is needed to go around the edge exactly once?",
+   "choices": {
+    "A": "$21\\pi$",
+    "B": "$42\\pi$",
+    "C": "$441\\pi$",
+    "D": "$84\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This multiplies the radius by $\\pi$; the circumference is $\\pi d$ or $2\\pi r$, which is twice this value.",
+    "C": "This is the area of the tabletop, $\\pi(21)^2$, but trim around the edge measures the circumference.",
+    "D": "This treats $42$ as the radius and computes $2\\pi(42)$, doubling the correct circumference."
+   },
+   "explanation": "The trim follows the edge of the circle, so its length is the circumference. Using $C = \\pi d$ with $d = 42$ inches gives $C = 42\\pi$ inches, which is about $132$ inches.",
+   "source": "original",
+   "reject_reason": "[template] One-step circumference from a diameter (multiply 42 by pi). b-circles-0004 (diameter 26, answer as k pi) and b-circles-0017 (plate of diameter 11) are the same single step with a different object and number."
+  },
+  {
+   "id": "b-area-volume-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circle has a circumference of $14\\pi$. What is the area of the circle?",
+   "choices": {
+    "A": "$196\\pi$",
+    "B": "$14\\pi$",
+    "C": "$49\\pi$",
+    "D": "$98\\pi$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This treats $14$ as the radius; from $2\\pi r = 14\\pi$ the radius is actually $7$.",
+    "B": "This repeats the circumference value, but area and circumference are equal only when the radius is $2$.",
+    "D": "This multiplies the diameter by the radius, $14 \\times 7$, instead of squaring the radius."
+   },
+   "explanation": "Use the circumference to find the radius first: $2\\pi r = 14\\pi$, so dividing both sides by $2\\pi$ gives $r = 7$. Then the area is $\\pi r^2 = \\pi(7)^2 = 49\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Word for word the same question as b-circles-0008, with a circumference of 14 pi in place of 12 pi; the two steps are identical and two of the three wrong choices (radius taken as 14, circumference repeated) come from the same mistakes."
+  },
+  {
+   "id": "b-area-volume-0020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circular garden has a radius of $5$ meters. Flexible edging will be placed once around the entire edge of the garden. To the nearest whole meter, how many meters of edging are needed?",
+   "type": "free-response",
+   "answer": "31",
+   "explanation": "The edging follows the circumference, $C = 2\\pi r = 2\\pi(5) = 10\\pi$ meters. Since $\\pi \\approx 3.1416$, $10\\pi \\approx 31.42$ meters, which rounds to $31$ meters.",
+   "source": "original",
+   "reject_reason": "[template] One-step circumference from a radius, with rounding as the only addition. b-circles-0011 (track of radius 50, decimal answer), b-circles-0010 (minute hand of 6 inches) and b-circles-0003 (radius 9) already test exactly this step."
+  },
+  {
+   "id": "b-area-volume-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A rectangular pool is $20$ meters long and $12$ meters wide. A walkway of uniform width $x$ meters surrounds the pool. The pool and walkway together cover a rectangular region with a total area of $384$ square meters. What is the value of $x$?",
+   "type": "free-response",
+   "answer": "2",
+   "explanation": "The outer rectangle measures $(20 + 2x)$ by $(12 + 2x)$, so $(20 + 2x)(12 + 2x) = 384$. Expanding gives $240 + 64x + 4x^2 = 384$, so $4x^2 + 64x - 144 = 0$, or $x^2 + 16x - 36 = 0$. This factors as $(x + 18)(x - 2) = 0$. A width cannot be negative, so $x = 2$. Check: $24 \\times 16 = 384$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same story and same equation as b-nonlinear-equations-0078: a rectangular pool, a walkway of uniform width x, a total area, find x. The pool there is 10 by 6 and here it is 20 by 12, exactly doubled, and the answer is 2 in both."
+  },
+  {
+   "id": "b-area-volume-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "The length of a rectangular tile is $5$ centimeters more than its width. The area of the tile is $84$ square centimeters. What is the perimeter of the tile, in centimeters?",
+   "choices": {
+    "A": "$38$",
+    "B": "$19$",
+    "C": "$12$",
+    "D": "$58$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This is the sum of one length and one width, $12 + 7$; the perimeter includes each side twice.",
+    "C": "This is the length of the tile, not its perimeter; the question asks for the distance around the tile.",
+    "D": "This takes the magnitude of the rejected root, $12$, as the width and $17$ as the length; those dimensions give an area of $204$, not $84$."
+   },
+   "explanation": "Let the width be $w$, so the length is $w + 5$. Then $w(w + 5) = 84$, so $w^2 + 5w - 84 = 0$, which factors as $(w + 12)(w - 7) = 0$. Since $w > 0$, $w = 7$ and the length is $12$. The perimeter is $2(7 + 12) = 38$ centimeters.",
+   "source": "original",
+   "reject_reason": "[template] One dimension exceeds the other by a constant, the area is given, solve the factorable quadratic. b-nonlinear-equations-0014 (rectangle, 3 more, area 40) and b-area-volume-0072 (triangle, 4 more, area 30) already do exactly this; the perimeter at the end adds only a sum."
+  },
+  {
+   "id": "b-area-volume-0064",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A circle has a radius of $9$. A sector of the circle has a central angle of $80^\\circ$. What is the area of the sector?",
+   "choices": {
+    "A": "$4\\pi$",
+    "B": "$18\\pi$",
+    "C": "$72\\pi$",
+    "D": "$36\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the length of the sector's arc, $\\frac{80}{360}(18\\pi)$, not the area of the sector.",
+    "C": "This uses the diameter, $18$, in place of the radius, so the area is four times too large.",
+    "D": "This uses $\\frac{80}{180}$ as the fraction of the circle, as if a full circle measured $180^\\circ$ instead of $360^\\circ$."
+   },
+   "explanation": "A sector's area is the fraction $\\frac{\\text{central angle}}{360^\\circ}$ of the circle's area. The circle's area is $\\pi(9)^2 = 81\\pi$, and $\\frac{80}{360} = \\frac{2}{9}$. So the sector's area is $\\frac{2}{9}(81\\pi) = 18\\pi$.",
+   "source": "original",
+   "reject_reason": "[template, wrong-skill] Bare sector area from a radius and an angle in degrees, already asked by b-circles-0062 (radius 6, 150 degrees) and b-area-volume-0076 (radius 15, 120 degrees). Sector area is also a Circles skill, not Area and Volume."
+  },
+  {
+   "id": "b-area-volume-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "Right triangle $PQR$ has a right angle at $R$, with $PR = 6$ inches and $QR = 8$ inches. The triangle is rotated completely around the line that passes through $Q$ and is parallel to side $PR$. What is the volume, in cubic inches, of the solid that is formed?",
+   "choices": {
+    "A": "$128\\pi$",
+    "B": "$256\\pi$",
+    "C": "$384\\pi$",
+    "D": "$96\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The axis passes through $Q$ and is parallel to $PR$, so side $QR$ is perpendicular to it and $R$ and $P$ are both $8$ inches from it. Side $PR$ sweeps out the curved side of a cylinder with radius $8$ and height $6$, and the hypotenuse $PQ$, which runs from the axis at $Q$ out to $P$, sweeps out a cone with its tip at $Q$, radius $8$, and height $6$. The solid is the cylinder with that cone removed. The cylinder's volume is $\\pi(8^2)(6)=384\\pi$, and the cone's is $\\frac{1}{3}\\pi(8^2)(6)=128\\pi$, so the solid's volume is $384\\pi-128\\pi=256\\pi$ cubic inches.",
+   "rationales": {
+    "A": "This is the volume of the cone that is hollowed out, which is the region the triangle does not sweep through.",
+    "C": "This is the volume of the whole cylinder; it does not remove the cone-shaped hollow around the axis.",
+    "D": "This rotates the triangle around side $QR$, giving a cone of radius $6$ and height $8$, which uses the wrong axis."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rotating a triangle about an outside line through a vertex is a calculus-style solid of revolution that the SAT does not ask for. All the difficulty is picturing the solid; after that it is only a cylinder minus a cone of the same radius and height, which b-area-volume-0129 already tests in the exam's own form."
+  },
+  {
+   "id": "b-area-volume-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A closed rectangular box is $40$ centimeters long, $30$ centimeters wide, and $20$ centimeters tall, and it rests on its $40$-by-$30$ face. Inside the box, a solid metal cube with edges $10$ centimeters long sits on the bottom, and water fills the box to a depth of $8$ centimeters. The box is then turned so that it rests on a $30$-by-$20$ face, with the cube again flat on the bottom and no water lost. What is the new depth of the water, in centimeters?",
+   "choices": {
+    "A": "$16$",
+    "B": "$\\frac{44}{3}$",
+    "C": "$\\frac{43}{3}$",
+    "D": "$\\frac{49}{3}$"
+   },
+   "answer": "D",
+   "explanation": "At first the water is only $8$ centimeters deep, so it covers just the bottom $8$ centimeters of the cube. The water's volume is $40(30)(8)-10(10)(8)=9{,}600-800=8{,}800$ cubic centimeters. After the box is turned, the base is $30$ by $20$, an area of $600$ square centimeters. If the new depth $d$ is at least $10$, the cube is fully under water and takes up $1{,}000$ cubic centimeters, so $600d-1{,}000=8{,}800$ and $d=\\frac{9{,}800}{600}=\\frac{49}{3}\\approx16.3$. This is at least $10$, as assumed, and is less than the new height of $40$, so the new depth is $\\frac{49}{3}$ centimeters.",
+   "rationales": {
+    "A": "This ignores the cube completely, dividing $9{,}600$ by $600$, but the cube displaces different amounts of water before and after.",
+    "B": "This removes the cube's partial volume at the start but forgets that the fully submerged cube still takes up space after the turn.",
+    "C": "This subtracts the whole cube's volume at the start, though only its bottom $8$ centimeters were under water then."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, wrong-explanation] A story with too many conditions: box dimensions, a partly submerged cube, a turn onto a new face, the cube landing flat again, and a depth case to check, all ending in 9800/600. The difficulty is bookkeeping, not an idea. The rationale for 43/3 is also incomplete, because subtracting the whole cube at the start gives 43/3 only if the cube is then forgotten after the turn."
   }
  ]
 }

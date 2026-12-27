@@ -14,7 +14,22 @@
    "b-probability-0189",
    "b-probability-0192",
    "b-probability-0194",
-   "b-probability-0195"
+   "b-probability-0195",
+   "b-probability-0257",
+   "b-probability-0259",
+   "b-probability-0066",
+   "b-probability-0068",
+   "b-probability-0070",
+   "b-probability-0071",
+   "b-probability-0072",
+   "b-probability-0073",
+   "b-probability-0074",
+   "b-probability-0075",
+   "b-probability-0076",
+   "b-probability-0080",
+   "b-probability-0081",
+   "b-probability-0082",
+   "b-probability-0091"
   ]
  },
  "changed": {
@@ -138,6 +153,123 @@
     ]
    },
    "night": "1227"
+  },
+  "b-probability-0061": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Both machines have the same defect rate (12/160 = 18/240 = 7.5%), so a student who ignores the condition and computes 160/400 also gets the keyed 2/5. Changing machine Y's count to 28 separates the two answers and makes 2/5 a real trap.",
+   "patch": {
+    "prompt": [
+     [
+      "18 of which",
+      "28 of which"
+     ]
+    ],
+    "choices.C": "$\\frac{3}{10}$",
+    "choices.D": "$\\frac{2}{5}$",
+    "explanation": "The bracket is selected only from the defective ones. There are $12+28=40$ defective brackets, and 12 of them were made by machine $X$. So the probability is $\\frac{12}{40}=\\frac{3}{10}$. The machine totals of 160 and 240 are not used in the denominator, because the condition is being defective.",
+    "rationales.B": "This is $\\frac{12}{400}$, which divides by all 400 brackets made that day instead of by the 40 defective brackets the selection is restricted to.",
+    "rationales.D": "This is $\\frac{160}{400}$, the probability that a bracket selected from all the brackets made that day came from machine $X$. It ignores the condition that the bracket is defective."
+   },
+   "night": "1227"
+  },
+  "b-probability-0062": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Single lookup in a complete two-way table: one cell over its column total. Two other live questions already ask exactly this with new numbers, one of them also with a three-row, two-column table.",
+   "dup_of": [
+    "b-probability-0044",
+    "c-probability-003"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0063": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two draws without replacement, solved by multiplying 3/12 by 2/11. The exam tests one random selection, so the idea itself doesn't belong.",
+   "night": "1227"
+  },
+  "b-probability-0064": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two drivers selected without replacement, 4/10 times 3/9. This compound-draw drill isn't a Digital SAT probability form, and it repeats the same maths as the fuse question.",
+   "night": "1227"
+  },
+  "b-probability-0065": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two selections without replacement with both orders to be added. Counting the orders of a compound draw goes beyond the exam's single random selection.",
+   "night": "1227"
+  },
+  "b-probability-0067": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0069": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0077": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Three draws without replacement, 8/10 times 7/9 times 6/8. A chain of dependent draws is a textbook drill, not a Digital SAT probability question.",
+   "night": "1227"
+  },
+  "b-probability-0078": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as two other live questions: a survey-style total, two group sizes and the overlap in words, then overlap over one group size. Here it is 6 over 20, the plainest of the three.",
+   "dup_of": [
+    "b-probability-0075",
+    "b-probability-0103"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0079": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The stem sets up two draws without replacement, which the exam doesn't use, although the maths is only one selection from the 14 valves left. Removing a known defective valve first keeps the key 2/7 and the main traps.",
+   "patch": {
+    "prompt": "A bin contains 15 valves, and 5 of them are defective. An inspector removes one of the defective valves from the bin. If one of the remaining valves is then selected at random, what is the probability that it is defective?",
+    "choices.D": "$\\frac{5}{14}$",
+    "explanation": "After one defective valve is removed, $15-1=14$ valves remain in the bin, and $5-1=4$ of them are defective. The probability that the selected valve is defective is therefore $\\frac{4}{14}=\\frac{2}{7}$. The removed valve was both a valve and a defective one, so both counts drop by 1.",
+    "rationales.A": "This is $\\frac{5}{15}$, the probability before the inspector removed a valve. Both the defective count and the total should drop by 1.",
+    "rationales.B": "This is $\\frac{4}{15}$, which removes the valve from the defective count but forgets to remove it from the total.",
+    "rationales.D": "This is $\\frac{5}{14}$, which removes the valve from the total but forgets that it was one of the 5 defective valves."
+   },
+   "night": "1227"
+  },
+  "b-probability-0083": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two vans drawn one after the other without replacement, 4/9 times 5/8. It tests the multiplication rule for successive draws, which the exam doesn't.",
+   "night": "1227"
   }
  },
  "notes": [
@@ -145,10 +277,16 @@
    "night": "1227",
    "batch": "probability-01",
    "text": "The batch over-uses compound events (two or more draws, repeated trials), which the exam does not test, and two-way tables told in words with a new story each time. Its best questions turn a condition into an equation and then ask a separate conditional question: 19, 20 and 25, and 21, 23 and 24 test structure and must-be-true reasoning without heavy arithmetic. Watch 18: b-probability-0197 and b-probability-0199 look like the same k-table, so at most one of those two should stay beside it. The skill needs more single-selection questions with unknown counts, answers in terms of constants, interpretation of a stated conditional probability in context, and simple area models."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-03",
+   "text": "The batch over-uses draws without replacement (six of 26) and plain overlap-over-group conditionals. Its best questions turn a condition into an equation: the arts-program table, where equal numerators force equal denominators, and the fleet question, where added buses change both parts of the fraction. The clipped interval at the station is also good. Three live 2-by-2 tables with blanks (0091, 0092, 0107) share one skeleton; 0091 is the strongest and should stay. The skill needs more single-selection questions with an unknown count, conditionals stated in words from the smaller group, answers in terms of a constant, and comparisons of two conditional probabilities."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "03"
  ],
  "ratings": {
   "c-probability-003": [
@@ -180,6 +318,11 @@
    3,
    2,
    2
+  ],
+  "b-probability-0076": [
+   2,
+   1,
+   1
   ]
  }
 }

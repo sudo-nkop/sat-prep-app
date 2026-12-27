@@ -7,106 +7,19 @@
    "domain": "psda",
    "topic": "probability",
    "difficulty": 2,
-   "prompt": "A factory makes brackets on two machines. In one day, machine $X$ made 160 brackets, 12 of which were defective, and machine $Y$ made 240 brackets, 18 of which were defective. If one of the defective brackets made that day is selected at random, what is the probability that it was made by machine $X$?",
+   "prompt": "A factory makes brackets on two machines. In one day, machine $X$ made 160 brackets, 12 of which were defective, and machine $Y$ made 240 brackets, 28 of which were defective. If one of the defective brackets made that day is selected at random, what is the probability that it was made by machine $X$?",
    "choices": {
     "A": "$\\frac{3}{40}$",
     "B": "$\\frac{3}{100}$",
-    "C": "$\\frac{2}{5}$",
-    "D": "$\\frac{3}{5}$"
+    "C": "$\\frac{3}{10}$",
+    "D": "$\\frac{2}{5}$"
    },
    "answer": "C",
-   "explanation": "The bracket is selected only from the defective ones. There are $12+18=30$ defective brackets, and 12 of them were made by machine $X$. So the probability is $\\frac{12}{30}=\\frac{2}{5}$. The machine totals of 160 and 240 are not the denominator here, because the condition is being defective.",
+   "explanation": "The bracket is selected only from the defective ones. There are $12+28=40$ defective brackets, and 12 of them were made by machine $X$. So the probability is $\\frac{12}{40}=\\frac{3}{10}$. The machine totals of 160 and 240 are not used in the denominator, because the condition is being defective.",
    "rationales": {
     "A": "This is $\\frac{12}{160}$, the probability that a bracket from machine $X$ is defective. It swaps the condition: the selection is made from the defective brackets, not from machine $X$'s brackets.",
-    "B": "This is $\\frac{12}{400}$, which divides by all 400 brackets made that day instead of by the 30 defective brackets the selection is restricted to.",
-    "D": "This is $\\frac{18}{30}$, the probability that the defective bracket came from machine $Y$, not from machine $X$ as the question asks."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0062",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "passage": "| Travel mode | On time | Late | Total |\n| Bus | 78 | 42 | 120 |\n| Train | 93 | 12 | 105 |\n| Bicycle | 69 | 6 | 75 |\n| Total | 240 | 60 | 300 |",
-   "prompt": "A city surveyed 300 commuters about how they traveled to work on a certain morning and whether they arrived on time. The results are shown in the table. If one of the commuters who arrived late is selected at random, what is the probability that the commuter traveled by bus?",
-   "choices": {
-    "A": "$\\frac{7}{10}$",
-    "B": "$\\frac{7}{20}$",
-    "C": "$\\frac{7}{50}$",
-    "D": "$\\frac{1}{5}$"
-   },
-   "answer": "A",
-   "explanation": "The condition \"one of the commuters who arrived late\" limits the selection to the Late column, which has a total of 60 commuters. Of those 60, 42 traveled by bus. Therefore the probability is $\\frac{42}{60}=\\frac{7}{10}$.",
-   "rationales": {
-    "B": "This is $\\frac{42}{120}$, the probability that a bus commuter arrived late. It reverses the condition by dividing by the bus total instead of the late total.",
-    "C": "This is $\\frac{42}{300}$, the probability that a randomly chosen commuter from all 300 was both late and a bus rider, ignoring the condition.",
-    "D": "This is $\\frac{60}{300}$, the probability that a commuter arrived late at all; it never uses the bus row of the table."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0063",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A box contains 12 fuses, and 3 of the fuses are defective. An inspector selects 2 fuses from the box at random, one after the other, without replacement. What is the probability that both selected fuses are defective?",
-   "choices": {
-    "A": "$\\frac{1}{16}$",
-    "B": "$\\frac{3}{44}$",
-    "C": "$\\frac{19}{44}$",
-    "D": "$\\frac{1}{22}$"
-   },
-   "answer": "D",
-   "explanation": "The first fuse is defective with probability $\\frac{3}{12}$. If it is defective, 11 fuses remain and 2 of them are defective, so the second is defective with probability $\\frac{2}{11}$. Multiplying gives $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}=\\frac{1}{22}$.",
-   "rationales": {
-    "A": "This is $\\left(\\frac{3}{12}\\right)^2$, which treats the draws as if the first fuse were put back. Without replacement, the second draw has only 2 defective fuses among 11.",
-    "B": "This is $\\frac{3}{12}\\cdot\\frac{3}{11}$, which lowers the total to 11 but forgets that one defective fuse has already been removed.",
-    "C": "This adds $\\frac{3}{12}$ and $\\frac{2}{11}$; for two events that must both happen, the probabilities are multiplied, not added."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0064",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A shuttle company has 10 drivers: 6 work the day shift and 4 work the night shift. Two different drivers will be selected at random to attend a safety training. What is the probability that both selected drivers work the night shift?",
-   "type": "free-response",
-   "answer": "2/15",
-   "accept": [
-    ".1333",
-    "0.133"
-   ],
-   "explanation": "Choosing two different drivers is selecting without replacement. The first driver works nights with probability $\\frac{4}{10}$. Then 9 drivers remain, 3 of whom work nights, so the second works nights with probability $\\frac{3}{9}$. The probability is $\\frac{4}{10}\\cdot\\frac{3}{9}=\\frac{12}{90}=\\frac{2}{15}$.",
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0065",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "In a small survey, 8 residents answered a question about a proposed bus route: 5 answered yes and 3 answered no. Two of these 8 residents will be selected at random, without replacement, for a follow-up interview. What is the probability that one selected resident answered yes and the other answered no?",
-   "choices": {
-    "A": "$\\frac{15}{56}$",
-    "B": "$\\frac{15}{28}$",
-    "C": "$\\frac{15}{32}$",
-    "D": "$\\frac{15}{64}$"
-   },
-   "answer": "B",
-   "explanation": "The pair can occur in two orders. Yes then no: $\\frac{5}{8}\\cdot\\frac{3}{7}=\\frac{15}{56}$. No then yes: $\\frac{3}{8}\\cdot\\frac{5}{7}=\\frac{15}{56}$. Adding the two orders gives $\\frac{30}{56}=\\frac{15}{28}$.",
-   "rationales": {
-    "A": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, which counts only the order yes-then-no and misses the equally likely order no-then-yes.",
-    "C": "This is $2\\cdot\\frac{5}{8}\\cdot\\frac{3}{8}$, which counts both orders but treats the selection as with replacement, keeping 8 in the second denominator.",
-    "D": "This is $\\frac{5}{8}\\cdot\\frac{3}{8}$, which both ignores the second order and wrongly keeps the total at 8 for the second selection."
+    "B": "This is $\\frac{12}{400}$, which divides by all 400 brackets made that day instead of by the 40 defective brackets the selection is restricted to.",
+    "D": "This is $\\frac{160}{400}$, the probability that a bracket selected from all the brackets made that day came from machine $X$. It ignores the condition that the bracket is defective."
    },
    "source": "original"
   },
@@ -139,7 +52,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "A transit agency has 60 buses, and the probability that a randomly selected bus in its fleet is electric is $0.15$. The agency then adds new electric buses to the fleet and keeps all of its current buses. After the additions, the probability that a randomly selected bus is electric is $0.25$. How many electric buses did the agency add?",
    "type": "free-response",
    "answer": "8",
@@ -175,7 +88,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "A 24-kilometer stretch of rail line runs from kilometer marker 0 to kilometer marker 24, and a station is located at kilometer marker 2. A track inspector will check one point selected at random along this stretch. What is the probability that the point is within 3 kilometers of the station?",
    "choices": {
     "A": "$\\frac{1}{4}$",
@@ -337,65 +250,25 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0077",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A lab has 10 batteries, and 2 of them are defective. A technician selects 3 of the batteries at random, without replacement. What is the probability that none of the 3 selected batteries is defective?",
-   "choices": {
-    "A": "$\\frac{64}{125}$",
-    "B": "$\\frac{7}{15}$",
-    "C": "$\\frac{8}{15}$",
-    "D": "$\\frac{42}{125}$"
-   },
-   "answer": "B",
-   "explanation": "There are 8 good batteries. The probability that all three selections are good is $\\frac{8}{10}\\cdot\\frac{7}{9}\\cdot\\frac{6}{8}$, since each selection removes one good battery and one battery overall. The product is $\\frac{336}{720}=\\frac{7}{15}$.",
-   "rationales": {
-    "A": "This is $\\left(\\frac{8}{10}\\right)^3$, which treats each selection as if the battery were replaced, so the numbers never change.",
-    "C": "This is $1-\\frac{7}{15}$, the probability that at least one selected battery is defective, which is the complement of the event asked about.",
-    "D": "This is $\\frac{8}{10}\\cdot\\frac{7}{10}\\cdot\\frac{6}{10}$, which lowers the count of good batteries each time but forgets to lower the total."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0078",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "On Monday, 80 flights departed from a regional airport. Of these flights, 15 had a weather advisory at departure time, and 20 departed late. Exactly 6 of the flights with a weather advisory departed late. If one of the flights that departed late is selected at random, what is the probability that it had a weather advisory?",
-   "type": "free-response",
-   "answer": "3/10",
-   "accept": [
-    ".3",
-    "0.3"
-   ],
-   "explanation": "The selection is made from the 20 flights that departed late. Of those, 6 had a weather advisory. The probability is $\\frac{6}{20}=\\frac{3}{10}$. Dividing by 15 would answer the reverse question, the probability that a flight with an advisory departed late.",
-   "source": "original"
-  },
-  {
    "id": "b-probability-0079",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
    "difficulty": 2,
-   "prompt": "A bin contains 15 valves, and 5 of them are defective. Two valves are selected at random, one after the other, without replacement. Given that the first valve selected is defective, what is the probability that the second valve selected is also defective?",
+   "prompt": "A bin contains 15 valves, and 5 of them are defective. An inspector removes one of the defective valves from the bin. If one of the remaining valves is then selected at random, what is the probability that it is defective?",
    "choices": {
     "A": "$\\frac{1}{3}$",
     "B": "$\\frac{4}{15}$",
     "C": "$\\frac{2}{7}$",
-    "D": "$\\frac{2}{21}$"
+    "D": "$\\frac{5}{14}$"
    },
    "answer": "C",
-   "explanation": "Once the first valve is known to be defective and is not replaced, 14 valves remain and 4 of them are defective. The probability that the second valve is defective is therefore $\\frac{4}{14}=\\frac{2}{7}$. No multiplication is needed because the first result is given.",
+   "explanation": "After one defective valve is removed, $15-1=14$ valves remain in the bin, and $5-1=4$ of them are defective. The probability that the selected valve is defective is therefore $\\frac{4}{14}=\\frac{2}{7}$. The removed valve was both a valve and a defective one, so both counts drop by 1.",
    "rationales": {
-    "A": "This is $\\frac{5}{15}$, which ignores that the first defective valve was removed, so both the defective count and the total should drop by 1.",
-    "B": "This is $\\frac{4}{15}$, which removes the first valve from the defective count but forgets to remove it from the total.",
-    "D": "This is $\\frac{5}{15}\\cdot\\frac{4}{14}$, the probability that both valves are defective; the first valve is already known to be defective."
+    "A": "This is $\\frac{5}{15}$, the probability before the inspector removed a valve. Both the defective count and the total should drop by 1.",
+    "B": "This is $\\frac{4}{15}$, which removes the valve from the defective count but forgets to remove it from the total.",
+    "D": "This is $\\frac{5}{14}$, which removes the valve from the total but forgets that it was one of the 5 defective valves."
    },
    "source": "original"
   },
@@ -467,25 +340,6 @@
     "C": "This adds the two defect rates, $0.02+0.05$, without weighting each by the share of bulbs its line makes.",
     "D": "This is $0.40(0.05)$, the probability that a bulb is from Line 2 and defective; it leaves out the defective bulbs from Line 1."
    },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0083",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A dispatcher has 9 vans: 5 are white and 4 are gray. The dispatcher will select one van at random for the morning route and then a different van at random for the afternoon route. What is the probability that the morning van is gray and the afternoon van is white?",
-   "type": "free-response",
-   "answer": "5/18",
-   "accept": [
-    ".2777",
-    ".2778",
-    "0.277",
-    "0.278"
-   ],
-   "explanation": "The morning van is gray with probability $\\frac{4}{9}$. After a gray van is taken, 8 vans remain and all 5 white vans are still available, so the afternoon van is white with probability $\\frac{5}{8}$. The probability is $\\frac{4}{9}\\cdot\\frac{5}{8}=\\frac{20}{72}=\\frac{5}{18}$.",
    "source": "original"
   },
   {

@@ -119,19 +119,6 @@
    "explanation": "Let $p$ and $q$ be the numbers of variety $P$ and variety $Q$ apples. Adding six 160-gram apples: $160p + 190q + 960 = 175(p + q + 6)$, which simplifies to $15q - 15p = 90$, so $q - p = 6$. Adding six 190-gram apples instead: $160p + 190q + 1140 = 181(p + q + 6)$, which simplifies to $9q - 21p = -54$, or $7p - 3q = 18$. Substituting $q = p + 6$: $7p - 3p - 18 = 18$, so $p = 9$ and $q = 15$. The original sample has $9 + 15 = 24$ apples."
   },
   {
-   "id": "b-one-variable-data-0187",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A chemistry course has two lab sections with 36 students in total. As first listed, the students in section 1 had a mean score of 82 on a lab exam, and the students in section 2 had a mean score of 85. Section 1 was listed with fewer students than section 2. It was then discovered that one student who scored 60 had been listed in section 1 but belongs in section 2. After the student was moved, the two sections had the same mean score. How many students were in section 1 as first listed?",
-   "answer": "12",
-   "explanation": "Moving a student does not change the overall total, so if the two sections end with equal means, each mean equals the overall mean $M$. Let $n$ be the original size of section 1. Then $M = \\frac{82n + 85(36 - n)}{36} = \\frac{3060 - 3n}{36}$, and section 1 after the move has mean $\\frac{82n - 60}{n - 1}$. Setting these equal: $36(82n - 60) = (n - 1)(3060 - 3n)$, so $2952n - 2160 = 3063n - 3n^2 - 3060$, which gives $3n^2 - 111n + 900 = 0$, or $n^2 - 37n + 300 = 0$. So $n = 12$ or $n = 25$. Section 1 had fewer students than section 2, so $n = 12$ (section 2 had 24). Check: $\\frac{984 - 60}{11} = 84$ and $\\frac{2040 + 60}{25} = 84$."
-  },
-  {
    "id": "b-one-variable-data-0188",
    "tier": "bank",
    "section": "math",
@@ -335,19 +322,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0198",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A data set consists of the 5 numbers 5, 8, 12, 15, and $x$, where $x$ is an integer. For how many values of $x$ is the mean of the data set greater than the median of the data set and less than 12?",
-   "answer": "9",
-   "explanation": "The mean is $\\frac{40 + x}{5}$, and the mean is less than 12 when $x < 20$. The median depends on $x$. If $x \\le 8$, the median is 8, and the mean exceeds 8 when $40 + x > 40$, so $1 \\le x \\le 8$: 8 values. If $8 < x < 12$, the median is $x$, and $\\frac{40 + x}{5} > x$ gives $x < 10$, so $x = 9$: 1 value. If $x \\ge 12$, the median is 12, so the mean would need to be greater than 12, which contradicts the mean being less than 12. So $x$ can be any integer from 1 to 9: 9 values."
-  },
-  {
    "id": "b-one-variable-data-0199",
    "tier": "bank",
    "section": "math",
@@ -404,29 +378,6 @@
     "B": "This is the other solution of $3n^2 - 25n + 28 = 0$, but $n$ counts how many multiples of 3 are in the data set, so it must be a whole number.",
     "C": "This is the total number of values in the data set, $n + 1$, including the number 28, rather than $n$.",
     "D": "This is the largest multiple of 3 in the data set, $3n$, rather than the number of multiples $n$."
-   }
-  },
-  {
-   "id": "b-one-variable-data-0202",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "Six judges each gave a performance an integer score from 1 to 10, inclusive. The mean of the six scores was 8. Which of the following could be the median of the six scores?",
-   "choices": {
-    "A": "5.5",
-    "B": "6",
-    "C": "6.5",
-    "D": "7"
-   },
-   "answer": "D",
-   "explanation": "Write the scores in order as $s_1 \\le s_2 \\le \\dots \\le s_6$; their sum is 48 and the median is $\\frac{s_3 + s_4}{2}$. Since $s_1, s_2 \\le s_3$ and $s_5, s_6 \\le 10$, the sum is at most $3s_3 + s_4 + 20$, so $3s_3 + s_4 \\ge 28$. A median of 7 works: 7, 7, 7, 7, 10, 10 has sum 48 and median 7. For a median of 6.5 or less, $s_3 + s_4 \\le 13$ with $s_3 \\le s_4$, which makes $3s_3 + s_4 = 2s_3 + (s_3 + s_4)$ at most $2(6) + 13 = 25$, less than 28. So only 7 is possible.",
-   "rationales": {
-    "A": "A median of 5.5 needs $s_3 + s_4 = 11$, so $s_3 \\le 5$ and the sum is at most $5 + 5 + 5 + 6 + 10 + 10 = 41$, short of 48.",
-    "B": "A median of 6 needs $s_3 + s_4 = 12$; the largest possible sum is then $6 + 6 + 6 + 6 + 10 + 10 = 44$, short of 48.",
-    "C": "A median of 6.5 needs $s_3 + s_4 = 13$; the largest possible sum is then $6 + 6 + 6 + 7 + 10 + 10 = 45$, short of 48."
    }
   },
   {

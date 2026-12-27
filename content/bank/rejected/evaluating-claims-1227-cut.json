@@ -85,6 +85,440 @@
    },
    "source": "original",
    "reject_reason": "[near-duplicate] Same item as the wheat-farm one: a random sample of a state's farms, a recorded farming practice and yields, with the answer 'association for the whole state, not cause'. The bridge-paint item repeats the design again."
+  },
+  {
+   "id": "b-evaluating-claims-0061",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A marine biologist randomly selected 60 of the 400 coral reefs monitored by a regional survey program. For each selected reef, she recorded the average summer water temperature and the percent of coral that was bleached. Reefs with higher water temperatures tended to have a greater percent of bleached coral. Which conclusion is most appropriate?",
+   "choices": {
+    "A": "Higher water temperatures cause more bleaching at the 400 reefs monitored by the program.",
+    "B": "Higher water temperatures cause more bleaching at coral reefs throughout the world.",
+    "C": "Among the 400 monitored reefs, higher water temperature is associated with more bleaching.",
+    "D": "Higher water temperature is associated with more bleaching, but only at the 60 reefs studied."
+   },
+   "answer": "C",
+   "explanation": "The reefs were randomly selected from the 400 monitored reefs, so the pattern found in the sample can be generalized to all 400 reefs. However, the biologist only observed temperatures; she did not assign temperatures to reefs. Without random assignment, the study shows an association, not cause and effect, so the appropriate conclusion is an association among the 400 monitored reefs.",
+   "rationales": {
+    "A": "This claims cause and effect, but temperatures were observed rather than randomly assigned, so other differences between reefs could explain the pattern.",
+    "B": "This makes a causal claim and also extends it to reefs that were never part of the population sampled.",
+    "D": "This is too narrow; because the 60 reefs were randomly selected from the 400, the association can be generalized to all 400."
+   },
+   "source": "original",
+   "reject_reason": "[template] Random sample of a listed population, two recorded variables, answer 'association for the whole population, not cause'. The same set-up and conclusion stay live in the bridge-paint and cool-roof items, which add a mislabelled-study trap; the bike-lane item 0040 is almost the same question with 40 of 500 intersections."
+  },
+  {
+   "id": "b-evaluating-claims-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A survey of coral reefs found that reefs inside marine protected areas had more fish, on average, than reefs outside them. Protected areas in the survey region were mostly set up at reefs located far from large coastal cities. Which statement best explains why these data do not show that protection causes reefs to have more fish?",
+   "choices": {
+    "A": "Reefs far from cities may receive less pollution, which could lead to more fish whether or not a reef is protected.",
+    "B": "The survey would need to include reefs from other oceans before any conclusion could be drawn.",
+    "C": "The survey reported average numbers of fish rather than the total number of fish on each reef.",
+    "D": "Because protected reefs had more fish, protection must be the reason those reefs have more fish."
+   },
+   "answer": "A",
+   "explanation": "Protected reefs differ from unprotected reefs in more than one way: they are also farther from large cities. Distance from cities (and the lower pollution and fishing pressure that may come with it) could itself lead to more fish. Because protection and location are tangled together, the higher fish counts cannot be attributed to protection alone.",
+   "rationales": {
+    "B": "Adding reefs from other oceans is about generalizing more widely; it would not separate the effect of protection from location.",
+    "C": "Averages are a reasonable way to compare reefs, so using them does not prevent a causal conclusion.",
+    "D": "This assumes the association is causal, which is exactly the reasoning error the question asks about."
+   },
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] The stem states the location difference and the key repeats it as the confounder, exactly as in the tree-cover and fish-farm items, which have better choices. Here 'protection must be the reason' contradicts the stem, which asks why protection is not shown to be the cause, and the averages-versus-totals choice is also empty."
+  },
+  {
+   "id": "b-evaluating-claims-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A music teacher noticed that students at her school who take private lessons tend to score higher on the school's music theory exam than students who do not. Which of the following is most likely a confounding variable in this comparison?",
+   "choices": {
+    "A": "The day of the week on which every student took the exam",
+    "B": "The total number of questions that appeared on the music theory exam",
+    "C": "Whether or not each student takes private lessons",
+    "D": "The number of years each student has played an instrument"
+   },
+   "answer": "D",
+   "explanation": "A confounding variable is related to both the explanatory variable (taking private lessons) and the response (exam score). Students who have played an instrument for more years are more likely to be taking private lessons and are also likely to know more music theory. So years of playing could explain the higher scores without lessons being the cause.",
+   "rationales": {
+    "A": "Every student took the exam under the same schedule, so the day does not differ between the two groups being compared.",
+    "B": "The exam was the same for everyone, so its length cannot explain a difference between the groups.",
+    "C": "Taking private lessons is the explanatory variable being studied, not a separate variable that confounds it."
+   },
+   "source": "original",
+   "reject_reason": "[weak-distractors, not-sat-style] Asks for the textbook term 'confounding variable' instead of evaluating a conclusion. Exam day and number of questions are the same for every student, and the third wrong choice is the explanatory variable itself, so only one option is a possible difference between the groups. All three wrong choices would need replacing."
+  },
+  {
+   "id": "b-evaluating-claims-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "An agronomist randomly assigned 120 test plots to two groups: 75 plots received a new fertilizer and 45 plots received no fertilizer. At harvest, 51 of the fertilized plots and 27 of the unfertilized plots met the target yield. The percent of fertilized plots that met the target yield is how many percentage points greater than the percent of unfertilized plots that met it?",
+   "answer": "8",
+   "explanation": "Because the groups have different sizes, compare percents rather than counts. Fertilized: $\\frac{51}{75} = 0.68$, or $68\\%$. Unfertilized: $\\frac{27}{45} = 0.60$, or $60\\%$. The difference is $68 - 60 = 8$ percentage points. (Subtracting the counts, $51 - 27 = 24$, ignores the unequal group sizes.)",
+   "source": "original",
+   "reject_reason": "[template] Two divisions and a subtraction (68% - 60% = 8) with no claim, design or conclusion to judge. Item 0035 asks the same percentage-point question about two randomly assigned groups, and 0095 asks for the same difference of two group rates with unequal group sizes."
+  },
+  {
+   "id": "b-evaluating-claims-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "At one reef, researchers marked off 30 similar patches of coral. They randomly chose 15 patches to be covered by cages that keep out parrotfish, and they left the other 15 patches uncovered. After six months, the caged patches had much more algae, on average, than the uncovered patches. Which conclusion is best supported?",
+   "choices": {
+    "A": "Parrotfish are the only factor that limits algae growth on coral reefs.",
+    "B": "Keeping parrotfish out likely caused more algae growth on patches like these at this reef.",
+    "C": "Caging and algae growth are associated, but caging cannot be said to have caused the increase.",
+    "D": "Keeping parrotfish out of any coral reef in the world would cause algae to increase."
+   },
+   "answer": "B",
+   "explanation": "The patches were randomly assigned to be caged or uncovered, so the difference in algae can be attributed to keeping parrotfish out. However, all 30 patches came from one reef and were not randomly selected from reefs in general, so the conclusion should be limited to patches like these at this reef.",
+   "rationales": {
+    "A": "The experiment tested only parrotfish; it gives no evidence that other factors do not also limit algae.",
+    "C": "Random assignment of patches to cages does support a cause-and-effect conclusion, so this is too cautious.",
+    "D": "All patches came from a single reef, so the result cannot be extended to every reef in the world."
+   },
+   "source": "original",
+   "reject_reason": "[template] Random assignment without random selection, answered by 'likely caused it for these units', with the usual too-cautious and too-broad choices. Several items make the same move with the same choice set (streets, volunteers, one office), and this one adds only a coral story."
+  },
+  {
+   "id": "b-evaluating-claims-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "An inspector randomly selected 50 of the 600 steel bridges in a state. For each selected bridge, she recorded which brand of protective paint had been used and measured the amount of corrosion. Bridges painted with Brand P showed less corrosion, on average. Which statement correctly describes this study?",
+   "choices": {
+    "A": "It is a randomized experiment, because the bridges were chosen at random from the 600 bridges.",
+    "B": "It is an observational study, so its results cannot be applied to any bridges other than the 50 inspected.",
+    "C": "It is a randomized experiment, because two brands of paint were compared with each other.",
+    "D": "It is an observational study whose association can be generalized to all 600 bridges in the state."
+   },
+   "answer": "D",
+   "explanation": "The inspector did not decide which paint went on which bridge; she only recorded existing conditions, so this is an observational study and cannot establish cause. Because the 50 bridges were randomly selected from the 600, the association found in the sample can be generalized to all 600 bridges in the state.",
+   "rationales": {
+    "A": "Random selection of bridges is not random assignment of paint, so choosing bridges at random does not make this an experiment.",
+    "B": "Random selection from the 600 bridges does allow the association to be generalized to all 600 bridges.",
+    "C": "Comparing two brands does not make a study an experiment; the paint brands were not assigned by the researcher."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as 0133: random selection plus a merely recorded treatment, 'which statement correctly describes the study', two 'randomized experiment' choices, one 'only the units studied' choice and the same key. 0133 is at least as good."
+  },
+  {
+   "id": "b-evaluating-claims-0075",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A researcher wants to conclude that Fertilizer G causes higher corn yields for all fields in a county. Which study design would best support this conclusion?",
+   "choices": {
+    "A": "Randomly select fields from all corn fields in the county, and let each farmer decide whether to use Fertilizer G.",
+    "B": "Randomly select fields from all corn fields in the county, then randomly assign half of them to receive Fertilizer G.",
+    "C": "Use the research station's own fields, randomly assigning half of them to receive Fertilizer G.",
+    "D": "Survey county farmers who used Fertilizer G last season and ask them to compare it with past yields."
+   },
+   "answer": "B",
+   "explanation": "Two conditions are needed. Random selection of fields from all corn fields in the county allows results to be generalized to the county's fields, and random assignment of Fertilizer G allows a cause-and-effect conclusion. Only the design that randomly selects county fields and then randomly assigns the fertilizer provides both.",
+   "rationales": {
+    "A": "This allows generalization to the county, but farmers choosing the fertilizer means no causal conclusion can be drawn.",
+    "C": "Random assignment supports cause, but the station's fields were not randomly selected from the county's fields.",
+    "D": "This survey has neither random selection nor random assignment, and it relies on farmers' own comparisons."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as 0160: choose the design that gives cause and effect for a whole named population. The key is again random selection from all units plus random assignment, against self-chosen treatment and random assignment within a single site."
+  },
+  {
+   "id": "b-evaluating-claims-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A factory buys the same part from two suppliers. In one month, 12 of the 400 parts from Supplier X were defective, and 9 of the 250 parts from Supplier Y were defective. How many more defective parts per 1,000 parts did Supplier Y have than Supplier X?",
+   "answer": "6",
+   "explanation": "Compare rates, not counts. Supplier X: $\\frac{12}{400} = 0.03$, or 30 defective parts per 1,000. Supplier Y: $\\frac{9}{250} = 0.036$, or 36 defective parts per 1,000. Supplier Y had $36 - 30 = 6$ more defective parts per 1,000, even though it had fewer defective parts in total.",
+   "source": "original",
+   "reject_reason": "[template] Two counts with different totals, converted to rates and subtracted per 1,000. The website split-test item 0095 is the same computation, down to the group with fewer cases having the higher rate, and 0102 does it per million vehicles."
+  },
+  {
+   "id": "b-evaluating-claims-0080",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In an experiment, 50 pepper plants were randomly assigned to two groups: 20 plants received a fertilizer and 30 plants did not. After eight weeks, the mean height of the 20 fertilized plants was 42 centimeters, and the mean height of all 50 plants was 39 centimeters. What was the mean height, in centimeters, of the 30 plants that did not receive fertilizer?",
+   "answer": "37",
+   "explanation": "The total height of all 50 plants is $50(39) = 1{,}950$ centimeters. The fertilized plants account for $20(42) = 840$ centimeters. The other 30 plants total $1{,}950 - 840 = 1{,}110$ centimeters, so their mean is $\\frac{1{,}110}{30} = 37$ centimeters.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A backward weighted mean: a 40 percent group's mean and the overall mean are given, find the other 60 percent's mean. b-one-variable-data-0068 has the same set-up and the same 40/60 split. It also tests one-variable data, not claims, so moving it would only put the two side by side."
+  },
+  {
+   "id": "b-evaluating-claims-0081",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A delivery company owns exactly 60 vans. It randomly assigned 30 of its vans to get a new tire tread design and the other 30 to keep the standard tread. After a year, the vans with the new tread showed less tire wear, on average. Which conclusion is most appropriate?",
+   "choices": {
+    "A": "The new tread likely caused less tire wear for the vans in this company's fleet.",
+    "B": "No causal conclusion can be drawn, because the vans were not randomly selected from all delivery vans.",
+    "C": "The new tread likely causes less tire wear for all delivery vans in the country.",
+    "D": "The new tread is associated with less wear, but random assignment cannot show that it caused it."
+   },
+   "answer": "A",
+   "explanation": "Random assignment of vans to the two treads supports a cause-and-effect conclusion. Because the study included all 60 vans the company owns, the result applies to the company's fleet. It cannot be extended to other companies' vans, which were not part of the study.",
+   "rationales": {
+    "B": "This confuses random selection with random assignment; causal conclusions depend on random assignment, which the company used.",
+    "C": "Only this company's vans were studied, so the conclusion cannot be extended to all delivery vans in the country.",
+    "D": "Random assignment is exactly what allows a causal conclusion, so this misstates what the design can show."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as 0151: a company owns exactly N units, assigns half at random, and the student must allow cause for its own units only. The wrong choices match too: all units elsewhere, and no causation because the units were not randomly selected."
+  },
+  {
+   "id": "b-evaluating-claims-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A university has 400 student athletes. A nutrition researcher randomly selected 80 of them and randomly assigned 40 to eat a high-protein snack after practice and 40 to eat a standard snack. The high-protein group reported less muscle soreness the next day, on average. A sports magazine then wrote, \"High-protein snacks reduce next-day soreness for everyone who exercises.\" Which statement best describes the magazine's claim?",
+   "choices": {
+    "A": "It is not supported, because the study had no random assignment, so it cannot show that the snack caused anything.",
+    "B": "It is supported, because the athletes were randomly selected and randomly assigned to the two snacks.",
+    "C": "It is not supported, because the results apply only to athletes at this university, not to everyone who exercises.",
+    "D": "It is supported, because 40 athletes in each group is a large enough sample to apply to everyone."
+   },
+   "answer": "C",
+   "explanation": "Random assignment supports a causal conclusion, and random selection from the 400 athletes lets that conclusion apply to the university's student athletes. But everyone who exercises includes many people, such as older adults and casual exercisers, who were never part of the population sampled. The claim overreaches the population studied.",
+   "rationales": {
+    "A": "The athletes were randomly assigned to snacks, so a causal conclusion is justified for the population sampled.",
+    "B": "Random selection was only from this university's athletes, so the conclusion cannot reach everyone who exercises.",
+    "D": "Sample size does not fix the problem; even a large sample of these athletes does not represent all exercisers."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as 0166: random selection from one organisation plus random assignment, then someone extends the result to people outside it. The four evaluations are the same: supported by randomness, supported by sample size, wrongly denied causation, and causal only for the sampled population."
+  },
+  {
+   "id": "b-evaluating-claims-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A city has 40 streets with similar, high crash rates. Traffic officials want to determine whether speed cameras reduce crashes on streets like these. Which plan would best accomplish this?",
+   "choices": {
+    "A": "Install cameras on all 40 streets and compare this year's crash counts with last year's.",
+    "B": "Randomly select 20 of the 40 streets to get cameras, and compare crash rates between the two sets of streets over the next year.",
+    "C": "Compare crash rates on streets in the city that already have cameras with those that do not.",
+    "D": "Survey drivers about whether cameras make them drive more carefully."
+   },
+   "answer": "B",
+   "explanation": "Randomly choosing which of the 40 similar streets get cameras creates two comparable groups of streets observed over the same year. Any difference in crash rates can then be attributed to the cameras rather than to weather, citywide changes, or how streets were chosen. Each other plan leaves another explanation open.",
+   "rationales": {
+    "A": "Without a comparison group, changes from one year to the next (weather, gas prices, other safety projects) could explain any drop.",
+    "C": "Streets that already have cameras were chosen for some reason, so they may differ from other streets in ways that affect crashes.",
+    "D": "Drivers' opinions about their own behavior are not measurements of crashes and may not match what actually happens."
+   },
+   "source": "original",
+   "reject_reason": "[template] 'Which plan would best...' with random assignment against before-and-after, already-treated groups and an opinion survey. 0033 and the sign-up button item 0094 have the same key and the same three wrong plans, and the 40 streets split 20/20 also repeat 0055."
+  },
+  {
+   "id": "b-evaluating-claims-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A library sent a survey to 500 randomly selected cardholders, and 320 of them responded. Of the cardholders who responded, 40% said they borrow e-books. How many of the cardholders who responded said they borrow e-books?",
+   "answer": "128",
+   "explanation": "The 40% applies to the 320 cardholders who responded, not to all 500 who were sent the survey. So the number is $0.40 \\times 320 = 128$. (Using 500 would give 200, which wrongly treats the nonrespondents as if they had answered.)",
+   "source": "original",
+   "reject_reason": "[template, wrong-skill] One-step 'p% of a stated count' (0.40 x 320). No claim, design or bias is evaluated, and the same step is already asked in this skill and in percentages; relabeling it would only add another copy there."
+  },
+  {
+   "id": "b-evaluating-claims-0101",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A city's library system found that its branches with longer weekly opening hours also had higher numbers of books checked out. The library board concluded, \"If we extend hours at our smallest branch, its checkouts will rise.\" Which statement best explains why this conclusion is NOT justified by the data?",
+   "choices": {
+    "A": "The branches open longer may be in busier neighborhoods, which could explain their higher checkouts.",
+    "B": "The data include every branch in the system, so no sample was taken and no conclusion is possible.",
+    "C": "Checkouts are measured in books, while opening hours are measured in hours, so they cannot be compared.",
+    "D": "The smallest branch is part of the same library system, so the data already describe it."
+   },
+   "answer": "A",
+   "explanation": "The branches were not randomly assigned their hours; the system likely gave longer hours to branches that already had more visitors. Neighborhood population or demand could cause both longer hours and more checkouts. Without random assignment, the association does not show that extending hours will raise checkouts at a particular branch.",
+   "rationales": {
+    "B": "Data on every branch can still show an association; the issue is that an association does not show cause.",
+    "C": "Two variables with different units can still be related; the units are not the problem here.",
+    "D": "Being in the data does not mean the branch would respond to a change in hours as the board predicts."
+   },
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] Same item as the reef and tree-cover questions: groups differ by location, so location may explain the result. This skill already asks it many times, and here the wrong choices (different units, 'no sample was taken', 'same library system') are not tempting."
+  },
+  {
+   "id": "b-evaluating-claims-0104",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "prompt": "A music-streaming app randomly selected 20,000 of its users in Canada and randomly assigned half to a new playlist feature and half to the current version. Users with the new feature listened 6 more minutes per day, on average. Which conclusion is best supported?",
+   "choices": {
+    "A": "The new feature causes users in every country to listen about 6 more minutes per day.",
+    "B": "The new feature likely causes increased listening time among the app's users in Canada.",
+    "C": "The new feature is associated with longer listening, but cause and effect cannot be concluded.",
+    "D": "Every Canadian user who gets the new feature will listen exactly 6 more minutes per day."
+   },
+   "answer": "B",
+   "explanation": "Random assignment to the two versions supports a cause-and-effect conclusion, and random selection from the app's Canadian users lets the result be generalized to that group. Users in other countries were not sampled, so the conclusion should be limited to the app's users in Canada.",
+   "rationales": {
+    "A": "Only Canadian users were sampled, so the effect cannot be assumed for users in every country.",
+    "C": "Users were randomly assigned to versions, so a causal conclusion is justified; this is too cautious.",
+    "D": "The 6 minutes is an average difference; individual users will vary, and none is guaranteed exactly 6 minutes."
+   },
+   "source": "original",
+   "reject_reason": "[template] Random selection from a list plus random assignment, then 'causes, but only for that population'. The bakery item offers the same set of conclusions (everyone, association only, the listed population) and the phone item asks the same idea about its production run."
+  },
+  {
+   "id": "b-evaluating-claims-0108",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A library randomly surveyed 400 patrons: 150 teenagers and 250 adults. Of the teenagers surveyed, 60% wanted longer weekend hours, and of the adults surveyed, 30% wanted longer weekend hours. What percent of all 400 patrons surveyed wanted longer weekend hours?",
+   "answer": "41.25",
+   "explanation": "Find the number in each group: $0.60 \\times 150 = 90$ teenagers and $0.30 \\times 250 = 75$ adults. In total, $90 + 75 = 165$ of 400 patrons, and $\\frac{165}{400} = 0.4125$, or $41.25\\%$. Averaging the two percents to get $45\\%$ would ignore that the groups have different sizes.",
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-skill] Weighted percent of two groups totaling 400, with a different percent for each group: the same maths and set-up as the science club question (160 and 240 members, 40% and 25%), and nothing about a claim or study design is tested."
+  },
+  {
+   "id": "b-evaluating-claims-0139",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In a randomized experiment, wheat seedlings grown in soil with an added microbe had a mean root mass of 46 grams, and seedlings grown in untreated soil had a mean root mass of 40 grams. The mean root mass of the treated seedlings was what percent greater than the mean root mass of the untreated seedlings?",
+   "answer": "15",
+   "explanation": "A percent increase is measured relative to the comparison value, here the untreated mean of 40 grams. The difference is $46 - 40 = 6$ grams, and $\\frac{6}{40} = 0.15$, so the treated mean is 15% greater. (Dividing by 46 instead would give about 13%, which is the percent by which the untreated mean is less than the treated mean.)",
+   "source": "original",
+   "reject_reason": "[template, wrong-skill] Plain one-step percent increase, 6 out of 40, with an experiment as decoration. The recycling question in percentages is 60 out of 400 with the same answer of 15%, and the Elm Avenue item in this skill is the same step again."
+  },
+  {
+   "id": "b-evaluating-claims-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "A survey of 90 fish farms found that farms using electric aerators to add oxygen to their ponds harvested heavier fish, on average, than farms without aerators. The survey also found that farms with aerators were mostly large commercial operations, which usually buy a premium feed, while farms without aerators were mostly small operations using a lower-cost feed. Which statement best explains why the survey cannot show that aerators cause heavier fish?",
+   "choices": {
+    "A": "The survey included only 90 fish farms, which is too few to show any association.",
+    "B": "Feed quality differs between the groups and may affect fish weight.",
+    "C": "Aerators add oxygen to the water, and oxygen is necessary for fish to survive.",
+    "D": "Some farms without aerators may have harvested heavy fish as well."
+   },
+   "answer": "B",
+   "explanation": "This is an observational survey: farms chose whether to use aerators. Farms with aerators also tend to use premium feed, and feed quality plausibly affects fish weight. Because aerator use and feed quality go together, the heavier fish could be caused by the feed, by the aerators, or by both. Feed quality is a confounding variable, so the survey cannot establish that aerators cause heavier fish.",
+   "rationales": {
+    "A": "The survey did show an association; the issue is whether it is causal, and more farms with the same pattern would not resolve that.",
+    "C": "This describes a way aerators could help, which supports the claim rather than explaining why the survey cannot show it.",
+    "D": "Individual exceptions do not undermine an average difference; the real problem is a second variable that differs between groups."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same item as the reef and tree-cover questions with a new story: a survey finds one group does better, the stem hands over the confounder in its second sentence, and the student picks the choice repeating it. This is the plainest of the three: 'premium feed' is simply restated as 'feed quality'."
+  },
+  {
+   "id": "b-evaluating-claims-0158",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "To test whether planting a winter cover crop raises the next season's yield, a researcher asked 12 farmers each to choose some of their fields for a cover crop and leave the rest bare. Most farmers chose their flattest, best-drained fields for the cover crop. The covered fields had higher yields the next season. Which change would most improve the researcher's ability to determine whether cover crops cause higher yields?",
+   "choices": {
+    "A": "Asking 24 farmers instead of 12 to choose fields for cover crops",
+    "B": "Measuring yields for two seasons instead of one, without changing how fields are chosen",
+    "C": "On each farm, randomly assigning which fields get a cover crop and which stay bare",
+    "D": "Asking farmers to choose their worst fields for the cover crop instead of their best"
+   },
+   "answer": "C",
+   "explanation": "Because farmers picked their flattest, best-drained fields for the cover crop, field quality is confounded with the treatment; those fields might have yielded more anyway. Randomly assigning fields to cover crop or bare within each farm makes field quality, drainage, and each farm's management balanced across the two treatments, on average, so a yield difference can be attributed to the cover crop.",
+   "rationales": {
+    "A": "More farmers choosing their own fields would repeat the same bias toward flat, well-drained fields.",
+    "B": "A longer study does not fix the problem that the covered fields started out as the better fields.",
+    "D": "This reverses the bias instead of removing it; field quality would still be tied to the treatment."
+   },
+   "source": "original",
+   "reject_reason": "[template] Another 'participants chose their own treatment, which change would most improve the study?' item whose answer is always 'randomly assign'; the tutoring-schedule and national-park questions already ask it. The stem even states the bias (best fields chosen), so only the one choice saying 'randomly assigning' can be right."
+  },
+  {
+   "id": "b-evaluating-claims-0162",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "prompt": "A state has 6,000 irrigated wheat fields and 9,000 non-irrigated wheat fields. Agronomists randomly selected 100 of the irrigated fields and randomly assigned half of them to a three-year crop rotation; the others kept growing wheat every year. The rotated fields had significantly higher wheat yields in the third year. A seed company's ad says, \"Studies show rotation raises yields on the state's wheat fields.\" What is the main problem with the ad?",
+   "choices": {
+    "A": "The study did not use random assignment, so it cannot show that rotation raises yields.",
+    "B": "The study shows only an association, because the fields were randomly selected rather than randomly assigned.",
+    "C": "The study's conclusion applies only to the 50 fields that were rotated, so the ad should not mention the state at all.",
+    "D": "Only irrigated fields were sampled, so the causal conclusion applies to those, not to all wheat fields."
+   },
+   "answer": "D",
+   "explanation": "Random assignment to rotation supports a causal conclusion, and random selection from the 6,000 irrigated fields allows generalizing that conclusion to irrigated fields in the state. But the 9,000 non-irrigated fields, which make up most of the state's wheat fields, were never sampled, and rotation might affect dry fields differently. The ad overreaches by applying the result to all wheat fields.",
+   "rationales": {
+    "A": "The fields were randomly assigned to rotation or continuous wheat, so a causal conclusion is supported.",
+    "B": "Both random selection and random assignment were used, so the study supports causation for the sampled population.",
+    "C": "The 100 fields were a random sample of the state's irrigated fields, so the conclusion extends to all 6,000 of those fields."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same structure as the student-athlete, music-app and aquarium-member questions: random sample from a subgroup, random assignment within it, then a claim about everyone. Wrong choices are the same stock misreadings (no random assignment, only an association, only the treated units), so a student who did one has done this."
+  },
+  {
+   "id": "b-evaluating-claims-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "evaluating-claims",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A survey of 225 randomly selected visitors to a national park produced the interval from 41% to 53% for the percent of all visitors who saw wildlife during their visit. The park wants a new survey whose interval, from its lowest to its highest value, is at most 8 percentage points wide. Assume that the margin of error is inversely proportional to the square root of the sample size and that the percent of visitors who saw wildlife is similar to the first survey's. What is the least number of visitors the new survey must include?",
+   "answer": "507",
+   "explanation": "The first interval, 41% to 53%, is 12 points wide, so its margin of error is $\\frac{12}{2} = 6$ points. An interval at most 8 points wide has a margin of at most 4 points. Shrinking the margin by a factor of $\\frac{6}{4} = 1.5$ requires multiplying the sample size by $1.5^2 = 2.25$: $225 \\times 2.25 = 506.25$. The sample size must be a whole number at least 506.25, so the least number is 507 visitors. Using 506 would give a margin slightly greater than 4 points.",
+   "reject_reason": "[out-of-scope] Computes a sample size (225 x 2.25 = 506.25, round up to 507) from the inverse-square-root law for margins of error. The exam treats margin of error conceptually and never asks for this calculation, and there is no claim to evaluate; the rounding step adds only arithmetic."
   }
  ]
 }

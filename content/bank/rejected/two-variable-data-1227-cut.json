@@ -149,6 +149,238 @@
    "answer": "68",
    "explanation": "After 7 days the concentration is $1{,}200(0.85)^7 \\approx 1{,}200(0.3206) \\approx 384.7$, so about $32\\%$ of the original concentration remains. The decrease is about $100\\% - 32.06\\% \\approx 67.9\\%$, which rounds to $68\\%$. Multiplying $15\\%$ by 7 to get $105\\%$ is wrong, because each day's decrease applies to a smaller amount.",
    "reject_reason": "[template] Raise the factor to the number of periods, then turn it into an overall percent change. The delivery van question (0144) and the rare-coin question (nonlinear 0135) do the same maths, and the van version has choices that catch the usual slips."
+  },
+  {
+   "id": "b-two-variable-data-0025",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "passage": "| Class | On time | Late | Total |\n| Period 1 | 42 | 18 | 60 |\n| Period 2 | 33 | 7 | 40 |\n| Total | 75 | 25 | 100 |",
+   "prompt": "A teacher recorded whether each homework assignment turned in by two classes was on time or late, as shown in the table. Which statement is true?",
+   "choices": {
+    "A": "Period 1 had a greater proportion of assignments turned in on time than Period 2.",
+    "B": "Period 2 had a greater proportion of assignments turned in on time than Period 1.",
+    "C": "The two classes had the same proportion of assignments turned in on time.",
+    "D": "Period 1 had fewer late assignments than Period 2."
+   },
+   "answer": "B",
+   "explanation": "Compare proportions within each class. Period 1: $\\frac{42}{60} = 0.70$ on time. Period 2: $\\frac{33}{40} = 0.825$ on time. Since $0.825 > 0.70$, Period 2 had the greater proportion of on-time assignments, even though Period 1 had more on-time assignments in total.",
+   "rationales": {
+    "A": "Period 1 had more on-time assignments (42 versus 33), but it also had more assignments overall, so its proportion, 0.70, is smaller.",
+    "C": "The proportions are $0.70$ and $0.825$, which are not equal.",
+    "D": "Period 1 had 18 late assignments and Period 2 had 7, so Period 1 had more late assignments, not fewer."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two-group table, compute each row's proportion and pick the statement saying which is greater: the same task and statement set as 0055 (dogs and cats), whose equal proportions make a better trap, and as 0038 with three groups. Choice D is also false at a glance."
+  },
+  {
+   "id": "b-two-variable-data-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| Household | Composts | Does not compost | Total |\n| Recycles | 45 | 155 | 200 |\n| Does not recycle | 5 | 95 | 100 |\n| Total | 50 | 250 | 300 |",
+   "prompt": "A town surveyed 300 households about whether they recycle and whether they compost food scraps. The results are shown in the table. If a household is selected at random from the households that compost, what is the probability that the household also recycles? (Express your answer as a fraction or decimal.)",
+   "type": "free-response",
+   "answer": "9/10",
+   "accept": [
+    "0.9",
+    ".9",
+    "45/50"
+   ],
+   "explanation": "Only the households that compost count, so the denominator is the total of the Composts column, $45 + 5 = 50$. Of those 50 households, 45 also recycle. The probability is $\\frac{45}{50} = \\frac{9}{10}$, or $0.9$. Using the Recycles row total of 200 would answer a different question.",
+   "reject_reason": "[template] One-step conditional probability from a complete table: cell over column total (45/50). 0061 and 0021 ask for exactly this, so does 0063, and nothing here is new; with 45 against 5 the answer is nearly visible."
+  },
+  {
+   "id": "b-two-variable-data-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| School level | Laptop | Tablet | Phone | Total |\n| Middle school | 64 | 72 | 24 | 160 |\n| High school | 132 | 36 | 72 | 240 |\n| Total | 196 | 108 | 96 | 400 |",
+   "prompt": "In a survey, 400 students named the device they use most often for homework. The results, by school level, are shown in the table. If a student who uses a phone most often is selected at random, what is the probability that the student is in high school?",
+   "choices": {
+    "A": "$0.18$",
+    "B": "$0.30$",
+    "C": "$0.60$",
+    "D": "$0.75$"
+   },
+   "answer": "D",
+   "explanation": "The given condition is that the student uses a phone most often, so the denominator is the Phone column total, 96. Of those 96 students, 72 are in high school. The probability is $\\frac{72}{96} = 0.75$.",
+   "rationales": {
+    "A": "This is $\\frac{72}{400}$, which divides by every surveyed student rather than only the 96 students who use a phone.",
+    "B": "This is $\\frac{72}{240}$, which divides by the high school row total and gives the probability that a high school student uses a phone.",
+    "C": "This is $\\frac{240}{400}$, the probability that any surveyed student is in high school, without using the phone condition."
+   },
+   "reject_reason": "[template] One-step conditional probability, cell over column total (72/96), with the same three distractor recipes as 0061 (grand total, row total, a marginal share). 0061 and 0021 already cover the form."
+  },
+  {
+   "id": "b-two-variable-data-0070",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The number of homes in a county with rooftop solar panels can be modeled by $f(t) = 120(1.5)^t$, where $t$ is the number of years since 2020. According to the model, what is the average rate of change in the number of homes with solar panels from $t = 1$ to $t = 3$, in homes per year?",
+   "choices": {
+    "A": "$60$",
+    "B": "$112.5$",
+    "C": "$135$",
+    "D": "$225$"
+   },
+   "answer": "B",
+   "explanation": "Find the two values: $f(1) = 120(1.5) = 180$ and $f(3) = 120(1.5)^3 = 120(3.375) = 405$. The average rate of change is $\\frac{f(3) - f(1)}{3 - 1} = \\frac{405 - 180}{2} = \\frac{225}{2} = 112.5$ homes per year.",
+   "rationales": {
+    "A": "This is the increase during the first year only, $180 - 120$, treating exponential growth as if it added the same amount every year.",
+    "C": "This is $\\frac{405}{3}$, which divides the value at $t = 3$ by 3 instead of dividing the change in $f$ by the change in $t$.",
+    "D": "This is the total change $405 - 180$; it was not divided by the 2 years between $t = 1$ and $t = 3$."
+   },
+   "reject_reason": "[template] Average rate of change of a(b)^t from t = 1 to t = 3, multiple choice: 0153 is the same question with 500(1.2)^t on the same interval, and 0158 asks it again for 24,000(0.75)^t from 0 to 2."
+  },
+  {
+   "id": "b-two-variable-data-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "After a wetland was restored, the number of frogs living in it was modeled by $f(t) = 150(1.12)^t$, where $t$ is the number of years after the restoration. According to the model, how many frogs will live in the wetland 2 years after the restoration, rounded to the nearest whole number?",
+   "type": "free-response",
+   "answer": "188",
+   "explanation": "Substitute $t = 2$: $f(2) = 150(1.12)^2 = 150(1.2544) = 188.16$. Rounded to the nearest whole number, the model predicts 188 frogs. Note that the growth compounds: two years of 12% growth is a 25.44% increase, not 24%.",
+   "reject_reason": "[template] Substitute 2 into a(b)^t and type the result. 0037 (bees, 2 weeks) and 0051 (console price, 2 months) are the same one-step evaluation at the same input; only the rounding differs, and a calculator settles it at once."
+  },
+  {
+   "id": "b-two-variable-data-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "For a group of adults, the line of best fit $y = -1.8x + 78$ models resting heart rate $y$, in beats per minute, based on the number of hours of exercise per week, $x$. One adult in the group exercises 5 hours per week and has a resting heart rate of 64 beats per minute. What is the residual for this adult, in beats per minute?",
+   "choices": {
+    "A": "$-5$",
+    "B": "$5$",
+    "C": "$-14$",
+    "D": "$69$"
+   },
+   "answer": "A",
+   "explanation": "The predicted heart rate is $y = -1.8(5) + 78 = -9 + 78 = 69$ beats per minute. A residual is the actual value minus the predicted value: $64 - 69 = -5$. The negative residual means this adult's heart rate is below the line.",
+   "rationales": {
+    "B": "This subtracts in the wrong order, predicted minus actual; a residual is actual minus predicted, so its sign is reversed.",
+    "C": "This is $64 - 78$, which uses the $y$-intercept as the prediction and ignores the adult's 5 hours of exercise.",
+    "D": "This is the predicted heart rate from the line, not the difference between the actual and predicted values."
+   },
+   "reject_reason": "[template] Plain residual: evaluate the line at one x and subtract. 0047 is the same multiple-choice item with a negative slope, a small negative residual and the reversed-sign trap, and 0048 is the numeric version; 0167 adds a unit change."
+  },
+  {
+   "id": "b-two-variable-data-0079",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "Ecologists studied several wetlands and found that the line of best fit $y = 1.4x + 9$ models the number of bird species observed, $y$, in a wetland with an area of $x$ acres. A wetland with an area of 15 acres had 34 bird species observed. What is the residual for this wetland, in species?",
+   "type": "free-response",
+   "answer": "4",
+   "explanation": "The predicted number of species is $y = 1.4(15) + 9 = 21 + 9 = 30$. The residual is the observed value minus the predicted value: $34 - 30 = 4$. The wetland has 4 more species than the model predicts, so its point lies above the line.",
+   "reject_reason": "[template] Plain positive residual typed as a number: evaluate 1.4(15) + 9 and subtract from 34. 0048 (trout mass) is the same task in the same format, and 0047 is the multiple-choice version."
+  },
+  {
+   "id": "b-two-variable-data-0170",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "In a random sample of 400 students from a school district, students who slept more hours per night tended to have higher grade point averages (GPAs). Mia, a student in the district, sleeps 9 hours per night, and Jordan, another student in the district, sleeps 6 hours per night. Which statement is justified by the study?",
+   "choices": {
+    "A": "District students who sleep more tend to have higher GPAs, but Mia's GPA could still be lower than Jordan's.",
+    "B": "Mia's GPA must be higher than Jordan's because Mia sleeps 3 more hours per night.",
+    "C": "If Jordan begins sleeping 3 more hours per night, Jordan's GPA will increase.",
+    "D": "The trend applies only to the 400 students in the sample, not to other district students."
+   },
+   "answer": "A",
+   "explanation": "Since the sample was randomly selected from the district, the trend can be generalized to district students: those who sleep more tend to have higher GPAs. A trend does not hold for every pair of individuals, and the study was observational, so it cannot guarantee anything about Mia and Jordan or show that sleep causes higher GPAs.",
+   "rationales": {
+    "B": "An association describes a general trend, and individual students can fall far from it, so no conclusion about two particular students is guaranteed.",
+    "C": "The study observed students without assigning sleep amounts, so it cannot show that changing sleep would cause a change in GPA.",
+    "D": "This is too narrow: because the sample was random, the trend can be generalized to all students in the district."
+   },
+   "reject_reason": "[template, giveaway, wrong-skill] Same item as the three listed: a random sample shows an association, the key restates it for the population, and the wrong choices claim causation or limit it to the sample. The only twist, two named students, makes the key the one hedged choice ('could still be') beside absolutes ('must be', 'will increase', 'only'), so it can be picked without reasoning. It tests evaluating claims, not two-variable data."
+  },
+  {
+   "id": "b-two-variable-data-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data analyst fit two models to the same data set, for $0 \\le x \\le 10$: $y = x^2 - 5x + 30$ and $y = 3x + k$, where $k$ is a constant. For which values of $k$ do the two models give the same predicted value of $y$ for exactly two values of $x$ in the interval $0 \\le x \\le 10$?",
+   "choices": {
+    "A": "$14 < k \\le 30$",
+    "B": "$k > 14$",
+    "C": "$14 < k \\le 50$",
+    "D": "$14 \\le k \\le 30$"
+   },
+   "answer": "A",
+   "explanation": "Setting the models equal gives $x^2 - 8x + (30 - k) = 0$, so $x = 4 \\pm \\sqrt{k - 14}$. Two different solutions need $k > 14$. Both must lie in $0 \\le x \\le 10$: the larger needs $\\sqrt{k - 14} \\le 6$, so $k \\le 50$, and the smaller needs $\\sqrt{k - 14} \\le 4$, so $k \\le 30$. Together, $14 < k \\le 30$. At $k = 30$ the solutions are 0 and 8, both in the interval.",
+   "rationales": {
+    "B": "This only requires a positive discriminant; for $k > 30$ the smaller solution, $4 - \\sqrt{k - 14}$, is negative and lies outside the interval.",
+    "C": "This checks only that the larger solution, $4 + \\sqrt{k - 14}$, is at most 10; the smaller solution falls below 0 once $k$ exceeds 30.",
+    "D": "At $k = 14$ the discriminant is 0, so the models agree at only one value of $x$, namely $x = 4$, not two values."
+   },
+   "reject_reason": "[not-sat-style, wrong-skill] The key turns on checking both roots of a quadratic against both ends of a closed interval (k > 14, k <= 50, k <= 30), a precalculus case chase the SAT does not set. The data story is empty: an analyst who fits y = 3x + k to data would get one k, and no data feature is used. Dropping the interval would make another choice correct, so no small edit saves it."
+  },
+  {
+   "id": "b-two-variable-data-0261",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A biologist measured the area $y$, in square millimeters, of a bacterial colony $x$ hours after an experiment began. The table shows four measurements.\n\n| $x$ | 1 | 3 | 4 | 6 |\n| $y$ | 32 | 72 | 96 | 243 |\n\nExactly one of the four $y$-values was recorded incorrectly. The other three $y$-values fit the model $y = a(b)^x$ exactly, where $a$ and $b$ are positive constants. According to the model, what is the correct $y$-value for the measurement that was recorded incorrectly?",
+   "answer": "108",
+   "explanation": "Test which three values can be exactly exponential. Without $x = 1$: from $x = 3$ to $x = 4$ the factor is $\\frac{96}{72} = \\frac{4}{3}$, so from $x = 4$ to $x = 6$ it would be $\\frac{16}{9}$, but $\\frac{243}{96} \\ne \\frac{16}{9}$. Without $x = 6$: $b^2 = \\frac{72}{32} = 2.25$ gives $b = 1.5$, but $\\frac{96}{72} \\ne 1.5$. Without $x = 3$: $b^3 = \\frac{96}{32} = 3$ and $b^2 = \\frac{243}{96}$, which are not consistent. Without $x = 4$: $b^2 = \\frac{72}{32} = 2.25$, so $b = 1.5$, and $b^3 = \\frac{243}{72} = 3.375 = 1.5^3$, which is consistent. So the value at $x = 4$ is the incorrect one, and the model gives $72(1.5) = 108$.",
+   "reject_reason": "[not-sat-style] This is a find-the-bad-entry puzzle solved by chasing cases: the explanation has to test all four ways of leaving out one point. The exam never asks students to work out which data value was misrecorded, and naming the bad value would leave only a routine exponential fit."
+  },
+  {
+   "id": "b-two-variable-data-0263",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A botanist recorded whether plants of two varieties flowered during a season. The table shows the results, where $x$ is a positive integer.\n\n| Variety | Flowered | Did not flower |\n| Variety 1 | $x$ | 60 |\n| Variety 2 | 40 | 100 |\n\nThe proportion of variety 1 plants that flowered minus the proportion of variety 2 plants that flowered is equal to the proportion of flowering plants that are variety 1 minus the proportion of non-flowering plants that are variety 1. Both of these differences are positive. What is the value of $x$?",
+   "choices": {
+    "A": "$100$",
+    "B": "$24$",
+    "C": "$80$",
+    "D": "$150$"
+   },
+   "answer": "A",
+   "explanation": "The first difference is $\\frac{x}{x + 60} - \\frac{40}{140}$ and the second is $\\frac{x}{x + 40} - \\frac{60}{160}$. Over a common denominator, each has numerator $100x - 2{,}400$: the first equals $\\frac{100x - 2{,}400}{140(x + 60)}$ and the second equals $\\frac{100x - 2{,}400}{160(x + 40)}$. Since the differences are positive, $100x - 2{,}400 \\ne 0$, so the denominators must be equal: $140(x + 60) = 160(x + 40)$, which gives $140x + 8{,}400 = 160x + 6{,}400$ and $x = 100$. (Check: $\\frac{100}{160} - \\frac{40}{140} = \\frac{19}{56}$ and $\\frac{100}{140} - \\frac{60}{160} = \\frac{19}{56}$.)",
+   "rationales": {
+    "B": "This makes both differences equal to 0, meaning flowering is not associated with variety; the differences are then equal but not positive, which the prompt requires.",
+    "C": "This makes the two varieties the same size (140 plants each), assuming the differences match when the row totals match; equality actually requires the product of the row totals to equal the product of the column totals.",
+    "D": "This sets the proportion of variety 1 plants that flowered equal to the proportion of variety 2 plants that did not flower, $\\frac{100}{140}$, which is not the stated condition."
+   },
+   "reject_reason": "[not-sat-style] The condition equates a difference of row proportions with a difference of column proportions, a comparison nobody would make about real plants. It is a contest identity: both numerators are $100x - 2{,}400$, so the denominators must match, and the 'both positive' clause exists only to discard $x = 24$. No small edit gives it a natural purpose."
   }
  ]
 }

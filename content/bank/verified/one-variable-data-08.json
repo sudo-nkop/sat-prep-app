@@ -24,19 +24,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0212",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A data set consists of the 12 numbers 3, 5, 8, 10, 13, 15, 18, 20, 24, 27, 30, and 33. Then $n$ numbers, each equal to 40, are added to the data set, where $n$ is a positive integer. For each data set, the first quartile is the median of the lower half of the ordered values, and the third quartile is the median of the upper half; when the number of values is odd, the median value is excluded from both halves. What is the least value of $n$ for which the interquartile range of the new data set is less than the interquartile range of the original data set?",
-   "answer": "22",
-   "explanation": "The original quartiles are the medians of the lower half 3, 5, 8, 10, 13, 15 and the upper half 18, 20, 24, 27, 30, 33: 9 and 25.5, so the original interquartile range is 16.5. Adding 40s first raises the third quartile, and once $n \\ge 5$ more than a quarter of the values equal 40, so the third quartile is 40. The new interquartile range is then less than 16.5 only if the first quartile is greater than $40 - 16.5 = 23.5$. With $12 + n$ values, the lower half has $h$ values, where $h$ is $12 + n$ divided by 2 and rounded down, and for $n > 12$ the lower half contains all 12 original values followed by some 40s, so the first quartile is the median of those $h$ values. The first quartile reaches 24, the 9th original value, when $h = 17$, which happens first for $12 + n = 34$, so $n = 22$. For $n = 20$ and $n = 21$, $h = 16$ and the first quartile is $\\frac{20 + 24}{2} = 22$, giving an interquartile range of 18. For $n = 22$, the quartiles are 24 and 40, and the interquartile range is 16, less than 16.5."
-  },
-  {
    "id": "b-one-variable-data-0213",
    "tier": "bank",
    "section": "math",
@@ -178,19 +165,6 @@
    "explanation": "The course grade condition is $0.4Q + 0.6(89) \\ge 87$, so $0.4Q \\ge 33.6$ and $Q \\ge 84$. If the 6th score $x$ is less than 64, then $x$ is dropped and $Q = \\frac{72 + 85 + 90 + 64 + 88}{5} = 79.8$, which is too low. So $x \\ge 64$, the score 64 is dropped, and $Q = \\frac{72 + 85 + 90 + 88 + x}{5} = \\frac{335 + x}{5}$. Then $\\frac{335 + x}{5} \\ge 84$ gives $x \\ge 85$. The least score is 85, and it is indeed at least 64, so 64 is the dropped score."
   },
   {
-   "id": "b-one-variable-data-0220",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "The table shows the number of books read over the summer by the students in two classes, where $k$ is a positive integer.\n\n| Books read | Class 1 | Class 2 |\n| 0 | 2 | 1 |\n| 1 | 5 | 3 |\n| 2 | 6 | $k$ |\n| 3 | 4 | 7 |\n| 4 | 3 | 5 |\n\nThe data for the two classes are combined into one data set. What is the least value of $k$ for which the median of the combined data set is 2?",
-   "answer": "3",
-   "explanation": "Combined, the counts for 0 through 4 books are 3, 8, $6 + k$, 11 and 8, a total of $36 + k$ students, and $17 + k$ of them read 2 or fewer books. Only 11 read fewer than 2, so the median is 2 exactly when every middle position is at most $17 + k$. If $k$ is odd, the total is odd and the single middle position is $\\frac{37 + k}{2}$; requiring $\\frac{37 + k}{2} \\le 17 + k$ gives $k \\ge 3$. If $k$ is even, the middle positions are $\\frac{36 + k}{2}$ and $\\frac{36 + k}{2} + 1$; requiring $\\frac{38 + k}{2} \\le 17 + k$ gives $k \\ge 4$. Checking small values: $k = 1$ gives a median of 3, $k = 2$ gives 2.5, and $k = 3$ gives 39 students whose 20th value is 2. The least value is 3."
-  },
-  {
    "id": "b-one-variable-data-0221",
    "tier": "bank",
    "section": "math",
@@ -205,19 +179,6 @@
    "accept": [
     "41/2"
    ]
-  },
-  {
-   "id": "b-one-variable-data-0222",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A survey asked households how many pets they have. The results are shown in the table, where $k$ is a positive integer.\n\n| Number of pets | Number of households |\n| 0 | 7 |\n| 1 | 4 |\n| 2 | 8 |\n| 3 | $k$ |\n| 4 | 3 |\n\nFor how many values of $k$ is the mean number of pets greater than the median number of pets?",
-   "answer": "3",
-   "explanation": "There are $22 + k$ households, with a total of $4 + 16 + 3k + 12 = 32 + 3k$ pets, so the mean is $\\frac{32 + 3k}{22 + k}$, which is always less than 3. Since 19 households have 2 or fewer pets, the median is 2 while every middle position is at most 19: for odd totals this needs $\\frac{23 + k}{2} \\le 19$, and for even totals $\\frac{24 + k}{2} \\le 19$, so the median is 2 for $k \\le 15$. For those values, the mean exceeds 2 when $32 + 3k > 44 + 2k$, that is, $k > 12$, giving $k = 13, 14, 15$. For $k = 16$, the median is 2.5 and the mean is $\\frac{80}{38} \\approx 2.11$; for $k \\ge 17$, the median is 3 and the mean is less than 3. So there are 3 values of $k$."
   },
   {
    "id": "b-one-variable-data-0223",
@@ -243,29 +204,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0224",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A data set consists of the 7 numbers 10, 12, 13, 15, 16, 18, and 26. An integer $x$ is added to the data set. For the new data set of 8 numbers, the first quartile is the median of the 4 least numbers, and the third quartile is the median of the 4 greatest numbers. A number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. For how many values of $x$ is 26 an outlier in the new data set?",
-   "choices": {
-    "A": "0",
-    "B": "6",
-    "C": "7",
-    "D": "8"
-   },
-   "answer": "C",
-   "explanation": "Without $x$, the quartiles are 12 and 18, the upper boundary is $18 + 1.5(6) = 27$, and 26 is not an outlier, so $x$ must shrink the spread. If $x \\le 10$, the quartiles are 11 and 17 and the boundary is 26, so 26 is not above it. For $x = 11$ and $x = 12$, the quartiles are 11.5 and 17 or 12 and 17, giving boundaries 25.25 and 24.5. For $13 \\le x \\le 16$, the quartiles are 12.5 and 17 and the boundary is 23.75. For $x = 17$, the quartiles are 12.5 and 17.5, giving 25. For $x = 18$, they are 12.5 and 18, giving $18 + 1.5(5.5) = 26.25$, which 26 does not exceed; larger $x$ gives an even larger boundary. So 26 is an outlier exactly for $x = 11, 12, \\ldots, 17$: 7 values.",
-   "rationales": {
-    "A": "This assumes adding a number inside the range cannot create an outlier, but values from 11 to 17 pull the quartiles together and lower the upper boundary below 26.",
-    "B": "This misses one endpoint of the interval from 11 to 17, such as $x = 11$, where the quartiles 11.5 and 17 give a boundary of 25.25 and 26 is an outlier.",
-    "D": "This includes $x = 18$, but then the quartiles are 12.5 and 18, the boundary is 26.25, and 26 is not more than 1.5 times the interquartile range above the third quartile."
-   }
-  },
-  {
    "id": "b-one-variable-data-0225",
    "tier": "bank",
    "section": "math",
@@ -286,29 +224,6 @@
     "B": "This happens only if 6 is also removed, but 6 is above the lower boundary 5.75; removing just 40 leaves 8 numbers whose median is 17.5.",
     "C": "This takes the new median as the mean of 18 and 20, but after 40 is removed, the middle two of the 8 numbers are 17 and 18.",
     "D": "This treats 6 as the only outlier; 6 is above the lower boundary 5.75, while 40 is above the upper boundary 31.75 and its removal lowers both measures."
-   }
-  },
-  {
-   "id": "b-one-variable-data-0226",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A data set consists of the 11 numbers 20, 31, 32, 33, 34, 35, 36, 37, 39, 47, and 80. The first quartile is the median of the numbers less than the median, the third quartile is the median of the numbers greater than the median, and a number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. An analyst removes every outlier from the data set, then finds the outliers of the remaining numbers and removes them, and repeats this process until the remaining numbers have no outliers. How many numbers remain at the end?",
-   "choices": {
-    "A": "7",
-    "B": "8",
-    "C": "9",
-    "D": "10"
-   },
-   "answer": "B",
-   "explanation": "For the 11 numbers, the median is 35, the first quartile is 32 and the third quartile is 39, so the interquartile range is 7 and the boundaries are $32 - 10.5 = 21.5$ and $39 + 10.5 = 49.5$. Both 20 and 80 are outliers. The remaining 9 numbers, 31 through 47, have median 35, first quartile 32.5 and third quartile 38, so the boundaries are $32.5 - 8.25 = 24.25$ and $38 + 8.25 = 46.25$, and now 47 is an outlier. The remaining 8 numbers, 31 through 39, have quartiles 32.5 and 36.5, so the boundaries are 26.5 and 42.5, and no number is an outlier. So 8 numbers remain.",
-   "rationales": {
-    "A": "This removes one more number, such as 39, in a final round, but for 31 through 39 the upper boundary is $36.5 + 1.5(4) = 42.5$, so 39 is not an outlier.",
-    "C": "This stops after the first round; removing 20 and 80 changes the quartiles, and 47 becomes an outlier among the remaining 9 numbers.",
-    "D": "This removes only 80, missing that 20 is below the lower boundary $32 - 1.5(7) = 21.5$, and it also misses the second round."
    }
   },
   {

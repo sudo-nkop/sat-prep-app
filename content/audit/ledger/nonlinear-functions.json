@@ -36,7 +36,73 @@
    "b-nonlinear-functions-0188",
    "b-nonlinear-functions-0191",
    "b-nonlinear-functions-0192",
-   "b-nonlinear-functions-0194"
+   "b-nonlinear-functions-0194",
+   "b-nonlinear-functions-0170",
+   "b-nonlinear-functions-0195",
+   "b-nonlinear-functions-0198",
+   "b-nonlinear-functions-0199",
+   "b-nonlinear-functions-0200",
+   "b-nonlinear-functions-0203",
+   "b-nonlinear-functions-0213",
+   "b-nonlinear-functions-0214",
+   "b-nonlinear-functions-0215",
+   "b-nonlinear-functions-0216",
+   "b-nonlinear-functions-0217",
+   "b-nonlinear-functions-0218",
+   "b-nonlinear-functions-0219",
+   "b-nonlinear-functions-0220",
+   "b-nonlinear-functions-0221",
+   "b-nonlinear-functions-0223",
+   "b-nonlinear-functions-0224",
+   "b-nonlinear-functions-0225",
+   "b-nonlinear-functions-0227",
+   "b-nonlinear-functions-0229",
+   "b-nonlinear-functions-0231",
+   "b-nonlinear-functions-0232",
+   "b-nonlinear-functions-0233",
+   "b-nonlinear-functions-0234",
+   "b-nonlinear-functions-0061",
+   "b-nonlinear-functions-0063",
+   "b-nonlinear-functions-0064",
+   "b-nonlinear-functions-0065",
+   "b-nonlinear-functions-0066",
+   "b-nonlinear-functions-0067",
+   "b-nonlinear-functions-0069",
+   "b-nonlinear-functions-0070",
+   "b-nonlinear-functions-0071",
+   "b-nonlinear-functions-0072",
+   "b-nonlinear-functions-0073",
+   "b-nonlinear-functions-0074",
+   "b-nonlinear-functions-0075",
+   "b-nonlinear-functions-0077",
+   "b-nonlinear-functions-0078",
+   "b-nonlinear-functions-0079",
+   "b-nonlinear-functions-0080",
+   "b-nonlinear-functions-0091",
+   "b-nonlinear-functions-0093",
+   "b-nonlinear-functions-0094",
+   "b-nonlinear-functions-0098",
+   "b-nonlinear-functions-0101",
+   "b-nonlinear-functions-0102",
+   "b-nonlinear-functions-0107",
+   "b-nonlinear-functions-0108",
+   "b-nonlinear-functions-0109",
+   "b-nonlinear-functions-0110",
+   "b-nonlinear-functions-0123",
+   "b-nonlinear-functions-0125",
+   "b-nonlinear-functions-0126",
+   "b-nonlinear-functions-0130",
+   "b-nonlinear-functions-0131",
+   "b-nonlinear-functions-0134",
+   "b-nonlinear-functions-0136",
+   "b-nonlinear-functions-0138",
+   "b-nonlinear-functions-0156",
+   "b-nonlinear-functions-0157",
+   "b-nonlinear-functions-0158",
+   "b-nonlinear-functions-0159",
+   "b-nonlinear-functions-0160",
+   "b-nonlinear-functions-0162",
+   "b-nonlinear-functions-0163"
   ]
  },
  "changed": {
@@ -239,17 +305,186 @@
      ]
     ]
    },
-   "relabel": [
-    3,
-    2
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0196": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Counts integers inside a count of integers: the student must bound k so that exactly 7 lattice points satisfy the inequality, then count the integer k. All the difficulty is in which endpoint is strict (k=0 fails, k=7 works), which is a contest device and not something the SAT asks of a quadratic function.",
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0211": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for -10 calls that value the vertical distance between the graphs; a distance cannot be negative, and the actual distance at x=0 is 10. It is the signed difference f(0)-g(0).",
+   "patch": {
+    "rationales.D": [
+     [
+      "the vertical distance between the graphs at $x=0$, not $g(0)$",
+      "the difference between the two outputs at $x=0$; $g(0)$ still has to be found from $3-g(0)=-10$"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0222": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Question 0155 uses the same product of x^2-9 and a linear factor with k, the same condition of exactly two distinct zeros, and the same candidates 3 and -3, so its numbers give away the key step here. New numbers leave a permitted pair, with the sign condition and evaluation as this one's own work.",
+   "patch": {
+    "prompt": [
+     [
+      "(x^2-9)",
+      "(x^2-16)"
+     ]
+    ],
+    "choices.A": "$75$",
+    "choices.B": "$-45$",
+    "choices.C": "$255$",
+    "choices.D": "$-75$",
+    "explanation": "The zeros of $h$ are $4$, $-4$, and $-k$. For only two of them to be distinct, $-k$ must equal $4$ or $-4$, so $k=-4$ or $k=4$. Next, $h(0)=(-16)(k)=-16k$, which is positive only if $k<0$. So $k=-4$ and $h(x)=(x^2-16)(x-4)$. Then $h(-1)=(1-16)(-1-4)=(-15)(-5)=75$.",
+    "rationales.B": "This uses $k=4$, which also gives two distinct zeros but makes $h(0)=-64$, violating $h(0)>0$; then $h(-1)=(-15)(3)=-45$.",
+    "rationales.C": "This takes the zeros of $x^2-16$ to be $\\pm16$, leading to $k=-16$ and $(-15)(-17)=255$, but that function actually has three distinct zeros.",
+    "rationales.D": "This uses $k=-4$ but evaluates $-1-4$ as $5$, dropping a negative sign in the second factor, so $(-15)(5)=-75$."
+   },
+   "dup_of": [
+    "b-nonlinear-functions-0155"
    ],
    "night": "1227"
   },
-  "b-nonlinear-functions-0170": {
+  "b-nonlinear-functions-0062": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "The growth is said to happen each month during the spring and summer (about 6 months), but the question projects it over 12 months; dropping the season removes the clash.",
+   "patch": {
+    "prompt": [
+     [
+      " each month during the spring and summer.",
+      " each month."
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0068": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same routine as two stronger items that stay: take a standard-form quadratic with numeric coefficients, find x = -b/(2a), and evaluate to get the extreme value. Only the numbers and the direction of opening differ, and Desmos reads it off at once.",
+   "dup_of": [
+    "b-nonlinear-functions-0069",
+    "b-nonlinear-functions-0091"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0095": {
    "verdict": "relabel",
    "relabel": [
-    3,
-    2
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0096": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for D says a y-axis reflection gives (x-2)^2+5, but reflecting x^2 first leaves it unchanged, and then shifting left 2 and up 5 gives (x+2)^2+5, not this choice.",
+   "patch": {
+    "rationales.D": "This leaves out the reflection, so the parabola still opens upward, and it uses $x-2$, which shifts the graph $2$ units to the right instead of to the left."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0097": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0099": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The stem says the second cup is poured later, which rules out the '5 minutes before' choice and hands over the direction of the shift, the one thing the question should test.",
+   "patch": {
+    "prompt": [
+     [
+      "A second cup of the same coffee is poured later, and",
+      "A second cup of the same coffee is poured at a different time, and"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0104": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Rewriting a yearly factor as a half-year factor by taking the square root of a perfect-square decimal (1.44 to 1.2) is already asked three more times: 0.64 every 6 months, and 1.21 per half-year twice in equivalent expressions.",
+   "dup_of": [
+    "b-nonlinear-functions-0140",
+    "b-equivalent-expressions-0130",
+    "b-equivalent-expressions-0110"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0105": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same task as the streaming-subscribers question: convert a yearly model in t to months m, with the same key form (exponent m/12) and the same 12m trap. That one has the stronger monthly-rate distractor, 1.015; this one's m-12 choice is weak.",
+   "dup_of": [
+    "b-nonlinear-functions-0131"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0106": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0127": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0129": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0155": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "The cubic (x-k)(x^2-9) with exactly two distinct zeros is the set-up of the question on (x^2-9)(x+k): same quadratic factor, same idea that k must repeat a zero at 3 or -3, and a sign condition that picks one. The other goes one step further.",
+   "dup_of": [
+    "b-nonlinear-functions-0222"
    ],
    "night": "1227"
   }
@@ -264,11 +499,29 @@
    "night": "1227",
    "batch": "nonlinear-functions-02",
    "text": "The batch leans on recovering quadratic coefficients from points and on rewriting exponential bases over a new time unit; the bank already has many of both, so replacements should avoid three-point fits and cube-base doubling times. Its best questions turn a condition into structure: a parabola tangent to the axis with two possible vertices, the sign of f(0) from two positive intercepts, f(x-2) as a constant multiple of f(x), and a value a rational function never takes. Missing: questions that read a graph or table of a nonlinear function, interpretation of a constant in a less familiar model, radical functions with unknown constants, and exponential functions whose asymptote must be inferred from context."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-functions-03",
+   "text": "The batch is almost all quadratics with an unknown constant, and five of 27 (1, 2, 4, 5, 19) end by counting or bounding integers. Its best questions (13, 15, 20, 21, 24) turn one short condition into an equation, and each wrong choice is a recognisable slip. Sum of squares of zeros (16) is as far toward contest style as the skill should go. Replacements should use fewer integer counts and more exponential and rational models in context, functions given by a table or graph, answers in terms of other constants, and interpretation of a parameter. There is only one easy question and hardly any real context here."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-functions-04",
+   "text": "This batch and its skill over-use the vertex of a standard-form quadratic with plain numbers: 0067, 0068, 0069, 0070, 0071, 0091 and c-013 all rest on -b/(2a). Also check c-029 (a copy of 0073 with an impossible negative choice) and c-013 (a weaker copy of 0091 with a choice in seconds); the b- versions are better. The best items here are 0078, where every form is equivalent and only the meaning decides, 0097, and 0093, which joins vertex and zero. Replacements should use unknown constants, graphs or tables to read, and interpreting a parameter or point in context rather than another computed vertex."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-functions-05",
+   "text": "All keys and rationales checked out; the weakness is repetition. The batch over-uses exponential time-unit conversion (years to months, half-years, doubling time) and completing the square to show an extreme value. Its best questions make one structural idea do the work: zeros of f(2x), a minimum value that fixes a, a point carried through -f(x-1)+4. Item 10 also shares its arithmetic, a(4)(-4)=-32, with c-nonlinear-functions-015, which is the weaker of the two. Missing: functions read from graphs or tables, rational and radical models with unknown constants, constants interpreted in context, and answers written in terms of other constants."
   }
  ],
  "batches": [
   "01",
-  "02"
+  "02",
+  "03",
+  "04",
+  "05"
  ],
  "ratings": {
   "c-nonlinear-functions-014": [
@@ -355,6 +608,116 @@
    3,
    2,
    3
+  ],
+  "b-nonlinear-functions-0169": [
+   3,
+   2,
+   1
+  ],
+  "b-nonlinear-functions-0170": [
+   3,
+   2,
+   1
+  ],
+  "b-nonlinear-functions-0215": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0225": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0231": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0233": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0061": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0062": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0063": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0065": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0066": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0067": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0069": [
+   2,
+   1,
+   2
+  ],
+  "b-nonlinear-functions-0071": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0072": [
+   2,
+   1,
+   2
+  ],
+  "b-nonlinear-functions-0078": [
+   2,
+   3,
+   2
+  ],
+  "b-nonlinear-functions-0091": [
+   2,
+   1,
+   2
+  ],
+  "b-nonlinear-functions-0107": [
+   2,
+   3,
+   2
+  ],
+  "b-nonlinear-functions-0108": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-functions-0126": [
+   2,
+   3,
+   2
+  ],
+  "b-nonlinear-functions-0157": [
+   2,
+   3,
+   2
+  ],
+  "b-nonlinear-functions-0158": [
+   2,
+   3,
+   2
   ]
  }
 }

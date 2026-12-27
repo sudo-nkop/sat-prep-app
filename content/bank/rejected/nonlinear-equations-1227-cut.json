@@ -281,6 +281,92 @@
     "D": "This is the absolute value of the product of the solutions, $7 \\cdot (-5) = -35$, not their difference."
    },
    "reject_reason": "[template] Factor a quadratic and subtract its roots. The same question is asked with 2x^2 - 5x - 3 in the same words, and again as the distance between the x-intercepts of x^2 - 4x - 21; both are at least as good and this is the easiest of the three."
+  },
+  {
+   "id": "b-nonlinear-equations-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "If $3^{2x} = 81$, what is the value of $x$?",
+   "answer": "2",
+   "explanation": "Rewrite 81 as a power of 3: $81 = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 3^4$. Then $3^{2x} = 3^4$, and since the bases match, the exponents must match: $2x = 4$, so $x = 2$. Check: $3^{4} = 81$.",
+   "reject_reason": "[template] One-step match-the-exponents drill (write the number as a power, set exponents equal) already covered by 2^(x+1) = 32 and 5^(x-2) = 1, with 9^x = 27 a further variant."
+  },
+  {
+   "id": "b-nonlinear-equations-0013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "What is the sum of the solutions to $|x - 6| = 2$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$8$",
+    "C": "$12$",
+    "D": "$32$"
+   },
+   "answer": "C",
+   "explanation": "Solve both cases. If $x - 6 = 2$, then $x = 8$. If $x - 6 = -2$, then $x = 4$. Both check: $|8 - 6| = 2$ and $|4 - 6| = 2$. The sum of the solutions is $8 + 4 = 12$.",
+   "rationales": {
+    "A": "This is the difference of the two solutions, $8 - 4$, not their sum.",
+    "B": "This is only the solution from the case $x - 6 = 2$; the case $x - 6 = -2$ gives another solution to add.",
+    "D": "This is the product of the two solutions, $4 \\times 8$, rather than their sum."
+   },
+   "reject_reason": "[template] Same two-case absolute value equation as |x - 3| = 5 with a trivial last step added; the product question on |2x - 5| + 3 = 10 does the combine-the-solutions version better."
+  },
+  {
+   "id": "b-nonlinear-equations-0111",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The graph of $y = x^2 - 4x - 21$ crosses the $x$-axis at two points. What is the distance between these two points?",
+   "choices": {
+    "A": "$4$",
+    "B": "$7$",
+    "C": "$10$",
+    "D": "$21$"
+   },
+   "answer": "C",
+   "explanation": "The graph crosses the $x$-axis where $y = 0$: $x^2 - 4x - 21 = 0$, which factors as $(x - 7)(x + 3) = 0$. The $x$-intercepts are $(7, 0)$ and $(-3, 0)$. The distance between them is $7 - (-3) = 10$.",
+   "rationales": {
+    "A": "This is the sum of the $x$-intercepts, $7 + (-3)$, not the distance between the two intercepts on the axis.",
+    "B": "This is the distance from the origin to one intercept, $(7, 0)$, not the distance between the two intercepts.",
+    "D": "This uses the constant term, which is the negative of the product of the intercepts, not their distance apart."
+   },
+   "reject_reason": "[template, wrong-explanation] Stem matches b-nonlinear-functions-0080 word for word with an easier monic quadratic, and b-nonlinear-equations-0108 asks the same root difference. The rationale for 21 is also false: the constant term is -21, which equals the product of the intercepts rather than its negative."
+  },
+  {
+   "id": "b-nonlinear-equations-0129",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In the equation $3x^2 + cx + 3 = 0$, $c$ is a constant. For which values of $c$ does the equation have two distinct real solutions?",
+   "choices": {
+    "A": "$c > 6$ only",
+    "B": "$-6 < c < 6$",
+    "C": "$c < -6$ or $c > 6$",
+    "D": "$c > 36$"
+   },
+   "answer": "C",
+   "explanation": "Two distinct real solutions require a positive discriminant: $c^2 - 4(3)(3) > 0$, so $c^2 > 36$. A number squared is greater than 36 exactly when the number is greater than 6 or less than $-6$. So the condition is $c < -6$ or $c > 6$. For example, $c = 10$ gives $100 - 36 = 64 > 0$ and $c = -10$ gives the same discriminant, while $c = 0$ gives $-36 < 0$.",
+   "rationales": {
+    "A": "This keeps only the positive square root of 36; a value such as $c = -7$ also gives a positive discriminant, $49 - 36 = 13$.",
+    "B": "This reverses the inequality; for these values $c^2 - 36$ is negative, so the equation has no real solutions.",
+    "D": "This solves $c^2 > 36$ as $c > 36$, forgetting to take the square root, and it also leaves out the negative values."
+   },
+   "reject_reason": "[near-duplicate] Discriminant is c^2 - 36, exactly as in x^2 + kx + 9 = 0, so both items reduce to the same cutoffs of -6 and 6 and offer the same three regions as choices; only the direction of the inequality is swapped."
   }
  ]
 }

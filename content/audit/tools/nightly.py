@@ -753,12 +753,10 @@ def outcome(batch):
                     r["dup_of"] = c["dup_of"]
         if r["verdict"] != "cut" and n in second:
             old, pair = q["difficulty"], (first[n], second[n])
-            # Solvers rate low, so two higher ratings move a label, but lower ones only when one of them is two levels off,
-            # and never by more than one level in a pass.
+            # Solvers find nearly everything easy, so two higher ratings move a label but lower ones never do by
+            # themselves: they are recorded, and the calibration step compares those questions within the skill.
             if min(pair) > old:
                 r["relabel"] = [old, min(pair)]
-            elif max(pair) < old and old - min(pair) >= 2:
-                r["relabel"] = [old, old - 1]
             elif first[n] != old:
                 r["rated"] = [old, *pair]
         out[qid] = r

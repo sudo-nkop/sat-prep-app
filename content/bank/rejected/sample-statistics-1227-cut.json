@@ -147,6 +147,274 @@
    },
    "source": "original",
    "reject_reason": "[template, wrong-skill] Volunteers randomly assigned, so cause holds only for people like them: an evaluating-claims question already asked there with the same design and conclusion in 0062 (music school volunteers) and c-002 (herbal tea volunteers)."
+  },
+  {
+   "id": "b-sample-statistics-0018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A park ranger observed a random sample of 50 birds at a lake, and 18 of them were mallards. Using this sample, the ranger estimated that 216 of the birds at the lake are mallards. How many birds did the ranger assume are at the lake?",
+   "choices": {
+    "A": "12",
+    "B": "78",
+    "C": "600",
+    "D": "10,800"
+   },
+   "answer": "C",
+   "explanation": "In the sample, $\\frac{18}{50} = 0.36$ of the birds were mallards. The ranger applied this to the total $T$: $0.36T = 216$, so $T = \\frac{216}{0.36} = 600$ birds. Check: $0.36 \\times 600 = 216$.",
+   "rationales": {
+    "A": "This is $216 \\div 18$, the factor that scales the 18 sampled mallards up to 216; it must still be multiplied by the sample size of 50.",
+    "B": "This multiplies 216 by $\\frac{18}{50}$, getting about 78, instead of dividing by it, which shrinks the number instead of finding the larger total.",
+    "D": "This multiplies 216 by 50 without dividing by 18, so it ignores that only 18 of the 50 sampled birds were mallards."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third copy of 'k of n sampled, estimate given, find the population total': 0106 uses the same sample size of 50 with 12 and 132, and 0052 does it with 3/8 and 1,350. This one is also the weakest: 12 and 78 birds are below the 216 mallards already estimated, so two choices fall without any work."
+  },
+  {
+   "id": "b-sample-statistics-0024",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A library has 6,000 books. A librarian checked a random sample of 200 of the books and found that 14 of them needed repair. Based on the sample, about how many of the library's 6,000 books do NOT need repair?",
+   "choices": {
+    "A": "186",
+    "B": "420",
+    "C": "5,580",
+    "D": "5,986"
+   },
+   "answer": "C",
+   "explanation": "In the sample, $200 - 14 = 186$ books did not need repair, a proportion of $\\frac{186}{200} = 0.93$. Applying this to the whole library gives $0.93 \\times 6{,}000 = 5{,}580$ books that do not need repair.",
+   "rationales": {
+    "A": "This is the number of sampled books that do not need repair; it must still be scaled up from 200 books to 6,000 books.",
+    "B": "This is the estimated number of books that DO need repair, $\\frac{14}{200} \\times 6{,}000$, which answers the opposite question.",
+    "D": "This subtracts the 14 sampled books from 6,000, treating the sample count as if it were the count for the whole library."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same maths as 0049 and 0110: a sample count of one kind is given, and the student scales up the complement to the population. The numbers and story change, but the step (subtract, divide, multiply) and the opposite-question trap are identical."
+  },
+  {
+   "id": "b-sample-statistics-0051",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A museum surveyed a random sample of 250 of its members, and 40% of the members surveyed said they would attend a new evening lecture series. The margin of error for estimating the percent of all members who would attend is 6 percentage points. Which of the following statements must be true?",
+   "choices": {
+    "A": "Exactly 40% of all the museum's members would attend the lecture series.",
+    "B": "Between 34% and 46% of the surveyed members said they would attend.",
+    "C": "At least 34% of all the museum's members would attend the lecture series.",
+    "D": "Exactly 100 of the surveyed members said they would attend the lecture series."
+   },
+   "answer": "D",
+   "explanation": "The survey results describe the sample exactly: 40% of the 250 surveyed members is $0.4 \\times 250 = 100$ members. Statements about all members are only plausible, not certain, because they rely on an estimate with a margin of error.",
+   "rationales": {
+    "A": "The 40% describes only the sample; the percent for all members is uncertain, which is why there is a margin of error.",
+    "B": "The sample percent is known exactly, 40%; the range from 34% to 46% describes plausible values for all members.",
+    "C": "The range from 34% to 46% gives plausible values, not a guarantee, so the true percent could be lower than 34%."
+   },
+   "source": "original",
+   "reject_reason": "[two-answers, near-duplicate] The choice 'Between 34% and 46% of the surveyed members said they would attend' must also be true, because exactly 40% of them said so and 40% is between 34% and 46%. The question is also the same as 0078: sample percent, margin of error, 'must be true', and the exact sample count as the key."
+  },
+  {
+   "id": "b-sample-statistics-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A streaming service randomly selected 500 of its subscribers and recorded the number of hours each streamed during one week. The sample mean was 6.4 hours, with an associated margin of error of 0.5 hour. Which of the following is the most appropriate conclusion?",
+   "choices": {
+    "A": "Every subscriber to the service streamed between 5.9 and 6.9 hours that week.",
+    "B": "If the service selects another random sample of 500 subscribers, that sample's mean will be exactly 6.4 hours.",
+    "C": "Most subscribers to the service streamed between 5.9 and 6.9 hours that week.",
+    "D": "It is plausible that the mean weekly streaming time for all subscribers to the service is between 5.9 and 6.9 hours."
+   },
+   "rationales": {
+    "A": "The interval estimates the mean of all subscribers; it says nothing about the streaming time of each individual subscriber.",
+    "B": "Different random samples give different sample means; the margin of error exists precisely because of this sample-to-sample variation.",
+    "C": "This applies the interval to individuals again; a mean of about 6.4 hours is consistent with very few subscribers being near that value."
+   },
+   "answer": "D",
+   "explanation": "Because the 500 subscribers were selected at random from all subscribers, the sample mean of 6.4 hours estimates the mean for all subscribers. The plausible values for that population mean are $6.4-0.5=5.9$ to $6.4+0.5=6.9$ hours. The interval concerns the population mean, not individual subscribers' streaming times.",
+   "source": "original",
+   "reject_reason": "[template] One of at least four items that give a sample mean and margin of error and ask for the interpretation, with the same wrong choices (every individual, most individuals, another sample's mean). 0042, 0126 and 0151 stay; 0126 and 0151 are better, because their key is not the only hedged choice."
+  },
+  {
+   "id": "b-sample-statistics-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Two random samples of households were surveyed, one in City X and one in City Y. In City X, 62% of sampled households paid for at least one music streaming service, with a margin of error of 3 percentage points. In City Y, 51% of sampled households did, with a margin of error of 4 percentage points. Which of the following is the most appropriate conclusion?",
+   "choices": {
+    "A": "It is plausible that a greater percent of all households in City X than in City Y pay for at least one music streaming service.",
+    "B": "No comparison is possible because the two surveys have different margins of error.",
+    "C": "Exactly 11% more households in City X than in City Y pay for at least one music streaming service.",
+    "D": "It is plausible that the percent is the same for all households in the two cities."
+   },
+   "rationales": {
+    "B": "Surveys with different margins of error can still be compared by checking whether their intervals of plausible values overlap.",
+    "C": "The 11-point gap is between sample percents, and percentage points are not the same as a percent of households; the margins of error also make any exact claim unsupported.",
+    "D": "Equal percents are not plausible here, because no single value lies in both intervals of plausible values."
+   },
+   "answer": "A",
+   "explanation": "The plausible values are $62\\pm3$, or 59% to 65%, for City X and $51\\pm4$, or 47% to 55%, for City Y. Every plausible value for City X is greater than every plausible value for City Y, because the intervals do not overlap ($59>55$). So it is plausible that the City X percent is greater for all households.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same set-up as 0124: two separate samples with percents 11 points apart, margins of about 4 points, intervals that do not overlap, and the same wrong choices ('exactly 11' and 'cannot be compared because the margins differ'). 0124 states the supported conclusion directly, while this key only says a greater percent is 'plausible', which undersells non-overlapping intervals."
+  },
+  {
+   "id": "b-sample-statistics-0070",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Researchers measured the leaves of a random sample of plants of one species in a forest. They reported that the plausible values for the mean leaf length of all plants of this species in the forest range from 7.6 centimeters to 9.2 centimeters. Which of the following could be the sample mean and margin of error that produced this interval?",
+   "choices": {
+    "A": "Sample mean 8.4 cm, margin of error 1.6 cm",
+    "B": "Sample mean 7.6 cm, margin of error 1.6 cm",
+    "C": "Sample mean 9.2 cm, margin of error 0.8 cm",
+    "D": "Sample mean 8.4 cm, margin of error 0.8 cm"
+   },
+   "rationales": {
+    "A": "This uses the full width of the interval, $9.2-7.6=1.6$, as the margin of error; the margin is only half the width.",
+    "B": "This takes the lower endpoint as the sample mean and adds the full width, but the sample mean must be at the center of the interval.",
+    "C": "This uses the upper endpoint as the sample mean; $9.2\\pm0.8$ would give 8.4 to 10.0 cm instead."
+   },
+   "answer": "D",
+   "explanation": "The interval is the sample mean plus or minus the margin of error, so the sample mean is the midpoint, $\\frac{7.6+9.2}{2}=8.4$ cm, and the margin of error is half the width, $\\frac{9.2-7.6}{2}=0.8$ cm. Check: $8.4-0.8=7.6$ and $8.4+0.8=9.2$.",
+   "source": "original",
+   "reject_reason": "[template] Finding the midpoint and half-width of a given interval is already asked in 0063 (midpoint) and 0064 (half-width), and 0081 asks for both with the same wrong choices (full width as the margin, an endpoint as the centre) plus a conversion from counts. This is the easiest version and adds nothing."
+  },
+  {
+   "id": "b-sample-statistics-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A music streaming service has 12,000 subscribers. In a random sample of 300 subscribers, 84 said they use the service's shared playlist feature. The margin of error for the percent of subscribers who use this feature is 5 percentage points. Which of the following is a plausible number of the 12,000 subscribers who use the shared playlist feature?",
+   "choices": {
+    "A": "2,520",
+    "B": "4,080",
+    "C": "4,560",
+    "D": "3,700"
+   },
+   "rationales": {
+    "A": "2,520 is 21% of 12,000, which is below the lowest plausible percent of $28-5=23\\%$.",
+    "B": "4,080 is 34% of 12,000, just above the highest plausible percent of 33%; it comes from stretching the interval past its upper end.",
+    "C": "4,560 is 38% of 12,000, which would require adding the margin of error twice to the sample percent of 28%."
+   },
+   "answer": "D",
+   "explanation": "The sample percent is $\\frac{84}{300}=0.28$, or 28%, so the plausible percents are 23% to 33%. For 12,000 subscribers, that is $0.23\\times12{,}000=2{,}760$ to $0.33\\times12{,}000=3{,}960$. Of the choices, only 3,700 falls in this range, so it is the only plausible number.",
+   "source": "original",
+   "reject_reason": "[template] Same maths as 0077 and 0125: percent plus or minus the margin, times the population, then check which count fits the range. 0068 also starts from a sample count in the same way. The new story and numbers add no new idea."
+  },
+  {
+   "id": "b-sample-statistics-0073",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A town has 8,500 households. A fire safety office surveyed a random sample of households and estimated that 22% of all households in the town have a smoke detector that needs a new battery. The margin of error for this estimate is 3 percentage points. Based on this estimate, what is the least plausible number of households in the town with a smoke detector that needs a new battery?",
+   "answer": "1615",
+   "explanation": "The plausible percents run from $22-3=19\\%$ to $22+3=25\\%$. The least plausible number of households uses the lowest percent applied to all 8,500 households: $0.19\\times8{,}500=1{,}615$. So the least plausible number is 1,615 households (the greatest would be $0.25\\times8{,}500=2{,}125$).",
+   "source": "original",
+   "reject_reason": "[template, ambiguous] One endpoint of percent plus or minus margin, times the population, is already asked in 0068 and 0079, which also make the student find the sample percent. The wording 'the least plausible number of households' can also be read as the number that is least likely, not as the smallest plausible number."
+  },
+  {
+   "id": "b-sample-statistics-0194",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A library system has three branches. The Central branch has 18,000 cardholders, the Riverside branch has 9,000, and the Hillcrest branch has 3,000; no one holds cards at more than one branch. The system surveyed a random sample of 200 Central cardholders, 100 Riverside cardholders, and 100 Hillcrest cardholders. The percents who use the library's digital services were 20% at Central, 40% at Riverside, and 70% at Hillcrest. Based on these samples, what is the best estimate of the percent of all the system's cardholders who use its digital services?",
+   "choices": {
+    "A": "31%",
+    "B": "37.5%",
+    "C": "43.3%",
+    "D": "56%"
+   },
+   "answer": "A",
+   "explanation": "Each branch's percent must be weighted by that branch's number of cardholders, not by its sample size. Estimated users: $0.20\\times18{,}000=3{,}600$, $0.40\\times9{,}000=3{,}600$, and $0.70\\times3{,}000=2{,}100$, for a total of $9{,}300$ of the $30{,}000$ cardholders. That is $\\frac{9{,}300}{30{,}000}=31\\%$.",
+   "rationales": {
+    "B": "This pools the 400 survey responses ($\\frac{40+40+70}{400}$), which weights each branch by its sample size rather than by its number of cardholders.",
+    "C": "This is the unweighted average of 20%, 40%, and 70%, which treats the three branches as if they had equal numbers of cardholders.",
+    "D": "This mismatches the weights, pairing the largest branch with the 70% rate and the smallest with the 20% rate."
+   },
+   "source": "original",
+   "reject_reason": "[template] Weighting each group's sample rate by its population size is already asked at least three more times: 0163 has the same three-strata set-up with the same equal-weights trap, and 0137 and 0155 do it with two groups. This one adds only new numbers."
+  },
+  {
+   "id": "b-sample-statistics-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A fish hatchery raises 1,000 trout in 40 tanks, with exactly 25 trout in each tank. To check the trout for a parasite, a biologist used a random number generator to select 4 of the 40 tanks and then examined all 25 trout in each selected tank, for a total of 100 trout. Which of the following statements about this sample is accurate?",
+   "choices": {
+    "A": "It is a simple random sample of 100 trout, because each trout had the same chance, 1 in 10, of being examined.",
+    "B": "It is not a simple random sample of 100 trout, because trout in larger tanks were more likely to be examined than others.",
+    "C": "It is not a simple random sample of 100 trout, because some groups of 100 trout, such as 10 trout from each of 10 tanks, could never be selected.",
+    "D": "It is a simple random sample of 100 trout, because the tanks were chosen with a random number generator rather than by the biologist."
+   },
+   "answer": "C",
+   "explanation": "Each trout's tank had a $\\frac{4}{40}=\\frac{1}{10}$ chance of being chosen, so every trout had the same chance of being examined. However, a simple random sample requires every possible group of 100 trout to be equally likely, and this method can only produce groups made of 4 whole tanks; a group with trout from 10 different tanks is impossible. So it is a cluster sample, not a simple random sample.",
+   "rationales": {
+    "A": "Equal chances for each trout are necessary but not sufficient; in a simple random sample every set of 100 trout must be equally likely, which fails here.",
+    "B": "All 40 tanks hold exactly 25 trout, so no trout was more likely to be examined than another; this reason is false.",
+    "D": "Choosing the tanks at random makes this a random cluster sample, but it still cannot produce most groups of 100 trout."
+   },
+   "source": "original",
+   "reject_reason": "[out-of-scope] The answer turns on the technical definition of a simple random sample (every possible group of 100 equally likely) as opposed to a cluster sample. That is a classic AP Statistics definition question; the Digital SAT asks only whom a random sample represents, and the stem never supplies the definition a student would need."
+  },
+  {
+   "id": "b-sample-statistics-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A state parks agency surveyed a random sample of 900 adults in the state about trail use. The margin of error for the percent of all adults in the state who used a state trail last year was 3.2 percentage points. Of the 900 respondents, 225 were aged 18 to 29, and the agency also estimated the percent of all adults in the state aged 18 to 29 who used a state trail, using only those 225 respondents. For a new random sample of adults in the state, the agency wants the margin of error for the estimate for adults aged 18 to 29 to be at most 4 percentage points. Assume that every margin of error in this situation, for the whole sample or for an age group, equals $\\frac{k}{\\sqrt{n}}$ percentage points, where $n$ is the number of respondents used and $k$ is the same constant for all such estimates, and that exactly 25% of the respondents in the new sample will be aged 18 to 29. What is the minimum total number of adults the new sample must include?",
+   "answer": "2304",
+   "explanation": "The subgroup estimate uses only 225 respondents, which is $\\frac{1}{4}$ of 900, so its margin of error is $3.2\\sqrt{\\frac{900}{225}}=3.2(2)=6.4$ percentage points. To bring 6.4 down to 4, $\\sqrt{n}$ must grow by a factor of $\\frac{6.4}{4}=1.6$, so the number of respondents aged 18 to 29 must be $225(1.6)^2=576$. Since these respondents are 25% of the new sample, the total sample must be $\\frac{576}{0.25}=2{,}304$ adults. (Using the 3.2-point margin for the whole sample would give only 576, and stopping at the subgroup count would also give 576.)",
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] Asks the student to calculate margins of error from the formula k over root n, which the exam does not test, inside a 150-word story with a subgroup, a target margin, a constant k, and a fixed 25% share. The difficulty is unpacking the set-up, and 0128, 0169 and 0183 already use the same inverse-square-root scaling."
+  },
+  {
+   "id": "b-sample-statistics-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A music streaming service used a random sample of 400 of its subscribers to estimate the percent of all its subscribers who listen to podcasts on the service. It reported that the plausible values for this percent range from 47.1% to 56.9%; this range was found by adding the margin of error to and subtracting it from the sample percent. Later, in a second random sample of 900 subscribers from the same population, 486 said they listen to podcasts on the service, and the margin of error was computed in the same way, at the same confidence level. Assume the margin of error is inversely proportional to the square root of the sample size. Which statement about the claim that more than half of all subscribers listen to podcasts on the service is best supported by the second sample?",
+   "choices": {
+    "A": "The second sample does not support the claim, because its range of plausible values, 49.1% to 58.9%, includes 50%.",
+    "B": "The second sample does not support the claim, because its range of plausible values, about 46.7% to 61.4%, includes 50%.",
+    "C": "The second sample supports the claim, because its range of plausible values, about 50.7% to 57.3%, lies entirely above 50%.",
+    "D": "The second sample supports the claim, because its range of plausible values, about 51.8% to 56.2%, lies entirely above 50%."
+   },
+   "answer": "C",
+   "explanation": "From the first range, the margin of error for $n=400$ is $\\frac{56.9-47.1}{2}=4.9$ points. For $n=900$ it is $4.9\\sqrt{\\frac{400}{900}}=4.9\\cdot\\frac{2}{3}\\approx3.27$ points. The second sample percent is $\\frac{486}{900}=54\\%$, so its range is about $54\\pm3.27$, or 50.7% to 57.3%. Every plausible value from the second sample is above 50%, so the second sample supports the claim (the first sample, whose range includes 50%, did not).",
+   "rationales": {
+    "A": "This keeps the first sample's 4.9-point margin of error, but the second sample is larger, so its margin of error is only about 3.3 points.",
+    "B": "This multiplies the margin of error by 1.5, but a larger sample gives a smaller margin; the margin should be divided by $\\sqrt{\\frac{900}{400}}=1.5$.",
+    "D": "This scales the margin by $\\frac{400}{900}$ instead of by $\\sqrt{\\frac{400}{900}}$, so the stated range of about 51.8% to 56.2% is too narrow."
+   },
+   "source": "original",
+   "reject_reason": "[out-of-scope, template] The key depends on computing a new margin of error by inverse-square-root scaling (4.9 times 2/3), a formula calculation the exam does not test. The same step, recover the margin from a range and rescale it for a larger sample, is already in 0134 and 0224."
   }
  ]
 }

@@ -233,6 +233,188 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style] A contest counting puzzle: the student counts 21 integers and removes two hidden exceptions, the horizontal line at k = 2 and the line through the origin at k = -4. The wrong choices 18, 20 and 21 only measure how many exceptions were spotted, and the SAT does not count parameter values this way."
+  },
+  {
+   "id": "b-linear-equations-two-var-0061",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "At a wildlife rescue center, each heron eats 400 grams of fish per day and each otter eats 1.2 kilograms of fish per day. On one day, the center's herons and otters eat exactly 36 kilograms of fish in all. If $h$ is the number of herons and $t$ is the number of otters, which equation represents this situation? (1 kilogram = 1,000 grams)",
+   "choices": {
+    "A": "$400h + 1{,}200t = 36{,}000$",
+    "B": "$400h + 1.2t = 36$",
+    "C": "$400h + 1{,}200t = 36$",
+    "D": "$1{,}200h + 400t = 36{,}000$"
+   },
+   "answer": "A",
+   "explanation": "Put everything in grams. Each heron eats 400 grams, so $h$ herons eat $400h$ grams. Each otter eats 1.2 kilograms, which is $1.2 \\times 1{,}000 = 1{,}200$ grams, so $t$ otters eat $1{,}200t$ grams. The total is 36 kilograms, or $36{,}000$ grams. So $400h + 1{,}200t = 36{,}000$.",
+   "rationales": {
+    "B": "This mixes units: the heron rate is in grams while the otter rate and the total are in kilograms, so the terms cannot be added.",
+    "C": "Both rates were converted to grams, but the 36-kilogram total was left in kilograms, so the two sides use different units.",
+    "D": "The rates are attached to the wrong animals; each heron eats 400 grams, not 1,200 grams, per day."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same task as three other set-up items: write ax + by = c when one rate is in a different unit from the total. 0131 (ounces and pounds) and 0124 (cents and dollars) do it better, because their choices also need simplifying."
+  },
+  {
+   "id": "b-linear-equations-two-var-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A line in the $xy$-plane has an $x$-intercept of $(6, 0)$ and a $y$-intercept of $(0, -4)$. Which equation represents the line?",
+   "choices": {
+    "A": "$3x - 2y = 12$",
+    "B": "$2x - 3y = 12$",
+    "C": "$-2x + 3y = 12$",
+    "D": "$2x + 3y = 12$"
+   },
+   "answer": "B",
+   "explanation": "Test the intercepts. In $2x - 3y = 12$, setting $y = 0$ gives $2x = 12$, so $x = 6$, giving $(6, 0)$. Setting $x = 0$ gives $-3y = 12$, so $y = -4$, giving $(0, -4)$. Both intercepts match, so $2x - 3y = 12$ is the line.",
+   "rationales": {
+    "A": "This swaps the coefficients. Its intercepts are $(4, 0)$ and $(0, -6)$, so the intercept values trade places.",
+    "C": "Every sign is flipped on the left side, which moves the intercepts to $(-6, 0)$ and $(0, 4)$.",
+    "D": "This has the correct $x$-intercept $(6, 0)$, but its $y$-intercept is $(0, 4)$ because the sign of the $y$-term is wrong."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] 0128 uses the same intercepts (6, 0) and (0, -4) and lists the same four coefficient sets (2,-3), (3,-2), (-2,3) and (2,3) with 12. Whoever has done one has done the other."
+  },
+  {
+   "id": "b-linear-equations-two-var-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A crafter makes bracelets that use 7 beads each and necklaces that use 11 beads each. She uses exactly 100 beads and makes at least one bracelet and at least one necklace. How many necklaces does she make?",
+   "answer": "4",
+   "explanation": "Let $b$ be bracelets and $n$ necklaces: $7b + 11n = 100$. Try whole values of $n$ from 1 to 9 and see whether $100 - 11n$ is a multiple of 7: the remainders are 89, 78, 67, 56, 45, 34, 23, 12, 1, and only $56 = 7 \\times 8$ works, at $n = 4$. So she makes 4 necklaces and 8 bracelets.",
+   "source": "original",
+   "reject_reason": "[template] Finds the only positive whole-number solution of 7b + 11n = 100 by trying up to nine values, as its own explanation does. 0101 already asks for a unique solution and 0162 covers integer points on 7x + 4y = 100; this adds only trial and error."
+  },
+  {
+   "id": "b-linear-equations-two-var-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Points $(x, y)$ lie on the graph of $2x + 5y = 40$ in the $xy$-plane. If the value of $x$ increases by 3, how does the value of $y$ change?",
+   "choices": {
+    "A": "It increases by $\\frac{6}{5}$.",
+    "B": "It decreases by $\\frac{15}{2}$.",
+    "C": "It decreases by $\\frac{2}{5}$.",
+    "D": "It decreases by $\\frac{6}{5}$."
+   },
+   "answer": "D",
+   "explanation": "Solve for $y$: $y = -\\frac{2}{5}x + 8$, so the slope is $-\\frac{2}{5}$. Each increase of 1 in $x$ changes $y$ by $-\\frac{2}{5}$, so an increase of 3 changes $y$ by $3 \\cdot \\left(-\\frac{2}{5}\\right) = -\\frac{6}{5}$. Equivalently, $2(3) + 5\\,\\Delta y = 0$ gives $\\Delta y = -\\frac{6}{5}$.",
+   "rationales": {
+    "A": "The direction is wrong; with both coefficients positive, a larger $x$ must be balanced by a smaller $y$.",
+    "B": "This uses the reciprocal slope $-\\frac{5}{2}$; the slope of $2x + 5y = 40$ is $-\\frac{2}{5}$.",
+    "C": "This is the change for an increase of 1 in $x$; the increase here is 3, so multiply the slope by 3."
+   },
+   "source": "original",
+   "reject_reason": "[template] Slope times a given change in one variable, with new numbers only. 0104 (y rises by 2) and 0109 (x rises by 4) ask the same question in almost the same words, and 0113 repeats it with p and p + 4."
+  },
+  {
+   "id": "b-linear-equations-two-var-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "The point $(k, k - 4)$ lies on the graph of $5x - 3y = 20$ in the $xy$-plane. What is the value of $k$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$12$",
+    "C": "$16$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "Substitute $x = k$ and $y = k - 4$: $5k - 3(k - 4) = 20$. Distribute: $5k - 3k + 12 = 20$, so $2k + 12 = 20$, $2k = 8$, and $k = 4$. Check: the point is $(4, 0)$, and $5(4) - 3(0) = 20$.",
+   "rationales": {
+    "B": "This forgets to distribute $-3$ to the $-4$, writing $5k - 3k - 4 = 20$ instead of $5k - 3k + 12 = 20$.",
+    "C": "This distributes with the wrong sign, writing $-12$ instead of $+12$, since $-3 \\cdot (-4) = +12$.",
+    "D": "This reaches $2k = 8$ correctly but stops before dividing by 2."
+   },
+   "source": "original",
+   "reject_reason": "[template] Substitute a point written in one unknown into a line and solve a one-variable equation. 0103 with (t + 1, 3t) and 0123 with (k, 2k) on 5x - 3y = 14 are the same task with other numbers."
+  },
+  {
+   "id": "b-linear-equations-two-var-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A carpool program uses cars that carry 4 riders and vans that carry 7 riders. On a field trip, every seat is filled and $4c + 7v = 84$, where $c$ is the number of cars and $v$ is the number of vans. If the program uses 4 more vans but still carries exactly 84 riders with every seat filled, how must the number of cars change?",
+   "choices": {
+    "A": "It decreases by 4.",
+    "B": "It decreases by 7.",
+    "C": "It decreases by 28.",
+    "D": "It increases by 7."
+   },
+   "answer": "B",
+   "explanation": "Four more vans carry $4 \\times 7 = 28$ more riders. To keep the total at 84, the cars must carry 28 fewer riders, which is $28 \\div 4 = 7$ fewer cars. In the equation, $4\\,\\Delta c + 7(4) = 0$ gives $\\Delta c = -7$.",
+   "rationales": {
+    "A": "This matches the change in vans one for one, but a van carries 7 riders and a car carries only 4.",
+    "C": "28 is the number of extra riders the 4 vans carry; dividing by 4 riders per car gives 7 cars, not 28.",
+    "D": "The direction is wrong; adding vans adds riders, so fewer cars are needed to keep the total at 84."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same task as the acid-mixture and pasta/rice questions: a fixed total ax + by = c in context, one quantity rises by a given amount, find the matching change in the other. Only the story and numbers differ, and per-unit versions of it are in the bank as well."
+  },
+  {
+   "id": "b-linear-equations-two-var-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Which of the following equations is equivalent to $y = \\frac{3}{4}x - \\frac{5}{2}$?",
+   "choices": {
+    "A": "$3x - 4y = -10$",
+    "B": "$4x - 3y = 10$",
+    "C": "$3x - 4y = 10$",
+    "D": "$3x - 4y = 5$"
+   },
+   "answer": "C",
+   "explanation": "Multiply every term by 4 to clear the fractions: $4y = 3x - 10$. Subtract $4y$ from both sides and add 10 to both sides: $10 = 3x - 4y$, so $3x - 4y = 10$. Check with $x = 2$: the original gives $y = \\frac{3}{2} - \\frac{5}{2} = -1$, and $3(2) - 4(-1) = 10$.",
+   "rationales": {
+    "A": "Comes from a sign error when moving the constant term: $4y = 3x - 10$ gives $3x - 4y = 10$, not $-10$.",
+    "B": "Swaps the coefficients of $x$ and $y$; this line has slope $\\frac{4}{3}$, not $\\frac{3}{4}$.",
+    "D": "Multiplies the $x$- and $y$-terms by 4 but the constant $\\frac{5}{2}$ only by 2, so the equation is not scaled evenly."
+   },
+   "source": "original",
+   "reject_reason": "[template] Rewriting y = (3/4)x - 5/2 in standard form repeats the y = (2/3)x - 4 question with the same stem and the same sign, swap and unscaled-constant traps. The -3/4 x + 6 question asks for the same conversion again, so this is a third copy."
+  },
+  {
+   "id": "b-linear-equations-two-var-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "The numbers $x$ and $y$ satisfy $3x + 5y = 60$, with $x \\ge 0$ and $y \\ge 0$. What is the greatest possible value of $x + 2y$?",
+   "choices": {
+    "A": "$20$",
+    "B": "$32$",
+    "C": "$12$",
+    "D": "$24$"
+   },
+   "answer": "D",
+   "explanation": "From $3x + 5y = 60$, $x = 20 - \\frac{5}{3}y$, so $x + 2y = 20 - \\frac{5}{3}y + 2y = 20 + \\frac{1}{3}y$. This increases as $y$ increases, and the largest allowed $y$ (with $x \\ge 0$) is $y = 12$, at the point $(0, 12)$. So the greatest value is $20 + \\frac{12}{3} = 24$, which matches $0 + 2(12) = 24$.",
+   "rationales": {
+    "A": "This is the value at the point $(20, 0)$, which assumes the largest $x$ gives the largest result; increasing $y$ helps more.",
+    "B": "This adds the largest possible $x$ and the largest possible $y$, but they cannot occur together on the line.",
+    "C": "This is the largest possible value of $y$ alone; at that point $x + 2y$ equals $0 + 2(12)$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Maximising a second expression, x + 2y, along a segment is a linear-programming optimisation puzzle. The exam asks for the greatest value of a variable under a condition, not of an objective function, and testing the two endpoints gives 20 and 24 at once."
   }
  ]
 }

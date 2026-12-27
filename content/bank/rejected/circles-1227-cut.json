@@ -220,6 +220,30 @@
    "explanation": "By symmetry, the center of the inscribed circle lies on the bisector of the $60^\\circ$ angle, at some distance $d$ from the sector's vertex. Its radius $r$ is the perpendicular distance to either bounding radius, which makes a $30^\\circ$ angle with the bisector, so $r=d\\sin30^\\circ=\\frac{d}{2}$. The circle touches the arc at the point of the bisector $12$ units from the vertex, so $d+r=12$. Then $2r+r=12$, so $r=4$, and the area is $16\\pi$. Thus $k=16$.",
    "source": "original",
    "reject_reason": "[not-sat-style] A circle inscribed in a 60-degree sector is a stock contest configuration: everything depends on drawing the bisector and splitting the sector's radius as 2r + r, an auxiliary construction the SAT does not ask for, least of all with no figure. No small edit changes that idea."
+  },
+  {
+   "id": "b-circles-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A slice cut from a round pizza is shaped like a sector of a circle. The curved edge of the crust has length $6\\pi$ inches, and the top of the slice has area $24\\pi$ square inches. What is the radius of the pizza, in inches?",
+   "choices": {
+    "A": "$4$",
+    "B": "$16$",
+    "C": "$\\frac{3\\pi}{4}$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "With central angle $\\theta$ in radians, arc length is $s = r\\theta$ and sector area is $\\frac{1}{2}r^2\\theta = \\frac{1}{2}r s$. So $24\\pi = \\frac{1}{2}r(6\\pi) = 3\\pi r$, which gives $r = 8$ inches. (Check: $\\theta = \\frac{6\\pi}{8} = \\frac{3\\pi}{4}$ and $\\frac{1}{2}(64)\\left(\\frac{3\\pi}{4}\\right) = 24\\pi$.)",
+   "rationales": {
+    "A": "This uses area $= rs$, leaving out the factor of $\\frac{1}{2}$ in the sector area formula $A = \\frac{1}{2}rs$.",
+    "B": "This multiplies by $4$ instead of $2$ when solving $24\\pi = \\frac{1}{2}r(6\\pi)$, doubling the correct radius.",
+    "C": "This is the central angle of the slice in radians, $\\frac{6\\pi}{8}$, not the radius of the pizza."
+   },
+   "reject_reason": "[near-duplicate] Same maths and set-up as c-circles-008: arc length 6 pi (identical) and a sector area (27 pi there, 24 pi here), find the radius from A = rs/2. The pizza story adds nothing, so doing one is doing the other."
   }
  ]
 }

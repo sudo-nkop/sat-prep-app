@@ -17,7 +17,45 @@
    "b-sample-statistics-0184",
    "b-sample-statistics-0185",
    "b-sample-statistics-0189",
-   "b-sample-statistics-0193"
+   "b-sample-statistics-0193",
+   "b-sample-statistics-0195",
+   "b-sample-statistics-0196",
+   "b-sample-statistics-0197",
+   "b-sample-statistics-0200",
+   "b-sample-statistics-0201",
+   "b-sample-statistics-0202",
+   "b-sample-statistics-0205",
+   "b-sample-statistics-0214",
+   "b-sample-statistics-0218",
+   "b-sample-statistics-0221",
+   "b-sample-statistics-0222",
+   "b-sample-statistics-0223",
+   "b-sample-statistics-0227",
+   "b-sample-statistics-0228",
+   "b-sample-statistics-0229",
+   "b-sample-statistics-0230",
+   "b-sample-statistics-0231",
+   "b-sample-statistics-0232",
+   "b-sample-statistics-0234",
+   "b-sample-statistics-0235",
+   "b-sample-statistics-0006",
+   "b-sample-statistics-0015",
+   "b-sample-statistics-0025",
+   "b-sample-statistics-0032",
+   "b-sample-statistics-0036",
+   "b-sample-statistics-0040",
+   "b-sample-statistics-0045",
+   "b-sample-statistics-0049",
+   "b-sample-statistics-0052",
+   "b-sample-statistics-0063",
+   "b-sample-statistics-0064",
+   "b-sample-statistics-0065",
+   "b-sample-statistics-0068",
+   "b-sample-statistics-0072",
+   "b-sample-statistics-0075",
+   "b-sample-statistics-0077",
+   "b-sample-statistics-0079",
+   "b-sample-statistics-0080"
   ]
  },
  "changed": {
@@ -159,6 +197,233 @@
     "topic": "evaluating-claims"
    },
    "night": "1227"
+  },
+  "b-sample-statistics-0194": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Weighting each group's sample rate by its population size is already asked at least three more times: 0163 has the same three-strata set-up with the same equal-weights trap, and 0137 and 0155 do it with two groups. This one adds only new numbers.",
+   "dup_of": [
+    "b-sample-statistics-0137",
+    "b-sample-statistics-0155",
+    "b-sample-statistics-0163"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0198": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope"
+   ],
+   "why": "The answer turns on the technical definition of a simple random sample (every possible group of 100 equally likely) as opposed to a cluster sample. That is a classic AP Statistics definition question; the Digital SAT asks only whom a random sample represents, and the stem never supplies the definition a student would need.",
+   "night": "1227"
+  },
+  "b-sample-statistics-0211": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "Asks the student to calculate margins of error from the formula k over root n, which the exam does not test, inside a 150-word story with a subgroup, a target margin, a constant k, and a fixed 25% share. The difficulty is unpacking the set-up, and 0128, 0169 and 0183 already use the same inverse-square-root scaling.",
+   "night": "1227"
+  },
+  "b-sample-statistics-0212": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "template"
+   ],
+   "why": "The key depends on computing a new margin of error by inverse-square-root scaling (4.9 times 2/3), a formula calculation the exam does not test. The same step, recover the margin from a range and rescale it for a larger sample, is already in 0134 and 0224.",
+   "dup_of": [
+    "b-sample-statistics-0134",
+    "b-sample-statistics-0224"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0215": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway",
+    "language"
+   ],
+   "why": "The key joins two separate claims and is much longer than the other choices, so it stands out and tests stamina rather than the idea; a single claim parallel to the others is enough. The rationale for the 15% choice also says '15% of 40 comes from the sample percent', which is garbled.",
+   "patch": {
+    "choices.D": "It is plausible that the percent of farms using cover crops increased by more than 20% of its earlier value since the census.",
+    "explanation": [
+     [
+      "; it is at least 3 points. So the data support an increase of at least 3 points. Relative",
+      ". Relative"
+     ]
+    ],
+    "rationales.C": "The rise from 40% to the sample percent, 46%, is 15% of 40%, but this ignores the margin of error; with 43% plausible, the relative increase could be as small as 7.5%."
+   },
+   "night": "1227"
+  },
+  "b-sample-statistics-0217": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "A margin of 40 with n = 40 implies a standard deviation near 129 hours, so the sum of squares is about 650,000; changing 1,880 to 1,080 removes about 445,000 of it and the standard deviation falls to about 72. The recomputed margin must then be about 22 hours, not 38. With 38 the data are impossible at any usual confidence level. The patched numbers (range 1,157 to 1,241, new margin 25) are consistent and keep the answer 1,154.",
+   "patch": {
+    "prompt": [
+     [
+      "1,172 to 1,252 hours",
+      "1,157 to 1,241 hours"
+     ],
+     [
+      "was 38 hours",
+      "was 25 hours"
+     ]
+    ],
+    "explanation": [
+     [
+      "\\frac{1{,}172+1{,}252}{2}=1{,}212",
+      "\\frac{1{,}157+1{,}241}{2}=1{,}199"
+     ],
+     [
+      "40(1{,}212)=48{,}480",
+      "40(1{,}199)=47{,}960"
+     ],
+     [
+      "\\frac{48{,}480-800}{40}=1{,}192",
+      "\\frac{47{,}960-800}{40}=1{,}179"
+     ],
+     [
+      "{,}192-38=1{,}154$",
+      "{,}179-25=1{,}154$"
+     ],
+     [
+      "old margin of 40 hours",
+      "old margin of 42 hours"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-sample-statistics-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third copy of 'k of n sampled, estimate given, find the population total': 0106 uses the same sample size of 50 with 12 and 132, and 0052 does it with 3/8 and 1,350. This one is also the weakest: 12 and 78 birds are below the 216 mallards already estimated, so two choices fall without any work.",
+   "dup_of": [
+    "b-sample-statistics-0106",
+    "b-sample-statistics-0052"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0024": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as 0049 and 0110: a sample count of one kind is given, and the student scales up the complement to the population. The numbers and story change, but the step (subtract, divide, multiply) and the opposite-question trap are identical.",
+   "dup_of": [
+    "b-sample-statistics-0049",
+    "b-sample-statistics-0110"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0051": {
+   "verdict": "cut",
+   "flags": [
+    "two-answers",
+    "near-duplicate"
+   ],
+   "why": "The choice 'Between 34% and 46% of the surveyed members said they would attend' must also be true, because exactly 40% of them said so and 40% is between 34% and 46%. The question is also the same as 0078: sample percent, margin of error, 'must be true', and the exact sample count as the key.",
+   "dup_of": [
+    "b-sample-statistics-0078"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0062": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One of at least four items that give a sample mean and margin of error and ask for the interpretation, with the same wrong choices (every individual, most individuals, another sample's mean). 0042, 0126 and 0151 stay; 0126 and 0151 are better, because their key is not the only hedged choice.",
+   "dup_of": [
+    "b-sample-statistics-0042",
+    "b-sample-statistics-0126",
+    "b-sample-statistics-0151"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0066": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same set-up as 0124: two separate samples with percents 11 points apart, margins of about 4 points, intervals that do not overlap, and the same wrong choices ('exactly 11' and 'cannot be compared because the margins differ'). 0124 states the supported conclusion directly, while this key only says a greater percent is 'plausible', which undersells non-overlapping intervals.",
+   "dup_of": [
+    "b-sample-statistics-0124"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0070": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Finding the midpoint and half-width of a given interval is already asked in 0063 (midpoint) and 0064 (half-width), and 0081 asks for both with the same wrong choices (full width as the margin, an endpoint as the centre) plus a conversion from counts. This is the easiest version and adds nothing.",
+   "dup_of": [
+    "b-sample-statistics-0063",
+    "b-sample-statistics-0064",
+    "b-sample-statistics-0081"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0071": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as 0077 and 0125: percent plus or minus the margin, times the population, then check which count fits the range. 0068 also starts from a sample count in the same way. The new story and numbers add no new idea.",
+   "dup_of": [
+    "b-sample-statistics-0077",
+    "b-sample-statistics-0125",
+    "b-sample-statistics-0068"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0073": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "ambiguous"
+   ],
+   "why": "One endpoint of percent plus or minus margin, times the population, is already asked in 0068 and 0079, which also make the student find the sample percent. The wording 'the least plausible number of households' can also be read as the number that is least likely, not as the smallest plausible number.",
+   "dup_of": [
+    "b-sample-statistics-0068",
+    "b-sample-statistics-0079"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0074": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0078": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The choice 'Between 104 and 136 of the 400 residents surveyed had an eye exam' must also be true, because exactly 120 of them did and 120 lies between 104 and 136. Moving the range to a new sample keeps the misconception and makes the choice false.",
+   "patch": {
+    "choices.D": "In any other random sample of 400 residents of the city, between 104 and 136 would have had an eye exam in the past year.",
+    "rationales.D": "This treats 26% to 34% of 400 as a guarantee for every new sample, but results vary from one random sample to another, and a count outside 104 to 136 is possible."
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -166,10 +431,22 @@
    "night": "1227",
    "batch": "sample-statistics-01",
    "text": "All 26 keys are right. The batch over-uses two calculations: scaling a sample by the inverse square root rule, and weighted averages of group estimates (0137, 0163, 0165 here, more elsewhere). Its best questions turn on an idea: disjoint ranges from one population (0172), overlapping percents but non-overlapping counts (0181), a small margin that cannot repair bias (0144, 0170), a goal inside the range (0160). Replacements should be short and conceptual: what a margin of error does and does not say, which population a result reaches, comparing a claim with an interval. Avoid bare scale-ups, 'which method is unbiased' and volunteer experiments, which the bank has many times. In 0165 the answer, 20, also appears in the stem."
+  },
+  {
+   "night": "1227",
+   "batch": "sample-statistics-02",
+   "text": "The batch leans on long stories: interval to counts, then one more arithmetic layer, nearly all labelled hard. Weighted strata, inverse-square-root scaling of the margin and adding or removing a known group are over-used across the skill; don't write more. The best items (0218 dividing by a percent, 0231 recovering the mean to split a group, 0234 means versus totals, 0214 and 0201 worst-case bounds) make one natural shortcut fail for a clear reason. Missing: short conceptual hard items on what a margin of error does not cover, which population a result reaches, why two samples may differ, and random selection versus random assignment, with tight parallel choices."
+  },
+  {
+   "night": "1227",
+   "batch": "sample-statistics-03",
+   "text": "The batch over-uses three routines: scaling a sample proportion to a population, multiplying percent plus or minus margin by a population, and finding the centre or half-width of an interval. Items differ mostly in story. The best ones turn the interval into a condition: the margin that stops two intervals overlapping (0072), a mean equal to three margins (0074), and three regions compared in pairs (0080). Replacements should be conceptual and harder: what changes when the sampling method, sample size or population changes, whether a claim about a threshold is supported, and what a study design allows. Avoid wrong choices that apply the range to the sample itself, since they are literally true."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02",
+  "03"
  ],
  "ratings": {
   "b-sample-statistics-0128": [
@@ -220,6 +497,81 @@
   "b-sample-statistics-0193": [
    3,
    2,
+   2
+  ],
+  "b-sample-statistics-0197": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0200": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0202": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0205": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0223": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0230": [
+   3,
+   2,
+   2
+  ],
+  "b-sample-statistics-0006": [
+   2,
+   1,
+   1
+  ],
+  "b-sample-statistics-0015": [
+   2,
+   1,
+   1
+  ],
+  "b-sample-statistics-0040": [
+   2,
+   1,
+   1
+  ],
+  "b-sample-statistics-0045": [
+   2,
+   1,
+   1
+  ],
+  "b-sample-statistics-0049": [
+   2,
+   1,
+   1
+  ],
+  "b-sample-statistics-0065": [
+   2,
+   3,
+   2
+  ],
+  "b-sample-statistics-0068": [
+   2,
+   3,
+   2
+  ],
+  "b-sample-statistics-0072": [
+   2,
+   3,
+   2
+  ],
+  "b-sample-statistics-0079": [
+   2,
+   3,
    2
   ]
  }

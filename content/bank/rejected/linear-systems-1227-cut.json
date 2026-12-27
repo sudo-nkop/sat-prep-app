@@ -219,6 +219,226 @@
     "D": "This is the value of $x$, not of the expression $2x - 6y$."
    },
    "reject_reason": "[template] The requested expression is just the first equation minus the second, the same one-step trick as 0104 (2x + 3y) and 0047 (2x + 2y), with new coefficients."
+  },
+  {
+   "id": "b-linear-systems-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$5x - 2y = 6$\n$y = mx + 4$\n\nIn the given system of equations, $m$ is a constant. If the system has no solution, what is the value of $m$?",
+   "answer": "5/2",
+   "explanation": "Rewrite the first equation in slope-intercept form: $-2y = -5x + 6$, so $y = \\frac{5}{2}x - 3$. A system of two lines has no solution when the lines are parallel and distinct, meaning equal slopes and different $y$-intercepts. The intercepts are $-3$ and $4$, which differ, so the slopes must match: $m = \\frac{5}{2}$, or 2.5.",
+   "accept": [
+    "2.5"
+   ],
+   "reject_reason": "[template] Same one-parameter move as three other live items: match slopes so the system has no solution. This is the plainest of them, because m is read straight off the first line as 5/2, and it mirrors the slope-form/standard-form set-up of 0062."
+  },
+  {
+   "id": "b-linear-systems-0072",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A store makes a 20-pound nut mix from cashews, which cost $\\$12$ per pound, and peanuts, which cost $\\$4$ per pound. The ingredients in the mix cost a total of $\\$7.20$ per pound of mix. How many pounds of cashews are in the mix?",
+   "choices": {
+    "A": "$10$",
+    "B": "$12$",
+    "C": "$18$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Let $c$ be the pounds of cashews and $p$ the pounds of peanuts. Then $c + p = 20$, and the total cost is $7.20(20) = 144$ dollars, so $12c + 4p = 144$. Substitute $p = 20 - c$: $12c + 80 - 4c = 144$, so $8c = 64$ and $c = 8$. Check: $12(8) + 4(12) = 96 + 48 = 144$.",
+   "rationales": {
+    "A": "This assumes equal weights of each nut, which would cost $\\$8$ per pound, not $\\$7.20$ per pound.",
+    "B": "This is the number of pounds of peanuts, $20 - 8 = 12$, not the number of pounds of cashews.",
+    "C": "This divides 144 by 8 but leaves out the cost of the peanuts; the peanuts contribute $4p$ dollars that must be subtracted first."
+   },
+   "reject_reason": "[template] Another two-part mixture solved by c + p = total and a weighted total from an average rate. The acid mixture 0065 needs the identical steps (average times total, then substitute), and tickets 0009 and overtime 0112 are the same system in other stories."
+  },
+  {
+   "id": "b-linear-systems-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the points $(0, 3)$ and $(2, 7)$. Line $m$ passes through the points $(0, 9)$ and $(3, 0)$. Lines $\\ell$ and $m$ intersect at the point $(a, b)$. What is the value of $a$?",
+   "answer": "6/5",
+   "explanation": "Line $\\ell$ has slope $\\frac{7 - 3}{2 - 0} = 2$ and $y$-intercept 3, so $y = 2x + 3$. Line $m$ has slope $\\frac{0 - 9}{3 - 0} = -3$ and $y$-intercept 9, so $y = -3x + 9$. Setting them equal: $2x + 3 = -3x + 9$, so $5x = 6$ and $x = \\frac{6}{5}$. Thus $a = \\frac{6}{5}$, or 1.2.",
+   "accept": [
+    "1.2"
+   ],
+   "reject_reason": "[template] Find two lines from points, then intersect them: 0166 is the same task, down to a second line given by its two intercepts, and 0153 and 0154 repeat it too. This version has both y-intercepts handed over, so it is the least demanding of the four."
+  },
+  {
+   "id": "b-linear-systems-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$1.5x - 0.5y = 8$\n$0.25x + y = 3.5$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $x$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$6$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "Multiply the first equation by 2 to get $3x - y = 16$, so $y = 3x - 16$. Substitute into the second equation: $0.25x + 3x - 16 = 3.5$, so $3.25x = 19.5$ and $x = 6$. Then $y = 3(6) - 16 = 2$. Check: $1.5(6) - 0.5(2) = 9 - 1 = 8$ and $0.25(6) + 2 = 3.5$.",
+   "rationales": {
+    "A": "This is the value of $y$ in the solution; the question asks for $x$, which is found by substituting $y = 3x - 16$.",
+    "B": "This is $x - y = 6 - 2$, a combination of the two values rather than $x$ itself.",
+    "D": "This is $x + y = 6 + 2$, or the constant from the first equation; neither is the value of $x$."
+   },
+   "reject_reason": "[template, weak-distractors] A bare solve-for-x drill whose only feature is decimal coefficients, already covered by 0069 (decimals) and 0064 (fractions). Two wrong choices, 4 and 8, are just x - y and x + y, which no student solving for x would report, and their rationales name no real mistake."
+  },
+  {
+   "id": "b-linear-systems-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$\\frac{2}{3}x + \\frac{1}{3}y = 5$\n$\\frac{1}{3}x + \\frac{2}{3}y = 8$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $x + y$?",
+   "answer": "13",
+   "explanation": "Add the two equations: $\\left(\\frac{2}{3} + \\frac{1}{3}\\right)x + \\left(\\frac{1}{3} + \\frac{2}{3}\\right)y = 5 + 8$, which simplifies to $x + y = 13$. (Subtracting instead gives $\\frac{1}{3}x - \\frac{1}{3}y = -3$, so $x - y = -9$; together these give $x = 2$ and $y = 11$, which sum to 13.)",
+   "reject_reason": "[template] Multiplying by 3 gives 2x + y = 15 and x + 2y = 24, exactly the left sides of 0031 and 0034, and the task is the same: add the equations to get x + y. The third copy of this trick adds only cosmetic fractions that sum to 1."
+  },
+  {
+   "id": "b-linear-systems-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Two pumps, pump 1 and pump 2, each move water into a reservoir at its own constant rate. Running pump 1 for 4 hours and pump 2 for 3 hours moves 1,700 gallons. Running pump 1 for 2 hours and pump 2 for 5 hours moves 1,900 gallons. What is the rate, in gallons per hour, of pump 1?",
+   "answer": "200",
+   "explanation": "Let $p$ and $q$ be the rates of pump 1 and pump 2 in gallons per hour. Then $4p + 3q = 1{,}700$ and $2p + 5q = 1{,}900$. Double the second equation: $4p + 10q = 3{,}800$. Subtract the first equation: $7q = 2{,}100$, so $q = 300$. Then $4p + 900 = 1{,}700$, so $4p = 800$ and $p = 200$ gallons per hour.",
+   "reject_reason": "[template] Two weighted totals of the same two quantities, double one equation, subtract, report one unit value: exactly the maths of the sandwich/smoothie and bagel/muffin items (0021, 0049), with pump hours in place of items bought. No extra step."
+  },
+  {
+   "id": "b-linear-systems-0100",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Ana earns $\\$8$ more per hour than Ben. Last week, Ana worked 30 hours and Ben worked 25 hours, and together they earned $\\$1{,}670$. What is Ana's hourly pay, in dollars?",
+   "answer": "34",
+   "explanation": "Let $a$ be Ana's hourly pay and $b$ Ben's. Then $a = b + 8$ and $30a + 25b = 1{,}670$. Substitute: $30(b + 8) + 25b = 1{,}670$, so $55b + 240 = 1{,}670$, $55b = 1{,}430$, and $b = 26$. Ana earns $a = 26 + 8 = 34$ dollars per hour. Check: $30(34) + 25(26) = 1{,}020 + 650 = 1{,}670$.",
+   "reject_reason": "[template] One unit value is a fixed amount more than the other, one weighted total is given, and the larger value is asked: the same substitution and same final add-back as the pretzel/apple and seedling-tray items (0008, 0036), only with bigger numbers."
+  },
+  {
+   "id": "b-linear-systems-0104",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$5x + 7y = 30$\n$3x + 4y = 17$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $2x + 3y$?",
+   "choices": {
+    "A": "$47$",
+    "B": "$5$",
+    "C": "$13$",
+    "D": "$4$"
+   },
+   "answer": "C",
+   "explanation": "Subtract the second equation from the first: $(5x - 3x) + (7y - 4y) = 30 - 17$, which gives $2x + 3y = 13$ directly. Solving fully confirms it: $x = -1$ and $y = 5$, and $2(-1) + 3(5) = -2 + 15 = 13$.",
+   "rationales": {
+    "A": "This adds the equations, giving $8x + 11y = 47$, which is not the expression $2x + 3y$ the question asks about.",
+    "B": "This is the value of $y$ in the solution, not the value of the expression $2x + 3y$.",
+    "D": "This is $x + y = -1 + 5$; the expression asked for weights $x$ by 2 and $y$ by 3."
+   },
+   "reject_reason": "[template] Subtracting the two equations as given gives the requested expression in one move, the same trick with the same layout as 0032 (which subtracts to x + y) and 0033 (which subtracts to x - y). Only the coefficients change."
+  },
+  {
+   "id": "b-linear-systems-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A staffing agency describes a contractor's pay $P$, in dollars, for $h$ hours of work in two ways, given by the equations below, where $c$ is a constant.\n\n$P = 18h + c$\n$2P - 36h = 140$\n\nIf the system has infinitely many solutions, so that both descriptions give the same pay for every number of hours, what is the value of $c$?",
+   "choices": {
+    "A": "$140$",
+    "B": "$-70$",
+    "C": "$18$",
+    "D": "$70$"
+   },
+   "answer": "D",
+   "explanation": "Solve the second equation for $P$: $2P = 36h + 140$, so $P = 18h + 70$. Both equations now have the same slope, 18. For the system to have infinitely many solutions, the equations must be identical, so their constants must match as well: $c = 70$.",
+   "rationales": {
+    "A": "This forgets to divide 140 by 2 when isolating $P$ from $2P = 36h + 140$.",
+    "B": "This makes a sign error when moving $-36h$ and 140 across the equals sign, getting $P = 18h - 70$.",
+    "C": "This is the hourly rate, the slope of both lines; the constant $c$ is the starting amount, which must equal 70."
+   },
+   "reject_reason": "[template, unrealistic] Scaling one equation to match the constant for infinitely many solutions is already the whole task in c-linear-systems-007 and 0152. The story adds nothing and is artificial: no agency would describe a contractor's pay as 2P - 36h = 140."
+  },
+  {
+   "id": "b-linear-systems-0112",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A worker earns $\\$18$ per hour for regular hours and $\\$27$ per hour for overtime hours. Last week the worker worked 46 hours in total and earned $\\$882$. How many overtime hours did the worker work?",
+   "choices": {
+    "A": "$40$",
+    "B": "$6$",
+    "C": "$3$",
+    "D": "$49$"
+   },
+   "answer": "B",
+   "explanation": "Let $r$ be the regular hours and $v$ the overtime hours. Then $r + v = 46$ and $18r + 27v = 882$. Substitute $r = 46 - v$: $828 - 18v + 27v = 882$, so $9v = 54$ and $v = 6$. Check: $18(40) + 27(6) = 720 + 162 = 882$.",
+   "rationales": {
+    "A": "This is the number of regular hours, $46 - 6$, not the number of overtime hours.",
+    "C": "This divides the extra $\\$54$ by the regular rate of 18; each overtime hour adds only $27 - 18 = 9$ dollars beyond regular pay.",
+    "D": "This divides 882 by 18, as if every hour were paid at the regular rate, and gives more than the 46 hours worked."
+   },
+   "reject_reason": "[template, giveaway] Total count plus total value, find the count of one type: the same maths as the concert-ticket and parking-lot items (0009, 0011). It can also be answered without the pay data, since a standard 40-hour week makes 46 hours mean 6 overtime hours, which is the key."
+  },
+  {
+   "id": "b-linear-systems-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the points $(-2, 7)$ and $(4, -5)$. Line $\\ell$ intersects the graph of $x - y = 6$ at the point $(a, b)$. What is the value of $b$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$3$",
+    "C": "$0$",
+    "D": "$2$"
+   },
+   "answer": "A",
+   "explanation": "The slope of line $\\ell$ is $\\frac{-5 - 7}{4 - (-2)} = \\frac{-12}{6} = -2$. Using the point $(-2, 7)$: $7 = -2(-2) + c$, so $c = 3$ and line $\\ell$ is $y = -2x + 3$. Substitute into $x - y = 6$: $x - (-2x + 3) = 6$, so $3x = 9$ and $x = 3$. Then $y = -2(3) + 3 = -3$, so $b = -3$.",
+   "rationales": {
+    "B": "This is the value of $a$, the $x$-coordinate of the intersection point, rather than the $y$-coordinate.",
+    "C": "This is $a + b$, which equals $3 + (-3)$; the question asks only for the $y$-coordinate.",
+    "D": "This comes from computing the slope as run over rise, $-\\frac{1}{2}$; that line is $y = -\\frac{1}{2}x + 6$, which meets $x - y = 6$ at $(8, 2)$."
+   },
+   "reject_reason": "[template] Write a line from two points, intersect it with another line and report one coordinate: the same task as 0154 and 0166 (and 0076). This version is the least demanding, because the second line is already given as an equation."
   }
  ]
 }

@@ -67,7 +67,59 @@
    "b-area-volume-0165",
    "b-area-volume-0167",
    "b-area-volume-0171",
-   "b-area-volume-0172"
+   "b-area-volume-0172",
+   "b-area-volume-0212",
+   "b-area-volume-0214",
+   "b-area-volume-0215",
+   "b-area-volume-0220",
+   "b-area-volume-0225",
+   "b-area-volume-0228",
+   "b-area-volume-0061",
+   "b-area-volume-0066",
+   "b-area-volume-0067",
+   "b-area-volume-0068",
+   "b-area-volume-0069",
+   "b-area-volume-0070",
+   "b-area-volume-0071",
+   "b-area-volume-0072",
+   "b-area-volume-0073",
+   "b-area-volume-0074",
+   "b-area-volume-0075",
+   "b-area-volume-0191",
+   "b-area-volume-0001",
+   "b-area-volume-0002",
+   "b-area-volume-0003",
+   "b-area-volume-0004",
+   "b-area-volume-0007",
+   "b-area-volume-0008",
+   "b-area-volume-0009",
+   "b-area-volume-0010",
+   "b-area-volume-0011",
+   "b-area-volume-0012",
+   "b-area-volume-0015",
+   "b-area-volume-0016",
+   "b-area-volume-0017",
+   "b-area-volume-0018",
+   "b-area-volume-0019",
+   "b-area-volume-0022",
+   "b-area-volume-0023",
+   "b-area-volume-0024",
+   "b-area-volume-0031",
+   "b-area-volume-0032",
+   "b-area-volume-0033",
+   "b-area-volume-0034",
+   "b-area-volume-0035",
+   "b-area-volume-0037",
+   "b-area-volume-0038",
+   "b-area-volume-0041",
+   "b-area-volume-0042",
+   "b-area-volume-0044",
+   "b-area-volume-0045",
+   "b-area-volume-0046",
+   "b-area-volume-0048",
+   "b-area-volume-0049",
+   "b-area-volume-0051",
+   "b-area-volume-0054"
   ]
  },
  "changed": {
@@ -239,6 +291,311 @@
     3
    ],
    "night": "1227"
+  },
+  "b-area-volume-0219": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Two rationales describe mistakes that don't lead to the choices: using one base in the area condition gives h=(√3/4)s, but then V=(9/8)s³=486 and s is not 6; doubling the hexagon's area gives h=√3s and again a side other than 6. Both choices need s=6 already found correctly.",
+   "patch": {
+    "rationales.A": "This finds $s=6$ correctly but then multiplies it by $\\frac{\\sqrt{3}}{4}$, the factor from the area of an equilateral triangle, instead of using $h=\\frac{\\sqrt{3}}{2}s$.",
+    "rationales.C": "This is $\\sqrt{3}s$ with $s=6$, the distance between two opposite sides of the hexagon. The height of the prism is half of that, $\\frac{\\sqrt{3}}{2}s$."
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0221": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "If the water keeps running, tank Q fills at 20,000 cubic cm and tank P at 21,600, so both are later equally deep at 40 cm too. 'Other than at the start' does not exclude 40, so the stem must stop before a tank is full.",
+   "patch": {
+    "prompt": [
+     [
+      "Other than at the start, at what depth, in centimeters, is the water in the two tanks equally deep?",
+      "At one moment after the start and before either tank is full, the water is equally deep in both tanks. What is this depth, in centimeters?"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0229": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "The solved ramp rises 10 feet over 24 feet, a slope of 5/12, about five times the 1/12 limit for a wheelchair ramp. No wheelchair could use it, so the ramp needs another purpose.",
+   "patch": {
+    "prompt": [
+     [
+      "A wheelchair ramp is a solid",
+      "A concrete ramp at a bike park is a solid"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0230": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rotating a triangle about an outside line through a vertex is a calculus-style solid of revolution that the SAT does not ask for. All the difficulty is picturing the solid; after that it is only a cylinder minus a cone of the same radius and height, which b-area-volume-0129 already tests in the exam's own form.",
+   "night": "1227"
+  },
+  "b-area-volume-0233": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The stem describes a calculus-style solid of revolution about an outside line, a set-up the SAT does not use. The maths underneath, a hollow cylinder with an unknown radius found from its volume, is good and all four choices still work if the tube is described directly.",
+   "patch": {
+    "prompt": "A metal tube is a hollow right circular cylinder that is $5$ centimeters long, and its wall is $3$ centimeters thick. The volume of the metal in the tube is $105\\pi$ cubic centimeters. What is the total area, in square centimeters, of all the surfaces of the tube, including the inside?",
+    "explanation": [
+     [
+      "Let $d$ be the distance from the line to the nearer $5$-centimeter side. The solid is a thick-walled tube $5$ centimeters tall with inner radius $d$ and outer radius $d+3$, so its volume is",
+      "Let $d$ be the inner radius of the tube, in centimeters. The wall is $3$ centimeters thick, so the outer radius is $d+3$. The volume of the metal is the outer cylinder minus the hollow,"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0235": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style",
+    "wrong-explanation"
+   ],
+   "why": "A story with too many conditions: box dimensions, a partly submerged cube, a turn onto a new face, the cube landing flat again, and a depth case to check, all ending in 9800/600. The difficulty is bookkeeping, not an idea. The rationale for 43/3 is also incomplete, because subtracting the whole cube at the start gives 43/3 only if the cube is then forgotten after the turn.",
+   "night": "1227"
+  },
+  "b-area-volume-0062": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same story and same equation as b-nonlinear-equations-0078: a rectangular pool, a walkway of uniform width x, a total area, find x. The pool there is 10 by 6 and here it is 20 by 12, exactly doubled, and the answer is 2 in both.",
+   "dup_of": [
+    "b-nonlinear-equations-0078"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0063": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One dimension exceeds the other by a constant, the area is given, solve the factorable quadratic. b-nonlinear-equations-0014 (rectangle, 3 more, area 40) and b-area-volume-0072 (triangle, 4 more, area 30) already do exactly this; the perimeter at the end adds only a sum.",
+   "dup_of": [
+    "b-nonlinear-equations-0014",
+    "b-area-volume-0072"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0064": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "wrong-skill"
+   ],
+   "why": "Bare sector area from a radius and an angle in degrees, already asked by b-circles-0062 (radius 6, 150 degrees) and b-area-volume-0076 (radius 15, 120 degrees). Sector area is also a Circles skill, not Area and Volume.",
+   "dup_of": [
+    "b-circles-0062",
+    "b-area-volume-0076"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0065": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "Finding a sector's central angle is a Circles question. In that skill its numbers (radius 6, area 15π, angle 150 degrees) are exactly those of b-circles-0062 run backwards, so a student who has done one can recognise the other; a new radius and area (12 and 60π) keep the answer at 150 and break the match.",
+   "patch": {
+    "topic": "circles",
+    "prompt": "A sector of a circle with radius $12$ has an area of $60\\pi$. What is the measure, in degrees, of the central angle of the sector?",
+    "explanation": "The whole circle has area $\\pi(12)^2 = 144\\pi$. The sector is $\\frac{60\\pi}{144\\pi} = \\frac{5}{12}$ of the circle, so its central angle is the same fraction of a full turn, $\\frac{5}{12}$ of $360^\\circ$, which is $\\frac{5}{12}(360) = 150$ degrees."
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0198": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0201": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0213": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0226": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0231": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0234": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0005": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Bare one-step 'radius given, find the area of the circle'. b-circles-0001 asks exactly this with radius 7 instead of 6, and c-circles-001 and b-circles-0002 ask it again from a diameter, so this copy adds nothing.",
+   "dup_of": [
+    "b-circles-0001",
+    "c-circles-001",
+    "b-circles-0002"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0006": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step circumference from a diameter (multiply 42 by pi). b-circles-0004 (diameter 26, answer as k pi) and b-circles-0017 (plate of diameter 11) are the same single step with a different object and number.",
+   "dup_of": [
+    "b-circles-0004",
+    "b-circles-0017"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0014": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Word for word the same question as b-circles-0008, with a circumference of 14 pi in place of 12 pi; the two steps are identical and two of the three wrong choices (radius taken as 14, circumference repeated) come from the same mistakes.",
+   "dup_of": [
+    "b-circles-0008"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0020": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step circumference from a radius, with rounding as the only addition. b-circles-0011 (track of radius 50, decimal answer), b-circles-0010 (minute hand of 6 inches) and b-circles-0003 (radius 9) already test exactly this step.",
+   "dup_of": [
+    "b-circles-0011",
+    "b-circles-0010",
+    "b-circles-0003"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0021": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0036": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Two wrong choices are nonsense operations: 1,728 multiplies all three lengths and 38 adds them, so only 240 competes with the key. Realistic slips use just one parallel side: 12 x 8 = 96 or 18 x 8 = 144.",
+   "patch": {
+    "choices.B": "$144$",
+    "choices.D": "$96$",
+    "rationales.B": "This is $18 \\times 8$, which treats the patio as a rectangle as long as the longer parallel side.",
+    "rationales.D": "This is $12 \\times 8$, which uses only the shorter parallel side and leaves out the rest of the patio."
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0039": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0040": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0043": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0047": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0050": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "No figure, dimension or area or volume formula is involved: the student converts liters to cubic centimeters and divides by a per-candle amount. That is a unit-rate question and belongs with ratios, rates and units.",
+   "patch": {
+    "topic": "ratios-rates-units"
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0052": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0053": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -256,12 +613,30 @@
    "night": "1227",
    "batch": "area-volume-04",
    "text": "The batch is accurate but leans on forward formula use: composite solids, a solid removed from a solid, and unit conversion followed by a rate. The wider skill has too many tanks filling or draining at a constant rate, and two near-identical percent-change cylinders (0156 and c-008). The best items here make the setup matter: the brick standing partly out of the water, the triangle bounded by y = -x + k, and the cone and cylinder with equal volumes. Their wrong choices come from real slips. Replacements should avoid tanks and rates. Useful gaps are answers in terms of a constant, choosing an equation that models a volume or area, and interpreting a term in a volume expression."
+  },
+  {
+   "night": "1227",
+   "batch": "area-volume-02",
+   "text": "The batch over-uses set-ups the bank already has: borders around pools and rings, one side longer than another with a known area, bare sector area, and area ratio to volume ratio. It also leans on tank-and-block displacement and solids of revolution, which the exam avoids. The best questions (the tank with a dome, the cylinder in a sphere, the hexagonal prism, the pool with a sloping floor) turn one clear condition into an equation and stay light on arithmetic. The skill could use answers in terms of constants, comparing two solids with an unknown dimension, density or cost per unit linked to volume, and short hard items without long stories."
+  },
+  {
+   "night": "1227",
+   "batch": "area-volume-05",
+   "text": "The first seven questions are the strong ones: each turns a condition into an equation (wall thickness, hopper height, fencing with a divider, cube level with the water) and its wrong choices are real intermediate values or shortcuts. The other twenty are one- or two-step drills, and the circle ones repeat the circles skill almost verbatim, down to stem wording. Gardens, tanks and gift boxes recur too often. Replacements should avoid bare circle area and circumference. The skill's easy tier would gain from finding a dimension in an unusual solid, choosing an expression for an area or volume in terms of a variable, and reading measurements from a described figure."
+  },
+  {
+   "night": "1227",
+   "batch": "area-volume-06",
+   "text": "All 27 keys and all rationale numbers check out, but nearly everything is a one-formula substitution or its one-step reversal. Settings repeat: patios and paving (five), sandboxes (three), candles (three). Two direct cone volumes (0031, 0048) form a pair that should not grow, and 0104 repeats the radius 3, height 8 cone. The best items make a common slip land on a choice: cubic yards from feet, square centimeters from meters, cylinder radius from volume. Replacements should avoid more plug-in volumes; use unknown dimensions, expressions in terms of a variable, or missing measurements read from a described solid."
   }
  ],
  "batches": [
   "01",
   "03",
-  "04"
+  "04",
+  "02",
+  "05",
+  "06"
  ],
  "ratings": {
   "c-area-volume-009": [
@@ -353,6 +728,36 @@
    2,
    3,
    2
+  ],
+  "b-area-volume-0225": [
+   3,
+   2,
+   3
+  ],
+  "b-area-volume-0070": [
+   2,
+   1,
+   1
+  ],
+  "b-area-volume-0019": [
+   1,
+   2,
+   1
+  ],
+  "b-area-volume-0032": [
+   1,
+   2,
+   1
+  ],
+  "b-area-volume-0035": [
+   1,
+   2,
+   1
+  ],
+  "b-area-volume-0051": [
+   1,
+   2,
+   1
   ]
  }
 }

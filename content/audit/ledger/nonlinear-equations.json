@@ -60,7 +60,23 @@
    "b-nonlinear-equations-0098",
    "b-nonlinear-equations-0099",
    "b-nonlinear-equations-0100",
-   "b-nonlinear-equations-0103"
+   "b-nonlinear-equations-0103",
+   "b-nonlinear-equations-0109",
+   "b-nonlinear-equations-0154",
+   "b-nonlinear-equations-0158",
+   "b-nonlinear-equations-0159",
+   "b-nonlinear-equations-0165",
+   "b-nonlinear-equations-0166",
+   "b-nonlinear-equations-0186",
+   "b-nonlinear-equations-0194",
+   "b-nonlinear-equations-0199",
+   "b-nonlinear-equations-0003",
+   "b-nonlinear-equations-0005",
+   "b-nonlinear-equations-0008",
+   "b-nonlinear-equations-0010",
+   "b-nonlinear-equations-0011",
+   "b-nonlinear-equations-0012",
+   "b-nonlinear-equations-0014"
   ]
  },
  "changed": {
@@ -358,6 +374,138 @@
     "b-nonlinear-equations-0111"
    ],
    "night": "1227"
+  },
+  "b-nonlinear-equations-0111": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "wrong-explanation"
+   ],
+   "why": "Stem matches b-nonlinear-functions-0080 word for word with an easier monic quadratic, and b-nonlinear-equations-0108 asks the same root difference. The rationale for 21 is also false: the constant term is -21, which equals the product of the intercepts rather than its negative.",
+   "dup_of": [
+    "b-nonlinear-functions-0080",
+    "b-nonlinear-equations-0108"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0129": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Discriminant is c^2 - 36, exactly as in x^2 + kx + 9 = 0, so both items reduce to the same cutoffs of -6 and 6 and offer the same three regions as choices; only the direction of the inequality is swapped.",
+   "dup_of": [
+    "c-nonlinear-equations-025"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0187": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0191": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0204": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0205": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The expansion check has a wrong constant: (2x-1)^2 + 3(2x-1) - 10 equals 4x^2 + 2x - 12, not 4x^2 + 2x - 6, whose roots would not be 3/2 and -2.",
+   "patch": {
+    "explanation": [
+     [
+      "4x^2 + 2x - 6 = 0",
+      "4x^2 + 2x - 12 = 0"
+     ]
+    ]
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0001": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 7 calls it the coefficient of the middle term, but that coefficient is -7, so the sign slip is left unexplained.",
+   "patch": {
+    "rationales.D": [
+     [
+      "This is the coefficient of the middle term, not a root;",
+      "This is the middle coefficient, $-7$, with its sign dropped. It is the sum of the two solutions, $3 + 4 = 7$, not a solution;"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0004": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 10 calls it the middle coefficient, but that coefficient is -10, so the statement is false as written.",
+   "patch": {
+    "rationales.C": [
+     [
+      "This is the middle coefficient, not a root;",
+      "This is the middle coefficient, $-10$, with its sign dropped, not a root;"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0007": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step match-the-exponents drill (write the number as a power, set exponents equal) already covered by 2^(x+1) = 32 and 5^(x-2) = 1, with 9^x = 27 a further variant.",
+   "dup_of": [
+    "c-nonlinear-equations-016",
+    "b-nonlinear-equations-0008"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0009": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0013": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same two-case absolute value equation as |x - 3| = 5 with a trivial last step added; the product question on |2x - 5| + 3 = 10 does the combine-the-solutions version better.",
+   "dup_of": [
+    "b-nonlinear-equations-0010",
+    "b-nonlinear-equations-0100"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -375,12 +523,18 @@
    "night": "1227",
    "batch": "nonlinear-equations-03",
    "text": "The batch is accurate but mostly bare 'solve this equation' drills that Desmos settles at once. It over-uses radical = linear with one extraneous root, isolate-and-split absolute values, line-meets-parabola intersections, and rewriting powers to a common base (seven numeric versions in the bank; no more needed). Its best items ask for something beyond the roots: the sum of the y-coordinates (0075), y in terms of x from 8^y = 2^x (0098), and the solution hidden behind x^2 - 3 (0106). Replacements should use unknown constants, solving a formula for one variable, contexts where a root must be interpreted or rejected, and conditions such as 'no solution' or 'exactly one'."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-equations-04",
+   "text": "The batch over-uses bare one-step drills: absolute value equal to a constant, matching exponents, and the difference of two roots, each repeated four or more times across the bank with only new numbers. Its best questions link two ideas with light arithmetic: the midpoint of a line and parabola (11), the constant that makes both candidates extraneous (14), the substituted quadratic (15), and the two-condition revenue model (12). Replacements should favour structure and constants: choosing an equivalent equation, literal nonlinear equations solved for a variable, solutions written in radical form, interpreting a solution in context, and absolute value equations with an unknown constant or a condition on the number of solutions."
   }
  ],
  "batches": [
   "01",
   "02",
-  "03"
+  "03",
+  "04"
  ],
  "ratings": {
   "c-nonlinear-equations-011": [
@@ -489,6 +643,11 @@
    1
   ],
   "b-nonlinear-equations-0067": [
+   2,
+   1,
+   2
+  ],
+  "b-nonlinear-equations-0109": [
    2,
    1,
    2

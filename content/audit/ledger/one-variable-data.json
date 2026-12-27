@@ -17,7 +17,23 @@
    "b-one-variable-data-0152",
    "b-one-variable-data-0166",
    "b-one-variable-data-0169",
-   "b-one-variable-data-0174"
+   "b-one-variable-data-0174",
+   "b-one-variable-data-0181",
+   "b-one-variable-data-0183",
+   "b-one-variable-data-0184",
+   "b-one-variable-data-0186",
+   "b-one-variable-data-0188",
+   "b-one-variable-data-0191",
+   "b-one-variable-data-0193",
+   "b-one-variable-data-0194",
+   "b-one-variable-data-0195",
+   "b-one-variable-data-0201",
+   "b-one-variable-data-0205",
+   "b-one-variable-data-0211",
+   "b-one-variable-data-0214",
+   "b-one-variable-data-0217",
+   "b-one-variable-data-0223",
+   "b-one-variable-data-0228"
   ]
  },
  "changed": {
@@ -105,6 +121,76 @@
     "rationales.A": "This gives the second-smallest standard deviation. The values 20, 30, 40, 50 are spaced just like 10, 20, 30, 40, but replacing 50 with 30 also puts a second 30 near the middle, which lowers the standard deviation further."
    },
    "night": "1227"
+  },
+  "b-one-variable-data-0187": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The story carries six conditions (36 students, means 82 and 85, a misplaced score of 60, equal new means, fewer students in section 1) and leads to n^2 - 37n + 300 = 0, whose second root 25 is thrown out only by a bolted-on sentence. This is a contest mixture puzzle, not an SAT mean item.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0198": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Counting integers x needs three separate median cases (x at most 8, between 8 and 12, at least 12), each tested against two inequalities. The difficulty is case-chasing and counting endpoints, which the SAT does not ask.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0202": {
+   "verdict": "cut",
+   "flags": [
+    "giveaway",
+    "not-sat-style"
+   ],
+   "why": "With a mean of 8, every impossible median is below 7, so the key 7 is simply the largest choice and the one closest to the mean; a guesser gets it with no bounding argument. The intended work is an extremal puzzle, and no wrong choice on the other side of 7 can exist.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0212": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The interquartile range first rises, then falls, and drops below 16.5 only at n = 22, so a student must track quartile positions through many added 40s and both parities under a long quartile-method note. That is a long chase, not a conceptual point about spread.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0220": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "After adding the two columns this is the same question as b-one-variable-data-0152: a 0-to-4 frequency table with k at value 2, find the least k that makes the median 2. The method and even the answer, 3, are the same.",
+   "dup_of": [
+    "b-one-variable-data-0152"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0222": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Counting k needs the median tracked through odd and even totals (2 up to k = 15, 2.5 at k = 16, 3 from k = 17) and compared each time with a mean that also depends on k. It is case-chasing with a count as the answer, unlike any SAT item.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0224": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "It rests on the 1.5 x IQR outlier rule, which the Digital SAT does not test, and then asks for a count of integers x found by recomputing quartiles in about six cases. Defining the rule in the stem does not make it exam material.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0226": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "It applies the 1.5 x IQR outlier rule, which is off the test, again and again until nothing is removed: three rounds of quartiles and fences. This is long arithmetic on an untested procedure.",
+   "night": "1227"
   }
  },
  "notes": [
@@ -112,10 +198,16 @@
    "night": "1227",
    "batch": "one-variable-data-01",
    "text": "Over-used across the skill: the mean of a short list (c-001, b-0001, b-0015, b-0022), the median from a count table (c-005, b-0011, b-0062, b-0064) and raising the maximum (b-0031, b-0102, b-0125). c-007 and b-0077 are near-twins: 12 values, add one equal to the mean, same conclusion; keep one. The best items here turn a median or an open-ended row into a bound with little arithmetic (b-0152, b-0173, b-0174), and every wrong choice has a nameable cause. Missing: dot plots and histograms (only b-0079), saying what a statistic means in context, and comparing two groups from one frequency table by shape. 27 prompts already mention standard deviation, so add no more scaling or shifting ones."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-02",
+   "text": "This batch over-uses 'how many values of k', parity cases for a median, extremal bounds and quartile procedures defined in the stem. Its best questions turn one condition into an equation (a median of 2.5 splits a table in half) or test how a change moves the mean, median, range or spread, with each wrong choice a real misconception. Replacements should be shorter: dot plots, histograms and box plots read for centre and spread, effects of adding or removing a value, comparing two distributions by shape, a missing value from a mean, and weighted means with an unknown group size. Avoid outlier fences and counting cases."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02"
  ],
  "ratings": {
   "c-one-variable-data-006": [
@@ -189,6 +281,31 @@
    2
   ],
   "b-one-variable-data-0174": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0181": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0201": [
+   3,
+   2,
+   3
+  ],
+  "b-one-variable-data-0205": [
+   3,
+   2,
+   3
+  ],
+  "b-one-variable-data-0214": [
+   3,
+   2,
+   2
+  ],
+  "b-one-variable-data-0228": [
    3,
    2,
    2

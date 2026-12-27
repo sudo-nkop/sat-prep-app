@@ -65,6 +65,195 @@
    "explanation": "The inlet fills $\\frac{1}{6}$ of the tank per hour, so after $2$ hours the tank is $\\frac{2}{6} = \\frac{1}{3}$ full, leaving $\\frac{2}{3}$ of the tank. With the drain open, the net rate is $\\frac{1}{6} - \\frac{1}{9} = \\frac{3}{18} - \\frac{2}{18} = \\frac{1}{18}$ tank per hour. Filling the remaining $\\frac{2}{3}$ takes $\\frac{2}{3} \\div \\frac{1}{18} = 12$ more hours.",
    "source": "original",
    "reject_reason": "[near-duplicate] Uses the same 6-hour inlet and 9-hour drain as 0101, so a student who did that one already has the net rate of 1/18. The delayed drain is worth keeping; new numbers (8, 12, 3 hours, answer 15) separate the two."
+  },
+  {
+   "id": "b-ratios-rates-units-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A conveyor belt in a shipping warehouse moves packages at a constant speed of $2$ feet per second. What is this speed in yards per minute? ($3$ feet $= 1$ yard)",
+   "choices": {
+    "A": "$40$",
+    "B": "$120$",
+    "C": "$360$",
+    "D": "$0.67$"
+   },
+   "answer": "A",
+   "explanation": "Convert seconds to minutes: $2$ feet per second $\\cdot 60$ seconds per minute $= 120$ feet per minute. Convert feet to yards: $120 \\div 3 = 40$ yards per minute.",
+   "rationales": {
+    "B": "This is the speed in feet per minute; it skips converting feet to yards.",
+    "C": "This multiplies by $3$ instead of dividing; since a yard is longer than a foot, there are fewer yards than feet.",
+    "D": "This divides $2$ by $3$ to change units of length but never changes seconds into minutes."
+   },
+   "source": "original",
+   "reject_reason": "[template] Another two-step conversion of a speed (one length unit, one time unit) with new units; the bank already has km/h to m/s and mi/h to ft/s, which are the standard and stronger versions, and this one adds no new idea."
+  },
+  {
+   "id": "b-ratios-rates-units-0051",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A shower uses water at a rate of $2.5$ gallons per minute. A person takes one $8$-minute shower each day for $30$ days. If water costs $\\$3.50$ per $1{,}000$ gallons, what is the cost of the water used for these showers?",
+   "choices": {
+    "A": "$\\$0.07$",
+    "B": "$\\$0.84$",
+    "C": "$\\$2.10$",
+    "D": "$\\$2{,}100$"
+   },
+   "answer": "C",
+   "explanation": "Water used: $2.5 \\cdot 8 = 20$ gallons per shower, and $20 \\cdot 30 = 600$ gallons in all. The cost is $\\$3.50$ for each $1{,}000$ gallons, so $600$ gallons cost $\\frac{600}{1{,}000} \\cdot \\$3.50 = 0.6 \\cdot \\$3.50 = \\$2.10$.",
+   "rationales": {
+    "A": "This is the cost of a single shower ($20$ gallons); it leaves out the $30$ days.",
+    "B": "This uses $8 \\cdot 30 = 240$ gallons, forgetting that the shower uses $2.5$ gallons each minute, not $1$.",
+    "D": "This charges $\\$3.50$ per gallon, ignoring that the price is for every $1{,}000$ gallons."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same chain as the laptop-charger and space-heater questions: rate times daily time times 30 days, divide by 1,000, times a unit price. Even the wrong choices repeat (one day's cost of $0.07, and the answer times 1,000)."
+  },
+  {
+   "id": "b-ratios-rates-units-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A kitchen floor has an area of $20$ square yards. Floor tile costs $\\$4.50$ per square foot. What is the cost of enough tile to cover the entire floor exactly? ($1$ yard $= 3$ feet)",
+   "choices": {
+    "A": "$\\$90$",
+    "B": "$\\$180$",
+    "C": "$\\$270$",
+    "D": "$\\$810$"
+   },
+   "answer": "D",
+   "explanation": "One square yard is $3 \\text{ ft} \\times 3 \\text{ ft} = 9$ square feet, so the floor is $20 \\times 9 = 180$ square feet. At $\\$4.50$ per square foot, the tile costs $180 \\times 4.50 = \\$810$.",
+   "rationales": {
+    "A": "This multiplies $20$ by $\\$4.50$ directly, treating square yards as if they were square feet.",
+    "B": "This is the floor's area in square feet, $180$, but it never multiplies that area by the price of $\\$4.50$ per square foot.",
+    "C": "This converts $20$ square yards to $60$ square feet by multiplying by $3$, a linear factor; area needs the factor $3^2 = 9$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Floor covering priced per square unit with the square-yard factor of 9, and the same linear-factor and no-conversion wrong choices as the tile and carpet questions that stay; here the area is even given, so it is the thinnest of the set."
+  },
+  {
+   "id": "b-ratios-rates-units-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A delivery drone leaves a warehouse flying at a constant speed of $40$ kilometers per hour. Fifteen minutes later, a second drone leaves the same warehouse and follows the same route at a constant speed of $60$ kilometers per hour. How many minutes after the second drone leaves will it catch up to the first drone?",
+   "choices": {
+    "A": "$6$",
+    "B": "$10$",
+    "C": "$30$",
+    "D": "$45$"
+   },
+   "answer": "C",
+   "explanation": "In $15$ minutes, or $\\frac{1}{4}$ hour, the first drone flies $40 \\times \\frac14 = 10$ kilometers. After that, the second drone gains $60 - 40 = 20$ kilometers per hour on it. Closing a $10$-kilometer gap takes $\\frac{10}{20} = \\frac12$ hour, which is $30$ minutes.",
+   "rationales": {
+    "A": "This divides the head start by the sum of the speeds, $100$ km/h, which is the rule for objects moving toward each other, not one chasing the other.",
+    "B": "This finds how long the second drone needs to fly $10$ kilometers, ignoring that the first drone keeps moving away during the chase.",
+    "D": "This adds the $15$-minute head start, giving the time since the first drone left rather than since the second drone left."
+   },
+   "source": "original",
+   "reject_reason": "[template] Standard catch-up problem: a head start in minutes divided by the difference of speeds. The bikers question uses the same 2:3 speed ratio and set-up, and the hiker-cyclist one adds a unit change; this version adds nothing to them."
+  },
+  {
+   "id": "b-ratios-rates-units-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A glacier moves downhill at a constant rate of $0.6$ meter per day. What is this rate in centimeters per hour? ($1$ meter $= 100$ centimeters)",
+   "choices": {
+    "A": "$0.025$",
+    "B": "$2.5$",
+    "C": "$14.4$",
+    "D": "$1{,}440$"
+   },
+   "answer": "B",
+   "explanation": "First, $0.6$ meter $= 0.6 \\times 100 = 60$ centimeters, so the glacier moves $60$ centimeters per day. A day has $24$ hours, so the rate is $\\frac{60}{24} = 2.5$ centimeters per hour.",
+   "rationales": {
+    "A": "This divides by $24$ to get meters per hour but forgets to convert meters to centimeters.",
+    "C": "This multiplies by $24$ instead of dividing; there are fewer centimeters per hour than per day, so the number should shrink.",
+    "D": "This converts to centimeters correctly but multiplies by $24$ hours instead of dividing by $24$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Again converts a speed by changing one length unit and one time unit, multiplying by 100 and dividing by 24; the pronghorn and roller-coaster questions already cover this two-step rate conversion."
+  },
+  {
+   "id": "b-ratios-rates-units-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 3,
+   "prompt": "A $1.2$-kilogram bag of brand $X$ rice costs $p$ dollars. A bag of brand $Y$ rice holds $w$ grams and costs $\\$2.10$ less than the bag of brand $X$ rice, even though the price per gram of brand $Y$ rice is $25\\%$ greater than the price per gram of brand $X$ rice. A larger bag of brand $Y$ rice holds $150$ more grams than the first bag of brand $Y$, has the same price per gram, and costs $\\$1.20$ less than the bag of brand $X$ rice. What is the value of $w$?",
+   "answer": "610",
+   "explanation": "The two brand $Y$ bags cost $\\$2.10$ less and $\\$1.20$ less than the brand $X$ bag, so the larger one costs $\\$0.90$ more for its extra $150$ grams. Brand $Y$ therefore costs $\\frac{0.90}{150} = \\$0.006$ per gram. Brand $Y$'s per-gram price is $1.25$ times brand $X$'s, so brand $X$ costs $\\frac{0.006}{1.25} = \\$0.0048$ per gram, and its $1{,}200$-gram bag costs $p = 1{,}200(0.0048) = \\$5.76$. The first brand $Y$ bag costs $5.76 - 2.10 = \\$3.66$, so $w = \\frac{3.66}{0.006} = 610$ grams. Check: the larger bag holds $760$ grams and costs $760(0.006) = \\$4.56 = 5.76 - 1.20$.",
+   "source": "original",
+   "type": "free-response",
+   "reject_reason": "[not-sat-style] The story stacks five price conditions on three bags (a 1.2 kg bag for p dollars, $2.10 less, 25% more per gram, 150 g more, $1.20 less) and three unknown quantities. The difficulty is untangling the story and grinding decimals to 5.76 and 3.66, not one structural idea the exam would test."
+  },
+  {
+   "id": "b-ratios-rates-units-0241",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 3,
+   "prompt": "A beekeeper's apiary contains only Langstroth hives and top-bar hives, in a ratio of $5:3$. The beekeeper adds $12$ Langstroth hives and $12$ top-bar hives, and the ratio of Langstroth hives to top-bar hives becomes $7:5$. The beekeeper then converts some of the top-bar hives into Langstroth hives, without adding or removing any hives, so that the ratio of Langstroth hives to top-bar hives becomes $5:1$. How many top-bar hives are converted?",
+   "explanation": "Let the original counts be $5k$ and $3k$. After the additions, $\\frac{5k+12}{3k+12}=\\frac{7}{5}$, so $25k+60=21k+84$ and $k=6$: there are $42$ Langstroth and $30$ top-bar hives, $72$ in all. Converting hives keeps the total at $72$, so a $5:1$ ratio means $\\frac{1}{6}(72)=12$ top-bar hives remain. The beekeeper converts $30-12=18$ hives (check: $60:12=5:1$).",
+   "source": "original",
+   "answer": "18",
+   "type": "free-response",
+   "reject_reason": "[template] Two-stage ratio chain: write the counts as 5k and 3k, use the ratio after a change to find k, then apply a second change to reach a third ratio. The bookstore and chips questions already run the same chain, and the seeds question (0067) repeats its first stage with equal additions."
+  },
+  {
+   "id": "b-ratios-rates-units-0251",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 3,
+   "prompt": "Towns $P$ and $Q$ are $105$ kilometers apart. At the same moment, cyclist $1$ leaves town $P$ riding toward town $Q$ at a constant $20$ kilometers per hour, and cyclist $2$ leaves town $Q$ riding toward town $P$ along the same road at a constant $25$ kilometers per hour. After riding $30$ kilometers, cyclist $1$ stops for a $36$-minute break and then continues at the same speed; cyclist $2$ never stops. How many kilometers from town $P$ do the two cyclists meet?",
+   "explanation": "Cyclist $1$ reaches the $30$-kilometer mark after $\\frac{30}{20}=1.5$ hours; by then cyclist $2$ has ridden $37.5$ kilometers, leaving a gap of $105-30-37.5=37.5$ kilometers. During the $0.6$-hour break, only cyclist $2$ rides, covering $15$ kilometers, so the gap shrinks to $22.5$ kilometers (they have not yet met). Then they close the gap at $20+25=45$ kilometers per hour, taking $0.5$ hour, during which cyclist $1$ rides $10$ more kilometers. They meet $30+10=40$ kilometers from town $P$.",
+   "source": "original",
+   "answer": "D",
+   "choices": {
+    "A": "$46\\frac{2}{3}$",
+    "B": "$65$",
+    "C": "$52\\frac{1}{2}$",
+    "D": "$40$"
+   },
+   "rationales": {
+    "A": "This ignores the break (or forgets that cyclist $2$ keeps riding during it), so the cyclists meet after $\\frac{105}{45}$ hours of joint riding.",
+    "B": "This is how far from town $Q$ the cyclists meet, $25\\times 2.6$ kilometers, not the distance from town $P$.",
+    "C": "This is cyclist $2$'s distance from town $Q$ when the break ends, before the remaining $22.5$-kilometer gap is closed."
+   },
+   "reject_reason": "[not-sat-style] A worksheet chase problem with five given quantities (105 km, 20 and 25 km/h, 30 km, 36 minutes) that must be simulated in three stages, with a check at each stage that the cyclists have not already met. It is hard only because of case-tracking and bookkeeping, with no structure to see."
+  },
+  {
+   "id": "b-ratios-rates-units-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 3,
+   "prompt": "Paint mixture $P$ contains blue and yellow paint in a ratio of $2:3$ by volume, and paint mixture $Q$ contains blue and yellow paint in a ratio of $4:1$ by volume. How many liters of mixture $Q$ must be combined with $10$ liters of mixture $P$ to produce a mixture with equal volumes of blue and yellow paint?",
+   "explanation": "Ten liters of mixture $P$ contain $\\frac{2}{5}(10)=4$ liters of blue and $6$ liters of yellow. Each liter of mixture $Q$ contains $\\frac{4}{5}$ liter of blue and $\\frac{1}{5}$ liter of yellow. With $x$ liters of $Q$, equal volumes require $4+0.8x=6+0.2x$, so $0.6x=2$ and $x=\\frac{10}{3}$ liters (about $3.33$ liters).",
+   "source": "original",
+   "type": "free-response",
+   "answer": "10/3",
+   "accept": [
+    "3.333"
+   ],
+   "reject_reason": "[template] Standard two-source mixture to a target ratio: turn each part-to-part ratio into a fraction and solve one linear equation. The copper-zinc alloy and acid-water questions already do this with part-to-part ratios, and the salt-solution question (0127) also gives one amount and asks for the other."
   }
  ]
 }
