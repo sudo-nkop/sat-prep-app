@@ -1,0 +1,209 @@
+{
+ "topic": "linear-equations-two-var",
+ "blueprints": [
+  {
+   "id": "b-linear-equations-two-var-1011",
+   "replaces": "b-linear-equations-two-var-0067",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write an equation in two variables from a comparison of two perimeters, where one amount is subtracted from the other.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: \"A square has a side length of $x$ centimeters, and an equilateral triangle has a side length of $y$ centimeters. The perimeter of the square is 10 centimeters greater than the perimeter of the triangle. Which equation represents this situation?\" Choices: $4x - 3y = 10$ (key); $3y - 4x = 10$; $4x + 3y = 10$; $x - y = 10$.",
+   "solution": "The square's perimeter is 4x and the triangle's is 3y. The square's perimeter is the greater one, so 4x = 3y + 10, which is 4x - 3y = 10. Check with x = 7 and y = 6: 28 is 10 greater than 18. The explanation should use this pair to show that the other three equations fail (3y - 4x = -10, 4x + 3y = 46, x - y = 1).",
+   "traps": [
+    "subtracts in the wrong order, which makes the triangle's perimeter the greater one → $3y - 4x = 10$",
+    "treats 10 as the total of the two perimeters, as in the usual sum model → $4x + 3y = 10$",
+    "compares the side lengths instead of the perimeters → $x - y = 10$"
+   ],
+   "why_this_level": "One translation from words with two familiar perimeters. The only decision is which perimeter is greater, and the text says it directly.",
+   "unlike": "b-linear-equations-two-var-1003 adds the lengths in one window frame to a total. b-linear-equations-two-var-0168 is a seesaw balance whose equation is given. Here two different shapes are compared, so the student writes a difference instead of a sum."
+  },
+  {
+   "id": "b-linear-equations-two-var-1012",
+   "replaces": "b-linear-equations-two-var-0020",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a point with two nonzero coordinates on the graph of a contextual equation ax + by = c.",
+   "stem": "Which of the following is the best interpretation of the point $(400, 250)$ in this context?",
+   "setup": "Prompt: \"Each photo that a wildlife camera takes uses 5 megabytes of storage, and each video uses 120 megabytes. The equation $5x + 120y = 32{,}000$ represents the numbers of photos, $x$, and videos, $y$, that completely fill the camera's memory card. The graph of this equation in the $xy$-plane passes through the point $(400, 250)$. Which of the following is the best interpretation of the point $(400, 250)$ in this context?\" Choices: \"The card is full when it holds 400 photos and 250 videos.\" (key); \"The card is full when it holds 250 photos and 400 videos.\"; \"The card can hold up to 400 photos or up to 250 videos.\"; \"The photos use 400 megabytes and the videos use 250 megabytes.\"",
+   "solution": "x counts photos and y counts videos, so the point means 400 photos together with 250 videos. Check: 5(400) + 120(250) = 2,000 + 30,000 = 32,000, so this combination fills the card. In fact the photos use 2,000 megabytes and the videos 30,000, and the card could hold 6,400 photos if it held no videos. The explanation should use these figures against the wrong choices.",
+   "traps": [
+    "swaps the coordinates → \"250 photos and 400 videos\" (this would need 1,250 + 48,000 = 49,250 megabytes)",
+    "reads the coordinates as the two intercepts, one kind of file at a time → \"up to 400 photos or up to 250 videos\"",
+    "reads the coordinates as amounts of storage instead of numbers of files → \"photos use 400 megabytes and the videos use 250 megabytes\""
+   ],
+   "why_this_level": "One idea, matching each coordinate to its variable, and both variables are defined in the text.",
+   "unlike": "b-linear-equations-two-var-0042 and b-linear-equations-two-var-0141 interpret an intercept, where one amount is 0. b-linear-equations-two-var-0066 and b-linear-equations-two-var-0046 interpret an expression. Here both coordinates are nonzero and mean one combination."
+  },
+  {
+   "id": "b-linear-equations-two-var-1013",
+   "replaces": "b-linear-equations-two-var-0037",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write the equation of a line from its y-intercept and a described rise and run.",
+   "stem": "Which equation defines line $j$?",
+   "setup": "Prompt: \"In the $xy$-plane, line $j$ crosses the $y$-axis at $(0, 7)$. Starting from any point on line $j$, moving 3 units to the right and then 2 units down leads to another point on line $j$. Which equation defines line $j$?\" Choices: $y = -\\frac{2}{3}x + 7$ (key); $y = -\\frac{3}{2}x + 7$; $y = \\frac{2}{3}x + 7$; $y = \\frac{3}{2}x + 7$.",
+   "solution": "The slope is the change in y divided by the change in x: -2/3. The y-intercept is 7, so y = -(2/3)x + 7. Check: from (0, 7) the move gives (3, 5), and -(2/3)(3) + 7 = 5. The other choices give 5/2, 9 and 23/2 at x = 3.",
+   "traps": [
+    "divides the horizontal change by the vertical change → $y = -\\frac{3}{2}x + 7$",
+    "treats the move down as positive → $y = \\frac{2}{3}x + 7$",
+    "does both → $y = \\frac{3}{2}x + 7$"
+   ],
+   "why_this_level": "One idea, slope as vertical change over horizontal change, and the y-intercept is given. The move described in words stands in for reading a graph.",
+   "unlike": "b-linear-equations-two-var-1002 gives a slope and asks for a second point. b-linear-equations-two-var-0110 states the slope as a number, and b-linear-equations-two-var-0076 gives two intercepts. Here the slope must be read from a described movement and the question asks for the equation."
+  },
+  {
+   "id": "b-linear-equations-two-var-1014",
+   "replaces": "b-linear-equations-two-var-0043",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find the y-intercept of a linear relationship by extending a table back to x = 0.",
+   "stem": "What is the value of $b$?",
+   "setup": "Show a pipe-format table in `passage`: header | $x$ | $y$ |, rows | 4 | 17 |, | 8 | 14 |, | 12 | 11 |. Prompt: \"The table shows three values of $x$ and their corresponding values of $y$, where there is a linear relationship between $x$ and $y$. The graph of this relationship in the $xy$-plane crosses the $y$-axis at $(0, b)$. What is the value of $b$?\" Answer 20, with no other accepted entry. No context and no equation.",
+   "solution": "Each increase of 4 in x lowers y by 3. The y-axis is at x = 0, one step of 4 before the first row, so y is 3 greater there: 17 + 3 = 20. Check with the equation y = -(3/4)x + 20: at x = 12, y = 11. The explanation can show both routes.",
+   "traps": [
+    "enters the first y-value in the table without noticing that its x-value is 4, not 0 → 17",
+    "continues the pattern in the wrong direction and subtracts 3 → 14",
+    "takes -3 as the slope, ignoring that x rises by 4, so 17 + 3(4) → 29"
+   ],
+   "why_this_level": "One idea, stepping the pattern back once to x = 0. The table is evenly spaced, so no fraction is needed.",
+   "unlike": "b-linear-equations-two-var-1001 asks for the equation that fits a table, and b-linear-equations-two-var-1009 asks for a missing entry at an uneven step in a context. Here the table is abstract and the quantity asked for is the y-intercept. b-linear-equations-two-var-0045 uses two points in a sentence with a fractional slope."
+  },
+  {
+   "id": "b-linear-equations-two-var-1015",
+   "replaces": "b-linear-equations-two-var-0012",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the standard-form equation whose intercepts lie on the described sides of the origin.",
+   "stem": "Which of the following equations has a graph that crosses the $x$-axis to the left of the origin and the $y$-axis above the origin?",
+   "setup": "Prompt: \"In the $xy$-plane, which of the following equations has a graph that crosses the $x$-axis to the left of the origin and the $y$-axis above the origin?\" Choices: $2x - 5y = -10$ (key); $2x - 5y = 10$; $2x + 5y = 10$; $2x + 5y = -10$. Do not give the intercepts in the prompt.",
+   "solution": "The x-intercept must be negative and the y-intercept positive. For 2x - 5y = -10, setting y = 0 gives x = -5 and setting x = 0 gives y = 2. The others cross the axes at (5, 0) and (0, -2); (5, 0) and (0, 2); (-5, 0) and (0, -2).",
+   "traps": [
+    "reverses both directions, taking right for left and below for above → $2x - 5y = 10$, with intercepts (5, 0) and (0, -2)",
+    "checks only the y-intercept → $2x + 5y = 10$, with intercepts (5, 0) and (0, 2)",
+    "checks only the x-intercept → $2x + 5y = -10$, with intercepts (-5, 0) and (0, -2)"
+   ],
+   "why_this_level": "The intercepts are whole numbers, and each choice is settled by setting one variable to 0 or by graphing it. The student only has to turn 'left' and 'above' into signs.",
+   "unlike": "b-linear-equations-two-var-0076 gives both intercepts as numbers. b-linear-equations-two-var-0140, b-linear-equations-two-var-0183 and b-linear-equations-two-var-0196 are hard questions about unknown constants and quadrants. Here all coefficients are numbers and only the sides of the origin are described."
+  },
+  {
+   "id": "b-linear-equations-two-var-1016",
+   "replaces": "c-linear-equations-two-var-012",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Compare the horizontal intercepts of two contextual lines given in standard form.",
+   "stem": "For how many more hours does lantern $A$ burn than lantern $B$?",
+   "setup": "Prompt: \"Two oil lanterns are lit at the same time, and each burns oil at a constant rate until it runs out. For lantern $A$, the equation $x + 2y = 32$ gives the relationship between $x$, the number of hours since it was lit, and $y$, the number of ounces of oil left. For lantern $B$, the corresponding equation is $3x + 4y = 72$. For how many more hours does lantern $A$ burn than lantern $B$?\" Answer 8, with no other accepted entry.",
+   "solution": "A lantern stops burning when no oil is left, so y = 0. For A, x = 32. For B, 3x = 72, so x = 24. The difference is 32 - 24 = 8 hours. The explanation should also say that setting x = 0 gives the starting amounts, 16 ounces and 18 ounces: lantern B starts with more oil but burns out first, because it uses 0.75 ounce per hour and A uses 0.5.",
+   "traps": [
+    "sets x = 0 and compares the starting amounts of oil, 18 - 16 → 2",
+    "subtracts the constants in the two equations, 72 - 32 → 40",
+    "finds only one burning time and stops → 32 or 24"
+   ],
+   "why_this_level": "The student must see that running out means y = 0, do this for two equations and compare the results. The tempting comparison of starting amounts gives 2.",
+   "unlike": "b-linear-equations-two-var-1005 interprets the y-intercept of one decreasing line. b-linear-equations-two-var-0141 interprets one given intercept. Here two standard-form lines are compared and the answer comes from both horizontal intercepts. The skill has no other question that compares two lines in a context."
+  },
+  {
+   "id": "b-linear-equations-two-var-1017",
+   "replaces": "b-linear-equations-two-var-0061",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write an equation relating two counts from a ratio plus a fixed extra amount.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: \"On a rafting trip, each raft carries 6 guests and 1 guide. The trip also has 2 guides who paddle kayaks and do not ride in a raft. If there are $x$ guests and a total of $y$ guides on the trip, and every raft is full, which equation represents this situation?\" Choices: $x = 6y - 12$ (key); $x = 6y - 2$; $x = 6y + 12$; $x = \\frac{y - 2}{6}$.",
+   "solution": "Of the y guides, 2 are in kayaks, so y - 2 guides are in rafts and there are y - 2 rafts. Each raft carries 6 guests, so x = 6(y - 2) = 6y - 12. Check with y = 5: 3 rafts carry 18 guests. The other choices give 28, 42 and 1/2. The explanation should name the test with small numbers as a good way to check the direction of a ratio.",
+   "traps": [
+    "subtracts the 2 kayak guides from the number of guests, after multiplying → $x = 6y - 2$",
+    "adds the 2 guides to y instead of taking them away, 6(y + 2) → $x = 6y + 12$",
+    "finds the number of rafts correctly but divides by 6 instead of multiplying → $x = \\frac{y - 2}{6}$"
+   ],
+   "why_this_level": "Two linked translations: y counts all guides, so 2 must be removed before the ratio is used, and then the ratio must go in the right direction. The key also has to be recognized in expanded form.",
+   "unlike": "Almost every other set-up in this skill adds two rates to reach a total (b-linear-equations-two-var-0071, b-linear-equations-two-var-0124, b-linear-equations-two-var-0131). b-linear-equations-two-var-1006 rearranges a given chair-stack formula. Here no total is given: the student builds the relation from a ratio and an extra amount."
+  },
+  {
+   "id": "b-linear-equations-two-var-1018",
+   "replaces": "b-linear-equations-two-var-0098",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find and interpret the rate of change from a contextual equation in standard form when one variable is measured in thousands.",
+   "stem": "According to the equation, how does the boiling point change as the elevation increases?",
+   "setup": "Prompt: \"For elevations up to 10,000 feet above sea level, the equation $9x + 5y = 1{,}060$ approximates the relationship between the elevation $x$, in thousands of feet, and the boiling point of water $y$, in degrees Fahrenheit. According to the equation, how does the boiling point change as the elevation increases?\" Choices, all in one form: \"It decreases by 1.8 degrees Fahrenheit for every increase of 1,000 feet.\" (key); \"It decreases by 1.8 degrees Fahrenheit for every increase of 1 foot.\"; \"It decreases by 9 degrees Fahrenheit for every increase of 1,000 feet.\"; \"It decreases by $\\frac{5}{9}$ degree Fahrenheit for every increase of 1,000 feet.\" The facts are right: water boils at about 212 degrees at sea level and about 194 degrees at 10,000 feet.",
+   "solution": "Solve for y: 5y = 1,060 - 9x, so y = 212 - 1.8x. The slope is -1.8, so y falls by 1.8 when x rises by 1. Because x is in thousands of feet, an increase of 1 in x is 1,000 feet. Check: x = 0 gives 212 and x = 10 gives 194.",
+   "traps": [
+    "finds the slope but forgets that x is in thousands of feet → 1.8 degrees for every 1 foot",
+    "reads the coefficient of x as the rate without dividing by 5 → 9 degrees for every 1,000 feet",
+    "divides the coefficients the wrong way round → $\\frac{5}{9}$ degree for every 1,000 feet"
+   ],
+   "why_this_level": "Two steps, finding the slope from standard form and then reading it in the unit of x. Each half-finished route gives a listed choice.",
+   "unlike": "b-linear-equations-two-var-0132 uses Fahrenheit and Celsius and asks about an intercept. b-linear-equations-two-var-0034 asks for the change in y with no context. b-linear-equations-two-var-0052 and b-linear-equations-two-var-0035 are trade-offs under a fixed total. Here the slope is a rate and the unit of the x-axis decides the answer."
+  },
+  {
+   "id": "b-linear-equations-two-var-1019",
+   "replaces": "b-linear-equations-two-var-0122",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write the equation of a line that is parallel to one given line and shares its y-intercept with another.",
+   "stem": "Which equation defines line $k$?",
+   "setup": "Prompt: \"In the $xy$-plane, line $k$ is parallel to the graph of $3x - y = 4$ and has the same $y$-intercept as the graph of $5x + 2y = 14$. Which equation defines line $k$?\" Choices: $y = 3x + 7$ (key); $y = 3x + 14$; $y = -3x + 7$; $y = -\\frac{5}{2}x - 4$.",
+   "solution": "Rewrite the first equation as y = 3x - 4, so the slope of line k is 3. In 5x + 2y = 14, setting x = 0 gives y = 7, so line k crosses the y-axis at (0, 7). Therefore y = 3x + 7.",
+   "traps": [
+    "takes the constant 14 as the y-intercept without dividing by 2 → $y = 3x + 14$",
+    "moves 3x to the other side but does not divide by -1, so the slope is -3 → $y = -3x + 7$",
+    "swaps the roles of the two equations, using the slope of the second and the y-intercept of the first → $y = -\\frac{5}{2}x - 4$"
+   ],
+   "why_this_level": "Each step is routine, but the student must take the right feature from each of two standard-form equations. Taking them from the wrong equation, or stopping before dividing, gives a listed choice.",
+   "unlike": "b-linear-equations-two-var-1007 and b-linear-equations-two-var-0102 give a point for the parallel line. c-linear-equations-two-var-015 shares an x-intercept and gives a point, and b-linear-equations-two-var-0171 is a perpendicular line with the same x-intercept. Here both facts come from other equations: a slope from one and a y-intercept from the other."
+  },
+  {
+   "id": "b-linear-equations-two-var-1020",
+   "replaces": "b-linear-equations-two-var-0202",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use the structure of one equation in two variables to find a combination of the variables without solving for either one.",
+   "stem": "What is the perimeter, in inches, of the original poster?",
+   "setup": "Prompt: \"A rectangular poster has a length of $x$ inches and a width of $y$ inches. A designer makes a new rectangular poster whose length is 3 inches greater and whose width is 5 inches less than those of the original poster. The perimeter of the new poster is 56 inches. What is the perimeter, in inches, of the original poster?\" Answer 60, with no other accepted entry.",
+   "solution": "The new perimeter is 2(x + 3) + 2(y - 5) = 56. Expanding gives 2x + 2y - 4 = 56, so 2x + 2y = 60, which is the original perimeter. There is no need to find x or y, and there is not enough information to do so. Check with x = 20 and y = 10: the new poster is 23 by 5, with perimeter 56, and the original perimeter is 60.",
+   "traps": [
+    "counts each change once instead of on two sides, 56 + 5 - 3 → 58",
+    "applies the changes in the wrong direction, 56 - 4 → 52",
+    "finds x + y and stops before doubling it → 30"
+   ],
+   "why_this_level": "The student writes one equation, simplifies it and sees that the asked quantity, 2x + 2y, is already there. Trying to find x and y first is the common dead end, and counting each side once gives 58.",
+   "unlike": "b-linear-equations-two-var-0130 asks for a multiple of an abstract expression. b-linear-equations-two-var-1003 only writes a perimeter equation. b-linear-equations-two-var-0083 changes both counts in a weight total. Here the student builds the equation from a changed rectangle and reads off the original perimeter."
+  },
+  {
+   "id": "b-linear-equations-two-var-1021",
+   "replaces": "b-linear-equations-two-var-0096",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find a vertical distance from a point to a line through two given points, in a map context.",
+   "stem": "What will be the length, in kilometers, of the supply pipe?",
+   "setup": "Prompt: \"On a map drawn in the $xy$-plane, 1 unit represents 1 kilometer and the positive $y$-direction is north. A straight water main passes through the points $(2, 3)$ and $(10, 7)$ and continues beyond both points. A supply pipe will run due north from a farm at $(14, 1)$ to the water main. What will be the length, in kilometers, of the supply pipe?\" Choices: 8 (key); 9; 14; 16.",
+   "solution": "The slope of the main is (7 - 3)/(10 - 2) = 1/2, so its equation is y = (1/2)x + 2. A pipe running due north keeps x = 14, and the main is at y = (1/2)(14) + 2 = 9 there. The pipe runs from y = 1 to y = 9, so it is 9 - 1 = 8 kilometers long.",
+   "traps": [
+    "finds the y-coordinate where the pipe meets the main and stops → 9",
+    "uses 2 for the slope (horizontal change over vertical change) from (10, 7), so y = 7 + 2(4) = 15 and 15 - 1 → 14",
+    "measures along the east-west line through the farm: the main has y = 1 at x = -2, and 14 - (-2) → 16"
+   ],
+   "why_this_level": "Three short steps: slope, the point on the line at x = 14, then a difference. The question asks for a distance, not the coordinate that the line's equation gives.",
+   "unlike": "b-linear-equations-two-var-0045 and b-linear-equations-two-var-0076 use two points to find an intercept or an equation, and b-linear-equations-two-var-0510 (open pull request) is a hard question on two parallel lines a fixed vertical distance apart. No other question places a line on a map or asks for a length from a point to the line."
+  },
+  {
+   "id": "b-linear-equations-two-var-1022",
+   "replaces": "b-linear-equations-two-var-0201",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Adjust a contextual linear model with unknown constants for a later start, and give the new constant term in terms of the original constants.",
+   "stem": "Which equation represents the relationship between $x$ and $y$ during the actual descent?",
+   "setup": "Prompt: \"An airplane was scheduled to begin its descent at noon and to descend at a constant rate. For the scheduled descent, the equation $ax + by = c$, where $a$, $b$ and $c$ are positive constants, gives the relationship between $x$, the number of minutes after noon, and $y$, the airplane's altitude, in feet. The airplane actually stayed at the same altitude until it began its descent $k$ minutes after noon, where $k$ is a positive constant, and it then descended at the scheduled rate. Which equation represents the relationship between $x$ and $y$ during the actual descent?\" Choices: $ax + by = c + ak$ (key); $ax + by = c - ak$; $ax + by = c + bk$; $ax + by = c + k$.",
+   "solution": "At any moment in the actual descent, the airplane has been descending for x - k minutes, so its altitude is the one scheduled for x - k minutes after noon. Replace x by x - k: a(x - k) + by = c, so ax + by = c + ak. A second route: the descent starts at altitude c/b, and now this happens at x = k. Substituting (k, c/b) gives ak + c = c + ak. Numerical check with a = 3, b = 2, c = 60 and k = 4 (altitude in thousands of feet): the descent starts at (4, 30), and 3(4) + 2(30) = 72 = 60 + 12. The other choices give 48, 68 and 64.",
+   "traps": [
+    "shortcut that fails: 'k minutes later' suggests x + k, so the student writes a(x + k) + by = c → $ax + by = c - ak$, which describes a descent that began k minutes early",
+    "knows the airplane is higher than scheduled but attaches the delay to the altitude's coefficient, replacing y by y - k → $ax + by = c + bk$",
+    "adds the delay directly to the constant term without scaling it by the coefficient of x → $ax + by = c + k$"
+   ],
+   "why_this_level": "The answer is in terms of other constants, and two ideas are linked: a later start replaces x by x - k, and in standard form this changes the constant by ak, not by k. The natural reading of 'k minutes later' as x + k lands on a listed choice. Desmos cannot answer it directly.",
+   "unlike": "b-linear-equations-two-var-0192 and b-linear-equations-two-var-0511 (open pull request) translate a line with number coefficients by a stated number of units. b-linear-equations-two-var-0112 compares two totals. Here the word 'translate' never appears: the student must see that a delay is a shift to the right, and the coefficients are unknown."
+  }
+ ]
+}
