@@ -995,50 +995,73 @@ def cmd_counts(a):
     print(dict(grand))
 
 
+REASONS = [("wrong-key", "wrong key"), ("no-answer", "no right answer"), ("two-answers", "two defensible answers"),
+           ("ambiguous", "ambiguous"), ("factual-error", "factual error"), ("unrealistic", "impossible numbers or situation"),
+           ("real-person", "invented claim about a real person"), ("out-of-scope", "not on the exam"), ("not-sat-style", "contest puzzle or drill, not the exam's style"),
+           ("published", "follows a published problem"), ("giveaway", "answer given away"), ("near-duplicate", "repeats another question"),
+           ("template", "third or later copy of a template"), ("weak-distractors", "wrong choices nobody would pick"),
+           ("wrong-explanation", "wrong explanation"), ("thin-explanation", "thin explanation"), ("wrong-skill", "filed under the wrong skill"),
+           ("language", "language"), ("format", "format")]
+
+
 def cmd_report(a):
-    gone = {q["id"]: q for f in (BANK / "rejected").glob("*.json") for q in load(f)["questions"]}
-    audited, keys, cut, fixed, relabel = 0, [], defaultdict(list), defaultdict(list), defaultdict(list)
-    for t in SKILLS:
-        led = ledger(t)
-        mine = {i: c for i, c in led["changed"].items() if c["night"] == a.night}
-        audited += len(led["keep"].get(a.night, [])) + len(mine)
-        for i, c in mine.items():
-            if c["verdict"] == "cut":
-                cut[t].append(f"`{i}` ({', '.join(c['flags'])}): {c['why']}")
-            elif c["verdict"] == "fix":
-                new = c["patch"].get("answer")
-                if new and new != c.get("old_answer"):
-                    keys.append(f"`{i}`: {c['old_answer']} → {new}. {c['why']}")
-                fixed[t].append(f"`{i}` ({', '.join(c['flags'])}; {', '.join(c['patch'])})")
-            if "relabel" in c:
-                relabel[t].append(f"`{i}` {c['relabel'][0]}→{c['relabel'][1]}")
-    added = defaultdict(list)
+    """--full: every change with its reason. Otherwise the compact lists for the pull request description."""
+    night = lambda t: {i: c for i, c in ledger(t)["changed"].items() if c["night"] == a.night}
+    short = lambda i, t: f"`{i.replace(t + '-', '')}`" if t in i else f"`{i}`"
+    main = lambda c: next((k for k, _ in REASONS if k in c["flags"]), "format")
+    books = {t: night(t) for t in SKILLS}
+    audited = sum(len(ledger(t)["keep"].get(a.night, [])) + len(books[t]) for t in SKILLS)
+    of = lambda verdict: {t: {i: c for i, c in b.items() if c["verdict"] == verdict} for t, b in books.items()}
+    cut, fixed = of("cut"), of("fix")
+    relabel = {t: {i: c["relabel"] for i, c in b.items() if "relabel" in c} for t, b in books.items()}
+    keys = [(i, c) for t in SKILLS for i, c in fixed[t].items() if c["patch"].get("answer", c.get("old_answer")) != c.get("old_answer")]
     plans = {b["id"]: b for f in (AUDIT / "plans").glob(f"*-{a.night}*.json") for b in load(f)["blueprints"]}
-    for f in (BANK / "verified").glob(f"*-{a.night}*.json"):
+    added = defaultdict(list)
+    for f in sorted((BANK / "verified").glob(f"*-{a.night}*.json")):
         for q in load(f)["questions"]:
-            b = plans.get(q["id"], {})
-            added[q["topic"]].append(f"`{q['id']}` d{q['difficulty']}: {b.get('subskill', '')}" + (f" (replaces `{b['replaces']}`)" if b.get("replaces") else ""))
+            added[q["topic"]].append((q, plans.get(q["id"], {})))
+    size = lambda d: sum(map(len, d.values()))
+    print(f"Audited {audited}. Wrong keys fixed {len(keys)}. Cut {size(cut)}. Fixed {size(fixed)}. Relabelled {size(relabel)}. Added {size(added)}.\n")
 
-    def block(title, groups):
-        n = sum(map(len, groups.values()))
-        print(f"<details><summary>{title}: {n}</summary>\n")
-        for t, rows in groups.items():
-            print(f"**{SKILLS[t]['name']}** ({len(rows)})\n" + "\n".join(f"- {r}" for r in rows) + "\n")
-        print("</details>\n")
+    def block(title, n, lines):
+        if n:
+            print(f"<details><summary>{title}: {n}</summary>\n\n" + "\n".join(lines) + "\n\n</details>\n")
 
-    flags = Counter(x for t in SKILLS for c in ledger(t)["changed"].values() if c["night"] == a.night and c["verdict"] in ("cut", "fix") for x in c["flags"])
-    print(f"Audited {audited}. Wrong keys fixed {len(keys)}. Cut {sum(map(len, cut.values()))}. Fixed {sum(map(len, fixed.values()))}. "
-          f"Relabelled {sum(map(len, relabel.values()))}. Added {sum(map(len, added.values()))}.\n")
-    print("Reasons: " + ", ".join(f"{k} {v}" for k, v in flags.most_common()) + "\n")
-    print("**Wrong keys fixed**\n" + ("\n".join(f"- {k}" for k in keys) or "None found.") + "\n")
-    block("Questions cut, with reasons", cut)
-    block("Questions added", added)
-    block("Questions fixed", fixed)
-    if relabel:
-        print(f"<details><summary>Difficulty relabels: {sum(map(len, relabel.values()))}</summary>\n")
-        for t, rows in relabel.items():
-            print(f"- {SKILLS[t]['name']}: {', '.join(rows)}")
-        print("\n</details>")
+    if a.full:
+        for name, group in (("Cut", cut), ("Fixed", fixed)):
+            print(f"## {name}\n")
+            for t in SKILLS:
+                if group[t]:
+                    print(f"### {SKILLS[t]['name']}\n")
+                    for i, c in group[t].items():
+                        extra = f" Stays: {', '.join(c['dup_of'])}." if c.get("dup_of") else f" Changed: {', '.join(c['patch'])}." if "patch" in c else ""
+                        print(f"- `{i}` ({', '.join(c['flags'])}): {c['why']}{extra}")
+                    print()
+        return
+    print("**Wrong keys fixed**\n\n" + ("\n".join(f"- `{i}`: {c['old_answer']} → {c['patch']['answer']}. {c['why']}" for i, c in keys) or "None found.") + "\n")
+    lines = []
+    for t in SKILLS:
+        if cut[t]:
+            lines.append(f"**{SKILLS[t]['name']}** ({len(cut[t])})")
+            for k, words in REASONS:
+                rows = [short(i, t) + (f" (stays: {short(c['dup_of'][0], t)})" if c.get("dup_of") else "") for i, c in cut[t].items() if main(c) == k]
+                if rows:
+                    lines.append(f"- {words}: {', '.join(rows)}")
+            lines.append("")
+    block("Questions cut, with reasons", size(cut), lines)
+    block("Questions added", size(added), [f"**{SKILLS[t]['name']}** ({len(rows)}): " + ", ".join(
+        f"{short(q['id'], t)} level {q['difficulty']}" + (f" (for {short(b['replaces'], t)})" if b.get("replaces") else "") for q, b in rows) + "\n" for t, rows in added.items()])
+    lines = []
+    for t in SKILLS:
+        moves = defaultdict(list)
+        for i, (x, y) in relabel[t].items():
+            moves[f"{x}→{y}"].append(short(i, t))
+        if moves:
+            lines.append(f"- {SKILLS[t]['name']}: " + "; ".join(f"{m} {', '.join(v)}" for m, v in moves.items()))
+    block("Difficulty relabels", size(relabel), lines)
+    why = Counter(k for t in SKILLS for c in fixed[t].values() for k in c["flags"])
+    names = dict(REASONS)
+    print("**What was fixed** (a question can count twice): " + ", ".join(f"{names[k]} {n}" for k, n in why.most_common()) + ".\n")
 
 
 def main():
@@ -1066,7 +1089,7 @@ def main():
     x = s.add_parser("jobs"); x.add_argument("--night", required=True); x.add_argument("--part", default=""); x.set_defaults(fn=cmd_jobs)
     x.add_argument("--share", type=int, default=218, help="most questions a skill may hold, open PRs included (7,200 / 33)")
     x.add_argument("--most", type=int, default=12, help="most replacements per skill in one round")
-    x = s.add_parser("report"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_report)
+    x = s.add_parser("report"); x.add_argument("--night", required=True); x.add_argument("--full", action="store_true"); x.set_defaults(fn=cmd_report)
     a = p.parse_args()
     a.fn(a)
 
