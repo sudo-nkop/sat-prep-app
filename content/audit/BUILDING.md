@@ -22,6 +22,15 @@ A planner writes `content/audit/plans/<topic>-<night>.json`: `{"topic": "...", "
 
 A reviewer then marks each one: `"review": {"ok": true, "note": "..."}`. Builders write only from `"ok": true`.
 
+## Original, not remembered
+
+You know many official questions. Don't rebuild one. A standard stem is fine ("Which equation represents this
+situation?"), and so is a form the exam uses. The situation, the relationship between the numbers and the set of wrong
+choices must be your own. If a set-up feels familiar (a rental that costs one price for the first day and another for each
+extra day, two triangles with one equal angle and "which additional information is sufficient", a table with a value of
+2k, a graph of f(x) + a constant), it is probably someone else's: change what is related to what, not just the numbers.
+Reviewers and checkers reject anything they can trace to a known item.
+
 ## Good wrong choices
 
 - Start from a mistake a real student makes, then work out the choice it leads to. If you can't name the mistake, the

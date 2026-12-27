@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "id": "b-probability-1007",
+      "tier": "bank",
+      "section": "math",
+      "domain": "psda",
+      "topic": "probability",
+      "difficulty": 2,
+      "passage": "| Rock type | Coast | Inland | Total |\n| Sedimentary | 18 | 42 | 60 |\n| Igneous | 27 | 33 | 60 |\n| Total | 45 | 75 | 120 |",
+      "prompt": "A geology class classified 120 rock samples by rock type and by where each sample was collected. The results are shown in the table. Which of the following probabilities is equal to $\\frac{2}{5}$?",
+      "choices": {
+        "A": "The probability that a sample selected at random from the sedimentary samples is from the coast",
+        "B": "The probability that a sample selected at random from all 120 samples is a sedimentary sample from the coast",
+        "C": "The probability that a sample selected at random from the coast samples is igneous",
+        "D": "The probability that a sample selected at random from the coast samples is sedimentary"
+      },
+      "answer": "D",
+      "explanation": "The group a sample is selected from gives the denominator, so check that group first. There are 45 coast samples, and 18 of them are sedimentary. The probability that a sample selected at random from the coast samples is sedimentary is $\\frac{18}{45}=\\frac{2}{5}$. The same 18 samples give a different probability when the group changes: $\\frac{18}{60}=\\frac{3}{10}$ of the sedimentary samples and $\\frac{18}{120}=\\frac{3}{20}$ of all the samples.",
+      "rationales": {
+        "A": "This swaps the group and the event. The group is the 60 sedimentary samples, so the probability is $\\frac{18}{60}=\\frac{3}{10}$.",
+        "B": "This uses the right 18 samples but selects from all 120 instead of from the 45 coast samples, so the probability is $\\frac{18}{120}=\\frac{3}{20}$.",
+        "C": "The group of 45 coast samples is right, but 27 of them are igneous, so this probability is $\\frac{27}{45}=\\frac{3}{5}$."
+      },
+      "source": "original"
+    },
+    {
+      "id": "b-probability-1008",
+      "tier": "bank",
+      "section": "math",
+      "domain": "psda",
+      "topic": "probability",
+      "difficulty": 2,
+      "passage": "| Heating source | Built before 1980 | Built in 1980 or later |\n| Gas | 28% | 26% |\n| Electricity | 8% | 23% |\n| Oil | 12% | 3% |",
+      "prompt": "Each home in a certain county is heated with exactly one of three sources. The table shows the percent of all the homes in the county that are in each category. For example, $28\\%$ of all the homes in the county were built before 1980 and are heated with gas. If one of the homes built before 1980 is selected at random, what is the probability that it is heated with oil?",
+      "choices": {
+        "A": "$0.12$",
+        "B": "$0.15$",
+        "C": "$0.25$",
+        "D": "$0.80$"
+      },
+      "answer": "C",
+      "explanation": "The selection is only from homes built before 1980, so first find what share of all the homes that group is: $28\\%+8\\%+12\\%=48\\%$. Homes that were built before 1980 and are heated with oil are $12\\%$ of all the homes. The probability is therefore $\\frac{12}{48}=0.25$. The $12\\%$ in the table can't be the answer, because it compares these homes with every home in the county instead of with the older homes only.",
+      "rationales": {
+        "A": "This is the table entry $12\\%$, which is a share of all the homes in the county, not of the homes built before 1980.",
+        "B": "This adds the oil row, $12\\%+3\\%=15\\%$, which is the probability that a home selected from the whole county is heated with oil.",
+        "D": "This reverses the condition: $\\frac{12}{15}=0.80$ is the probability that a home heated with oil was built before 1980."
+      },
+      "source": "original"
+    },
+    {
+      "id": "b-probability-1009",
+      "tier": "bank",
+      "section": "math",
+      "domain": "psda",
+      "topic": "probability",
+      "difficulty": 2,
+      "passage": "| Running time (minutes) | Number of films |\n| More than 0 and at most 10 | 4 |\n| More than 10 and at most 20 | 6 |\n| More than 20 and at most 30 | 8 |\n| More than 30 and at most 40 | 12 |\n| More than 40 and at most 50 | 10 |",
+      "prompt": "The table summarizes the running times of the 40 short films shown at a festival. Based on the table, if one of these films is selected at random, what is the greatest possible value of the probability that its running time is 25 minutes or less?",
+      "choices": {
+        "A": "$\\frac{1}{4}$",
+        "B": "$\\frac{7}{20}$",
+        "C": "$\\frac{9}{20}$",
+        "D": "$\\frac{11}{20}$"
+      },
+      "answer": "C",
+      "explanation": "The first two intervals hold $4+6=10$ films, and all of them run 25 minutes or less. The 22 films in the last two intervals all run longer than 25 minutes. The 8 films that run more than 20 and at most 30 minutes could fall on either side of 25, because the table doesn't give their exact times. The probability is greatest if all 8 run 25 minutes or less, which makes $10+8=18$ films. The greatest possible probability is $\\frac{18}{40}=\\frac{9}{20}$.",
+      "rationales": {
+        "A": "This is $\\frac{10}{40}$, which counts only the films that must run 25 minutes or less. It is the least possible probability, not the greatest.",
+        "B": "This is $\\frac{10+4}{40}$, which assumes that exactly half of the 8 films in the middle interval run 25 minutes or less. The table allows all 8.",
+        "D": "This is $\\frac{12+10}{40}$, the probability that the film is from the last two intervals. Those films all run longer than 25 minutes."
+      },
+      "source": "original"
+    },
+    {
+      "id": "b-probability-1011",
+      "tier": "bank",
+      "section": "math",
+      "domain": "psda",
+      "topic": "probability",
+      "difficulty": 3,
+      "passage": "| Type of work | On display | In storage |\n| Oil painting | $4k$ | $10k$ |\n| Watercolor | $2k$ | $8k$ |\n| Drawing | | $12k$ |",
+      "prompt": "The table shows the numbers of oil paintings, watercolors, and drawings in a museum's collection, where $k$ is a positive integer. One entry is missing. Every work in the collection is one of these three types and is either on display or in storage. If one of the works on display is selected at random, the probability that it is a drawing is $\\frac{1}{3}$. If one of the museum's drawings is selected at random, what is the probability that it is on display?",
+      "choices": {
+        "A": "$\\frac{1}{7}$",
+        "B": "$\\frac{1}{5}$",
+        "C": "$\\frac{1}{4}$",
+        "D": "$\\frac{1}{3}$"
+      },
+      "answer": "B",
+      "explanation": "Let $d$ be the number of drawings on display. The works on display total $4k+2k+d=6k+d$, so $\\frac{d}{6k+d}=\\frac{1}{3}$. Then $3d=6k+d$, which gives $d=3k$. The second selection is from a different group, the museum's drawings, and there are $3k+12k=15k$ of them. The probability that a drawing is on display is $\\frac{3k}{15k}=\\frac{1}{5}$. The value of $k$ isn't needed because it cancels. The tempting shortcut is to take one-third of the $6k$ works listed, but that total leaves out the drawings themselves.",
+      "rationales": {
+        "A": "This takes $\\frac{1}{3}$ of the $6k$ oil paintings and watercolors on display to get $2k$ drawings, then $\\frac{2k}{14k}$. The total on display must also include the drawings.",
+        "C": "This is $\\frac{3k}{12k}$, which compares the drawings on display with the drawings in storage instead of with all $15k$ drawings.",
+        "D": "This repeats the given probability, which is for selecting from the works on display. The question selects from the drawings, a different group."
+      },
+      "source": "original"
+    }
+  ]
+}
