@@ -23,6 +23,7 @@ Maintainer:
   apply                          merge finished verdicts into content/ and the ledger
   accept                         move checked new questions to verified/ or rejected/
   counts                         questions per skill and difficulty, with the open PRs added
+  report --night <MMDD>          the night's changes as Markdown, for the pull request description
 """
 import argparse
 import json
@@ -848,6 +849,52 @@ def cmd_counts(a):
     print(dict(grand))
 
 
+def cmd_report(a):
+    gone = {q["id"]: q for f in (BANK / "rejected").glob("*.json") for q in load(f)["questions"]}
+    audited, keys, cut, fixed, relabel = 0, [], defaultdict(list), defaultdict(list), defaultdict(list)
+    for t in SKILLS:
+        led = ledger(t)
+        mine = {i: c for i, c in led["changed"].items() if c["night"] == a.night}
+        audited += len(led["keep"].get(a.night, [])) + len(mine)
+        for i, c in mine.items():
+            if c["verdict"] == "cut":
+                cut[t].append(f"`{i}` ({', '.join(c['flags'])}): {c['why']}")
+            elif c["verdict"] == "fix":
+                new = c["patch"].get("answer")
+                if new and new != c.get("old_answer"):
+                    keys.append(f"`{i}`: {c['old_answer']} → {new}. {c['why']}")
+                fixed[t].append(f"`{i}` ({', '.join(c['flags'])}; {', '.join(c['patch'])})")
+            if "relabel" in c:
+                relabel[t].append(f"`{i}` {c['relabel'][0]}→{c['relabel'][1]}")
+    added = defaultdict(list)
+    plans = {b["id"]: b for f in (AUDIT / "plans").glob(f"*-{a.night}*.json") for b in load(f)["blueprints"]}
+    for f in (BANK / "verified").glob(f"*-{a.night}*.json"):
+        for q in load(f)["questions"]:
+            b = plans.get(q["id"], {})
+            added[q["topic"]].append(f"`{q['id']}` d{q['difficulty']}: {b.get('subskill', '')}" + (f" (replaces `{b['replaces']}`)" if b.get("replaces") else ""))
+
+    def block(title, groups):
+        n = sum(map(len, groups.values()))
+        print(f"<details><summary>{title}: {n}</summary>\n")
+        for t, rows in groups.items():
+            print(f"**{SKILLS[t]['name']}** ({len(rows)})\n" + "\n".join(f"- {r}" for r in rows) + "\n")
+        print("</details>\n")
+
+    flags = Counter(x for t in SKILLS for c in ledger(t)["changed"].values() if c["night"] == a.night and c["verdict"] in ("cut", "fix") for x in c["flags"])
+    print(f"Audited {audited}. Wrong keys fixed {len(keys)}. Cut {sum(map(len, cut.values()))}. Fixed {sum(map(len, fixed.values()))}. "
+          f"Relabelled {sum(map(len, relabel.values()))}. Added {sum(map(len, added.values()))}.\n")
+    print("Reasons: " + ", ".join(f"{k} {v}" for k, v in flags.most_common()) + "\n")
+    print("**Wrong keys fixed**\n" + ("\n".join(f"- {k}" for k in keys) or "None found.") + "\n")
+    block("Questions cut, with reasons", cut)
+    block("Questions added", added)
+    block("Questions fixed", fixed)
+    if relabel:
+        print(f"<details><summary>Difficulty relabels: {sum(map(len, relabel.values()))}</summary>\n")
+        for t, rows in relabel.items():
+            print(f"- {SKILLS[t]['name']}: {', '.join(rows)}")
+        print("\n</details>")
+
+
 def main():
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # so "| head" ends quietly
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -867,6 +914,7 @@ def main():
     x = s.add_parser("apply"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_apply)
     x = s.add_parser("accept"); x.set_defaults(fn=cmd_accept)
     x = s.add_parser("counts"); x.set_defaults(fn=cmd_counts)
+    x = s.add_parser("report"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_report)
     a = p.parse_args()
     a.fn(a)
 
