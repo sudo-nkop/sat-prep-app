@@ -513,6 +513,8 @@ def cmd_submit(a):
                 known = qs.keys() | {x["id"] for x in pr_data()["added"]}
                 if not others or any(o not in known for o in others) or q["id"] in others:
                     problems.append(f"[{n}] dup_of must list other existing question ids")
+                elif "near-duplicate" not in i["flags"] and len(others) < 2:
+                    problems.append(f"[{n}] template needs two or more questions that stay in dup_of; a pair is allowed")
         for n in range(1, len(ids) + 1):
             if n in keep and not same_answer(qs[ids[n - 1]], mine[n]["answer"]) and str(n) not in (data.get("my_mistakes") or {}):
                 problems.append(f"[{n}] your answer differs from the key but you keep it: explain your error in my_mistakes {{\"{n}\": \"...\"}}")
@@ -771,7 +773,7 @@ def cmd_apply(a):
         only_dup = set(r["flags"]) <= {"near-duplicate", "template"}
         if only_dup and r.get("dup_of"):
             alive = [o for o in r["dup_of"] if (o in qs and o not in gone) or o in pr_ids]
-            if len(alive) < (2 if "template" in r["flags"] and "near-duplicate" not in r["flags"] and len(r["dup_of"]) > 1 else 1):
+            if len(alive) < (1 if "near-duplicate" in r["flags"] else 2):
                 r.update(verdict="keep", note="its duplicate was cut instead")
                 continue
         gone.add(qid)

@@ -29,8 +29,8 @@ For every question ask: would a College Board editor let this through? If not, n
 | `out-of-scope` | Tests something the Digital SAT doesn't (list below). |
 | `not-sat-style` | A contest puzzle, a worksheet drill, trick wording, or a stem the SAT never uses. |
 | `published` | Follows a problem you recognise from a test, book or contest. Name it. |
-| `near-duplicate` | Same passage idea, or same maths and set-up, as another question. Across skills, only when the text repeats the other almost sentence for sentence; the same subject told differently is fine. List it in `dup_of`; it must be at least as good. |
-| `template` | Same maths with new numbers or a new story, used more than twice in the skill. List in `dup_of` two or more that should stay. |
+| `near-duplicate` | A student who has done one has done the other. Reading: the same passage idea told again (across skills, only when the text repeats the other almost sentence for sentence). Math: the same maths and set-up with the same, or nearly the same, numbers or answer. List the one that stays in `dup_of`; it must be at least as good. |
+| `template` | Math only: the same maths with new numbers or a new story, when at least two others like it stay. The bank allows a template twice, so a pair is fine. The exam's standard one-step forms ("what is $f(4)$?") may appear once for each kind of function or equation. List in `dup_of` the two or more that stay. |
 | `thin-explanation` | Restates the answer, skips the step students miss, or a rationale doesn't say why *that* choice fails. |
 | `wrong-explanation` | A false statement, a wrong number, or a described mistake that doesn't actually produce that choice. |
 | `language` | Grammar, typo, unnatural wording or a LaTeX problem. |
