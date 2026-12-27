@@ -159,6 +159,36 @@ def cosine(a, b):
     return sum(x * b.get(w, 0) for w, x in a.items())
 
 
+def cross_skill_pairs(questions):
+    """(score, i, j) for texts that repeat each other in different skills. Needs numpy; without it, none."""
+    try:
+        import numpy as np
+    except ImportError:
+        print("numpy not found: skipping the scan across skills", file=sys.stderr)
+        return []
+    out = []
+    for section, limit in (("rw", 0.5), ("math", 0.7)):
+        group, docs = [q for q in questions if q["section"] == section], []
+        for q in group:
+            if section == "math":
+                w = re.findall(r"\\[a-z]+|[a-z]+|\d+", ((q.get("passage") or "") + " " + q["prompt"]).lower())
+            else:
+                w = re.findall(r"[a-z]{3,}", (q.get("passage") or "").lower())
+            docs.append(Counter(w + [a + "_" + b for a, b in zip(w, w[1:])]))
+        df = Counter(w for d in docs for w in d)
+        vocab = {w: i for i, w in enumerate(w for w, c in df.items() if 1 < c < len(docs) * 0.2)}
+        m = np.zeros((len(docs), len(vocab)), dtype=np.float32)
+        for r, d in enumerate(docs):
+            for w, c in d.items():
+                if w in vocab:
+                    m[r, vocab[w]] = (1 + math.log(c)) * math.log(len(docs) / df[w])
+        m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+        for i, j in zip(*np.where(np.triu(m @ m.T, 1) >= limit)):
+            if group[i]["topic"] != group[j]["topic"]:
+                out.append((round(float(m[i] @ m[j]), 2), group[i]["id"], group[j]["id"]))
+    return out
+
+
 def threshold(section):
     return 0.55 if section == "math" else 0.22
 
@@ -342,9 +372,9 @@ def cmd_answer(a):
 
 
 def show_similar(q, sim, qs):
-    for score, other in sim.get(q["id"], []):
+    for score, other in sim.get(q["id"], [])[:5]:
         o = qs.get(other)
-        where = ""
+        where = "" if o is None or o["topic"] == q["topic"] else f" (in {o['topic']})"
         if o is None:
             o = next((x for x in pr_data()["added"] if x["id"] == other), None)
             where = " (in an open PR)"
@@ -636,6 +666,11 @@ def cmd_prep(a):
                     near[i].append((round(s, 2), group[j]["id"]))
                     near[j].append((round(s, 2), group[i]["id"]))
         sim.update({group[i]["id"]: sorted(v, reverse=True)[:3] for i, v in near.items()})
+    cross = cross_skill_pairs([q for group in by.values() for q in group])
+    for score, one, two in sorted(cross, reverse=True):
+        sim.setdefault(one, []).append((score, two))
+        sim.setdefault(two, []).append((score, one))
+    print(f"{len(cross)} close pairs across skills")
     save(CACHE / "similar.json", sim, indent=None)
 
     FLY.mkdir(parents=True, exist_ok=True)
@@ -661,7 +696,6 @@ def cmd_prep(a):
             names.append((i, name, len(ids)))
     names.sort()
     print(f"{len(names)} batches, {sum(n for _, _, n in names)} questions, {len(skip)} skipped for open PRs")
-    save(CACHE / "batches.json", [n for _, n, _ in names], indent=None)
 
 
 def outcome(batch):

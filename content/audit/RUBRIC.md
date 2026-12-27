@@ -29,7 +29,7 @@ For every question ask: would a College Board editor let this through? If not, n
 | `out-of-scope` | Tests something the Digital SAT doesn't (list below). |
 | `not-sat-style` | A contest puzzle, a worksheet drill, trick wording, or a stem the SAT never uses. |
 | `published` | Follows a problem you recognise from a test, book or contest. Name it. |
-| `near-duplicate` | Same passage idea, or same maths and set-up, as another question. List it in `dup_of`; it must be at least as good. |
+| `near-duplicate` | Same passage idea, or same maths and set-up, as another question. Across skills, only when the text repeats the other almost sentence for sentence; the same subject told differently is fine. List it in `dup_of`; it must be at least as good. |
 | `template` | Same maths with new numbers or a new story, used more than twice in the skill. List in `dup_of` two or more that should stay. |
 | `thin-explanation` | Restates the answer, skips the step students miss, or a rationale doesn't say why *that* choice fails. |
 | `wrong-explanation` | A false statement, a wrong number, or a described mistake that doesn't actually produce that choice. |
