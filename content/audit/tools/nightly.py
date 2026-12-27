@@ -24,6 +24,8 @@ Maintainer:
   apply                          merge finished verdicts into content/ and the ledger
   accept                         move checked new questions to verified/ or rejected/
   counts                         questions per skill and difficulty, with the open PRs added
+  facts <file>                   write the factual corrections nobody has checked against a source yet
+  levels <topic>                 the close calls on difficulty, next to the questions both raters agree are hard
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
   report --night <MMDD>          the night's changes as Markdown, for the pull request description
 """
@@ -912,6 +914,33 @@ def cmd_accept(a):
     print(dict(tally))
 
 
+def cmd_facts(a):
+    """Every fix flagged factual-error that has no "source" note in the ledger yet, with the text before and after."""
+    out, qs = [], live()
+    for t in SKILLS:
+        for i, c in ledger(t)["changed"].items():
+            if i in qs and c["verdict"] == "fix" and {"factual-error", "real-person", "unrealistic"} & set(c["flags"]) and not c.get("checked"):
+                out.append({"id": i, "why": c["why"], "text_now": qs[i].get("passage") or qs[i]["prompt"],
+                            "changes": {k: v for k, v in c["patch"].items() if k in ("passage", "prompt", "explanation") or k.startswith("choices")}})
+    save(a.file, out)
+    print(len(out), "unchecked factual corrections")
+
+
+def cmd_levels(a):
+    """For the calibration: hard-labelled questions two blind raters put lower, and some they agreed on, in one numbered list."""
+    qs, led = live(), ledger(a.topic)
+    close = {i: r for i, r in led.get("ratings", {}).items() if i in qs and qs[i]["difficulty"] == r[0]}
+    down = [i for i, r in close.items() if max(r[1:]) < r[0]]
+    agreed = [i for i, q in qs.items() if q["topic"] == a.topic and q["difficulty"] == 3 and i not in close][:8]
+    print(f"{SKILLS[a.topic]['name']}. A: labelled one level higher than both blind raters put them ({len(down)}). B: labelled hard, not disputed ({len(agreed)}).\n")
+    for name, ids in (("A", down), ("B", agreed)):
+        for i in ids:
+            q = qs[i]
+            choices = " | ".join(f"{'*' if k == q['answer'] else ''}{v}" for k, v in (q.get("choices") or {}).items()) or f"types {q['answer']}"
+            print(f"[{name}] {i} now {q['difficulty']}" + (f", raters {close[i][1]} and {close[i][2]}" if name == "A" else "") +
+                  f"\n{' '.join((q.get('passage') or '').split())} {q['prompt']}\n{choices}\n")
+
+
 def tally_skills():
     """skill -> Counter of ("live"|"all", difficulty); "all" is the bank once the open PRs are merged too."""
     prs = pr_data()
@@ -1032,6 +1061,8 @@ def main():
     x = s.add_parser("apply"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_apply)
     x = s.add_parser("accept"); x.set_defaults(fn=cmd_accept)
     x = s.add_parser("counts"); x.set_defaults(fn=cmd_counts)
+    x = s.add_parser("facts"); x.add_argument("file"); x.set_defaults(fn=cmd_facts)
+    x = s.add_parser("levels"); x.add_argument("topic", choices=list(SKILLS)); x.set_defaults(fn=cmd_levels)
     x = s.add_parser("jobs"); x.add_argument("--night", required=True); x.add_argument("--part", default=""); x.set_defaults(fn=cmd_jobs)
     x.add_argument("--share", type=int, default=218, help="most questions a skill may hold, open PRs included (7,200 / 33)")
     x.add_argument("--most", type=int, default=12, help="most replacements per skill in one round")
