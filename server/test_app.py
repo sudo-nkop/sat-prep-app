@@ -109,6 +109,9 @@ class TestAccounts(ServerCase):
         self.assertEqual(body['code'], 'email_taken')
         self.assertEqual(self.request('POST', '/api/signup', {'email': 'nope', 'password': 'long enough'})[0], 400)
         self.assertEqual(self.request('POST', '/api/signup', {'email': 'a@b.co', 'password': 'short'})[0], 400)
+        for pw in ('Password123', 'zzzzzzzzzz', 'Weak.Student@example.com', 'weak.student'):
+            status, body, _ = self.request('POST', '/api/signup', {'email': 'weak.student@example.com', 'password': pw})
+            self.assertEqual((status, body['code']), (400, 'weak_password'))
 
     def test_bad_login(self):
         self.signup()

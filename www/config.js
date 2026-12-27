@@ -8,6 +8,8 @@
 //                                          server/app.py on the Mac (same address, no change here)
 // When the API can't be reached the app still works fully offline; only account sync
 // and error reports wait (reports queue on the device). See deploy/README.md.
+// If this address changes, change connect-src in the CSP too (workers/src/api.js and server/app.py):
+// browsers block calls to any other server.
 window.APP_CONFIG = {
   apiBase: 'https://sat-api.constantinodev.com',
   appName: 'Conti\'s Review',

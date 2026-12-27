@@ -14,6 +14,18 @@ const APP_NAME = "Conti's Review";
 const VERSION = '2.0.0';
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 256;
+// Refused at sign-up: what password-guessing tools try first. Same list in server/app.py.
+const COMMON_PASSWORDS = new Set((
+  '12345678 123456789 1234567890 0123456789 87654321 987654321 0987654321 11223344 12341234 123123123 147258369 ' +
+  '123qweasd 1q2w3e4r 1q2w3e4r5t 1qaz2wsx qwertyui qwertyuiop qwerty12 qwerty123 qwerty1234 qwer1234 asdfghjk ' +
+  'asdfghjkl zxcvbnm1 abcd1234 abc12345 abcdefgh a1b2c3d4 password password1 password12 password123 ' +
+  'password1234 password! password1! passw0rd p@ssw0rd p@ssword p@ssw0rd1 passwort motdepasse contraseña ' +
+  'contrasena iloveyou iloveyou1 iloveyou2 teamo123 sunshine sunshine1 princess princess1 football football1 ' +
+  'baseball baseball1 basketball superman superman1 spiderman batman123 pokemon1 pokemon123 minecraft ' +
+  'minecraft1 michael1 jennifer jessica1 charlie1 jordan23 trustno1 starwars whatever computer internet ' +
+  'dragon123 monkey123 letmein1 letmein123 welcome1 welcome123 changeme changeme1 admin123 administrator ' +
+  'hello123 hellohello test1234 testtest student1 student123 satprep1 sat12345 contisreview'
+).split(' '));
 const MAX_JSON_BYTES = 16 * 1024;
 // D1 rejects a row or string over 2,000,000 bytes, so the progress blob must stay under it.
 const D1_MAX_VALUE = 2_000_000;
@@ -68,7 +80,7 @@ export const CSP = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https:",
+  "connect-src 'self' https://sat-api.constantinodev.com", // apiBase in www/config.js
   'frame-src https://www.desmos.com',
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -176,12 +188,18 @@ function cleanEmail(data) {
   return email;
 }
 
-function cleanPassword(data) {
+function easyToGuess(pw, email) {
+  const p = pw.toLowerCase();
+  return COMMON_PASSWORDS.has(p) || new Set(p).size === 1 || p === email || p === email.split('@')[0];
+}
+
+function cleanPassword(data, email) {
   const pw = data.password;
   if (typeof pw !== 'string' || chars(pw).length < MIN_PASSWORD) {
     throw new ApiError(400, `Use a password of at least ${MIN_PASSWORD} characters.`, 'weak_password');
   }
   if (chars(pw).length > MAX_PASSWORD) throw new ApiError(400, 'That password is too long.', 'bad_password');
+  if (easyToGuess(pw, email)) throw new ApiError(400, 'That password is too easy to guess. Pick a less common one.', 'weak_password');
   return pw;
 }
 
@@ -352,7 +370,7 @@ async function rSignup(c) {
   await c.rate('signup', rateKey(c.clientIp()), c.cfg.rateSignup);
   const data = await c.readJson();
   const email = cleanEmail(data);
-  const pw = cleanPassword(data);
+  const pw = cleanPassword(data, email);
   const pwHash = await hashPassword(pw, c.cfg.iterations);
   const row = await c.db.prepare(
     `INSERT INTO users (email, password_hash, created_at, entitlements) VALUES (?,?,?,?)

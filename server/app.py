@@ -62,6 +62,18 @@ REPO = os.path.dirname(HERE)
 PBKDF2_ITERATIONS = 100_000
 MIN_PASSWORD = 8
 MAX_PASSWORD = 256
+# Refused at sign-up: what password-guessing tools try first. Same list in workers/src/api.js.
+COMMON_PASSWORDS = frozenset((
+    '12345678 123456789 1234567890 0123456789 87654321 987654321 0987654321 11223344 12341234 123123123 147258369 '
+    '123qweasd 1q2w3e4r 1q2w3e4r5t 1qaz2wsx qwertyui qwertyuiop qwerty12 qwerty123 qwerty1234 qwer1234 asdfghjk '
+    'asdfghjkl zxcvbnm1 abcd1234 abc12345 abcdefgh a1b2c3d4 password password1 password12 password123 '
+    'password1234 password! password1! passw0rd p@ssw0rd p@ssword p@ssw0rd1 passwort motdepasse contraseña '
+    'contrasena iloveyou iloveyou1 iloveyou2 teamo123 sunshine sunshine1 princess princess1 football football1 '
+    'baseball baseball1 basketball superman superman1 spiderman batman123 pokemon1 pokemon123 minecraft '
+    'minecraft1 michael1 jennifer jessica1 charlie1 jordan23 trustno1 starwars whatever computer internet '
+    'dragon123 monkey123 letmein1 letmein123 welcome1 welcome123 changeme changeme1 admin123 administrator '
+    'hello123 hellohello test1234 testtest student1 student123 satprep1 sat12345 contisreview'
+).split())
 MAX_JSON_BYTES = 16 * 1024           # every endpoint except PUT /api/progress
 # A body has 30 s plus 1 s per 32 KB to arrive: 88 s for the largest progress upload, so about 22 KB/s (180 kbit/s)
 # is enough. Keep this above the app's own timeouts (www/js/account.js), or it would drop a report that got a 408.
@@ -120,7 +132,7 @@ CSP = "; ".join([
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob:",
-    "connect-src 'self' https:",
+    "connect-src 'self' https://sat-api.constantinodev.com",  # apiBase in www/config.js
     "frame-src https://www.desmos.com",
     "worker-src 'self'",
     "manifest-src 'self'",
@@ -967,12 +979,19 @@ def clean_email(data):
     return email
 
 
-def clean_password(data):
+def easy_to_guess(pw, email):
+    p = pw.lower()
+    return p in COMMON_PASSWORDS or len(set(p)) == 1 or p in (email, email.split('@')[0])
+
+
+def clean_password(data, email):
     pw = data.get('password')
     if not isinstance(pw, str) or len(pw) < MIN_PASSWORD:
         raise ApiError(400, 'Use a password of at least %d characters.' % MIN_PASSWORD, code='weak_password')
     if len(pw) > MAX_PASSWORD:
         raise ApiError(400, 'That password is too long.', code='bad_password')
+    if easy_to_guess(pw, email):
+        raise ApiError(400, 'That password is too easy to guess. Pick a less common one.', code='weak_password')
     return pw
 
 
@@ -982,7 +1001,8 @@ def r_health(h, db):
 
 def r_signup(h, db):
     data = h.read_json()
-    email, pw = clean_email(data), clean_password(data)
+    email = clean_email(data)
+    pw = clean_password(data, email)
     pw_hash = hash_password(pw, h.cfg.iterations)
     try:
         cur = db.execute('INSERT INTO users (email, password_hash, created_at, entitlements) VALUES (?,?,?,?)',

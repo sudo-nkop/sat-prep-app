@@ -54,6 +54,10 @@ describe('accounts', () => {
     expect([r.status, r.body.code]).toEqual([400, 'bad_email']);
     r = await request('POST', '/api/signup', { body: { email: 'a@b.co', password: 'short' } });
     expect([r.status, r.body.code]).toEqual([400, 'weak_password']);
+    for (const password of ['Password123', 'zzzzzzzzzz', 'Weak.Student@example.com', 'weak.student']) {
+      r = await request('POST', '/api/signup', { body: { email: 'weak.student@example.com', password } });
+      expect([r.status, r.body.code]).toEqual([400, 'weak_password']);
+    }
   });
 
   it('bad login', async () => {

@@ -345,6 +345,19 @@ function back() {
 }
 
 // ---------- data load ----------
+// Imported questions can come from a backup file someone else made, and these fields go into the
+// page's HTML as they are, so only known values pass. Everything else is escaped where it is shown.
+function cleanImported(list) {
+  return (Array.isArray(list) ? list : []).filter(q => q && typeof q === 'object' && q.id != null && q.prompt &&
+    (!q.choices || ['A', 'B', 'C', 'D'].includes(q.answer))).map(q => ({
+    ...q,
+    id: String(q.id),
+    prompt: String(q.prompt),
+    section: q.section === 'math' ? 'math' : 'rw',
+    topic: String(q.topic || 'general'),
+    difficulty: [1, 2, 3].includes(Number(q.difficulty)) ? Number(q.difficulty) : 2,
+  }));
+}
 async function loadQuestions() {
   try {
     const tr = await fetch('data/skills.json', { cache: 'no-cache' });
@@ -353,7 +366,7 @@ async function loadQuestions() {
   const res = await fetch('data/questions.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('Failed to load questions');
   const data = await res.json();
-  const imported = load(KEY.imported, []);
+  const imported = cleanImported(load(KEY.imported, []));
   const deletedIds = new Set(load(KEY.deleted, []));
   allQuestions = [...data.questions, ...imported].filter(q => !deletedIds.has(q.id));
   questionById = new Map(allQuestions.map(q => [q.id, q]));
@@ -1900,7 +1913,7 @@ function initImportScreen() {
     preview.innerHTML = results.map((q, i) => `
       <div class="preview-item">
         <strong>${i + 1}.</strong> ${escapeHtml(q.prompt)}
-        <div class="preview-meta">${q.section.toUpperCase()} · ${q.topic} · Difficulty ${q.difficulty} · Answer: ${q.answer}</div>
+        <div class="preview-meta">${q.section.toUpperCase()} · ${escapeHtml(q.topic)} · Difficulty ${q.difficulty} · Answer: ${q.answer}</div>
       </div>
     `).join('') + (errors.length ? `<div class="preview-item preview-error">Skipped blocks (missing required fields): ${errors.join(', ')}</div>` : '');
     confirmBtn.hidden = false;
