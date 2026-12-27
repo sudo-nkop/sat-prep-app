@@ -112,7 +112,43 @@
    "b-linear-equations-one-var-0102",
    "b-linear-equations-one-var-0109",
    "b-linear-equations-one-var-0110",
-   "b-linear-equations-one-var-0111"
+   "b-linear-equations-one-var-0111",
+   "b-linear-equations-one-var-0136",
+   "b-linear-equations-one-var-0140",
+   "b-linear-equations-one-var-0142",
+   "b-linear-equations-one-var-0157",
+   "b-linear-equations-one-var-0158",
+   "b-linear-equations-one-var-0159",
+   "b-linear-equations-one-var-0160",
+   "b-linear-equations-one-var-0162",
+   "b-linear-equations-one-var-0170",
+   "b-linear-equations-one-var-0171",
+   "b-linear-equations-one-var-0183",
+   "b-linear-equations-one-var-0186",
+   "b-linear-equations-one-var-0190",
+   "b-linear-equations-one-var-0195",
+   "b-linear-equations-one-var-0196",
+   "b-linear-equations-one-var-0198",
+   "b-linear-equations-one-var-0004",
+   "b-linear-equations-one-var-0006",
+   "b-linear-equations-one-var-0007",
+   "b-linear-equations-one-var-0008",
+   "b-linear-equations-one-var-0009",
+   "b-linear-equations-one-var-0012",
+   "b-linear-equations-one-var-0013",
+   "b-linear-equations-one-var-0015",
+   "b-linear-equations-one-var-0016",
+   "b-linear-equations-one-var-0017",
+   "b-linear-equations-one-var-0019",
+   "b-linear-equations-one-var-0020",
+   "b-linear-equations-one-var-0022",
+   "b-linear-equations-one-var-0023",
+   "b-linear-equations-one-var-0031",
+   "b-linear-equations-one-var-0032",
+   "b-linear-equations-one-var-0033",
+   "b-linear-equations-one-var-0034",
+   "b-linear-equations-one-var-0035",
+   "b-linear-equations-one-var-0036"
   ]
  },
  "changed": {
@@ -633,6 +669,180 @@
     "rationales.C": "This puts the 3 on the wrong side. It says that tripling the starting amount and adding the $\\$315$ he saved gives the starting amount, but it is the final amount, $s + 35(9)$, that equals $3s$."
    },
    "night": "1227"
+  },
+  "b-linear-equations-one-var-0135": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Clear the denominators, then distribute a minus sign over a binomial: the same drill with the same sign trap as (x+2)/3 - (x-1)/4 = 2 and (2/3)(9x-6) - (1/2)(4x+8) = 3x-2, with only the numbers changed.",
+   "dup_of": [
+    "c-linear-equations-one-var-007",
+    "c-linear-equations-one-var-010"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0161": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0164": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Nested-bracket drill whose only obstacle is distributing a minus sign inside the bracket and then the outer factor; 2[3(x-4)-(x+1)] = 3x+4 and x-[3-(2x-5)] = 4-(x-6) already test this, and with more to do.",
+   "dup_of": [
+    "b-linear-equations-one-var-0061",
+    "b-linear-equations-one-var-0083"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0184": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The story does stack five conditions, but dropping the shipping fee is a small edit that repairs it. That leaves the price relation, a discount on one item only, tax and a total: 1.08(0.8j + 2j + 30) = 183.60 gives 2.8j = 140 and j = 50, so the answer is unchanged.",
+   "patch": {
+    "prompt": "Rosa buys a jacket and a pair of boots. The original price of the boots is $\\$30$ more than twice the original price of the jacket. The store takes 20% off the price of the jacket only, and then an 8% sales tax is applied to the entire purchase. Rosa's total cost is $\\$183.60$. What is the original price, in dollars, of the jacket?",
+    "explanation": "Let $j$ be the jacket's original price. The discount applies only to the jacket, so before tax Rosa's purchase costs $0.8j$ for the jacket and $2j + 30$ for the boots: $0.8j + 2j + 30 = 2.8j + 30$. The tax multiplies this whole amount by 1.08: $1.08(2.8j + 30) = 183.60$. Divide by 1.08: $2.8j + 30 = 170$, so $2.8j = 140$ and $j = 50$. Check: the jacket costs $40$ after the discount, the boots cost $130$, and $1.08(170) = 183.60$."
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0185": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0188": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Treat a repeated 2x-3 as one quantity across two fractions: item 0133 does this with 2x+3 and item 0213 uses the same 2x-3. This is the weakest of the three, because asking for the unrelated 9-5x forces solving for x and defeats the structure.",
+   "dup_of": [
+    "b-linear-equations-one-var-0133",
+    "b-linear-equations-one-var-0213"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0189": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0192": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0193": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0194": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "not-sat-style"
+   ],
+   "why": "Third transfer puzzle after container X/Y (3 times as much, 40% poured) and the two tanks (20 liters pumped). It adds a second move back of a quarter of a changed amount, so it reads as a contest shuffling puzzle with no reason for the moves.",
+   "dup_of": [
+    "b-linear-equations-one-var-0219",
+    "c-linear-equations-one-var-014"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0005": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Plain two-step ax + b = c drill with whole numbers and no trap; the bank already solves the same form with a negative coefficient (9 - 2x = 25) and a fractional one (n/3 + 2 = 7), and both of those test more.",
+   "dup_of": [
+    "b-linear-equations-one-var-0001",
+    "c-linear-equations-one-var-002"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0010": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same move as two others that stay: the target expression is a constant multiple of the given side (5x + 10 = 35 for x + 2; 4x - 6 = 18 for 10x - 15). Here 8x - 4 is just divided by 4, exactly as 5x + 10 is divided by 5.",
+   "dup_of": [
+    "b-linear-equations-one-var-0008",
+    "b-linear-equations-one-var-0074"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fixed fee plus a rate equals a total, then subtract the fee and divide. The plumber question (65 + 48h = 281) asks the same thing with the same trap choices, and the taxi question (3.50 + 8r = 19.50) uses the same equation, so this adds only a new story.",
+   "dup_of": [
+    "c-linear-equations-one-var-005",
+    "b-linear-equations-one-var-0012"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0014": {
+   "verdict": "cut",
+   "flags": [
+    "wrong-skill",
+    "template"
+   ],
+   "why": "h = 4w + 9 is a linear model in two variables, not a one-variable equation, so it belongs under linear functions. Moving it doesn't help: that skill already asks for the meaning of the starting value for a hiker's elevation (1,350) and a flyer cost (0, 18).",
+   "dup_of": [
+    "b-linear-functions-0034",
+    "b-linear-functions-0049"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two quantities with a known sum and a known difference, solved by s + (s + d) = total. The consecutive integers question (sum 57) and the two boards question (10 feet, 18 inches longer) are the same maths, and the boards one adds a unit change.",
+   "dup_of": [
+    "b-linear-equations-one-var-0015",
+    "b-linear-equations-one-var-0107"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0021": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill",
+    "template"
+   ],
+   "why": "The skill is wrong, but the template claim fails: the bean plant question is no longer live, so the kayak question is the only other slope interpretation in linear functions, and a pair is allowed. The question itself is sound, so moving the topic is enough.",
+   "patch": {
+    "topic": "linear-functions"
+   },
+   "night": "1227"
   }
  },
  "notes": [
@@ -665,6 +875,16 @@
    "night": "1227",
    "batch": "linear-equations-one-var-08",
    "text": "All keys are right and almost every rationale names a slip that really gives its choice. The weakness is repetition: bare both-sides drills, 'find the value of a multiple' items, and textbook formula rearrangements already filed in equivalent-expressions. The best items ask for meaning or structure: the 5/2 multiplier, the -2 multiplier with its sign trap, the 1.06p interpretation, and the savings equation. Nearly everything here is difficulty 1 or low 2. Replacements should be d2: interpreting a solution or a term in a less familiar two-part model, choosing the equation for a context where a unit or starting time shifts, and solution-count questions with simple constants. Avoid tickets, rectangles, missing quiz scores and Fahrenheit conversions."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-equations-one-var-05",
+   "text": "All 26 keys are right and every wrong choice comes from the mistake described. The weakness is repetition: fraction-clearing and nested-bracket drills, unknown-count mean problems, transfers between two containers, and long word problems whose difficulty is bookkeeping. The best items turn one clean relation into an equation: two map scales with a known gap (9), an exterior angle (13), a 10% cut to a length that is 120% of the width (21), and the isotope fraction, where 1 - p is a natural wrong choice (16). Replacements should be short. Useful directions: interpreting a term or solution in context, choosing the equation for a situation, reasoning about solutions without solving, and rearranging a formula where the unknown appears twice."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-equations-one-var-07",
+   "text": "Every key and every described mistake checks out; the weakness is sameness. The batch over-uses two-step ax + b = c drills, fee-plus-rate stories and scale-the-expression items. The form a(x + b) = c also appears three times across the skill; if one more must go, drop 6(x - 4) = 42 before the negative or decimal version kept here. The best questions (pizza split plus drinks, x/2 + x/3 = 10, x + 0.2x = 54, 360 - 24d = 120) attach each wrong choice to a real slip. Missing at the easy and medium levels: interpreting a term or coefficient inside a one-variable equation, choosing an equation when the unknown appears on both sides, and short contexts where the final question isn't simply the variable."
   }
  ],
  "batches": [
@@ -673,7 +893,9 @@
   "03",
   "04",
   "06",
-  "08"
+  "08",
+  "05",
+  "07"
  ],
  "ratings": {
   "c-linear-equations-one-var-009": [
@@ -887,6 +1109,51 @@
    1
   ],
   "b-linear-equations-one-var-0111": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-equations-one-var-0184": [
+   2,
+   3,
+   2
+  ],
+  "b-linear-equations-one-var-0190": [
+   2,
+   3,
+   2
+  ],
+  "b-linear-equations-one-var-0195": [
+   2,
+   3,
+   2
+  ],
+  "b-linear-equations-one-var-0196": [
+   2,
+   3,
+   2
+  ],
+  "b-linear-equations-one-var-0013": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-equations-one-var-0016": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-equations-one-var-0020": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-equations-one-var-0034": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-equations-one-var-0036": [
    1,
    2,
    1

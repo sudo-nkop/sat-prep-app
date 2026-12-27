@@ -120,7 +120,22 @@
    "b-circles-0012",
    "b-circles-0015",
    "b-circles-0019",
-   "b-circles-0031"
+   "b-circles-0031",
+   "b-circles-0034",
+   "b-circles-0035",
+   "b-circles-0036",
+   "b-circles-0038",
+   "b-circles-0039",
+   "b-circles-0040",
+   "b-circles-0041",
+   "b-circles-0042",
+   "b-circles-0045",
+   "b-circles-0047",
+   "b-circles-0048",
+   "b-circles-0051",
+   "b-circles-0052",
+   "b-circles-0054",
+   "b-circles-0163"
   ]
  },
  "changed": {
@@ -240,7 +255,8 @@
     "rationales.B": "This treats the bowl as a semicircle with radius $24$; the bowl is only $12$ inches deep, half the radius, so it is much shallower than a semicircle.",
     "rationales.D": "This is the length of the rest of the circle, the $240^\\circ$ arc, rather than the shallow $120^\\circ$ arc that forms the bowl."
    },
-   "night": "1227"
+   "night": "1227",
+   "checked": "Wikipedia, Parabolic antenna; Univ. of Regina Math Central"
   },
   "b-circles-0223": {
    "verdict": "cut",
@@ -606,6 +622,102 @@
     2
    ],
    "night": "1227"
+  },
+  "b-circles-0032": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same one-step task as b-circles-0031: read the center from a standard-form equation, with the same sign-flip choices and only the numbers changed. c-circles-002 asks for this center again, together with the radius.",
+   "dup_of": [
+    "b-circles-0031"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0033": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step square root of the right side of a standard-form equation. b-circles-0034 asks the same thing with a radical answer, b-circles-0035 asks it with the diameter, and c-circles-002 asks for the radius too; this version is the easiest and adds nothing.",
+   "dup_of": [
+    "b-circles-0034",
+    "b-circles-0035"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0037": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Writes a circle's equation from a given center and radius, the same task as b-circles-0036 and b-circles-0038. The center at the origin removes the sign decision, so only squaring 5 is left, and both of the others already test that slip.",
+   "dup_of": [
+    "b-circles-0036",
+    "b-circles-0038"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0043": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-circles-0044": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "The stem never says that the tower is at the center of the region, but the answer depends on it; the explanation simply asserts it. If the tower were elsewhere, its distance to the boundary would not be a single number.",
+   "patch": {
+    "prompt": [
+     [
+      "the boundary of the region served by a radio tower is modeled by",
+      "a radio tower is at the center of the circular region it serves, and the boundary of the region is modeled by"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-circles-0046": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-circles-0049": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-circles-0050": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Only checks that the right side of standard form is the radius squared, by finding the equation that ends in 36. b-circles-0034 and b-circles-0035 test the same fact directly, and b-circles-0036 has the same unsquared-radius trap plus the signs of the center.",
+   "dup_of": [
+    "b-circles-0034",
+    "b-circles-0035",
+    "b-circles-0036"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0053": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -643,6 +755,11 @@
    "night": "1227",
    "batch": "circles-07",
    "text": "The batch is almost entirely one-step substitution into C = 2πr or A = πr², with the object swapped (plate, window, pizza, pond, wheel, track). Its best items link two ideas: the circle inscribed in a square, circumference equal to area, the ripple's change in area, and the ratio of two circles given a radius and a diameter. Replacements should be level 2 or 3: a radius given as an expression, a percent change in radius and its effect on area, or area in terms of circumference. Two cross-skill twins need an eye: b-area-volume-0014 repeats b-circles-0008 and b-area-volume-0015 repeats b-circles-0019; keep the circles versions. Center reading also repeats: b-circles-0031, b-circles-0032 and c-circles-002."
+  },
+  {
+   "night": "1227",
+   "batch": "circles-08",
+   "text": "All keys are right and the rationales check out; the weakness is repetition. The batch is almost entirely one-step reading of standard form: center, radius, diameter, or writing the equation, with a right side of 36 in five equations here (4, 13, 19, 20 and c-circles-002). The best items add a second idea: 18 (other endpoint of a diameter), 22 (a point directly above the center), 23 (constants in the center) and 17 (a right side that is not a perfect square). Replacements should not be more standard-form reading. Useful easy or medium ideas: a circle tangent to an axis, the highest or leftmost point of a circle, how changing one constant moves or resizes the circle, and radius or area as an expression in a constant."
   }
  ],
  "batches": [
@@ -652,7 +769,8 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "08"
  ],
  "ratings": {
   "c-circles-005": [
@@ -806,6 +924,11 @@
    1
   ],
   "b-circles-0019": [
+   1,
+   2,
+   1
+  ],
+  "b-circles-0054": [
    1,
    2,
    1

@@ -344,6 +344,102 @@
     "C": "This is $\\pi d = 3\\pi$, the circumference of the window rather than its area."
    },
    "reject_reason": "[template] Third 'diameter given, find the area' item: halve, square, multiply by π, with the same four mistakes as the 16-inch pizza (diameter as radius, πr, πd). Only the object and the number change."
+  },
+  {
+   "id": "b-circles-0032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "The equation $(x+2)^2+(y-7)^2=25$ defines a circle in the $xy$-plane. Which point is the center of the circle?",
+   "choices": {
+    "A": "$(-2, 7)$",
+    "B": "$(2, -7)$",
+    "C": "$(7, -2)$",
+    "D": "$(-2, 5)$"
+   },
+   "answer": "A",
+   "explanation": "Rewrite the equation as $(x-(-2))^2+(y-7)^2=5^2$. Matching it to $(x-h)^2+(y-k)^2=r^2$ gives $h=-2$ and $k=7$, so the center is $(-2, 7)$. The $25$ on the right side gives the radius, not a coordinate.",
+   "rationales": {
+    "B": "This takes the numbers inside the parentheses with their signs, but each coordinate is the opposite of that number.",
+    "C": "This swaps the coordinates and also flips their signs, putting the $y$-value first.",
+    "D": "This uses the radius $5$ as the $y$-coordinate instead of reading $k=7$ from $y-7$."
+   },
+   "reject_reason": "[near-duplicate] Same one-step task as b-circles-0031: read the center from a standard-form equation, with the same sign-flip choices and only the numbers changed. c-circles-002 asks for this center again, together with the radius."
+  },
+  {
+   "id": "b-circles-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "What is the radius of the circle with equation $(x-1)^2+(y-4)^2=49$?",
+   "choices": {
+    "A": "$49$",
+    "B": "$14$",
+    "C": "$7$",
+    "D": "$24.5$"
+   },
+   "answer": "C",
+   "explanation": "In $(x-h)^2+(y-k)^2=r^2$, the right side is the square of the radius. So $r^2 = 49$, and $r = \\sqrt{49} = 7$.",
+   "rationales": {
+    "A": "This is $r^2$; the right side of the equation must be square-rooted to get the radius.",
+    "B": "This is the diameter, $2 \\times 7 = 14$, not the radius.",
+    "D": "This divides $49$ by $2$ instead of taking its square root."
+   },
+   "reject_reason": "[template] One-step square root of the right side of a standard-form equation. b-circles-0034 asks the same thing with a radical answer, b-circles-0035 asks it with the diameter, and c-circles-002 asks for the radius too; this version is the easiest and adds nothing."
+  },
+  {
+   "id": "b-circles-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "Which equation represents a circle in the $xy$-plane centered at the origin with radius $5$?",
+   "choices": {
+    "A": "$x^2+y^2=5$",
+    "B": "$(x-5)^2+(y-5)^2=25$",
+    "C": "$x^2+y^2=10$",
+    "D": "$x^2+y^2=25$"
+   },
+   "answer": "D",
+   "explanation": "For a center of $(0, 0)$, the equation $(x-h)^2+(y-k)^2=r^2$ becomes $x^2+y^2=r^2$. With $r = 5$, $r^2 = 25$, so the equation is $x^2+y^2=25$.",
+   "rationales": {
+    "A": "This uses the radius $5$ on the right side instead of the squared radius $25$.",
+    "B": "This places the center at $(5, 5)$, mixing up the radius with the coordinates of the center.",
+    "C": "This doubles the radius on the right side; the right side must be $r^2$, not $2r$."
+   },
+   "reject_reason": "[template] Writes a circle's equation from a given center and radius, the same task as b-circles-0036 and b-circles-0038. The center at the origin removes the sign decision, so only squaring 5 is left, and both of the others already test that slip."
+  },
+  {
+   "id": "b-circles-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 1,
+   "source": "original",
+   "prompt": "Which of the following equations represents a circle in the $xy$-plane with a radius of $6$?",
+   "choices": {
+    "A": "$x^2+y^2=6$",
+    "B": "$(x-6)^2+(y-6)^2=6$",
+    "C": "$(x+1)^2+(y-2)^2=36$",
+    "D": "$(x-6)^2+y^2=12$"
+   },
+   "answer": "C",
+   "explanation": "In standard form, the right side is $r^2$. For a radius of $6$, the right side must be $6^2 = 36$. Only $(x+1)^2+(y-2)^2=36$ has $36$ on the right, so it has radius $6$; its center is $(-1, 2)$.",
+   "rationales": {
+    "A": "This has $r^2 = 6$, so its radius is $\\sqrt{6}$, not $6$.",
+    "B": "This has $r^2 = 6$, so its radius is $\\sqrt{6}$; the $6$s in the parentheses only locate the center.",
+    "D": "This has $r^2 = 12$, which doubles the radius instead of squaring it; its radius is $2\\sqrt{3}$."
+   },
+   "reject_reason": "[template] Only checks that the right side of standard form is the radius squared, by finding the equation that ends in 36. b-circles-0034 and b-circles-0035 test the same fact directly, and b-circles-0036 has the same unsquared-radius trap plus the signs of the center."
   }
  ]
 }

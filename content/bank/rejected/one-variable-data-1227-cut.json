@@ -591,6 +591,126 @@
    "answer": "6",
    "explanation": "The interquartile range is 16, so outliers are numbers less than $40 - 24 = 16$ or greater than $56 + 24 = 80$. Order the numbers $v_1 \\le \\cdots \\le v_{20}$. Then $v_5 + v_6 = 80$ and $v_{15} + v_{16} = 112$. Since $v_5 = 80 - v_6 \\ge 80 - 56 = 24$ and $v_{16} = 112 - v_{15} \\le 112 - 40 = 72$, only $v_1$ through $v_4$ can be low outliers and only $v_{17}$ through $v_{20}$ can be high outliers. Now use the sum, $20(40) = 800$. The numbers $v_5$ through $v_{16}$ total at least $80 + 8(40) + 112 = 512$, because $v_7$ through $v_{14}$ are each at least $v_6 \\ge 40$. Each of $v_{17}$ through $v_{20}$ is at least $v_{16} \\ge 56$, and each high outlier exceeds 80. With 3 high outliers the total would exceed $0 + 512 + 56 + 3(80) = 808 > 800$, so there are at most 2 high outliers. With 2 high outliers and all 4 low outliers, the total can be 800: four 0s, ten 40s, four 56s, and two 88s have quartiles 40 and 56, mean 40, and 6 outliers. So the greatest possible number is 6.",
    "reject_reason": "[out-of-scope, not-sat-style] Built on the 1.5 x IQR outlier rule, which the exam does not test, and then asks for an optimisation: bound the 5th, 6th, 15th and 16th values, minimise a 12-value sum and rule out three high outliers. That is a contest puzzle, not an SAT statistics item."
+  },
+  {
+   "id": "b-one-variable-data-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A music store listed the prices of its 7 acoustic guitars. The price of the most expensive guitar was entered as $\\$950$, but it should have been $\\$1{,}950$. After the error is corrected, which of the following statistics of the 7 prices stays the same?",
+   "choices": {
+    "A": "The mean",
+    "B": "The median",
+    "C": "The range",
+    "D": "The standard deviation"
+   },
+   "answer": "B",
+   "explanation": "The median of 7 values is the 4th value in order. The corrected guitar was the most expensive before and is still the most expensive after the correction, so the order of the other prices is unchanged and the 4th price stays the same. The mean, range, and standard deviation all depend on the size of the largest value, so they change.",
+   "rationales": {
+    "A": "The corrected price adds $\\$1{,}000$ to the total of the prices, so the mean increases by $\\$1{,}000\\div 7$.",
+    "C": "The largest price increases while the smallest price stays the same, so the range grows by $\\$1{,}000$.",
+    "D": "Moving the largest price even farther from the others makes the prices more spread out, so the standard deviation increases."
+   },
+   "reject_reason": "[template, ambiguous] Raising the greatest value and asking which statistics change is already tested by 0125 and 0240 (and nearly by 0102). The stem also never says the mistaken $950 was still the greatest entry: with other prices 900, 1000, 1100, 1200, 1300, 1400 the median moves from 1100 to 1200, so the explanation's claim that the order is unchanged is unsupported."
+  },
+  {
+   "id": "b-one-variable-data-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In an online game, the final scores of all players in a tournament had a mean of 1,480 points and a standard deviation of 210 points. After the tournament, the organizers discovered a scoring glitch and added 50 bonus points to every player's final score. Which of the following is true about the corrected scores?",
+   "choices": {
+    "A": "The mean is 1,530 points, and the standard deviation is 260 points.",
+    "B": "The mean is 1,530 points, and the standard deviation is 210 points.",
+    "C": "The mean is 1,480 points, and the standard deviation is 210 points.",
+    "D": "The mean is 1,530 points, and the standard deviation is 160 points."
+   },
+   "answer": "B",
+   "explanation": "Adding 50 to every score shifts the whole distribution up by 50, so the mean becomes $1{,}480 + 50 = 1{,}530$ points. Every score moves by the same amount, so each score's distance from the mean is unchanged, and the standard deviation stays 210 points.",
+   "rationales": {
+    "A": "This adds 50 to the standard deviation too, but shifting every value equally does not change the spread.",
+    "C": "The mean must rise by 50 because every individual score rose by 50 points.",
+    "D": "Adding a constant does not make the scores more alike; distances from the mean, and thus the spread, are unchanged."
+   },
+   "reject_reason": "[template] Adding the same number of points to every score is already asked in 0007 (mean and range after 5 points are added, with the same pattern of choices) and in 0009 (the standard deviation does not change after a shift). This one only swaps range for standard deviation."
+  },
+  {
+   "id": "b-one-variable-data-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "An ecologist measured the trunk diameters, in centimeters, of 40 trees in a forest plot. The five-number summary of the data is: minimum 12, first quartile 20, median 26, third quartile 34, maximum 58. Which of the following must be true?",
+   "choices": {
+    "A": "The mean diameter is 26 centimeters.",
+    "B": "The interquartile range is 22 centimeters.",
+    "C": "Half of the trees have diameters between 12 and 20 centimeters.",
+    "D": "The range of the diameters is 46 centimeters."
+   },
+   "answer": "D",
+   "explanation": "The range depends only on the minimum and maximum, both of which are given: $58 - 12 = 46$ centimeters, so this statement must be true. The other statements either confuse the median with the mean, use the wrong values for the interquartile range ($34 - 20 = 14$), or misstate what fraction of the data lies below the first quartile.",
+   "rationales": {
+    "A": "The five-number summary gives the median, 26, but the mean cannot be found from it and need not equal the median.",
+    "B": "This subtracts the minimum from the third quartile, $34 - 12$; the interquartile range is $34 - 20 = 14$.",
+    "C": "The interval from the minimum to the first quartile holds about one quarter of the data, not half."
+   },
+   "reject_reason": "[near-duplicate] The key is only maximum minus minimum, which 0040 asks with almost the same summary (12, 20, 26, 33, 51 against 12, 20, 26, 34, 58). The must-be-true frame, with the mean-equals-median trap and a misused quartile difference, repeats 0041."
+  },
+  {
+   "id": "b-one-variable-data-0099",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "An accountant found that the mean of 8 expense reports was $\\$215$. One report was entered as $\\$184$, but its correct amount was $\\$248$. After the error is corrected, what is the mean of the 8 expense reports?",
+   "choices": {
+    "A": "$\\$207.00$",
+    "B": "$\\$223.00$",
+    "C": "$\\$231.50$",
+    "D": "$\\$279.00$"
+   },
+   "answer": "B",
+   "explanation": "The incorrect total was $8 \\times \\$215 = \\$1{,}720$. Correcting the entry raises the total by $\\$248 - \\$184 = \\$64$, to $\\$1{,}784$. The new mean is $\\frac{\\$1{,}784}{8} = \\$223$. Equivalently, the mean rises by $\\frac{\\$64}{8} = \\$8$.",
+   "rationales": {
+    "A": "This subtracts the $\\$64$ correction instead of adding it, moving the mean in the wrong direction.",
+    "C": "This averages the old mean with the correct amount, $\\frac{215 + 248}{2}$, instead of fixing the total.",
+    "D": "This adds the full $\\$64$ difference to the mean without dividing it among the 8 reports."
+   },
+   "reject_reason": "[template] Third copy of correcting one misrecorded value and finding the new mean: 0049 does it with 6 sales and 0098 with 12 heart rates. The maths is identical (difference divided by the count), and only the story and numbers change."
+  },
+  {
+   "id": "b-one-variable-data-0107",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "An ecologist measured the heights, in meters, of 6 trees in each of two forests.\n\nForest 1: 14, 15, 15, 16, 16, 14\nForest 2: 6, 9, 15, 15, 21, 24\n\nWhich of the following correctly compares the two data sets?",
+   "choices": {
+    "A": "The means are equal, and the standard deviations are equal.",
+    "B": "The means are equal, and Forest 1 has the greater standard deviation.",
+    "C": "Forest 2 has the greater mean and the greater standard deviation.",
+    "D": "The means are equal, and Forest 2 has the greater standard deviation."
+   },
+   "answer": "D",
+   "explanation": "Each forest's heights total 90 meters, so both means are $\\frac{90}{6} = 15$ meters. Every height in Forest 1 is within 1 meter of 15, while Forest 2's heights are as far as 9 meters from 15. Because Forest 2's values are much farther from the mean, it has the greater standard deviation.",
+   "rationales": {
+    "A": "Equal means do not imply equal spread; Forest 2's heights are far more spread out around 15.",
+    "B": "This reverses the comparison; Forest 1's heights are clustered tightly within 1 meter of the mean.",
+    "C": "Both forests' heights total 90 meters, so the means are both 15; a wider spread does not mean a larger mean."
+   },
+   "reject_reason": "[template] Two groups with equal means, one tightly clustered and one widely spread, is already 0034 (orchards, both means 150) and 0053 (subway lines, both means 3), with the same equal-means trap. The spread here is obvious at a glance, so it adds nothing beyond those two."
   }
  ]
 }

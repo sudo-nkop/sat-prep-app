@@ -1,0 +1,172 @@
+{
+ "topic": "linear-systems",
+ "groups": [
+  {
+   "what": "Constants sit in both variable coefficients, so equal ratios give a quadratic in the constant, and the constant terms settle which root counts.",
+   "keep": [
+    "b-linear-systems-0129",
+    "c-linear-systems-015"
+   ],
+   "cut": [
+    "b-linear-systems-0063",
+    "b-linear-systems-0181",
+    "b-linear-systems-0182"
+   ],
+   "why": "All five cross-multiply the coefficients, get two roots and use the constant terms. 0129 (no solution) and 015 (infinitely many) cover both directions with clean numbers, and in both the rejected root is a listed trap. 0063 is the same step without the check, 0181 repeats 015 with a sign condition, and 0182 repeats 0129 with the other condition."
+  },
+  {
+   "what": "One unknown coefficient is found by matching the ratio of the coefficients so that the system has no solution.",
+   "keep": [
+    "b-linear-systems-0061",
+    "b-linear-systems-0062"
+   ],
+   "cut": [
+    "b-linear-systems-0121"
+   ],
+   "why": "0061 is the clean standard form and 0062 adds a rearrangement and a sign trap. 0121 is 0061 with (a - 2) in place of k, one extra addition and no new decision."
+  },
+  {
+   "what": "Two independent constants, one in each equation, are found by scaling so that both equations describe the same line.",
+   "keep": [
+    "b-linear-systems-0091",
+    "b-linear-systems-0113"
+   ],
+   "cut": [
+    "b-linear-systems-0092"
+   ],
+   "why": "0091 is the standard form at medium level, and 0113 needs a change from slope-intercept form. 0092 is the 0091 scaling again, asking for only one of the constants."
+  },
+  {
+   "what": "Adding or subtracting the two equations once gives the requested expression, or a simple multiple of it, without solving for x and y.",
+   "keep": [
+    "b-linear-systems-0050",
+    "b-linear-systems-0094",
+    "b-linear-systems-0031",
+    "c-linear-systems-016"
+   ],
+   "cut": [
+    "b-linear-systems-0033",
+    "b-linear-systems-0047",
+    "b-linear-systems-0052"
+   ],
+   "why": "The kept four differ: subtract (0050), add for an uneven combination (0094), add then divide (0031), and the version hidden in fractions (016). 0033 is 0050 with larger numbers, 0047 is another one-step subtraction, and 0052 is 0031 with subtraction in place of addition."
+  },
+  {
+   "what": "Two purchases or payrolls are added (then divided) to price a combined set, without finding each price.",
+   "keep": [
+    "b-linear-systems-0040",
+    "b-linear-systems-0156"
+   ],
+   "cut": [
+    "b-linear-systems-0095",
+    "b-linear-systems-0165"
+   ],
+   "why": "0040 is the medium two-item form and 0156 the hard three-item form. 0165 is 0156 with flowers: add the equations, get 6 of each, divide by 6. 0095 is 0040 with salaries: add and divide by 2."
+  },
+  {
+   "what": "Two purchases share the same quantity of one item, so subtracting removes it and leaves a unit price.",
+   "keep": [
+    "b-linear-systems-0035",
+    "b-linear-systems-0049"
+   ],
+   "cut": [
+    "b-linear-systems-0017"
+   ],
+   "why": "0017 and 0035 are the same matching-quantity subtraction. 0035 also needs the step back to the other price, and 0049 needs one equation multiplied first, so together they cover more than 0017 does."
+  },
+  {
+   "what": "A total count of two types and a weighted total are given; find one count.",
+   "keep": [
+    "b-linear-systems-0009",
+    "b-linear-systems-0065",
+    "b-linear-systems-0138",
+    "c-linear-systems-013"
+   ],
+   "cut": [
+    "b-linear-systems-0011",
+    "b-linear-systems-0127",
+    "b-linear-systems-0140"
+   ],
+   "why": "The kept ones are the exam's plain ticket form, the mixture form, the interest form and the version with two unit conversions. 0011 is the ticket question with wheels, 0127 is the same system with one extra multiplication at the end, and 0140 is a lighter version of the unit conversion in 0138."
+  },
+  {
+   "what": "One quantity is a stated multiple of the other and a weighted total is given, so one substitution finishes it.",
+   "keep": [
+    "b-linear-systems-0051",
+    "b-linear-systems-0080"
+   ],
+   "cut": [
+    "b-linear-systems-0010"
+   ],
+   "why": "0051 (prices) and 0080 (weights, asking for the total) are clear and realistic. 0010 is the textbook coin-jar version of the same substitution."
+  },
+  {
+   "what": "Two amounts given as start plus rate times time are set equal to find the time.",
+   "keep": [
+    "b-linear-systems-0048",
+    "b-linear-systems-0098",
+    "b-linear-systems-0139"
+   ],
+   "cut": [
+    "b-linear-systems-0099"
+   ],
+   "why": "0048 is the plain form, 0098 asks for the common amount instead of the time, and 0139 needs rates put in the same unit. 0099 is 0048 with salaries and adds only larger numbers."
+  },
+  {
+   "what": "A linear model must first be recovered from two data points, then set equal to another model.",
+   "keep": [
+    "b-linear-systems-0073",
+    "b-linear-systems-0141",
+    "b-linear-systems-0196"
+   ],
+   "cut": [
+    "b-linear-systems-0160"
+   ],
+   "why": "0073 reads both models from a table, 0141 compares a recovered cost with revenue, and 0196 compares two scales. 0160 recovers one line from two points and equates it to a given line, as 0141 does, in a less natural spring context. Open-PR question 0517 also uses this move."
+  },
+  {
+   "what": "One variable is already isolated in an equation, so substitute it into the other and solve.",
+   "keep": [
+    "b-linear-systems-0016",
+    "b-linear-systems-0102",
+    "b-linear-systems-0106"
+   ],
+   "cut": [
+    "b-linear-systems-0101",
+    "b-linear-systems-0103"
+   ],
+   "why": "0016 is the plain form, 0102 has a fractional coefficient, and 0106 isolates x and asks for an expression. 0101 is 0016 asked as an ordered pair, and 0103 is the same substitution followed by x + y."
+  },
+  {
+   "what": "The solution must also satisfy a given relation between x and y, which fixes an unknown constant.",
+   "keep": [
+    "b-linear-systems-0122",
+    "b-linear-systems-0219"
+   ],
+   "cut": [
+    "b-linear-systems-0137"
+   ],
+   "why": "0122 is the medium form and 0219 the hard form with the constant in both equations. 0137 is weaker: the first equation and the ratio alone give the constant, so the second equation is never used and the question isn't really about a system."
+  }
+ ],
+ "over": [
+  "Unknown-constant questions on parallel or identical lines: about 20, five of them the same quadratic in the constant.",
+  "Expression questions solved by adding or subtracting the equations: about 12, counting word problems.",
+  "Two types with a total count and a weighted total: about 13, counting the literal, rate and set-up versions.",
+  "Two linear models set equal (costs, tanks, candles, pay, springs, machines): about 12.",
+  "Hard questions that read like contest or geometry puzzles rather than SAT systems: about 10. Examples are 0195 (equidistant point), 0223 (escalator), 0226 and 0229 (triangle areas), 0227 (train stops), 0228 (parallelogram vertex), 0217 (bill split, which isn't a linear set-up) and 0200 (mean of a list). They are not repeats, but they crowd out exam-style hard questions.",
+  "Food, shop and ticket contexts: they supply most of the easy and medium word problems."
+ ],
+ "missing": [
+  "Infinitely many solutions described by a parameter: 'For each real number r, which point lies on the graph of each equation in the system?', with choices such as (r, (7 - 2r)/3). A regular hard form on the exam and absent here (level 3).",
+  "A graph of two lines with the stem 'The graph of a system of linear equations is shown. What is the solution (x, y)?' No stem in the skill refers to a figure (level 1).",
+  "One line shown as a graph and the other given as an equation or described in words, asking for the solution, the number of solutions or a second equation that gives no solution (level 2).",
+  "'Which system of equations represents this situation?' Only 0070 asks it. Add an easy one with a count and a total, and one where a comparison ('8 fewer than 3 times') must be written the right way round (levels 1 and 2).",
+  "A condition for exactly one solution, such as which value a constant can't have. Questions that use a constant to set the number of solutions now ask only for none or infinitely many (level 2 or 3).",
+  "No solution where variables appear on both sides or the coefficients are fractions, so the equations must be rearranged before the ratios are compared (level 3).",
+  "Interpreting a coefficient, a term such as 14v, or a whole equation of a system in context. The four interpretation questions cover only a total, a solution or a no-solution result (levels 1 and 2).",
+  "The number of solutions when both equations need simplifying first, such as 4(x + 2y) = 12 with 3x = 9 - 6y (level 2).",
+  "A given context equation plus a second condition in words, where the student writes only the missing equation and then solves (level 2).",
+  "Science and social-science contexts with short set-ups, such as sample masses, survey groups, energy use or land area, at levels 1 and 2 in place of more shop purchases."
+ ]
+}

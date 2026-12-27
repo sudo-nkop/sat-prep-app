@@ -457,7 +457,7 @@
    "topic": "probability",
    "difficulty": 3,
    "passage": "| Member | Takes sculpture | Does not take sculpture |\n| Takes painting | 6 | 24 |\n| Does not take painting | 12 | 18 |",
-   "prompt": "The table shows the 60 members of an art club by whether they take a painting class and whether they take a sculpture class. Then $n$ new members join the club, and each of them takes both classes. Afterward, the probability that a randomly selected member who takes sculpture also takes painting is $\\frac{1}{6}$ greater than the probability that a randomly selected member who takes painting also takes sculpture. The club allows at most 75 members. After the new members join, if a member who takes sculpture is selected at random, what is the probability that the member also takes painting?",
+   "prompt": "The table shows the 60 members of an art club by whether they take a painting class and whether they take a sculpture class. Then $n$ new members join the club, and each of them takes both classes. Afterward, if a member who takes painting is selected at random, the probability that the member also takes sculpture is $\\frac{1}{3}$. After the new members join, if a member who takes sculpture is selected at random, what is the probability that the member also takes painting?",
    "choices": {
     "A": "$\\frac{1}{2}$",
     "B": "$\\frac{1}{3}$",
@@ -465,11 +465,11 @@
     "D": "$\\frac{2}{11}$"
    },
    "answer": "A",
-   "explanation": "After $n$ members join, $6+n$ members take both classes, $18+n$ take sculpture, and $30+n$ take painting. The condition is $\\frac{6+n}{18+n}-\\frac{6+n}{30+n}=\\frac{1}{6}$. Combining the fractions gives $\\frac{12(6+n)}{(18+n)(30+n)}=\\frac{1}{6}$, so $72(6+n)=(18+n)(30+n)$, or $n^2-24n+108=0$, which factors as $(n-6)(n-18)=0$. The club would have $60+n$ members, and $60+18=78>75$, so $n=6$. Then the probability is $\\frac{12}{24}=\\frac{1}{2}$.",
+   "explanation": "Before anyone joined, $6+24=30$ members took painting and $6+12=18$ took sculpture. Each new member takes both classes, so $n$ is added to the group taking both, to the painting total, and to the sculpture total. The given probability is $\\frac{6+n}{30+n}=\\frac{1}{3}$, so $3(6+n)=30+n$, which gives $2n=12$ and $n=6$. Now $6+6=12$ members take both classes and $18+6=24$ take sculpture. The probability is $\\frac{12}{24}=\\frac{1}{2}$.",
    "rationales": {
-    "B": "This is the probability that a painting student takes sculpture after the change, $\\frac{12}{36}$; it is also the value before anyone joined.",
-    "C": "This uses the root $n=18$, which satisfies the equation but would give the club 78 members, more than the limit of 75.",
-    "D": "This is $\\frac{12}{66}$, the probability that any member takes both classes, which divides by all members instead of sculpture students."
+    "B": "This is $\\frac{6}{18}$, the probability before the new members joined. It also equals the given probability, $\\frac{12}{36}$, which starts from members who take painting, not sculpture.",
+    "C": "This is $\\frac{24}{36}$, the probability that a member who takes painting does not take sculpture after the new members join.",
+    "D": "This is $\\frac{12}{66}$, the probability that any member of the club takes both classes, which divides by all members instead of those who take sculpture."
    },
    "source": "original"
   }

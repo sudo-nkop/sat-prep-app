@@ -75,7 +75,30 @@
    "b-probability-0020",
    "b-probability-0021",
    "b-probability-0023",
-   "b-probability-0024"
+   "b-probability-0024",
+   "b-probability-0198",
+   "b-probability-0200",
+   "b-probability-0201",
+   "b-probability-0202",
+   "b-probability-0203",
+   "b-probability-0219",
+   "b-probability-0224",
+   "b-probability-0235",
+   "b-probability-0241",
+   "b-probability-0242",
+   "b-probability-0244",
+   "b-probability-0246",
+   "b-probability-0247",
+   "b-probability-0253",
+   "b-probability-0025",
+   "b-probability-0031",
+   "b-probability-0032",
+   "b-probability-0036",
+   "b-probability-0038",
+   "b-probability-0039",
+   "b-probability-0046",
+   "b-probability-0050",
+   "b-probability-0051"
   ]
  },
  "changed": {
@@ -861,6 +884,283 @@
    ],
    "why": "Asks only for the size of the sample space of three coin tosses, a counting-principle worksheet drill that never asks for a probability and has no counterpart on the Digital SAT.",
    "night": "1227"
+  },
+  "b-probability-0204": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The two-fraction quadratic with an invented 75-member cap is contrived, but giving one conditional probability of 1/3 makes it linear (n=6), keeps the table, choices and key 12/24, and still needs an unknown plus reversed conditioning.",
+   "patch": {
+    "prompt": "The table shows the 60 members of an art club by whether they take a painting class and whether they take a sculpture class. Then $n$ new members join the club, and each of them takes both classes. Afterward, if a member who takes painting is selected at random, the probability that the member also takes sculpture is $\\frac{1}{3}$. After the new members join, if a member who takes sculpture is selected at random, what is the probability that the member also takes painting?",
+    "explanation": "Before anyone joined, $6+24=30$ members took painting and $6+12=18$ took sculpture. Each new member takes both classes, so $n$ is added to the group taking both, to the painting total, and to the sculpture total. The given probability is $\\frac{6+n}{30+n}=\\frac{1}{3}$, so $3(6+n)=30+n$, which gives $2n=12$ and $n=6$. Now $6+6=12$ members take both classes and $18+6=24$ take sculpture. The probability is $\\frac{12}{24}=\\frac{1}{2}$.",
+    "rationales.B": "This is $\\frac{6}{18}$, the probability before the new members joined. It also equals the given probability, $\\frac{12}{36}$, which starts from members who take painting, not sculpture.",
+    "rationales.C": "This is $\\frac{24}{36}$, the probability that a member who takes painting does not take sculpture after the new members join.",
+    "rationales.D": "This is $\\frac{12}{66}$, the probability that any member of the club takes both classes, which divides by all members instead of those who take sculpture."
+   },
+   "night": "1227"
+  },
+  "b-probability-0212": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rests on two independent inspections and an 'at least one' probability, with P(X or Y)=3p-2p^2 leading to a quadratic. The SAT tests one random selection from counts, a table or areas, so the idea itself does not belong.",
+   "night": "1227"
+  },
+  "b-probability-0217": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "Asks about random orderings of five speakers and conditions on relative order, so it needs permutation counting or a symmetry trick. Permutations are not on the Digital SAT and this reads as a contest problem.",
+   "night": "1227"
+  },
+  "b-probability-0220": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Uses two spins landing on the same colour to form a quadratic for the spinner, then asks for three independent spins. Repeated independent trials are not tested on the SAT, and nothing remains if they are removed.",
+   "night": "1227"
+  },
+  "b-probability-0223": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent spins, conditioned on different colours, need the products of several colour pairs added and divided. Multi-spin conditional probability is outside the exam's single-selection model and no small edit repairs that.",
+   "night": "1227"
+  },
+  "b-probability-0226": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "A two-stage experiment (random integer, then a number cube) with divisor counting over six cases and an expected count over 900 repetitions. This is a contest-style number theory exercise, not a single selection from counts or a table.",
+   "night": "1227"
+  },
+  "b-probability-0231": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The real obstacle is number theory: that k^2 is divisible by 8 exactly when k is a multiple of 4. The SAT does not test divisibility of perfect squares, and the probability step is only 5 out of 20, so this is a contest puzzle.",
+   "night": "1227"
+  },
+  "b-probability-0248": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem says 'For a commuter selected at random, the probability that a transit commuter is satisfied', which names the wrong selection group; the condition should be that a transit commuter is the one selected.",
+   "patch": {
+    "prompt": [
+     [
+      "For a commuter selected at random, the probability that a transit commuter is satisfied is",
+      "If a transit commuter is selected at random, the probability that the commuter is satisfied is"
+     ],
+     [
+      ", and the probability that a bike commuter is satisfied is",
+      ". If a bike commuter is selected at random, the probability that the commuter is satisfied is"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-probability-0249": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem says 'For a plot selected at random, the probability that a fertilized plot has a high yield', which mixes a selection from all plots with three different conditional groups; each selection group should be stated.",
+   "patch": {
+    "prompt": [
+     [
+      "For a plot selected at random, the probability that a fertilized plot has a high yield is",
+      "If a fertilized plot is selected at random, the probability that it has a high yield is"
+     ],
+     [
+      ", the probability that a high-yield plot is fertilized is",
+      ". If a high-yield plot is selected at random, the probability that it was fertilized is"
+     ],
+     [
+      ", and the probability that an unfertilized plot has a high yield is",
+      ". If an unfertilized plot is selected at random, the probability that it has a high yield is"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-probability-0250": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Compares drawing two cards with replacement and without replacement to find the number of cards. Two-draw probability is not tested on the Digital SAT, and this is a familiar contest-style set-up that cannot be reduced to one draw.",
+   "night": "1227"
+  },
+  "b-probability-0255": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Combines independent events, 'exactly one' and 'at least one' probabilities, then conditions on 'at least one'. These compound-event formulas are not in the exam's single-selection probability, so an edit cannot save the idea.",
+   "night": "1227"
+  },
+  "b-probability-0256": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent machines, an 'exactly one' equation giving a quadratic in p, a root rejected by a condition on 'both', then an 'at least one' request. Compound independent events and case rejection are not SAT probability.",
+   "night": "1227"
+  },
+  "b-probability-0033": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two random trials (a coin flip and a cube roll) whose probabilities are multiplied; this is a textbook compound-event drill. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0034": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two draws with replacement, solved by squaring 4/10; independence over repeated draws is a worksheet topic. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0035": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0037": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0040": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two spinners are spun and 1/4 is multiplied by 2/5; the only idea is the product rule for two independent spins. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0041": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0042": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step addition of two disjoint categories. b-probability-0036 (poetry or drama) and b-probability-0051 (carrots or beans) test the same idea from counts and a table; this one only asks for 0.35 + 0.25.",
+   "dup_of": [
+    "b-probability-0036",
+    "b-probability-0051"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0043": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0044": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Conditional probability read straight from one column of a complete two-way table, with the usual three wrong choices (whole total, reversed condition, ignored condition). b-probability-0032 and c-probability-003 ask for the same reading.",
+   "dup_of": [
+    "b-probability-0032",
+    "c-probability-003"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0045": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent free throws, solved by 0.8 times 0.8; the choice 1.6 is also impossible as a probability. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0047": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0048": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent seeds that both fail, solved by squaring 0.1; the product rule over repeated trials is not tested on the exam. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0049": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0052": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent daily picks with 0.4 multiplied by 0.6; the choice 1 is also not a believable answer. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0053": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0054": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0055": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two spins of a spinner with 1/5 multiplied by 2/5; this is the same product-rule drill as the other two-trial items. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
   }
  },
  "notes": [
@@ -893,6 +1193,16 @@
    "night": "1227",
    "batch": "probability-07",
    "text": "The batch over-uses bare one-step forms: count over total, 'NOT' from counts, probability times group size, and a two-way table total over the grand total, plus coin and menu compound experiments the exam doesn't ask. Its best questions make the student decide what the denominator is or work backwards: people rather than households (0260), and nonfiction count to library total (0019). Easy replacements should still have one decision in them: choosing the right row or column of a table, a table with a missing total, a conditional phrase such as 'of those who', an area or length model, or a total recovered from a probability. Use realistic data sets rather than coins, cards and spinners."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-02",
+   "text": "The batch over-uses compound events: repeated spins, two draws, independent machines, 'exactly one' and 'at least one', often ending in a quadratic with one root rejected. None of that is on the exam. It also leans on one trick, the overlap written from P(A|B) and P(B|A) (1, 19, 22 and one live item elsewhere), so add no more of those. The best items (4, 5, 9, 16, 18, 24) use one selection, an unknown count or a range of possible overlaps, and wrong choices that swap the condition or the denominator. The skill needs more hard single-selection questions: two-way tables with unknown constants, answers in terms of other constants, 'which must be true' claims, and how adding or removing items changes a conditional probability."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-08",
+   "text": "The batch over-uses the product rule for two independent trials (seven of 26), which the exam does not test, and one-step reads from a table or list. Its best questions make the denominator the decision: the e-reader question against its conditional twin, the member count against the mean of a frequency table, and the lemon-and-lime total that grows as fruit is added. Their wrong choices each come from one real slip. Replacements should stay with a single selection and add missing ideas: table entries the student must complete first, an unknown count in a table, conditions stated in words rather than by a row label, percent-based groups, and simple area models."
   }
  ],
  "batches": [
@@ -901,7 +1211,9 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "02",
+  "08"
  ],
  "ratings": {
   "c-probability-003": [
@@ -993,6 +1305,16 @@
    1,
    2,
    1
+  ],
+  "b-probability-0219": [
+   3,
+   2,
+   3
+  ],
+  "b-probability-0244": [
+   3,
+   2,
+   3
   ]
  }
 }

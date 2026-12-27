@@ -91,7 +91,38 @@
    "b-one-variable-data-0017",
    "b-one-variable-data-0019",
    "b-one-variable-data-0022",
-   "b-one-variable-data-0024"
+   "b-one-variable-data-0024",
+   "b-one-variable-data-0079",
+   "b-one-variable-data-0080",
+   "b-one-variable-data-0081",
+   "b-one-variable-data-0083",
+   "b-one-variable-data-0084",
+   "b-one-variable-data-0092",
+   "b-one-variable-data-0093",
+   "b-one-variable-data-0094",
+   "b-one-variable-data-0096",
+   "b-one-variable-data-0097",
+   "b-one-variable-data-0098",
+   "b-one-variable-data-0100",
+   "b-one-variable-data-0101",
+   "b-one-variable-data-0102",
+   "b-one-variable-data-0103",
+   "b-one-variable-data-0104",
+   "b-one-variable-data-0105",
+   "b-one-variable-data-0106",
+   "b-one-variable-data-0108",
+   "b-one-variable-data-0032",
+   "b-one-variable-data-0034",
+   "b-one-variable-data-0038",
+   "b-one-variable-data-0039",
+   "b-one-variable-data-0040",
+   "b-one-variable-data-0043",
+   "b-one-variable-data-0044",
+   "b-one-variable-data-0045",
+   "b-one-variable-data-0046",
+   "b-one-variable-data-0048",
+   "b-one-variable-data-0049",
+   "b-one-variable-data-0053"
   ]
  },
  "changed": {
@@ -662,6 +693,180 @@
     2
    ],
    "night": "1227"
+  },
+  "b-one-variable-data-0082": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The old choice is literally true, since 46% of the sample lies between 41% and 51%. The proposed replacement only says a national majority is 'plausible', a claim so weak that nothing in the data rules it out, so a careful student could still defend it. A definite interval claim about the wrong population is clearly wrong and tests the same idea.",
+   "patch": {
+    "choices.C": "Between 41% and 51% of all factory workers in the country prefer a four-day work week.",
+    "rationales.C": "The sample was drawn from the workers at one factory, so the interval from 41% to 51% describes only that factory's workforce, not factory workers across the country."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0091": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Adding the same number of points to every score is already asked in 0007 (mean and range after 5 points are added, with the same pattern of choices) and in 0009 (the standard deviation does not change after a shift). This one only swaps range for standard deviation.",
+   "dup_of": [
+    "b-one-variable-data-0007",
+    "b-one-variable-data-0009"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0095": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "The key is only maximum minus minimum, which 0040 asks with almost the same summary (12, 20, 26, 33, 51 against 12, 20, 26, 34, 58). The must-be-true frame, with the mean-equals-median trap and a misused quartile difference, repeats 0041.",
+   "dup_of": [
+    "b-one-variable-data-0040",
+    "b-one-variable-data-0041"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0099": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third copy of correcting one misrecorded value and finding the new mean: 0049 does it with 6 sales and 0098 with 12 heart rates. The maths is identical (difference divided by the count), and only the story and numbers change.",
+   "dup_of": [
+    "b-one-variable-data-0049",
+    "b-one-variable-data-0098"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0107": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two groups with equal means, one tightly clustered and one widely spread, is already 0034 (orchards, both means 150) and 0053 (subway lines, both means 3), with the same equal-means trap. The spread here is obvious at a glance, so it adds nothing beyond those two.",
+   "dup_of": [
+    "b-one-variable-data-0034",
+    "b-one-variable-data-0053"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0031": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "ambiguous"
+   ],
+   "why": "Raising the greatest value and asking which statistics change is already tested by 0125 and 0240 (and nearly by 0102). The stem also never says the mistaken $950 was still the greatest entry: with other prices 900, 1000, 1100, 1200, 1300, 1400 the median moves from 1100 to 1200, so the explanation's claim that the order is unchanged is unsupported.",
+   "dup_of": [
+    "b-one-variable-data-0125",
+    "b-one-variable-data-0240"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0033": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0035": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "The last list includes a song that is 0 minutes long, which cannot exist on a playlist; 1 and 11 keep the same idea, mean and key.",
+   "patch": {
+    "choices.D": "1, 6, 6, 6, 11",
+    "rationales.D": "Three values equal the mean, but 1 and 11 are each 5 minutes away, which makes the spread larger than in the correct list."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0036": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0037": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0041": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0042": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0047": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate",
+    "weak-distractors"
+   ],
+   "why": "The wrong choices really are weak: 'too large', 'too high to be real' and 'more than one question' tempt nobody. But the story and numbers differ from 0072, and a pair on convenience samples is allowed, so new wrong choices built on common misconceptions repair it.",
+   "patch": {
+    "choices.B": "The surveyors asked only 300 people, and an estimate requires asking every resident.",
+    "rationales.B": "An estimate does not require asking everyone. A random sample of 300 residents could support a good estimate; the problem is how these 300 people were chosen.",
+    "choices.C": "The surveyors did not randomly assign the people to different ways of getting to work.",
+    "rationales.C": "Random assignment matters when a study tests whether one thing causes another. Estimating a percent for a whole city requires random selection of the people surveyed instead.",
+    "choices.D": "The survey shows only that living in the city and riding the subway are associated, not that one causes the other.",
+    "rationales.D": "The conclusion is about what percent of residents commute by subway, not about a cause, so the difference between association and causation is not the problem here."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0050": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0051": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0052": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0054": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -694,6 +899,16 @@
    "night": "1227",
    "batch": "one-variable-data-07",
    "text": "No key errors: all 24 answers and rationale numbers check out. The batch is correct but repetitive, built from one-step drills (median of a list, mean of a list, mode, missing score) with new stories, and three sample-to-population items that belong to sample-statistics. The best questions ask what a shift does to mean, range and standard deviation, or give a frequency table whose wrong choices come from real slips such as unweighted averages. Replacements should be medium level: reading a dot plot, histogram or box plot, comparing two displays by centre and spread, a frequency table with an unknown count, or the effect of one added or corrected value. Avoid further raw lists and mode lookups. The course item c-one-variable-data-002 is another raw-list median."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-04",
+   "text": "All 24 keys are right; the weakness is repetition. The batch overuses shifting or scaling a whole data set, correcting one value in a mean, five-number summaries read by subtraction, and equal means with obviously different spreads. Items 0052 and 0074 (outside this batch) are close to each other and to 0083. The best questions here have a real decision: equal ranges but different standard deviations (0106), totals that follow from means while medians mislead (0104), and a corrected value that changes the order but not the median (0102). Missing: dot plots, histograms or box plots compared as displays, medians after two groups are combined, and study-design questions separating random selection from random assignment."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-08",
+   "text": "This batch leans on one-step summaries (range or IQR from a five-number summary, a total divided by a count) and on mean-total arithmetic: combined means, corrected entries and one added value recur across the whole skill with new stories. The best items (3, 12, 21, 24) make students compare two measures or reason backward, and each wrong choice comes from a real slip. Sampling items are sound but always have an obviously biased rival. Replacements could use easy and medium readings of dot plots, histograms or box plots, comparing two displayed distributions, choosing a value that keeps a median fixed, and margin-of-error meaning in plain contexts."
   }
  ],
  "batches": [
@@ -702,7 +917,9 @@
   "05",
   "06",
   "03",
-  "07"
+  "07",
+  "04",
+  "08"
  ],
  "ratings": {
   "c-one-variable-data-006": [
@@ -884,6 +1101,51 @@
    1,
    2,
    1
+  ],
+  "b-one-variable-data-0081": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0082": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0094": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0096": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0104": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0105": [
+   2,
+   1,
+   2
+  ],
+  "b-one-variable-data-0035": [
+   1,
+   2,
+   1
+  ],
+  "b-one-variable-data-0043": [
+   1,
+   2,
+   1
+  ],
+  "b-one-variable-data-0122": [
+   3,
+   2,
+   2
   ]
  }
 }

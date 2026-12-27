@@ -33,6 +33,20 @@ A reviewer then marks each one: `"review": {"ok": true, "note": "..."}`. Builder
   claim, right direction but too strong.
 - In maths, a wrong choice is a real intermediate value, a value for the other variable, or the result of one slip.
 
+## Easy and medium, but not drills
+
+Most of what the audit cut in maths was "compute this" with new numbers. An easy question on the exam still asks for a
+decision, just a clear one:
+
+- what a number in a model means, or which number answers the question asked;
+- which equation, table or description fits a short, believable situation;
+- which row, column, unit or group the question is about;
+- which form of an expression shows a fact at a glance.
+
+If a bare computation is the best way to test the idea, use a kind of function or equation the inventory doesn't have.
+For level 2, add one honest step: a value to find first, a unit to change, a quantity asked for that isn't the variable
+solved for. The wrong choices come from stopping early or answering a different question.
+
 ## Hard, but still the exam
 
 Maths that is hard on the SAT is short to state and short to solve once you see the idea:

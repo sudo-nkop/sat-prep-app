@@ -24,6 +24,7 @@ Maintainer:
   apply                          merge finished verdicts into content/ and the ledger
   accept                         move checked new questions to verified/ or rejected/
   counts                         questions per skill and difficulty, with the open PRs added
+  sweeps                         turn the repeats found by whole-skill sweeps into batches that a confirmer must judge
   facts <file>                   write the factual corrections nobody has checked against a source yet
   levels <topic>                 the close calls on difficulty, next to the questions both raters agree are hard
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
@@ -54,6 +55,8 @@ from check_questions import check as strict_check  # noqa: E402
 SKILLS = json.loads((ROOT / "www" / "data" / "skills.json").read_text())["skills"]
 PRS = {"121": "origin/claude/vigilant-tesla-0a1iqi", "122": "origin/claude/vigilant-goodall-vlew9r"}
 LETTERS = "ABCD"
+MIX = {1: 0.28, 2: 0.38, 3: 0.34}  # the level mix each skill is topped up towards
+MOST = {1: 0.34, 2: 0.45, 3: 0.45}  # and the most of one level in a round, so a round never becomes twelve easy drills
 FLAGS = {"wrong-key", "two-answers", "no-answer", "ambiguous", "factual-error", "real-person", "giveaway",
          "weak-distractors", "out-of-scope", "not-sat-style", "published", "near-duplicate", "template",
          "thin-explanation", "wrong-explanation", "language", "unrealistic", "wrong-skill", "format"}
@@ -625,6 +628,12 @@ def cmd_findings(a):
     print("\nAUDITORS' NOTES:")
     for n in led["notes"]:
         print(f"- {n['text']}")
+    sweep = load(AUDIT / "sweeps" / f"{a.topic}.json", {})
+    for key, title in (("over", "WHAT THE SKILL HAS TOO MUCH OF"), ("missing", "WHAT THE SKILL IS MISSING")):
+        if sweep.get(key):
+            print(f"\n{title}:")
+            for x in sweep[key]:
+                print(f"- {x}")
     print("\nREJECTED DRAFTS (don't repeat these mistakes):")
     for i, q in gone.items():
         if i not in led["changed"] and q.get("reject_reason"):
@@ -912,6 +921,37 @@ def cmd_accept(a):
     print(dict(tally))
 
 
+def cmd_sweeps(a):
+    """content/audit/sweeps/<skill>.json -> <skill>-9x batches whose claims wait for the confirm role."""
+    qs, made, claims_ = live(), 0, 0
+    waiting = {i for f in FLY.glob("*.batch.json") for i in load(f)["ids"]}
+    for topic in SKILLS:
+        p = AUDIT / "sweeps" / f"{topic}.json"
+        d = load(p)
+        if not d or d.get("done"):
+            continue
+        items, ids = [], []
+        cutting = {i for g in d["groups"] for i in g["cut"]}
+        for g in d["groups"]:
+            stay = [i for i in g["keep"] if i in qs and i not in cutting]
+            for i in g["cut"]:
+                if i in qs and i not in ids and i not in waiting and i not in stay and stay:
+                    ids.append(i)
+                    items.append({"n": len(ids), "verdict": "cut", "flags": ["template" if len(stay) > 1 else "near-duplicate"],
+                                  "reason": f"{g['what']} {g['why']}", "dup_of": stay[:4]})
+        used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-9?.batch.json")] + [
+            int(n) for n in ledger(topic).get("batches", []) if int(n) >= 90]
+        for k in range(0, len(items), 20):
+            part = [dict(x, n=n) for n, x in enumerate(items[k:k + 20], 1)]
+            name = f"{topic}-{max(used + [89]) + 1 + k // 20}"
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "ids": ids[k:k + 20]}, indent=None)
+            save(stored(name, "trim", ".answers"), {x["n"]: {"answer": qs[i]["answer"], "difficulty": qs[i]["difficulty"]} for x, i in zip(part, ids[k:k + 20])})
+            save(stored(name, "trim"), {"batch": name, "keep": [], "items": part, "notes": ""})
+            made, claims_ = made + 1, claims_ + len(part)
+        save(p, dict(d, done=True))
+    print(f"{made} batches with {claims_} suggested cuts wait for a confirmer")
+
+
 def cmd_facts(a):
     """Every fix flagged factual-error that has no "source" note in the ledger yet, with the text before and after."""
     out, qs = [], live()
@@ -966,9 +1006,12 @@ def cmd_jobs(a):
         n = min(len(cuts), room, a.most)
         if n < 1:
             continue
-        mix = Counter()
-        for _ in range(n):
-            d = min((1, 2, 3), key=lambda d: (have[d], -d))
+        for b in waiting:
+            have[b["difficulty"]] += 1
+        mix, total = Counter(), sum(have.values()) + n
+        for _ in range(n):  # fill whichever level is furthest below its share of the finished skill
+            open_ = [d for d in (3, 2, 1) if mix[d] < max(1, math.ceil(MOST[d] * n))]
+            d = max(open_, key=lambda d: MIX[d] * total - have[d])
             have[d] += 1
             mix[d] += 1
         used = [int(i.rsplit("-", 1)[1]) for i in [b["id"] for b in plans] + list(gone) + list(live()) if i.startswith(f"b-{t}-")]
@@ -1082,6 +1125,7 @@ def main():
     x = s.add_parser("apply"); x.add_argument("--night", required=True); x.set_defaults(fn=cmd_apply)
     x = s.add_parser("accept"); x.set_defaults(fn=cmd_accept)
     x = s.add_parser("counts"); x.set_defaults(fn=cmd_counts)
+    x = s.add_parser("sweeps"); x.set_defaults(fn=cmd_sweeps)
     x = s.add_parser("facts"); x.add_argument("file"); x.set_defaults(fn=cmd_facts)
     x = s.add_parser("levels"); x.add_argument("topic", choices=list(SKILLS)); x.set_defaults(fn=cmd_levels)
     x = s.add_parser("jobs"); x.add_argument("--night", required=True); x.add_argument("--part", default=""); x.set_defaults(fn=cmd_jobs)

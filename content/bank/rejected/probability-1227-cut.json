@@ -1130,6 +1130,401 @@
    ],
    "source": "original",
    "reject_reason": "[not-sat-style] The final question is a two-stage experiment (choose a box at random, then a battery) that needs a weighted average of two conditional probabilities; the exam keeps to one random selection, and the second stage is the whole point of the item."
+  },
+  {
+   "id": "b-probability-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a sports camp, a coach flips a fair coin and rolls a fair six-sided number cube, with faces numbered 1 through 6, to choose a drill. What is the probability that the coin lands heads up and the number cube shows a 6?",
+   "choices": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{7}{12}$",
+    "C": "$\\frac{1}{12}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "answer": "C",
+   "explanation": "The coin and the cube do not affect each other, so the events are independent and their probabilities multiply: $\\frac{1}{2}\\times\\frac{1}{6}=\\frac{1}{12}$. Listing the 12 equally likely coin-cube pairs confirms only one is heads with 6.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{2}$ and $\\frac{1}{6}$; adding does not find the chance that both independent events happen.",
+    "B": "This is the probability of heads OR a 6, $\\frac{1}{2}+\\frac{1}{6}-\\frac{1}{12}$, but the question requires both events.",
+    "D": "This is the probability of rolling a 6 alone; it ignores the requirement that the coin also land heads up."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two random trials (a coin flip and a cube roll) whose probabilities are multiplied; this is a textbook compound-event drill. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A fruit basket contains 4 apples and 6 oranges. Mateo selects a fruit at random, puts it back, and then selects a fruit at random again. What is the probability that both selected fruits are apples?",
+   "choices": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{2}{15}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{4}{5}$"
+   },
+   "answer": "A",
+   "explanation": "Because the first fruit is put back, the basket has 4 apples out of 10 fruits for both selections, and the selections are independent. The probability is $\\frac{4}{10}\\times\\frac{4}{10}=\\frac{16}{100}=\\frac{4}{25}$.",
+   "rationales": {
+    "B": "This is $\\frac{4}{10}\\times\\frac{3}{9}$, which treats the first fruit as not being returned, but Mateo puts it back.",
+    "C": "This is the probability for only one selection; the second apple must also be selected.",
+    "D": "This adds $\\frac{4}{10}+\\frac{4}{10}$ instead of multiplying the probabilities of the two independent selections."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two draws with replacement, solved by squaring 4/10; independence over repeated draws is a worksheet topic. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0040",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "In a garden-themed board game, a player spins two spinners. The first spinner has 4 equal sections, and exactly 1 of them is red. The second spinner has 5 equal sections, and exactly 2 of them are red. What is the probability that both spinners land on red?",
+   "type": "free-response",
+   "answer": "1/10",
+   "accept": [
+    ".1",
+    "0.1",
+    "2/20"
+   ],
+   "explanation": "The spinners do not affect each other, so the events are independent. The probability that the first lands on red is $\\frac{1}{4}$ and the second is $\\frac{2}{5}$, so both happen with probability $\\frac{1}{4}\\times\\frac{2}{5}=\\frac{2}{20}=\\frac{1}{10}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two spinners are spun and 1/4 is multiplied by 2/5; the only idea is the product rule for two independent spins. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a bakery, the probability that a randomly selected muffin is blueberry is $0.35$, and the probability that it is banana is $0.25$. Each muffin has exactly one flavor. What is the probability that a randomly selected muffin is blueberry or banana?",
+   "choices": {
+    "A": "$0.0875$",
+    "B": "$0.40$",
+    "C": "$0.60$",
+    "D": "$0.10$"
+   },
+   "answer": "C",
+   "explanation": "A muffin cannot be both blueberry and banana, so the two events are mutually exclusive and their probabilities add: $0.35+0.25=0.60$.",
+   "rationales": {
+    "A": "This multiplies $0.35$ by $0.25$, which would be the chance that two separate muffins have these flavors, not one muffin.",
+    "B": "This is $1-0.60$, the probability that the muffin is neither blueberry nor banana, which is the complement.",
+    "D": "This subtracts $0.25$ from $0.35$; the difference between the probabilities does not answer an 'or' question."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step addition of two disjoint categories. b-probability-0036 (poetry or drama) and b-probability-0051 (carrots or beans) test the same idea from counts and a table; this one only asks for 0.35 + 0.25."
+  },
+  {
+   "id": "b-probability-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Main course | Ordered dessert | No dessert | Total |\n| Fish | 12 | 18 | 30 |\n| Pasta | 20 | 15 | 35 |\n| Chicken | 8 | 27 | 35 |\n| Total | 40 | 60 | 100 |",
+   "prompt": "The table summarizes the orders of 100 diners at a restaurant. If a diner is selected at random from those who ordered dessert, what is the probability that the diner ordered pasta?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{4}{7}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{7}{20}$"
+   },
+   "answer": "C",
+   "explanation": "The selection is limited to the dessert column, which has $12+20+8=40$ diners. Of those, 20 ordered pasta, so the probability is $\\frac{20}{40}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $\\frac{20}{100}$, which divides by all 100 diners instead of only the 40 who ordered dessert.",
+    "B": "This is $\\frac{20}{35}$, the probability that a pasta diner ordered dessert, which reverses the condition and the event.",
+    "D": "This is $\\frac{35}{100}$, the fraction of all diners who ordered pasta, which ignores the dessert condition."
+   },
+   "source": "original",
+   "reject_reason": "[template] Conditional probability read straight from one column of a complete two-way table, with the usual three wrong choices (whole total, reversed condition, ignored condition). b-probability-0032 and c-probability-003 ask for the same reading."
+  },
+  {
+   "id": "b-probability-0045",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A basketball player makes each free throw with probability $0.8$, and the results of different free throws are independent. What is the probability that the player makes two free throws in a row?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$1.6$",
+    "C": "$0.8$",
+    "D": "$0.64$"
+   },
+   "answer": "D",
+   "explanation": "Because the free throws are independent, the probability that both are made is the product of the individual probabilities: $0.8\\times 0.8=0.64$.",
+   "rationales": {
+    "A": "This is $0.8\\times 0.2$, the probability of making the first free throw and then missing the second.",
+    "B": "This adds $0.8+0.8$; a probability can never be greater than 1, and both events happening calls for multiplying.",
+    "C": "This is the probability of making a single free throw; it ignores that the second one must also be made."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent free throws, solved by 0.8 times 0.8; the choice 1.6 is also impossible as a probability. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0048",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each seed of a certain lettuce variety germinates with probability $0.9$, independently of other seeds. If two of these seeds are planted, what is the probability that neither seed germinates?",
+   "type": "free-response",
+   "answer": "0.01",
+   "accept": [
+    ".01",
+    "1/100"
+   ],
+   "explanation": "Each seed fails to germinate with probability $1-0.9=0.1$. The seeds are independent, so the probability that both fail is $0.1\\times 0.1=0.01$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent seeds that both fail, solved by squaring 0.1; the product rule over repeated trials is not tested on the exam. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0052",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each day, a library's website features one book chosen at random from the same list of 10 books, 4 of which are mysteries. The choice on one day does not affect the choice on any other day. What is the probability that a mystery is featured on Monday and a book that is not a mystery is featured on Tuesday?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$0.24$",
+    "C": "$0.36$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "The probability of a mystery on Monday is $\\frac{4}{10}=0.4$, and the probability of a non-mystery on Tuesday is $\\frac{6}{10}=0.6$. The days are independent, so multiply: $0.4\\times 0.6=0.24$.",
+   "rationales": {
+    "A": "This is $0.4\\times 0.4$, the probability that a mystery is featured on both days, not a mystery and then a non-mystery.",
+    "C": "This is $0.6\\times 0.6$, the probability that a non-mystery is featured on both days.",
+    "D": "This adds $0.4$ and $0.6$; adding gives 1 because the events on a single day are complements, not the chance of both days' events."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent daily picks with 0.4 multiplied by 0.6; the choice 1 is also not a believable answer. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0055",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A spinner used in a sports trivia game has 5 equal sections numbered 1 through 5. The spinner is spun twice. What is the probability that the first spin lands on 5 and the second spin lands on an even number?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{25}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The first spin lands on 5 with probability $\\frac{1}{5}$. The even numbers are 2 and 4, so the second spin lands on an even number with probability $\\frac{2}{5}$. The spins are independent: $\\frac{1}{5}\\times\\frac{2}{5}=\\frac{2}{25}$.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{5}$ and $\\frac{2}{5}$ instead of multiplying the probabilities of the two independent spins.",
+    "C": "This assumes half the sections are even, but only 2 of the 5 numbers (2 and 4) are even.",
+    "D": "This is only the probability that the second spin is even; it ignores the requirement on the first spin."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two spins of a spinner with 1/5 multiplied by 2/5; this is the same product-rule drill as the other two-trial items. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a factory, each finished part is examined by two inspectors who work independently. For any part, the probability that inspector $X$ flags it is twice the probability that inspector $Y$ flags it. The probability that a part is flagged by at least one of the two inspectors is $0.72$. What is the probability that a randomly selected part is flagged by inspector $X$ but not by inspector $Y$?",
+   "choices": {
+    "A": "$0.48$",
+    "B": "$0.42$",
+    "C": "$0.60$",
+    "D": "$0.54$"
+   },
+   "answer": "B",
+   "explanation": "Let $p$ be the probability that $Y$ flags a part, so $X$ flags it with probability $2p$. By independence, $P(\\text{both})=2p\\cdot p=2p^2$, and $P(\\text{at least one})=2p+p-2p^2=3p-2p^2$. Setting $3p-2p^2=0.72$ gives $2p^2-3p+0.72=0$, so $p=\\frac{3\\pm\\sqrt{9-5.76}}{4}=\\frac{3\\pm1.8}{4}$, which is $1.2$ or $0.3$. A probability cannot exceed 1, so $p=0.3$ and $P(X)=0.6$. Then $P(X\\text{ and not }Y)=0.6(1-0.3)=0.42$.",
+   "rationales": {
+    "A": "This treats the two inspections as mutually exclusive, so $3p=0.72$ and $2p=0.48$, ignoring the overlap that independence creates.",
+    "C": "This is the full probability that inspector $X$ flags the part, which still includes the parts that $Y$ also flags.",
+    "D": "This is the probability that exactly one inspector flags the part, $0.72-0.18$, which also counts parts flagged only by $Y$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rests on two independent inspections and an 'at least one' probability, with P(X or Y)=3p-2p^2 leading to a quadratic. The SAT tests one random selection from counts, a table or areas, so the idea itself does not belong."
+  },
+  {
+   "id": "b-probability-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Five speakers, including Eli and Dana, will give talks at a science fair, and the speaking order will be chosen at random, with all orders equally likely. Given that Eli speaks before Dana, what is the probability that Dana is the last of the five speakers?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "D",
+   "explanation": "By symmetry, Eli speaks before Dana in exactly half of the $5!=120$ orders, so the condition has probability $\\frac{1}{2}$. If Dana is last, Eli automatically speaks before Dana, so $P(\\text{Dana last and Eli before Dana})=P(\\text{Dana last})=\\frac{1}{5}$. Therefore the conditional probability is $\\frac{1/5}{1/2}=\\frac{2}{5}$.",
+   "rationales": {
+    "A": "This is the unconditional probability that Dana speaks last, which ignores the information that Eli speaks before Dana.",
+    "B": "This assumes the condition only removes the first position for Dana, leaving four equally likely positions, but the remaining positions are not equally likely.",
+    "C": "This multiplies $\\frac{1}{5}$ by $\\frac{1}{2}$ instead of dividing by the probability of the given condition."
+   },
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] Asks about random orderings of five speakers and conditions on relative order, so it needs permutation counting or a symmetry trick. Permutations are not on the Digital SAT and this reads as a contest problem."
+  },
+  {
+   "id": "b-probability-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A spinner lands on either red or white, and each spin is independent of the others. The probability that the spinner lands on red is less than the probability that it lands on white. When the spinner is spun twice, the probability that both spins land on the same color is $0.58$. What is the probability that three spins all land on white? (Express your answer as a decimal.)",
+   "answer": ".343",
+   "explanation": "Let $p$ be the probability of red, so white has probability $1-p$. Two spins match with probability $p^2+(1-p)^2=0.58$, so $2p^2-2p+1=0.58$, or $p^2-p+0.21=0$. This factors as $(p-0.3)(p-0.7)=0$. Red is less likely than white, so $p=0.3$ and white has probability $0.7$. Three white spins have probability $0.7^3=0.343$.",
+   "accept": [
+    "0.343"
+   ],
+   "source": "original",
+   "reject_reason": "[not-sat-style] Uses two spins landing on the same colour to form a quadratic for the spinner, then asks for three independent spins. Repeated independent trials are not tested on the SAT, and nothing remains if they are removed."
+  },
+  {
+   "id": "b-probability-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A spinner lands on red, blue, or green. The probability of red is twice the probability of blue, and the probability of green is $0.2$ less than the sum of the probabilities of red and blue. The spinner is spun twice, and the spins are independent. Given that the two spins land on different colors, what is the probability that neither spin lands on blue?",
+   "choices": {
+    "A": "$\\frac{8}{25}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{16}{25}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let the probability of blue be $b$. Then red is $2b$ and green is $3b-0.2$, so $2b+b+3b-0.2=1$, giving $b=0.2$, red $=0.4$, and green $=0.4$. The probability that the spins match is $0.4^2+0.2^2+0.4^2=0.36$, so they differ with probability $0.64$. Different colors with no blue means one red and one green, in either order: $2(0.4)(0.4)=0.32$. The conditional probability is $\\frac{0.32}{0.64}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $0.32$, the unconditional probability of one red and one green spin, which is not divided by the probability of different colors.",
+    "B": "This treats the three possible color pairs as equally likely, but pairs involving blue are less likely because blue has probability $0.2$.",
+    "C": "This is $0.64$, the probability that the two spins land on different colors, which is the given condition, not the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent spins, conditioned on different colours, need the products of several colour pairs added and divided. Multi-spin conditional probability is outside the exam's single-selection model and no small edit repairs that."
+  },
+  {
+   "id": "b-probability-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A computer program selects an integer $N$ at random from the integers 1 through 50, inclusive. Then a fair six-sided number cube with faces numbered 1 through 6 is rolled. If this two-step experiment is repeated 900 times, how many of the 900 repetitions would be expected to have a roll that is a factor of $N$?",
+   "answer": "363",
+   "explanation": "Each roll value $d$ has probability $\\frac{1}{6}$. Given $d$, the probability that $d$ divides $N$ is the number of multiples of $d$ from 1 to 50, divided by 50: for $d=1,2,3,4,5,6$ these counts are $50,25,16,12,10,8$, which total $121$. So the probability for one repetition is $\\frac{1}{6}\\cdot\\frac{121}{50}=\\frac{121}{300}$, and the expected number of repetitions is $900\\cdot\\frac{121}{300}=363$.",
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] A two-stage experiment (random integer, then a number cube) with divisor counting over six cases and an expected count over 900 repetitions. This is a contest-style number theory exercise, not a single selection from counts or a table."
+  },
+  {
+   "id": "b-probability-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An integer is selected at random from the integers 1 through 400, inclusive. Given that the selected integer is a perfect square, what is the probability that it is divisible by 8?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{8}$"
+   },
+   "answer": "A",
+   "explanation": "The perfect squares from 1 to 400 are $k^2$ for $k=1,2,\\ldots,20$, so there are 20. If $k$ is odd, $k^2$ is odd. If $k=2m$, then $k^2=4m^2$, which is divisible by 8 exactly when $m^2$ is even, that is, when $m$ is even. So $k^2$ is divisible by 8 exactly when $k$ is a multiple of 4: $k=4,8,12,16,20$, which gives 5 squares. The probability is $\\frac{5}{20}=\\frac{1}{4}$.",
+   "rationales": {
+    "B": "This assumes $k$ itself must be divisible by 8, missing squares like $16=4^2$ and $144=12^2$ that are divisible by 8.",
+    "C": "This assumes every even square is divisible by 8, but squares like $4$ and $36$ are even and not divisible by 8.",
+    "D": "This is the probability that any integer from 1 to 400 is divisible by 8, which ignores the condition that the integer is a perfect square."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The real obstacle is number theory: that k^2 is divisible by 8 exactly when k is a multiple of 4. The SAT does not test divisibility of perfect squares, and the probability step is only 5 out of 20, so this is a contest puzzle."
+  },
+  {
+   "id": "b-probability-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A box contains some cards, and some of the cards are red. If two cards are selected at random with replacement (the first card is returned to the box before the second is selected), the probability that both cards are red is $\\frac{1}{9}$. If two cards are selected at random without replacement, the probability that both cards are red is $\\frac{1}{12}$. How many cards are in the box?",
+   "answer": "9",
+   "explanation": "Let $n$ be the number of cards and $r$ the number of red cards. With replacement, $\\left(\\frac{r}{n}\\right)^2=\\frac19$, so $r=\\frac{n}{3}$. Without replacement, $\\frac{r(r-1)}{n(n-1)}=\\frac1{12}$. Substituting, $\\frac{\\frac n3\\left(\\frac n3-1\\right)}{n(n-1)}=\\frac{n-3}{9(n-1)}=\\frac1{12}$, so $12(n-3)=9(n-1)$, $3n=27$, and $n=9$. Check: 3 red cards out of 9 give $\\frac19$ and $\\frac{3\\cdot2}{9\\cdot8}=\\frac1{12}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Compares drawing two cards with replacement and without replacement to find the number of cards. Two-draw probability is not tested on the Digital SAT, and this is a familiar contest-style set-up that cannot be reduced to one draw."
+  },
+  {
+   "id": "b-probability-0255",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "On any morning, the probability that the Route 1 bus is late is $0.3$, and whether the Route 1 bus is late is independent of whether the Route 2 bus is late. The probability that exactly one of the two buses is late on a given morning is $0.46$. On a morning when at least one of the two buses is late, what is the probability that the Route 1 bus is late?",
+   "choices": {
+    "A": "$\\frac{15}{29}$",
+    "B": "$\\frac{3}{10}$",
+    "C": "$\\frac{3}{7}$",
+    "D": "$\\frac{9}{29}$"
+   },
+   "answer": "A",
+   "explanation": "Let $q$ be the probability that the Route 2 bus is late. Exactly one late: $0.3(1-q)+0.7q=0.46$, so $0.3+0.4q=0.46$ and $q=0.4$. Then $P(\\text{both})=0.3(0.4)=0.12$ and $P(\\text{at least one})=0.3+0.4-0.12=0.58$. Since Route 1 being late is contained in at least one being late, $P(\\text{Route 1}\\mid\\text{at least one})=\\frac{0.3}{0.58}=\\frac{15}{29}$.",
+   "rationales": {
+    "B": "This is the unconditional probability that the Route 1 bus is late and ignores the information that at least one bus is late.",
+    "C": "This uses $0.3+0.4=0.7$ for the probability that at least one bus is late, forgetting to subtract the $0.12$ chance that both are late.",
+    "D": "This is the probability that only the Route 1 bus is late, $\\frac{0.18}{0.58}$, which leaves out mornings when both buses are late."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Combines independent events, 'exactly one' and 'at least one' probabilities, then conditions on 'at least one'. These compound-event formulas are not in the exam's single-selection probability, so an edit cannot save the idea."
+  },
+  {
+   "id": "b-probability-0256",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A print shop has two machines that jam independently of each other. On a given day, the probability that the first machine jams is $p$, and the probability that the second machine jams is $p+0.2$. The probability that exactly one of the two machines jams on a given day is $0.5$, and the probability that both machines jam on a given day is less than $0.3$. What is the probability that at least one machine jams on a given day?",
+   "choices": {
+    "A": "$0.65$",
+    "B": "$0.85$",
+    "C": "$0.80$",
+    "D": "$0.15$"
+   },
+   "answer": "A",
+   "explanation": "Exactly one jams with probability $p(1-(p+0.2))+(p+0.2)(1-p)=p(0.8-p)+(p+0.2)(1-p)=-2p^2+1.6p+0.2$. Setting this equal to $0.5$ gives $2p^2-1.6p+0.3=0$, so $p=\\frac{1.6\\pm\\sqrt{2.56-2.4}}{4}=\\frac{1.6\\pm0.4}{4}$, which is $0.5$ or $0.3$. If $p=0.5$, both jam with probability $0.5(0.7)=0.35$, which is not less than $0.3$; if $p=0.3$, both jam with probability $0.3(0.5)=0.15$. So $p=0.3$, and $P(\\text{at least one})=1-(0.7)(0.5)=0.65$.",
+   "rationales": {
+    "B": "This uses $p=0.5$, the other root of the equation, for which the probability that both machines jam is $0.35$, not less than $0.3$.",
+    "C": "This adds $p$ and $p+0.2$ with $p=0.3$ but does not subtract the probability that both machines jam.",
+    "D": "This is the probability that both machines jam with $p=0.3$, not the probability that at least one does."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent machines, an 'exactly one' equation giving a quadratic in p, a root rejected by a condition on 'both', then an 'at least one' request. Compound independent events and case rejection are not SAT probability."
   }
  ]
 }
