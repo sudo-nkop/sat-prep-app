@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-equations-two-var-1010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "passage": "| $x$ | $y$ |\n| $2k$ | 14 |\n| $5k$ | 8 |\n| $8k$ | 2 |",
+   "prompt": "The table shows three values of $x$ and their corresponding values of $y$, where $k$ is a positive constant and there is a linear relationship between $x$ and $y$. The relationship can be represented by the equation $4x + by = c$, where $b$ and $c$ are constants. What is the value of $c$ in terms of $k$?",
+   "choices": {
+    "A": "$18$",
+    "B": "$36$",
+    "C": "$18k$",
+    "D": "$36k$"
+   },
+   "answer": "D",
+   "explanation": "Every row of the table must satisfy $4x + by = c$. The first row gives $4(2k) + 14b = c$, or $8k + 14b = c$. The second row gives $4(5k) + 8b = c$, or $20k + 8b = c$. Both left sides equal $c$, so $8k + 14b = 20k + 8b$. Then $6b = 12k$ and $b = 2k$. Substitute into the first equation: $c = 8k + 14(2k) = 36k$. The third row confirms it: $4(8k) + 2k(2) = 36k$. If you start from the slope instead, $y = -\\frac{2}{k}x + 18$ becomes $2x + ky = 18k$, which must still be doubled so that the coefficient of $x$ is 4.",
+   "rationales": {
+    "A": "This is the $y$-intercept of the line, since $y = -\\frac{2}{k}x + 18$. In $4x + by = c$ the $y$-intercept is $\\frac{c}{b}$, not $c$.",
+    "B": "This treats the $x$-values as 2, 5 and 8, which is true only when $k = 1$. With $x$-values $2k$, $5k$ and $8k$, the constant keeps a factor of $k$.",
+    "C": "This is the constant in $2x + ky = 18k$, an equation of the same line. The given form has $4x$, so every term, including the constant, must be doubled."
+   },
+   "source": "original",
+   "reject_reason": "published: the maths and key 36k are right, but as I recall it this closely follows a College Board question bank item: a table with x-values -2s, -s, s and y-values 24, 21, 15, introduced as 'three values of x and their corresponding values of y, where s is a constant' with a linear relationship, answer 3x + sy = 18s. This has the same set-up sentence, the same multiples-of-a-constant x column, the same y-intercept 18 and the same Ax + (constant)y = 18(constant) structure; only the final rescaling to 4x is added. A replacement should use a different source for the constant (not a table of multiples of k with numeric y-values) and its own stem wording."
+  }
+ ]
+}

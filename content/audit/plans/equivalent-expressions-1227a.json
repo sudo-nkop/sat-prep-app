@@ -19,7 +19,11 @@
    "unlike": [
     "b-equivalent-expressions-0192: asks for one factor of $x^2 - 4y^2 + 6x + 9$ and needs regrouping; here the squares are already grouped and the point is the common factor of two differences of squares in a quotient.",
     "b-equivalent-expressions-0183 and b-equivalent-expressions-0201: quotients with unknown constants to match; this one has no constant to find."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed: only the key is equivalent; every wrong choice follows from its named slip; the conditions keep the denominator and the cancelled factor positive. No change."
+   }
   },
   {
    "id": "b-equivalent-expressions-1002",
@@ -28,19 +32,23 @@
    "type": "mc",
    "subskill": "Rewrite a weighted average, given in terms of constants, as one of the two constants minus a correction term.",
    "stem": "Which expression is equivalent to $\\dfrac{5p + qv}{v + 5}$?",
-   "setup": "A dairy mixes $5$ liters of milk that is $p$ percent fat by volume with $v$ liters of cream that is $q$ percent fat by volume, where $p < q$. The fat content of the mixture, in percent, is $\\dfrac{5p + qv}{v + 5}$. Put these sentences in the prompt and end with the stem. Choices: key $q - \\dfrac{5(q - p)}{v + 5}$; $q + \\dfrac{5(q - p)}{v + 5}$; $q + \\dfrac{5p}{v + 5}$; $p + \\dfrac{5(q - p)}{v + 5}$. State in the prompt that $p$ and $q$ are constants and $v > 0$.",
+   "setup": "A dairy mixes $5$ liters of milk that is $p$ percent fat by volume with $v$ liters of cream that is $q$ percent fat by volume, where $p < q$. The fat content of the mixture, in percent, is $\\dfrac{5p + qv}{v + 5}$. Put these sentences in the prompt and end with the stem. Choices: key $q - \\dfrac{5(q - p)}{v + 5}$; $q + \\dfrac{5(q - p)}{v + 5}$; $q + \\dfrac{5p}{v + 5}$; $q - \\dfrac{v(q - p)}{v + 5}$. State in the prompt that $p$ and $q$ are constants and $v > 0$.",
    "solution": "Build $q(v + 5)$ in the numerator: $5p + qv = q(v + 5) - 5q + 5p = q(v+5) - 5(q - p)$. Divide each part by $v + 5$: $q - \\dfrac{5(q-p)}{v+5}$. Sense check: the mixture must be less than $q$ percent fat, and with $v = 0$ the key gives $q - (q - p) = p$. Numeric check with $p = 4$, $q = 36$, $v = 3$: original $\\frac{20 + 108}{8} = 16$; key $36 - \\frac{160}{8} = 16$; the wrong choices give 56, 38.5 and 24.",
    "traps": [
     "Finds the correction $5(q - p)$ but loses its sign when subtracting $5q - 5p$ -> $q + \\dfrac{5(q - p)}{v + 5}$",
     "THE SHORTCUT THAT FAILS: splits the fraction and cancels $v$ in $\\dfrac{qv}{v + 5}$ to leave $q$ -> $q + \\dfrac{5p}{v + 5}$",
-    "Starts from $p$ and adds the milk's share, $\\frac{5}{v+5}$, of the difference instead of the cream's share, $\\frac{v}{v+5}$ -> $p + \\dfrac{5(q - p)}{v + 5}$"
+    "Takes away the cream's share, $\\frac{v}{v+5}$, of the difference $q - p$ instead of the milk's share, $\\frac{5}{v+5}$ -> $q - \\dfrac{v(q - p)}{v + 5}$"
    ],
    "why_this_level": "Level 3: the answer is in terms of other constants and needs a term added and taken away in the numerator. Splitting the fraction is natural and lands on a wrong choice.",
    "unlike": [
     "b-equivalent-expressions-0506: solves a blend formula for one quantity; this one rewrites the blend expression and solves for nothing.",
     "b-equivalent-expressions-0106: the same regrouping with numbers only ($\\frac{6x+1}{2x-1}$), no context and no constants in letters.",
     "b-equivalent-expressions-0233: writes a mean from words; here the expression is given. Do not ask for the form $p + \\frac{v(q-p)}{v+5}$: it is also equivalent, so it must not appear as a choice."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed. The key was the only choice with a minus sign, so I rewrote the last choice as q - v(q - p)/(v + 5), equal in value to the old one (24 in the check); its trap is now the swapped share. Only the key is equivalent."
+   }
   },
   {
    "id": "b-equivalent-expressions-1003",
@@ -49,19 +57,23 @@
    "type": "mc",
    "subskill": "Write the decrease in travel time as a fraction of the original time, when the speed rises by a fixed amount, and simplify to one variable.",
    "stem": "Which expression represents the decrease in travel time as a fraction of the current travel time?",
-   "setup": "A bus travels a route that is $d$ miles long at an average speed of $v$ miles per hour. If the bus's average speed were $10$ miles per hour greater, the travel time for the route would decrease. Then the stem. Choices: key $\\dfrac{10}{v + 10}$; $\\dfrac{10}{v}$; $\\dfrac{v}{v + 10}$; $\\dfrac{10}{2v + 10}$. Keep $d$ in the prompt; do not say that it cancels.",
-   "solution": "Current time $\\dfrac{d}{v}$; new time $\\dfrac{d}{v + 10}$. Decrease: $\\dfrac{d}{v} - \\dfrac{d}{v+10} = \\dfrac{10d}{v(v+10)}$. Divide by the current time: $\\dfrac{10d}{v(v+10)} \\cdot \\dfrac{v}{d} = \\dfrac{10}{v + 10}$. Check with $d = 120$, $v = 30$: 4 hours becomes 3 hours, a decrease of $\\frac14 = \\frac{10}{40}$; the wrong choices give $\\frac13$, $\\frac34$ and $\\frac17$.",
+   "setup": "A bus currently travels a route that is $d$ miles long at an average speed of $v$ miles per hour. If the bus's average speed were $10$ miles per hour greater, the travel time for the route would decrease. Then the stem. Choices: key $\\dfrac{10}{v + 10}$; $\\dfrac{10}{v}$; $\\dfrac{v}{v + 10}$; $\\dfrac{10d}{v(v + 10)}$. Keep $d$ in the prompt; do not say that it cancels.",
+   "solution": "Current time $\\dfrac{d}{v}$; new time $\\dfrac{d}{v + 10}$. Decrease: $\\dfrac{d}{v} - \\dfrac{d}{v+10} = \\dfrac{10d}{v(v+10)}$. Divide by the current time: $\\dfrac{10d}{v(v+10)} \\cdot \\dfrac{v}{d} = \\dfrac{10}{v + 10}$. Check with $d = 120$, $v = 30$: 4 hours becomes 3 hours, a decrease of $\\frac14 = \\frac{10}{40}$; the wrong choices give $\\frac13$, $\\frac34$ and $1$.",
    "traps": [
     "THE SHORTCUT THAT FAILS: the speed rises by the fraction $\\frac{10}{v}$, so assumes the time falls by the same fraction -> $\\dfrac{10}{v}$",
     "Divides the new time by the current time and stops, which gives the fraction of the time that remains -> $\\dfrac{v}{v + 10}$",
-    "Divides the decrease by the sum of the two travel times instead of by the current time alone -> $\\dfrac{10}{2v + 10}$"
+    "Finds the decrease in travel time, in hours, and stops without dividing by the current time -> $\\dfrac{10d}{v(v + 10)}$"
    ],
    "why_this_level": "Level 3: the base changes (time, not speed), the answer is in terms of $v$, and the natural proportional shortcut is a listed choice.",
    "unlike": [
     "b-equivalent-expressions-0239: the change between two fractions of a jar, with no division by the original amount.",
     "b-equivalent-expressions-0524: adds work rates; no relative change.",
     "b-ratios-rates-units-0234 and b-ratios-rates-units-0197: numeric speed and time problems that solve for a value; this one asks for an expression in $v$."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed. Replaced the choice 10/(2v + 10), an unlikely mistake, with the decrease in hours, 10d/(v(v + 10)), where students really stop early. Added 'currently' so that 'current travel time' is clear."
+   }
   },
   {
    "id": "b-equivalent-expressions-1004",
@@ -70,8 +82,8 @@
    "type": "mc",
    "subskill": "Rewrite a quadratic model in terms of a new variable measured from the vertex.",
    "stem": "Which expression gives the ball's height, in meters, $u$ seconds after the ball reaches its maximum height, where $0 \\le u \\le 2$?",
-   "setup": "A machine launches a ball upward. The height of the ball, in meters, $t$ seconds after launch is modeled by $3 + 20t - 5t^2$. (The ball is still in the air until after $t = 4$.) Then the stem. Choices: key $23 - 5u^2$; $23 - 5(u - 2)^2$; $23 + 20u - 5u^2$; $3 - 5u^2$. Do not include the vertex form or the time of the maximum in the prompt. Leave out the bracketed note.",
-   "solution": "Complete the square: $3 + 20t - 5t^2 = 23 - 5(t - 2)^2$, so the maximum, 23 meters, is at $t = 2$. A time $u$ seconds after that is $t = u + 2$, so $t - 2 = u$ and the height is $23 - 5u^2$. Check at $u = 1$ ($t = 3$): $3 + 60 - 45 = 18 = 23 - 5$; the wrong choices give 18, 38 and $-2$ at $u = 1$, so check the second choice at $u = 0$, where it gives 3 instead of 23.",
+   "setup": "A machine launches a ball upward. The height of the ball, in meters, $t$ seconds after launch is modeled by $3 + 20t - 5t^2$. (The ball is still in the air until after $t = 4$.) Then the stem. Choices: key $23 - 5u^2$; $23 - 5(u - 2)^2$; $23 + 20u - 5u^2$; $3 - 5u^2$. Do not include the vertex form or the time of the maximum in the prompt. Leave out the bracketed note. Say 'height above the ground'.",
+   "solution": "Complete the square: $3 + 20t - 5t^2 = 23 - 5(t - 2)^2$, so the maximum, 23 meters, is at $t = 2$. A time $u$ seconds after that is $t = u + 2$, so $t - 2 = u$ and the height is $23 - 5u^2$. Check at $u = 1$ ($t = 3$): $3 + 60 - 45 = 18 = 23 - 5$; at $u = 1$ the choices $23 + 20u - 5u^2$ and $3 - 5u^2$ give 38 and $-2$. The choice $23 - 5(u - 2)^2$ also gives 18 at $u = 1$, so test it at $u = 0$, where it gives 3 instead of 23.",
    "traps": [
     "THE SHORTCUT THAT FAILS: finds the vertex form and swaps $t$ for $u$ without moving the starting time, so the squared term still counts from launch -> $23 - 5(u - 2)^2$",
     "Replaces the starting height 3 with the maximum height 23 but keeps the launch term $20t$, as if the ball were still moving up at the maximum -> $23 + 20u - 5u^2$",
@@ -82,49 +94,61 @@
     "b-equivalent-expressions-0234: gives the substitution $u = x + 3$ outright; here the student has to find it from the context.",
     "b-equivalent-expressions-0131: asks which form displays the maximum; here that form is a trap.",
     "b-nonlinear-functions-0093: asks for a number of seconds after the maximum, not for an expression."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed: only the key matches h(u + 2); the ball is in the air until about t = 4.14, so 0 <= u <= 2 is safe. Clarified the check, since one wrong choice agrees with the key at u = 1."
+   }
   },
   {
    "id": "b-equivalent-expressions-1005",
    "replaces": "b-equivalent-expressions-0121",
    "difficulty": 3,
    "type": "free-response",
-   "subskill": "Find the constant that makes a rational expression have the same value for every value of the variable.",
-   "stem": "For all $x > 0$, the value of the expression $\\dfrac{kx + 12}{6x + 8}$, where $k$ is a constant, does not depend on $x$. What is the value of $k$?",
-   "setup": "No context. The stem is the whole question; free response, accept 9 only. Do not give the constant value (1.5) in the prompt.",
-   "solution": "If the value is always some constant $c$, then $kx + 12 = c(6x + 8) = 6cx + 8c$ for all $x > 0$. So $8c = 12$, $c = \\frac32$, and $k = 6c = 9$. Structure: the numerator must be a multiple of the denominator, $9x + 12 = \\frac32(6x + 8)$. Check: $x = 1$ gives $\\frac{21}{14} = 1.5$; $x = 2$ gives $\\frac{30}{20} = 1.5$.",
+   "subskill": "Find the positive constant, used in both the numerator and the denominator, that makes a rational expression have the same value for every value of the variable.",
+   "stem": "For all $x > 0$, the value of the expression $\\dfrac{8x + k}{kx + 18}$, where $k$ is a positive constant, does not depend on $x$. What is the value of $k$?",
+   "setup": "No context. The stem is the whole question; free response, accept 12 only. Do not give the constant value ($\\frac23$) in the prompt.",
+   "solution": "If the value is always some constant $c$, then $8x + k = c(kx + 18) = ckx + 18c$ for all $x > 0$, so $8 = ck$ and $k = 18c$. Then $c = \\frac{8}{k} = \\frac{k}{18}$, so $k^2 = 144$, and $k = 12$ because $k$ is positive. Structure: the numerator must be a multiple of the denominator, $8x + 12 = \\frac23(12x + 18)$. Check: $x = 1$ gives $\\frac{20}{30} = \\frac23$; $x = 3$ gives $\\frac{36}{54} = \\frac23$.",
    "traps": [
-    "THE SHORTCUT THAT FAILS: makes the $x$-terms match so that they 'cancel' -> 6 (then $\\frac{6x+12}{6x+8}$ is $\\frac{18}{14}$ at $x = 1$ but $\\frac{24}{20}$ at $x = 2$)",
-    "Uses equal differences instead of equal ratios: $12 - 8 = 4$, so $6 + 4$ -> 10",
-    "Finds the constant value of the expression, $\\frac{12}{8}$, and stops -> 1.5"
+    "THE SHORTCUT THAT FAILS: makes the $x$-terms match so that they 'cancel' -> 8 (then $\\frac{8x + 8}{8x + 18}$ is $\\frac{16}{26}$ at $x = 1$ but $\\frac{24}{34}$ at $x = 2$); matching the constants instead -> 18",
+    "Uses equal differences instead of equal ratios: $8 - k = k - 18$ -> 13",
+    "Finds $k^2 = 8 \\cdot 18$ and stops -> 144"
    ],
-   "why_this_level": "Level 3: an unknown constant and a condition ('does not depend on $x$') that the student must turn into a proportion. Short to solve once the numerator is seen as a multiple of the denominator.",
+   "why_this_level": "Level 3: an unknown constant that appears twice and a condition ('does not depend on $x$') that the student must turn into a proportion. Matching like parts, the natural shortcut, fails. Short to solve once the numerator is seen as a multiple of the denominator.",
    "unlike": [
     "b-equivalent-expressions-0241 and b-equivalent-expressions-0190: polynomial identities in which an $x$-term must vanish; this is a ratio of linear expressions.",
     "b-equivalent-expressions-0201: a quadratic quotient that shares one linear factor.",
     "b-linear-systems-0187: a system in which a combination does not depend on $k$; different skill and different work."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "The original (k only in the numerator) was a one-step proportion, nearer level 2. Put k in both parts: k^2 = 144, k = 12 (computed; positive k makes it unique). Rewrote the traps."
+   }
   },
   {
    "id": "b-equivalent-expressions-1006",
    "replaces": "b-equivalent-expressions-0062",
    "difficulty": 2,
    "type": "free-response",
-   "subskill": "Substitute two named expressions into a combination, expand and collect one coefficient.",
-   "stem": "If $p = 2x + 3$ and $q = x^2 - 5x$, the expression $p^2 - 3q$ is equivalent to $ax^2 + bx + c$, where $a$, $b$, and $c$ are constants. What is the value of $b$?",
-   "setup": "No context. The stem is the whole question; free response, accept 27 only.",
-   "solution": "$p^2 = (2x + 3)^2 = 4x^2 + 12x + 9$ and $3q = 3x^2 - 15x$. Then $p^2 - 3q = 4x^2 + 12x + 9 - 3x^2 + 15x = x^2 + 27x + 9$, so $b = 27$. Check at $x = 1$: $p = 5$, $q = -4$, $25 + 12 = 37 = 1 + 27 + 9$.",
+   "subskill": "Substitute two named expressions into a combination, choose the multiple that removes the squared term, and collect the linear coefficient.",
+   "stem": "If $p = 2x + 3$ and $q = x^2 - 5x$, the expression $p^2 - kq$, where $k$ is a constant, is equivalent to $bx + c$, where $b$ and $c$ are constants. What is the value of $b$?",
+   "setup": "No context. The stem is the whole question; free response, accept 32 only.",
+   "solution": "$p^2 = (2x + 3)^2 = 4x^2 + 12x + 9$ and $kq = kx^2 - 5kx$. The result has no $x^2$-term, so $4 - k = 0$ and $k = 4$. Then $p^2 - 4q = 4x^2 + 12x + 9 - 4x^2 + 20x = 32x + 9$, so $b = 32$. Check at $x = 1$: $p = 5$, $q = -4$, $25 + 16 = 41 = 32 + 9$.",
    "traps": [
-    "Squares term by term, $(2x + 3)^2 = 4x^2 + 9$, and loses the middle term -> 15",
-    "Subtracts $15x$ instead of adding it, because the minus sign reaches only the first term of $3q$ -> $-3$",
-    "Multiplies only the first term of $q$ by 3, so uses $12x + 5x$ -> 17"
+    "Squares term by term, $(2x + 3)^2 = 4x^2 + 9$, and loses the middle term -> 20",
+    "Subtracts $20x$ instead of adding it, because the minus sign reaches only the first term of $4q$ -> $-8$",
+    "Multiplies only the first term of $q$ by 4, so uses $12x + 5x$ -> 17; or stops at the value of $k$ -> 4"
    ],
-   "why_this_level": "Level 2: one substitution, a binomial square and a distributed $-3$; each of the three common slips gives a believable number.",
+   "why_this_level": "Level 2: a binomial square, one easy value to find first ($k = 4$) and a distributed $-4$. No tempting shortcut hides the idea, so it isn't level 3; the common slips each give a believable number.",
    "unlike": [
-    "c-equivalent-expressions-023 (open PR): subtracts two products already written out, and the $x^2$-terms cancel; this one uses named expressions and a multiple of the second.",
+    "c-equivalent-expressions-023 (open PR): subtracts two products already written out and asks for the constant; here the expressions are named and the student first finds the multiple that removes $x^2$.",
     "b-equivalent-expressions-0171: a difference of two squares of binomials; no named expressions.",
     "b-equivalent-expressions-0224 (open PR, level 2): replaces a power of 2 by a letter; no polynomials."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "The original was a plain expansion. Replaced the given 3 by a constant k fixed by the missing x^2-term, so there is a value to find first. Computed: k = 4, b = 32; traps 20, -8, 17 and 4 all follow from their slips."
+   }
   },
   {
    "id": "b-equivalent-expressions-1007",
@@ -144,7 +168,11 @@
    "unlike": [
     "b-equivalent-expressions-0001 and b-equivalent-expressions-0013: add or subtract trinomials in $x$; the slip there is the minus sign, and unlike terms are obvious.",
     "b-equivalent-expressions-0016: multiplies two monomials in $a$ and $b$; here nothing is multiplied."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed; one correct choice and each wrong choice matches its slip. A plain form, but standard on the exam and like terms in two variables are missing from the bank. No change."
+   }
   },
   {
    "id": "b-equivalent-expressions-1008",
@@ -165,7 +193,11 @@
     "b-linear-functions-0042: interprets an intercept point of a graph of a draining tank; here the student interprets a factor in an equivalent form.",
     "c-linear-functions-003: interprets the rate in a rental model.",
     "b-equivalent-expressions-0227 and b-equivalent-expressions-0229 (open PRs): expand a context expression and ask for no meaning."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "120 - 8n = 8(15 - n) checked; 15 has one defensible meaning and each wrong choice is the meaning of another quantity (15 - n, 8, 120). Easy but asks for a real decision. No change."
+   }
   },
   {
    "id": "b-equivalent-expressions-1009",
@@ -186,7 +218,11 @@
     "b-equivalent-expressions-0214 (open PR, level 2): four separate terms with a constant $a$, so the student has to do the grouping; here the common binomial is visible.",
     "b-equivalent-expressions-0022: $x(x + 4) - 3(x - 2)$ has no common binomial and has to be expanded.",
     "c-equivalent-expressions-004: takes out a monomial factor."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed; only the key is equivalent. The bank has no visible common binomial at this level. No change."
+   }
   },
   {
    "id": "b-equivalent-expressions-1010",
@@ -207,7 +243,11 @@
     "b-equivalent-expressions-0229 (open PR): distributes 0.4 over $d - 3$ and adds a separate constant; here the fraction multiplies the whole expression and comes from words.",
     "b-equivalent-expressions-0052: divides a cost by the variable $n$.",
     "c-linear-functions-003: interprets a slope in a rental cost; nothing is rewritten."
-   ]
+   ],
+   "review": {
+    "ok": true,
+    "note": "Computed: 6h + 15 only; wrong choices are the two partial distributions and the unpaid quarter. No fraction-of-a-whole-charge item in the bank. No change."
+   }
   }
  ]
 }

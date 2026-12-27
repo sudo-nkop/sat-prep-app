@@ -1,0 +1,87 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-systems-1001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$3x - 5y = 8$\n$10y = 6x - 16$\n\nWhich ordered pair $(x, y)$ is a solution to the given system for every real number $r$?",
+   "choices": {
+    "A": "$(3r + 1, 5r - 1)$",
+    "B": "$(5r - 1, 3r + 1)$",
+    "C": "$(5r + 1, 3r - 1)$",
+    "D": "$(1 - 5r, 3r - 1)$"
+   },
+   "answer": "C",
+   "explanation": "Rewrite the second equation as $6x - 10y = 16$. This is twice the first equation, so both equations describe the same line, and every point on $3x - 5y = 8$ is a solution to the system. The correct pair must therefore satisfy $3x - 5y = 8$ no matter what $r$ is. Substitute $x = 5r + 1$ and $y = 3r - 1$: $3(5r + 1) - 5(3r - 1) = 15r + 3 - 15r + 5 = 8$. The $r$ terms cancel and the constants give 8, so $(5r + 1, 3r - 1)$ works for every $r$. Testing one value isn't enough: at $r = 0$, three of the four choices give the point $(1, -1)$, which is a solution. The slope agrees too: the line has slope $\\frac{3}{5}$, so $y$ increases by 3 when $x$ increases by 5.",
+   "rationales": {
+    "A": "This reverses the changes in $x$ and $y$ that go with a slope of $\\frac{3}{5}$. Substituting gives $3(3r + 1) - 5(5r - 1) = 8 - 16r$, which equals 8 only when $r = 0$.",
+    "B": "The $r$ terms cancel, but the signs of the constants are switched. Substituting gives $3(5r - 1) - 5(3r + 1) = -8$, not 8, so these points lie on a parallel line.",
+    "D": "This works at $r = 0$, but the $r$ terms don't cancel: $3(1 - 5r) - 5(3r - 1) = 8 - 30r$. The points move along a line with slope $-\\frac{3}{5}$ instead of $\\frac{3}{5}$."
+   }
+  },
+  {
+   "id": "b-linear-systems-1003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| $x$ | $y$ |\n| $-1$ | $7$ |\n| $2$ | $1$ |\n| $5$ | $-5$ |",
+   "prompt": "The table shows three values of $x$ and their corresponding values of $y$ for a linear equation in two variables. Which equation, together with the linear equation represented by the table, forms a system that has no solution?",
+   "choices": {
+    "A": "$4x + 2y = 7$",
+    "B": "$x + 2y = 9$",
+    "C": "$2x - y = 4$",
+    "D": "$6x + 3y = 15$"
+   },
+   "answer": "A",
+   "explanation": "A system of two linear equations has no solution when the lines have the same slope but are different lines. From the table, the slope is $\\frac{1 - 7}{2 - (-1)} = \\frac{-6}{3} = -2$. Using the point $(2, 1)$, $1 = -2(2) + b$ gives $b = 5$, so the table represents $y = -2x + 5$, or $2x + y = 5$. Solving $4x + 2y = 7$ for $y$ gives $y = -2x + \\frac{7}{2}$, which has the same slope and a different $y$-intercept, so the lines are parallel and never meet. Matching the slope isn't enough: $6x + 3y = 15$ also has slope $-2$, but it simplifies to $2x + y = 5$, the table's own line. A quick check is to substitute a point from the table: a parallel line can't contain it.",
+   "rationales": {
+    "B": "This comes from dividing the change in $x$ by the change in $y$, which gives $-\\frac{1}{2}$ instead of $-2$. The slopes differ, so the lines meet at one point, $(\\frac{1}{3}, \\frac{13}{3})$.",
+    "C": "The minus sign before $y$ makes the slope look negative, but $y = 2x - 4$ has slope 2, not $-2$. The lines meet at one point, $(\\frac{9}{4}, \\frac{1}{2})$.",
+    "D": "The slope is $-2$, but dividing the equation by 3 gives $2x + y = 5$, the same line as the table's. That system has infinitely many solutions, not zero."
+   }
+  },
+  {
+   "id": "b-linear-systems-1004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "$12t + 8p = 340$\n$12t - 8p = 20$\n\nLast year, a conservator at a museum treated $t$ textiles and $p$ paintings. The conservator spent 12 hours on each textile and 8 hours on each painting. The given system of equations represents this situation. Which of the following is the best interpretation of the equation $12t - 8p = 20$ in this context?",
+   "choices": {
+    "A": "The conservator treated 20 more textiles than paintings.",
+    "B": "The conservator spent a total of 20 more hours on the textiles than on the paintings.",
+    "C": "The conservator spent a total of 20 more hours on the paintings than on the textiles.",
+    "D": "The conservator spent 20 more hours on each textile than on each painting."
+   },
+   "answer": "B",
+   "explanation": "Work out what each term means before reading the whole equation. The conservator spent 12 hours on each of $t$ textiles, so $12t$ is the total number of hours spent on textiles. In the same way, $8p$ is the total number of hours spent on paintings. The equation $12t - 8p = 20$ says that the textile total minus the painting total is 20, so the textiles took a total of 20 more hours than the paintings. The tempting mistake is to compare $t$ and $p$ themselves, but those are numbers of objects, and the equation subtracts hours.",
+   "rationales": {
+    "A": "This would be the equation $t - p = 20$. It ignores the 12 and the 8, which turn the numbers of objects into total hours.",
+    "C": "This reverses the subtraction. More total hours on the paintings would be written $8p - 12t = 20$, with the painting hours first.",
+    "D": "This compares the time for one textile with the time for one painting, but that difference is $12 - 8 = 4$ hours. The terms $12t$ and $8p$ are totals for all the objects."
+   }
+  },
+  {
+   "id": "b-linear-systems-1005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "During one pass over a ground station, a weather satellite sent only visible-light images and infrared images. Each visible-light image is 4 megabytes in size, and each infrared image is 2 megabytes in size. The total size of all the images was 560 megabytes. The equation $4v + 2n = 560$ represents this total, where $v$ is the number of visible-light images and $n$ is the number of infrared images sent. The total size, in megabytes, of the visible-light images was 3 times the total size, in megabytes, of the infrared images. How many visible-light images did the satellite send?",
+   "answer": "105",
+   "explanation": "The last condition compares total sizes, not numbers of images. The visible-light images have a total size of $4v$ megabytes and the infrared images have a total size of $2n$ megabytes, so $4v = 3(2n)$. Substitute $3(2n)$ for $4v$ in the given equation: $6n + 2n = 560$, so $8n = 560$ and $n = 70$. Then $4v = 6(70) = 420$, so $v = 105$. Check: $4(105) + 2(70) = 420 + 140 = 560$, and $420 = 3(140)$. Writing $v = 3n$ instead compares the numbers of images and leads to 120, which is wrong. The number 70 counts the infrared images, and 420 is the total size of the visible-light images, not how many there are."
+  }
+ ]
+}

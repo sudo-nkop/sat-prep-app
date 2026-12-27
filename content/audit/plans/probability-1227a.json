@@ -1,0 +1,175 @@
+{
+ "topic": "probability",
+ "blueprints": [
+  {
+   "id": "b-probability-1002",
+   "replaces": "b-probability-0044",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read a conditional probability from a complete two-way table when the condition is a column heading and its total is printed.",
+   "stem": "Given that a donor selected at random from these 150 donors has Rh-negative blood, what is the probability that the donor has type O blood?",
+   "setup": "Table, in this order, all totals printed:\n| Blood type | Rh positive | Rh negative | Total |\n| O | 50 | 10 | 60 |\n| A | 51 | 9 | 60 |\n| B | 17 | 3 | 20 |\n| AB | 8 | 2 | 10 |\n| Total | 126 | 24 | 150 |\nText: a blood drive recorded the blood type and the Rh factor (positive or negative) of each of its 150 donors. The results are shown in the table. No medical claim beyond that.",
+   "solution": "'Given that ... Rh-negative' limits the group to the Rh negative column, total 24. Of those, 10 are type O. 10/24 = 5/12. Key: 5/12. All choices are fractions in lowest terms.",
+   "traps": [
+    "Uses the type O row total, 60, as the denominator (reverses the condition): 10/60 -> 1/6",
+    "Ignores 'given that' and divides by all donors: 10/150 -> 1/15",
+    "Finds the probability that a donor is Rh negative and ignores the blood type: 24/150 -> 4/25"
+   ],
+   "why_this_level": "Level 1: one decision (which total is the denominator) and one division, with both numbers printed in the table.",
+   "unlike": "b-probability-0032 (condition is a row, 'if one of the tomato seeds is selected'); b-probability-0076 (row); c-probability-003 (no printed totals, condition is a column of a 2-by-2 table). Here the words 'given that' point to a column, and there are four rows."
+  },
+  {
+   "id": "b-probability-1003",
+   "replaces": "b-probability-0018",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a stated probability in context: name the group it describes and what share of that group has the property.",
+   "stem": "Which of the following is the best interpretation of $0.08$ in this context?",
+   "setup": "Text: Last year a pottery studio fired 350 bowls in its kiln. If one of these bowls is selected at random, the probability that it cracked during firing is $0.08$. No table. Four choices, each one sentence of about the same length:\nKey: 'Of the bowls the studio fired last year, 8% cracked during firing.'\nWrong 1: 'Of the pieces that cracked during firing last year, 8% were bowls.'\nWrong 2: 'Of the 350 bowls the studio fired last year, 8 cracked during firing.'\nWrong 3: 'Of the times the studio used its kiln last year, 8% cracked at least one bowl.'\nWrite percents as $8\\%$.",
+   "solution": "A probability of 0.08 for one random selection from the 350 bowls means that 0.08, or 8%, of those bowls have the property 'cracked during firing' (0.08 x 350 = 28 bowls). The group is the bowls fired last year, and the unit is a bowl. Key: the sentence starting 'Of the bowls the studio fired last year, 8%'.",
+   "traps": [
+    "Reverses the group and the property (share of cracked pieces that are bowls) -> Wrong 1",
+    "Reads 0.08 as a count of 8 bowls; the count is 0.08 x 350 = 28 -> Wrong 2",
+    "Changes the unit from a bowl to a use of the kiln; the selection is of a bowl, not of a firing -> Wrong 3"
+   ],
+   "why_this_level": "Level 1: one idea, no calculation needed; the group is named in the sentence that gives the probability.",
+   "unlike": "b-probability-0007 and b-probability-0102 (probability times or into a count). No live question asks what a probability means. The explanation should mention that 28 bowls cracked, so that the count trap is settled."
+  },
+  {
+   "id": "b-probability-1004",
+   "replaces": "b-probability-0011",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equation that represents a probability when the total is a known count plus an unknown count.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Text: A parking garage has 45 reserved spaces and $x$ other spaces. If one of the spaces in the garage is selected at random, the probability that it is reserved is $\\frac{3}{20}$. Choices are four equations, all of the form fraction $=\\frac{3}{20}$. The question doesn't ask for x.",
+   "solution": "Favorable count: 45 reserved spaces. Total: 45 + x spaces. So 45/(45 + x) = 3/20. Key: \\frac{45}{45+x}=\\frac{3}{20}. (Check: x = 255, total 300, and 45/300 = 3/20.)",
+   "traps": [
+    "Compares reserved spaces with the other spaces instead of all spaces (part to part) -> \\frac{45}{x}=\\frac{3}{20}",
+    "Puts the spaces that are not reserved in the numerator -> \\frac{x}{45+x}=\\frac{3}{20}",
+    "Turns the fraction over, total over favorable; this can't equal a number less than 1 -> \\frac{45+x}{45}=\\frac{3}{20}"
+   ],
+   "why_this_level": "Level 1: one translation from a short situation, and no equation to solve. The only decision is what the total is.",
+   "unlike": "b-probability-0043 (mystery books and 15 others: solve for the count of the kind that was selected) and b-probability-0019 (find the total). Here the unknown is the other kind, and the student picks the model instead of solving. Don't change the ask to 'what is x'."
+  },
+  {
+   "id": "b-probability-1005",
+   "replaces": "b-probability-0042",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find the missing entry of a complete probability distribution from the fact that the probabilities of all the types add to 1.",
+   "stem": "What is the probability that the selected vehicle is a motorcycle?",
+   "setup": "Table:\n| Type of vehicle | Probability |\n| Car | 0.58 |\n| Pickup truck | 0.21 |\n| Delivery truck | 0.09 |\n| Bus | 0.04 |\n| Motorcycle | |\nText: A traffic counter recorded every vehicle that crossed a bridge one morning. Each vehicle was exactly one of the five types in the table. The table shows, for four of the types, the probability that a vehicle selected at random from those recorded is of that type.",
+   "solution": "Every recorded vehicle is one of the five types, so the five probabilities add to 1. 0.58 + 0.21 + 0.09 + 0.04 = 0.92, and 1 - 0.92 = 0.08. Key: .08; also accept 0.08, 2/25 and 8/100.",
+   "traps": [
+    "Adds the four given probabilities and stops -> .92",
+    "Misplaces the decimal in the subtraction -> .8",
+    "Leaves out the bus row and subtracts 0.88 from 1 -> .12"
+   ],
+   "why_this_level": "Level 1: one idea (the probabilities add to 1) and one routine sum and subtraction.",
+   "unlike": "b-probability-0010 (complement of a single probability, no table) and b-probability-0016 (spinner sectors). No live question gives a table of probabilities with one entry to complete."
+  },
+  {
+   "id": "b-probability-1006",
+   "replaces": "b-probability-0121",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find a conditional probability from a table when the condition covers two rows, so that two cells and two row totals must be added.",
+   "stem": "If one of the surveyed residents who are at least 40 years old is selected at random, what is the probability that the resident is in favor of the plan?",
+   "setup": "Table, all totals printed:\n| Age (years) | In favor | Opposed | No opinion | Total |\n| 18 to 29 | 33 | 36 | 11 | 80 |\n| 30 to 39 | 47 | 8 | 5 | 60 |\n| 40 to 59 | 48 | 30 | 22 | 100 |\n| 60 or older | 42 | 12 | 6 | 60 |\n| Total | 170 | 86 | 44 | 300 |\nText: A town surveyed 300 residents, all at least 18 years old, about a plan to add a ferry route across its harbor. The table shows the results by age.",
+   "solution": "At least 40 years old means the rows 40 to 59 and 60 or older. Denominator: 100 + 60 = 160. In favor in those rows: 48 + 42 = 90. 90/160 = 9/16 = 0.5625. Key: 9/16; also accept .5625 (0.5625 is too long for the answer box).",
+   "traps": [
+    "Uses only the 40 to 59 row: 48/100 -> .48",
+    "Divides by everyone surveyed: 90/300 -> 3/10",
+    "Averages the two row probabilities, 0.48 and 0.70, as if the rows were the same size -> .59"
+   ],
+   "why_this_level": "Level 2: the phrase 'at least 40 years old' has to be translated into two rows before the usual division, and three slips give believable entries.",
+   "unlike": "b-probability-0032 and b-probability-0076 (condition is one row); b-probability-0222 (percents by age group, asks for an age group among users); b-two-variable-data-0131 (condition is an 'or' of a row and a column). Here the table has no row for the condition."
+  },
+  {
+   "id": "b-probability-1007",
+   "replaces": "b-probability-0062",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Work out which selection and event a given probability describes by checking the group in the denominator.",
+   "stem": "Which of the following probabilities is equal to $\\frac{2}{5}$?",
+   "setup": "Table, all totals printed:\n| Rock type | Coast | Inland | Total |\n| Sedimentary | 18 | 42 | 60 |\n| Igneous | 27 | 33 | 60 |\n| Total | 45 | 75 | 120 |\nText: A geology class classified 120 rock samples by rock type and by where each sample was collected. The results are shown in the table. The four choices are parallel phrases:\nKey: 'The probability that a sample selected at random from the coast samples is sedimentary'\nWrong 1: 'The probability that a sample selected at random from the sedimentary samples is from the coast'\nWrong 2: 'The probability that a sample selected at random from all 120 samples is a sedimentary sample from the coast'\nWrong 3: 'The probability that a sample selected at random from the coast samples is igneous'",
+   "solution": "Key: the coast column has 45 samples and 18 of them are sedimentary, so 18/45 = 2/5. The other three are 18/60 = 3/10, 18/120 = 3/20 and 27/45 = 3/5. Key: the coast samples / sedimentary phrase.",
+   "traps": [
+    "Swaps the group and the event; the value is 18/60 = 3/10 -> Wrong 1",
+    "Treats 'sedimentary and coast' among all samples as the same as the conditional; the value is 18/120 = 3/20 -> Wrong 2",
+    "Finds the right group but the other rock type; the value is 27/45 = 3/5 -> Wrong 3"
+   ],
+   "why_this_level": "Level 2: the student works backwards from a value, and three choices use the same cell or the same column. The reduced fraction 2/5 hides the table numbers, so each denominator must be checked.",
+   "unlike": "b-probability-0169 (which statement is true, mostly comparisons of likelihood) and b-probability-0151 (which row has the greatest rate). Here one value is given and the choices differ only in group and event. Keep the value as 2/5, not 18/45, which would give the cells away."
+  },
+  {
+   "id": "b-probability-1008",
+   "replaces": "b-probability-0103",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find a conditional probability from a table whose entries are percents of the whole group, when the condition is a column that isn't half of the whole and has no printed total.",
+   "stem": "If one of the homes built before 1980 is selected at random, what is the probability that it is heated with oil?",
+   "setup": "Table (no totals printed):\n| Heating source | Built before 1980 | Built in 1980 or later |\n| Gas | 28% | 26% |\n| Electricity | 8% | 23% |\n| Oil | 12% | 3% |\nText: Each home in a certain county is heated with exactly one of three sources. The table shows the percent of all the homes in the county that are in each category. For example, 28% of all the homes in the county were built before 1980 and are heated with gas. (Keep this example sentence: it removes any doubt that the percents are of all homes.) Choices are decimals: 0.12, 0.15, 0.25, 0.80.",
+   "solution": "Homes built before 1980 make up 28% + 8% + 12% = 48% of all homes. Homes built before 1980 and heated with oil are 12% of all homes. 12/48 = 0.25. Key: 0.25. (All six entries add to 100%.)",
+   "traps": [
+    "Reads the cell, which is a share of all homes and not of the older homes -> 0.12",
+    "Adds the oil row and ignores the condition: 12% + 3% -> 0.15",
+    "Reverses the condition, the share of oil-heated homes that were built before 1980: 12/15 -> 0.80"
+   ],
+   "why_this_level": "Level 2: two steps. The column total has to be found first, and the printed 12% looks like the answer already.",
+   "unlike": "b-probability-0101 (decimals with printed totals, and the column is exactly 0.50, so the answer is double the cell). Here the total is not printed and is 48%. b-probability-0222 and b-probability-0273 give percents within each group instead of percents of the whole."
+  },
+  {
+   "id": "b-probability-1009",
+   "replaces": "b-probability-0161",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the greatest possible probability above a cutoff that falls inside an interval of a grouped frequency table.",
+   "stem": "If one of these films is selected at random, what is the greatest possible value of the probability that its running time is more than 25 minutes?",
+   "setup": "Table:\n| Running time (minutes) | Number of films |\n| More than 0 and at most 10 | 4 |\n| More than 10 and at most 20 | 6 |\n| More than 20 and at most 30 | 8 |\n| More than 30 and at most 40 | 12 |\n| More than 40 and at most 50 | 10 |\nText: The table summarizes the running times of the 40 short films shown at a festival. Choices are fractions in lowest terms: 1/4, 11/20, 13/20, 3/4.",
+   "solution": "The 12 + 10 = 22 films in the last two intervals are certainly longer than 25 minutes. The 8 films in the interval from 20 to 30 may or may not be; the probability is greatest when all 8 are longer than 25 minutes. (22 + 8)/40 = 30/40 = 3/4. Key: 3/4.",
+   "traps": [
+    "Counts only the intervals that lie completely above 25, which gives the least possible value: 22/40 -> 11/20",
+    "Assumes the 8 films are split evenly at the middle of their interval: (22 + 4)/40 -> 13/20",
+    "Counts the films that are certainly 25 minutes or less instead: (4 + 6)/40 -> 1/4"
+   ],
+   "why_this_level": "Level 2: the sum is routine, but the student must decide what the grouped data allow for the interval that contains the cutoff.",
+   "unlike": "b-probability-0009 and b-probability-0046 (exact counts at or above a cutoff) and b-probability-0202 (possible overlap of two sets). No live question uses grouped intervals. Don't ask for 'the probability', since the table doesn't fix it."
+  },
+  {
+   "id": "b-probability-1010",
+   "replaces": "b-probability-0093",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use the right row of a sample's two-way table to estimate a count in the matching part of the population.",
+   "stem": "Based on the sample, how many of the city's 3,600 sodium streetlights would be expected to need repair?",
+   "setup": "Table, all totals printed:\n| Type of streetlight | Needs repair | Does not need repair | Total |\n| LED | 7 | 133 | 140 |\n| Sodium | 9 | 51 | 60 |\n| Total | 16 | 184 | 200 |\nText: A city inspected a random sample of 200 of its streetlights. The table shows the type of each streetlight in the sample and whether it needs repair. The city has a total of 3,600 sodium streetlights.",
+   "solution": "Only the Sodium row matches the group of 3,600. In the sample, 9 of 60 sodium streetlights need repair, so the probability that a sodium streetlight needs repair is estimated as 9/60 = 0.15. 0.15 x 3,600 = 540. Key: 540.",
+   "traps": [
+    "Uses the rate for the whole sample, 16/200 = 0.08 -> 288",
+    "Uses the sodium streetlights that need repair out of all 200 streetlights, 9/200 = 0.045 -> 162",
+    "Uses the LED row, 7/140 = 0.05 -> 180"
+   ],
+   "why_this_level": "Level 2: two steps, and the student must choose the denominator that matches the population in the question before scaling up.",
+   "unlike": "b-probability-0023 and b-probability-0108 (one sample proportion scaled up, with no choice of group) and b-probability-0166 (two machines, each with its own sample). Here one sample has two types and a tempting overall rate."
+  },
+  {
+   "id": "b-probability-1011",
+   "replaces": "b-probability-0187",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use a given conditional probability to write a missing table entry as a multiple of a constant, then find a different conditional probability in which the constant cancels.",
+   "stem": "If one of the museum's drawings is selected at random, what is the probability that it is on display?",
+   "setup": "Table (one entry missing, no totals):\n| Type of work | On display | In storage |\n| Oil painting | $4k$ | $10k$ |\n| Watercolor | $2k$ | $8k$ |\n| Drawing | | $12k$ |\nText: The table shows the numbers of oil paintings, watercolors and drawings in a museum's collection, where $k$ is a positive integer. One entry is missing. Every work in the collection is one of these three types and is either on display or in storage. If one of the works on display is selected at random, the probability that it is a drawing is $\\frac{1}{3}$. Choices: 1/7, 1/5, 1/4, 1/3.",
+   "solution": "Let d be the number of drawings on display. The works on display total 4k + 2k + d = 6k + d, so d/(6k + d) = 1/3, which gives 3d = 6k + d and d = 3k. (Shorter: if 1/3 of the works on display are drawings, the other 6k are 2/3 of them, so the drawings are half of 6k.) The museum has 3k + 12k = 15k drawings in all. 3k/15k = 1/5. Key: 1/5. The value of k is never needed.",
+   "traps": [
+    "The shortcut that fails: takes 1/3 of the 6k works that are shown, which leaves the drawings out of their own total, so d = 2k and 2k/(2k + 12k) -> 1/7",
+    "Compares the drawings on display with those in storage instead of with all drawings: 3k/12k -> 1/4",
+    "Treats the given probability (drawing, among works on display) as the one asked for (on display, among drawings) -> 1/3"
+   ],
+   "why_this_level": "Level 3: an unknown constant, a condition to turn into an equation, and a base that changes from the works on display to the drawings. The natural shortcut, one-third of the visible total, lands on 1/7.",
+   "unlike": "b-two-variable-data-0143 (numeric table, missing count, then an overall probability); b-probability-0259 (two unknowns, numeric counts); b-probability-0273 (percents by size); b-probability-0221 (linear entries where x must be solved for). Here every count is a multiple of k, k can't be found, and the answer is still a number."
+  }
+ ]
+}
