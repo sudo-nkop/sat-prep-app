@@ -82,8 +82,8 @@ Next, in this order:
 2. **Finish reviewing 41 new questions that are already in the bank.** They passed their blind checks but not the separate
    search for look-alikes of known items: `b-boundaries-1001` to `-1011`, `b-evidence-textual-1001` to `-1010`,
    `b-modifiers-1001` to `-1012`, `b-linear-equations-two-var-1011` to `-1016`, `b-lines-angles-triangles-1012` to `-1015`.
-   The 31 reading ones also need their real-world facts checked against sources. Earlier batches lost about 3% at the first
-   step, and about 7% needed a fact softened at the second.
+   The 31 reading ones also need their real-world facts checked against sources. Of the new questions already reviewed, 6 of
+   195 were dropped at the first step, and 3 of 30 passages needed a detail softened at the second.
 3. Review the 72 blueprints nobody has read yet (`content/audit/plans/*-1227b.json` for central-ideas, cross-text,
    evidence-quantitative, evaluating-claims, one-variable-data, probability and sample-statistics). Their planners were cut
    off, so treat them as drafts.
