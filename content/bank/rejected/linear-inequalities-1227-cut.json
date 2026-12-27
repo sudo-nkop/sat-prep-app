@@ -303,6 +303,78 @@
    },
    "source": "original",
    "reject_reason": "[template, unrealistic] Checks four listed pairs against several constraints, as the bakery and greenhouse questions and others do; a third condition only adds arithmetic. Dried cherries also have roughly twice the 9 grams of sugar per ounce stated here."
+  },
+  {
+   "id": "b-linear-inequalities-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The integers $x$ and $y$ are nonnegative and satisfy both $x + 2y \\le 11$ and $3x + y \\le 15$. What is the greatest possible value of $3x + 2y$?",
+   "choices": {
+    "A": "15",
+    "B": "18",
+    "C": "19",
+    "D": "20"
+   },
+   "answer": "B",
+   "explanation": "Without the integer condition, the maximum of $3x + 2y$ is at the corner where $x + 2y = 11$ and $3x + y = 15$ meet: $x = 3.8$, $y = 3.6$, value $18.6$. So an integer point gives at most 18. Check whether 18 is reached: $(4, 3)$ satisfies $4 + 6 = 10 \\le 11$ and $12 + 3 = 15 \\le 15$, and $3(4) + 2(3) = 18$. Since 18 is achievable and 19 exceeds $18.6$, the greatest value is 18.",
+   "rationales": {
+    "A": "This rounds the corner $(3.8, 3.6)$ down to $(3, 3)$; the point $(4, 3)$ is also allowed and gives a larger value.",
+    "C": "This rounds the corner value $18.6$ up to 19, but no point of the region, integer or not, gives more than $18.6$.",
+    "D": "This rounds the corner to $(4, 4)$, which violates $x + 2y \\le 11$ because $4 + 8 = 12$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Abstract integer programming with no context: the real maximum 18.6 is at a non-integer corner, and the student must hunt lattice points to see that 18 is reached. That is a contest optimisation puzzle, not a Digital SAT linear-inequalities task, and no small edit removes the lattice search."
+  },
+  {
+   "id": "b-linear-inequalities-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A newsletter has $p$ pages. At least 25% of the pages must be printed in color, and the rest are printed in black and white. Printing costs $\\$0.30$ per color page and $\\$0.05$ per black-and-white page, and the cost of printing one copy can be at most $\\$3.00$. What is the greatest possible value of $p$?",
+   "choices": {
+    "A": "24",
+    "B": "25",
+    "C": "26",
+    "D": "27"
+   },
+   "answer": "B",
+   "explanation": "With $c$ color pages, the cost is $0.30c + 0.05(p - c) = 0.05p + 0.25c$, so it is cheapest to use the fewest color pages allowed: $c$ is the least whole number with $c \\ge 0.25p$. For $p = 25$: $c \\ge 6.25$, so $c = 7$, and the cost is $1.25 + 1.75 = \\$3.00$, which works. For $p = 26$: $c = 7$, cost $1.30 + 1.75 = \\$3.05$. For $p = 27$: $c = 7$, cost $\\$3.10$. For $p \\ge 28$, $c \\ge 7$ and $0.05p \\ge 1.40$, so the cost is above $\\$3.00$. The greatest value is 25.",
+   "rationales": {
+    "A": "This assumes $p$ must be a multiple of 4 so that exactly 25% of the pages can be color; 25 pages with 7 in color also meets the budget.",
+    "C": "This solves $0.05p + 0.25(0.25p) \\le 3$ to get $p \\le 26.7$ and rounds down, ignoring that the number of color pages must be a whole number.",
+    "D": "This rounds $p \\le 26.7$ up to 27; at 27 pages with 7 color pages, one copy costs $\\$3.10$, which exceeds the budget."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The whole difficulty is a hidden ceiling: 25% of p must be rounded up to a whole page, so 26 fails although the inequality gives p <= 26.7. The explanation itself has to chase cases p = 25, 26, 27 and p >= 28. This is a rounding and optimisation puzzle, not SAT algebra; removing the rounding trap changes the key."
+  },
+  {
+   "id": "b-linear-inequalities-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The integers $x$ and $y$ satisfy $10 \\le x + y \\le 14$ and $1 \\le x - y \\le 3$. What is the greatest possible value of $3x - y$?",
+   "choices": {
+    "A": "18",
+    "B": "19",
+    "C": "20",
+    "D": "22"
+   },
+   "answer": "B",
+   "explanation": "Let $s = x + y$ and $d = x - y$. Then $3x - y = s + 2d$. Over real numbers the greatest value would be $14 + 2(3) = 20$, but then $x = \\frac{17}{2}$ is not an integer: since $x = \\frac{s + d}{2}$, $s$ and $d$ must be both even or both odd. The best such pairs are $s = 13, d = 3$, giving 19, and $s = 14, d = 2$, giving 18. So the greatest value is 19, at $x = 8$, $y = 5$.",
+   "rationales": {
+    "A": "This keeps $x + y = 14$ at its maximum and uses the largest even difference, 2, but trading 1 from the sum for 1 more of the difference gives more.",
+    "C": "This is the greatest value for real numbers, at $x = 8.5$ and $y = 5.5$, which are not integers.",
+    "D": "This maximizes $x$ (8.5) and minimizes $y$ (3.5) separately, but these extremes do not happen at the same point."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The answer turns on a parity trick: x + y and x - y must be both even or both odd, so the corner value 20 drops to 19. Parity of integer sums is contest number theory the SAT never tests, and without the integer condition the key becomes 20, so a small edit cannot save it."
   }
  ]
 }

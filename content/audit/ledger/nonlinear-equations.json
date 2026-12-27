@@ -17,7 +17,50 @@
    "b-nonlinear-equations-0122",
    "b-nonlinear-equations-0123",
    "b-nonlinear-equations-0124",
-   "b-nonlinear-equations-0125"
+   "b-nonlinear-equations-0125",
+   "b-nonlinear-equations-0126",
+   "b-nonlinear-equations-0127",
+   "b-nonlinear-equations-0128",
+   "b-nonlinear-equations-0130",
+   "b-nonlinear-equations-0134",
+   "b-nonlinear-equations-0135",
+   "b-nonlinear-equations-0136",
+   "b-nonlinear-equations-0137",
+   "b-nonlinear-equations-0138",
+   "b-nonlinear-equations-0139",
+   "b-nonlinear-equations-0140",
+   "b-nonlinear-equations-0153",
+   "b-nonlinear-equations-0162",
+   "b-nonlinear-equations-0163",
+   "b-nonlinear-equations-0183",
+   "b-nonlinear-equations-0185",
+   "b-nonlinear-equations-0188",
+   "b-nonlinear-equations-0193",
+   "b-nonlinear-equations-0197",
+   "b-nonlinear-equations-0198",
+   "b-nonlinear-equations-0061",
+   "b-nonlinear-equations-0062",
+   "b-nonlinear-equations-0063",
+   "b-nonlinear-equations-0065",
+   "b-nonlinear-equations-0066",
+   "b-nonlinear-equations-0067",
+   "b-nonlinear-equations-0068",
+   "b-nonlinear-equations-0069",
+   "b-nonlinear-equations-0071",
+   "b-nonlinear-equations-0072",
+   "b-nonlinear-equations-0074",
+   "b-nonlinear-equations-0075",
+   "b-nonlinear-equations-0078",
+   "b-nonlinear-equations-0092",
+   "b-nonlinear-equations-0093",
+   "b-nonlinear-equations-0094",
+   "b-nonlinear-equations-0095",
+   "b-nonlinear-equations-0096",
+   "b-nonlinear-equations-0097",
+   "b-nonlinear-equations-0098",
+   "b-nonlinear-equations-0099",
+   "b-nonlinear-equations-0100",
+   "b-nonlinear-equations-0103"
   ]
  },
  "changed": {
@@ -138,6 +181,183 @@
     "b-nonlinear-equations-0164"
    ],
    "night": "1227"
+  },
+  "b-nonlinear-equations-0164": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The stem asks what \"must be true\", but the condition c < -5 also forces c < 3 and c < 11, so three of the four choices must be true. Asking for all possible values leaves only c < -5.",
+   "patch": {
+    "prompt": [
+     [
+      "Which of the following must be true?",
+      "Which of the following describes all possible values of $c$?"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0181": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Counting how many integers k satisfy a condition is contest style, and three of the choices (15, 16, 17) turn on a counting slip rather than the algebra. Asking for the range of k tests the same two conditions the way the exam does.",
+   "patch": {
+    "prompt": [
+     [
+      "$k$ is an integer constant. For how many values of $k$ does the equation have exactly two distinct real solutions?",
+      "$k$ is a constant. Which of the following describes all values of $k$ for which the equation has exactly two distinct real solutions?"
+     ]
+    ],
+    "choices.A": "$-16 < k \\le 0$",
+    "choices.B": "$-16 \\le k \\le 0$",
+    "choices.C": "$-16 < k < 0$",
+    "choices.D": "$k > -16$",
+    "explanation": [
+     [
+      "The integers with $-16 < k \\le 0$ are $-15, -14, \\ldots, 0$, which is 16 values.",
+      "Together, the conditions give $-16 < k \\le 0$."
+     ]
+    ],
+    "rationales.B": "This includes $k = -16$, where the discriminant is zero and the equation has only the single solution $x = 4$.",
+    "rationales.C": "This excludes $k = 0$, but then the solutions are $x = 0$ and $x = 8$, and $\\sqrt{0} = 0$ is a valid solution.",
+    "rationales.D": "This uses only the discriminant condition and forgets that a negative root of the quadratic is extraneous, which happens whenever $k > 0$."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0184": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Describing every value of c takes a chase through four cases, and the key beats its closest rival only on the degenerate case c = 0. Asking for one possible value keeps the real idea, that 2^x must be positive, without the case chase.",
+   "patch": {
+    "prompt": [
+     [
+      "Which of the following describes all values of $c$ for which the equation has exactly one real solution?",
+      "If the equation has exactly one real solution, which of the following could be the value of $c$?"
+     ]
+    ],
+    "choices.A": "$8$",
+    "choices.B": "$5$",
+    "choices.C": "$10$",
+    "choices.D": "$-16$",
+    "explanation": "Let $u = 2^x$. Then $4^x = u^2$, and the equation becomes $u^2 - 6u + c = 0$. Because $2^x$ is always positive, each positive root $u$ gives exactly one real $x$, and a negative root gives none. So the original equation can have one solution even when the quadratic in $u$ has two roots, as long as only one of them is positive. The product of the roots is $c$, so a negative $c$ means one positive root and one negative root. Check $c = -16$: $u^2 - 6u - 16 = (u - 8)(u + 2) = 0$, so $u = 8$ or $u = -2$. Only $2^x = 8$ is possible, and it gives the one solution $x = 3$.",
+    "rationales.A": "With $c = 8$, the quadratic factors as $(u - 2)(u - 4) = 0$. Both roots are positive, so there are two solutions, $x = 1$ and $x = 2$.",
+    "rationales.B": "With $c = 5$, the roots are $u = 1$ and $u = 5$. The root $u = 1$ may look like it should be rejected, but it gives the valid solution $x = 0$, so there are two solutions.",
+    "rationales.C": "With $c = 10$, the discriminant of $u^2 - 6u + c = 0$ is $36 - 40 = -4$, so there is no real value of $u$ and no solution."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0190": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Finding every value of k means working through five cases, and the four choices differ only in which endpoints they include. Asking for one possible value keeps the domain idea and lets each wrong choice match a real mistake.",
+   "patch": {
+    "prompt": [
+     [
+      "Which of the following describes all values of $k$ for which the equation has exactly two distinct real solutions?",
+      "If the equation has exactly two distinct real solutions, which of the following could be the value of $k$?"
+     ]
+    ],
+    "choices.A": "$0$",
+    "choices.B": "$3$",
+    "choices.C": "$4$",
+    "choices.D": "$5$",
+    "explanation": "A product is zero when one of its factors is zero, so the candidates are $x = k$, from $\\sqrt{x - k} = 0$, and $x = 1$ and $x = 4$, from $x^2 - 5x + 4 = (x - 1)(x - 4) = 0$. The square root is defined only when $x \\ge k$, so 1 and 4 count only if they are at least $k$, while $x = k$ always counts. With $k = 3$, the candidate $x = 1$ is rejected because $\\sqrt{1 - 3}$ is not a real number. That leaves exactly two solutions, $x = 3$ and $x = 4$.",
+    "rationales.A": "This counts only the solutions 1 and 4 of the quadratic factor. With $k = 0$, $x = 0$ makes the square root zero, so there are three solutions: 0, 1, and 4.",
+    "rationales.C": "This counts 1 and 4 without checking the square root. With $k = 4$, $\\sqrt{1 - 4}$ is not a real number, so $x = 4$ is the only solution.",
+    "rationales.D": "With $k = 5$, neither 1 nor 4 is allowed, because each makes $x - 5$ negative under the square root. The only solution is $x = 5$."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0064": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The stem asks what must be true. Two distinct real solutions force k < 4, and every k < 4 is also less than 16, so k < 16 must be true as well. The last choice has to be a condition that k < 4 does not imply.",
+   "patch": {
+    "choices.D": "$k > -4$",
+    "rationales.D": "This uses $b^2 + 4ac$ instead of $b^2 - 4ac$, solving $16 + 4k > 0$; but $k = -5$ gives a true discriminant of $16 + 20 = 36$, so $k$ does not have to be greater than $-4$."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0070": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another radical-equals-linear equation: square, factor the quadratic, drop the negative candidate. The bank already has the same routine in sqrt(x + 7) = x - 5 and sqrt(2x + 7) = x + 2, and this version, with the radical already alone and equal to x, is the plainest of them.",
+   "dup_of": [
+    "b-nonlinear-equations-0069",
+    "c-nonlinear-equations-012"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0073": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same task as the two easy items that stay: set a parabola equal to a line and pick a listed intersection. It asks for nothing beyond testing four points, exactly as 0041 does, and the next two items in this batch use the same maths with a real extra step.",
+   "dup_of": [
+    "b-nonlinear-equations-0041",
+    "b-nonlinear-equations-0044"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0076": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The question sentence, 'For what greatest number of dozens of muffins does revenue equal cost?', is not natural English and hides that there are two break-even values.",
+   "patch": {
+    "prompt": [
+     [
+      "For what greatest number of dozens of muffins does revenue equal cost?",
+      "What is the greatest number of dozens of muffins for which weekly revenue equals weekly cost?"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0101": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Isolate one absolute value, split into two linear cases, report the solution with the named sign. That is the same routine as |2x + 1| = 9 (positive solution) and |2x - 5| + 3 = 10, both of which stay; dividing by 3 first adds nothing.",
+   "dup_of": [
+    "b-nonlinear-equations-0011",
+    "b-nonlinear-equations-0100"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0106": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-equations-0108": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Factor a quadratic and subtract its roots. The same question is asked with 2x^2 - 5x - 3 in the same words, and again as the distance between the x-intercepts of x^2 - 4x - 21; both are at least as good and this is the easiest of the three.",
+   "dup_of": [
+    "b-nonlinear-equations-0109",
+    "b-nonlinear-equations-0111"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -145,10 +365,22 @@
    "night": "1227",
    "batch": "nonlinear-equations-01",
    "text": "All keys are right and the rationales mostly hold up; the problem is repetition. The batch over-uses one-step drills (square root, reciprocal, same-base power, monic factoring) and 'set equal, use the discriminant' with a line and a parabola. Its best questions move the constant somewhere less routine (slope in 22, leading coefficient in 24) or plant an honest trap (dividing by x in 16, the excluded value in 18, a negative slope in 26). Replacements should avoid the bare 'What is the solution to' stem: use formulas rearranged for one variable, systems read from a graph or table, constants tied to a condition other than tangency, solutions in terms of another constant, and short contexts that ask what a solution means."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-equations-02",
+   "text": "The batch leans heavily on \"k is a constant ... exactly one real solution\" (items 1, 3, 4, 8, 9, 22, 25, 26) and on the stem \"which of the following could be the value of k\". The best items need one insight and little arithmetic: item 8 factors instead of using the discriminant, item 24 finds the hole as well as the parallel case, and item 3 joins two conditions. Replacements should avoid another discriminant-equals-zero item, integer counting and endpoint-only choices. The skill could use more modelling contexts, linear-quadratic systems with a constant, rearranging formulas for a variable, and answers in terms of other constants."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-equations-03",
+   "text": "The batch is accurate but mostly bare 'solve this equation' drills that Desmos settles at once. It over-uses radical = linear with one extraneous root, isolate-and-split absolute values, line-meets-parabola intersections, and rewriting powers to a common base (seven numeric versions in the bank; no more needed). Its best items ask for something beyond the roots: the sum of the y-coordinates (0075), y in terms of x from 8^y = 2^x (0098), and the solution hidden behind x^2 - 3 (0106). Replacements should use unknown constants, solving a formula for one variable, contexts where a root must be interpreted or rejected, and conditions such as 'no solution' or 'exactly one'."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02",
+  "03"
  ],
  "ratings": {
   "c-nonlinear-equations-011": [
@@ -170,6 +402,96 @@
    3,
    2,
    3
+  ],
+  "b-nonlinear-equations-0126": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-equations-0127": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0134": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0135": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0136": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0137": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0138": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-equations-0139": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0140": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0153": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0162": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-equations-0163": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-equations-0164": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-equations-0197": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-equations-0061": [
+   2,
+   1,
+   2
+  ],
+  "b-nonlinear-equations-0065": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-equations-0066": [
+   2,
+   1,
+   1
+  ],
+  "b-nonlinear-equations-0067": [
+   2,
+   1,
+   2
   ]
  }
 }

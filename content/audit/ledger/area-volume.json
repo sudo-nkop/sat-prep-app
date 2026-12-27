@@ -18,7 +18,56 @@
    "b-area-volume-0173",
    "b-area-volume-0185",
    "b-area-volume-0189",
-   "b-area-volume-0190"
+   "b-area-volume-0190",
+   "b-area-volume-0076",
+   "b-area-volume-0077",
+   "b-area-volume-0078",
+   "b-area-volume-0079",
+   "b-area-volume-0080",
+   "b-area-volume-0081",
+   "b-area-volume-0082",
+   "b-area-volume-0091",
+   "b-area-volume-0092",
+   "b-area-volume-0093",
+   "b-area-volume-0094",
+   "b-area-volume-0095",
+   "b-area-volume-0096",
+   "b-area-volume-0097",
+   "b-area-volume-0098",
+   "b-area-volume-0099",
+   "b-area-volume-0100",
+   "b-area-volume-0101",
+   "b-area-volume-0102",
+   "b-area-volume-0103",
+   "b-area-volume-0104",
+   "b-area-volume-0106",
+   "b-area-volume-0107",
+   "b-area-volume-0108",
+   "b-area-volume-0110",
+   "b-area-volume-0111",
+   "b-area-volume-0112",
+   "b-area-volume-0113",
+   "b-area-volume-0123",
+   "b-area-volume-0124",
+   "b-area-volume-0125",
+   "b-area-volume-0127",
+   "b-area-volume-0129",
+   "b-area-volume-0133",
+   "b-area-volume-0134",
+   "b-area-volume-0135",
+   "b-area-volume-0140",
+   "b-area-volume-0141",
+   "b-area-volume-0153",
+   "b-area-volume-0154",
+   "b-area-volume-0155",
+   "b-area-volume-0158",
+   "b-area-volume-0160",
+   "b-area-volume-0161",
+   "b-area-volume-0162",
+   "b-area-volume-0165",
+   "b-area-volume-0167",
+   "b-area-volume-0171",
+   "b-area-volume-0172"
   ]
  },
  "changed": {
@@ -140,6 +189,56 @@
    ],
    "why": "Contest case-chasing: the line may leave through the right side or the top, each case needs its own area formula and range check, and the stem then asks for the sum of all possible slopes. The two partial answers are choices only to punish a missed case.",
    "night": "1227"
+  },
+  "b-area-volume-0083": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "b-percentages-0159 is the same question almost word for word: a square tile, each side decreased by 30% instead of 20%, percent decrease in area. Squaring 0.7 instead of 0.8 is the only change, so a student who has done one has done the other, and the percent-change idea belongs in percentages.",
+   "dup_of": [
+    "b-percentages-0159"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0105": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Prism volume, convert to liters, divide by a flow rate: the same three steps as the aquarium that fills (0094) and the aquarium that drains (0095), with only the pool story and numbers new. The trough in b-area-volume-0153 is a further copy, and this item adds no decision that the others lack.",
+   "dup_of": [
+    "b-area-volume-0094",
+    "b-area-volume-0095"
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0136": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 36√3 only says the side is taken as 12. With the given height 6 that mistake gives (1/2)(12)(6) = 36, so it must also show the side formula that produces 36√3.",
+   "patch": {
+    "rationales.A": "This takes the side length to be $12$, twice the height, and computes $\\frac{\\sqrt{3}}{4}(12)^2$. The height is $\\frac{\\sqrt{3}}{2}$ times the side, so the side is $4\\sqrt{3}$, not $12$."
+   },
+   "night": "1227"
+  },
+  "b-area-volume-0183": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-area-volume-0188": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -147,10 +246,22 @@
    "night": "1227",
    "batch": "area-volume-01",
    "text": "The core one-step items repeat book items almost number for number, and similar-solid scaling is overused: volume ratio to area appears three times here, with more area-to-volume versions elsewhere. The best questions turn a condition into an equation (4xy = 96 with x squared y = 72; equal lateral and sphere areas) and have distractors from real slips. Replacements should avoid contest regions, scrambled vertices and case sums. The skill is short of answers written in terms of constants, given-formula questions, density or unit changes linked to volume, and easy items with a real context. Check that invented solids can exist, since one box here could not."
+  },
+  {
+   "night": "1227",
+   "batch": "area-volume-03",
+   "text": "All keys and every wrong-choice number check out. The batch leans heavily on one-shape, plug-in volume and surface area, on tanks filled or drained at a rate (0094, 0095, 0105, 0106, plus 0111 and 0153 elsewhere), and on 3-4-5 or 5-12-13 slant heights. Its best items (0080, 0097, 0078, 0093) make students turn a condition into an equation or link two solids. Replacements should use unknown constants and answers in terms of a variable, such as an area or volume written as an expression, or an area given as a function of a side whose terms must be interpreted, rather than another container story."
+  },
+  {
+   "night": "1227",
+   "batch": "area-volume-04",
+   "text": "The batch is accurate but leans on forward formula use: composite solids, a solid removed from a solid, and unit conversion followed by a rate. The wider skill has too many tanks filling or draining at a constant rate, and two near-identical percent-change cylinders (0156 and c-008). The best items here make the setup matter: the brick standing partly out of the water, the triangle bounded by y = -x + k, and the cone and cylinder with equal volumes. Their wrong choices come from real slips. Replacements should avoid tanks and rates. Useful gaps are answers in terms of a constant, choosing an equation that models a volume or area, and interpreting a term in a volume expression."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "03",
+  "04"
  ],
  "ratings": {
   "c-area-volume-009": [
@@ -197,6 +308,51 @@
    3,
    2,
    3
+  ],
+  "b-area-volume-0080": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0091": [
+   2,
+   1,
+   2
+  ],
+  "b-area-volume-0092": [
+   2,
+   1,
+   1
+  ],
+  "b-area-volume-0097": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0136": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0141": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0154": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0160": [
+   2,
+   3,
+   2
+  ],
+  "b-area-volume-0171": [
+   2,
+   3,
+   2
   ]
  }
 }

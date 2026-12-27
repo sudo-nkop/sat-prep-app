@@ -195,6 +195,44 @@
    },
    "source": "original",
    "reject_reason": "[near-duplicate, language] The stem asks which form shows 'as a constant or coefficient, the percent by which the mass decreases each hour'. That is 20%, and no choice contains 20 or 0.2: 800(0.8)^t shows the 80% that is kept. Repairing the stem only recreates b-nonlinear-functions-0078, A(b)^(t/2) rewritten for one unit of time, which already asks for 'the factor' correctly; b-nonlinear-functions-0140 also turns 0.64 into 0.8."
+  },
+  {
+   "id": "b-nonlinear-functions-0121",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=ax^2+bx+c$, where $a$, $b$, and $c$ are constants. The graph of $y=f(x)$ in the $xy$-plane passes through the points $(-1,9)$, $(1,3)$, and $(2,6)$. What is the value of $a$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$6$"
+   },
+   "answer": "B",
+   "explanation": "Substitute each point into $y=ax^2+bx+c$: $(-1,9)$ gives $a-b+c=9$, $(1,3)$ gives $a+b+c=3$, and $(2,6)$ gives $4a+2b+c=6$. Subtracting the first equation from the second gives $2b=-6$, so $b=-3$. Then $a+c=6$ and $4a+c=6+6=12$. Subtracting these gives $3a=6$, so $a=2$ (and $c=4$). Check: $f(2)=8-6+4=6$.",
+   "rationales": {
+    "A": "This is the value of $b$, which comes from subtracting the first two equations; the question asks for the coefficient $a$.",
+    "C": "This is the value of $c$, the $y$-intercept of the graph, not the leading coefficient $a$.",
+    "D": "This is the sum $a+c$, found after $b$ is eliminated; it still has to be split using the third point."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fits a quadratic to three given points by elimination, the same maths as 0190 (three points, then the minimum) and c-016 (three points, then another value). Both of those go a step further, so this one is only their first half, and a Desmos regression answers it directly."
+  },
+  {
+   "id": "b-nonlinear-functions-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The number of bacteria in a culture $t$ hours after an experiment begins is modeled by $N(t)=500(27)^{t/6}$. According to the model, the number of bacteria triples every $k$ hours. What is the value of $k$?",
+   "answer": "2",
+   "explanation": "Rewrite the base: $27=3^3$, so $27^{t/6}=(3^3)^{t/6}=3^{t/2}$. Thus $N(t)=500(3)^{t/2}$. The exponent $\\frac{t}{2}$ increases by $1$ each time $t$ increases by $2$, so the number of bacteria is multiplied by $3$ every $2$ hours. Therefore $k=2$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same bacteria story, same exponent t/6 and same answer 2 as 0106, which asks when 400(8)^(t/6) doubles; here 500(27)^(t/6) triples. In both, the base is a cube, so the exponent becomes t/2."
   }
  ]
 }

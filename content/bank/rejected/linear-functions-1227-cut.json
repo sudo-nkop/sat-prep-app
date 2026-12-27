@@ -71,6 +71,75 @@
    },
    "source": "original",
    "reject_reason": "[near-duplicate, ambiguous] Same question as b-linear-functions-0008: money leaves a balance B(w) = start - rate(w) every week, and the student finds when the balance first reaches zero. That one asks it cleanly ('After how many weeks'). Here 'How many weeks after the first purchase week' literally gives 19, because the balance after week 1 is 142.50 dollars and 142.50/7.50 = 19, but the key is 20 because w counts from the start. Rewording it would only make it a copy of the other question."
+  },
+  {
+   "id": "b-linear-functions-0077",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "A researcher models the sea level $S$, in millimeters, at a coastal station relative to a fixed marker as $S = 3.4t + 120$, where $t$ is the number of years after 2000. According to the model, by how many millimeters does the sea level rise every 10 years?",
+   "choices": {
+    "A": "$34$",
+    "B": "$3.4$",
+    "C": "$120$",
+    "D": "$154$"
+   },
+   "answer": "A",
+   "explanation": "The slope 3.4 means the sea level rises 3.4 millimeters for each 1-year increase in $t$. Over 10 years, the rise is $3.4 \\times 10 = 34$ millimeters. Equivalently, $S(t + 10) - S(t) = 3.4(10) = 34$ for any $t$.",
+   "rationales": {
+    "B": "This is the rise for a single year; the question asks about a 10-year period, so the slope must be multiplied by 10.",
+    "C": "This is the modeled sea level in 2000, the $y$-intercept, which says nothing about how fast the level changes.",
+    "D": "This is the predicted sea level in 2010, $S(10)$, not the change in sea level over 10 years."
+   },
+   "source": "original",
+   "reject_reason": "[template] Only step is slope times a stated change in input (3.4 x 10), with the constant ignored. The Celsius-to-Fahrenheit item (1.8 x 10), the cricket item (0.25 x 4) and the abstract -3x + 4 item already ask exactly this."
+  },
+  {
+   "id": "b-linear-functions-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "Climbing gym $P$ charges a $\\$12$ entry fee plus $\\$3$ per hour of climbing. Climbing gym $Q$ charges $\\$4.50$ per hour of climbing and no entry fee. The costs, in dollars, for $h$ hours are modeled by $p(h) = 3h + 12$ and $q(h) = 4.5h$. For what number of hours $h$ are the two costs equal?",
+   "type": "free-response",
+   "answer": "8",
+   "explanation": "Set the two functions equal: $3h + 12 = 4.5h$. Subtract $3h$ from both sides: $12 = 1.5h$, so $h = \\frac{12}{1.5} = 8$. Check: $p(8) = 24 + 12 = 36$ and $q(8) = 4.5(8) = 36$, so both gyms charge $\\$36$ for 8 hours.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same set-up and maths as the Northside/Riverside gym question: one gym charges a fee plus a rate, the other a rate 1.5 times as large and no fee; find when costs match. Here 12 + 3h = 4.5h, there 60 + 30m = 45m, and this version even hands over the equations."
+  },
+  {
+   "id": "b-linear-functions-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 2,
+   "prompt": "A propane tank for an outdoor heater holds 40 pounds of propane when full. The heater burns propane at a constant rate of 1.6 pounds per hour. Starting with a full tank, after how many hours of use will the tank hold one-fourth of its original amount of propane?",
+   "type": "free-response",
+   "answer": "18.75",
+   "accept": [
+    "75/4"
+   ],
+   "explanation": "One-fourth of 40 pounds is 10 pounds. The amount after $t$ hours is $A(t) = 40 - 1.6t$. Set $40 - 1.6t = 10$: then $1.6t = 30$ and $t = \\frac{30}{1.6} = 18.75$ hours. Check: $1.6 \\times 18.75 = 30$ pounds burned, leaving 10 pounds.",
+   "source": "original",
+   "reject_reason": "[template] Start minus rate times time equals a target, solved for time: 40 - 1.6t = 10. The candle item (28 - 1.5t = 10) and the printing-press item (worth 40% of original value) already cover both the maths and the fraction-of-original twist."
+  },
+  {
+   "id": "b-linear-functions-0137",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "difficulty": 3,
+   "prompt": "A bakery's daily profit, in dollars, is a linear function of the number of loaves of bread it sells that day. On a day when it sold 140 loaves, its profit was $\\$118$. On a day when it sold 200 loaves, its profit was $\\$268$. Based on this model, what is the least number of loaves the bakery must sell in a day for its profit not to be negative?",
+   "type": "free-response",
+   "answer": "93",
+   "explanation": "The profit rises by $268 - 118 = 150$ dollars for 60 more loaves, so the slope is 2.5 dollars per loaf. Then $P = 2.5n + b$ with $2.5(140) + b = 118$, so $b = -232$. Profit is zero when $2.5n = 232$, or $n = 92.8$. Since loaves are whole, 92 loaves give $P = -2$ and 93 loaves give $P = 0.5$, so the least number is 93.",
+   "source": "original",
+   "reject_reason": "[template] Correct, but it is the bank's most repeated story template: two data points in a context, find the linear rule, then solve for the input that reaches a target output. The cost-of-units item and the laptop-battery item already do exactly this; rounding 92.8 up to 93 is the only addition, and Desmos settles it at once."
   }
  ]
 }

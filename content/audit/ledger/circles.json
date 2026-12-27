@@ -17,7 +17,68 @@
    "b-circles-0160",
    "b-circles-0169",
    "b-circles-0181",
-   "b-circles-0182"
+   "b-circles-0182",
+   "b-circles-0183",
+   "b-circles-0186",
+   "b-circles-0189",
+   "b-circles-0191",
+   "b-circles-0197",
+   "b-circles-0200",
+   "b-circles-0201",
+   "b-circles-0202",
+   "b-circles-0205",
+   "b-circles-0214",
+   "b-circles-0215",
+   "b-circles-0217",
+   "b-circles-0221",
+   "b-circles-0222",
+   "b-circles-0227",
+   "b-circles-0229",
+   "b-circles-0241",
+   "b-circles-0243",
+   "b-circles-0246",
+   "b-circles-0255",
+   "b-circles-0256",
+   "b-circles-0259",
+   "b-circles-0261",
+   "b-circles-0262",
+   "b-circles-0264",
+   "b-circles-0061",
+   "b-circles-0062",
+   "b-circles-0063",
+   "b-circles-0064",
+   "b-circles-0067",
+   "b-circles-0068",
+   "b-circles-0069",
+   "b-circles-0070",
+   "b-circles-0071",
+   "b-circles-0072",
+   "b-circles-0073",
+   "b-circles-0074",
+   "b-circles-0075",
+   "b-circles-0076",
+   "b-circles-0077",
+   "b-circles-0079",
+   "b-circles-0080",
+   "b-circles-0081",
+   "b-circles-0082",
+   "b-circles-0083",
+   "b-circles-0084",
+   "b-circles-0091",
+   "b-circles-0092",
+   "b-circles-0094",
+   "b-circles-0095",
+   "b-circles-0097",
+   "b-circles-0099",
+   "b-circles-0101",
+   "b-circles-0102",
+   "b-circles-0103",
+   "b-circles-0104",
+   "b-circles-0105",
+   "b-circles-0106",
+   "b-circles-0107",
+   "b-circles-0108",
+   "b-circles-0109"
   ]
  },
  "changed": {
@@ -106,6 +167,133 @@
     "b-circles-0153"
    ],
    "night": "1227"
+  },
+  "b-circles-0195": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "not-sat-style"
+   ],
+   "why": "Third linked-wheel item built on 'the edges travel the same distance, so turning is inversely proportional to radius' (gears in 0080, chain and sprockets in 0190). The additions are only teeth counts, a per-minute to per-second change and revolutions to degrees, so it is a long story with routine arithmetic, not a hard idea.",
+   "dup_of": [
+    "b-circles-0080",
+    "b-circles-0190"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0199": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "The stem states that a satellite dish's cross section is a circular arc, but satellite dishes are normally parabolic because a parabola focuses the signal at one point. A shallow fire bowl keeps the same maths without the false claim.",
+   "patch": {
+    "prompt": "The cross section of a large, shallow fire bowl is an arc of a circle. The straight-line distance across the bowl, from one edge of the arc to the other, is $24\\sqrt{3}$ inches, and the bowl is $12$ inches deep, measured from the midpoint of that segment to the arc along the perpendicular. What is the length, in inches, of the arc?",
+    "explanation": [
+     [
+      "the segment across the dish",
+      "the segment across the bowl"
+     ]
+    ],
+    "rationales.B": "This treats the bowl as a semicircle with radius $24$; the bowl is only $12$ inches deep, half the radius, so it is much shallower than a semicircle.",
+    "rationales.D": "This is the length of the rest of the circle, the $240^\\circ$ arc, rather than the shallow $120^\\circ$ arc that forms the bowl."
+   },
+   "night": "1227"
+  },
+  "b-circles-0223": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A circle inscribed in a 60-degree sector is a stock contest configuration: everything depends on drawing the bisector and splitting the sector's radius as 2r + r, an auxiliary construction the SAT does not ask for, least of all with no figure. No small edit changes that idea.",
+   "night": "1227"
+  },
+  "b-circles-0234": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 9pi+36 blames a triangle with vertices (0,0), (6,0), (0,6) that the explanation never uses, and the explanation misses the short route: the chord from (6,0) to (0,6) is a diameter, so the region is a half circle plus that triangle.",
+   "patch": {
+    "explanation": [
+     [
+      "=9\\pi+18$.",
+      "=9\\pi+18$. A shorter way: the segment from $(6, 0)$ to $(0, 6)$ passes through the center $(3, 3)$, so it is a diameter. The region is then a half circle of area $\\frac{1}{2}(18\\pi)=9\\pi$ plus the right triangle with vertices $(0, 0)$, $(6, 0)$, and $(0, 6)$, whose area is $\\frac{1}{2}(6)(6)=18$."
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-circles-0251": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The 1/2-radian decrease is a decoy: the area change alone gives L = 4, and that number only fixes an unused radius of sqrt(17) - 1. The SAT does not plant a precise irrelevant measurement that sends students into a needless system; saying the angle decreases so that the arc length is unchanged keeps the good idea.",
+   "patch": {
+    "prompt": "The radius of a sector is increased by $2$ centimeters, and its central angle is decreased so that the length of the sector's arc does not change. As a result, the area of the sector increases by $4$ square centimeters. What is the length, in centimeters, of the arc?",
+    "explanation": "Let the arc length be $L$ centimeters, the original radius be $r$, and the original central angle be $\\theta$ radians. A sector's area is $\\frac{1}{2}r^2\\theta$, and since $L=r\\theta$, this equals $\\frac{1}{2}Lr$. The new sector has the same arc length $L$ and radius $r+2$, so its area is $\\frac{1}{2}L(r+2)$. The increase is $\\frac{1}{2}L(r+2)-\\frac{1}{2}Lr=L$, so $L=4$. The original radius and angle cannot be found from the given information, but they are not needed, because $r$ cancels."
+   },
+   "night": "1227"
+  },
+  "b-circles-0065": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third degree-based arc-length item: a simple fraction of the circumference. b-circles-0082 already gives a diameter in a real context, takes 1/5 of the circumference and uses the same three traps (sector area, diameter used as radius, pi times r); b-circles-0061 is the plain form. Only the numbers and story change.",
+   "dup_of": [
+    "b-circles-0082",
+    "b-circles-0061"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0093": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Complete the square and read off the radius, the same task as the radius 5 item and the diameter item that stay; the missing x term only makes it shorter, and no new idea is tested.",
+   "dup_of": [
+    "b-circles-0091",
+    "b-circles-0125"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0096": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same expanded-form set-up and same radius 5 as the item asking for the radius of x^2+y^2-6x+4y-12=0, with the circumference stem and the answer 10 copied from the standard-form item on x^2+(y-4)^2=25.",
+   "dup_of": [
+    "b-circles-0091",
+    "b-circles-0052"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0098": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step angle = arc / radius in radians (15/6); the runner item (50/40) and the carousel item (9 pi/6, even the same radius 6) ask exactly this, with useful wrong choices, and both stay.",
+   "dup_of": [
+    "b-circles-0142",
+    "b-circles-0110"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0100": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 8 pi/3 says only that the fraction is inverted, but (8/3)(2 pi) is 16 pi/3; reaching 8 pi/3 also requires treating a full turn as pi radians.",
+   "patch": {
+    "rationales.D": "This inverts the fraction and also treats a full turn as $\\pi$ radians, giving $\\frac{8}{3}(\\pi)$. An angle larger than $2\\pi$ cannot intercept less than a full circle."
+   },
+   "night": "1227"
   }
  },
  "notes": [
@@ -113,10 +301,28 @@
    "night": "1227",
    "batch": "circles-01",
    "text": "Over-used: general form, complete the square, read off the size. Five questions here do only that (c-circles-004, 0121, 0122, 0123, 0144), as do 0091, 0093, 0095, 0096 and 0125 elsewhere. Radius 5 and the circle x^2 + y^2 = 20 keep returning. Twins outside this batch: 0155 repeats c-circles-008; 0002 and 0023 repeat c-circles-001. The best questions turn one condition into an equation: 0136, 0137, 0124, 0143. Missing: the isosceles triangle made by two radii at levels 1 and 2, circle equations with literal constants (radius or area in terms of a), the other end of a diameter from general form, and percent change in area when the radius changes."
+  },
+  {
+   "night": "1227",
+   "batch": "circles-02",
+   "text": "The batch leans on general-form circles cut by an axis or a line, on 90- and 120-degree central angles, and on 'kπ, what is k' grid-ins. The bank also holds several tangent-circle, Ferris wheel and linked-wheel items, so replacements should avoid those. The best questions (3, 12, 16, 18) turn a condition into an equation or a sign argument, and each wrong choice comes from a real slip. Missing: answers written in terms of constants, percent changes to radius and angle, comparing equations in different forms, and short, plain hard items without a story. Avoid inscribed-figure puzzles and extra data that serves no purpose."
+  },
+  {
+   "night": "1227",
+   "batch": "circles-03",
+   "text": "The medium items lean on one-step theorem recall: fraction of a circumference or area, inscribed angle is half, right angle in a semicircle, tangent-radius right triangle, and wheel revolutions, mostly with Pythagorean triples. Pairs already exist for most of these, so replacements should not add another. The best items (0256, 0259, 0264, 0262) turn a condition into an equation or link two ideas, and each wrong choice is a real slip. The skill could use more medium questions with answers in terms of a constant, comparisons of two circles or sectors, and angle relations written with variables instead of a single given measure."
+  },
+  {
+   "night": "1227",
+   "batch": "circles-04",
+   "text": "The batch over-uses two routines: completing the square to read off a radius (five items) and a single substitution into the arc-length formula. The keys and numbers are clean, and the best items turn the routine into a decision: the radius-5 circle with unknown k, the point-on-circle item whose trap satisfies the unprocessed constant 20, and the inscribed triangle built from two arcs. Replacements should avoid one-step formula use and test conditions: unknown coefficients fixed by tangency or a given point, answers in terms of r or another constant, arc and inscribed angle linked together, or how scaling a radius changes an arc or a sector."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02",
+  "03",
+  "04"
  ],
  "ratings": {
   "c-circles-005": [
@@ -152,6 +358,81 @@
   "b-circles-0144": [
    3,
    2,
+   2
+  ],
+  "b-circles-0186": [
+   3,
+   2,
+   2
+  ],
+  "b-circles-0191": [
+   3,
+   2,
+   3
+  ],
+  "b-circles-0205": [
+   3,
+   2,
+   3
+  ],
+  "b-circles-0229": [
+   3,
+   2,
+   2
+  ],
+  "b-circles-0061": [
+   2,
+   1,
+   1
+  ],
+  "b-circles-0062": [
+   2,
+   1,
+   2
+  ],
+  "b-circles-0067": [
+   2,
+   1,
+   2
+  ],
+  "b-circles-0068": [
+   2,
+   1,
+   2
+  ],
+  "b-circles-0077": [
+   2,
+   1,
+   2
+  ],
+  "b-circles-0083": [
+   2,
+   3,
+   2
+  ],
+  "b-circles-0094": [
+   2,
+   3,
+   2
+  ],
+  "b-circles-0097": [
+   2,
+   1,
+   1
+  ],
+  "b-circles-0101": [
+   2,
+   1,
+   1
+  ],
+  "b-circles-0104": [
+   2,
+   3,
+   2
+  ],
+  "b-circles-0106": [
+   2,
+   3,
    2
   ]
  }

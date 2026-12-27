@@ -175,6 +175,154 @@
    "explanation": "Each interior angle of a regular pentagon measures $108^\\circ$. Triangle $BCD$ is isosceles with $BC=CD$ and vertex angle $\\angle BCD=108^\\circ$, so $\\angle CBD=\\frac{180-108}{2}=36^\\circ$. Likewise, in isosceles triangle $ABC$, $\\angle BCA=36^\\circ$. In triangle $BPC$, $\\angle PBC=36^\\circ$ and $\\angle PCB=36^\\circ$, so $\\angle BPC=180-36-36=108^\\circ$.",
    "source": "original",
    "reject_reason": "[giveaway, template] The answer is the first number a student writes down. A regular pentagon's interior angle is $108^\\circ$, and in any regular polygon with interior angle $I$ this crossing angle is $180-2\\cdot\\frac{180-I}{2}=I$, so someone who stops after $\\frac{(5-2)180}{5}$ types $108$ and is marked right on a question labelled hard. Asking for $\\angle APB$ gives $72$, the exterior angle, so changing the angle or the polygon doesn't help. The one real step, a diagonal cutting off an isosceles triangle, is already tested by b-lines-angles-triangles-0152 (same pentagon, same diagonal) and 0164."
+  },
+  {
+   "id": "b-lines-angles-triangles-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Two parallel lines are cut by a transversal. A pair of same-side interior angles have measures $(2x+14)^\\circ$ and $(4x-8)^\\circ$. What is the measure, in degrees, of the larger of these two angles?",
+   "answer": "108",
+   "explanation": "Same-side interior angles formed by parallel lines are supplementary, so $(2x+14)+(4x-8)=180$. This gives $6x+6=180$, so $x=29$. The angles measure $2(29)+14=72^\\circ$ and $4(29)-8=108^\\circ$, so the larger angle is $108^\\circ$.",
+   "source": "original",
+   "reject_reason": "[template] Same-side angles given as two linear expressions set to a sum of 180. 0033 is the same same-side interior set-up with (2x+20) and (3x+10), and 0064 does it with exterior angles; this one only adds substituting x back in."
+  },
+  {
+   "id": "b-lines-angles-triangles-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 2,
+   "prompt": "A straight road crosses two parallel railroad tracks. At the two crossings, a pair of corresponding angles formed by the road and the tracks measure $(7x-5)^\\circ$ and $(4x+31)^\\circ$. What is the measure, in degrees, of each obtuse angle formed where the road crosses a track?",
+   "choices": {
+    "A": "$12$",
+    "B": "$79$",
+    "C": "$93$",
+    "D": "$101$"
+   },
+   "rationales": {
+    "A": "This is the value of $x$; it must be substituted back into an expression to get an angle.",
+    "B": "This is the measure of the corresponding angles, which are acute; the obtuse angles are their supplements.",
+    "C": "This results from treating the corresponding angles as supplementary ($11x+26=180$) instead of congruent."
+   },
+   "answer": "D",
+   "explanation": "Corresponding angles formed by a transversal crossing parallel lines are congruent, so $7x-5=4x+31$, which gives $3x=36$ and $x=12$. Each corresponding angle measures $7(12)-5=79^\\circ$, which is acute. The obtuse angle at each crossing forms a linear pair with it, so it measures $180-79=101^\\circ$.",
+   "source": "original",
+   "reject_reason": "[template] Two equal parallel-line angles given as linear expressions: solve, substitute, then take the supplement. 0061 asks exactly those steps with alternate interior angles, and 0031 is the corresponding-angle version; the road-and-tracks story is also already used in 0034."
+  },
+  {
+   "id": "b-lines-angles-triangles-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In triangle $ABC$, point $D$ is on $\\overline{AB}$ and point $E$ is on $\\overline{AC}$, and $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD=8$, $AE=10$, and $EC=5$, what is the length of $\\overline{AB}$?",
+   "answer": "12",
+   "explanation": "Since $\\overline{DE}\\parallel\\overline{BC}$, triangle $ADE$ is similar to triangle $ABC$ (they share angle $A$, and corresponding angles at $D$ and $B$ are congruent). So $\\frac{AD}{AB}=\\frac{AE}{AC}$. Here $AC=10+5=15$, so $\\frac{8}{AB}=\\frac{10}{15}$, which gives $AB=\\frac{8\\cdot15}{10}=12$.",
+   "source": "original",
+   "reject_reason": "[template] Segment parallel to one side of a triangle, one proportion, one missing length. 0065 and 0067 are the same similar-triangle set-up and test the whole-side versus part-side slip better, with wrong choices built on it."
+  },
+  {
+   "id": "b-lines-angles-triangles-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 2,
+   "prompt": "In triangle $JKL$, point $M$ lies on $\\overline{JK}$ and point $N$ lies on $\\overline{JL}$ so that $\\overline{MN}\\parallel\\overline{KL}$. If $JM=x$, $MK=6$, $JN=8$, and $NL=12$, what is the length of $\\overline{JK}$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$10$",
+    "C": "$12$",
+    "D": "$18$"
+   },
+   "rationales": {
+    "A": "This is $x$, the length of $\\overline{JM}$; the question asks for the entire side $\\overline{JK}=x+6$.",
+    "C": "This treats $NL=12$ as the whole side $\\overline{JL}$ in the proportion $\\frac{x}{x+6}=\\frac{8}{12}$, giving $x=12$.",
+    "D": "This uses $\\frac{x}{x+6}=\\frac{8}{12}$, mistaking $NL$ for all of $\\overline{JL}$, and then adds $6$ to get $\\overline{JK}$."
+   },
+   "answer": "B",
+   "explanation": "A segment parallel to one side of a triangle divides the other two sides proportionally, so $\\frac{JM}{MK}=\\frac{JN}{NL}$: $\\frac{x}{6}=\\frac{8}{12}$, which gives $x=4$. Therefore $JK=JM+MK=4+6=10$. (Check: $\\frac{4}{10}=\\frac{8}{20}$, so triangle $JMN$ is similar to triangle $JKL$.)",
+   "source": "original",
+   "reject_reason": "[template] Fourth item in this batch with a segment parallel to a side of a triangle and a single proportion; calling the missing piece x does not change the work. 0065 and 0067 already cover it, including the part-for-whole mistake."
+  },
+  {
+   "id": "b-lines-angles-triangles-0163",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 3,
+   "prompt": "Two straight rafters of a roof meet at the ridge at a right angle, and their lower ends rest on the two ends of a horizontal ceiling joist. A vertical post runs from the ridge straight down to the joist, dividing the joist into two pieces of lengths $9$ feet and $16$ feet. What is the length, in feet, of the longer rafter?",
+   "choices": {
+    "A": "$20$",
+    "B": "$15$",
+    "C": "$16$",
+    "D": "$25$"
+   },
+   "answer": "A",
+   "explanation": "The rafters and joist form a right triangle with the right angle at the ridge and the joist as hypotenuse, $9+16=25$ feet long. The vertical post is the altitude to the hypotenuse because the joist is horizontal. Each leg is the geometric mean of the whole hypotenuse and the piece adjacent to that leg. The longer rafter is adjacent to the $16$-foot piece, so its length is $\\sqrt{16\\cdot 25}=\\sqrt{400}=20$ feet.",
+   "rationales": {
+    "B": "This is the shorter rafter, $\\sqrt{9\\cdot 25}$; it pairs the rafter with the $9$-foot piece, but the longer rafter lies above the $16$-foot piece.",
+    "C": "This is the length of the longer joist piece, which is the projection of the rafter on the joist, not the rafter itself.",
+    "D": "This is the length of the whole joist, which is the hypotenuse of the large right triangle; each rafter is a leg and is shorter."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same altitude-to-hypotenuse figure as 0157 with the same numbers: pieces 9 and 16, hypotenuse 25, and the longer leg 20 as the answer. 0157 gives the altitude 12 and the piece 9, so it needs one more step and is the better of the two."
+  },
+  {
+   "id": "b-lines-angles-triangles-0171",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 3,
+   "prompt": "A triangle has side lengths $x+1$, $2x-3$, and $20$. What is the greatest possible integer value of $x$?",
+   "choices": {
+    "A": "$24$",
+    "B": "$8$",
+    "C": "$23$",
+    "D": "$11$"
+   },
+   "answer": "C",
+   "explanation": "Check all three triangle inequalities. $(x+1)+(2x-3)>20$ gives $3x>22$, so $x>\\frac{22}{3}$. $(x+1)+20>2x-3$ gives $x<24$. $(2x-3)+20>x+1$ gives $x>-16$. So $\\frac{22}{3}<x<24$, and the greatest integer value is $23$. Check: sides $24$, $43$, $20$ satisfy $24+20>43$.",
+   "rationales": {
+    "A": "With $x=24$, the sides are $25$, $45$, and $20$, and $25+20=45$ exactly, so no triangle forms; the inequality $x<24$ is strict.",
+    "B": "This is the least possible integer value, from $x>\\frac{22}{3}$; the question asks for the greatest.",
+    "D": "This assumes $20$ must be the longest side, requiring $2x-3<20$; but the side $2x-3$ may be longest as long as it is shorter than the other two combined."
+   },
+   "source": "original",
+   "reject_reason": "[template] Another item that writes the triangle inequalities for sides given in x, finds an interval and reads one value from it. 0105 counts the integers, 0159 picks a possible value and 0165 turns the interval into a perimeter; asking for the greatest integer below 24 adds nothing."
+  },
+  {
+   "id": "b-lines-angles-triangles-0203",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "lines-angles-triangles",
+   "difficulty": 3,
+   "prompt": "The measures of the three interior angles of a triangle are in the ratio $2:3:k$, where $k$ is a positive constant. One exterior angle of the triangle measures $120^\\circ$. Which of the following gives all possible values of $k$?",
+   "choices": {
+    "A": "$4$ only",
+    "B": "$1$, $\\frac{5}{2}$, and $4$",
+    "C": "$1$ and $4$ only",
+    "D": "$\\frac{5}{2}$ and $4$ only"
+   },
+   "answer": "B",
+   "explanation": "An exterior angle of $120^\\circ$ means the adjacent interior angle is $60^\\circ$. Write the angles as $2t$, $3t$, and $kt$. Any one of them could be the $60^\\circ$ angle. If $2t=60$, then $t=30$, the angles are $60^\\circ$ and $90^\\circ$, the third is $30^\\circ$, and $k=1$. If $3t=60$, then $t=20$, the angles are $40^\\circ$ and $60^\\circ$, the third is $80^\\circ$, and $k=4$. If $kt=60$, then $2t+3t=120$, so $t=24$ and $k=\\frac{60}{24}=\\frac{5}{2}$, giving angles $48^\\circ$, $72^\\circ$, and $60^\\circ$. All three triangles are valid, so $k$ can be $1$, $\\frac{5}{2}$, or $4$.",
+   "rationales": {
+    "A": "This assumes the $60^\\circ$ interior angle must be the one written as $3t$; nothing says which vertex has the $120^\\circ$ exterior angle, so every case must be checked.",
+    "C": "This misses the case where the angle $kt$ itself is $60^\\circ$: then $5t=120$, $t=24$, and $k=\\frac{5}{2}$ gives a valid triangle.",
+    "D": "This misses the case $2t=60$, which gives angles $60^\\circ$, $90^\\circ$, and $30^\\circ$ and the valid value $k=1$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The difficulty is pure case-chasing: the 60-degree interior angle is tried in all three positions, giving three separate values of k. The exam doesn't ask students to collect every value over unlabelled cases, and the key is simply the longest list, with each wrong choice a subset of it."
   }
  ]
 }

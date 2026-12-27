@@ -123,6 +123,103 @@
     "D": "This is $r^2$, not the $y$-intercept; setting $b$ equal to the constant of the circle's equation skips the perpendicular-radius step."
    },
    "reject_reason": "[near-duplicate] b-circles-0153 is the same question with y = x + b and x^2 + y^2 = 18. b-circles-0182 uses this same circle and the mirror image of this line, y = -2x + 10, so its stem gives away this answer, 10. The choice -10 is ruled out by the word positive in the stem, and graphing the other three values in Desmos settles it without the tangent idea."
+  },
+  {
+   "id": "b-circles-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A round pizza with a diameter of $16$ inches is cut into $8$ congruent slices, each cut running from the center to the edge. What is the length, in inches, of the outer crust edge of one slice?",
+   "choices": {
+    "A": "$8\\pi$",
+    "B": "$2\\pi$",
+    "C": "$4\\pi$",
+    "D": "$\\pi$"
+   },
+   "answer": "B",
+   "explanation": "Each slice's crust is an arc whose central angle is $\\frac{360^\\circ}{8} = 45^\\circ$, so it is $\\frac{1}{8}$ of the circumference. The circumference is $\\pi d = 16\\pi$ inches, so each crust edge is $\\frac{16\\pi}{8} = 2\\pi$ inches long.",
+   "rationales": {
+    "A": "This is $\\frac{64\\pi}{8}$, the area of one slice, rather than the length of its curved edge.",
+    "C": "This treats the diameter $16$ as the radius, finding $\\frac{2\\pi(16)}{8}$ and doubling the true arc length.",
+    "D": "This divides $\\pi r = 8\\pi$ by $8$, leaving out the factor of $2$ in the circumference."
+   },
+   "reject_reason": "[template] Third degree-based arc-length item: a simple fraction of the circumference. b-circles-0082 already gives a diameter in a real context, takes 1/5 of the circumference and uses the same three traps (sector area, diameter used as radius, pi times r); b-circles-0061 is the plain form. Only the numbers and story change."
+  },
+  {
+   "id": "b-circles-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "The equation $x^2 + y^2 - 14y = 15$ represents a circle in the $xy$-plane. What is the radius of the circle?",
+   "answer": "8",
+   "explanation": "There is no $x$ term to complete. For $y$, add $\\left(\\frac{14}{2}\\right)^2 = 49$ to both sides: $x^2 + (y^2 - 14y + 49) = 15 + 49$, so $x^2 + (y - 7)^2 = 64$. The radius is $\\sqrt{64} = 8$.",
+   "reject_reason": "[template] Complete the square and read off the radius, the same task as the radius 5 item and the diameter item that stay; the missing x term only makes it shorter, and no new idea is tested."
+  },
+  {
+   "id": "b-circles-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the circle with equation $x^2 + y^2 + 6x - 2y - 15 = 0$ has a circumference of $k\\pi$. What is the value of $k$?",
+   "answer": "10",
+   "explanation": "Move the constant and complete the square: $(x^2 + 6x + 9) + (y^2 - 2y + 1) = 15 + 9 + 1$, so $(x + 3)^2 + (y - 1)^2 = 25$. The radius is $5$, and the circumference is $2\\pi(5) = 10\\pi$, so $k = 10$.",
+   "reject_reason": "[near-duplicate] Same expanded-form set-up and same radius 5 as the item asking for the radius of x^2+y^2-6x+4y-12=0, with the circumference stem and the answer 10 copied from the standard-form item on x^2+(y-4)^2=25."
+  },
+  {
+   "id": "b-circles-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "In a circle with radius $6$ centimeters, an arc has length $15$ centimeters. What is the radian measure of the central angle that intercepts this arc?",
+   "answer": "5/2",
+   "explanation": "When a central angle is measured in radians, the arc length is $s = r\\theta$. Substituting $s = 15$ and $r = 6$ gives $15 = 6\\theta$, so $\\theta = \\frac{15}{6} = \\frac{5}{2}$ radians, or $2.5$ radians. This is a bit less than half of a full turn of $2\\pi$ radians.",
+   "accept": [
+    "2.5"
+   ],
+   "reject_reason": "[template] One-step angle = arc / radius in radians (15/6); the runner item (50/40) and the carousel item (9 pi/6, even the same radius 6) ask exactly this, with useful wrong choices, and both stay."
+  },
+  {
+   "id": "b-circles-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "Gear $P$ has $45$ teeth and gear $Q$ has $20$ teeth, and the two gears mesh. The number of teeth on each gear is proportional to its radius, so the points on the edges of the two gears travel the same distance in any time interval. Gear $P$ has a radius of $15$ centimeters, and a point on its edge travels $600\\pi$ centimeters each minute. Through how many degrees does gear $Q$ turn each second?",
+   "answer": "270",
+   "explanation": "Gear $P$ turns through $\\frac{600\\pi}{15}=40\\pi$ radians per minute. The radius of gear $Q$ is $\\frac{20}{45}\\cdot15=\\frac{20}{3}$ centimeters, and a point on its edge also travels $600\\pi$ centimeters per minute, so gear $Q$ turns through $\\frac{600\\pi}{20/3}=90\\pi$ radians per minute. (Equivalently, the smaller gear turns $\\frac{45}{20}$ times as fast: $40\\pi\\cdot\\frac{45}{20}=90\\pi$.) Per second that is $\\frac{90\\pi}{60}=\\frac{3\\pi}{2}$ radians, and $\\frac{3\\pi}{2}\\cdot\\frac{180}{\\pi}=270^\\circ$. Gear $Q$ turns $270$ degrees each second.",
+   "source": "original",
+   "reject_reason": "[template, not-sat-style] Third linked-wheel item built on 'the edges travel the same distance, so turning is inversely proportional to radius' (gears in 0080, chain and sprockets in 0190). The additions are only teeth counts, a per-minute to per-second change and revolutions to degrees, so it is a long story with routine arithmetic, not a hard idea."
+  },
+  {
+   "id": "b-circles-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "circles",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A sector of a circle has radius $12$ and a central angle of $60^\\circ$. A circle inside the sector is tangent to both bounding radii of the sector and to its arc. The area of this circle is $k\\pi$. What is the value of $k$?",
+   "answer": "16",
+   "explanation": "By symmetry, the center of the inscribed circle lies on the bisector of the $60^\\circ$ angle, at some distance $d$ from the sector's vertex. Its radius $r$ is the perpendicular distance to either bounding radius, which makes a $30^\\circ$ angle with the bisector, so $r=d\\sin30^\\circ=\\frac{d}{2}$. The circle touches the arc at the point of the bisector $12$ units from the vertex, so $d+r=12$. Then $2r+r=12$, so $r=4$, and the area is $16\\pi$. Thus $k=16$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] A circle inscribed in a 60-degree sector is a stock contest configuration: everything depends on drawing the bisector and splitting the sector's radius as 2r + r, an auxiliary construction the SAT does not ask for, least of all with no figure. No small edit changes that idea."
   }
  ]
 }

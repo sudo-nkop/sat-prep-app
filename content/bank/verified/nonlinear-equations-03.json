@@ -72,14 +72,14 @@
     "A": "$k < 4$",
     "B": "$k > 4$",
     "C": "$k = 4$",
-    "D": "$k < 16$"
+    "D": "$k > -4$"
    },
    "answer": "A",
    "explanation": "Two distinct real solutions require a positive discriminant. Here $a = k$, $b = 4$, and $c = 1$, so $b^2 - 4ac = 16 - 4k$. Solving $16 - 4k > 0$ gives $4k < 16$, or $k < 4$. So $k < 4$ must be true (with $k \\ne 0$ so that the equation stays quadratic).",
    "rationales": {
     "B": "This reverses the inequality; for example, $k = 10$ gives discriminant $16 - 40 = -24$, so there are no real solutions.",
     "C": "When $k = 4$ the discriminant is $16 - 16 = 0$, so the equation has only one real solution, not two.",
-    "D": "This drops the factor 4 from $4ac$, writing the discriminant as $16 - k$; for $k = 8$ the true discriminant is $-16$."
+    "D": "This uses $b^2 + 4ac$ instead of $b^2 - 4ac$, solving $16 + 4k > 0$; but $k = -5$ gives a true discriminant of $16 + 20 = 36$, so $k$ does not have to be greater than $-4$."
    }
   },
   {
@@ -188,19 +188,6 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0070",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 2,
-   "type": "free-response",
-   "prompt": "What is the solution to the equation $x = \\sqrt{3x + 10}$?",
-   "answer": "5",
-   "explanation": "Square both sides: $x^2 = 3x + 10$, so $x^2 - 3x - 10 = 0$ and $(x - 5)(x + 2) = 0$. The candidates are $x = 5$ and $x = -2$. A square root is never negative, so $x$ must be at least 0, which rules out $-2$ (indeed $\\sqrt{3(-2) + 10} = 2 \\ne -2$). Check $x = 5$: $\\sqrt{25} = 5$. The solution is 5."
-  },
-  {
    "id": "b-nonlinear-equations-0071",
    "tier": "bank",
    "section": "math",
@@ -247,29 +234,6 @@
    }
   },
   {
-   "id": "b-nonlinear-equations-0073",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-equations",
-   "source": "original",
-   "difficulty": 2,
-   "prompt": "The graphs of $y = x^2 - 3x$ and $y = 2x - 6$ intersect at two points in the $xy$-plane. Which of the following is one of the intersection points?",
-   "choices": {
-    "A": "$(3, 0)$",
-    "B": "$(-2, -10)$",
-    "C": "$(5, 4)$",
-    "D": "$(0, 0)$"
-   },
-   "answer": "A",
-   "explanation": "Set the expressions equal: $x^2 - 3x = 2x - 6$, so $x^2 - 5x + 6 = 0$ and $(x - 2)(x - 3) = 0$. Then $x = 2$ or $x = 3$. Using $y = 2x - 6$, the points are $(2, -2)$ and $(3, 0)$. Only $(3, 0)$ is listed; check: $3^2 - 3(3) = 0$ and $2(3) - 6 = 0$.",
-   "rationales": {
-    "B": "This comes from factoring $x^2 - 5x + 6$ as $(x + 2)(x + 3)$, a sign error; the parabola gives 10 at $x = -2$, not $-10$.",
-    "C": "This drops the constant when combining the equations, solving $x^2 - 5x = 0$; at $x = 5$ the parabola gives 10, not 4.",
-    "D": "This point is on the parabola, but the line passes through $(0, -6)$, so $(0, 0)$ is not on the line."
-   }
-  },
-  {
    "id": "b-nonlinear-equations-0074",
    "tier": "bank",
    "section": "math",
@@ -313,7 +277,7 @@
    "topic": "nonlinear-equations",
    "source": "original",
    "difficulty": 2,
-   "prompt": "A small bakery models its weekly revenue, in dollars, from selling $x$ dozen muffins as $R = -x^2 + 20x$ and its weekly cost, in dollars, as $C = 4x + 39$. For what greatest number of dozens of muffins does revenue equal cost?",
+   "prompt": "A small bakery models its weekly revenue, in dollars, from selling $x$ dozen muffins as $R = -x^2 + 20x$ and its weekly cost, in dollars, as $C = 4x + 39$. What is the greatest number of dozens of muffins for which weekly revenue equals weekly cost?",
    "choices": {
     "A": "$3$",
     "B": "$13$",

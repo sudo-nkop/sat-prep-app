@@ -30,7 +30,28 @@
    "b-linear-inequalities-0128",
    "b-linear-inequalities-0135",
    "b-linear-inequalities-0136",
-   "b-linear-inequalities-0142"
+   "b-linear-inequalities-0142",
+   "b-linear-inequalities-0205",
+   "b-linear-inequalities-0211",
+   "b-linear-inequalities-0213",
+   "b-linear-inequalities-0214",
+   "b-linear-inequalities-0216",
+   "b-linear-inequalities-0217",
+   "b-linear-inequalities-0218",
+   "b-linear-inequalities-0219",
+   "b-linear-inequalities-0221",
+   "b-linear-inequalities-0222",
+   "b-linear-inequalities-0224",
+   "b-linear-inequalities-0225",
+   "b-linear-inequalities-0226",
+   "b-linear-inequalities-0227",
+   "b-linear-inequalities-0228",
+   "b-linear-inequalities-0229",
+   "b-linear-inequalities-0230",
+   "b-linear-inequalities-0231",
+   "b-linear-inequalities-0234",
+   "b-linear-inequalities-0237",
+   "b-linear-inequalities-0061"
   ]
  },
  "changed": {
@@ -262,6 +283,46 @@
     "b-linear-inequalities-0071"
    ],
    "night": "1227"
+  },
+  "b-linear-inequalities-0204": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Abstract integer programming with no context: the real maximum 18.6 is at a non-integer corner, and the student must hunt lattice points to see that 18 is reached. That is a contest optimisation puzzle, not a Digital SAT linear-inequalities task, and no small edit removes the lattice search.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0215": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The whole difficulty is a hidden ceiling: 25% of p must be rounded up to a whole page, so 26 fails although the inequality gives p <= 26.7. The explanation itself has to chase cases p = 25, 26, 27 and p >= 28. This is a rounding and optimisation puzzle, not SAT algebra; removing the rounding trap changes the key.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0220": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The answer turns on a parity trick: x + y and x - y must be both even or both odd, so the corner value 20 drops to 19. Parity of integer sums is contest number theory the SAT never tests, and without the integer condition the key becomes 20, so a small edit cannot save it.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0240": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The explanation calls the inequality y <= 4 a line, which is the wrong term for a condition that describes a region.",
+   "patch": {
+    "explanation": [
+     [
+      "the line $y \\le 4$ does not matter",
+      "the condition $y \\le 4$ does not matter"
+     ]
+    ]
+   },
+   "night": "1227"
   }
  },
  "notes": [
@@ -274,11 +335,17 @@
    "night": "1227",
    "batch": "linear-inequalities-01",
    "text": "The batch over-uses bare two-step solves, fee-plus-rate budgets with rounding, listed-pair checks and integer optimisation dressed up as hard. Its best questions turn a condition on a constant into an equation or inequality: every solution of one inequality also solving another (10), a solution set that forces a negative coefficient (14), exactly four integer solutions (15), and a two-constraint story whose conclusion must hold in every plan (24). Replacements should use unknown constants, solution sets linked across two inequalities, tables or graphs of solution regions, and short contexts where one substitution between two constraints decides. Avoid objective functions, case lists and another flat-fee budget."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-inequalities-03",
+   "text": "All 25 keys are correct. The batch leans heavily on two ideas: checking the worst endpoint of an interval (3, 4, 8, 12, 20) and 'guaranteed no matter what' ranges (13, 15, 19). It also over-uses integer-optimisation traps, which is what the three cuts share. The best items turn a described solution set into conditions on constants with short stems (7, 9, 14, 17, 21), and each wrong choice comes from a real slip. Item 23 uses an absolute-value inequality, which is at the edge of the exam. Replacements could read inequalities from graphs or tables, interpret a constant or a boundary point in context, or ask when a system has no solution, with little arithmetic and no lattice searches."
   }
  ],
  "batches": [
   "02",
-  "01"
+  "01",
+  "03"
  ],
  "ratings": {
   "b-linear-inequalities-0143": [
@@ -365,6 +432,21 @@
    3,
    2,
    3
+  ],
+  "b-linear-inequalities-0211": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0219": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0061": [
+   2,
+   1,
+   1
   ]
  }
 }

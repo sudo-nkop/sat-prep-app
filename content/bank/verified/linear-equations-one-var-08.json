@@ -194,29 +194,6 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-one-var-0222",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-one-var",
-   "difficulty": 3,
-   "prompt": "The side lengths, in centimeters, of a triangle are $2x + 3$, $4x - 5$, and $3x + 1$. The triangle is isosceles but not equilateral, and the side whose length is different from the other two is the longest side of the triangle. What is the perimeter, in centimeters, of the triangle?",
-   "choices": {
-    "A": "$4$",
-    "B": "$35$",
-    "C": "$17$",
-    "D": "$53$"
-   },
-   "answer": "B",
-   "explanation": "Check each pair of sides that could be equal. If $2x + 3 = 4x - 5$, then $x = 4$ and the sides are 11, 11, and 13; the different side, 13, is the longest, as required. If $2x + 3 = 3x + 1$, then $x = 2$ and the sides are 7, 3, and 7; the different side is the shortest. If $4x - 5 = 3x + 1$, then $x = 6$ and the sides are 15, 19, and 19; again the different side is the shortest. Only $x = 4$ works, and the perimeter is $11 + 11 + 13 = 35$.",
-   "rationales": {
-    "A": "This is the value of $x$ in the correct case, not the perimeter; the sides are 11, 11, and 13, which sum to 35.",
-    "C": "This uses $2x + 3 = 3x + 1$, giving sides 7, 3, and 7; the side that differs, 3, is the shortest, so it violates the given condition.",
-    "D": "This uses $4x - 5 = 3x + 1$, giving sides 15, 19, and 19; the side that differs, 15, is shorter than the equal sides, not longer."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-linear-equations-one-var-0223",
    "tier": "bank",
    "section": "math",
@@ -282,29 +259,6 @@
     "A": "This is only the extra data beyond the plan, 2,750 MB; it forgets to add the 8 GB included in the monthly price.",
     "C": "This ignores the tax, solving $25 + 0.004m = 37.80$, which gives 3,200 extra MB and 11.2 GB in all.",
     "D": "This converts 2,750 MB to gigabytes by dividing by 100 instead of 1,000, giving 27.5 extra GB."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-one-var-0226",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-one-var",
-   "difficulty": 3,
-   "prompt": "The three numbers $x + 4$, $2x - 6$, and $3x - 20$ have a median of 30. What is the greatest of the three numbers?",
-   "choices": {
-    "A": "$18$",
-    "B": "$30$",
-    "C": "$58$",
-    "D": "$34$"
-   },
-   "answer": "D",
-   "explanation": "Any of the three expressions could be the median, so test each case and check it. If $x + 4 = 30$, then $x = 26$ and the numbers are 30, 46, and 58, whose median is 46, not 30, so this case fails. If $2x - 6 = 30$, then $x = 18$ and the numbers are 22, 30, and 34, whose median is 30, so this case works. If $3x - 20 = 30$, then $x = \\frac{50}{3}$ and the numbers are about 20.7, 27.3, and 30, whose median is about 27.3, so this case fails. Only $x = 18$ works, and the greatest number is 34.",
-   "rationales": {
-    "A": "This is the value of $x$ in the valid case, not the greatest of the three numbers, which are 22, 30, and 34.",
-    "B": "This is the median itself; in the valid case 30 is the middle number, and 34 is greater than it.",
-    "C": "This sets the first expression, $x + 4$, equal to 30 without checking; with $x = 26$ the numbers are 30, 46, and 58, so 30 is the least, not the median."
    },
    "source": "original"
   },
@@ -387,7 +341,7 @@
    "domain": "algebra",
    "topic": "linear-equations-one-var",
    "difficulty": 3,
-   "prompt": "In the equation $m(x - 3) + kx = 2x + 9$, $m$ and $k$ are constants. For one value of $k$, the equation has the same solution for every value of $m$ for which it has exactly one solution. What is that value of $k$?",
+   "prompt": "In the equation $m(x - 3) + kx = 2x + 9$, $m$ and $k$ are constants. There is a value of $x$ that is a solution to the equation for every value of $m$. What is the value of $k$?",
    "choices": {
     "A": "$2$",
     "B": "$5$",
@@ -395,34 +349,11 @@
     "D": "$1$"
    },
    "answer": "B",
-   "explanation": "The only way the solution can stay the same as $m$ changes is if the term $m(x - 3)$ equals 0 at that solution, which requires $x = 3$. Substituting $x = 3$: $m(0) + 3k = 2(3) + 9$, so $3k = 15$ and $k = 5$. Check: with $k = 5$ the equation becomes $(m + 3)x = 3m + 9 = 3(m + 3)$, so $x = 3$ for every $m \\ne -3$. For any other $k$, the solution $x = \\frac{3m + 9}{m + k - 2}$ changes with $m$.",
+   "explanation": "The only way one value of $x$ can be a solution for every value of $m$ is if the term $m(x - 3)$ equals 0 at that solution, which requires $x = 3$. Substituting $x = 3$: $m(0) + 3k = 2(3) + 9$, so $3k = 15$ and $k = 5$. Check: with $k = 5$ the equation becomes $(m + 3)x = 3m + 9 = 3(m + 3)$, so $x = 3$ is a solution for every value of $m$. For any other $k$, the solution $x = \\frac{3m + 9}{m + k - 2}$ changes with $m$.",
    "rationales": {
     "A": "This makes the coefficient $k - 2$ vanish, leaving $m(x - 3) = 9$, whose solution $x = 3 + \\frac{9}{m}$ changes whenever $m$ changes.",
     "C": "This forgets the $2x$ term when substituting $x = 3$, solving $3k = 9$; with $k = 3$ the solution is $\\frac{3m + 9}{m + 1}$, which depends on $m$.",
     "D": "This moves the $2x$ term to the wrong side when substituting, solving $3k + 6 = 9$; the correct equation is $3k = 6 + 9$."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-one-var-0232",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-one-var",
-   "difficulty": 3,
-   "prompt": "In the equation $p(x + q) = 3x + 12$, $p$ and $q$ are positive integers, and the equation has exactly one solution, $x = q$. What is the value of $q$?",
-   "choices": {
-    "A": "$3$",
-    "B": "$4$",
-    "C": "$6$",
-    "D": "$12$"
-   },
-   "answer": "D",
-   "explanation": "Substitute $x = q$: $p(2q) = 3q + 12$, so $q(2p - 3) = 12$. Since $q$ and 12 are positive, $2p - 3$ is a positive factor of 12, and it is odd because $2p$ is even, so $2p - 3$ is 1 or 3. If $2p - 3 = 3$, then $p = 3$ and $q = 4$, but the equation becomes $3x + 12 = 3x + 12$, which is true for every $x$, so it does not have exactly one solution. If $2p - 3 = 1$, then $p = 2$ and $q = 12$: the equation $2x + 24 = 3x + 12$ has exactly one solution, $x = 12$. So $q = 12$.",
-   "rationales": {
-    "A": "This uses $2p - 3 = 4$, which would make $p = 3.5$; since $p$ must be an integer, $2p - 3$ must be odd.",
-    "B": "This comes from $p = 3$, but then the equation is $3x + 12 = 3x + 12$, which has infinitely many solutions rather than exactly one.",
-    "C": "This uses $2p - 3 = 2$, which would make $p = 2.5$, not an integer, so $q = 6$ is not possible."
    },
    "source": "original"
   },

@@ -205,6 +205,45 @@
    },
    "source": "original",
    "reject_reason": "[published, template] Follows the released SAT Practice Test 1 (2015) item on 1/(1/(x + 2) + 1/(x + 3)), with the same choice set: the inverted fraction, the correct fraction and the bare numerator or denominator. The bank also has the x, y version and the parallel-resistor version."
+  },
+  {
+   "id": "b-equivalent-expressions-0130",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "passage": "The value $V$, in dollars, of an investment $t$ years after it was made is modeled by the equation $V = 2000(1.21)^t$.",
+   "prompt": "Which of the following expressions is equivalent to $V$ and shows the percent by which the value of the investment increases every half-year?",
+   "choices": {
+    "A": "$2000(1.1)^{2t}$",
+    "B": "$2000(1.105)^{2t}$",
+    "C": "$2000(1.1)^{\\frac{t}{2}}$",
+    "D": "$2000(1.42)^{\\frac{t}{2}}$"
+   },
+   "answer": "A",
+   "explanation": "There are $2t$ half-years in $t$ years. Since $1.21 = (1.1)^2$, we have $(1.21)^t = \\left((1.1)^2\\right)^t = (1.1)^{2t}$, so $V = 2000(1.1)^{2t}$. In this form, the base $1.1$ is the growth factor for each half-year, showing a $10\\%$ increase every half-year.",
+   "rationales": {
+    "B": "This simply halves the annual rate of $21\\%$, but $(1.105)^2 \\approx 1.221$, so the expression is not equivalent to $V$.",
+    "C": "This divides the exponent by $2$ instead of multiplying, so the expression grows far more slowly than $V$.",
+    "D": "This doubles the rate to $42\\%$ for a two-year period, but $(1.21)^2 = 1.4641$, not $1.42$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths, same base and same half-year conversion as 0110 (500(1.21)^t, half-year growth factor): both reduce to rewriting 1.21^t as 1.1^(2t), so a student who has done one has done the other. Only the starting value and the story differ."
+  },
+  {
+   "id": "b-equivalent-expressions-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "If $a(x - 1)^3 + b(x - 1)^2 + c(x - 1) + d = x^3 + 2x^2 - x + 5$ for all values of $x$, where $a$, $b$, $c$, and $d$ are constants, what is the value of $a + b + c + d$?",
+   "type": "free-response",
+   "answer": "19",
+   "explanation": "Choose a value of $x$ that makes every power of $x - 1$ equal to $1$: when $x = 2$, $x - 1 = 1$, so the left side becomes $a + b + c + d$. The right side at $x = 2$ is $8 + 8 - 2 + 5 = 19$. So $a + b + c + d = 19$. (Expanding with $u = x - 1$ confirms it: $x^3 + 2x^2 - x + 5 = u^3 + 5u^2 + 6u + 7$, and $1 + 5 + 6 + 7 = 19$.)",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Re-expanding a cubic in powers of (x - 1) and asking for the sum of the coefficients is the contest 'plug in the value that makes every power 1' trick. The SAT doesn't use this form; without the trick it is a long cubic expansion, and no small edit changes that idea."
   }
  ]
 }

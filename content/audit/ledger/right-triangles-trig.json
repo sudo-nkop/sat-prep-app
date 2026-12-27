@@ -19,7 +19,30 @@
    "b-right-triangles-trig-0167",
    "b-right-triangles-trig-0182",
    "b-right-triangles-trig-0185",
-   "b-right-triangles-trig-0194"
+   "b-right-triangles-trig-0194",
+   "b-right-triangles-trig-0196",
+   "b-right-triangles-trig-0198",
+   "b-right-triangles-trig-0202",
+   "b-right-triangles-trig-0204",
+   "b-right-triangles-trig-0212",
+   "b-right-triangles-trig-0215",
+   "b-right-triangles-trig-0219",
+   "b-right-triangles-trig-0220",
+   "b-right-triangles-trig-0225",
+   "b-right-triangles-trig-0227",
+   "b-right-triangles-trig-0230",
+   "b-right-triangles-trig-0231",
+   "b-right-triangles-trig-0234",
+   "b-right-triangles-trig-0245",
+   "b-right-triangles-trig-0253",
+   "b-right-triangles-trig-0255",
+   "b-right-triangles-trig-0257",
+   "b-right-triangles-trig-0258",
+   "b-right-triangles-trig-0260",
+   "b-right-triangles-trig-0263",
+   "b-right-triangles-trig-0008",
+   "b-right-triangles-trig-0018",
+   "b-right-triangles-trig-0020"
   ]
  },
  "changed": {
@@ -114,6 +137,67 @@
    ],
    "why": "Follows the well-known NCERT Class 10 'Some Applications of Trigonometry' exercise: a car approaches a tower at uniform speed, the angle goes from 30 to 60 degrees in six seconds, find the remaining time. Same angles, same question and same halving step; only the story and the time (40 s for 6 s) are changed.",
    "night": "1227"
+  },
+  "b-right-triangles-trig-0261": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The stem relies on the angle between a slanted face and the base (a dihedral angle), which the SAT never tests and the stem never defines; naming the segment that makes the angle keeps the maths and removes the hidden definition.",
+   "patch": {
+    "prompt": [
+     [
+      "Each triangular face makes a $60^\\circ$ angle with the base.",
+      "The segment from the top vertex to the midpoint of each side of the base makes a $60^\\circ$ angle with the base."
+     ]
+    ],
+    "explanation": [
+     [
+      "The angle between a face and the base is measured in the vertical plane through the center perpendicular to a base edge. There, the height $h$, the distance $5$ from the center to the midpoint of a base edge, and the face's slant height form a right triangle with a $60^\\circ$ angle at the base, so",
+      "The height $h$, the distance $5$ from the center to the midpoint of a base edge, and the segment from the top vertex to that midpoint (the slant height) form a right triangle with a $60^\\circ$ angle at the midpoint, so"
+     ]
+    ],
+    "rationales.A": [
+     [
+      "to a lateral edge instead of a face,",
+      "to a lateral edge instead of the segment to a side's midpoint,"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0022": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem says one angle is a right angle, so the choice 'No angle is a right angle' contradicts the question itself; the last rationale also refers to 'the theorem' without ever naming it.",
+   "patch": {
+    "prompt": [
+     [
+      "Which angle of the triangle is a right angle?",
+      "Which angle of the triangle, if any, is a right angle?"
+     ]
+    ],
+    "rationales.D": [
+     [
+      "the converse of the theorem does apply",
+      "the converse of the Pythagorean theorem does apply"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-right-triangles-trig-0033": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same task as c-right-triangles-trig-005: isosceles right triangle, hypotenuse 12 root 2 instead of 10 root 2, find the area. The garden bed adds nothing, so a student who has done one has done the other.",
+   "dup_of": [
+    "c-right-triangles-trig-005"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -121,9 +205,52 @@
    "night": "1227",
    "batch": "right-triangles-trig-01",
    "text": "The batch over-uses sine-equals-cosine equations that reduce to a sum of 90, scaled 3-4-5 and 5-12-13 triangles, and one-step ladder or ramp stories; the skill already has several of each. Its best questions make students see structure: a ratio in terms of a constant (17, 18), similar triangles inside an altitude figure (12, 13), and one triangle feeding another (19, 25), with wrong choices that come from real slips. Replacements should be medium or hard: similarity where a ratio is preserved, trig ratios in terms of constants, or special triangles inside circles and quadrilaterals. In item 26 the radius equals the requested distance, so stopping early still scores; avoid such coincidences."
+  },
+  {
+   "night": "1227",
+   "batch": "right-triangles-trig-02",
+   "text": "Sound batch: every key checks and nearly all wrong choices come from real slips. It over-uses pure multi-step geometry built on special 30-60 and 45-45 triangles (hexagon, kite, pyramids, parallelogram diagonals), and two items turn an area into an angle and then a length. The best items (0263, 0260, 0245, 0253) hinge on one structural insight, an isosceles triangle or a shared angle, followed by short arithmetic. The easy ones are bare find-the-area drills. The skill needs more medium items: trig ratios with an unknown constant, similar triangles that share a ratio, cofunction reasoning, and short realistic contexts instead of contest-like figures described only in words."
   }
  ],
  "batches": [
-  "01"
- ]
+  "01",
+  "02"
+ ],
+ "ratings": {
+  "b-right-triangles-trig-0198": [
+   3,
+   2,
+   3
+  ],
+  "b-right-triangles-trig-0227": [
+   3,
+   2,
+   3
+  ],
+  "b-right-triangles-trig-0231": [
+   3,
+   2,
+   3
+  ],
+  "b-right-triangles-trig-0234": [
+   3,
+   2,
+   3
+  ],
+  "b-right-triangles-trig-0008": [
+   2,
+   1,
+   1
+  ],
+  "b-right-triangles-trig-0018": [
+   2,
+   1,
+   1
+  ],
+  "b-right-triangles-trig-0022": [
+   2,
+   1,
+   2
+  ]
+ }
 }

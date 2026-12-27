@@ -20,7 +20,48 @@
    "b-linear-equations-one-var-0133",
    "b-linear-equations-one-var-0137",
    "b-linear-equations-one-var-0138",
-   "b-linear-equations-one-var-0141"
+   "b-linear-equations-one-var-0141",
+   "b-linear-equations-one-var-0152",
+   "b-linear-equations-one-var-0153",
+   "b-linear-equations-one-var-0154",
+   "b-linear-equations-one-var-0155",
+   "b-linear-equations-one-var-0156",
+   "b-linear-equations-one-var-0165",
+   "b-linear-equations-one-var-0168",
+   "b-linear-equations-one-var-0172",
+   "b-linear-equations-one-var-0181",
+   "b-linear-equations-one-var-0191",
+   "b-linear-equations-one-var-0211",
+   "b-linear-equations-one-var-0212",
+   "b-linear-equations-one-var-0213",
+   "b-linear-equations-one-var-0215",
+   "b-linear-equations-one-var-0220",
+   "b-linear-equations-one-var-0221",
+   "b-linear-equations-one-var-0223",
+   "b-linear-equations-one-var-0229",
+   "b-linear-equations-one-var-0234",
+   "b-linear-equations-one-var-0242",
+   "b-linear-equations-one-var-0243",
+   "b-linear-equations-one-var-0244",
+   "b-linear-equations-one-var-0247",
+   "b-linear-equations-one-var-0251",
+   "b-linear-equations-one-var-0252",
+   "b-linear-equations-one-var-0255",
+   "b-linear-equations-one-var-0258",
+   "b-linear-equations-one-var-0259",
+   "b-linear-equations-one-var-0061",
+   "b-linear-equations-one-var-0062",
+   "b-linear-equations-one-var-0063",
+   "b-linear-equations-one-var-0067",
+   "b-linear-equations-one-var-0068",
+   "b-linear-equations-one-var-0069",
+   "b-linear-equations-one-var-0070",
+   "b-linear-equations-one-var-0071",
+   "b-linear-equations-one-var-0072",
+   "b-linear-equations-one-var-0073",
+   "b-linear-equations-one-var-0080",
+   "b-linear-equations-one-var-0081",
+   "b-linear-equations-one-var-0083"
   ]
  },
  "changed": {
@@ -108,6 +149,145 @@
     "rationales.D": "This halves the $0.9h$ but not the 24, so the right side is not half of the full expression for the height of candle $Y$."
    },
    "night": "1227"
+  },
+  "b-linear-equations-one-var-0163": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A clear-the-denominators drill with a number answer; the nested fraction only adds one more multiplication and Desmos solves it at once. The bank already has several plain fraction equations of this kind.",
+   "dup_of": [
+    "b-linear-equations-one-var-0091",
+    "b-linear-equations-one-var-0135",
+    "b-linear-equations-one-var-0097"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0182": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third copy of one template: infinitely many solutions, two unknown constants, match the x-coefficients, match the constants, then combine the two values. The fractions add arithmetic, not a new idea.",
+   "dup_of": [
+    "b-linear-equations-one-var-0121",
+    "b-linear-equations-one-var-0122"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0222": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The difficulty is chasing three isosceles cases under a contrived condition (the side that differs must be the longest), each case being a one-step equation. The first pair a student tries, 2x + 3 = 4x - 5, already gives the key, so the checking is never rewarded.",
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0226": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A contest-style case chase: set each of three expressions equal to 30 in turn and test the median. Each equation is one step, so the only obstacle is trying the cases, which the exam does not use to make a linear equation hard.",
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0231": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem's sentence about 'the same solution for every value of m for which it has exactly one solution' is nearly unreadable; the condition can be stated plainly with the same key, 5.",
+   "patch": {
+    "prompt": [
+     [
+      "For one value of $k$, the equation has the same solution for every value of $m$ for which it has exactly one solution. What is that value of $k$?",
+      "There is a value of $x$ that is a solution to the equation for every value of $m$. What is the value of $k$?"
+     ]
+    ],
+    "explanation": [
+     [
+      "The only way the solution can stay the same as $m$ changes is if",
+      "The only way one value of $x$ can be a solution for every value of $m$ is if"
+     ],
+     [
+      "so $x = 3$ for every $m \\ne -3$.",
+      "so $x = 3$ is a solution for every value of $m$."
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0232": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A number-theory puzzle rather than a linear-equation question: the work is listing factor pairs of 12, using the parity of 2p - 3, then discarding a leftover case. The made-up condition that the solution equals the constant q serves only the factoring.",
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0241": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem contradicts itself: a student cannot have 'multiplied each side by 6' and also have forgotten to multiply the right side. It should say the student intended to do so.",
+   "patch": {
+    "prompt": [
+     [
+      "A student multiplied each side by 6 but forgot to multiply the right side,",
+      "A student tried to multiply each side of the equation by 6 but forgot to multiply the right side,"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0257": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The maths and key (8:14) are right, but the story stacks six conditions (7:40 start, 15 km/h, stop at 8:00, 10-minute stop, 8:05 start, 40 km/h) and the solver must also check whether the catch-up falls during or after the stop. That is case-chasing plus clock arithmetic, which the rubric excludes from the exam's idea of hard. Choice 8:06 also has the friend covering 5 km in one minute.",
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0064": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Distribute two products, combine like terms and solve, with integer coefficients and no context: the same drill as 0062 and 0063 (and 0079) with new numbers. The two that stay already cover the sign slip on a negative multiplier that its choices test.",
+   "dup_of": [
+    "b-linear-equations-one-var-0062",
+    "b-linear-equations-one-var-0063"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0065": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0066": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0079": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another bare distribute-both-sides, combine and solve equation, the same steps as 0062 and 0063 with new numbers. Its main trap, distributing a negative over a difference, is exactly the trap in 0062, so a student who has done those gains nothing here.",
+   "dup_of": [
+    "b-linear-equations-one-var-0062",
+    "b-linear-equations-one-var-0063"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -115,10 +295,22 @@
    "night": "1227",
    "batch": "linear-equations-one-var-01",
    "text": "The skill is heavy on bare solve-for-x drills, two-constant 'infinitely many solutions' items and literal equations that end in factoring out x (about ten). Its strongest questions here tie each wrong choice to one real slip: the Oak and Elm enrollment question, where the 5% also applies to the extra 120 students, and the one that asks for 2x + 3 without needing x. Missing: 'Which equation has the same solution as the given equation?' at easy or medium level; medium questions on choosing the equation for a situation or interpreting a term; hard questions that turn on structure in one short line, not a long story."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-equations-one-var-02",
+   "text": "The batch over-uses no-solution and infinitely-many conditions with two unknown constants, clear-the-fractions drills, and case or factor chasing presented as difficulty. Its best questions reward structure: the factor x - 3 that forces x = 3 for every allowed k, the sign of x - 4 when p > q and r < 0, and the balloon equation that must be interpreted, not solved. Rearranging formulas is well covered. The skill needs more interpretation of a coefficient, term or solution in context, more equations students must build from a short realistic situation, and conceptual questions about how changing a constant moves the solution. Avoid integer puzzles and nested fractions, and keep stems to one plain condition."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-equations-one-var-03",
+   "text": "This batch over-uses bare distribute-and-combine equations with integer coefficients: six here, more elsewhere in the skill. Two are cut; the nested-bracket pair (0061, 0083) and 0062/0063 are enough. Its best items (0242, 0243, 0252, 0259) are short, hinge on a constant or a condition, and have wrong choices or traps from one believable slip, such as not checking that c = 2 gives infinitely many solutions. Replacements should be equally short: a constant whose value follows from a stated property of the solution, an equation built from a context whose terms must be interpreted, or structure that avoids expanding. Avoid more age, catch-up, clock and copied-wrongly stories, and more than three given facts in a story."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02",
+  "03"
  ],
  "ratings": {
   "c-linear-equations-one-var-009": [
@@ -170,6 +362,101 @@
    3,
    2,
    2
+  ],
+  "b-linear-equations-one-var-0152": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0153": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0154": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0155": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0156": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0165": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0168": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0172": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0181": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0191": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0211": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0213": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0220": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0223": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0229": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0234": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0241": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0062": [
+   2,
+   1,
+   2
+  ],
+  "b-linear-equations-one-var-0069": [
+   2,
+   1,
+   1
   ]
  }
 }

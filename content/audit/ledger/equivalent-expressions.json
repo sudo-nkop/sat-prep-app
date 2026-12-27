@@ -13,7 +13,27 @@
    "c-equivalent-expressions-017",
    "c-equivalent-expressions-021",
    "b-equivalent-expressions-0122",
-   "b-equivalent-expressions-0124"
+   "b-equivalent-expressions-0124",
+   "b-equivalent-expressions-0132",
+   "b-equivalent-expressions-0134",
+   "b-equivalent-expressions-0157",
+   "b-equivalent-expressions-0160",
+   "b-equivalent-expressions-0165",
+   "b-equivalent-expressions-0167",
+   "b-equivalent-expressions-0169",
+   "b-equivalent-expressions-0171",
+   "b-equivalent-expressions-0181",
+   "b-equivalent-expressions-0182",
+   "b-equivalent-expressions-0183",
+   "b-equivalent-expressions-0186",
+   "b-equivalent-expressions-0188",
+   "b-equivalent-expressions-0189",
+   "b-equivalent-expressions-0191",
+   "b-equivalent-expressions-0195",
+   "b-equivalent-expressions-0201",
+   "b-equivalent-expressions-0202",
+   "b-equivalent-expressions-0204",
+   "b-equivalent-expressions-0061"
   ]
  },
  "changed": {
@@ -161,6 +181,48 @@
     "b-equivalent-expressions-0129"
    ],
    "night": "1227"
+  },
+  "b-equivalent-expressions-0130": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same maths, same base and same half-year conversion as 0110 (500(1.21)^t, half-year growth factor): both reduce to rewriting 1.21^t as 1.1^(2t), so a student who has done one has done the other. Only the starting value and the story differ.",
+   "dup_of": [
+    "b-equivalent-expressions-0110"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0131": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem calls all four choices 'equivalent expressions for the revenue', but -10(x-5)^2 + 6000 is not equivalent (it gives 5750 at x = 0, not 6000), so the stem states something false and contradicts its own rationale.",
+   "patch": {
+    "prompt": "Which of the following expressions is equivalent to $(20 + x)(300 - 10x)$ and displays the maximum possible revenue, in dollars, as a constant or coefficient?"
+   },
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0194": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Choice A is a itself, which the stem says outright is negative, and pq is negative at sight from p < 0 < q, so two choices need no work. Replacing a with ac catches students who forget the factor a and think c = pq is negative.",
+   "patch": {
+    "choices.A": "$ac$",
+    "rationales.A": "This would be positive if $c$ were negative like $a$, which comes from taking $c = pq$ and forgetting the factor $a$. Since $c = apq$ is positive, $ac$ is negative."
+   },
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0205": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Re-expanding a cubic in powers of (x - 1) and asking for the sum of the coefficients is the contest 'plug in the value that makes every power 1' trick. The SAT doesn't use this form; without the trick it is a long cubic expansion, and no small edit changes that idea.",
+   "night": "1227"
   }
  },
  "notes": [
@@ -168,10 +230,16 @@
    "night": "1227",
    "batch": "equivalent-expressions-01",
    "text": "This batch over-uses one-step drills: expand two binomials, factor a difference of squares, complete the square, add two simple fractions, match first and last coefficients. Many repeat a newer bank question with one digit changed. Its best questions make structure do the work: the identity that must be constant for all x, the constant that leaves a given remainder, and the quadratic rewritten in powers of x + 2. Replacements should be medium to hard: unknown constants in rational expressions, factoring by treating an expression as one variable, two-variable factoring, rational exponents in context, and equivalent forms chosen because they reveal a quantity. Avoid further monic squares, simple long divisions and reciprocal-of-a-sum fractions."
+  },
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-02",
+   "text": "The batch leans heavily on matching coefficients with 'for all values of x' or 'is equivalent to' and on rational expressions that cancel or leave a remainder; rearranging formulas with the unknown in a denominator (0101, 0157, open-PR 0502) is close to its limit. The best items add a condition that settles the answer: r > 0 giving an inequality for c, the hidden common factor in 0183 and 0201, the doubling time hidden among true equivalents in 0188, and n - m in terms of k in 0204. Replacements should favour interpreting an equivalent form in context, growth forms with a base other than 1.21, answers in terms of other constants, and must-be-true claims about signs or factors."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02"
  ],
  "ratings": {
   "c-equivalent-expressions-008": [
@@ -200,6 +268,66 @@
    3
   ],
   "b-equivalent-expressions-0124": [
+   3,
+   2,
+   3
+  ],
+  "b-equivalent-expressions-0131": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0132": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0134": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0157": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0160": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0165": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0167": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0169": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0171": [
+   3,
+   2,
+   2
+  ],
+  "b-equivalent-expressions-0181": [
+   3,
+   2,
+   3
+  ],
+  "b-equivalent-expressions-0188": [
+   3,
+   2,
+   3
+  ],
+  "b-equivalent-expressions-0194": [
    3,
    2,
    3

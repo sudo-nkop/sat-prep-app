@@ -15,7 +15,28 @@
    "c-nonlinear-functions-022",
    "c-nonlinear-functions-025",
    "c-nonlinear-functions-028",
-   "c-nonlinear-functions-030"
+   "c-nonlinear-functions-030",
+   "b-nonlinear-functions-0122",
+   "b-nonlinear-functions-0124",
+   "b-nonlinear-functions-0128",
+   "b-nonlinear-functions-0132",
+   "b-nonlinear-functions-0135",
+   "b-nonlinear-functions-0137",
+   "b-nonlinear-functions-0139",
+   "b-nonlinear-functions-0140",
+   "b-nonlinear-functions-0151",
+   "b-nonlinear-functions-0153",
+   "b-nonlinear-functions-0167",
+   "b-nonlinear-functions-0168",
+   "b-nonlinear-functions-0181",
+   "b-nonlinear-functions-0182",
+   "b-nonlinear-functions-0183",
+   "b-nonlinear-functions-0184",
+   "b-nonlinear-functions-0186",
+   "b-nonlinear-functions-0188",
+   "b-nonlinear-functions-0191",
+   "b-nonlinear-functions-0192",
+   "b-nonlinear-functions-0194"
   ]
  },
  "changed": {
@@ -169,6 +190,68 @@
     "b-nonlinear-functions-0140"
    ],
    "night": "1227"
+  },
+  "b-nonlinear-functions-0121": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fits a quadratic to three given points by elimination, the same maths as 0190 (three points, then the minimum) and c-016 (three points, then another value). Both of those go a step further, so this one is only their first half, and a Desmos regression answers it directly.",
+   "dup_of": [
+    "b-nonlinear-functions-0190",
+    "c-nonlinear-functions-016"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0133": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same bacteria story, same exponent t/6 and same answer 2 as 0106, which asks when 400(8)^(t/6) doubles; here 500(27)^(t/6) triples. In both, the base is a cube, so the exponent becomes t/2.",
+   "dup_of": [
+    "b-nonlinear-functions-0106"
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0152": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for '1<x<4 only' blames a sign switch at every zero, but switching at every zero from a positive middle interval would also make x<-2 positive, so that mistake does not give this choice.",
+   "patch": {
+    "rationales.B": "This stops at $x=1$, as if $p(x)$ could not be positive on the other side of that zero. The squared factor $(x-1)^2$ is positive on both sides of $x=1$, so $-2<x<1$ also works; for example, $p(0)=-(2)(1)(-4)=8>0$."
+   },
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0169": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The question asks what 'the model' predicts, but the text never introduces a model; it only says attendance is expected to grow.",
+   "patch": {
+    "prompt": [
+     [
+      "A museum's yearly attendance is expected to grow by",
+      "A model predicts that a museum's yearly attendance will grow by"
+     ]
+    ]
+   },
+   "relabel": [
+    3,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-nonlinear-functions-0170": {
+   "verdict": "relabel",
+   "relabel": [
+    3,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -176,10 +259,16 @@
    "night": "1227",
    "batch": "nonlinear-functions-01",
    "text": "Over-used: substituting a number into f (four here, each with a twin in the b- set), reading the base of an exponential model, and the greatest value of a vertex-form or profit parabola. If b-0001, 0002, 0012, 0013 or 0014 is cut elsewhere, keep its twin here. The best items hide one constant behind one graph fact: 18 (symmetry about the vertex), 20 (vertex halfway between zeros), 22 (equal outputs), 25 (the maximum gives k, then the zero). Missing from the skill: a function given by a real table or a described graph, and what a vertex means in context. In vertex-plus-point items make a different from 1; in 23, assuming 1 skips the given point."
+  },
+  {
+   "night": "1227",
+   "batch": "nonlinear-functions-02",
+   "text": "The batch leans on recovering quadratic coefficients from points and on rewriting exponential bases over a new time unit; the bank already has many of both, so replacements should avoid three-point fits and cube-base doubling times. Its best questions turn a condition into structure: a parabola tangent to the axis with two possible vertices, the sign of f(0) from two positive intercepts, f(x-2) as a constant multiple of f(x), and a value a rational function never takes. Missing: questions that read a graph or table of a nonlinear function, interpretation of a constant in a less familiar model, radical functions with unknown constants, and exponential functions whose asymptote must be inferred from context."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02"
  ],
  "ratings": {
   "c-nonlinear-functions-014": [
@@ -211,6 +300,61 @@
    3,
    2,
    2
+  ],
+  "b-nonlinear-functions-0122": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0124": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0128": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0132": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0135": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0137": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0140": [
+   3,
+   2,
+   3
+  ],
+  "b-nonlinear-functions-0151": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0152": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0167": [
+   3,
+   2,
+   2
+  ],
+  "b-nonlinear-functions-0168": [
+   3,
+   2,
+   3
   ]
  }
 }

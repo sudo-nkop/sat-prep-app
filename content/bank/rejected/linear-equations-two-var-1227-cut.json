@@ -99,6 +99,140 @@
    },
    "source": "original",
    "reject_reason": "[template, not-sat-style] Counts the whole-number solutions of a linear equation, which b-0162 (7x + 4y = 100, with the same multiple-of-4 step) and b-0236 (pens and notebooks) already do. The exam doesn't ask how many combinations are possible: the work is a divisibility argument plus chasing cases under five conditions (two pay rates, the total, whole hours, at least 1 hour at each job)."
+  },
+  {
+   "id": "b-linear-equations-two-var-0166",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A school play sells student tickets for $\\$6$ each and adult tickets for $\\$9$ each. One performance earned exactly $\\$252$ from ticket sales, with at least one student ticket sold. Which of the following could NOT be the number of adult tickets sold?",
+   "choices": {
+    "A": "$4$",
+    "B": "$21$",
+    "C": "$16$",
+    "D": "$26$"
+   },
+   "answer": "B",
+   "explanation": "With $s$ student and $a$ adult tickets, $6s + 9a = 252$, or $2s + 3a = 84$ after dividing by 3. Since $2s$ and 84 are even, $3a$ must be even, so $a$ must be even. With $a = 21$, $6s = 252 - 189 = 63$ and $s = 10.5$, which is not a whole number of tickets.",
+   "rationales": {
+    "A": "Four adult tickets bring in $\\$36$, leaving $\\$216$, which is exactly 36 student tickets, so 4 is possible.",
+    "C": "Sixteen adult tickets bring in $\\$144$, leaving $\\$108$ for 18 student tickets, so 16 is possible.",
+    "D": "Twenty-six adult tickets bring in $\\$234$, leaving $\\$18$ for 3 student tickets, so 26 is possible."
+   },
+   "source": "original",
+   "reject_reason": "[template] Whole-number solutions of ax + by = c with a ticket story is already asked many times; the 12-seat and 18-seat rows question even reduces to the same 2x + 3y parity argument. The key 21 is also the only odd choice, so it stands out without any work."
+  },
+  {
+   "id": "b-linear-equations-two-var-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In a sediment core, a silt layer built up at 0.3 millimeter per year for $x$ years and a clay layer built up at 2 centimeters per century for $y$ years. The two layers are 60 centimeters thick in total. Which equation represents this situation?",
+   "choices": {
+    "A": "$3x + 2y = 6{,}000$",
+    "B": "$3x + 2y = 60$",
+    "C": "$3x + 200y = 6{,}000$",
+    "D": "$30x + 2y = 6{,}000$"
+   },
+   "answer": "A",
+   "explanation": "Use centimeters per year. Silt: 0.3 millimeter is 0.03 centimeter, so $0.03x$. Clay: 2 centimeters per 100 years is 0.02 centimeter per year, so $0.02y$. Then $0.03x + 0.02y = 60$, and multiplying by 100 gives $3x + 2y = 6{,}000$.",
+   "rationales": {
+    "B": "Gets the per-year rates in the right ratio but does not scale the 60-centimeter total along with them.",
+    "C": "Treats 2 centimeters per century as 2 centimeters per year, a factor of 100 too large.",
+    "D": "Reads 0.3 millimeter as 0.3 centimeter, making the silt rate 10 times too large."
+   },
+   "source": "original",
+   "reject_reason": "[template] Writing ax + by = total after converting mismatched units is already covered by the grams and kilograms, ounces and pounds, and miles per hour and minutes questions. This one only stacks more conversions (millimeters per year against centimeters per century) and reuses the silt-and-clay core story of 0158."
+  },
+  {
+   "id": "b-linear-equations-two-var-0172",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "Sound travels about 1.5 kilometers per second in seawater and 0.34 kilometer per second in air. A sound signal covers 6 kilometers in total, traveling $w$ seconds through water and $a$ seconds through air, so $1.5w + 0.34a = 6$. Which equation gives $a$ in terms of $w$?",
+   "choices": {
+    "A": "$a = \\frac{6 - 0.34w}{1.5}$",
+    "B": "$a = \\frac{300 - 75w}{17}$",
+    "C": "$a = \\frac{75w - 300}{17}$",
+    "D": "$a = 0.34(6 - 1.5w)$"
+   },
+   "answer": "B",
+   "explanation": "Subtract $1.5w$ from both sides: $0.34a = 6 - 1.5w$. Divide by 0.34: $a = \\frac{6 - 1.5w}{0.34}$. Multiplying the numerator and denominator by 50 gives $a = \\frac{300 - 75w}{17}$.",
+   "rationales": {
+    "A": "Swaps the roles of the two speeds, isolating as if $a$ were multiplied by 1.5 and $w$ by 0.34.",
+    "C": "Flips the sign when moving $1.5w$ across the equals sign, so $a$ would grow as $w$ grows.",
+    "D": "Multiplies by 0.34 instead of dividing by it in the final step of isolating $a$."
+   },
+   "source": "original",
+   "reject_reason": "[template] The equation is given, so the task is only the routine rearranging of a linear equation for one variable, which three other questions already drill. The extra difficulty is clearing awkward decimals by multiplying by 50, which is arithmetic and not reasoning."
+  },
+  {
+   "id": "b-linear-equations-two-var-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $ax + (a - 1)y = 12$, $a$ is an integer other than 0 and 1. For how many values of $a$ are both the $x$-intercept and the $y$-intercept of the graph in the $xy$-plane at points with integer coordinates?",
+   "answer": "6",
+   "explanation": "The $x$-intercept is $\\left(\\frac{12}{a}, 0\\right)$ and the $y$-intercept is $\\left(0, \\frac{12}{a - 1}\\right)$, so both $a$ and $a - 1$ must be divisors of 12: $\\pm1, \\pm2, \\pm3, \\pm4, \\pm6, \\pm12$. Consecutive pairs $(a - 1, a)$ of divisors are $(1, 2)$, $(2, 3)$, $(3, 4)$, $(-2, -1)$, $(-3, -2)$ and $(-4, -3)$; the pair $(-1, 0)$ is excluded because $a \\ne 0$. So $a$ can be $2, 3, 4, -1, -2$ or $-3$: 6 values. Negative divisors are easy to miss.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] This is a number-theory contest puzzle: list all positive and negative divisors of 12, find consecutive pairs and count them. The line only supplies the two fractions, and the SAT never asks for a count of integer parameters by divisor cases."
+  },
+  {
+   "id": "b-linear-equations-two-var-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $x + ky = k - 4$, where $k$ is a constant, contains no point $(x, y)$ for which $x$ and $y$ are both positive. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$0 \\le k \\le 4$",
+    "B": "$k \\le 4$",
+    "C": "$0 < k < 4$",
+    "D": "$k \\ge 4$"
+   },
+   "answer": "A",
+   "explanation": "If $k = 0$, the graph is the vertical line $x = -4$, which never has $x > 0$. If $k \\ne 0$, the slope is $-\\frac{1}{k}$ and the $x$-intercept is $k - 4$. For $k < 0$ the slope is positive, and a line with positive slope always reaches points with both coordinates positive, so those $k$ fail. For $k > 0$ the line falls, so it avoids Quadrant I exactly when its $x$-intercept $k - 4$ is at most 0, that is, $k \\le 4$; at $k = 4$ the line $x + 4y = 0$ passes through the origin, which does not have positive coordinates. So $0 \\le k \\le 4$.",
+   "rationales": {
+    "B": "This uses only the intercept condition $k - 4 \\le 0$ and misses that every negative $k$ gives a rising line that enters Quadrant I.",
+    "C": "This excludes the endpoints, but $k = 0$ gives the line $x = -4$ and $k = 4$ gives a line through the origin; neither has a point with both coordinates positive.",
+    "D": "This reverses the intercept condition; for $k > 4$ the line falls from a positive $y$-intercept, so it passes through Quadrant I."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The solution is case chasing: negative, zero and positive k are treated separately, and the choice turns on two degenerate endpoints, the vertical line at k = 0 and the line through the origin at k = 4. The condition is also stated in a contorted way the exam would not use."
+  },
+  {
+   "id": "b-linear-equations-two-var-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A line in the $xy$-plane passes through the points $(-3, 2)$ and $(6, k)$, where $k$ is an integer and $-10 \\le k \\le 10$. For how many values of $k$ does the line pass through exactly three of the four quadrants?",
+   "choices": {
+    "A": "$21$",
+    "B": "$19$",
+    "C": "$20$",
+    "D": "$18$"
+   },
+   "answer": "B",
+   "explanation": "A line that is neither horizontal nor vertical passes through exactly three quadrants unless it passes through the origin, in which case it passes through only two. A horizontal line off the $x$-axis passes through two quadrants. This line is never vertical. It is horizontal when $k = 2$ (the line $y = 2$, in Quadrants I and II). It passes through the origin when $(6, k)$ is on the line $y = -\\frac{2}{3}x$, so $k = -4$. Of the 21 integers from $-10$ to 10, those two are excluded, leaving 19.",
+   "rationales": {
+    "A": "This counts every integer from $-10$ to 10, assuming every non-vertical line passes through three quadrants.",
+    "C": "This removes only one exceptional case, missing either the horizontal line at $k = 2$ or the line through the origin at $k = -4$.",
+    "D": "This also excludes $k = 0$, but a line through $(6, 0)$ that is not through the origin still passes through three quadrants."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest counting puzzle: the student counts 21 integers and removes two hidden exceptions, the horizontal line at k = 2 and the line through the origin at k = -4. The wrong choices 18, 20 and 21 only measure how many exceptions were spotted, and the SAT does not count parameter values this way."
   }
  ]
 }

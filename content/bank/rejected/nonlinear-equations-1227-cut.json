@@ -205,6 +205,82 @@
    },
    "source": "original",
    "reject_reason": "[template] A parabola and a line that do not intersect, discriminant < 0, find the constant; b-0122 has almost the same stem and b-0164 the same condition, both with a leading coefficient that makes the algebra less automatic."
+  },
+  {
+   "id": "b-nonlinear-equations-0070",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the solution to the equation $x = \\sqrt{3x + 10}$?",
+   "answer": "5",
+   "explanation": "Square both sides: $x^2 = 3x + 10$, so $x^2 - 3x - 10 = 0$ and $(x - 5)(x + 2) = 0$. The candidates are $x = 5$ and $x = -2$. A square root is never negative, so $x$ must be at least 0, which rules out $-2$ (indeed $\\sqrt{3(-2) + 10} = 2 \\ne -2$). Check $x = 5$: $\\sqrt{25} = 5$. The solution is 5.",
+   "reject_reason": "[template] Another radical-equals-linear equation: square, factor the quadratic, drop the negative candidate. The bank already has the same routine in sqrt(x + 7) = x - 5 and sqrt(2x + 7) = x + 2, and this version, with the radical already alone and equal to x, is the plainest of them."
+  },
+  {
+   "id": "b-nonlinear-equations-0073",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The graphs of $y = x^2 - 3x$ and $y = 2x - 6$ intersect at two points in the $xy$-plane. Which of the following is one of the intersection points?",
+   "choices": {
+    "A": "$(3, 0)$",
+    "B": "$(-2, -10)$",
+    "C": "$(5, 4)$",
+    "D": "$(0, 0)$"
+   },
+   "answer": "A",
+   "explanation": "Set the expressions equal: $x^2 - 3x = 2x - 6$, so $x^2 - 5x + 6 = 0$ and $(x - 2)(x - 3) = 0$. Then $x = 2$ or $x = 3$. Using $y = 2x - 6$, the points are $(2, -2)$ and $(3, 0)$. Only $(3, 0)$ is listed; check: $3^2 - 3(3) = 0$ and $2(3) - 6 = 0$.",
+   "rationales": {
+    "B": "This comes from factoring $x^2 - 5x + 6$ as $(x + 2)(x + 3)$, a sign error; the parabola gives 10 at $x = -2$, not $-10$.",
+    "C": "This drops the constant when combining the equations, solving $x^2 - 5x = 0$; at $x = 5$ the parabola gives 10, not 4.",
+    "D": "This point is on the parabola, but the line passes through $(0, -6)$, so $(0, 0)$ is not on the line."
+   },
+   "reject_reason": "[template] Same task as the two easy items that stay: set a parabola equal to a line and pick a listed intersection. It asks for nothing beyond testing four points, exactly as 0041 does, and the next two items in this batch use the same maths with a real extra step."
+  },
+  {
+   "id": "b-nonlinear-equations-0101",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the negative solution to $3|x + 4| = 12$?",
+   "answer": "-8",
+   "explanation": "Divide both sides by 3: $|x + 4| = 4$. Then $x + 4 = 4$ or $x + 4 = -4$, which give $x = 0$ and $x = -8$. Zero is not negative, so the negative solution is $-8$. Check: $3|-8 + 4| = 3 \\cdot 4 = 12$.",
+   "reject_reason": "[template] Isolate one absolute value, split into two linear cases, report the solution with the named sign. That is the same routine as |2x + 1| = 9 (positive solution) and |2x - 5| + 3 = 10, both of which stay; dividing by 3 first adds nothing."
+  },
+  {
+   "id": "b-nonlinear-equations-0108",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "What is the positive difference between the two solutions to $x^2 - 2x - 35 = 0$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$7$",
+    "C": "$12$",
+    "D": "$35$"
+   },
+   "answer": "C",
+   "explanation": "Factor: $x^2 - 2x - 35 = (x - 7)(x + 5)$, so the solutions are $7$ and $-5$. The positive difference is $7 - (-5) = 12$. Alternatively, $(r - s)^2 = (r + s)^2 - 4rs = 4 + 140 = 144$, so the difference is $\\sqrt{144} = 12$.",
+   "rationales": {
+    "A": "This is the sum of the solutions, $7 + (-5)$, rather than the difference between them.",
+    "B": "This is one of the solutions, not the distance between the two solutions 7 and $-5$.",
+    "D": "This is the absolute value of the product of the solutions, $7 \\cdot (-5) = -35$, not their difference."
+   },
+   "reject_reason": "[template] Factor a quadratic and subtract its roots. The same question is asked with 2x^2 - 5x - 3 in the same words, and again as the distance between the x-intercepts of x^2 - 4x - 21; both are at least as good and this is the easiest of the three."
   }
  ]
 }

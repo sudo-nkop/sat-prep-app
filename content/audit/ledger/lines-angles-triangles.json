@@ -13,7 +13,25 @@
    "b-lines-angles-triangles-0142",
    "b-lines-angles-triangles-0143",
    "b-lines-angles-triangles-0157",
-   "b-lines-angles-triangles-0161"
+   "b-lines-angles-triangles-0161",
+   "b-lines-angles-triangles-0162",
+   "b-lines-angles-triangles-0165",
+   "b-lines-angles-triangles-0168",
+   "b-lines-angles-triangles-0169",
+   "b-lines-angles-triangles-0170",
+   "b-lines-angles-triangles-0184",
+   "b-lines-angles-triangles-0185",
+   "b-lines-angles-triangles-0187",
+   "b-lines-angles-triangles-0192",
+   "b-lines-angles-triangles-0193",
+   "b-lines-angles-triangles-0194",
+   "b-lines-angles-triangles-0061",
+   "b-lines-angles-triangles-0064",
+   "b-lines-angles-triangles-0065",
+   "b-lines-angles-triangles-0067",
+   "b-lines-angles-triangles-0069",
+   "b-lines-angles-triangles-0070",
+   "b-lines-angles-triangles-0071"
   ]
  },
  "changed": {
@@ -186,6 +204,102 @@
     "b-lines-angles-triangles-0164"
    ],
    "night": "1227"
+  },
+  "b-lines-angles-triangles-0163": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same altitude-to-hypotenuse figure as 0157 with the same numbers: pieces 9 and 16, hypotenuse 25, and the longer leg 20 as the answer. 0157 gives the altitude 12 and the piece 9, so it needs one more step and is the better of the two.",
+   "dup_of": [
+    "b-lines-angles-triangles-0157"
+   ],
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0171": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another item that writes the triangle inequalities for sides given in x, finds an interval and reads one value from it. 0105 counts the integers, 0159 picks a possible value and 0165 turns the interval into a perimeter; asking for the greatest integer below 24 adds nothing.",
+   "dup_of": [
+    "b-lines-angles-triangles-0105",
+    "b-lines-angles-triangles-0159",
+    "b-lines-angles-triangles-0165"
+   ],
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0181": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem uses the nonstandard reflexive 'themself' in an already long first sentence; naming the student's position directly is standard English and easier to picture.",
+   "patch": {
+    "prompt": [
+     [
+      "between themself and the pole and stands where they can see the top of the pole reflected in the mirror",
+      "between the pole and the spot where the student stands to see the top of the pole reflected in the mirror"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0203": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The difficulty is pure case-chasing: the 60-degree interior angle is tried in all three positions, giving three separate values of k. The exam doesn't ask students to collect every value over unlabelled cases, and the key is simply the longest list, with each wrong choice a subset of it.",
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0062": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same-side angles given as two linear expressions set to a sum of 180. 0033 is the same same-side interior set-up with (2x+20) and (3x+10), and 0064 does it with exterior angles; this one only adds substituting x back in.",
+   "dup_of": [
+    "b-lines-angles-triangles-0033",
+    "b-lines-angles-triangles-0064"
+   ],
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0063": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two equal parallel-line angles given as linear expressions: solve, substitute, then take the supplement. 0061 asks exactly those steps with alternate interior angles, and 0031 is the corresponding-angle version; the road-and-tracks story is also already used in 0034.",
+   "dup_of": [
+    "b-lines-angles-triangles-0061",
+    "b-lines-angles-triangles-0031"
+   ],
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0066": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Segment parallel to one side of a triangle, one proportion, one missing length. 0065 and 0067 are the same similar-triangle set-up and test the whole-side versus part-side slip better, with wrong choices built on it.",
+   "dup_of": [
+    "b-lines-angles-triangles-0065",
+    "b-lines-angles-triangles-0067"
+   ],
+   "night": "1227"
+  },
+  "b-lines-angles-triangles-0068": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fourth item in this batch with a segment parallel to a side of a triangle and a single proportion; calling the missing piece x does not change the work. 0065 and 0067 already cover it, including the part-for-whole mistake.",
+   "dup_of": [
+    "b-lines-angles-triangles-0065",
+    "b-lines-angles-triangles-0067"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -193,10 +307,16 @@
    "night": "1227",
    "batch": "lines-angles-triangles-01",
    "text": "Six of the nine c- items here (001, 003, 005, 006, 008, 010) repeat newer b- questions, some with the same numbers. The skill leans on triangle inequality (13 questions) and polygon angles (over 20), both rare on the exam. The best items hide one step and give each slip its own wrong number: b-0143 needs the total area and a square root, b-0127 the whole base, b-0129 the right matching of sides. Missing: which extra fact is enough to prove two triangles similar (none) or congruent (only b-0095 and b-0096), and which angle fact shows that two lines are parallel. Build replacements there, and don't let a typed answer equal a number met on the way, as in b-0158."
+  },
+  {
+   "night": "1227",
+   "batch": "lines-angles-triangles-02",
+   "text": "The batch repeats three set-ups: two linear expressions at parallel lines, a segment parallel to a triangle's side with one proportion, and the triangle inequality with sides in x. Replacements should avoid all three. The best questions make the student find the relationship first: 0192 hides a non-parallel similarity, 0185 needs the angle pair worked out from positions, 0187 tests must-be-true claims, and 0162 and 0168 want answers in terms of k. The skill could use more answers in terms of a constant, similar triangles formed by crossing segments between parallel lines, conditions that decide whether two lines are parallel or two triangles are similar, and short stems without a story."
   }
  ],
  "batches": [
-  "01"
+  "01",
+  "02"
  ],
  "ratings": {
   "b-lines-angles-triangles-0121": [
@@ -253,6 +373,31 @@
    3,
    2,
    2
+  ],
+  "b-lines-angles-triangles-0165": [
+   3,
+   2,
+   2
+  ],
+  "b-lines-angles-triangles-0168": [
+   3,
+   2,
+   3
+  ],
+  "b-lines-angles-triangles-0170": [
+   3,
+   2,
+   2
+  ],
+  "b-lines-angles-triangles-0194": [
+   3,
+   2,
+   3
+  ],
+  "b-lines-angles-triangles-0069": [
+   2,
+   1,
+   1
   ]
  }
 }
