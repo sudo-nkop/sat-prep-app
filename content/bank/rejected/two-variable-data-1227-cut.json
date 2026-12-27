@@ -589,6 +589,79 @@
    "answer": "1600",
    "explanation": "The maximum of a downward parabola occurs at $x = -\\frac{b}{2a} = -\\frac{160}{2(-4)} = 20$, so the best price is $\\$20$ per day. The maximum revenue is $R(20) = -4(400) + 160(20) = -1{,}600 + 3{,}200 = 1{,}600$ dollars.",
    "reject_reason": "[template] Maximum of a given standard-form quadratic, which Desmos shows at once. The cafe revenue item asks for the same maximum revenue but makes the student build the quadratic first, and the rocket item repeats the bare version."
+  },
+  {
+   "id": "b-two-variable-data-0173",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| Attempt | 1 | 2 | 3 | 4 | 5 | 6 |\n| Time (seconds) | 120 | 80 | 62 | 54 | 50 | 48 |",
+   "prompt": "A psychology student recorded the time, in seconds, that a volunteer needed to solve the same type of puzzle on each of 6 attempts, as shown in the table. Which choice best describes the association between attempt number and solving time?",
+   "choices": {
+    "A": "A negative, linear association",
+    "B": "A positive, nonlinear association",
+    "C": "No association",
+    "D": "A negative, nonlinear association"
+   },
+   "answer": "D",
+   "explanation": "As the attempt number increases, the time always decreases, so the association is negative. The decreases are 40, 18, 8, 4, and 2 seconds, which shrink as the times level off near 48 seconds, so the points follow a curve rather than a line. The association is negative and nonlinear.",
+   "rationales": {
+    "A": "The times do decrease, but by 40, 18, 8, 4, and 2 seconds, which are not constant amounts, so the pattern is not linear.",
+    "B": "This mistakes the curved shape for growth; the solving time goes down as the attempt number goes up, which is a negative association.",
+    "C": "There is a clear pattern: every attempt is faster than the one before, so the variables are associated."
+   },
+   "reject_reason": "[template] Third item asking only for sign plus linear or nonlinear with the same four choices: 0013 does it from a table and 0020 already has the same answer, negative and nonlinear with levelling off. Nothing new for a student who has done those two."
+  },
+  {
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "id": "b-two-variable-data-0197",
+   "prompt": "An engineer modeled the stopping distance $d$, in feet, of a car traveling at $s$ miles per hour with the equation $d = ks^2 + cs$, where $k$ and $c$ are constants. According to the model, the stopping distance is 40 feet at 20 miles per hour and 120 feet at 40 miles per hour. According to the model, at what speed, in miles per hour, is the stopping distance 240 feet?",
+   "choices": {
+    "A": "About $69.3$",
+    "B": "$-80$ and $60$",
+    "C": "$60$",
+    "D": "$70$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This drops the $cs$ term and solves $0.05s^2 = 240$; the model also includes a distance proportional to speed, $1 \\cdot s$, which must be kept.",
+    "B": "Both values solve the quadratic equation, but $s = -80$ is a negative speed, which has no meaning in this context and must be rejected.",
+    "D": "This extends the straight line through the two given points (4 feet per mile per hour), but the model is quadratic, so distance grows faster than that line."
+   },
+   "explanation": "Substitute both data points: $400k + 20c = 40$, so $20k + c = 2$; and $1{,}600k + 40c = 120$, so $40k + c = 3$. Subtracting gives $20k = 1$, so $k = 0.05$ and $c = 1$. Now solve $0.05s^2 + s = 240$: multiplying by 20 gives $s^2 + 20s - 4{,}800 = 0$, which factors as $(s + 80)(s - 60) = 0$. A speed cannot be negative, so $s = 60$ miles per hour (check: $0.05(3{,}600) + 60 = 240$).",
+   "reject_reason": "[near-duplicate] Same story and set-up as 0216: stopping distance d = as^2 + bs with two unknown constants fitted to measurements at speeds 20 and 40, then used at 60. A student who has done one has done the other; 0216 asks for the distance at 60, this one returns the speed 60. Its choice '-80 and 60' is also a weak answer to 'at what speed'."
+  },
+  {
+   "id": "b-two-variable-data-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A laboratory bought two machines at the same time. Machine $P$ cost $\\$40{,}000$, and its predicted resale value is halved every 6 years. Machine $Q$ cost $\\$10{,}000$, and its predicted resale value is halved every 12 years. According to these models, how many years after purchase will the two machines have the same predicted resale value?",
+   "choices": {
+    "A": "8",
+    "B": "12",
+    "C": "24",
+    "D": "48"
+   },
+   "answer": "C",
+   "explanation": "The predicted values are $40{,}000(0.5)^{t/6}$ and $10{,}000(0.5)^{t/12}$. Setting them equal and dividing by $10{,}000(0.5)^{t/6}$ gives $4 = (0.5)^{t/12 - t/6} = 2^{t/12}$. Since $4 = 2^2$, $\\frac{t}{12} = 2$ and $t = 24$. Check: after 24 years, $P$ is worth $40{,}000(0.5)^4 = 2{,}500$ and $Q$ is worth $10{,}000(0.5)^2 = 2{,}500$ dollars.",
+   "rationales": {
+    "A": "This adds the two decay exponents, solving $2^{t/6 + t/12} = 4$; the values are equal when the difference of the exponents is 2.",
+    "B": "This finds when machine $P$ falls to 10,000 dollars, ignoring that machine $Q$ also loses value during those 12 years.",
+    "D": "This sets $\\frac{t}{12} = 4$, using the ratio 4 as the exponent instead of writing 4 as $2^2$."
+   },
+   "reject_reason": "[template] Third copy of one template: two exponentials whose starting values are in the ratio 4 and whose halving or doubling times differ, solved for when they are equal via 4 = 2^2. The substance X and Y item is the same decay problem, also with a 6-unit half-life and a 4-to-1 start, and 0201 is the growth version."
   }
  ]
 }

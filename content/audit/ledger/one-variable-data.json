@@ -63,7 +63,35 @@
    "b-one-variable-data-0189",
    "b-one-variable-data-0199",
    "b-one-variable-data-0213",
-   "b-one-variable-data-0219"
+   "b-one-variable-data-0219",
+   "b-one-variable-data-0230",
+   "b-one-variable-data-0231",
+   "b-one-variable-data-0232",
+   "b-one-variable-data-0233",
+   "b-one-variable-data-0235",
+   "b-one-variable-data-0064",
+   "b-one-variable-data-0065",
+   "b-one-variable-data-0069",
+   "b-one-variable-data-0070",
+   "b-one-variable-data-0071",
+   "b-one-variable-data-0073",
+   "b-one-variable-data-0075",
+   "b-one-variable-data-0076",
+   "b-one-variable-data-0078",
+   "b-one-variable-data-0003",
+   "b-one-variable-data-0005",
+   "b-one-variable-data-0006",
+   "b-one-variable-data-0007",
+   "b-one-variable-data-0008",
+   "b-one-variable-data-0009",
+   "b-one-variable-data-0011",
+   "b-one-variable-data-0012",
+   "b-one-variable-data-0015",
+   "b-one-variable-data-0016",
+   "b-one-variable-data-0017",
+   "b-one-variable-data-0019",
+   "b-one-variable-data-0022",
+   "b-one-variable-data-0024"
   ]
  },
  "changed": {
@@ -388,6 +416,252 @@
     "c-one-variable-data-001"
    ],
    "night": "1227"
+  },
+  "b-one-variable-data-0229": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "Built on the 1.5 x IQR outlier rule, which the exam does not test, and then asks for an optimisation: bound the 5th, 6th, 15th and 16th values, minimise a 12-value sum and rule out three high outliers. That is a contest puzzle, not an SAT statistics item.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0061": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Plain mean from a five-row frequency table (sum of value x count over 20). The bank already asks exactly this with 20 households (0010) and 10 band members (0024); only the story and numbers change.",
+   "dup_of": [
+    "b-one-variable-data-0010",
+    "b-one-variable-data-0024"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0062": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Median from a frequency table of values 0 to 4 with an odd count and median 1: same maths as the soccer-goals table (0011) and the pets table (c-005, median also 1, with the mean and the middle row value as the same traps).",
+   "dup_of": [
+    "b-one-variable-data-0011",
+    "c-one-variable-data-005"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0063": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another weighted mean from value and count pairs over 10 items; writing the table as a sentence changes nothing. The 10 band members item (0024) and the pets table (0010) already test the identical calculation.",
+   "dup_of": [
+    "b-one-variable-data-0010",
+    "b-one-variable-data-0024"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0066": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Which interval holds the median of a grouped table: the same count-up, the same low-frequency middle interval and the same modal-interval trap as the lab mice item (0065); 0144 asks it again together with the third quartile.",
+   "dup_of": [
+    "b-one-variable-data-0065",
+    "b-one-variable-data-0144"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0067": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Direct combined mean of two groups with given sizes and means, a bare two-product calculation. The bakery sales (0036) and train delays (0037) items ask exactly this with other numbers, and this one adds no new idea.",
+   "dup_of": [
+    "b-one-variable-data-0036",
+    "b-one-variable-data-0037"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0068": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Whole total minus known group total, divided by the remaining count. The same maths is in c-004 (five numbers, three known), 0121 (100 participants, 40 in the first group) and 0135 (50 samples, 10 removed); the bolts story is the least distinctive.",
+   "dup_of": [
+    "c-one-variable-data-004",
+    "b-one-variable-data-0121",
+    "b-one-variable-data-0135"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0072": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate",
+    "weak-distractors"
+   ],
+   "why": "The two weak choices are real defects and the 85% overlap with 0047 is real, but 0047 has weaker choices (sample too large, more than one question), so it is not at least as good. Two standard SAT misconceptions and a new percentage repair this one and leave an allowed pair.",
+   "patch": {
+    "prompt": [
+     [
+      "Of those surveyed, 85% said",
+      "Of those surveyed, 90% said"
+     ],
+     [
+      "concluded that about 85% of",
+      "concluded that about 90% of"
+     ]
+    ],
+    "explanation": [
+     [
+      "85%",
+      "90%"
+     ]
+    ],
+    "choices.C": "The people surveyed were not randomly assigned to a treatment group and a control group, so the results cannot be applied to the town's residents.",
+    "rationales.C": "Random assignment to groups matters when an experiment tests cause and effect. Estimating a percentage of a population requires a random sample, not a treatment group and a control group.",
+    "choices.D": "The club should have concluded that exactly 90% of the town's residents are very interested in astronomy, because that is the exact result of the survey.",
+    "rationales.D": "A sample percentage only estimates a population percentage, so \"exactly\" would be even less justified. The flaw is that star party attendees do not represent the town."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0074": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Copy of the delivery-times item (0052): nine ordered times with one huge last value removed for an outside cause, median falls by 1, and the same four choices comparing the decreases of the mean and the median. Doing one answers the other.",
+   "dup_of": [
+    "b-one-variable-data-0052"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0077": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same set-up as c-007: 12 values with a known mean, values equal to that mean are added, and four choices pair the mean with the standard deviation. Adding one value instead of two changes nothing in the reasoning or the answer.",
+   "dup_of": [
+    "c-one-variable-data-007"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0002": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Bare sort-and-find-the-median drill on a short raw list; the bank asks this many times with new numbers (7, 8 and 9 values in this batch alone) and two stronger versions with multiple-choice traps stay.",
+   "dup_of": [
+    "b-one-variable-data-0003",
+    "b-one-variable-data-0016"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0010": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0013": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "wrong-skill"
+   ],
+   "why": "Same school scenario and same numbers as the sample-statistics item: 1,200 students, random sample of 80, 24 walk to school, answer 360. It also tests sample-to-population inference, not one-variable data.",
+   "dup_of": [
+    "b-sample-statistics-0001"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0014": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "wrong-skill"
+   ],
+   "why": "One-step scaling of a sample proportion to a population, which belongs to sample-statistics, where the same calculation already appears repeatedly with other stories; refiling it would only add another copy.",
+   "dup_of": [
+    "b-sample-statistics-0001",
+    "b-sample-statistics-0002"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Finds one missing score from a known mean by total minus known sum, the same method as the basketball item in this batch and the Plot 2 item, only with fewer numbers.",
+   "dup_of": [
+    "b-one-variable-data-0002",
+    "b-one-variable-data-0105"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0020": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "wrong-skill"
+   ],
+   "why": "Sample proportion times population size again, a sample-statistics task already covered there several times with the same count-of-sample and complement distractors.",
+   "dup_of": [
+    "b-sample-statistics-0002",
+    "b-sample-statistics-0031"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0021": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another sort-the-raw-list median question with an odd count, the same maths and same unsorted-middle trap as the temperatures item; the wrong choice 2 also rests on an implausible midrange mistake.",
+   "dup_of": [
+    "b-one-variable-data-0003",
+    "b-one-variable-data-0016"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0023": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "weak-distractors"
+   ],
+   "why": "Third most-frequent-value lookup in the skill; choices 3 (not even in the list) and 12 (appears once) attract nobody who knows what a mode is, and the exam rarely asks for a mode at all.",
+   "dup_of": [
+    "b-one-variable-data-0005",
+    "b-one-variable-data-0012"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0025": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -410,13 +684,25 @@
    "night": "1227",
    "batch": "one-variable-data-06",
    "text": "Sound batch: every key checks out. It leans on finding a constant from a mean and then reading off a median (items 4, 5, 7, 19, 22), and on weighted means. The best items make the shortcut land on a choice: undoing a reversing transformation, removing values inside one standard deviation, and moving students between sections. The bank has too many remove-the-outlier and mean-of-a-list drills; if 0001 goes, keep two of 0022, 0015 and c-001. Items 0224 and 0226 also use the 1.5 x IQR rule. Replacements could use histograms, box plots or dot plots, study-design scope and cause claims, and medians located from grouped data."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-03",
+   "text": "All 24 keys are right; the weakness is repetition. The batch over-uses plain frequency-table means and medians, two-group weighted means and removal of one outlier, often mirroring the easy set with new nouns, plus astronomy clubs. The best items (0230, 0232, 0233) ask what must or could be true and back it with real counterexamples or bounds. Missing: reading a histogram, dot plot or box plot comparison, matched data sets with different spread, study-design conclusions about cause, and a combined-group mean expressed in constants. Replacements should start from those, not from another table."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-07",
+   "text": "No key errors: all 24 answers and rationale numbers check out. The batch is correct but repetitive, built from one-step drills (median of a list, mean of a list, mode, missing score) with new stories, and three sample-to-population items that belong to sample-statistics. The best questions ask what a shift does to mean, range and standard deviation, or give a frequency table whose wrong choices come from real slips such as unweighted averages. Replacements should be medium level: reading a dot plot, histogram or box plot, comparing two displays by centre and spread, a frequency table with an unknown count, or the effect of one added or corrected value. Avoid further raw lists and mode lookups. The course item c-one-variable-data-002 is another raw-list median."
   }
  ],
  "batches": [
   "01",
   "02",
   "05",
-  "06"
+  "06",
+  "03",
+  "07"
  ],
  "ratings": {
   "c-one-variable-data-006": [
@@ -563,6 +849,41 @@
    2,
    3,
    2
+  ],
+  "b-one-variable-data-0070": [
+   2,
+   1,
+   2
+  ],
+  "b-one-variable-data-0071": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0072": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0073": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0075": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0007": [
+   1,
+   2,
+   1
+  ],
+  "b-one-variable-data-0009": [
+   1,
+   2,
+   1
   ]
  }
 }

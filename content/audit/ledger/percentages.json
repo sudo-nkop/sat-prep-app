@@ -100,7 +100,63 @@
    "b-percentages-0046",
    "b-percentages-0047",
    "b-percentages-0049",
-   "b-percentages-0051"
+   "b-percentages-0051",
+   "b-percentages-0199",
+   "b-percentages-0200",
+   "b-percentages-0204",
+   "b-percentages-0205",
+   "b-percentages-0211",
+   "b-percentages-0216",
+   "b-percentages-0218",
+   "b-percentages-0220",
+   "b-percentages-0221",
+   "b-percentages-0226",
+   "b-percentages-0228",
+   "b-percentages-0229",
+   "b-percentages-0232",
+   "b-percentages-0233",
+   "b-percentages-0235",
+   "b-percentages-0245",
+   "b-percentages-0139",
+   "b-percentages-0140",
+   "b-percentages-0141",
+   "b-percentages-0142",
+   "b-percentages-0143",
+   "b-percentages-0144",
+   "b-percentages-0152",
+   "b-percentages-0154",
+   "b-percentages-0156",
+   "b-percentages-0158",
+   "b-percentages-0159",
+   "b-percentages-0162",
+   "b-percentages-0163",
+   "b-percentages-0164",
+   "b-percentages-0165",
+   "b-percentages-0166",
+   "b-percentages-0167",
+   "b-percentages-0170",
+   "b-percentages-0171",
+   "b-percentages-0172",
+   "b-percentages-0001",
+   "b-percentages-0002",
+   "b-percentages-0003",
+   "b-percentages-0005",
+   "b-percentages-0006",
+   "b-percentages-0007",
+   "b-percentages-0008",
+   "b-percentages-0009",
+   "b-percentages-0010",
+   "b-percentages-0012",
+   "b-percentages-0013",
+   "b-percentages-0014",
+   "b-percentages-0015",
+   "b-percentages-0017",
+   "b-percentages-0018",
+   "b-percentages-0019",
+   "b-percentages-0020",
+   "b-percentages-0021",
+   "b-percentages-0022",
+   "b-percentages-0023"
   ]
  },
  "changed": {
@@ -632,6 +688,185 @@
     2
    ],
    "night": "1227"
+  },
+  "b-percentages-0196": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A divisibility puzzle: the percents only disguise a least-common-multiple argument (8 divides N, 50 divides 9N/8). The SAT doesn't test number theory, and with choices given the student just tests 8, 50, 200 and 400.",
+   "night": "1227"
+  },
+  "b-percentages-0201": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The exact answer is 66 2/3 percent, so the keyed 66.7% is only an approximation, but the stem never says to round. The SAT always states the rounding.",
+   "patch": {
+    "prompt": [
+     [
+      "In $2023$, the company's costs were what percent of its revenue?",
+      "To the nearest tenth of a percent, the company's costs in $2023$ were what percent of its revenue in $2023$?"
+     ]
+    ],
+    "choices.A": "$24.0\\%$",
+    "choices.D": "$200.0\\%$",
+    "rationales.A": "This sets the new profit equal to $0.8$ times the old revenue rather than $0.8$ times the old profit, solving $1.1 - 1.25c = 0.8$ to get $c = 0.24$, or $24.0\\%$.",
+    "rationales.D": "This compares the costs with the profit, $\\frac{2/3}{1/3} = 2$, or $200.0\\%$, instead of comparing the costs with the revenue."
+   },
+   "night": "1227"
+  },
+  "b-percentages-0213": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for the $12 choice uses the wrong order at $160 but silently the right order at $240. The mistake made consistently gives 186 against 196, a $10 gap, so the choice should be $10.",
+   "patch": {
+    "choices.C": "Coupon $1$, by $\\$10$",
+    "rationales.C": "This applies coupon $2$ in the wrong order, taking $10\\%$ off and then subtracting $\\$20$. That gives $\\$124$ at $\\$160$, so $p = 22.5$, and then $\\$186$ against $\\$196$ at $\\$240$, a gap of $\\$10$."
+   },
+   "night": "1227"
+  },
+  "b-percentages-0214": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A contest-style puzzle: the student must reverse two roundings into intervals and intersect the whole numbers 39-41 and 41-42. The SAT never asks students to recover a count from rounded percents, and the skill used is number hunting, not percentages.",
+   "night": "1227"
+  },
+  "b-percentages-0219": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rests on divisibility (the total must be a multiple of 8 and 20) stacked with inclusion-exclusion, a cap of 100 and a minimum overlap of 10. That is a contest puzzle with chased cases, and 160 is ruled out by the stem itself.",
+   "night": "1227"
+  },
+  "b-percentages-0224": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Both old rationales are wrong as claimed, but error in time alone gives -1.96% to 2.04%, so only ignoring the time error produces exactly plus or minus 2.00%.",
+   "patch": {
+    "rationales.A": "This counts only the error in the distance, as if the measured time were exact. The time can be off too, and when the two are off in opposite directions the errors compound.",
+    "rationales.C": "This takes the error as a percent of the computed speed, $1 - \\frac{1.02}{0.98} \\approx -0.0408$ and $1 - \\frac{0.98}{1.02} \\approx 0.0392$, but the question asks for the error relative to the true speed."
+   },
+   "night": "1227"
+  },
+  "b-percentages-0241": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another two-group question where the overall rate fixes the group sizes: 0.3m + 0.1r = 0.18(m + r). The seedling and audio-guide questions use the same equation with a new story, and the only addition is scaling up from 54.",
+   "dup_of": [
+    "b-percentages-0075",
+    "b-percentages-0185"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0244": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Dividing by 1.25 leaves 1 - u^2 = 0.96, exactly the existing question in which a price rises p% and falls p% to end 4% lower, with the same answer, 20.",
+   "dup_of": [
+    "c-percentages-007"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0157": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0160": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third copy of the cylinder template: radius up by one percent, height down by another, find the change in volume. b-area-volume-0156 (+20%, -25%) and c-area-volume-008 (+50%, -20%) use the same set-up and the same (1+r)^2(1-h) step.",
+   "dup_of": [
+    "b-area-volume-0156",
+    "c-area-volume-008"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0173": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 21% calls 1.21 a percent increase. 1.21 is the growth factor for a face; the percent increase is 21%, a number the rationale never states, and confusing the two is the very error this skill teaches against.",
+   "patch": {
+    "rationales.B": [
+     [
+      "which is the percent increase in the area of a face, not in the volume",
+      "which gives the $21\\%$ increase in the area of a face, not the increase in the volume"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-percentages-0181": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0270": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0004": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The rationale for 3% says '$3 dollar increase', which names the dollar unit twice and reads as 'three dollars dollar'.",
+   "patch": {
+    "rationales.D": [
+     [
+      "the $\\$3$ dollar increase",
+      "the $\\$3$ increase"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-percentages-0011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "This is only 'find 3% of 250,000' with a commission story and no second step. The one-step percent-of-a-quantity form already stays in the theater-seats and walk-to-school questions, and 35% of 240 and 33 1/3% of 150 repeat it too.",
+   "dup_of": [
+    "b-percentages-0001",
+    "c-percentages-003"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0016": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -664,6 +899,21 @@
    "night": "1227",
    "batch": "percentages-09",
    "text": "All 25 are easy, short word problems, and most reduce to one division or one multiplication: finding a part, finding a whole from a part, or taking the complement of a percent. Sale prices and surveys of people are over-used settings. The best ones make the choice of base matter: salt in the whole solution, adults only, two quizzes of unequal size, equal drops from different starting amounts. Their wrong choices are results of real slips. The set lacks easy questions with a table or graph to read, percents in terms of a variable, and interpreting a percent statement. Replacements should use plausible counts in every choice, fresh contexts from science or civic data, and one clear decision about what the whole is."
+  },
+  {
+   "night": "1227",
+   "batch": "percentages-02",
+   "text": "The batch over-uses three ideas: chained percent changes that collapse to a quadratic in r, two-group weighted rates, and store coupons. Three questions were number-theory puzzles dressed as percents. The best ones (portfolio share, damaged boxes, evaporated salt solution, two coupons with p/2) ask for an expression in constants and make the student track which whole the percent refers to, with each wrong choice coming from one clear mistake. Missing: short hard questions of one or two sentences, percent questions built on a table, percentage points against percent change, and expressions comparing two quantities through a third. Replacements should avoid shopping stories."
+  },
+  {
+   "night": "1227",
+   "batch": "percentages-06",
+   "text": "The batch leans on multiplying successive factors: dimension changes that belong to area and volume, compound growth, and tiered commissions. Avoid more scaled tiles, cylinders and cubes. Percent change of a percent now appears three times (15 here, b-percentages-0042 and 0043); 15 is the strongest, so drop 0043 if one must go. Rewriting a base raised to t/2 also overlaps b-nonlinear-functions-0078 and 0132. The best items (3, 20, 24) make students choose the right base or link two conditions, and their shortcuts land on listed choices. Replacements could use percents read from two-way tables or graphs, shares of a changing total, and percent relations in terms of a constant."
+  },
+  {
+   "night": "1227",
+   "batch": "percentages-08",
+   "text": "The batch is almost all one-step or two-step percent work: percent of a quantity, tax or tip on a bill, and a single increase. Shopping and restaurant settings dominate. The best questions give every wrong choice a real slip: the tablet battery (fixed loss versus repeated loss), the phone storage (the base shrinks), 60% of a number from 40% of it, and the 1.35x interpretation. The bank has at least six bare percent-of-a-number items, so do not write more. Replacements should be easy or medium but link two ideas: interpreting a multiplier in context, reading a percent from a table where the base must be chosen, or comparing percents of two different groups. Use science, civic or school settings."
   }
  ],
  "batches": [
@@ -672,7 +922,10 @@
   "04",
   "05",
   "07",
-  "09"
+  "09",
+  "02",
+  "06",
+  "08"
  ],
  "ratings": {
   "b-percentages-0121": [
@@ -841,6 +1094,111 @@
    1
   ],
   "b-percentages-0044": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0200": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0204": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0211": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0213": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0216": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0218": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0220": [
+   3,
+   2,
+   2
+  ],
+  "b-percentages-0221": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0232": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0245": [
+   3,
+   2,
+   3
+  ],
+  "b-percentages-0140": [
+   2,
+   3,
+   2
+  ],
+  "b-percentages-0141": [
+   2,
+   3,
+   2
+  ],
+  "b-percentages-0142": [
+   2,
+   3,
+   2
+  ],
+  "b-percentages-0162": [
+   2,
+   1,
+   1
+  ],
+  "b-percentages-0170": [
+   2,
+   3,
+   2
+  ],
+  "b-percentages-0008": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0013": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0014": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0015": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0021": [
+   1,
+   2,
+   1
+  ],
+  "b-percentages-0023": [
    1,
    2,
    1

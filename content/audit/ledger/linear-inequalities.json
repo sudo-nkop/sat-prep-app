@@ -87,7 +87,38 @@
    "b-linear-inequalities-0134",
    "b-linear-inequalities-0138",
    "b-linear-inequalities-0141",
-   "b-linear-inequalities-0152"
+   "b-linear-inequalities-0152",
+   "b-linear-inequalities-0154",
+   "b-linear-inequalities-0157",
+   "b-linear-inequalities-0158",
+   "b-linear-inequalities-0159",
+   "b-linear-inequalities-0160",
+   "b-linear-inequalities-0161",
+   "b-linear-inequalities-0162",
+   "b-linear-inequalities-0163",
+   "b-linear-inequalities-0164",
+   "b-linear-inequalities-0170",
+   "b-linear-inequalities-0203",
+   "b-linear-inequalities-0236",
+   "b-linear-inequalities-0001",
+   "b-linear-inequalities-0002",
+   "b-linear-inequalities-0003",
+   "b-linear-inequalities-0004",
+   "b-linear-inequalities-0005",
+   "b-linear-inequalities-0006",
+   "b-linear-inequalities-0007",
+   "b-linear-inequalities-0008",
+   "b-linear-inequalities-0009",
+   "b-linear-inequalities-0010",
+   "b-linear-inequalities-0011",
+   "b-linear-inequalities-0012",
+   "b-linear-inequalities-0013",
+   "b-linear-inequalities-0017",
+   "b-linear-inequalities-0018",
+   "b-linear-inequalities-0019",
+   "b-linear-inequalities-0020",
+   "b-linear-inequalities-0021",
+   "b-linear-inequalities-0022"
   ]
  },
  "changed": {
@@ -520,6 +551,212 @@
     "b-linear-inequalities-0095"
    ],
    "night": "1227"
+  },
+  "b-linear-inequalities-0165": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "\"12% of the charge per hour\" for a battery at 85% literally reads as 12% of the charge that is there, which is exponential decay; the choices subtract 12 percentage points of a full charge each hour, so the stem should say so.",
+   "patch": {
+    "prompt": [
+     [
+      "uses 12% of the charge per hour",
+      "uses 12% of a full charge per hour"
+     ],
+     [
+      "reading uses 3% per hour",
+      "reading uses 3% of a full charge per hour"
+     ],
+     [
+      "at least 20% of the charge left",
+      "at least 20% of a full charge left"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0186": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0187": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0188": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0189": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0192": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0196": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0197": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0202": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0212": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The work is chasing cases across a price break and counting: 1 to 18 at the full price, then 20 to 22 at the discount, with 19 as the trap gap. No single inequality or solution set models the question, and the difficulty is a contest-style counting trick, which the rubric excludes.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0223": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The story stacks weights, a homework score, a goal, an \"at most 10 points higher\" cap and a 100-point cap, so the student must optimise the final score before writing any inequality. Fixing the final at 10 points above the midterm leaves one clean linear inequality with the same key and the same wrong choices.",
+   "patch": {
+    "prompt": [
+     [
+      "Jordan's final exam score will be at most 10 points higher than Jordan's midterm score, and no score can exceed 100. What is the least midterm score for which Jordan could still reach the goal?",
+      "If Jordan's final exam score is 10 points higher than Jordan's midterm score, what is the least midterm score for which Jordan will reach the goal?"
+     ]
+    ],
+    "explanation": [
+     [
+      "The best possible final score is $M + 10$ (as long as this is at most 100).",
+      "The final exam score is then $M + 10$."
+     ],
+     [
+      "With $M = 80$ the final can be 90, which is allowed, and the grade is",
+      "With $M = 80$ the final exam score is 90, and the grade is"
+     ]
+    ],
+    "rationales.A": [
+     [
+      "ignoring the condition that it is at most 10 points above the midterm",
+      "ignoring the condition that it is 10 points above the midterm"
+     ]
+    ],
+    "rationales.C": [
+     [
+      "instead of being up to 10 points higher",
+      "instead of being 10 points higher"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0232": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0233": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0235": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0238": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0239": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A contest-style number puzzle: the solver tests totals one by one until a whole number falls between 0.40n and 0.45n (the explanation itself runs through n = 1 to 7). No inequality is written or solved, and with choices listed it is just checking 2/5 and 3/7. A small edit cannot turn that search into a linear-inequality item.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0014": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fixed charge plus a per-item rate under a cap, subtract, divide, round down: 40 + 8.5n <= 250 repeats 12 + 7n <= 60 and 9 + 2.5n <= 50 with new numbers and a new story. The other two stay, one multiple choice and one student-produced.",
+   "dup_of": [
+    "b-linear-inequalities-0013",
+    "b-linear-inequalities-0038"
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0015": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-inequalities-0016": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Amount so far plus a per-unit rate must reach a target: 1150 + 50L >= 3000 repeats 310 + 4t >= 900 and 80 + 45n >= 500 with a new story. It is the weakest of the three because the division is exact, so the round-up decision that makes the others worth asking never arises.",
+   "dup_of": [
+    "b-linear-inequalities-0015",
+    "b-linear-inequalities-0041"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -547,6 +784,16 @@
    "night": "1227",
    "batch": "linear-inequalities-05",
    "text": "This batch over-uses bare three-part inequalities, tests of listed points against symbols, and small greatest-value problems with invented bounds. Its best questions make boundaries matter: the point lying on both lines, the strict bound that excludes a = 7, the interval that exists only when a > 5, and the training week where two limits leave one value. Replacements should use short real contexts with one meaningful constraint, ask for the meaning of a coefficient or solution, or use an unknown constant found from a described graph or table. A table of values that must all satisfy an inequality is missing here. Avoid more plain solving with fractions."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-inequalities-06",
+   "text": "The batch leans on unknown-constant items: conditions of the form 'x = m is a solution but x = n is not' appear in 18, 19 and 24, so no more of these are needed. Interpretation of a given model (2, 4, 5) is also well covered. The best questions (13, 14, 16, 17) turn one condition into a sign or parallel-line argument, and their wrong choices are real slips. Weaker ones hide simple arithmetic in long stories (20, 22) or count cases (21). A replacement should be a short word problem with one modelling step, or a table of (x, y) values that all satisfy a linear inequality, a common exam form that the skill's inventory lacks."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-inequalities-07",
+   "text": "Mostly correct, clean, very easy items: two-step solves, 'start + rate versus limit' stories with rounding, and substitute-a-point checks. The bank repeats those three set-ups heavily, so replacements should not be another fee-plus-rate budget. The best items (dropped lowest quiz score, constants c and d matched to a given solution set) link two ideas and have traps from real slips. Missing: inequalities read from a graph or a table of values, tables where every row must satisfy an inequality, function notation such as f(x) > 0 for a linear f, comparing two linear models, and conditions with an unknown constant that need setting up in one clean step."
   }
  ],
  "batches": [
@@ -554,7 +801,9 @@
   "01",
   "03",
   "04",
-  "05"
+  "05",
+  "06",
+  "07"
  ],
  "ratings": {
   "b-linear-inequalities-0143": [
@@ -730,6 +979,36 @@
   "b-linear-inequalities-0107": [
    2,
    1,
+   1
+  ],
+  "b-linear-inequalities-0157": [
+   2,
+   1,
+   2
+  ],
+  "b-linear-inequalities-0159": [
+   2,
+   1,
+   2
+  ],
+  "b-linear-inequalities-0223": [
+   2,
+   3,
+   2
+  ],
+  "b-linear-inequalities-0005": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-inequalities-0013": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-inequalities-0020": [
+   1,
+   2,
    1
   ]
  }

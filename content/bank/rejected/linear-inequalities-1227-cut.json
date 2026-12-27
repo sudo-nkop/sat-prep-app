@@ -519,6 +519,72 @@
    ],
    "source": "original",
    "reject_reason": "[template] Same routine as two questions that stay: a three-part inequality with a negative x-term, where students subtract the constant, multiply by a negative and read off an endpoint. Only the fractions are new."
+  },
+  {
+   "id": "b-linear-inequalities-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A school club has $\\$250$ to spend on custom T-shirts. The printing company charges a $\\$40$ setup fee plus $\\$8.50$ per shirt. What is the greatest number of shirts the club can order?",
+   "answer": "24",
+   "explanation": "The cost of $n$ shirts is $40 + 8.5n$, which must be at most 250. Subtract 40: $8.5n \\le 210$. Divide by 8.5: $n \\le 24.7$. A fraction of a shirt cannot be ordered, so round down to 24. Check: 24 shirts cost $40 + 204 = 244$ dollars, but 25 would cost 252.50 dollars.",
+   "source": "original",
+   "reject_reason": "[template] Fixed charge plus a per-item rate under a cap, subtract, divide, round down: 40 + 8.5n <= 250 repeats 12 + 7n <= 60 and 9 + 2.5n <= 50 with new numbers and a new story. The other two stay, one multiple choice and one student-produced."
+  },
+  {
+   "id": "b-linear-inequalities-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A swimmer has already swum 1,150 meters today. Each lap of the pool is 50 meters. What is the least number of additional laps the swimmer must complete to swim at least 3,000 meters today?",
+   "answer": "37",
+   "explanation": "Let $L$ be the number of additional laps. Then $1{,}150 + 50L \\ge 3{,}000$, so $50L \\ge 1{,}850$ and $L \\ge 37$. Since 37 laps bring the total to exactly 3,000 meters and \"at least\" includes 3,000, the least number of laps is 37.",
+   "source": "original",
+   "reject_reason": "[template] Amount so far plus a per-unit rate must reach a target: 1150 + 50L >= 3000 repeats 310 + 4t >= 900 and 80 + 45n >= 500 with a new story. It is the weakest of the three because the division is exact, so the round-up decision that makes the others worth asking never arises."
+  },
+  {
+   "id": "b-linear-inequalities-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A store sells notebooks for $\\$3$ each, but if a customer buys 20 or more notebooks, the price of every notebook in that purchase is $\\$2.40$. A teacher has $\\$55$ and will buy at least 1 notebook. How many different numbers of notebooks could the teacher buy?",
+   "answer": "21",
+   "explanation": "For fewer than 20 notebooks, $3n \\le 55$ gives $n \\le 18$, so 1 through 18 are possible (19 notebooks would cost $\\$57$). For 20 or more, $2.40n \\le 55$ gives $n \\le 22.9$, so 20, 21, and 22 are possible (20 notebooks cost only $\\$48$). That is $18 + 3 = 21$ different numbers; 19 is the one gap below 22.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] The work is chasing cases across a price break and counting: 1 to 18 at the full price, then 20 to 22 at the discount, with 19 as the trap gap. No single inequality or solution set models the question, and the difficulty is a contest-style counting trick, which the rubric excludes."
+  },
+  {
+   "id": "b-linear-inequalities-0239",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A jar contains only red marbles and blue marbles. The red marbles make up more than 40% but less than 45% of the marbles in the jar. What is the least possible total number of marbles in the jar?",
+   "choices": {
+    "A": "5",
+    "B": "7",
+    "C": "9",
+    "D": "21"
+   },
+   "answer": "B",
+   "explanation": "If the jar has $n$ marbles and $r$ are red, we need a whole number $r$ with $0.40n < r < 0.45n$. Checking small $n$: for $n \\le 6$ the interval contains no whole number (for example, $n = 5$ gives $2 < r < 2.25$ and $n = 6$ gives $2.4 < r < 2.7$). For $n = 7$, $2.8 < r < 3.15$, so $r = 3$ works: $\\frac{3}{7} \\approx 42.9\\%$. The least total is 7.",
+   "rationales": {
+    "A": "With 5 marbles, 2 red marbles are exactly 40%, which is not more than 40%; this treats the strict inequality as inclusive.",
+    "C": "Nine marbles with 4 red (about 44.4%) does work, but it is not the least total; 7 marbles with 3 red also works.",
+    "D": "This requires the interval from $0.40n$ to $0.45n$ to be longer than 1, which guarantees a whole number but is not necessary for one to exist."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest-style number puzzle: the solver tests totals one by one until a whole number falls between 0.40n and 0.45n (the explanation itself runs through n = 1 to 7). No inequality is written or solved, and with choices listed it is just checking 2/5 and 3/7. A small edit cannot turn that search into a linear-inequality item."
   }
  ]
 }

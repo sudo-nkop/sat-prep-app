@@ -357,6 +357,164 @@
    },
    "source": "original",
    "reject_reason": "[template] Setting a parabola equal to a line and requiring a negative discriminant to bound an unknown constant is already asked twice in nonlinear-equations with new numbers (2x^2-4x+c against 4x-3, and -2x^2+8x+c against y=3); the function names add nothing to it."
+  },
+  {
+   "id": "b-nonlinear-functions-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $q$ is defined by $q(x)=5-x^2$. What is the value of $q(3)$?",
+   "choices": {
+    "A": "$14$",
+    "B": "$4$",
+    "C": "$-1$",
+    "D": "$-4$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $3$ for $x$: $q(3)=5-3^2$. The exponent is evaluated first, so $3^2=9$, and then $5-9=-4$. Because $9$ is larger than $5$, the result is negative; the minus sign in front of $x^2$ is applied after squaring.",
+   "rationales": {
+    "A": "This adds $9$ to $5$, dropping the subtraction sign in front of $x^2$.",
+    "B": "This computes $9-5$ instead of $5-9$, subtracting in the wrong order.",
+    "C": "This treats $3^2$ as $3\\cdot2=6$, multiplying by the exponent instead of squaring."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third bare 'evaluate this quadratic at a number' item: one substitution and one sign to watch, already covered by f(-2) for x^2-3x+5 and by the garden-area evaluation A(12)."
+  },
+  {
+   "id": "b-nonlinear-functions-0017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $k$ is defined by $k(x)=64\\left(\\frac{1}{2}\\right)^x$. What is the value of $k(3)$?",
+   "choices": {
+    "A": "$16$",
+    "B": "$32$",
+    "C": "$8$",
+    "D": "$96$"
+   },
+   "answer": "C",
+   "explanation": "First evaluate the power: $\\left(\\frac{1}{2}\\right)^3=\\frac{1}{2}\\cdot\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{8}$. Then $k(3)=64\\cdot\\frac{1}{8}=8$. Each increase of $1$ in $x$ halves the output: $64$, $32$, $16$, $8$.",
+   "rationales": {
+    "A": "This multiplies by $\\frac{1}{2}$ only twice, which is $k(2)$ rather than $k(3)$.",
+    "B": "This multiplies by $\\frac{1}{2}$ only once, as if the exponent were $1$.",
+    "D": "This replaces $\\left(\\frac{1}{2}\\right)^3$ with $\\frac{1}{2}\\cdot3=\\frac{3}{2}$, multiplying by the exponent instead of repeating the factor."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third one-step evaluation of a(b)^x at a small whole number; g(4) for 3*2^x and the savings balance A(2) use the same step and the same exponent-as-multiplier mistakes."
+  },
+  {
+   "id": "b-nonlinear-functions-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=2x+1$ and $g(x)=x^2$. What is the value of $f(g(3))$?",
+   "choices": {
+    "A": "$49$",
+    "B": "$19$",
+    "C": "$63$",
+    "D": "$16$"
+   },
+   "answer": "B",
+   "explanation": "Work from the inside out. First, $g(3)=3^2=9$. Then use that output as the input of $f$: $f(9)=2(9)+1=19$. So $f(g(3))=19$.",
+   "rationales": {
+    "A": "This is $g(f(3))=7^2$; it applies $f$ first, but in $f(g(3))$ the inner function $g$ is applied first.",
+    "C": "This multiplies $f(3)=7$ by $g(3)=9$; composition feeds one output into the other function rather than multiplying.",
+    "D": "This adds $f(3)=7$ and $g(3)=9$; composition is not the sum of the two outputs."
+   },
+   "source": "original",
+   "reject_reason": "[template] One of four composition items in a row that only ask for f(g(number)). The one with a negative input and the one with an exponential outer function stay; this adds nothing to them."
+  },
+  {
+   "id": "b-nonlinear-functions-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=3x-5$ and $g(x)=\\dfrac{x}{2}$. What is the value of $f(g(8))$?",
+   "answer": "7",
+   "explanation": "Start with the inner function: $g(8)=\\frac{8}{2}=4$. Then substitute $4$ into $f$: $f(4)=3(4)-5=12-5=7$. So $f(g(8))=7$.",
+   "source": "original",
+   "reject_reason": "[template] Fourth plain composition evaluation, and both functions are linear, so it is the easiest and least fitting for this skill. Two better versions of the same two-step task stay."
+  },
+  {
+   "id": "b-nonlinear-functions-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "Which of the following lists of points could lie on the graph of an exponential function of the form $y=a(b)^x$?",
+   "choices": {
+    "A": "$(0,3),\\ (1,6),\\ (2,12),\\ (3,24)$",
+    "B": "$(0,3),\\ (1,6),\\ (2,9),\\ (3,12)$",
+    "C": "$(0,3),\\ (1,4),\\ (2,7),\\ (3,12)$",
+    "D": "$(0,3),\\ (1,5),\\ (2,7),\\ (3,9)$"
+   },
+   "answer": "A",
+   "explanation": "For $y=a(b)^x$, each increase of $1$ in $x$ multiplies $y$ by the same factor $b$. In the list $(0,3), (1,6), (2,12), (3,24)$, the ratios are $\\frac{6}{3}=\\frac{12}{6}=\\frac{24}{12}=2$, so it fits $y=3(2)^x$. The other lists have constant differences or unequal ratios.",
+   "rationales": {
+    "B": "The $y$-values increase by $3$ each time, a constant difference, so these points lie on a line.",
+    "C": "The ratios $\\frac{4}{3}$, $\\frac{7}{4}$, and $\\frac{12}{7}$ are not equal, so there is no single growth factor.",
+    "D": "The $y$-values increase by $2$ each time, a constant difference, which describes linear growth."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same task as the item asking which table could represent an exponential function: x runs 0 to 3, one list has a constant ratio, one is linear, and one even has the same +1, +3, +5 differences."
+  },
+  {
+   "id": "b-nonlinear-functions-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The graph of $y=x^2$ has its vertex at $(0,0)$. What are the coordinates of the vertex of the graph of $y=(x-3)^2$?",
+   "choices": {
+    "A": "$(-3,0)$",
+    "B": "$(0,3)$",
+    "C": "$(3,0)$",
+    "D": "$(0,-3)$"
+   },
+   "answer": "C",
+   "explanation": "The smallest value of $(x-3)^2$ is $0$, which happens when $x-3=0$, or $x=3$. So the vertex moves from $(0,0)$ to $(3,0)$: replacing $x$ with $x-3$ shifts the graph of $y=x^2$ right $3$ units.",
+   "rationales": {
+    "A": "Replacing $x$ with $x-3$ moves the graph right, not left; the vertex is where $x-3=0$.",
+    "B": "This treats the change as a vertical shift, but the $3$ is inside the squared expression with $x$.",
+    "D": "This reads the $-3$ as a vertical shift down; a change inside the parentheses shifts the graph horizontally."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Asks for the vertex of y=(x-3)^2 when another live item asks for the vertex of y=(x-3)^2+5: same expression, same x-coordinate, same sign trap, and the other item also tests the constant."
+  },
+  {
+   "id": "b-nonlinear-functions-0049",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x)=(x-2)(x+5)(x-1)$. What are all the zeros of $f$?",
+   "choices": {
+    "A": "$-2$, $5$, and $-1$",
+    "B": "$2$, $5$, and $1$",
+    "C": "$2$, $-5$, and $1$",
+    "D": "$10$ only"
+   },
+   "answer": "C",
+   "explanation": "A product equals zero when any factor equals zero. Setting each factor to zero gives $x-2=0$, $x+5=0$, and $x-1=0$, so $x=2$, $x=-5$, and $x=1$. These three values are the zeros of $f$.",
+   "rationales": {
+    "A": "These are the constants in the factors with their signs kept; each zero has the opposite sign of the constant in its factor.",
+    "B": "This drops the sign for $x+5$; setting $x+5=0$ gives $x=-5$, not $5$.",
+    "D": "This multiplies the constants $(-2)(5)(-1)=10$, which is $f(0)$, the $y$-intercept, not a zero."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third item that only reads zeros off a factored form. Its wrong choices (all signs flipped, one sign dropped, product of constants 'only') copy those of the (x-4)(x+6) item; the third factor adds no new idea."
   }
  ]
 }

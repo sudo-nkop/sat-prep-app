@@ -254,6 +254,343 @@
     "D": "This treats 6 as the only outlier; 6 is above the lower boundary 5.75, while 40 is above the upper boundary 31.75 and its removal lowers both measures."
    },
    "reject_reason": "[out-of-scope] The whole question turns on applying the 1.5 x IQR outlier rule to both ends, which the Digital SAT doesn't test. Without the rule it is only 'remove the high value from nine numbers', which 0052, 0074 and 0083 already ask, so an edit can't save it."
+  },
+  {
+   "id": "b-one-variable-data-0004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "Six students in a reading club reported the number of books they read over the summer: 4, 9, 2, 7, 5, and 10. What is the median number of books read?",
+   "answer": "6",
+   "explanation": "Sorted from least to greatest, the values are 2, 4, 5, 7, 9, 10. With an even number of values (6), the median is the mean of the two middle values, the 3rd and 4th: $\\frac{5+7}{2}=6$.",
+   "reject_reason": "[template] Bare sort-and-find-the-median drill on a short raw list; the bank asks this many times with new numbers (7, 8 and 9 values in this batch alone) and two stronger versions with multiple-choice traps stay."
+  },
+  {
+   "id": "b-one-variable-data-0013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A middle school has 1,200 students. In a random sample of 80 of these students, 24 said they walk to school. Based on the sample, which of the following is the best estimate of the number of students at the school who walk to school?",
+   "choices": {
+    "A": "24",
+    "B": "30",
+    "C": "840",
+    "D": "360"
+   },
+   "answer": "D",
+   "explanation": "In the sample, $\\frac{24}{80}=0.30$, or 30%, of students walk to school. Because the sample was chosen at random, this proportion can be applied to the whole school: $0.30\\times 1{,}200=360$ students.",
+   "rationales": {
+    "A": "This is the number of walkers in the sample only; it must be scaled up to the 1,200 students in the whole school.",
+    "B": "This is the percent of the sample who walk, 30%, rather than the estimated number of students.",
+    "C": "This is the estimated number of students who do not walk, $70\\%$ of 1,200, rather than the number who do."
+   },
+   "reject_reason": "[near-duplicate, wrong-skill] Same school scenario and same numbers as the sample-statistics item: 1,200 students, random sample of 80, 24 walk to school, answer 360. It also tests sample-to-population inference, not one-variable data."
+  },
+  {
+   "id": "b-one-variable-data-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A town has 6,000 households that own at least one pet. In a random sample of 50 of these households, 18 own a cat. Based on the sample, how many of the town's 6,000 pet-owning households would be expected to own a cat?",
+   "answer": "2160",
+   "explanation": "The proportion of sampled households that own a cat is $\\frac{18}{50}=0.36$. Since the sample was random, the same proportion is the best estimate for all pet-owning households: $0.36\\times 6{,}000=2{,}160$ households.",
+   "reject_reason": "[template, wrong-skill] One-step scaling of a sample proportion to a population, which belongs to sample-statistics, where the same calculation already appears repeatedly with other stories; refiling it would only add another copy."
+  },
+  {
+   "id": "b-one-variable-data-0018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A bowler's mean score for 3 games was 150. Her scores in the first two games were 142 and 165. What was her score in the third game?",
+   "choices": {
+    "A": "150",
+    "B": "143",
+    "C": "153.5",
+    "D": "307"
+   },
+   "answer": "B",
+   "explanation": "A mean of 150 over 3 games means the total is $150\\times 3=450$ points. The first two games total $142+165=307$ points, so the third game score is $450-307=143$.",
+   "rationales": {
+    "A": "This assumes the third game equals the mean, but the first two scores do not average to 150, so the third score must make up the difference.",
+    "C": "This is the mean of the first two games only, which says nothing about what the third game must be.",
+    "D": "This is the sum of the first two scores; it should be subtracted from the required total of 450, not used as the answer."
+   },
+   "reject_reason": "[template] Finds one missing score from a known mean by total minus known sum, the same method as the basketball item in this batch and the Plot 2 item, only with fewer numbers."
+  },
+  {
+   "id": "b-one-variable-data-0020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A meteorology student randomly selected 40 days from the past 3 years (a total of 1,095 days) and found that snow fell on 6 of the selected days. Based on this sample, about how many of the 1,095 days had snowfall?",
+   "choices": {
+    "A": "About 6",
+    "B": "About 15",
+    "C": "About 164",
+    "D": "About 931"
+   },
+   "answer": "C",
+   "explanation": "The sample proportion of snowy days is $\\frac{6}{40}=0.15$. Because the days were randomly selected, apply this to all 1,095 days: $0.15\\times 1{,}095=164.25$, or about 164 days.",
+   "rationales": {
+    "A": "This is the count of snowy days in the sample only, which must be scaled up to all 1,095 days.",
+    "B": "This is the percent of sampled days with snow, 15%, not the estimated number of days.",
+    "D": "This estimates the number of days without snow, $85\\%$ of 1,095, rather than days with snow."
+   },
+   "reject_reason": "[template, wrong-skill] Sample proportion times population size again, a sample-statistics task already covered there several times with the same count-of-sample and complement distractors."
+  },
+  {
+   "id": "b-one-variable-data-0021",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "Nine students were asked how many siblings they have. Their answers were 2, 0, 3, 1, 4, 1, 0, 2, and 1. What is the median number of siblings?",
+   "choices": {
+    "A": "1",
+    "B": "1.6",
+    "C": "2",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Sort the nine answers: 0, 0, 1, 1, 1, 2, 2, 3, 4. With 9 values, the median is the 5th value in order, which is 1 sibling.",
+   "rationales": {
+    "B": "This is the mean, about 1.6, found by dividing the total of 14 by 9; the median is the middle sorted value.",
+    "C": "This averages only the smallest and largest values, 0 and 4, which is not how the median is found.",
+    "D": "This is the 5th value in the list as given; the answers must be sorted before taking the middle value."
+   },
+   "reject_reason": "[template] Another sort-the-raw-list median question with an odd count, the same maths and same unsorted-middle trap as the temperatures item; the wrong choice 2 also rests on an implausible midrange mistake."
+  },
+  {
+   "id": "b-one-variable-data-0023",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "The shoe sizes of 8 players on a volleyball team are 9, 10, 10.5, 9, 11, 10, 9, and 12. What is the mode of the shoe sizes?",
+   "choices": {
+    "A": "10",
+    "B": "3",
+    "C": "9",
+    "D": "12"
+   },
+   "answer": "C",
+   "explanation": "The mode is the most frequent value. Size 9 appears 3 times, size 10 appears 2 times, and sizes 10.5, 11, and 12 each appear once. So the mode is size 9.",
+   "rationales": {
+    "A": "Size 10 appears twice, but size 9 appears three times, so 10 is not the most common size.",
+    "B": "This is the range of the sizes, $12-9$, which measures spread rather than the most frequent value.",
+    "D": "This is the largest shoe size, which appears only once, so it cannot be the most frequent size."
+   },
+   "reject_reason": "[template, weak-distractors] Third most-frequent-value lookup in the skill; choices 3 (not even in the list) and 12 (appears once) attract nobody who knows what a mode is, and the exam rarely asks for a mode at all."
+  },
+  {
+   "id": "b-one-variable-data-0061",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In a biology lab, 20 petri dishes each received 8 bean seeds. The table shows how many seeds germinated in each dish.\n\n| Seeds germinated | Number of dishes |\n| 3 | 2 |\n| 4 | 5 |\n| 5 | 6 |\n| 6 | 4 |\n| 7 | 3 |\n\nWhat is the mean number of seeds that germinated per dish?",
+   "choices": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$5.05$",
+    "D": "$20.2$"
+   },
+   "answer": "C",
+   "explanation": "Each row contributes (seeds germinated) $\\times$ (number of dishes) to the total: $3(2) + 4(5) + 5(6) + 6(4) + 7(3) = 6 + 20 + 30 + 24 + 21 = 101$ seeds. There are $2 + 5 + 6 + 4 + 3 = 20$ dishes, so the mean is $\\frac{101}{20} = 5.05$ seeds per dish.",
+   "rationales": {
+    "A": "This is the mean of the frequency column, $\\frac{20}{5} = 4$, which averages the dish counts instead of the seed counts.",
+    "B": "This averages the five listed values $3$ through $7$ without weighting them by how many dishes had each value.",
+    "D": "This divides the correct total of $101$ seeds by the $5$ rows of the table instead of by the $20$ dishes."
+   },
+   "reject_reason": "[template] Plain mean from a five-row frequency table (sum of value x count over 20). The bank already asks exactly this with 20 households (0010) and 10 band members (0024); only the story and numbers change."
+  },
+  {
+   "id": "b-one-variable-data-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A factory inspector recorded the number of defective parts found during each of 25 shifts.\n\n| Defective parts | Number of shifts |\n| 0 | 9 |\n| 1 | 7 |\n| 2 | 5 |\n| 3 | 3 |\n| 4 | 1 |\n\nWhat is the median number of defective parts per shift?",
+   "choices": {
+    "A": "$0$",
+    "B": "$1$",
+    "C": "$1.2$",
+    "D": "$2$"
+   },
+   "answer": "B",
+   "explanation": "With 25 shifts, the median is the 13th value when the data are listed in order. The 9 shifts with 0 defects fill positions 1 through 9, and the 7 shifts with 1 defect fill positions 10 through 16. Position 13 falls in that second group, so the median is 1 defective part.",
+   "rationales": {
+    "A": "This is the mode, the most common value; only 9 of the 25 shifts had 0 defects, fewer than half.",
+    "C": "This is the mean, $\\frac{0 + 7 + 10 + 9 + 4}{25} = \\frac{30}{25} = 1.2$, not the middle value of the ordered data.",
+    "D": "This is the middle entry of the list of possible values $0$ to $4$, ignoring how many shifts had each value."
+   },
+   "reject_reason": "[template] Median from a frequency table of values 0 to 4 with an odd count and median 1: same maths as the soccer-goals table (0011) and the pets table (c-005, median also 1, with the mean and the middle row value as the same traps)."
+  },
+  {
+   "id": "b-one-variable-data-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "Members of an astronomy club counted meteors during 10 nights of a meteor shower. On 3 nights they counted 12 meteors, on 4 nights they counted 15 meteors, on 2 nights they counted 18 meteors, and on 1 night they counted 20 meteors. What is the mean number of meteors counted per night?",
+   "answer": "15.2",
+   "explanation": "The total number of meteors is $3(12) + 4(15) + 2(18) + 1(20) = 36 + 60 + 36 + 20 = 152$. The number of nights is $3 + 4 + 2 + 1 = 10$. The mean is $\\frac{152}{10} = 15.2$ meteors per night.",
+   "accept": [
+    "76/5"
+   ],
+   "reject_reason": "[template] Another weighted mean from value and count pairs over 10 items; writing the table as a sentence changes nothing. The 10 band members item (0024) and the pets table (0010) already test the identical calculation."
+  },
+  {
+   "id": "b-one-variable-data-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A city transportation office asked 50 randomly chosen commuters how many minutes their trip to work takes. The results are grouped below. Each interval includes its left endpoint but not its right endpoint.\n\n| Commute time (minutes) | Number of commuters |\n| 0 to 10 | 4 |\n| 10 to 20 | 16 |\n| 20 to 30 | 7 |\n| 30 to 40 | 13 |\n| 40 to 50 | 6 |\n| 50 to 60 | 4 |\n\nWhich interval contains the median commute time of these 50 commuters?",
+   "choices": {
+    "A": "10 to 20 minutes",
+    "B": "20 to 30 minutes",
+    "C": "30 to 40 minutes",
+    "D": "40 to 50 minutes"
+   },
+   "answer": "B",
+   "explanation": "With 50 values, the median is the mean of the 25th and 26th values in order. The first interval holds values 1 through 4, the second holds 5 through 20, and the third holds 21 through 27. Both the 25th and 26th values fall in the 20 to 30 minute interval, so the median is in that interval.",
+   "rationales": {
+    "A": "This is the modal interval with 16 commuters, but only 20 values are below 20 minutes, fewer than half.",
+    "C": "This interval contains the midpoint of the 0 to 60 minute scale, but the median depends on counts, not on the scale.",
+    "D": "Only $6 + 4 = 10$ commuters take 40 minutes or more, so the 25th and 26th values cannot be this high."
+   },
+   "reject_reason": "[template] Which interval holds the median of a grouped table: the same count-up, the same low-frequency middle interval and the same modal-interval trap as the lab mice item (0065); 0144 asks it again together with the third quartile."
+  },
+  {
+   "id": "b-one-variable-data-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A biology course has two lab sections. The 18 students in the morning section had a mean score of 82 on a lab practical, and the 12 students in the afternoon section had a mean score of 77. What was the mean score of all 30 students?",
+   "answer": "80",
+   "explanation": "Find each section's total points. Morning: $18 \\times 82 = 1{,}476$. Afternoon: $12 \\times 77 = 924$. Together the 30 students earned $1{,}476 + 924 = 2{,}400$ points, so the combined mean is $\\frac{2{,}400}{30} = 80$. It is closer to 82 than to 77 because the morning section is larger.",
+   "reject_reason": "[template] Direct combined mean of two groups with given sizes and means, a bare two-product calculation. The bakery sales (0036) and train delays (0037) items ask exactly this with other numbers, and this one adds no new idea."
+  },
+  {
+   "id": "b-one-variable-data-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A factory makes bolts on two machines. In a sample of 100 bolts, 40 came from machine 1 and had a mean mass of 12.5 grams, and the other 60 came from machine 2. The mean mass of all 100 bolts was 12.2 grams. What was the mean mass, in grams, of the bolts from machine 2?",
+   "choices": {
+    "A": "$7.2$",
+    "B": "$11.9$",
+    "C": "$12.0$",
+    "D": "$18.0$"
+   },
+   "answer": "C",
+   "explanation": "The 100 bolts have a total mass of $100 \\times 12.2 = 1{,}220$ grams. The 40 bolts from machine 1 account for $40 \\times 12.5 = 500$ grams. That leaves $1{,}220 - 500 = 720$ grams for the 60 bolts from machine 2, so their mean is $\\frac{720}{60} = 12.0$ grams.",
+   "rationales": {
+    "A": "This divides the remaining $720$ grams by all $100$ bolts instead of by the $60$ bolts from machine 2.",
+    "B": "This assumes the overall mean is the simple average of the two machine means, $\\frac{12.5 + x}{2} = 12.2$, ignoring the unequal group sizes.",
+    "D": "This divides the remaining $720$ grams by $40$, the number of bolts from machine 1, instead of by $60$."
+   },
+   "reject_reason": "[template] Whole total minus known group total, divided by the remaining count. The same maths is in c-004 (five numbers, three known), 0121 (100 participants, 40 in the first group) and 0135 (50 samples, 10 removed); the bolts story is the least distinctive."
+  },
+  {
+   "id": "b-one-variable-data-0074",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In a reaction-time experiment, a student recorded the following times, in milliseconds, for 9 trials.\n\n212, 220, 225, 228, 230, 233, 236, 241, 395\n\nThe 395-millisecond trial is removed because the student was distracted. Which of the following describes how the mean and median change?",
+   "choices": {
+    "A": "The mean decreases, and the median stays the same.",
+    "B": "The median decreases by more than the mean decreases.",
+    "C": "The mean and the median decrease by the same amount.",
+    "D": "The mean decreases by more than the median decreases."
+   },
+   "answer": "D",
+   "explanation": "Before: the sum is 2,220, so the mean is $\\frac{2{,}220}{9} \\approx 246.7$, and the median is the 5th value, 230. After removing 395, the sum is 1,825, so the mean is $\\frac{1{,}825}{8} \\approx 228.1$, and the median is the mean of the 4th and 5th values, $\\frac{228 + 230}{2} = 229$. The mean drops about 18.5 ms, while the median drops only 1 ms.",
+   "rationales": {
+    "A": "The median does change: with 8 values it becomes the average of 228 and 230, which is 229 rather than 230.",
+    "B": "This reverses the effect of an outlier; the median moves 1 ms while the mean moves about 18.5 ms.",
+    "C": "An extreme value affects the mean much more than the median, so the two decreases are far from equal."
+   },
+   "reject_reason": "[near-duplicate] Copy of the delivery-times item (0052): nine ordered times with one huge last value removed for an outside cause, median falls by 1, and the same four choices comparing the decreases of the mean and the median. Doing one answers the other."
+  },
+  {
+   "id": "b-one-variable-data-0077",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A botanist measured the heights of 12 seedlings. The mean height was 24 centimeters, and the heights were not all equal. A 13th seedling with a height of exactly 24 centimeters is added to the data. Which of the following is true about the data for all 13 seedlings compared with the original 12?",
+   "choices": {
+    "A": "The mean is unchanged, and the standard deviation decreases.",
+    "B": "The mean is unchanged, and the standard deviation is unchanged.",
+    "C": "The mean increases, and the standard deviation decreases.",
+    "D": "The mean is unchanged, and the standard deviation increases."
+   },
+   "answer": "A",
+   "explanation": "The new total is $12(24) + 24 = 13(24)$, so the mean stays 24 cm. Standard deviation measures the typical distance from the mean. The new value is at distance 0 from the mean, so it adds nothing to the sum of squared deviations while the count grows, which lowers the standard deviation.",
+   "rationales": {
+    "B": "Adding a value at the mean leaves the total squared deviation the same but spreads it over more values, so the spread shrinks.",
+    "C": "A value equal to the current mean cannot raise the mean: $\\frac{12(24) + 24}{13} = 24$.",
+    "D": "This reverses the effect; a value right at the center makes the data, on average, closer to the mean."
+   },
+   "reject_reason": "[near-duplicate] Same set-up as c-007: 12 values with a known mean, values equal to that mean are added, and four choices pair the mean with the standard deviation. Adding one value instead of two changes nothing in the reasoning or the answer."
+  },
+  {
+   "id": "b-one-variable-data-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A data set consists of 20 nonnegative numbers, and the mean of the data set is 40. The first quartile is the median of the 10 least numbers, and the third quartile is the median of the 10 greatest numbers. The first quartile is 40, and the third quartile is 56. A number is an outlier if it is more than 1.5 times the interquartile range below the first quartile or above the third quartile. What is the greatest possible number of outliers in the data set?",
+   "answer": "6",
+   "explanation": "The interquartile range is 16, so outliers are numbers less than $40 - 24 = 16$ or greater than $56 + 24 = 80$. Order the numbers $v_1 \\le \\cdots \\le v_{20}$. Then $v_5 + v_6 = 80$ and $v_{15} + v_{16} = 112$. Since $v_5 = 80 - v_6 \\ge 80 - 56 = 24$ and $v_{16} = 112 - v_{15} \\le 112 - 40 = 72$, only $v_1$ through $v_4$ can be low outliers and only $v_{17}$ through $v_{20}$ can be high outliers. Now use the sum, $20(40) = 800$. The numbers $v_5$ through $v_{16}$ total at least $80 + 8(40) + 112 = 512$, because $v_7$ through $v_{14}$ are each at least $v_6 \\ge 40$. Each of $v_{17}$ through $v_{20}$ is at least $v_{16} \\ge 56$, and each high outlier exceeds 80. With 3 high outliers the total would exceed $0 + 512 + 56 + 3(80) = 808 > 800$, so there are at most 2 high outliers. With 2 high outliers and all 4 low outliers, the total can be 800: four 0s, ten 40s, four 56s, and two 88s have quartiles 40 and 56, mean 40, and 6 outliers. So the greatest possible number is 6.",
+   "reject_reason": "[out-of-scope, not-sat-style] Built on the 1.5 x IQR outlier rule, which the exam does not test, and then asks for an optimisation: bound the 5th, 6th, 15th and 16th values, minimise a 12-value sum and rule out three high outliers. That is a contest puzzle, not an SAT statistics item."
   }
  ]
 }

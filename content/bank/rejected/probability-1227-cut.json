@@ -953,6 +953,183 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style] Requires the probability of two draws without replacement, r(r-1)/380, and then an inequality in r. The exam's probability questions use one random selection, and no small edit keeps this idea without the second draw."
+  },
+  {
+   "id": "b-probability-0003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Grade | Dog | Cat | Fish | Total |\n| 9th | 14 | 9 | 5 | 28 |\n| 10th | 16 | 11 | 5 | 32 |\n| Total | 30 | 20 | 10 | 60 |",
+   "prompt": "The table shows the type of pet owned by each of 60 students who own exactly one pet. If one of these students is selected at random, what is the probability that the student owns a cat?",
+   "choices": {
+    "A": "$\\frac{11}{32}$",
+    "B": "$\\frac{9}{20}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{2}{3}$"
+   },
+   "answer": "C",
+   "explanation": "The total row shows that 20 of the 60 students own a cat ($9$ in 9th grade plus $11$ in 10th grade). Since all 60 students are equally likely to be chosen, the probability is $\\frac{20}{60}=\\frac{1}{3}$.",
+   "rationales": {
+    "A": "This uses only the 10th-grade row, $\\frac{11}{32}$, which is the probability of owning a cat given that the student is in 10th grade.",
+    "B": "This is $\\frac{9}{20}$, the fraction of cat owners who are in 9th grade, so it swaps the event with a condition.",
+    "D": "This is $\\frac{40}{60}$, the probability that the student does not own a cat, the complement of the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[template] Reads one column total over the grand total of a two-way table, exactly the one-step form already used by the board-game and school-transport tables that stay."
+  },
+  {
+   "id": "b-probability-0004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A deck for a card game has 20 cards. Of these, 3 are skip cards, 5 are reverse cards, and the rest are number cards. If one card is drawn at random, what is the probability that it is NOT a skip card?",
+   "choices": {
+    "A": "$\\frac{3}{20}$",
+    "B": "$\\frac{3}{17}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{17}{20}$"
+   },
+   "answer": "D",
+   "explanation": "There are $20-3=17$ cards that are not skip cards; this includes the reverse cards and the number cards. So the probability is $\\frac{17}{20}$. Equivalently, $1-\\frac{3}{20}=\\frac{17}{20}$.",
+   "rationales": {
+    "A": "This is the probability that the card IS a skip card; the question asks for the complement of that event.",
+    "B": "This is $\\frac{3}{17}$, the ratio of skip cards to other cards, which gives odds rather than a probability.",
+    "C": "This is $\\frac{12}{20}$, which wrongly removes the reverse cards too, even though reverse cards are not skip cards."
+   },
+   "source": "original",
+   "reject_reason": "[template] The same one-step complement from counts, (total minus excluded) over total, as the glasses and not-a-dog questions; those two already fill the template's allowance."
+  },
+  {
+   "id": "b-probability-0005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a high school with 650 students, the probability that a randomly selected student buys lunch from the cafeteria on a given day is $0.4$. Based on this probability, how many students are expected to buy lunch from the cafeteria on that day?",
+   "type": "free-response",
+   "answer": "260",
+   "explanation": "The expected number of students equals the probability times the number of students: $0.4 \\times 650 = 260$. So about 260 students are expected to buy lunch from the cafeteria.",
+   "source": "original",
+   "reject_reason": "[template] One multiplication, probability times group size, identical in form to the adoption-event and veterinary-visit questions that stay, with no extra step or trap."
+  },
+  {
+   "id": "b-probability-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Two fair coins are tossed at the same time. What is the probability that exactly one of the coins lands heads up?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "C",
+   "explanation": "List the equally likely outcomes: heads-heads, heads-tails, tails-heads, tails-tails. Exactly one head occurs in heads-tails and tails-heads, which is 2 of the 4 outcomes, so the probability is $\\frac{2}{4}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This counts only one of the two orders (first coin heads, second tails) and misses the other order that also has one head.",
+    "B": "This treats 'two heads,' 'one head,' and 'no heads' as equally likely, but 'one head' can happen in two ways.",
+    "D": "This is the probability of at least one head, which also includes the outcome where both coins land heads up."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Tossing two coins and counting ordered outcomes is a compound experiment and a textbook drill; the exam's probability questions use one random selection from counts or a table."
+  },
+  {
+   "id": "b-probability-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each of the 26 letters of the English alphabet is written on its own card, and the cards are placed in a box. If one card is drawn at random, what is the probability that it shows one of the five vowels (the letters a, e, i, o, and u)?",
+   "choices": {
+    "A": "$\\frac{5}{21}$",
+    "B": "$\\frac{21}{26}$",
+    "C": "$\\frac{5}{26}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "C",
+   "explanation": "There are 26 equally likely cards and 5 of them show a vowel. The probability of drawing a vowel is the number of favorable cards over the total number of cards, $\\frac{5}{26}$.",
+   "rationales": {
+    "A": "This compares the 5 vowel cards with the 21 non-vowel cards, which gives the odds rather than the probability.",
+    "B": "This is $\\frac{21}{26}$, the probability of drawing a consonant, which is the complement of drawing a vowel.",
+    "D": "This is the probability of picking one particular vowel from the five vowels, not of drawing a vowel from all 26 cards."
+   },
+   "source": "original",
+   "reject_reason": "[template] Both numbers, 5 vowels and 26 letters, are handed over in the stem, so it is the same count-over-total step as the survey and raffle questions that stay."
+  },
+  {
+   "id": "b-probability-0015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A school lunch special comes with one of 3 sandwiches (turkey, veggie, or ham) and one of 2 drinks (milk or water). If a student's sandwich and drink are each chosen at random, what is the probability that the student gets the turkey sandwich with milk?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{6}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Each of the 3 sandwiches can be paired with each of the 2 drinks, giving $3\\times 2=6$ equally likely sandwich-drink combinations. Exactly one of them is turkey with milk, so the probability is $\\frac{1}{6}$.",
+   "rationales": {
+    "A": "This adds the 3 sandwiches and 2 drinks to get 5 outcomes, but each sandwich pairs with each drink, giving 6.",
+    "C": "This is only the probability of getting the turkey sandwich; it ignores that the drink must also be milk.",
+    "D": "This is only the probability that the drink is milk; it ignores that the sandwich must also be turkey."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two separate random choices, sandwich and drink, are combined with the counting principle; the exam tests one random selection, and without the second choice nothing is left of the question."
+  },
+  {
+   "id": "b-probability-0022",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A coin is tossed three times, and the result of each toss (heads or tails) is recorded in order. How many different outcomes are in the sample space?",
+   "choices": {
+    "A": "$6$",
+    "B": "$8$",
+    "C": "$3$",
+    "D": "$9$"
+   },
+   "answer": "B",
+   "explanation": "Each toss has 2 possible results, and the tosses are recorded in order, so the number of outcomes is $2\\times 2\\times 2=8$: $HHH$, $HHT$, $HTH$, $HTT$, $THH$, $THT$, $TTH$, and $TTT$.",
+   "rationales": {
+    "A": "This multiplies 2 results by 3 tosses, but each new toss doubles the number of outcomes, so the count is $2^3$.",
+    "C": "This counts only the number of tosses, not the different ordered lists of heads and tails they can produce.",
+    "D": "This computes $3^2$, swapping the roles of the 2 possible results and the 3 tosses."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, out-of-scope] Asks only for the size of the sample space of three coin tosses, a counting-principle worksheet drill that never asks for a probability and has no counterpart on the Digital SAT."
+  },
+  {
+   "id": "b-probability-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Box 1 contains 10 batteries, 2 of which are dead. Box 2 contains 3 dead batteries and some number of working batteries. If all the batteries from both boxes are combined and one battery is selected at random, the probability that it is dead is $\\frac{1}{8}$. If instead one of the two boxes is chosen at random, with each box equally likely, and then one battery is selected at random from that box, what is the probability that the battery is dead?",
+   "answer": "3/20",
+   "explanation": "Let $n$ be the number of batteries in box 2. The combined bin has $10+n$ batteries, $2+3=5$ of them dead, so $\\frac{5}{10+n}=\\frac18$, giving $n=30$. Choosing a box first: the probability of a dead battery is $\\frac12\\cdot\\frac{2}{10}+\\frac12\\cdot\\frac{3}{30}=\\frac{1}{10}+\\frac{1}{20}=\\frac{3}{20}$. This is larger than $\\frac18$ because choosing a box first gives each battery in the smaller box 1 a greater chance of being picked.",
+   "accept": [
+    ".15",
+    "0.15"
+   ],
+   "source": "original",
+   "reject_reason": "[not-sat-style] The final question is a two-stage experiment (choose a box at random, then a battery) that needs a weighted average of two conditional probabilities; the exam keeps to one random selection, and the second stage is the whole point of the item."
   }
  ]
 }

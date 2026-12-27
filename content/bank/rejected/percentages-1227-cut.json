@@ -295,6 +295,134 @@
    },
    "source": "original",
    "reject_reason": "[template] Divides a final amount by the product of two successive percent factors to recover the start; the keyboard and sweater questions here do exactly that, as does the airline ticket question, so this is a fourth copy with only a new story."
+  },
+  {
+   "id": "b-percentages-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A real estate agent earns a commission of $3\\%$ of the selling price of each house the agent sells. The agent sells a house for $\\$250{,}000$. How much commission, in dollars, does the agent earn on this sale?",
+   "answer": "7500",
+   "explanation": "The commission is $3\\%$ of $\\$250{,}000$: $0.03 \\times 250{,}000 = 7{,}500$. So the agent earns $\\$7{,}500$, and the answer is $7500$.",
+   "source": "original",
+   "reject_reason": "[template] This is only 'find 3% of 250,000' with a commission story and no second step. The one-step percent-of-a-quantity form already stays in the theater-seats and walk-to-school questions, and 35% of 240 and 33 1/3% of 150 repeat it too."
+  },
+  {
+   "id": "b-percentages-0160",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 2,
+   "prompt": "The radius of a right circular cylinder is increased by $10\\%$, and its height is decreased by $10\\%$. Which statement describes the volume of the new cylinder compared with the original?",
+   "choices": {
+    "A": "The volume is unchanged.",
+    "B": "The volume increases by $8.9\\%$.",
+    "C": "The volume increases by $10\\%$.",
+    "D": "The volume increases by $21\\%$."
+   },
+   "answer": "B",
+   "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. With radius $1.1r$ and height $0.9h$, the new volume is $\\pi(1.1r)^2(0.9h) = (1.21)(0.9)\\pi r^2 h = 1.089\\pi r^2 h$. So the volume increases by $8.9\\%$.",
+   "rationales": {
+    "A": "This assumes the $10\\%$ increase and $10\\%$ decrease cancel, but the radius is squared in the volume formula.",
+    "C": "This applies the radius change once and ignores the height decrease, also forgetting that the radius is squared.",
+    "D": "This accounts for the squared radius, $1.1^2 = 1.21$, but forgets to multiply by $0.9$ for the shorter height."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third copy of the cylinder template: radius up by one percent, height down by another, find the change in volume. b-area-volume-0156 (+20%, -25%) and c-area-volume-008 (+50%, -20%) use the same set-up and the same (1+r)^2(1-h) step."
+  },
+  {
+   "id": "b-percentages-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "The membership of a club increased by exactly $12.5\\%$ from $2022$ to $2023$ and then decreased by exactly $6\\%$ from $2023$ to $2024$. The membership was a whole number in each year. What is the smallest possible membership of the club in $2022$?",
+   "choices": {
+    "A": "$8$",
+    "B": "$400$",
+    "C": "$50$",
+    "D": "$200$"
+   },
+   "answer": "B",
+   "explanation": "The $2023$ membership is $\\frac{9}{8}N$, so $N$ is a multiple of $8$; write $N = 8k$, making the $2023$ membership $9k$. The $2024$ membership is $0.94(9k) = \\frac{47}{50}(9k)$, which is a whole number only if $9k$ is a multiple of $50$. Since $9$ and $50$ share no factors, $k$ must be a multiple of $50$. The smallest is $k = 50$, so $N = 400$: $400 \\to 450 \\to 423$.",
+   "rationales": {
+    "A": "This makes the $2023$ membership whole ($9$ members) but then $0.94 \\times 9 = 8.46$, so the $2024$ membership is not whole.",
+    "C": "This treats $6\\%$ as requiring a multiple of $50$ in $2022$, but $1.125 \\times 50 = 56.25$ is not a whole number.",
+    "D": "This takes the least common multiple of $8$ and $50$, but the decrease applies to the $2023$ value $225$, and $0.94 \\times 225 = 211.5$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A divisibility puzzle: the percents only disguise a least-common-multiple argument (8 divides N, 50 divides 9N/8). The SAT doesn't test number theory, and with choices given the student just tests 8, 50, 200 and 400."
+  },
+  {
+   "id": "b-percentages-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "A survey report gives each answer's share of the respondents as a percent rounded to the nearest whole percent. In one survey, $6$ respondents chose walking, and the report lists walking as $15\\%$; $10$ respondents chose cycling, and the report lists cycling as $24\\%$. How many people responded to the survey?",
+   "type": "free-response",
+   "answer": "41",
+   "explanation": "If $n$ people responded, rounding to $15\\%$ means $14.5 \\le \\frac{600}{n} < 15.5$, so $38.7 < n \\le 41.4$, that is, $n$ is $39$, $40$, or $41$. Rounding to $24\\%$ means $23.5 \\le \\frac{1{,}000}{n} < 24.5$, so $40.8 < n \\le 42.6$, that is, $n$ is $41$ or $42$. The only value satisfying both is $n = 41$. Check: $\\frac{6}{41} \\approx 14.6\\%$ and $\\frac{10}{41} \\approx 24.4\\%$. Dividing $6$ by $0.15$ gives $40$, but then cycling would be exactly $25\\%$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest-style puzzle: the student must reverse two roundings into intervals and intersect the whole numbers 39-41 and 41-42. The SAT never asks students to recover a count from rounded percents, and the skill used is number hunting, not percentages."
+  },
+  {
+   "id": "b-percentages-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "A chess-and-go club has fewer than $100$ members, and every member plays at least one of the two games. Exactly $62.5\\%$ of the members play chess, exactly $55\\%$ of the members play go, and at least $10$ members play both games. How many members does the club have?",
+   "choices": {
+    "A": "$40$",
+    "B": "$57$",
+    "C": "$80$",
+    "D": "$160$"
+   },
+   "answer": "C",
+   "explanation": "Because $62.5\\% = \\frac{5}{8}$ and $55\\% = \\frac{11}{20}$ of the members are whole numbers, the number of members must be a multiple of both $8$ and $20$, so a multiple of $40$: under $100$, it is $40$ or $80$. Since everyone plays at least one game, the members who play both make up $62.5\\% + 55\\% - 100\\% = 17.5\\%$. With $40$ members that is $7$, fewer than $10$; with $80$ members it is $14$. So the club has $80$ members.",
+   "rationales": {
+    "A": "This is the least number that makes both percents whole, but then only $0.175(40) = 7$ members play both games, fewer than the required $10$.",
+    "B": "This solves $0.175n \\ge 10$ for the least value, about $57.1$, without requiring that $62.5\\%$ and $55\\%$ of the members be whole numbers.",
+    "D": "This multiplies $8$ and $20$ instead of using their least common multiple, $40$, and it breaks the condition that there are fewer than $100$ members."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rests on divisibility (the total must be a multiple of 8 and 20) stacked with inclusion-exclusion, a cap of 100 and a minimum overlap of 10. That is a contest puzzle with chased cases, and 160 is ruled out by the stem itself."
+  },
+  {
+   "id": "b-percentages-0241",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "In a bird survey at a wetland, each bird counted was classified as either migratory or resident. Of the migratory birds, $30\\%$ were juveniles, and of the resident birds, $10\\%$ were juveniles. Juveniles made up $18\\%$ of all the birds counted. If $54$ of the birds counted were juvenile migratory birds, how many of the birds counted were juvenile resident birds?",
+   "type": "free-response",
+   "answer": "27",
+   "explanation": "Let $m$ and $r$ be the numbers of migratory and resident birds. Juveniles: $0.30m + 0.10r = 0.18(m + r)$, so $0.12m = 0.08r$ and $r = 1.5m$. Since $0.30m = 54$, $m = 180$, so $r = 1.5(180) = 270$. The juvenile resident birds number $0.10(270) = 27$. Check: $\\frac{54 + 27}{180 + 270} = \\frac{81}{450} = 0.18$.",
+   "source": "original",
+   "reject_reason": "[template] Another two-group question where the overall rate fixes the group sizes: 0.3m + 0.1r = 0.18(m + r). The seedling and audio-guide questions use the same equation with a new story, and the only addition is scaling up from 54."
+  },
+  {
+   "id": "b-percentages-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "A farm's wheat yield increased by $25\\%$ from $2021$ to $2022$. The yield then decreased by $r\\%$ from $2022$ to $2023$ and increased by $r\\%$ from $2023$ to $2024$, where $r > 0$. The $2024$ yield was $20\\%$ greater than the $2021$ yield. What is the value of $r$?",
+   "type": "free-response",
+   "answer": "20",
+   "explanation": "Let $u = \\frac{r}{100}$. The three changes multiply the $2021$ yield by $1.25$, then $(1 - u)$, then $(1 + u)$, so $1.25(1 - u)(1 + u) = 1.20$. Then $1 - u^2 = \\frac{1.20}{1.25} = 0.96$, so $u^2 = 0.04$ and $u = 0.2$ (since $u > 0$). Thus $r = 20$. Check: $1.25(0.8)(1.2) = 1.2$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Dividing by 1.25 leaves 1 - u^2 = 0.96, exactly the existing question in which a price rises p% and falls p% to end 4% lower, with the same answer, 20."
   }
  ]
 }

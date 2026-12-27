@@ -67,7 +67,52 @@
    "b-linear-systems-0005",
    "b-linear-systems-0006",
    "b-linear-systems-0007",
-   "b-linear-systems-0008"
+   "b-linear-systems-0008",
+   "b-linear-systems-0137",
+   "b-linear-systems-0138",
+   "b-linear-systems-0159",
+   "b-linear-systems-0164",
+   "b-linear-systems-0170",
+   "b-linear-systems-0184",
+   "b-linear-systems-0185",
+   "b-linear-systems-0186",
+   "b-linear-systems-0187",
+   "b-linear-systems-0189",
+   "b-linear-systems-0190",
+   "b-linear-systems-0192",
+   "b-linear-systems-0194",
+   "b-linear-systems-0195",
+   "b-linear-systems-0199",
+   "b-linear-systems-0203",
+   "b-linear-systems-0205",
+   "b-linear-systems-0212",
+   "b-linear-systems-0214",
+   "b-linear-systems-0219",
+   "b-linear-systems-0009",
+   "b-linear-systems-0011",
+   "b-linear-systems-0012",
+   "b-linear-systems-0013",
+   "b-linear-systems-0016",
+   "b-linear-systems-0017",
+   "b-linear-systems-0018",
+   "b-linear-systems-0019",
+   "b-linear-systems-0020",
+   "b-linear-systems-0023",
+   "b-linear-systems-0035",
+   "b-linear-systems-0042",
+   "b-linear-systems-0043",
+   "b-linear-systems-0046",
+   "b-linear-systems-0047",
+   "b-linear-systems-0048",
+   "b-linear-systems-0049",
+   "b-linear-systems-0050",
+   "b-linear-systems-0070",
+   "b-linear-systems-0071",
+   "b-linear-systems-0075",
+   "b-linear-systems-0077",
+   "b-linear-systems-0099",
+   "b-linear-systems-0101",
+   "b-linear-systems-0158"
   ]
  },
  "changed": {
@@ -457,6 +502,343 @@
     "b-linear-systems-0014"
    ],
    "night": "1227"
+  },
+  "b-linear-systems-0151": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The bank's most repeated systems move: read a scale factor (here 6) off two matching coefficients and apply it to the third. Clearing fractions to match a multiple is already the whole of 0152, and solving for k for infinitely many solutions is 0093.",
+   "dup_of": [
+    "b-linear-systems-0152",
+    "b-linear-systems-0093"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0155": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two equations in three unknowns where the only step is to add them and divide by the common factor. The same trick stays in 0164 and, in context, in 0165; the exam's systems have two variables, so the form does not merit more copies.",
+   "dup_of": [
+    "b-linear-systems-0164",
+    "b-linear-systems-0165"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0157": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The inequality chain is indeed a contest-style integer hunt, but replacing that one sentence with a linear condition gives a normal system with the same answer, 4 (9 wins, 7 ties, 4 losses).",
+   "patch": {
+    "prompt": [
+     [
+      "The team had more wins than ties and more ties than losses.",
+      "The team won 5 more games than it lost."
+     ]
+    ],
+    "explanation": "Let $l$ be the number of losses. The team won 5 more games than it lost, so it had $l + 5$ wins. The remaining games were ties: $20 - l - (l + 5) = 15 - 2l$. Wins are worth 3 points and ties are worth 1 point, so $3(l + 5) + (15 - 2l) = 34$. This simplifies to $l + 30 = 34$, so $l = 4$. Check: 9 wins, 7 ties, and 4 losses make 20 games, and $3(9) + 7 = 34$ points."
+   },
+   "night": "1227"
+  },
+  "b-linear-systems-0172": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same add-the-equations-and-divide trick with three unknowns as 0164 and 0165: adding gives 6x + 2z = 21, and halving finishes it. Only the coefficients differ, and three-variable systems are not an exam form that needs several copies.",
+   "dup_of": [
+    "b-linear-systems-0164",
+    "b-linear-systems-0165"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0213": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The miscopying story is a stock textbook puzzle, but stating directly which graph passes through which point keeps the same maths, key and choices in a normal exam stem. Checked: a = 2, b = 5, solution (4, 3).",
+   "patch": {
+    "prompt": [
+     [
+      "Sam and Mia were each given the system above with the same specific values of the constants $a$ and $b$. Sam copied the value of $a$ incorrectly but copied everything else correctly, and he correctly solved his system to get $(-6, 9)$. Mia copied the value of $b$ incorrectly but copied everything else correctly, and she correctly solved her system to get $(5, 2)$.",
+      "In the given system of equations, $a$ and $b$ are constants. In the $xy$-plane, the graph of the first equation passes through the point $(5, 2)$, and the graph of the second equation passes through the point $(-6, 9)$."
+     ],
+     [
+      "the solution to the original system",
+      "the solution to the system"
+     ]
+    ],
+    "explanation": "A point on a graph satisfies its equation. Substituting $(5, 2)$ into the first equation gives $5a + 2(2) = 14$, so $a = 2$. Substituting $(-6, 9)$ into the second equation gives $3(-6) + 9b = 27$, so $b = 5$. The system is $2x + 2y = 14$ and $3x + 5y = 27$. From the first equation, $x = 7 - y$; then $21 - 3y + 5y = 27$, so $y = 3$ and $x = 4$. Thus $x - y = 1$.",
+    "rationales.A": "This is the value of $x + y$ for the solution $(4, 3)$; the question asks for the difference $x - y$.",
+    "rationales.C": "This is $x - y$ for the point $(5, 2)$, which lies on the graph of the first equation only, so it is not the solution to the system.",
+    "rationales.D": "This is $x - y$ for the point $(-6, 9)$, which lies on the graph of the second equation only, so it is not the solution to the system."
+   },
+   "night": "1227"
+  },
+  "b-linear-systems-0010": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0014": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Substitute a given y = x + c form into an integer equation and solve; the bank repeats this with y = 3x - 2 and x + y = 10 (also asking for y), y = -x + 4, and y = x + 9.",
+   "dup_of": [
+    "b-linear-systems-0016",
+    "b-linear-systems-0101",
+    "b-linear-systems-0103"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0015": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The horizontal line's y-value is already printed in the point (a, -3), so this is one substitution into a line. Two other items plug y = 8 and y = 5 into a linear equation in the same way to find x.",
+   "dup_of": [
+    "b-linear-equations-two-var-0006",
+    "b-linear-systems-0005"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0021": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same cafe set-up as the bagel and muffin item, almost word for word: two orders with coefficient 1 on one unknown, asking for the price in dollars of the second item, and both are student-produced responses solved by the same substitution.",
+   "dup_of": [
+    "b-linear-systems-0049"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0022": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Coin jar where one count is given in terms of the other and the total value is known. The quarters-and-dimes item and the nickels-and-dimes item set up the same one-variable equation in cents and also ask for the larger count.",
+   "dup_of": [
+    "b-linear-systems-0010",
+    "b-linear-equations-one-var-0104"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0031": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0032": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Subtracting the given equations to reach a multiple of x + y is repeated in the items with 6x + 5y = 41 and 4x + 3y = 25, which asks for the same x + y, and 7x + 3y = 31 and 5x + y = 17.",
+   "dup_of": [
+    "b-linear-systems-0052",
+    "b-linear-systems-0047"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0033": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0034": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same symmetric system (2x + y and x + 2y) and same move of adding the equations as the item asking for x + y. This version drops the division by 3, so the sum 7 + 8 is already the answer and it is the weaker of the two.",
+   "dup_of": [
+    "b-linear-systems-0031"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0036": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0037": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Set two fee-plus-rate totals equal and solve for the break-even amount. The bank does this same maths with two gyms, two job offers and two print shops, and the print shop item adds a unit conversion that this one lacks.",
+   "dup_of": [
+    "b-linear-functions-0038",
+    "b-linear-systems-0099",
+    "b-linear-systems-0139"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0038": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0039": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Gym sign-up fee plus a monthly fee found from two totals. Two linear-functions items use the same climbing-gym story with totals at 3 and 8 months and at 4 and 10 months, and the league registration item repeats the maths.",
+   "dup_of": [
+    "b-linear-functions-0046",
+    "b-linear-functions-0186",
+    "b-linear-systems-0171"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0040": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0041": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Reads two slopes off slope-intercept lines and counts solutions; 0053 asks the same thing with the same answer and a real rearranging step, and c-005 is the bare slope-intercept form.",
+   "dup_of": [
+    "b-linear-systems-0053",
+    "c-linear-systems-005"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0044": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0045": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0051": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0052": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0053": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0066": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Interprets the meeting point of a rising and a falling linear model with the same swap-the-coordinates and difference choices as the ponds in 0142 and the carts in 0158.",
+   "dup_of": [
+    "b-linear-systems-0142",
+    "b-linear-systems-0158"
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0094": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The explanation solves for both variables and never shows that adding the given equations produces 4x - y = 10 at once, which is the structure the question is built on.",
+   "patch": {
+    "explanation": "Add the two equations: $(3x + y) + (x - 2y) = 11 + (-1)$. The left side simplifies to $4x - y$, so $4x - y = 10$, which is the expression asked for. Solving fully confirms it: substituting $y = 11 - 3x$ into the second equation gives $7x = 21$, so $x = 3$ and $y = 2$, and $4(3) - 2 = 10$."
+   },
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0102": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0103": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0106": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-linear-systems-0167": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third version of 'which statement interprets the solution' for a rising and a falling model, nearly the same as the sample P and Q item (80 and 20 degrees, rates 3 and 2, 12 minutes); 0142 and 0158 already cover it.",
+   "dup_of": [
+    "b-linear-systems-0142",
+    "b-linear-systems-0158"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -479,13 +861,31 @@
    "night": "1227",
    "batch": "linear-systems-05",
    "text": "All keys and described mistakes checked out; the weakness is repetition. The skill over-uses three moves: line from two points then intersect, one linear model given and one from two data values, and one-step substitution with small integers. The best items here ask for something other than x or y and reward structure: 0218 (ap is fixed although a is not), 0197 (add the equations to get the total), 0163 (condition on constants), 0204 and 0231 (percent conditions turned into equations). Replacements should add systems read from a graph or a table, interpretation of a coefficient or of one equation inside a context, choosing the system that models a situation, and solution-count questions with unknown constants. Avoid three-variable systems and stories with several hypotheticals."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-systems-02",
+   "text": "The batch and the skill over-use three things: scale-factor questions about no or infinitely many solutions, three-unknown systems solved by adding, and count-plus-total stories (0138 survives only for its unit conversions; its many plain cousins need thinning). The best items turn a condition into an equation: 0185 (translated line, answer in h), 0199 (solution (p, p + 3)), 0203 (answer in other constants), 0214 (lines that must meet at x = 1) and 0219. Replacements should be short, two-variable and conceptual: transforming a system and tracking its solution, constants on both sides, reading a system from a graph or table, and interpreting what a solution or coefficient means in context."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-systems-06",
+   "text": "Every key is correct, and the explanations and distractors are sound; the problem is repetition. The batch over-uses stock two-condition stories (tickets, coins, wheels, sign-up fees, break-even plans, two cafe orders) and add-or-subtract-the-equations items, many already present in one-variable equations or linear functions. The best items make each wrong choice a real slip: the perimeter item catches the missing factor of 2, the pen and notebook item rewards adding first, and the 5x + 2y item hides a sign in x - y. Easy replacements should vary the task instead: read a solution from a described graph, interpret one coefficient of a system in context, choose the system matching a table, or complete an equation so a given point is the solution."
+  },
+  {
+   "night": "1227",
+   "batch": "linear-systems-07",
+   "text": "The keys are all correct and the rationales name real slips, but the batch is made of easy items built on a few repeated moves: subtract the equations to get the expression, count solutions from slopes, equate two start-plus-rate models, and interpret a meeting point. The best ones make each wrong choice a specific error, such as the distribution mistakes in the ordered-pair question, the salary-gap item, and the parallel-caterers interpretation. The skill needs medium items with other work: reading a system from a graph or table, interpreting a coefficient or one equation of a system, building a system whose second condition is a comparison, and spotting structure where scaling is needed before combining. Avoid more cafe prices, tickets, tanks and temperatures."
   }
  ],
  "batches": [
   "01",
   "03",
   "04",
-  "05"
+  "05",
+  "02",
+  "06",
+  "07"
  ],
  "ratings": {
   "c-linear-systems-013": [
@@ -602,6 +1002,96 @@
    2,
    3,
    2
+  ],
+  "b-linear-systems-0137": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0138": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0159": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-systems-0164": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-systems-0170": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-systems-0186": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0187": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0192": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0195": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0212": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-systems-0012": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0016": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0023": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0035": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0071": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0077": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0099": [
+   1,
+   2,
+   1
+  ],
+  "b-linear-systems-0101": [
+   1,
+   2,
+   1
   ]
  }
 }
