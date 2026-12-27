@@ -1,0 +1,104 @@
+{
+ "questions": [
+  {
+   "id": "c-linear-equations-two-var-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A store sells notebooks for $\\$3$ each and binders for $\\$5$ each. Paulo spent exactly $\\$47$ on notebooks and binders and bought at least one of each. If he bought more binders than notebooks, how many binders did he buy?",
+   "type": "free-response",
+   "answer": "7",
+   "explanation": "Solve $3n + 5b = 47$ with positive integers. Since $47 - 5b$ must be a positive multiple of 3, try values: $b = 1$ gives $n = 14$, $b = 4$ gives $n = 9$, $b = 7$ gives $n = 4$. ($b = 2, 3, 5, 6, 8, 9$ fail, and $b \\ge 10$ leaves too little.) Only $b = 7, n = 4$ has more binders than notebooks, so he bought 7 binders.",
+   "source": "original",
+   "reject_reason": "[template, not-sat-style] Third question in the skill that gives two item sizes and an exact total and asks for the only whole-number pair, after b-0094 (7b + 11n = 100) and b-0101 (25p + 40v = 400), which have one solution without extra help. Here 3n + 5b = 47 has three solutions, so a fifth condition (more binders than notebooks) is bolted on, and the only route is listing cases, which the exam doesn't ask for."
+  },
+  {
+   "id": "c-linear-equations-two-var-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A theater sold adult tickets for $\\$14$ each and child tickets for $\\$9$ each, and ticket sales totaled exactly $\\$1,000$. Which of the following could be the number of child tickets sold?",
+   "choices": {
+    "A": "$38$",
+    "B": "$50$",
+    "C": "$45$",
+    "D": "$40$"
+   },
+   "answer": "A",
+   "explanation": "Let $a$ be the number of adult tickets and $c$ the number of child tickets, so $14a + 9c = 1000$. Because $a$ must be a whole number, $1000 - 9c$ must be a nonnegative multiple of 14. For $c = 38$: $1000 - 342 = 658 = 14 \\times 47$, so $a = 47$ works. Check: $14(47) + 9(38) = 658 + 342 = 1000$.",
+   "rationales": {
+    "B": "With 50 child tickets, $1000 - 450 = 550$, and $550 \\div 14 \\approx 39.3$ is not a whole number of adult tickets.",
+    "C": "With 45 child tickets, $1000 - 405 = 595$, and $595 \\div 14 = 42.5$ is not a whole number of adult tickets.",
+    "D": "With 40 child tickets, $1000 - 360 = 640$, and $640 \\div 14 \\approx 45.7$ is not a whole number of adult tickets."
+   },
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] Same 'exact total, which could be the number' question as b-0008, b-0093, b-0108 and b-0166, and b-0166 is also about two kinds of play tickets. With 14, 9 and 1,000 there is no structure to notice, only four trial divisions by 14, and the wrong choices 40, 45 and 50 come from no mistake a student would make."
+  },
+  {
+   "id": "c-linear-equations-two-var-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "The equation $12x + 8y = 96$ represents the possible numbers of hours, $x$, that Dana tutors at $\\$12$ per hour and hours, $y$, that she babysits at $\\$8$ per hour to earn $\\$96$. If Dana babysits for 4.5 hours, how many hours does she tutor?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Substitute $y = 4.5$: $12x + 8(4.5) = 96$, so $12x + 36 = 96$. Subtract 36: $12x = 60$. Divide by 12: $x = 5$. Dana tutors for 5 hours, earning $\\$60$, plus $\\$36$ from babysitting, for $\\$96$ in all.",
+   "source": "original",
+   "reject_reason": "[template, language] Puts one known amount into a two-rate total and solves for the other, the same single step as the baker (c-005), the bake sale with its equation given (b-0014), the cupcake boxes (b-0020) and the fertilizer (b-0067). It is the weakest of them: the stem squeezes both variables into one clause that has to be read twice, 'the possible numbers of hours, x, that Dana tutors at $12 per hour and hours, y, that she babysits'."
+  },
+  {
+   "id": "c-linear-equations-two-var-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $3x + ky = 12$, where $k$ is a positive constant, has an $x$-intercept that is twice its $y$-intercept. What is the slope of the graph?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$-\\frac{1}{2}$",
+    "D": "$-2$"
+   },
+   "answer": "C",
+   "explanation": "The $x$-intercept is $\\frac{12}{3} = 4$ and the $y$-intercept is $\\frac{12}{k}$. Since $4 = 2 \\cdot \\frac{12}{k}$, $k = 6$. The line $3x + 6y = 12$ passes through $(4, 0)$ and $(0, 2)$, so its slope is $\\frac{2 - 0}{0 - 4} = -\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This uses the coefficient of $x$ as the slope without dividing by $k$ or changing the sign appropriately.",
+    "B": "This drops the negative sign; a line with positive intercepts on both axes falls from left to right.",
+    "D": "This is the reciprocal of the slope, run over rise."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-explanation] b-0142 asks the same question about ax + by = c: the x-intercept is twice the y-intercept, find the slope, answer -1/2. That version is better, because there is no k to solve for and the student has to see that only the ratio of the intercepts matters. The rationale for -3 is also wrong: it says the sign wasn't changed, but the coefficient of x is +3, so the sign was changed and only the division by k was skipped."
+  },
+  {
+   "id": "b-linear-equations-two-var-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "Ines earns $\\$15$ per hour tutoring and $\\$12$ per hour at a bookstore. Last month she earned exactly $\\$300$ from the two jobs, working a whole number of hours at each job and at least 1 hour at each. How many different combinations of tutoring hours and bookstore hours are possible?",
+   "choices": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$6$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "If $t$ is tutoring hours and $b$ is bookstore hours, $15t + 12b = 300$, which simplifies to $5t + 4b = 100$. Since $4b$ and 100 are multiples of 4, $5t$ must be too, so $t$ is a multiple of 4. With $t \\ge 1$ and $b \\ge 1$: $t = 4, 8, 12, 16$ give $b = 20, 15, 10, 5$. That is 4 combinations.",
+   "rationales": {
+    "B": "Counts one of the combinations with 0 hours at a job, such as 20 hours tutoring and 0 at the bookstore.",
+    "C": "Includes both zero-hour combinations, $(0, 25)$ and $(20, 0)$, which break the at-least-1-hour condition.",
+    "D": "Counts every even number of tutoring hours from 2 to 16, but $12b = 300 - 15t$ needs $t$ to be a multiple of 4."
+   },
+   "source": "original",
+   "reject_reason": "[template, not-sat-style] Counts the whole-number solutions of a linear equation, which b-0162 (7x + 4y = 100, with the same multiple-of-4 step) and b-0236 (pens and notebooks) already do. The exam doesn't ask how many combinations are possible: the work is a divisibility argument plus chasing cases under five conditions (two pay rates, the total, whole hours, at least 1 hour at each job)."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "topic": "percentages",
+ "keep": {
+  "1227": [
+   "c-percentages-001",
+   "c-percentages-003",
+   "c-percentages-005",
+   "c-percentages-006",
+   "b-percentages-0121",
+   "b-percentages-0122",
+   "b-percentages-0151",
+   "b-percentages-0155",
+   "b-percentages-0169",
+   "b-percentages-0174",
+   "b-percentages-0183",
+   "b-percentages-0184",
+   "b-percentages-0188",
+   "b-percentages-0189",
+   "b-percentages-0192"
+  ]
+ },
+ "changed": {
+  "c-percentages-002": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same jacket as b-percentages-0039: $80 to start, 25% off, $20 saved and the same $60 answer, so a student who has done one already knows the other. A new item and price separate them; the question itself is fine.",
+   "patch": {
+    "prompt": [
+     [
+      "A jacket originally priced at $\\$80$",
+      "A suitcase originally priced at $\\$120$"
+     ]
+    ],
+    "choices.A": "$\\$90$",
+    "choices.B": "$\\$150$",
+    "choices.C": "$\\$95$",
+    "choices.D": "$\\$30$",
+    "explanation": "The discount is 25% of $\\$120$: $0.25 \\times 120 = \\$30$. The sale price is $120 - 30 = \\$90$. Equivalently, the sale price is 75% of the original: $0.75 \\times 120 = 90$.",
+    "rationales.B": "This adds the $\\$30$ discount to $\\$120$ instead of subtracting it.",
+    "rationales.C": "This subtracts 25 dollars from $\\$120$ instead of 25 percent of it.",
+    "rationales.D": "This is the amount of the discount, $0.25 \\times 120 = 30$, not the sale price."
+   },
+   "dup_of": [
+    "b-percentages-0039"
+   ],
+   "night": "1227"
+  },
+  "c-percentages-004": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors",
+    "near-duplicate"
+   ],
+   "why": "A club can't have 57.6 or 86.4 members, so the two choices that catch the real mistakes (taking 20% off 72, adding another 20%) rule themselves out. With a 40% increase to 70 every slip gives a whole number, and the question stops being a twin of b-percentages-0061, which also undoes a 20% increase.",
+   "patch": {
+    "prompt": [
+     [
+      "After a 20% increase",
+      "After a 40% increase"
+     ],
+     [
+      "is 72.",
+      "is 70."
+     ]
+    ],
+    "choices.A": "$50$",
+    "choices.B": "$30$",
+    "choices.C": "$98$",
+    "choices.D": "$42$",
+    "explanation": "A 40% increase means the new number is 140% of the original: $1.4x = 70$. Dividing gives $x = 50$. Check: 40% of 50 is 20, and $50 + 20 = 70$.",
+    "rationales.B": "This subtracts 40 members instead of 40 percent.",
+    "rationales.C": "This increases 70 by another 40% instead of undoing the increase.",
+    "rationales.D": "This takes 40% off 70; but the 40% was computed on the original number, not on 70."
+   },
+   "dup_of": [
+    "b-percentages-0061"
+   ],
+   "night": "1227"
+  },
+  "c-percentages-008": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same maths and set-up as b-percentages-0174: one quantity starts a given percent above another, the first falls, the second rises, and the student compares them a year later. The bakery version is better, because both the add-the-percents slip and the wrong-base slip land on its choices. Here the numbers are tuned to a flat 100%, and 77% (100 - 8 - 15) tempts nobody.",
+   "dup_of": [
+    "b-percentages-0174"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0131": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "b-percentages-0076 is this problem told about a music school: the same 60-40 split (120 and 80 students), the same 30% and 45%, the same reversed question and the same 50% answer. b-percentages-0132 repeats the method once more with festival tickets, so new numbers wouldn't save this one.",
+   "dup_of": [
+    "b-percentages-0076"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0168": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third question in this batch that solves (1 + a)(1 - p) = target for the missing percent, after b-percentages-0121 and b-percentages-0122. Undoing an increase exactly is also in b-percentages-0161 (poster width, 25% then 20%) and b-percentages-0123 (60% greater, so 37.5% less). This version adds only 42.857 to round.",
+   "dup_of": [
+    "b-percentages-0121",
+    "b-percentages-0122",
+    "b-percentages-0161",
+    "b-percentages-0123"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0182": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for $\\frac{200p}{100 + p}$ says dividing by 100 + p would be correct if the number of bars had increased. It wouldn't: with price and bars both up p%, the price per bar doesn't change. The choice really comes from dividing the rise by the new price per bar instead of the original one (p = 20 gives 33.3%, not 50%).",
+   "patch": {
+    "rationales.C": "This divides the rise by the new price per bar instead of the original one. With $p = 20$, the price per bar goes from $1$ to $1.5$: $\\frac{0.5}{1.5} \\approx 33.3\\%$ is what this expression gives, but the increase is $\\frac{0.5}{1} = 50\\%$."
+   },
+   "night": "1227"
+  },
+  "b-percentages-0187": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The bounds are nested: a > b forces a > 0.9b, which forces a > 0.8b. Only one choice can be right, so it has to be a > 0.8b, with no percent work. The usual slip (10% up and 10% down, so 20% apart) also lands on that key, and the bound the maths gives, 9/11 of b, isn't offered. Asking for all possible values of a makes the student find it.",
+   "patch": {
+    "prompt": [
+     [
+      "Which of the following must be true?",
+      "Which inequality represents all possible values of $a$ in terms of $b$?"
+     ]
+    ],
+    "choices.C": "$a > \\frac{11}{9}b$",
+    "choices.D": "$a > \\frac{9}{11}b$",
+    "explanation": "The new prices are $1.1a$ at the first store and $0.9b$ at the second, so $1.1a > 0.9b$. Dividing both sides by $1.1$ gives $a > \\frac{0.9}{1.1}b$, which is $a > \\frac{9}{11}b$. Since $\\frac{9}{11} \\approx 0.818$, $a$ can be less than $b$: with $a = 85$ and $b = 100$, the new prices are $\\$93.50$ and $\\$90$.",
+    "rationales.A": [
+     [
+      "This need not be true: with",
+      "This leaves out values that work: with"
+     ]
+    ],
+    "rationales.B": [
+     [
+      "This need not be true: the condition",
+      "This leaves out values that work: the condition"
+     ]
+    ],
+    "rationales.C": "This turns the fraction upside down, dividing $1.1$ by $0.9$ instead of $0.9$ by $1.1$. It leaves out values that work, such as $a = b$, where $1.1b$ is greater than $0.9b$."
+   },
+   "night": "1227"
+  },
+  "b-percentages-0190": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "not-sat-style"
+   ],
+   "why": "The first two mixtures are b-ratios-rates-units-0181 almost word for word (2 liters with 3, then 3 liters with 2) with every concentration halved: 22 and 18 for 44 and 36. That question stops at one concentration, which is exam-sized. This one bolts on a third mixture, so the student solves a system and then a separate mixture equation: five conditions in one story, hard only because it is long.",
+   "dup_of": [
+    "b-ratios-rates-units-0181"
+   ],
+   "night": "1227"
+  },
+  "b-percentages-0193": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "not-sat-style"
+   ],
+   "why": "The percents are those of b-percentages-0075 (60% and 80%, 72% combined), so the 2 to 3 split is the same work. What is added is a puzzle: totals of 20, 25 and 30 all fit every stated condition, and only the unstated fact that 60% of a class must be a whole number of people removes 20 and 30, while 'fewer than 30' is there to catch a class of exactly 30.",
+   "dup_of": [
+    "b-percentages-0075"
+   ],
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "percentages-01",
+   "text": "Over-used: short chains of percent changes. Five live questions still look for a missing or undoing percent, and the twins I found hide behind a new story with the same numbers (60/40 with 30% and 45%; 60%, 80%, 72%; 2 liters with 3), so check numbers against the inventory, not wording. The best questions turn on the base: bakeries (0174), price per bar (0182), library cards (0184), discount from markup (0192). Missing: the exam's multiplier wording (this year's value is k times last year's; find k), an increase over 100% as the answer (90 is p% greater than 20), and tables (only three live questions read one)."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "b-percentages-0121": [
+   3,
+   2,
+   2
+  ],
+  "b-percentages-0122": [
+   3,
+   2,
+   2
+  ],
+  "b-percentages-0151": [
+   3,
+   2,
+   2
+  ],
+  "b-percentages-0155": [
+   3,
+   2,
+   2
+  ]
+ }
+}

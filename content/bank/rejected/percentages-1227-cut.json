@@ -1,0 +1,114 @@
+{
+ "questions": [
+  {
+   "id": "c-percentages-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "In 2020, the population of Town X was 25% greater than the population of Town Y. From 2020 to 2021, the population of Town X decreased by 8%, and the population of Town Y increased by 15%. The 2021 population of Town X was what percent of the 2021 population of Town Y?",
+   "choices": {
+    "A": "$100\\%$",
+    "B": "$77\\%$",
+    "C": "$102\\%$",
+    "D": "$125\\%$"
+   },
+   "answer": "A",
+   "explanation": "Let Town Y's 2020 population be 100, so Town X's was 125. In 2021, Town X had $125 \\times 0.92 = 115$ and Town Y had $100 \\times 1.15 = 115$. So Town X's population was $\\frac{115}{115} = 100\\%$ of Town Y's.",
+   "rationales": {
+    "B": "This subtracts the two changes from 100, $100 - 8 - 15 = 77$, ignoring that Town X started 25% larger and that Town Y grew.",
+    "C": "This adds and subtracts the percents directly, $25 - 8 - 15 = 2$, and treats the result as 2% more; percent changes apply to different bases and cannot be added this way.",
+    "D": "This keeps the 2020 comparison and ignores both changes."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and set-up as b-percentages-0174: one quantity starts a given percent above another, the first falls, the second rises, and the student compares them a year later. The bakery version is better, because both the add-the-percents slip and the wrong-base slip land on its choices. Here the numbers are tuned to a flat 100%, and 77% (100 - 8 - 15) tempts nobody."
+  },
+  {
+   "id": "b-percentages-0131",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "At a high school, $60\\%$ of the students are in the lower grades and the rest are in the upper grades. Of the lower-grade students, $30\\%$ take a world language, and of the upper-grade students, $45\\%$ take a world language. What percent of the students who take a world language are in the upper grades?",
+   "choices": {
+    "A": "$18\\%$",
+    "B": "$40\\%$",
+    "C": "$45\\%$",
+    "D": "$50\\%$"
+   },
+   "answer": "D",
+   "explanation": "Imagine $100$ students: $60$ lower-grade and $40$ upper-grade. Then $0.30(60) = 18$ lower-grade students and $0.45(40) = 18$ upper-grade students take a language, for $36$ in all. The upper-grade share of language students is $\\frac{18}{36} = 50\\%$.",
+   "rationales": {
+    "A": "This is the percent of all students who are upper-grade language takers, not the percent of the language takers.",
+    "B": "This is the share of the whole school in the upper grades, which ignores the different language rates of the two groups.",
+    "C": "This is the percent of upper-grade students who take a language, which reverses the condition in the question."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] b-percentages-0076 is this problem told about a music school: the same 60-40 split (120 and 80 students), the same 30% and 45%, the same reversed question and the same 50% answer. b-percentages-0132 repeats the method once more with festival tickets, so new numbers wouldn't save this one."
+  },
+  {
+   "id": "b-percentages-0168",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "The number of visitors to a city's tourism website increased by $75\\%$ from June to July. From July to August, the number of visitors decreased by $p\\%$, and the number of visitors in August was equal to the number in June. To the nearest tenth, what is the value of $p$?",
+   "choices": {
+    "A": "$25.0$",
+    "B": "$42.9$",
+    "C": "$57.1$",
+    "D": "$75.0$"
+   },
+   "answer": "B",
+   "explanation": "Let $v$ be the number of June visitors. July had $1.75v$ visitors, and August had $1.75v\\left(1 - \\frac{p}{100}\\right) = v$. So $1 - \\frac{p}{100} = \\frac{1}{1.75} \\approx 0.5714$, which gives $\\frac{p}{100} \\approx 0.4286$ and $p \\approx 42.9$. The decrease is smaller than $75\\%$ because it is measured from the larger July total.",
+   "rationales": {
+    "A": "This subtracts $75\\%$ from $100\\%$, which has no connection to undoing a $75\\%$ increase from the larger July total.",
+    "C": "This is August's total as a percent of July's total, about $57.1\\%$, not the percent decrease from July to August.",
+    "D": "This assumes a $75\\%$ decrease undoes a $75\\%$ increase, but $1.75 \\times 0.25 \\approx 0.44$, far below the June total."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third question in this batch that solves (1 + a)(1 - p) = target for the missing percent, after b-percentages-0121 and b-percentages-0122. Undoing an increase exactly is also in b-percentages-0161 (poster width, 25% then 20%) and b-percentages-0123 (60% greater, so 37.5% less). This version adds only 42.857 to round."
+  },
+  {
+   "id": "b-percentages-0190",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "Solution $P$ is $x\\%$ acid, and solution $Q$ is $y\\%$ acid. Mixing $2$ liters of solution $P$ with $3$ liters of solution $Q$ produces a mixture that is $22\\%$ acid. Mixing $3$ liters of solution $P$ with $2$ liters of solution $Q$ produces a mixture that is $18\\%$ acid. How many liters of solution $Q$ must be mixed with $4$ liters of solution $P$ to produce a mixture that is $26\\%$ acid?",
+   "type": "free-response",
+   "answer": "16",
+   "explanation": "Each $5$-liter mixture gives an equation for the amount of acid: $0.02x + 0.03y = 0.22(5)$ and $0.03x + 0.02y = 0.18(5)$, that is, $2x + 3y = 110$ and $3x + 2y = 90$. Adding gives $x + y = 40$; subtracting gives $y - x = 20$, so $x = 10$ and $y = 30$. Now mix $4$ liters of the $10\\%$ solution with $q$ liters of the $30\\%$ solution: $0.10(4) + 0.30q = 0.26(4 + q)$, so $0.4 + 0.3q = 1.04 + 0.26q$, $0.04q = 0.64$, and $q = 16$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate, not-sat-style] The first two mixtures are b-ratios-rates-units-0181 almost word for word (2 liters with 3, then 3 liters with 2) with every concentration halved: 22 and 18 for 44 and 36. That question stops at one concentration, which is exam-sized. This one bolts on a third mixture, so the student solves a system and then a separate mixture equation: five conditions in one story, hard only because it is long."
+  },
+  {
+   "id": "b-percentages-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "percentages",
+   "difficulty": 3,
+   "prompt": "In Class $1$, $60\\%$ of the students passed a test, and in Class $2$, $80\\%$ of the students passed the same test. For the two classes combined, $72\\%$ of the students passed. Each class has fewer than $30$ students. Which of the following could be the total number of students in the two classes?",
+   "choices": {
+    "A": "$25$",
+    "B": "$20$",
+    "C": "$30$",
+    "D": "$50$"
+   },
+   "answer": "A",
+   "explanation": "With $a$ and $b$ students, $0.6a + 0.8b = 0.72(a + b)$, so $0.08b = 0.12a$ and $b = 1.5a$. The number passing in each class must be a whole number: $0.6a$ whole requires $a$ to be a multiple of $5$, and $b = 1.5a$ whole requires $a$ to be even, so $a$ is a multiple of $10$. With $a = 10$, $b = 15$ (passing $6$ and $12$), total $25$. With $a = 20$, $b = 30$, which is not fewer than $30$.",
+   "rationales": {
+    "B": "This would need $a = 8$ and $b = 12$, but then $60\\%$ of $8$ is $4.8$, not a whole number of students.",
+    "C": "This would need $a = 12$ and $b = 18$, but then $60\\%$ of $12$ is $7.2$, not a whole number of students.",
+    "D": "This needs $a = 20$ and $b = 30$, which fits the percents but breaks the condition that each class has fewer than $30$ students."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, not-sat-style] The percents are those of b-percentages-0075 (60% and 80%, 72% combined), so the 2 to 3 split is the same work. What is added is a puzzle: totals of 20, 25 and 30 all fit every stated condition, and only the unstated fact that 60% of a class must be a whole number of people removes 20 and 30, while 'fewer than 30' is there to catch a class of exactly 30."
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "questions": [
+  {
+   "id": "c-nonlinear-functions-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x) = x^2 - 3x + 2$. What is the value of $f(-2)$?",
+   "choices": {
+    "A": "$-8$",
+    "B": "$4$",
+    "C": "$12$",
+    "D": "$0$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $-2$ for $x$: $f(-2) = (-2)^2 - 3(-2) + 2 = 4 + 6 + 2 = 12$. Squaring a negative number gives a positive result, and $-3$ times $-2$ is $+6$.",
+   "rationales": {
+    "A": "This treats $(-2)^2$ as $-4$ and $-3(-2)$ as $-6$: $-4 - 6 + 2 = -8$.",
+    "B": "This evaluates $(-2)^2$ as $-4$ and $-3(-2)$ as $+6$: $-4 + 6 + 2 = 4$.",
+    "D": "This evaluates $-3(-2)$ as $-6$, giving $4 - 6 + 2 = 0$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0001 with only the constant term changed: x^2 - 3x + 2 against x^2 - 3x + 5, and both ask for f(-2). A student who meets both does the same substitution twice."
+  },
+  {
+   "id": "c-nonlinear-functions-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $g$ is defined by $g(x) = 5(2)^x$. What is the value of $g(3)$?",
+   "choices": {
+    "A": "$40$",
+    "B": "$80$",
+    "C": "$1000$",
+    "D": "$30$"
+   },
+   "answer": "A",
+   "explanation": "Evaluate the exponent first: $2^3 = 8$. Then multiply by 5: $g(3) = 5 \\cdot 8 = 40$. The order of operations requires the power to be applied to 2 only, not to $5 \\cdot 2$.",
+   "rationales": {
+    "B": "This uses $2^4 = 16$, one too many factors of 2.",
+    "C": "This computes $(5 \\cdot 2)^3 = 10^3$, applying the exponent to the coefficient as well.",
+    "D": "This multiplies $2 \\cdot 3$ instead of raising 2 to the third power, giving $5 \\cdot 6$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0002 with new numbers: g(x) = 5(2)^x at 3 against g(x) = 3*2^x at 4. Same function type, same base, same single step."
+  },
+  {
+   "id": "c-nonlinear-functions-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A population of bacteria doubles every hour. If there are 300 bacteria now, which function gives the number of bacteria $t$ hours from now?",
+   "choices": {
+    "A": "$P(t) = 300(t)^2$",
+    "B": "$P(t) = 300(2)^t$",
+    "C": "$P(t) = 300 + 2t$",
+    "D": "$P(t) = 2(300)^t$"
+   },
+   "answer": "B",
+   "explanation": "Doubling every hour means the population is multiplied by 2 for each hour that passes. Starting from 300, after $t$ hours the population is $300 \\cdot 2 \\cdot 2 \\cdots 2 = 300(2)^t$. This is exponential growth with initial value 300 and growth factor 2.",
+   "rationales": {
+    "A": "This is a quadratic function; it gives 0 bacteria at $t = 0$ and does not double each hour.",
+    "C": "This adds 2 bacteria each hour, which is linear growth, not doubling.",
+    "D": "This swaps the initial value and the growth factor; it would start at 2 and multiply by 300 each hour."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same set-up and maths as b-nonlinear-functions-0018: a culture of 300 cells is multiplied by a whole number each period, and the student picks the function. Only doubling per hour against tripling per day differs."
+  },
+  {
+   "id": "c-nonlinear-functions-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $h$ is defined by $h(x) = \\sqrt{x + 7}$. What is the value of $h(9)$?",
+   "type": "free-response",
+   "answer": "4",
+   "explanation": "Substitute 9 for $x$: $h(9) = \\sqrt{9 + 7} = \\sqrt{16} = 4$. Add inside the square root first, then take the principal (nonnegative) square root.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] b-nonlinear-functions-0014 uses the same radicand and the same input, the square root of x + 7 at x = 9, and adds a + 2 outside the root. This one is the shorter copy and tests nothing extra."
+  },
+  {
+   "id": "c-nonlinear-functions-009",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A car's value $V$, in dollars, $t$ years after purchase is modeled by $V(t) = 24{,}000(0.85)^t$. What does 0.85 represent?",
+   "choices": {
+    "A": "The car's value after 85 years.",
+    "B": "The car loses 85% of its value each year.",
+    "C": "The car loses $\\$0.85$ of value each year.",
+    "D": "The car keeps 85% of its value each year."
+   },
+   "answer": "D",
+   "explanation": "In an exponential model $a(b)^t$, $b$ is the factor the quantity is multiplied by each period. Multiplying by 0.85 each year means the car keeps 85% of its value, which is the same as losing 15% each year.",
+   "rationales": {
+    "A": "The number of years is the input $t$, not the base of the exponent.",
+    "B": "Losing 85% would leave 15%, which corresponds to a factor of 0.15, not 0.85.",
+    "C": "This treats the model as a linear decrease by a fixed dollar amount, but 0.85 is a multiplier."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, weak-distractors] Same model as b-nonlinear-functions-0006: the value of a purchased item, V(t) = P(0.85)^t, where the student has to read the 0.85. b-nonlinear-functions-0061 also asks what a decay base says. Only 'loses 85%' competes with the key; 'after 85 years' and a $24,000 car losing $0.85 a year are throwaway choices."
+  },
+  {
+   "id": "c-nonlinear-functions-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "If $f(x) = \\frac{x + 6}{x - 2}$, what is the value of $f(4)$?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$-5$",
+    "C": "$5$",
+    "D": "$\\frac{5}{3}$"
+   },
+   "answer": "C",
+   "explanation": "Substitute 4: $f(4) = \\frac{4 + 6}{4 - 2} = \\frac{10}{2} = 5$. Compute the numerator and denominator separately, then divide. The denominator is not zero at $x = 4$, so $f(4)$ is defined.",
+   "rationales": {
+    "A": "This inverts the fraction, dividing the denominator by the numerator.",
+    "B": "This computes the denominator as $2 - 4 = -2$, reversing the subtraction.",
+    "D": "This adds 2 in the denominator instead of subtracting it: $\\frac{10}{6} = \\frac{5}{3}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0013 with shifted numbers: (x + 6)/(x - 2) at 4 against (x + 5)/(x - 1) at 3. One substitution into the same kind of fraction, with nothing new to learn from the second one."
+  },
+  {
+   "id": "c-nonlinear-functions-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The function $f$ is defined by $f(x) = -2(x + 1)^2 + 8$. What is the maximum value of $f(x)$?",
+   "choices": {
+    "A": "$-1$",
+    "B": "$8$",
+    "C": "$6$",
+    "D": "$-2$"
+   },
+   "answer": "B",
+   "explanation": "The function is in vertex form with $a = -2 < 0$, so the parabola opens downward and its vertex is a maximum. The vertex is $(-1, 8)$, so the maximum value of $f(x)$ is 8, reached when $x = -1$.",
+   "rationales": {
+    "A": "This is the $x$-value where the maximum occurs, not the maximum value itself.",
+    "C": "This adds the leading coefficient to 8; but $(x + 1)^2 = 0$ at the vertex, so the $-2$ contributes nothing there.",
+    "D": "This is the leading coefficient, which tells the direction and width, not the maximum."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0012: read the maximum of a downward parabola in vertex form, -2(x + 1)^2 + 8 against -(x - 1)^2 + 9, with the same wording in the stem and the same single step."
+  },
+  {
+   "id": "c-nonlinear-functions-023",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A company's profit, in thousands of dollars, from selling an item at a price of $x$ dollars is $P(x) = -2x^2 + 64x - 350$. At what price, in dollars, is the profit greatest?",
+   "type": "free-response",
+   "answer": "16",
+   "explanation": "The profit function is a downward-opening parabola, so its maximum is at the vertex: $x = -\\frac{64}{2(-2)} = 16$. The maximum profit is $P(16) = -512 + 1024 - 350 = 162$ thousand dollars, but the question asks for the price, which is $\\$16$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and story as b-nonlinear-functions-0070: a profit parabola in the price x, and the price that gives the greatest profit from x = -b/(2a). That one has a named business and daily profit in plain dollars, so it is the clearer of the two."
+  },
+  {
+   "id": "c-nonlinear-functions-027",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $P(t) = 800(0.64)^{\\frac{t}{2}}$ gives the mass, in milligrams, of a substance $t$ hours after an experiment begins. Which equivalent function shows, as a constant or coefficient, the percent by which the mass decreases each hour?",
+   "choices": {
+    "A": "$P(t) = 400(0.64)^t$",
+    "B": "$P(t) = 800(0.64)^{2t}$",
+    "C": "$P(t) = 800(0.32)^t$",
+    "D": "$P(t) = 800(0.8)^t$"
+   },
+   "answer": "D",
+   "explanation": "Since $(0.64)^{\\frac{t}{2}} = \\left((0.64)^{\\frac{1}{2}}\\right)^t = (0.8)^t$, $P(t) = 800(0.8)^t$. The base 0.8 shows that each hour the mass is 80% of the previous hour's mass, a 20% decrease per hour.",
+   "rationales": {
+    "A": "This halves the coefficient 800, but the exponent's $\\frac{1}{2}$ applies to the base, not to the initial amount.",
+    "B": "This moves the 2 from the denominator to the numerator of the exponent, which describes a much faster decay.",
+    "C": "This halves 0.64 instead of taking its square root; a power of $\\frac{1}{2}$ means a square root, not division by 2."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, language] The stem asks which form shows 'as a constant or coefficient, the percent by which the mass decreases each hour'. That is 20%, and no choice contains 20 or 0.2: 800(0.8)^t shows the 80% that is kept. Repairing the stem only recreates b-nonlinear-functions-0078, A(b)^(t/2) rewritten for one unit of time, which already asks for 'the factor' correctly; b-nonlinear-functions-0140 also turns 0.64 into 0.8."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "topic": "linear-equations-two-var",
+ "keep": {
+  "1227": [
+   "c-linear-equations-two-var-001",
+   "c-linear-equations-two-var-003",
+   "c-linear-equations-two-var-004",
+   "c-linear-equations-two-var-005",
+   "c-linear-equations-two-var-006",
+   "c-linear-equations-two-var-007",
+   "c-linear-equations-two-var-009",
+   "c-linear-equations-two-var-010",
+   "c-linear-equations-two-var-015",
+   "c-linear-equations-two-var-016",
+   "b-linear-equations-two-var-0121",
+   "b-linear-equations-two-var-0125",
+   "b-linear-equations-two-var-0133",
+   "b-linear-equations-two-var-0134",
+   "b-linear-equations-two-var-0136",
+   "b-linear-equations-two-var-0138",
+   "b-linear-equations-two-var-0139",
+   "b-linear-equations-two-var-0152"
+  ]
+ },
+ "changed": {
+  "c-linear-equations-two-var-002": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for -2 says the negative sign of -2y is kept 'on only one term'. Read literally, keeping it on the x-term gives y = 2x + 5, whose slope is 2, the key, so the described slip doesn't produce -2. The slip that does is dividing -4x by 2 instead of -2.",
+   "patch": {
+    "rationales.D": "This divides $-4x$ by $2$ instead of $-2$. Dividing every term of $-2y = -4x + 10$ by $-2$ gives $y = 2x - 5$, so the slope is positive."
+   },
+   "night": "1227"
+  },
+  "c-linear-equations-two-var-008": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "not-sat-style"
+   ],
+   "why": "Third question in the skill that gives two item sizes and an exact total and asks for the only whole-number pair, after b-0094 (7b + 11n = 100) and b-0101 (25p + 40v = 400), which have one solution without extra help. Here 3n + 5b = 47 has three solutions, so a fifth condition (more binders than notebooks) is bolted on, and the only route is listing cases, which the exam doesn't ask for.",
+   "dup_of": [
+    "b-linear-equations-two-var-0094",
+    "b-linear-equations-two-var-0101"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-two-var-011": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "weak-distractors"
+   ],
+   "why": "Same 'exact total, which could be the number' question as b-0008, b-0093, b-0108 and b-0166, and b-0166 is also about two kinds of play tickets. With 14, 9 and 1,000 there is no structure to notice, only four trial divisions by 14, and the wrong choices 40, 45 and 50 come from no mistake a student would make.",
+   "dup_of": [
+    "b-linear-equations-two-var-0093",
+    "b-linear-equations-two-var-0166"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-two-var-012": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "language"
+   ],
+   "why": "Puts one known amount into a two-rate total and solves for the other, the same single step as the baker (c-005), the bake sale with its equation given (b-0014), the cupcake boxes (b-0020) and the fertilizer (b-0067). It is the weakest of them: the stem squeezes both variables into one clause that has to be read twice, 'the possible numbers of hours, x, that Dana tutors at $12 per hour and hours, y, that she babysits'.",
+   "dup_of": [
+    "c-linear-equations-two-var-005",
+    "b-linear-equations-two-var-0014"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-two-var-013": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "wrong-explanation"
+   ],
+   "why": "b-0142 asks the same question about ax + by = c: the x-intercept is twice the y-intercept, find the slope, answer -1/2. That version is better, because there is no k to solve for and the student has to see that only the ratio of the intercepts matters. The rationale for -3 is also wrong: it says the sign wasn't changed, but the coefficient of x is +3, so the sign was changed and only the division by k was skipped.",
+   "dup_of": [
+    "b-linear-equations-two-var-0142"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-two-var-014": {
+   "verdict": "fix",
+   "flags": [
+    "format"
+   ],
+   "why": "The accept list takes 3.33 for 10/3. The answer box holds five characters and a decimal has to fill it (0.66 is marked wrong for 2/3), so the exam takes 3.333 but not 3.33; CONTENT_SPEC has the same rule. The explanation also ends on 3.33, the entry that would lose the point.",
+   "patch": {
+    "accept": [
+     "3.333"
+    ],
+    "explanation": [
+     [
+      "pounds, about 3.33 pounds.",
+      "pounds. As a decimal, enter $3.333$, because $3.33$ doesn't fill the answer box."
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-two-var-0130": {
+   "verdict": "fix",
+   "flags": [
+    "format"
+   ],
+   "why": "The accept list takes -9.33 for -28/3. A negative answer has six characters and a decimal has to fill them, so the exam takes -9.333 but not -9.33; CONTENT_SPEC has the same rule. Crediting -9.33 teaches an entry that loses the point.",
+   "patch": {
+    "accept": [
+     "-9.333"
+    ],
+    "explanation": [
+     [
+      "Check with",
+      "As a decimal, enter $-9.333$, because $-9.33$ doesn't fill the answer box. Check with"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-two-var-0153": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "not-sat-style"
+   ],
+   "why": "Counts the whole-number solutions of a linear equation, which b-0162 (7x + 4y = 100, with the same multiple-of-4 step) and b-0236 (pens and notebooks) already do. The exam doesn't ask how many combinations are possible: the work is a divisibility argument plus chasing cases under five conditions (two pay rates, the total, whole hours, at least 1 hour at each job).",
+   "dup_of": [
+    "b-linear-equations-two-var-0162",
+    "b-linear-equations-two-var-0236"
+   ],
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "linear-equations-two-var-01",
+   "text": "Over-used: whole-number solution hunting (three in this batch, about a dozen in the skill, rare on the exam); stories where one amount is given and the other is found; single intercepts and lines through two given points at level 1. Thin out elsewhere: b-0033 repeats c-002, b-0140 repeats the set-up of c-016, and b-0190 repeats b-0121. The best items (c-015, b-0133, b-0134, b-0139) turn one condition into an equation, and each wrong choice comes from a real slip. Missing or rare: tables of x- and y-values (the inventory's shortened stems mention none) and stories with a subtracted term, such as points gained and lost; nearly every story adds two prices or rates to reach a total."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-linear-equations-two-var-014": [
+   3,
+   2,
+   2
+  ],
+  "c-linear-equations-two-var-015": [
+   3,
+   2,
+   2
+  ],
+  "c-linear-equations-two-var-016": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-two-var-0121": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-two-var-0125": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-two-var-0133": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-two-var-0134": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-two-var-0136": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-two-var-0138": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-two-var-0139": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-two-var-0152": [
+   3,
+   2,
+   2
+  ]
+ }
+}

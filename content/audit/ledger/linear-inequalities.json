@@ -1,0 +1,187 @@
+{
+ "topic": "linear-inequalities",
+ "keep": {
+  "1227": [
+   "b-linear-inequalities-0151",
+   "b-linear-inequalities-0153",
+   "b-linear-inequalities-0166",
+   "b-linear-inequalities-0167",
+   "b-linear-inequalities-0168",
+   "b-linear-inequalities-0169",
+   "b-linear-inequalities-0171",
+   "b-linear-inequalities-0172",
+   "b-linear-inequalities-0182",
+   "b-linear-inequalities-0183",
+   "b-linear-inequalities-0184",
+   "b-linear-inequalities-0185",
+   "b-linear-inequalities-0190",
+   "b-linear-inequalities-0194",
+   "b-linear-inequalities-0198",
+   "b-linear-inequalities-0201"
+  ]
+ },
+ "changed": {
+  "b-linear-inequalities-0143": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous",
+    "language"
+   ],
+   "why": "\"All possible distances the car can travel before the tank is down to 1/8 full\" also covers every shorter trip (20 miles, for example), so read literally the range starts at 0 and no choice gives it. The keyed range is right only for the distance at the moment the tank reaches 1/8, so the stem should ask for that. One rationale also says \"the car stops counting\", which makes no sense.",
+   "patch": {
+    "prompt": [
+     [
+      "the car can travel before the tank is down to",
+      "the car will have traveled when the tank is down to"
+     ]
+    ],
+    "rationales.B": [
+     [
+      "the car stops counting when",
+      "the trip ends when"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0155": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Two wrong choices are the same inequality: multiplying $-3 \\le 2x - y < 1$ by $-1$ gives $-1 < y - 2x \\le 3$. Only one choice can be right, so a student can cross out both without looking at the region, and the item shrinks to which end is strict. The patch replaces one of them with the common sign slip $y + 2x$.",
+   "patch": {
+    "choices.B": "$-3 \\le y + 2x < 1$",
+    "rationales.B": "This moves $2x$ to the left side without changing its sign; subtracting $2x$ gives $y - 2x$. An inequality in $y + 2x$ describes a strip between lines with slope $-2$, not $2$."
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0173": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for \"Every solution is negative\" describes a mistake that doesn't produce it. A student who divides correctly but reads $-\\frac{n}{m}$ as negative gets $x \\ge$ a negative number, which makes 0 and all positive numbers solutions; that leads to \"The number 0 is a solution\". All-negative solutions also need a reversed symbol.",
+   "patch": {
+    "rationales.A": "This reads $-\\frac{n}{m}$ as negative and also reverses the symbol. With $n < 0$ and $m > 0$, the value $-\\frac{n}{m}$ is positive, and every solution is at least that value."
+   },
+   "night": "1227"
+  },
+  "b-linear-inequalities-0181": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A contest counting drill. After one line of set-up the whole task is running through $x = 1$ to $6$, counting the whole-number $y$ values for each and adding $7 + 5 + 4 + 2 + 1$. The exam doesn't ask for a count of ordered pairs in a region, and the only difficulty is chasing cases, so no small edit saves the idea.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0191": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The answer depends on number theory, not on the inequality: $9s + 4c = 120$ must be solved in whole numbers by seeing that $s$ is a multiple of 4 and testing (0, 30), (4, 21), (8, 12) and (12, 3). The normal inequality method gives $c \\le \\frac{120}{7}$, so 17, and fails only because of divisibility. That is a search puzzle the exam doesn't use; changing \"exactly\" to \"at most\" would change the answer to 16.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0193": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "It asks for how many whole numbers $k$ there exists a whole number $x$. The algebra gives $k \\le 10$, and then each $k$ has to be tested for an integer between $\\frac{k + 3}{4}$ and $\\frac{20 - k}{3}$ to throw out 9 and 10. That double integer condition is a contest twist, and it is all that makes the item hard. Without it the question would be sound, but the answer would become 10, so it needs a new question.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0195": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "An integer optimisation puzzle: packs of 6 and 10, at least 100 items, pencils no fewer than pens and at most 10 more, fewest packs. The explanation itself has to search 5, 6, 7 and 8 or more pencil packs one case at a time. The exam never asks for this, and removing a condition would make a different question.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0199": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style",
+    "language"
+   ],
+   "why": "A contest seating puzzle: the number of tables is an unstated second unknown, and the answer $2 + 4 + 3$ comes from treating 7, 8 and 9 tables as separate cases and counting whole numbers in each. The wording also contradicts itself, because if 8 guests sit at each table there are no empty seats, let alone 9.",
+   "night": "1227"
+  },
+  "b-linear-inequalities-0200": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A linear-programming puzzle whose only trap is parity: profit is $5(6x + 4y)$ and $6x + 4y$ can't equal 49. The exam doesn't ask students to maximise a quantity over a region of whole-number points. It is also not hard as intended, since filling the time with sandwich trays gives 8 trays and $240 at once, and \"6 half-hour units of kitchen time\" is unnatural.",
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "linear-inequalities-02",
+   "text": "Over-used: whole-number puzzles. Six items (0181, 0191, 0193, 0195, 0199, 0200) are solved by listing cases or maximising over integers, and the skill has many more optimisation stories, so don't replace them with another. The best items turn a statement about a solution set into a condition on a constant: 0185 (region reaches Quadrant I), 0194 (a whole line inside the graph), 0198 (slope from three bounds), 0201 (true for every nonnegative x). Missing: testing the rows of a table of values against an inequality, and comparing two models in context at the hard level. 0193 without the integer condition on x (answer 10) would make a sound hard item."
+  }
+ ],
+ "batches": [
+  "02"
+ ],
+ "ratings": {
+  "b-linear-inequalities-0143": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0151": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0153": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0155": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0166": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0167": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0168": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0169": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0171": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0172": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-inequalities-0173": [
+   3,
+   2,
+   2
+  ]
+ }
+}

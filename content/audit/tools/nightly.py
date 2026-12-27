@@ -773,11 +773,10 @@ def cmd_apply(a):
     qs, gone, changes = live(), set(), {}
     order = sorted(((qid, r) for _, res in ready.values() for qid, r in res.items() if r["verdict"] == "cut"),
                    key=lambda x: bool({"near-duplicate", "template"} & set(x[1]["flags"])))
-    pr_ids = {q["id"] for q in pr_data()["added"]}
     for qid, r in order:
         only_dup = set(r["flags"]) <= {"near-duplicate", "template"}
         if only_dup and r.get("dup_of"):
-            alive = [o for o in r["dup_of"] if (o in qs and o not in gone) or o in pr_ids]
+            alive = [o for o in r["dup_of"] if o in qs and o not in gone]  # an unmerged PR's question doesn't count
             if len(alive) < (1 if "near-duplicate" in r["flags"] else 2):
                 r.update(verdict="keep", note="its duplicate was cut instead")
                 continue

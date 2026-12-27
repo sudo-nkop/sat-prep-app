@@ -1,0 +1,175 @@
+{
+ "topic": "linear-equations-one-var",
+ "keep": {
+  "1227": [
+   "c-linear-equations-one-var-003",
+   "c-linear-equations-one-var-004",
+   "c-linear-equations-one-var-005",
+   "c-linear-equations-one-var-006",
+   "c-linear-equations-one-var-007",
+   "c-linear-equations-one-var-008",
+   "c-linear-equations-one-var-010",
+   "c-linear-equations-one-var-011",
+   "c-linear-equations-one-var-012",
+   "c-linear-equations-one-var-014",
+   "b-linear-equations-one-var-0121",
+   "b-linear-equations-one-var-0122",
+   "b-linear-equations-one-var-0123",
+   "b-linear-equations-one-var-0129",
+   "b-linear-equations-one-var-0131",
+   "b-linear-equations-one-var-0133",
+   "b-linear-equations-one-var-0137",
+   "b-linear-equations-one-var-0138",
+   "b-linear-equations-one-var-0141"
+  ]
+ },
+ "changed": {
+  "c-linear-equations-one-var-001": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same question as b-linear-equations-one-var-0005 (15 = 4x - 13): add the constant, reach 4x = 28, divide by 4, get x = 7. Same coefficient, same middle step and same answer, so a student who has done one has done the other. The skill has several more bare two-step equations, and new numbers would only make another of those. One of the pair must stay; I could see the other question's stem but not its choices, so check those before removing this one.",
+   "dup_of": [
+    "b-linear-equations-one-var-0005"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-one-var-002": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for the choice 3 says it comes from treating n/3 as n - 3, but n - 3 + 2 = 7 gives n = 8, not 3. No natural slip leads to 3, so replace it with 19, which comes from multiplying the 7 by 3 but not the 2.",
+   "patch": {
+    "choices.A": "$19$",
+    "rationales.A": "This multiplies the 7 by 3 but not the 2, giving $n + 2 = 21$ and $n = 19$; substituting 19 gives $\\frac{19}{3} + 2 = \\frac{25}{3}$, not 7."
+   },
+   "night": "1227"
+  },
+  "c-linear-equations-one-var-009": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 33 says the equation is doubled incorrectly as 6x - 10 = 32, but that doubling is correct (3x - 5 = 16 times 2). The mistake is the next step, dropping the -10 and using 6x = 32, so the rationale blames a correct step.",
+   "patch": {
+    "rationales.D": [
+     [
+      "doubles the original equation incorrectly as $6x - 10 = 32$ and then uses $6x = 32$",
+      "doubles the original equation to get $6x - 10 = 32$ but then drops the $-10$ and uses $6x = 32$"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "c-linear-equations-one-var-013": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Exactly the same equation as b-linear-equations-one-var-0121 with other letters: k(2x - 3) + 4 = 6x + m against a(2x - 3) + 4 = 6x + b. Its answer, -5, is the last step before that question's answer (a = 3, b = -5, a + b = -2). Keep the other one, whose three wrong choices each come from a real slip.",
+   "dup_of": [
+    "b-linear-equations-one-var-0121"
+   ],
+   "night": "1227"
+  },
+  "c-linear-equations-one-var-015": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The stem asks 'For what value of c', so the choice 'No value of c' contradicts the question and is the only choice that is not a number. The SAT keeps such choices parallel. Replace it with 12, the result of not distributing the 4 and the 3 to c.",
+   "patch": {
+    "choices.C": "$12$",
+    "rationales.C": "This multiplies each $x$ by the 4 or the 3 but leaves each $c$ unmultiplied, giving $x + 2c = x + 24$ and so $2c = 24$."
+   },
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0124": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same maths and set-up as c-linear-equations-one-var-012, a(x - 3) = 2x + b: distribute, collect the x-terms, factor out x, divide by a minus a number. The three wrong choices also repeat the same three slips (sign of the moved constant, a plus sign in the denominator, not distributing). About ten questions in the skill already end in factoring out the unknown, so this one adds nothing.",
+   "dup_of": [
+    "c-linear-equations-one-var-012"
+   ],
+   "night": "1227"
+  },
+  "b-linear-equations-one-var-0139": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Two wrong choices are the same equation: multiplying 0.5(30 - 1.5h) = 24 - 0.9h by 2 gives 30 - 1.5h = 2(24 - 0.9h), and both solve to h = 60. A student can rule out both without reading about the candles. Replace the second with the slip of halving only the burn rate.",
+   "patch": {
+    "choices.D": "$30 - 1.5h = 24 - 0.45h$",
+    "rationales.D": "This halves the $0.9h$ but not the 24, so the right side is not half of the full expression for the height of candle $Y$."
+   },
+   "night": "1227"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "linear-equations-one-var-01",
+   "text": "The skill is heavy on bare solve-for-x drills, two-constant 'infinitely many solutions' items and literal equations that end in factoring out x (about ten). Its strongest questions here tie each wrong choice to one real slip: the Oak and Elm enrollment question, where the 5% also applies to the extra 120 students, and the one that asks for 2x + 3 without needing x. Missing: 'Which equation has the same solution as the given equation?' at easy or medium level; medium questions on choosing the equation for a situation or interpreting a term; hard questions that turn on structure in one short line, not a long story."
+  }
+ ],
+ "batches": [
+  "01"
+ ],
+ "ratings": {
+  "c-linear-equations-one-var-009": [
+   2,
+   1,
+   1
+  ],
+  "c-linear-equations-one-var-012": [
+   3,
+   2,
+   3
+  ],
+  "c-linear-equations-one-var-014": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0121": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0129": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0131": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0133": [
+   3,
+   2,
+   2
+  ],
+  "b-linear-equations-one-var-0137": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0138": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-equations-one-var-0139": [
+   3,
+   2,
+   2
+  ]
+ }
+}

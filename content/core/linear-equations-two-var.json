@@ -42,7 +42,7 @@
    "rationales": {
     "A": "This is the $y$-intercept, $b = -5$, not the slope.",
     "C": "This reads the coefficient of $x$ directly from standard form without dividing by the coefficient of $y$.",
-    "D": "This keeps the negative sign from $-2y$ on only one term; dividing every term by $-2$ gives $+2x$."
+    "D": "This divides $-4x$ by $2$ instead of $-2$. Dividing every term of $-2y = -4x + 10$ by $-2$ gives $y = 2x - 5$, so the slope is positive."
    },
    "source": "original"
   },
@@ -152,19 +152,6 @@
    "source": "original"
   },
   {
-   "id": "c-linear-equations-two-var-008",
-   "tier": "core",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 2,
-   "prompt": "A store sells notebooks for $\\$3$ each and binders for $\\$5$ each. Paulo spent exactly $\\$47$ on notebooks and binders and bought at least one of each. If he bought more binders than notebooks, how many binders did he buy?",
-   "type": "free-response",
-   "answer": "7",
-   "explanation": "Solve $3n + 5b = 47$ with positive integers. Since $47 - 5b$ must be a positive multiple of 3, try values: $b = 1$ gives $n = 14$, $b = 4$ gives $n = 9$, $b = 7$ gives $n = 4$. ($b = 2, 3, 5, 6, 8, 9$ fail, and $b \\ge 10$ leaves too little.) Only $b = 7, n = 4$ has more binders than notebooks, so he bought 7 binders.",
-   "source": "original"
-  },
-  {
    "id": "c-linear-equations-two-var-009",
    "tier": "core",
    "section": "math",
@@ -201,65 +188,6 @@
    "source": "original"
   },
   {
-   "id": "c-linear-equations-two-var-011",
-   "tier": "core",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "A theater sold adult tickets for $\\$14$ each and child tickets for $\\$9$ each, and ticket sales totaled exactly $\\$1,000$. Which of the following could be the number of child tickets sold?",
-   "choices": {
-    "A": "$38$",
-    "B": "$50$",
-    "C": "$45$",
-    "D": "$40$"
-   },
-   "answer": "A",
-   "explanation": "Let $a$ be the number of adult tickets and $c$ the number of child tickets, so $14a + 9c = 1000$. Because $a$ must be a whole number, $1000 - 9c$ must be a nonnegative multiple of 14. For $c = 38$: $1000 - 342 = 658 = 14 \\times 47$, so $a = 47$ works. Check: $14(47) + 9(38) = 658 + 342 = 1000$.",
-   "rationales": {
-    "B": "With 50 child tickets, $1000 - 450 = 550$, and $550 \\div 14 \\approx 39.3$ is not a whole number of adult tickets.",
-    "C": "With 45 child tickets, $1000 - 405 = 595$, and $595 \\div 14 = 42.5$ is not a whole number of adult tickets.",
-    "D": "With 40 child tickets, $1000 - 360 = 640$, and $640 \\div 14 \\approx 45.7$ is not a whole number of adult tickets."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-linear-equations-two-var-012",
-   "tier": "core",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 2,
-   "prompt": "The equation $12x + 8y = 96$ represents the possible numbers of hours, $x$, that Dana tutors at $\\$12$ per hour and hours, $y$, that she babysits at $\\$8$ per hour to earn $\\$96$. If Dana babysits for 4.5 hours, how many hours does she tutor?",
-   "type": "free-response",
-   "answer": "5",
-   "explanation": "Substitute $y = 4.5$: $12x + 8(4.5) = 96$, so $12x + 36 = 96$. Subtract 36: $12x = 60$. Divide by 12: $x = 5$. Dana tutors for 5 hours, earning $\\$60$, plus $\\$36$ from babysitting, for $\\$96$ in all.",
-   "source": "original"
-  },
-  {
-   "id": "c-linear-equations-two-var-013",
-   "tier": "core",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "In the $xy$-plane, the graph of $3x + ky = 12$, where $k$ is a positive constant, has an $x$-intercept that is twice its $y$-intercept. What is the slope of the graph?",
-   "choices": {
-    "A": "$-3$",
-    "B": "$\\frac{1}{2}$",
-    "C": "$-\\frac{1}{2}$",
-    "D": "$-2$"
-   },
-   "answer": "C",
-   "explanation": "The $x$-intercept is $\\frac{12}{3} = 4$ and the $y$-intercept is $\\frac{12}{k}$. Since $4 = 2 \\cdot \\frac{12}{k}$, $k = 6$. The line $3x + 6y = 12$ passes through $(4, 0)$ and $(0, 2)$, so its slope is $\\frac{2 - 0}{0 - 4} = -\\frac{1}{2}$.",
-   "rationales": {
-    "A": "This uses the coefficient of $x$ as the slope without dividing by $k$ or changing the sign appropriately.",
-    "B": "This drops the negative sign; a line with positive intercepts on both axes falls from left to right.",
-    "D": "This is the reciprocal of the slope, run over rise."
-   },
-   "source": "original"
-  },
-  {
    "id": "c-linear-equations-two-var-014",
    "tier": "core",
    "section": "math",
@@ -270,10 +198,9 @@
    "type": "free-response",
    "answer": "10/3",
    "accept": [
-    "3.333",
-    "3.33"
+    "3.333"
    ],
-   "explanation": "The spending equation is $2.4p + 1.6r = 96$. Five more pounds of rice cost $1.6 \\times 5 = 8$ dollars, so the pasta purchase must drop by $\\$8$. At $\\$2.40$ per pound, that is $\\frac{8}{2.4} = \\frac{10}{3}$ pounds, about 3.33 pounds.",
+   "explanation": "The spending equation is $2.4p + 1.6r = 96$. Five more pounds of rice cost $1.6 \\times 5 = 8$ dollars, so the pasta purchase must drop by $\\$8$. At $\\$2.40$ per pound, that is $\\frac{8}{2.4} = \\frac{10}{3}$ pounds. As a decimal, enter $3.333$, because $3.33$ doesn't fill the answer box.",
    "source": "original"
   },
   {

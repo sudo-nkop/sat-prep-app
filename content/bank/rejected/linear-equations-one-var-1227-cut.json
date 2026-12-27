@@ -1,0 +1,66 @@
+{
+ "questions": [
+  {
+   "id": "c-linear-equations-one-var-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 1,
+   "prompt": "If $4x - 7 = 21$, what is the value of $x$?",
+   "choices": {
+    "A": "$28$",
+    "B": "$7$",
+    "C": "$14$",
+    "D": "$\\frac{7}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Add 7 to both sides to get $4x = 28$. Then divide both sides by 4 to get $x = 7$. Check: $4(7) - 7 = 28 - 7 = 21$, which matches the right side of the equation.",
+   "rationales": {
+    "A": "This is the value of $4x$, not $x$; the last step of dividing by 4 was skipped.",
+    "C": "This comes from dividing 28 by 2 instead of by the coefficient 4.",
+    "D": "This comes from subtracting 7 instead of adding it, giving $4x = 14$, so $x = \\frac{7}{2}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same question as b-linear-equations-one-var-0005 (15 = 4x - 13): add the constant, reach 4x = 28, divide by 4, get x = 7. Same coefficient, same middle step and same answer, so a student who has done one has done the other. The skill has several more bare two-step equations, and new numbers would only make another of those. One of the pair must stay; I could see the other question's stem but not its choices, so check those before removing this one."
+  },
+  {
+   "id": "c-linear-equations-one-var-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "In the equation $k(2x - 3) + 4 = 6x + m$, $k$ and $m$ are constants. If the equation has infinitely many solutions, what is the value of $m$?",
+   "type": "free-response",
+   "answer": "-5",
+   "explanation": "Expand the left side: $2kx - 3k + 4$. For infinitely many solutions, both sides must be identical, so the $x$-coefficients match, $2k = 6$, giving $k = 3$, and the constants match, $-3k + 4 = m$. Then $m = -9 + 4 = -5$. Check: $3(2x - 3) + 4 = 6x - 5$ for every $x$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Exactly the same equation as b-linear-equations-one-var-0121 with other letters: k(2x - 3) + 4 = 6x + m against a(2x - 3) + 4 = 6x + b. Its answer, -5, is the last step before that question's answer (a = 3, b = -5, a + b = -2). Keep the other one, whose three wrong choices each come from a real slip."
+  },
+  {
+   "id": "b-linear-equations-one-var-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-one-var",
+   "difficulty": 3,
+   "prompt": "In the equation $ax - 4 = 3(x + a)$, $a$ is a constant and $a \\ne 3$. Which expression is equal to $x$?",
+   "choices": {
+    "A": "$\\frac{3a - 4}{a - 3}$",
+    "B": "$\\frac{3a + 4}{a + 3}$",
+    "C": "$\\frac{a + 4}{a - 3}$",
+    "D": "$\\frac{3a + 4}{a - 3}$"
+   },
+   "answer": "D",
+   "explanation": "Distribute the right side: $ax - 4 = 3x + 3a$. Collect the $x$-terms on the left and the other terms on the right: $ax - 3x = 3a + 4$. Factor out $x$: $x(a - 3) = 3a + 4$. Because $a \\ne 3$, divide by $a - 3$ to get $x = \\frac{3a + 4}{a - 3}$. Check with $a = 5$: $5x - 4 = 3x + 15$ gives $x = 9.5$, and $\\frac{19}{2} = 9.5$.",
+   "rationales": {
+    "A": "This moves the $-4$ to the right side without changing its sign, giving $3a - 4$ in the numerator instead of $3a + 4$.",
+    "B": "This adds $3x$ instead of subtracting it when collecting $x$-terms, so the denominator becomes $a + 3$.",
+    "C": "This forgets to distribute the 3 to $a$ on the right side, using $3x + a$, so the numerator is $a + 4$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and set-up as c-linear-equations-one-var-012, a(x - 3) = 2x + b: distribute, collect the x-terms, factor out x, divide by a minus a number. The three wrong choices also repeat the same three slips (sign of the moved constant, a plus sign in the denominator, not distributing). About ten questions in the skill already end in factoring out the unknown, so this one adds nothing."
+  }
+ ]
+}

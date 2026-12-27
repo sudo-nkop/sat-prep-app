@@ -31,7 +31,7 @@
    "explanation": "Let $u = \\frac{p}{100}$. The price per bar is price divided by number of bars, so it is multiplied by $\\frac{1 + u}{1 - u}$. The increase is $\\frac{1 + u}{1 - u} - 1 = \\frac{2u}{1 - u}$. As a percent, this is $100 \\cdot \\frac{2p/100}{1 - p/100} = \\frac{200p}{100 - p}$. Check with $p = 20$: $\\frac{1.2}{0.8} = 1.5$, a $50\\%$ increase, and $\\frac{200(20)}{80} = 50$.",
    "rationales": {
     "A": "This adds the two percent changes, but the price per bar is a quotient, so the factors $1 + \\frac{p}{100}$ and $1 - \\frac{p}{100}$ must be divided, not added.",
-    "C": "This divides by $100 + p$, which would be correct only if the number of bars had increased; a decrease puts $100 - p$ in the denominator.",
+    "C": "This divides the rise by the new price per bar instead of the original one. With $p = 20$, the price per bar goes from $1$ to $1.5$: $\\frac{0.5}{1.5} \\approx 33.3\\%$ is what this expression gives, but the increase is $\\frac{0.5}{1} = 50\\%$.",
     "D": "This is the size of the net change when a quantity is multiplied by $1 + \\frac{p}{100}$ and $1 - \\frac{p}{100}$, a product, not the quotient that gives price per bar."
    },
    "source": "original"
@@ -125,19 +125,19 @@
    "domain": "psda",
    "topic": "percentages",
    "difficulty": 3,
-   "prompt": "A store raised the price of a lamp from $a$ dollars by $10\\%$. A second store lowered the price of the same lamp from $b$ dollars by $10\\%$. After these changes, the lamp's price at the first store was greater than its price at the second store. Which of the following must be true?",
+   "prompt": "A store raised the price of a lamp from $a$ dollars by $10\\%$. A second store lowered the price of the same lamp from $b$ dollars by $10\\%$. After these changes, the lamp's price at the first store was greater than its price at the second store. Which inequality represents all possible values of $a$ in terms of $b$?",
    "choices": {
     "A": "$a > b$",
     "B": "$a > 0.9b$",
-    "C": "$b > a$",
-    "D": "$a > 0.8b$"
+    "C": "$a > \\frac{11}{9}b$",
+    "D": "$a > \\frac{9}{11}b$"
    },
    "answer": "D",
-   "explanation": "After the changes the prices are $1.1a$ and $0.9b$, and $1.1a > 0.9b$ means $a > \\frac{9}{11}b \\approx 0.818b$. Since $0.818b > 0.8b$, it follows that $a > 0.8b$ must be true. The other statements can fail: with $a = 85$ and $b = 100$, the prices are $93.50$ and $90$, so the condition holds while $a < b$ and $a < 0.9b$.",
+   "explanation": "The new prices are $1.1a$ at the first store and $0.9b$ at the second, so $1.1a > 0.9b$. Dividing both sides by $1.1$ gives $a > \\frac{0.9}{1.1}b$, which is $a > \\frac{9}{11}b$. Since $\\frac{9}{11} \\approx 0.818$, $a$ can be less than $b$: with $a = 85$ and $b = 100$, the new prices are $\\$93.50$ and $\\$90$.",
    "rationales": {
-    "A": "This need not be true: with $a = 85$ and $b = 100$, the new prices are $\\$93.50$ and $\\$90$, so the first store's price is greater even though $a < b$.",
-    "B": "This need not be true: the condition only requires $a > \\frac{9}{11}b \\approx 0.818b$, and $a = 0.85b$ satisfies it while being less than $0.9b$.",
-    "C": "This need not be true; if $a = b$, the first store's new price $1.1a$ is still greater than $0.9b$."
+    "A": "This leaves out values that work: with $a = 85$ and $b = 100$, the new prices are $\\$93.50$ and $\\$90$, so the first store's price is greater even though $a < b$.",
+    "B": "This leaves out values that work: the condition only requires $a > \\frac{9}{11}b \\approx 0.818b$, and $a = 0.85b$ satisfies it while being less than $0.9b$.",
+    "C": "This turns the fraction upside down, dividing $1.1$ by $0.9$ instead of $0.9$ by $1.1$. It leaves out values that work, such as $a = b$, where $1.1b$ is greater than $0.9b$."
    },
    "source": "original"
   },
@@ -188,19 +188,6 @@
    "source": "original"
   },
   {
-   "id": "b-percentages-0190",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 3,
-   "prompt": "Solution $P$ is $x\\%$ acid, and solution $Q$ is $y\\%$ acid. Mixing $2$ liters of solution $P$ with $3$ liters of solution $Q$ produces a mixture that is $22\\%$ acid. Mixing $3$ liters of solution $P$ with $2$ liters of solution $Q$ produces a mixture that is $18\\%$ acid. How many liters of solution $Q$ must be mixed with $4$ liters of solution $P$ to produce a mixture that is $26\\%$ acid?",
-   "type": "free-response",
-   "answer": "16",
-   "explanation": "Each $5$-liter mixture gives an equation for the amount of acid: $0.02x + 0.03y = 0.22(5)$ and $0.03x + 0.02y = 0.18(5)$, that is, $2x + 3y = 110$ and $3x + 2y = 90$. Adding gives $x + y = 40$; subtracting gives $y - x = 20$, so $x = 10$ and $y = 30$. Now mix $4$ liters of the $10\\%$ solution with $q$ liters of the $30\\%$ solution: $0.10(4) + 0.30q = 0.26(4 + q)$, so $0.4 + 0.3q = 1.04 + 0.26q$, $0.04q = 0.64$, and $q = 16$.",
-   "source": "original"
-  },
-  {
    "id": "b-percentages-0191",
    "tier": "bank",
    "section": "math",
@@ -233,29 +220,6 @@
     "A": "This subtracts the percents as if both were taken from the same base, but the discount is a percent of the regular price, not of the cost.",
     "B": "This divides the drop by the markup $m$ instead of by the regular price, which is $100 + m$ percent of the cost.",
     "C": "This correctly finds the markup as a percent of the price, $\\frac{100m}{100 + m}$, but then subtracts $20$, which is a percent of the cost, not of the price."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-percentages-0193",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 3,
-   "prompt": "In Class $1$, $60\\%$ of the students passed a test, and in Class $2$, $80\\%$ of the students passed the same test. For the two classes combined, $72\\%$ of the students passed. Each class has fewer than $30$ students. Which of the following could be the total number of students in the two classes?",
-   "choices": {
-    "A": "$25$",
-    "B": "$20$",
-    "C": "$30$",
-    "D": "$50$"
-   },
-   "answer": "A",
-   "explanation": "With $a$ and $b$ students, $0.6a + 0.8b = 0.72(a + b)$, so $0.08b = 0.12a$ and $b = 1.5a$. The number passing in each class must be a whole number: $0.6a$ whole requires $a$ to be a multiple of $5$, and $b = 1.5a$ whole requires $a$ to be even, so $a$ is a multiple of $10$. With $a = 10$, $b = 15$ (passing $6$ and $12$), total $25$. With $a = 20$, $b = 30$, which is not fewer than $30$.",
-   "rationales": {
-    "B": "This would need $a = 8$ and $b = 12$, but then $60\\%$ of $8$ is $4.8$, not a whole number of students.",
-    "C": "This would need $a = 12$ and $b = 18$, but then $60\\%$ of $12$ is $7.2$, not a whole number of students.",
-    "D": "This needs $a = 20$ and $b = 30$, which fits the percents but breaks the condition that each class has fewer than $30$ students."
    },
    "source": "original"
   },
