@@ -33,10 +33,42 @@ What we learned about running it:
 
 - **Pull requests 121 and 122 use the same ID for 113 different questions** (for example `b-agreement-0232`). If both are
   merged, `build_bank.py` keeps one of each pair and silently drops the other. Whichever is merged second needs new IDs
-  for its 113 first. The two together bring the bank to 7,395 questions, over the limit of about 7,200.
+  for its 113 first.
+- `www/landing.html` says "6,600+ original questions" in three places. This branch alone goes below that; merged together
+  with 121 or 122 it may not. Check the count at merge time and change the number if needed.
+- The question format has no figures. Every maths sweep names reading a graph as the biggest gap against the real exam.
 - The exam scope in `RUBRIC.md` comes from general knowledge of the test. College Board's framework document couldn't be
   read from this environment, because its network settings block `satsuite.collegeboard.org`.
 
+## Rules settled along the way
+
+- **Repeats.** A maths template may appear twice; the third copy goes. In reading and conventions only a retold passage
+  counts as a repeat. Sharing a grammar rule, a goal type or a reasoning pattern doesn't.
+- **Scope.** Two-draw probability, 1.5 × IQR outliers, contest puzzles and adverb or comparative forms are out.
+- **Originality.** Planners who are told which exam forms are missing tend to rebuild official questions from memory.
+  A separate skeptic looks for that in every new question, and anything traceable to a known item is removed.
+- **Labels.** A hard label drops only if one blind solver put it two levels lower and a comparison inside the skill agrees.
+
 ## Night of 27 December 2026
 
-In progress.
+First pass over all 6,307 live questions that pull request 121 doesn't touch: done. Every question was solved blind; every
+cut, fix and factual correction was confirmed by a second agent. No wrong key was found. The full list of changes is in
+`content/audit/reports/2026-12-27.md`.
+
+What the audit found most:
+
+- **Maths repeats itself.** 912 of 3,549 maths questions were cut (26%), 794 of them because they repeated another
+  question. Probability (41%), sample statistics (38%) and linear systems (31%) were worst.
+- **Reading has weak wrong choices.** One question in five was repaired (549 of 2,758), and only 3% were cut. Caricatures ("never", "no achievements") that leave the key as the only sensible
+  reply, mostly in the core tier.
+- **Rationales describe the wrong mistake.** The arithmetic is right (6,150 equations in the explanations were evaluated),
+  but the slip described often doesn't lead to the choice it explains.
+- **Facts.** 88 texts stated something false. Every correction was checked against a source. Two core passages had a
+  stray sentence from another passage in the middle.
+
+Next, in this order:
+
+1. Finish replacing cut questions (`nightly.py jobs`), smallest skills first. `content/audit/sweeps/` says what each
+   skill is missing.
+2. Second pass on the hard reading questions: two defensible answers and wrong choices nobody would pick.
+3. Even out the length of the choices in evidence-textual and rhetorical-synthesis, where the key is too often a long one.
