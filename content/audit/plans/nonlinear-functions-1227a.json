@@ -16,7 +16,11 @@
     "Reads the output as a constant rate, as in a linear model -> \"For every increase of $3$ kilometers in altitude, the air pressure decreases by approximately $690$ hectopascals.\""
    ],
    "why_this_level": "One idea (what the input and the output of a model stand for), no calculation needed: level 1.",
-   "unlike": "b-0041 interprets a revenue value of a quadratic; b-0004 and b-0005 interpret the initial value and base of an exponential model, not a point on it. No air-pressure model in the skill."
+   "unlike": "b-0041 interprets a revenue value of a quadratic; b-0004 and b-0005 interpret the initial value and base of an exponential model, not a point on it. No air-pressure model in the skill.",
+   "review": {
+    "ok": true,
+    "note": "Computed P(3) = 690.33 and the drop of 323; each wrong statement is false. Real pressure at 3 km is about 700 hPa, so the model is sound. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1002",
@@ -33,24 +37,33 @@
     "Takes the second coordinate for the increase up to the vertex -> \"The percent of seeds predicted to germinate increases by $90$ percentage points as the soil temperature rises from $50$ to $78$ degrees Fahrenheit.\""
    ],
    "why_this_level": "One idea: which coordinate is which, and that a negative leading coefficient makes the vertex a maximum. The vertex is supplied, so nothing is computed: level 1.",
-   "unlike": "b-0070, b-0091, c-013 compute a vertex and b-0012 and c-006 read one with no context. Here the coordinates are given and only the meaning is asked. b-0040 and b-0094 use projectile or water paths. PR c-031 asks for a temperature change."
+   "unlike": "b-0070, b-0091, c-013 compute a vertex and b-0012 and c-006 read one with no context. Here the coordinates are given and only the meaning is asked. b-0040 and b-0094 use projectile or water paths. PR c-031 asks for a temperature change.",
+   "review": {
+    "ok": true,
+    "note": "Computed G(78) = 90, G(90) = 82.8, G(50) = 50.8; one true statement. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1003",
    "replaces": "c-nonlinear-functions-010",
    "difficulty": 1,
    "type": "free-response",
-   "subskill": "Use a table of values of f to find the y-intercept of the graph of g(x) = f(x)/(x+2).",
+   "subskill": "Use a table of values of f to find the y-intercept of the graph of g(x) = f(x) + 5(2)^x.",
    "stem": "What is the $y$-coordinate of the $y$-intercept of the graph of $y=g(x)$ in the $xy$-plane?",
-   "setup": "Passage field holds a pipe table, header | $x$ | $f(x)$ |, rows: | -4 | 0 |, | 0 | 16 |, | 2 | 18 |, | 6 | 10 | (put negative numbers in math). Prompt: \"The table shows four values of $x$ and their corresponding values of $f(x)$, where $f$ is a quadratic function. The function $g$ is defined by $g(x)=\\dfrac{f(x)}{x+2}$.\" Then the stem. Do not give an equation for f; none is needed.",
-   "solution": "The y-intercept is where x = 0. The table gives f(0) = 16, so g(0) = 16/(0+2) = 8. ANSWER 8 (no other form). The table is consistent with a quadratic, f(x) = -(1/2)(x-2)^2 + 18, checked by computation.",
+   "setup": "Passage field holds a pipe table, header | $x$ | $f(x)$ |, rows: | $-4$ | 0 |, | 0 | 16 |, | 2 | 18 |, | 6 | 10 |. Prompt: \"The table shows some values of $x$ and the corresponding values of $f(x)$ for the function $f$. The function $g$ is defined by $g(x)=f(x)+5(2)^x$.\" Then the stem. Do not say what kind of function f is and do not give an equation for f; neither is needed.",
+   "solution": "The y-intercept is where x = 0. The table gives f(0) = 16, and 5(2)^0 = 5(1) = 5, so g(0) = 16 + 5 = 21. ANSWER 21 (no other form).",
    "traps": [
-    "Uses the row with f(x) = 0 in place of the row with x = 0 -> g(-4) = 0/(-2) = 0",
-    "Stops at the y-intercept of f -> 16",
-    "Uses the greatest value in the table, x = 2 -> g(2) = 18/4 = 4.5"
+    "Takes 2^0 to be 0, or stops at the y-intercept of f -> 16",
+    "Multiplies 5 by 2 before applying the exponent, 10^0 = 1 -> 17",
+    "Takes 2^0 to be 2 -> 16 + 10 = 26",
+    "Uses the row with f(x) = 0 in place of the row with x = 0 -> 0 + 5/16 = 5/16"
    ],
-   "why_this_level": "One idea (y-intercept means x = 0), then one row to choose and one division: level 1.",
-   "unlike": "b-0046 gives one point and a vertical shift; b-0156 gives temperatures in words and compares two towns; b-0013 substitutes into a rational formula. Here the student must pick the row that answers the question."
+   "why_this_level": "One idea (y-intercept means x = 0), then one row to choose and one short substitution with 2^0 = 1: level 1.",
+   "unlike": "b-0021 finds the y-intercept of 2^x + 3 from an equation alone; b-0046 gives one point and a vertical shift; b-0156 gives temperatures in words and compares two towns. Here the student must pick the table row that answers the question and combine it with an exponential term.",
+   "review": {
+    "ok": true,
+    "note": "Changed: a table with g(x) = f(x)/(x+2) and a y-intercept question was too close to a published exam item. Now g(x) = f(x) + 5(2)^x with f(0) = 16; answer 21. Traps recomputed; the word 'quadratic' removed as unneeded."
+   }
   },
   {
    "id": "b-nonlinear-functions-1004",
@@ -67,7 +80,11 @@
     "Takes 6 as the full distance between the two masses and goes 3 to each side -> \"$247$ and $253$\""
    ],
    "why_this_level": "One idea: an absolute value of 6 allows a difference in either direction. Each solution takes one step: level 1.",
-   "unlike": "b-0224, the only absolute value item in the skill, is a level 3 count of integer values of c. b-nonlinear-equations-0010 solves a bare absolute value equation with choices that differ in sign; here the function has a meaning and the choices test one side against both."
+   "unlike": "b-0224, the only absolute value item in the skill, is a level 3 count of integer values of c. b-nonlinear-equations-0010 solves a bare absolute value equation with choices that differ in sign; here the function has a meaning and the choices test one side against both.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 244 and 256 only. The traps are real one-sided or halved readings. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1005",
@@ -84,7 +101,11 @@
     "Forgets to square, subtracting 2 - 1.5 -> 0.5"
    ],
    "why_this_level": "Three steps: solve for an input twice, then subtract. The slip of using the difference of the times (4 - 3 = 1) in the model is common because it works for proportional relationships: level 2.",
-   "unlike": "b-0020 solves sqrt(2x) = 6 once with no context; b-0166 has an unknown constant. b-equivalent-expressions-0156 rearranges the period formula and has no numbers to find."
+   "unlike": "b-0020 solves sqrt(2x) = 6 once with no context; b-0166 has an unknown constant. b-equivalent-expressions-0156 rearranges the period formula and has no numbers to find.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 4 - 2.25 = 1.75; the 0.25 slip is natural. Coefficient 2 is physically right for meters. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1006",
@@ -92,8 +113,8 @@
    "difficulty": 2,
    "type": "mc",
    "subskill": "Write an exponential function from a percent increase per unit of x and a value of f that is not at x = 0.",
-   "stem": "Which equation defines $f$?",
-   "setup": "Prompt: \"For the function $f$, the value of $f(x)$ increases by $50\\%$ for every increase of $1$ in the value of $x$. If $f(2)=90$, which equation defines $f$?\" (this wording holds the stem). Choices: $f(x)=22.5(1.5)^x$; $f(x)=40(1.5)^x$ (KEY); $f(x)=90(1.5)^x$; $f(x)=360(0.5)^x$.",
+   "stem": "Which equation could define $f$?",
+   "setup": "Prompt: \"The graph of $y=f(x)$ in the $xy$-plane passes through the point $(2,90)$. Each time the value of $x$ increases by $1$, the value of $f(x)$ becomes $50\\%$ greater.\" Then the stem, \"Which equation could define $f$?\". Choices: $f(x)=22.5(1.5)^x$; $f(x)=40(1.5)^x$ (KEY); $f(x)=90(1.5)^x$; $f(x)=360(0.5)^x$.",
    "solution": "An increase of 50% multiplies by 1.5, so f(x) = f(0)(1.5)^x. Then f(0)(1.5)^2 = 90, f(0) = 90/2.25 = 40. So f(x) = 40(1.5)^x. Check: 40, 60, 90.",
    "traps": [
     "Uses the given value 90 as the starting value -> $f(x)=90(1.5)^x$, whose value at 2 is 202.5",
@@ -101,7 +122,11 @@
     "Uses 50% as the base, then fits f(2) = 90 -> $f(x)=360(0.5)^x$, which passes through (2, 90) but decreases"
    ],
    "why_this_level": "One translation (50% increase to factor 1.5) and one extra value to find first (f(0)). Matching only f(2) or only the base lands on a listed choice: level 2.",
-   "unlike": "b-0063 and b-0018 give the starting value outright in a population story; b-0072 and b-0073 give two points and no percent. No context here, and the percent must be undone."
+   "unlike": "b-0063 and b-0018 give the starting value outright in a population story; b-0072 and b-0073 give two points and no percent. No context here, and the percent must be undone.",
+   "review": {
+    "ok": true,
+    "note": "Maths checked (40, 60, 90; the wrong choices give 50.625, 202.5 and a decreasing function). Reworded: the original sentence followed a published exam stem almost word for word. Builder: keep the new wording."
+   }
   },
   {
    "id": "b-nonlinear-functions-1007",
@@ -110,15 +135,19 @@
    "type": "mc",
    "subskill": "Turn the coefficient of t in the exponent of a doubling model into a doubling time in a smaller unit.",
    "stem": "According to the model, the area covered by the duckweed doubles every how many days?",
-   "setup": "Prompt: \"The function $A(w)=12(2)^{3.5w}$ models the area, in square centimeters, of a pond's surface that is covered by duckweed $w$ weeks after the duckweed was introduced, where $0\\le w\\le 3$.\" Then the stem. Choices in increasing order: $\\frac{2}{7}$, $2$, $3.5$, $24.5$. KEY 2. Do not add \"Use 1 week = 7 days\".",
-   "solution": "The area doubles each time the exponent 3.5w goes up by 1, so w goes up by 1/3.5 = 2/7 week. In days: (2/7)(7) = 2. Equivalently, 3.5 doublings in 7 days is one doubling every 7/3.5 = 2 days. Check: A(1 + 2/7)/A(1) = 2. At w = 3 the area is about 17,400 square centimeters, under 2 square meters, and duckweed really can double in about 2 days.",
+   "setup": "Prompt: \"The function $A(w)=12(2)^{1.75w}$ models the area, in square centimeters, of a pond's surface that is covered by duckweed $w$ weeks after the duckweed was introduced, where $0\\le w\\le 4$.\" Then the stem. Choices in increasing order: $\\frac{4}{7}$, $1.75$, $4$, $12.25$. KEY 4. Do not add \"Use 1 week = 7 days\".",
+   "solution": "The area doubles each time the exponent 1.75w goes up by 1, so w goes up by 1/1.75 = 4/7 week. In days: (4/7)(7) = 4. Equivalently, 1.75 doublings in 7 days is one doubling every 7/1.75 = 4 days. Check: A(4/7)/A(0) = 2. At w = 4 the area is 12(2)^7 = 1,536 square centimeters, which is realistic; duckweed commonly doubles in a few days.",
    "traps": [
-    "Finds the doubling time but leaves it in weeks -> $\\frac{2}{7}$",
-    "Reads the coefficient as the doubling time -> $3.5$",
-    "Multiplies 3.5 by 7 in place of dividing -> $24.5$"
+    "Finds the doubling time but leaves it in weeks -> $\\frac{4}{7}$",
+    "Reads the coefficient as the doubling time -> $1.75$",
+    "Multiplies 1.75 by 7 in place of dividing -> $12.25$"
    ],
    "why_this_level": "Two honest steps: see that the coefficient counts doublings per week, then change the unit. Each half-done route is a listed choice: level 2.",
-   "unlike": "b-0106 needs a cube base rewritten as 2^3 with an exponent t/6 and stays in hours; b-0131 converts a yearly formula to months; c-017 reads the factor for an exponent t/3. Here the exponent multiplies time and the unit changes."
+   "unlike": "b-0106 needs a cube base rewritten as 2^3 with an exponent t/6 and stays in hours; b-0131 converts a yearly formula to months; c-017 reads the factor for an exponent t/3. Here the exponent multiplies time and the unit changes.",
+   "review": {
+    "ok": true,
+    "note": "Changed the coefficient from 3.5 to 1.75: the key was 2, the same as the base, so a student who just read off the base got it right. Key is now 4; traps recomputed."
+   }
   },
   {
    "id": "b-nonlinear-functions-1008",
@@ -135,7 +164,11 @@
     "Reads \"5 more than\" as the width being 5 more than the length, then takes 2 off -> $V(x)=x(x+5)(x+3)$"
    ],
    "why_this_level": "Two translations, with x standing for the longer side and not for the width that the sentences are built on: level 2.",
-   "unlike": "b-0042 evaluates a given area function; no item in the skill builds a function from described dimensions. The numbers are never solved for, so it is not a nonlinear-equations item."
+   "unlike": "b-0042 evaluates a given area function; no item in the skill builds a function from described dimensions. The numbers are never solved for, so it is not a nonlinear-equations item.",
+   "review": {
+    "ok": true,
+    "note": "Checked at length 10: key 150, others 1200, 400, 1950. The bank has no other item that builds a volume function. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1009",
@@ -152,7 +185,11 @@
     "Uses the percent lost as the base -> $T(m)=160(0.05)^m+20$, where the difference falls by 95% each minute"
    ],
    "why_this_level": "One value to find first (the starting difference) and one translation (5% decrease to 0.95), then the constant added back. Each omission is a listed choice: level 2.",
-   "unlike": "b-two-variable-data-0233 asks about constants in a(b)^x + c for a cold drink; b-0099 shifts a coffee-temperature function in time; b-0181, b-0214 and b-0228 are abstract level 3 items. Here a full model is chosen from words."
+   "unlike": "b-two-variable-data-0233 asks about constants in a(b)^x + c for a cold drink; b-0099 shifts a coffee-temperature function in time; b-0181, b-0214 and b-0228 are abstract level 3 items. Here a full model is chosen from words.",
+   "review": {
+    "ok": true,
+    "note": "Checked T(0) = 180 and the ratio 0.95 for the difference. The two 160 choices both start at 180, so testing m = 0 does not settle it. Approved unchanged."
+   }
   },
   {
    "id": "b-nonlinear-functions-1010",
@@ -161,15 +198,19 @@
    "type": "mc",
    "subskill": "Use the domain of a square root function to fix the relation between two unknown constants, then evaluate.",
    "stem": "What is the value of $f(-3)$?",
-   "setup": "Prompt: \"The function $f$ is defined by $f(x)=\\sqrt{ax+b}$, where $a$ and $b$ are constants. The value of $f(x)$ is a real number only when $x\\le 6$. If $f(2)=8$, what is the value of $f(-3)$?\" (this wording holds the stem). Choices in increasing order: $3$, $9$, $12$ (KEY), $18$.",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=\\sqrt{ax+b}$, where $a$ and $b$ are constants. The value of $f(x)$ is a real number when $x\\le 6$ and is not a real number when $x>6$. If $f(2)=8$, what is the value of $f(-3)$?\" (this wording holds the stem). Choices in increasing order: $3$, $3\\sqrt{2}$, $12$ (KEY), $18$.",
    "solution": "ax + b must be 0 at the edge of the domain, x = 6, so 6a + b = 0 and b = -6a. Then f(x) = sqrt(a(x - 6)), with a negative. f(2) = 8 gives a(2 - 6) = 64, a = -16, b = 96. f(-3) = sqrt(-16(-3) + 96) = sqrt(144) = 12. Structure route: ax + b is proportional to the distance from 6, which goes from 4 to 9, so f is multiplied by sqrt(9/4) = 3/2, and 8(3/2) = 12.",
    "traps": [
     "THE SHORTCUT THAT FAILS: takes the domain x <= 6 to mean f(x) = sqrt(6 - x), so a = -1 and b = 6, and never checks f(2) = 8 -> sqrt(9) = $3$",
-    "Notices sqrt(6 - x) gives 2 at x = 2 and repairs it by adding 6, which is not of the form sqrt(ax + b) -> 3 + 6 = $9$",
-    "Scales the output itself by the ratio of the distances from 6, 9/4, and forgets the square root -> 8(9/4) = $18$"
+    "Finds b = -6a but forgets to square 8, so 2a + b = 8, a = -2, b = 12 -> sqrt(18) = $3\\sqrt{2}$",
+    "Treats f as if it changed at a constant rate: 8 over the 4 units from x = 6 to x = 2 is 2 per unit, so 9 units from 6 gives 2(9) = $18$"
    ],
-   "why_this_level": "Two unknown constants and a condition (\"only when x <= 6\") that has to be turned into the equation 6a + b = 0. The natural shortcut sqrt(6 - x) gives a listed choice, and nothing can be graphed until the condition has been translated: level 3. The arithmetic is short.",
-   "unlike": "b-0109 goes from a numeric formula to its domain; b-0166 has one constant fixed by one value; b-0195 counts integers in a domain. Here the domain is the condition and both constants are unknown. Not a parabola."
+   "why_this_level": "Two unknown constants and a condition (real for x <= 6 and not real for x > 6) that has to be turned into the equation 6a + b = 0. The natural shortcut sqrt(6 - x) gives a listed choice, and nothing can be graphed until the condition has been translated: level 3. The arithmetic is short.",
+   "unlike": "b-0109 goes from a numeric formula to its domain; b-0166 has one constant fixed by one value; b-0195 counts integers in a domain. Here the domain is the condition and both constants are unknown. Not a parabola.",
+   "review": {
+    "ok": true,
+    "note": "Solved: a = -16, b = 96, f(-3) = 12. Fixed the domain wording ('only when' did not say that every x <= 6 works). Replaced the contrived 9 with 3 sqrt 2, from forgetting to square 8, and gave 18 its natural source, constant-rate reasoning."
+   }
   }
  ]
 }

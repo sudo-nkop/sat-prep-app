@@ -7,16 +7,20 @@
    "difficulty": 3,
    "type": "mc",
    "subskill": "Describe every solution of a system with infinitely many solutions by a point whose coordinates depend on a parameter.",
-   "stem": "For each real number $r$, which of the following points lies on the graph of each equation in the $xy$-plane for the given system?",
+   "stem": "Which ordered pair $(x, y)$ is a solution to the given system for every real number $r$?",
    "setup": "Bare system, displayed one equation per line: $3x - 5y = 8$ and $10y = 6x - 16$. No context. Choices, all of the form (expression in $r$, expression in $r$): $(5r + 1, 3r - 1)$ [key]; $(3r + 1, 5r - 1)$; $(1 - 5r, 3r - 1)$; $(5r - 1, 3r + 1)$. Do not add any hint that the two lines are the same.",
-   "solution": "Rewrite the second equation: $6x - 10y = 16$, which is twice the first, so both graphs are the one line $3x - 5y = 8$. The point must satisfy that equation for every $r$. Substitute $(5r + 1, 3r - 1)$: $3(5r + 1) - 5(3r - 1) = 15r + 3 - 15r + 5 = 8$ for every $r$. The $r$ terms cancel, which is what 'for each real number $r$' requires. (Checked in Python for $r$ from $-3$ to $3$: the key always works.) The explanation should state the cancellation idea and say why one test value isn't enough. Second view worth one sentence: slope is $\\frac{3}{5}$, so $y$ gains 3 when $x$ gains 5.",
+   "solution": "Rewrite the second equation: $6x - 10y = 16$, which is twice the first, so both graphs are the one line $3x - 5y = 8$. The point must satisfy that equation for every $r$. Substitute $(5r + 1, 3r - 1)$: $3(5r + 1) - 5(3r - 1) = 15r + 3 - 15r + 5 = 8$ for every $r$. The $r$ terms cancel, which is what 'for every real number $r$' requires. (Checked in Python for $r$ from $-3$ to $3$: the key always works.) The explanation should state the cancellation idea and say why one test value isn't enough. Second view worth one sentence: slope is $\\frac{3}{5}$, so $y$ gains 3 when $x$ gains 5.",
    "traps": [
     "Tests only $r = 0$, which gives $(1, -1)$, a true solution; or reads the slope $\\frac{3}{5}$ as 'x changes by 3, y by 5' -> $(3r + 1, 5r - 1)$; substitution gives $8 - 16r$, equal to 8 only when $r = 0$",
     "Tests only $r = 0$ (again $(1, -1)$), or drops the sign when tracking the slope, so the point moves along a line of slope $-\\frac{3}{5}$ -> $(1 - 5r, 3r - 1)$; substitution gives $8 - 30r$",
     "Checks only that the $r$ terms cancel, or that the slope is $\\frac{3}{5}$, and slips on the signs of the constants -> $(5r - 1, 3r + 1)$; substitution gives $-8$ for every $r$, a parallel line"
    ],
    "why_this_level": "Claim that must hold in every case (rubric level 3), linked to recognising that the two equations are one line. Failing shortcut: testing the single value $r = 0$ leaves three of the four choices standing, all giving $(1, -1)$; checking only the slope leaves two.",
-   "unlike": "0183 (find the one point common to a family of lines), 0091, 0093, 0113, 0135 and 015 (find a constant that makes infinitely many solutions). Nothing in the inventory asks for the solution set in terms of a parameter."
+   "unlike": "0183 (find the one point common to a family of lines), 0091, 0093, 0113, 0135 and 015 (find a constant that makes infinitely many solutions). Nothing in the inventory asks for the solution set in terms of a parameter.",
+   "review": {
+    "ok": true,
+    "note": "Solved: the lines coincide, only the key gives 8 for every r (tested -3 to 3); traps give 8-16r, 8-30r and -8. Changed the stem: the old wording was that of a recognisable published item. Use the new stem as written. Shortcut r = 0 leaves three choices, so level 3 is fair."
+   }
   },
   {
    "id": "b-linear-systems-1002",
@@ -33,7 +37,11 @@
     "Counts the two variables, or the two values $x$ and $y$ of an ordered pair, as two solutions -> 'Exactly two' (two different lines can share at most one point)"
    ],
    "why_this_level": "Two short rearrangements and then a comparison; the missed distribution and the undivided constant each land on a listed choice.",
-   "unlike": "0042, 0046, 0053 and c-005 (equations already in standard or slope form), 0061 and 0062 (solve for a constant). Here variables are on both sides of both equations and there is no constant to find."
+   "unlike": "0042, 0046, 0053 and c-005 (equations already in standard or slope form), 0061 and 0062 (solve for a constant). Here variables are on both sides of both equations and there is no constant to find.",
+   "review": {
+    "ok": false,
+    "note": "Maths is right (zero solutions), but four live items already ask how many solutions a numeric system has (0042, 0046, 0053, c-005), so this is a template. Desmos shows two parallel lines at once, and 'Exactly two' is filler."
+   }
   },
   {
    "id": "b-linear-systems-1003",
@@ -50,7 +58,11 @@
     "Reads $2x - y = 4$ as having slope $-2$ because of the minus sign (its slope is 2) -> $2x - y = 4$; it meets the table's line at $(\\frac{9}{4}, \\frac{1}{2})$"
    ],
    "why_this_level": "Two linked steps: get slope and intercept from the table, then rule out the parallel-looking equation that is the same line.",
-   "unlike": "0045 (the first equation is given outright), 0067 and 0073 (tables, but asking where lines meet), 1010 in this set (reads the common point from a table of two lines)."
+   "unlike": "0045 (the first equation is given outright), 0067 and 0073 (tables, but asking where lines meet), 1010 in this set (reads the common point from a table of two lines).",
+   "review": {
+    "ok": true,
+    "note": "Table line is 2x + y = 5; 6x + 3y = 15 is the same line, 4x + 2y = 7 is parallel, the other two cross it at the stated points. Two choices have slope -2, so matching slope alone fails. Adds a real step beyond 0045."
+   }
   },
   {
    "id": "b-linear-systems-1004",
@@ -67,7 +79,11 @@
     "Reverses the order of the subtraction -> '20 more hours on the paintings than on the textiles'"
    ],
    "why_this_level": "The student must combine the meanings of two products and the direction of a subtraction; the count-only reading is a tempting listed choice.",
-   "unlike": "0075 (what one coordinate of the solution means), 0142 and 0158 (what a meeting point means), 0077 (what no solution means), 1007 in this set (meaning of one term, level 1). No item asks what an entire equation says."
+   "unlike": "0075 (what one coordinate of the solution means), 0142 and 0158 (what a meeting point means), 0077 (what no solution means), 1007 in this set (meaning of one term, level 1). No item asks what an entire equation says.",
+   "review": {
+    "ok": true,
+    "note": "Solution (15, 20) gives 180 and 160 hours, so the key is true and the other three are false in context. Differs from 0071 (meaning of a number) and 0075 (meaning of a coordinate). Keep the four choices parallel."
+   }
   },
   {
    "id": "b-linear-systems-1005",
@@ -76,7 +92,7 @@
    "type": "free-response",
    "subskill": "Write the missing second equation from a condition in words, then solve the system.",
    "stem": "How many visible-light images did the satellite send?",
-   "setup": "During one pass over a ground station, a weather satellite sent only visible-light images and infrared images. Each visible-light image is 4 megabytes in size, and each infrared image is 2 megabytes in size. The equation $4v + 2n = 560$ represents this situation, where $v$ is the number of visible-light images and $n$ is the number of infrared images sent. The total size, in megabytes, of the visible-light images was 3 times the total size, in megabytes, of the infrared images. Keep the words 'total size' in both places so the condition can't be read as a count.",
+   "setup": "During one pass over a ground station, a weather satellite sent only visible-light images and infrared images. Each visible-light image is 4 megabytes in size, and each infrared image is 2 megabytes in size. The total size of all the images was 560 megabytes. The equation $4v + 2n = 560$ represents this total, where $v$ is the number of visible-light images and $n$ is the number of infrared images sent. The total size, in megabytes, of the visible-light images was 3 times the total size, in megabytes, of the infrared images. Keep the words 'total size' in both places so the condition can't be read as a count.",
    "solution": "The condition compares megabytes: $4v = 3(2n)$. Substitute into the given equation: $3(2n) + 2n = 560$, so $8n = 560$ and $n = 70$. Then $4v = 420$ and $v = 105$. Check: $4(105) + 2(70) = 420 + 140 = 560$ and $420 = 3(140)$. Faster: the visible-light images make up $\\frac{3}{4}$ of 560 megabytes, or 420, and $420 \\div 4 = 105$. Answer 105; no other accepted form.",
    "traps": [
     "Compares counts instead of sizes, $v = 3n$: $14n = 560$, $n = 40$ -> enters 120",
@@ -84,7 +100,11 @@
     "Finds the visible-light total size and stops -> enters 420"
    ],
    "why_this_level": "One translation from words where the compared quantity is a product, not a variable; the natural slip gives a clean whole number.",
-   "unlike": "0051 and 0080 (one price or weight is a multiple of the other, so the variables themselves are compared), 0009 and 0138 (count and weighted total). Here no count total is given, one equation is supplied, and the ratio is between the two terms."
+   "unlike": "0051 and 0080 (one price or weight is a multiple of the other, so the variables themselves are compared), 0009 and 0138 (count and weighted total). Here no count total is given, one equation is supplied, and the ratio is between the two terms.",
+   "review": {
+    "ok": true,
+    "note": "v = 105, n = 70 checked; the count reading gives a clean 120. Repaired the setup: the stated equation now has its 560 megabytes explained, and it no longer claims to represent the situation before the second condition is given."
+   }
   },
   {
    "id": "b-linear-systems-1006",
@@ -101,7 +121,11 @@
     "Doesn't divide by the coefficient 4 after finding $x = 0$ -> enters 12"
    ],
    "why_this_level": "An unknown constant, but the matching terms $4y$ and 12 are in plain sight and one subtraction settles it, so it stays at 2. Desmos also shows it with a slider once the student thinks to try values of $a$.",
-   "unlike": "0218 (level 3: eliminates $ap$ from two equations), 0183 (common point of a family of lines), 0061 and 0062 (find the constant that gives no solution). Here the constant is never found, and the condition is for exactly one solution."
+   "unlike": "0218 (level 3: eliminates $ap$ from two equations), 0183 (common point of a family of lines), 0061 and 0062 (find the constant that gives no solution). Here the constant is never found, and the condition is for exactly one solution.",
+   "review": {
+    "ok": true,
+    "note": "y = 3 for every integer a from -9 to 19 except 5; a = 0 also works. One answer, short and structural. Level 2 is honest because one subtraction or a Desmos slider settles it."
+   }
   },
   {
    "id": "b-linear-systems-1007",
@@ -118,7 +142,11 @@
     "Interprets the whole left side $3c + 2w$, or the 14 -> 'The total distance, in miles, the biologist traveled'"
    ],
    "why_this_level": "One idea (speed times time is distance), no solving, and the definition of each variable is given.",
-   "unlike": "0075 (meaning of a solution coordinate), 0107 (solve a two-speed trip), c-011 and 0096 (current and wind), 1004 in this set (meaning of a whole difference equation, level 2)."
+   "unlike": "0075 (meaning of a solution coordinate), 0107 (solve a two-speed trip), c-011 and 0096 (current and wind), 1004 in this set (meaning of a whole difference equation, level 2).",
+   "review": {
+    "ok": true,
+    "note": "Solution (2, 4) checked: 6 + 8 = 14 miles. Each wrong choice names a different part of the equation (variable, coefficient, whole side). Not the same as 0071 or 1004. Level 1 is right."
+   }
   },
   {
    "id": "b-linear-systems-1008",
@@ -135,7 +163,11 @@
     "Treats 14 as the total number of devices instead of a difference -> $p + h = 14$ with the correct power equation"
    ],
    "why_this_level": "Two direct translations in the order the sentences give them, with nothing to solve.",
-   "unlike": "0070 (total count and weighted total, no comparison), 0008 and 0012 (solve a 'more than' problem, no set-up choice), 0082 (solve '12 fewer than twice')."
+   "unlike": "0070 (total count and weighted total, no comparison), 0008 and 0012 (solve a 'more than' problem, no set-up choice), 0082 (solve '12 fewer than twice').",
+   "review": {
+    "ok": true,
+    "note": "h = 5, p = 19 gives 1,510 watts. Each wrong system fails one stated condition. The comparison equation sets it apart from 0070."
+   }
   },
   {
    "id": "b-linear-systems-1009",
@@ -152,7 +184,11 @@
     "Multiplies $x$ instead of $y$ by 3: $3(4) + 2 = 14$ -> $x + 3y = 14$"
    ],
    "why_this_level": "One idea, a solution satisfies both equations, checked by direct substitution.",
-   "unlike": "0018 (find the pair that solves a given system), 0130 (find two constants from a given solution), 0128 (level 3: equivalent systems), 0044 and 0045 (pair an equation to get infinitely many or no solutions)."
+   "unlike": "0018 (find the pair that solves a given system), 0130 (find two constants from a given solution), 0128 (level 3: equivalent systems), 0044 and 0045 (pair an equation to get infinitely many or no solutions).",
+   "review": {
+    "ok": true,
+    "note": "Only the key holds at (4, 2); each wrong choice comes from the stated slip (swap, lost sign, coefficient on the wrong variable). Level 1 is right."
+   }
   },
   {
    "id": "b-linear-systems-1010",
@@ -169,7 +205,11 @@
     "Sees 7 in both $y$ columns and uses the row where line $q$ has it -> $(6, 7)$, which is on line $q$ only (line $p$ is at 19)"
    ],
    "why_this_level": "One idea read directly from a table, no algebra; the only decision is that the match must be within one row.",
-   "unlike": "0067 (table for one line, equation for the other), 0073 (two rental companies, the meeting point isn't in the table), 1003 in this set (table of one line, no-solution partner)."
+   "unlike": "0067 (table for one line, equation for the other), 0073 (two rental companies, the meeting point isn't in the table), 1003 in this set (table of one line, no-solution partner).",
+   "review": {
+    "ok": true,
+    "note": "Table values match y = 3x + 1 and y = -3x + 25; only the row x = 4 agrees. The repeated 7 makes (2, 7) and (6, 7) real misreadings. Simple, but asks for a decision that no live level 1 item asks for."
+   }
   }
  ]
 }
