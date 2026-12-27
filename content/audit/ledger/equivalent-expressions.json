@@ -33,7 +33,78 @@
    "b-equivalent-expressions-0201",
    "b-equivalent-expressions-0202",
    "b-equivalent-expressions-0204",
-   "b-equivalent-expressions-0061"
+   "b-equivalent-expressions-0061",
+   "b-equivalent-expressions-0062",
+   "b-equivalent-expressions-0063",
+   "b-equivalent-expressions-0064",
+   "b-equivalent-expressions-0065",
+   "b-equivalent-expressions-0066",
+   "b-equivalent-expressions-0067",
+   "b-equivalent-expressions-0068",
+   "b-equivalent-expressions-0069",
+   "b-equivalent-expressions-0070",
+   "b-equivalent-expressions-0072",
+   "b-equivalent-expressions-0075",
+   "b-equivalent-expressions-0080",
+   "b-equivalent-expressions-0081",
+   "b-equivalent-expressions-0082",
+   "b-equivalent-expressions-0091",
+   "b-equivalent-expressions-0092",
+   "b-equivalent-expressions-0094",
+   "b-equivalent-expressions-0095",
+   "b-equivalent-expressions-0096",
+   "b-equivalent-expressions-0097",
+   "b-equivalent-expressions-0099",
+   "b-equivalent-expressions-0100",
+   "b-equivalent-expressions-0104",
+   "b-equivalent-expressions-0105",
+   "b-equivalent-expressions-0106",
+   "b-equivalent-expressions-0107",
+   "b-equivalent-expressions-0108",
+   "b-equivalent-expressions-0109",
+   "b-equivalent-expressions-0110",
+   "b-equivalent-expressions-0112",
+   "b-equivalent-expressions-0138",
+   "b-equivalent-expressions-0151",
+   "b-equivalent-expressions-0153",
+   "b-equivalent-expressions-0155",
+   "b-equivalent-expressions-0158",
+   "b-equivalent-expressions-0159",
+   "b-equivalent-expressions-0161",
+   "b-equivalent-expressions-0166",
+   "b-equivalent-expressions-0198",
+   "b-equivalent-expressions-0200",
+   "b-equivalent-expressions-0001",
+   "b-equivalent-expressions-0002",
+   "b-equivalent-expressions-0003",
+   "b-equivalent-expressions-0005",
+   "b-equivalent-expressions-0006",
+   "b-equivalent-expressions-0007",
+   "b-equivalent-expressions-0009",
+   "b-equivalent-expressions-0010",
+   "b-equivalent-expressions-0011",
+   "b-equivalent-expressions-0012",
+   "b-equivalent-expressions-0013",
+   "b-equivalent-expressions-0014",
+   "b-equivalent-expressions-0015",
+   "b-equivalent-expressions-0016",
+   "b-equivalent-expressions-0017",
+   "b-equivalent-expressions-0019",
+   "b-equivalent-expressions-0020",
+   "b-equivalent-expressions-0021",
+   "b-equivalent-expressions-0022",
+   "b-equivalent-expressions-0031",
+   "b-equivalent-expressions-0033",
+   "b-equivalent-expressions-0035",
+   "b-equivalent-expressions-0037",
+   "b-equivalent-expressions-0039",
+   "b-equivalent-expressions-0041",
+   "b-equivalent-expressions-0042",
+   "b-equivalent-expressions-0043",
+   "b-equivalent-expressions-0046",
+   "b-equivalent-expressions-0047",
+   "b-equivalent-expressions-0048",
+   "b-equivalent-expressions-0051"
   ]
  },
  "changed": {
@@ -223,6 +294,297 @@
    ],
    "why": "Re-expanding a cubic in powers of (x - 1) and asking for the sum of the coefficients is the contest 'plug in the value that makes every power 1' trick. The SAT doesn't use this form; without the trick it is a long cubic expansion, and no small edit changes that idea.",
    "night": "1227"
+  },
+  "b-equivalent-expressions-0071": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third plain sum of two fractions with unlike linear denominators. It repeats the cross-multiply-and-add step of 3/x + 2/(x+1) and x/(x-2) - 4/(x+2) with new numbers; those two have choices that catch the usual slips, while this one only asks for the constant 8 - 15.",
+   "dup_of": [
+    "b-equivalent-expressions-0069",
+    "b-equivalent-expressions-0070"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0076": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Another area-as-product-of-binomials item asking for the x-coefficient. The bank already has the rectangle (x+3)(x-2), the square tile (x+5) asking for b, and (x-6)(x+2) asking for b; the leading 3 adds nothing new.",
+   "dup_of": [
+    "b-equivalent-expressions-0011",
+    "b-equivalent-expressions-0018",
+    "b-equivalent-expressions-0021"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0077": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Uses the same 2x^2 + 12x = 2(x+3)^2 - 18 as the live question asking for an equivalent form of 2x^2 + 12x + 5, so both reduce to comparing the constant with 18. New numbers separate them; the key stays 7.",
+   "patch": {
+    "prompt": [
+     [
+      "2x^2 + 12x + 25",
+      "3x^2 + 18x + 34"
+     ]
+    ],
+    "choices.A": "$25$",
+    "choices.B": "$43$",
+    "choices.C": "$61$",
+    "explanation": "The $x^2$-coefficients give $a = 3$. Then $3(x+3)^2 = 3(x^2 + 6x + 9) = 3x^2 + 18x + 27$, which matches the $x$-term. For the constants to match, $27 + b = 34$, so $b = 7$.",
+    "rationales.A": "This subtracts $9$ from $34$ to get $25$, forgetting that the $9$ from $(x+3)^2$ is multiplied by $a = 3$.",
+    "rationales.B": "This adds $9$ to $34$ to get $43$ instead of subtracting, and it also forgets to multiply the $9$ by $a = 3$.",
+    "rationales.C": "This adds $27$ to $34$ to get $61$; the $27$ is already part of the left side, so it must be subtracted."
+   },
+   "dup_of": [
+    "b-equivalent-expressions-0098"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0078": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0079": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Plain subtraction of one trinomial from another, the same task as (4x^2 - 3x + 5) - (2x^2 + 6x - 1) with halves that combine to a whole number. The two-variable subtraction and the trinomial sum also cover combining like terms.",
+   "dup_of": [
+    "b-equivalent-expressions-0001",
+    "b-equivalent-expressions-0015",
+    "c-equivalent-expressions-006"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0093": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "The overlap with 0154 is real, but (8x^15)^(2/3) becomes a near-duplicate of live c-020, (8x^6)^(2/3), with the same 8^(2/3)=4 step. (32x^25)^(2/5) = 4x^10 avoids both and keeps 14.",
+   "patch": {
+    "prompt": [
+     [
+      "(16x^8)^{\\frac{3}{4}}",
+      "(32x^{25})^{\\frac{2}{5}}"
+     ]
+    ],
+    "explanation": "Apply the exponent to each factor. $32^{\\frac{2}{5}} = \\left(\\sqrt[5]{32}\\right)^2 = 2^2 = 4$, and $(x^{25})^{\\frac{2}{5}} = x^{25\\cdot\\frac{2}{5}} = x^{10}$. So $a = 4$, $b = 10$, and $a + b = 14$."
+   },
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0098": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Completes the square on 2x^2 + 12x + 5, while b-equivalent-expressions-0077 does it on 2x^2 + 12x + 25 with the same 2(x + 3)^2, the same subtraction of 18 and the same slips (subtract only 9, add 18). Only the constant term differs.",
+   "dup_of": [
+    "b-equivalent-expressions-0077"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0102": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0103": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Divide by a linear binomial and write quotient plus remainder: questions 6, 7, 8 and 9 all do this. This one is a plain quadratic over x + 3, the same division as 0104, and lacks the missing-term trap of 0105 or the non-monic divisor of 0106.",
+   "dup_of": [
+    "b-equivalent-expressions-0104",
+    "b-equivalent-expressions-0106"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0111": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Rewrites a power of 4 in base 2 and subtracts linear exponents, exactly as in 0138 (4^{x+1}/2^{x-3}) with the same sign trap; 0107 is the product version. A third copy adds nothing, and substituting x = 1 gives 8 = 2^3 at once.",
+   "dup_of": [
+    "b-equivalent-expressions-0138",
+    "b-equivalent-expressions-0107"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0154": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "template"
+   ],
+   "why": "Contains (16x^8)^{3/4} from b-equivalent-expressions-0093 number for number, giving the same 8x^6; the only addition is y^{-4}. c-equivalent-expressions-020, (8x^6)^{2/3}, is the same drill again.",
+   "dup_of": [
+    "b-equivalent-expressions-0093",
+    "c-equivalent-expressions-020"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0184": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0190": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0193": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0196": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0199": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0008": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Pulling the greatest common factor out of a short polynomial is already done by 4x^3 - 8x^2 + 12x and by 4x^2 + 12x = ax(x + b); this is the same single step with new numbers.",
+   "dup_of": [
+    "b-equivalent-expressions-0019",
+    "c-equivalent-expressions-004"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third expansion of two monic binomials with opposite signs, after (x + 5)(x - 3) and the (x + 3)(x - 2) rectangle; it only asks for the middle coefficient, the same step those two test.",
+   "dup_of": [
+    "b-equivalent-expressions-0003",
+    "b-equivalent-expressions-0011"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0032": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Bare numerical evaluation: typing 8^(2/3) into Desmos returns 4, so no understanding of rational exponents is tested. The exam asks this skill with a variable base or an unknown exponent, and the bank already covers that in several items.",
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0036": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same formula A = (1/2)bh, same variable solved for and same answer h = 2A/b as a live question in linear equations in one variable; a student who has done one has done the other.",
+   "dup_of": [
+    "b-linear-equations-one-var-0050"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0038": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Pure arithmetic with numerical bases: typing 5^7/5^5 + 7^0 into Desmos gives 26 with no exponent rule needed. It joins two unrelated rules in a worksheet drill, and the exam doesn't ask for bare evaluation like this.",
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0040": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third bare use of the difference-of-squares identity with no added idea: 4x^2-25 factors it and (3x-4)(3x+4) expands it. Here the factored form is already given, so the student only takes the square root of 49.",
+   "dup_of": [
+    "b-equivalent-expressions-0014",
+    "b-equivalent-expressions-0041"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0044": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0045": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same formula P = 2l + 2w solved for w, with the same key (P-2l)/2 and two identical wrong choices, as a live question in linear equations in one variable; only the wording of the stem differs.",
+   "dup_of": [
+    "b-linear-equations-one-var-0048"
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0049": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0050": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-equivalent-expressions-0052": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -235,11 +597,35 @@
    "night": "1227",
    "batch": "equivalent-expressions-02",
    "text": "The batch leans heavily on matching coefficients with 'for all values of x' or 'is equivalent to' and on rational expressions that cancel or leave a remainder; rearranging formulas with the unknown in a denominator (0101, 0157, open-PR 0502) is close to its limit. The best items add a condition that settles the answer: r > 0 giving an inequality for c, the hidden common factor in 0183 and 0201, the doubling time hidden among true equivalents in 0188, and n - m in terms of k in 0204. Replacements should favour interpreting an equivalent form in context, growth forms with a base other than 1.21, answers in terms of other constants, and must-be-true claims about signs or factors."
+  },
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-03",
+   "text": "Correct and cleanly explained, but it leans on routine drills: expanding binomials, combining like terms and adding fractions with linear denominators all recur across the bank, and nothing here reaches a real hard level. The best items make structure matter: the cubic identity with p and q, factoring by grouping, and the difference of two squared binomials, each with wrong choices that come from a traceable slip. The theater revenue item shares its story with a harder live one, so avoid more ticket pricing. Replacements should use unknown constants, answers written in terms of other constants, substitution of a repeated expression, or a form chosen because it shows a stated quantity."
+  },
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-04",
+   "text": "No key errors, and every wrong choice traces to a real slip. The weakness is repetition: bare 'Which expression is equivalent to' drills on completing the square, division with remainder, common-base exponents and (16x^8)^{3/4}, often with the same numbers as other batches. The best items have a condition or a structural idea: 0102 (collect a variable from both sides of a fraction), 0153 (nested radicals), 0158 (a ratio from one equation), 0166 (where a cancelled form differs). Replacements should use unknown constants matched for all x, choosing the form that displays a requested feature, answers in terms of other constants, and short contexts whose expressions need interpreting. Avoid base 1.21, 2x^2 + 12x and more plain long division."
+  },
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-05",
+   "text": "The batch splits in two. Items 1 to 7 are strong: each turns an identity into equations for unknown constants or uses structure (numerators as differences of squares in the root of x, two forms of one quadratic), and the numbers stay small. Items 8 to 24 are one-step drills that over-use expanding monic binomials, adding or subtracting polynomials, common factors and exponent rules. Replacements should not be more bare expansions. Better easy ideas: interpreting a rewritten expression in context, rational expressions with a common factor, or an easy item with a constant to match. Keep wrong choices that each come from one named slip."
+  },
+  {
+   "night": "1227",
+   "batch": "equivalent-expressions-06",
+   "text": "This batch is almost entirely one-step level 1 work: single exponent rules, common factors, difference of squares, and textbook formulas solved for a letter that linear-equations-one-var already covers. Its best questions add a small decision: the cabin cost split among n friends, the subtraction where the minus sign must reach both terms, and (x+2)^2 - 9, where each wrong choice is a real slip. Replacements should avoid number-only evaluation that Desmos settles and more school formulas. The skill needs easy and medium items in short contexts, rewriting that reveals a quantity's meaning, unfamiliar formulas with the target variable in two terms, and unknown constants matched across equivalent forms."
   }
  ],
  "batches": [
   "01",
-  "02"
+  "02",
+  "03",
+  "04",
+  "05",
+  "06"
  ],
  "ratings": {
   "c-equivalent-expressions-008": [
@@ -331,6 +717,91 @@
    3,
    2,
    3
+  ],
+  "b-equivalent-expressions-0063": [
+   2,
+   1,
+   1
+  ],
+  "b-equivalent-expressions-0065": [
+   2,
+   1,
+   2
+  ],
+  "b-equivalent-expressions-0067": [
+   2,
+   1,
+   1
+  ],
+  "b-equivalent-expressions-0068": [
+   2,
+   1,
+   2
+  ],
+  "b-equivalent-expressions-0069": [
+   2,
+   1,
+   2
+  ],
+  "b-equivalent-expressions-0081": [
+   2,
+   1,
+   1
+  ],
+  "b-equivalent-expressions-0092": [
+   2,
+   1,
+   2
+  ],
+  "b-equivalent-expressions-0097": [
+   2,
+   1,
+   1
+  ],
+  "b-equivalent-expressions-0105": [
+   2,
+   3,
+   2
+  ],
+  "b-equivalent-expressions-0153": [
+   2,
+   3,
+   2
+  ],
+  "b-equivalent-expressions-0198": [
+   2,
+   3,
+   2
+  ],
+  "b-equivalent-expressions-0200": [
+   2,
+   3,
+   2
+  ],
+  "b-equivalent-expressions-0017": [
+   1,
+   2,
+   1
+  ],
+  "b-equivalent-expressions-0022": [
+   1,
+   2,
+   1
+  ],
+  "b-equivalent-expressions-0031": [
+   1,
+   2,
+   1
+  ],
+  "b-equivalent-expressions-0037": [
+   1,
+   2,
+   1
+  ],
+  "b-equivalent-expressions-0051": [
+   1,
+   2,
+   1
   ]
  }
 }

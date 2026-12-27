@@ -375,6 +375,150 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style] The answer turns on a parity trick: x + y and x - y must be both even or both odd, so the corner value 20 drops to 19. Parity of integer sums is contest number theory the SAT never tests, and without the integer condition the key becomes 20, so a small edit cannot save it."
+  },
+  {
+   "id": "b-linear-inequalities-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A caterer has a budget of $\\$600$ for food for an event. The caterer has already bought $18$ trays of pasta at $\\$22$ per tray and will spend the rest on sandwich platters that cost $\\$35$ each. What is the greatest number of sandwich platters the caterer can buy without going over budget?",
+   "choices": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$9$",
+    "D": "$17$"
+   },
+   "answer": "B",
+   "explanation": "The pasta costs $18 \\times 22 = \\$396$, so the platters $p$ must satisfy $396 + 35p \\le 600$, which gives $35p \\le 204$ and $p \\le 5.83$. The number of platters must be a whole number, so round down: the caterer can buy at most $5$ platters, costing $\\$175$.",
+   "rationales": {
+    "A": "This rounds $204 \\div 35 \\approx 5.83$ up, but $6$ platters cost $\\$210$, which is more than the $\\$204$ left in the budget.",
+    "C": "This divides the remaining $\\$204$ by the pasta price of $\\$22$ instead of the platter price of $\\$35$, mixing up the two items.",
+    "D": "This divides the full $\\$600$ by $\\$35$ and ignores the $\\$396$ already spent on pasta trays."
+   },
+   "source": "original",
+   "reject_reason": "[template] Subtract a fixed amount already spent, divide by a unit price, round down: identical maths to the T-shirt setup-fee, entry-fee and rose-bush questions; only the story and one extra multiplication differ."
+  },
+  {
+   "id": "b-linear-inequalities-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A student club has a goal of raising at least $\\$1{,}000$. It has already sold $30$ shirts for $\\$12$ each and will sell mugs for $\\$9$ each. What is the least number of mugs the club must sell to meet its goal?",
+   "choices": {
+    "A": "$53$",
+    "B": "$71$",
+    "C": "$72$",
+    "D": "$112$"
+   },
+   "answer": "C",
+   "explanation": "The shirts raised $30 \\times 12 = \\$360$, so the number of mugs $m$ must satisfy $360 + 9m \\ge 1{,}000$, which gives $9m \\ge 640$ and $m \\ge 71.1$. A partial mug cannot be sold, and $71$ is too few, so round up: the least number is $72$, which brings the total to $\\$1{,}008$.",
+   "rationales": {
+    "A": "This divides the remaining $\\$640$ by the shirt price of $\\$12$ rather than the mug price of $\\$9$.",
+    "B": "This rounds $640 \\div 9 \\approx 71.1$ down, but $71$ mugs raise only $\\$639$, which leaves the club $\\$1$ short of the goal.",
+    "D": "This ignores the $\\$360$ already raised from shirts and finds how many mugs alone would reach $\\$1{,}000$."
+   },
+   "source": "original",
+   "reject_reason": "[template, wrong-explanation] Same as the uniforms fundraiser (raised some, need at least a goal, sell items, round up) and the feed-bag question, with the same wrong choices: rounded down, ignored the amount already raised. Also, dividing by the shirt price gives 53.3, which rounds up to 54, not the listed 53."
+  },
+  {
+   "id": "b-linear-inequalities-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A greenhouse manager plants $x$ tomato plants and $y$ pepper plants. Space limits require $3x + 2y \\le 120$, and the daily water supply requires $2x + 3y \\le 110$. Which of the following pairs $(x, y)$ satisfies both inequalities?",
+   "choices": {
+    "A": "$(25, 20)$",
+    "B": "$(36, 8)$",
+    "C": "$(10, 32)$",
+    "D": "$(34, 20)$"
+   },
+   "answer": "A",
+   "explanation": "Substitute $(25, 20)$: space is $3(25) + 2(20) = 75 + 40 = 115 \\le 120$, and water is $2(25) + 3(20) = 50 + 60 = 110 \\le 110$. The water value equals the limit, which is allowed because the symbol is $\\le$. So $(25, 20)$ satisfies both inequalities.",
+   "rationales": {
+    "B": "The water use is $96$, which is allowed, but the space needed is $108 + 16 = 124$, which exceeds $120$.",
+    "C": "The space needed is $94$, which is allowed, but the water use is $20 + 96 = 116$, which exceeds $110$.",
+    "D": "This pair fails both limits: it needs $142$ units of space and $128$ units of water."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two inequalities are handed over with a planting or production story and the student only plugs four pairs in; the wheat-and-barley and bakery questions already do exactly this, and nothing here adds a further idea."
+  },
+  {
+   "id": "b-linear-inequalities-0081",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the greatest value of $x$ that satisfies $-2(3x + 1) \\ge 4x - 37$?",
+   "answer": "7/2",
+   "accept": [
+    "3.5"
+   ],
+   "explanation": "Distribute: $-6x - 2 \\ge 4x - 37$. Add $6x$ and add $37$ to both sides: $35 \\ge 10x$. Divide by $10$: $x \\le 3.5$. The symbol includes equality, so the greatest value is $\\frac{7}{2}$, or $3.5$. Check: both sides equal $-23$ when $x = 3.5$.",
+   "source": "original",
+   "reject_reason": "[template] A bare 'greatest/least value of x that satisfies' drill with variables on both sides; two others with the same stem and the same steps stay, and the negative factor never even forces a sign reversal in the given solution."
+  },
+  {
+   "id": "b-linear-inequalities-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "How many integers $x$ satisfy $-7 < 3x + 2 \\le 20$?",
+   "answer": "9",
+   "explanation": "Subtract $2$ from all three parts: $-9 < 3x \\le 18$. Divide by $3$: $-3 < x \\le 6$. The integers in this range are $-2, -1, 0, 1, 2, 3, 4, 5, 6$; $-3$ is excluded because the left symbol is strict. That is $9$ integers.",
+   "source": "original",
+   "reject_reason": "[template] Counts the integers in a compound inequality around 3x plus a constant with one strict end, the same task and the same endpoint trap as the 3x - 2 question and the (n + 5)/2 question that stay."
+  },
+  {
+   "id": "b-linear-inequalities-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "Which of the following ordered pairs $(x, y)$ is NOT a solution to the inequality $3x - 2y \\ge 6$?",
+   "choices": {
+    "A": "$(4, 3)$",
+    "B": "$(2, 0)$",
+    "C": "$(5, 5)$",
+    "D": "$(0, -4)$"
+   },
+   "answer": "C",
+   "explanation": "Substitute each pair into $3x - 2y$. For $(5, 5)$: $15 - 10 = 5$, and $5 \\ge 6$ is false, so it is not a solution. The other pairs give $6$, $6$, and $8$, which all satisfy $\\ge 6$.",
+   "rationales": {
+    "A": "Substituting gives $12 - 6 = 6$, and $6 \\ge 6$ is true because the symbol includes equality, so this pair is a solution.",
+    "B": "Substituting gives $6 - 0 = 6$, which satisfies $\\ge 6$; a point on the boundary line is a solution here.",
+    "D": "Substituting gives $0 - 2(-4) = 8$, and $8 \\ge 6$; subtracting a negative $y$-term increases the left side."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third bare item that only asks students to substitute four ordered pairs into one inequality in standard or slope form; 0018 already asks which pair is NOT a solution to 3x + 2y <= 12."
+  },
+  {
+   "id": "b-linear-inequalities-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the greatest value of $x$ that satisfies $\\frac{1}{4} \\le 3 - \\frac{x}{2} \\le \\frac{5}{4}$?",
+   "answer": "11/2",
+   "explanation": "Subtract 3 from all three parts: $-\\frac{11}{4} \\le -\\frac{x}{2} \\le -\\frac{7}{4}$. Multiply all parts by $-2$, which reverses both symbols: $\\frac{11}{2} \\ge x \\ge \\frac{7}{2}$. So $\\frac{7}{2} \\le x \\le \\frac{11}{2}$. The greatest value is $\\frac{11}{2}$, which comes from the left part of the original inequality, not the right part, because multiplying by a negative number swaps the ends.",
+   "accept": [
+    "5.5"
+   ],
+   "source": "original",
+   "reject_reason": "[template] Same routine as two questions that stay: a three-part inequality with a negative x-term, where students subtract the constant, multiply by a negative and read off an endpoint. Only the fractions are new."
   }
  ]
 }

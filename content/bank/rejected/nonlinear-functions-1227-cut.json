@@ -333,6 +333,30 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style] Counts integers inside a count of integers: the student must bound k so that exactly 7 lattice points satisfy the inequality, then count the integer k. All the difficulty is in which endpoint is strict (k=0 fails, k=7 works), which is a contest device and not something the SAT asks of a quadratic function."
+  },
+  {
+   "id": "b-nonlinear-functions-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-4x+7$ and $g(x)=2x+k$, where $k$ is a constant. If the graphs of $y=f(x)$ and $y=g(x)$ in the $xy$-plane have no points in common, what is the greatest possible integer value of $k$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$-2$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "answer": "A",
+   "explanation": "The graphs meet where $x^2-4x+7=2x+k$, or $x^2-6x+(7-k)=0$. They have no common point when this equation has no real solution, so the discriminant is negative: $36-4(7-k)<0$, which simplifies to $8+4k<0$, or $k<-2$. The greatest integer less than $-2$ is $-3$.",
+   "rationales": {
+    "B": "For $k=-2$ the discriminant is $0$, so the line is tangent to the parabola and they share one point.",
+    "C": "This forgets to move $2x$ to the left side, using $x^2-4x+(7-k)=0$, so $k<3$ and the greatest integer is $2$.",
+    "D": "This is the boundary from the equation that leaves out the $2x$ term, and it also includes the boundary value."
+   },
+   "source": "original",
+   "reject_reason": "[template] Setting a parabola equal to a line and requiring a negative discriminant to bound an unknown constant is already asked twice in nonlinear-equations with new numbers (2x^2-4x+c against 4x-3, and -2x^2+8x+c against y=3); the function names add nothing to it."
   }
  ]
 }

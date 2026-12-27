@@ -141,6 +141,119 @@
     "D": "This removes only 80, missing that 20 is below the lower boundary $32 - 1.5(7) = 21.5$, and it also misses the second round."
    },
    "reject_reason": "[out-of-scope, not-sat-style] It applies the 1.5 x IQR outlier rule, which is off the test, again and again until nothing is removed: three rounds of quartiles and fences. This is long arithmetic on an untested procedure."
+  },
+  {
+   "id": "b-one-variable-data-0001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "Five students in a chemistry class earned the following scores on a quiz: 78, 85, 92, 70, and 85. What is the mean of these five scores?",
+   "choices": {
+    "A": "85",
+    "B": "82",
+    "C": "81",
+    "D": "102.5"
+   },
+   "answer": "B",
+   "explanation": "The mean is the sum of the values divided by the number of values. The sum is $78+85+92+70+85=410$, and there are 5 scores, so the mean is $410\\div 5=82$.",
+   "rationales": {
+    "A": "This is the median and the mode of the scores, not the mean; the mean requires adding all five scores and dividing by 5.",
+    "C": "This is the average of only the lowest and highest scores, 70 and 92, which ignores the other three scores in the list.",
+    "D": "This divides the total of 410 by 4 instead of by 5, using the wrong count of scores."
+   },
+   "reject_reason": "[template] Bare 'find the mean of a short list' drill with no other idea; the bank has the same one-step form with new numbers in 0022 (also five values), 0015 and c-001, and a template is allowed at most twice."
+  },
+  {
+   "id": "b-one-variable-data-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "In an engineering lab, the daily temperatures inside a test chamber were recorded in degrees Celsius. The data have a mean of $20$, a median of $18$, a standard deviation of $5$, and a range of $15$. Each temperature is converted to degrees Fahrenheit using $F = 1.8C + 32$. Which of the following is true about the temperatures in degrees Fahrenheit?",
+   "choices": {
+    "A": "The mean is $52$.",
+    "B": "The standard deviation is $41$.",
+    "C": "The standard deviation is $5$.",
+    "D": "The range is $27$."
+   },
+   "answer": "D",
+   "explanation": "Converting multiplies every value by 1.8 and then adds 32. Measures of center (mean, median) undergo both steps: the mean becomes $1.8(20) + 32 = 68$. Measures of spread (range, standard deviation) are multiplied by 1.8 but unaffected by adding 32. So the range becomes $1.8 \\times 15 = 27$, and the standard deviation becomes 9. Only the statement about the range is true.",
+   "rationales": {
+    "A": "This adds 32 to the mean but skips multiplying by 1.8; the converted mean is $1.8(20) + 32 = 68$.",
+    "B": "This applies the whole formula to the standard deviation, but adding 32 shifts every value and does not change spread, so it is $1.8(5) = 9$.",
+    "C": "This assumes the conversion does not affect spread, but multiplying every value by 1.8 multiplies the standard deviation by 1.8."
+   },
+   "reject_reason": "[template] Third version of transforming every value by a multiplier plus a constant and tracking center against spread; b-0093 already uses the same formula F = 1.8C + 32 with a mean and standard deviation, and b-0124 covers scale-then-shift for the standard deviation."
+  },
+  {
+   "id": "b-one-variable-data-0135",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "type": "free-response",
+   "prompt": "A research lab measured the concentration of a compound, in milligrams per liter, in 50 water samples, and the mean concentration was 7.2. Later, the lab learned that 10 of the samples came from a contaminated batch and removed them from the data. The mean concentration of the 10 removed samples was 9.0. What is the mean concentration, in milligrams per liter, of the remaining 40 samples?",
+   "answer": "6.75",
+   "explanation": "The total for all 50 samples is $50 \\times 7.2 = 360$. The 10 removed samples total $10 \\times 9.0 = 90$. The remaining 40 samples total $360 - 90 = 270$, so their mean is $\\frac{270}{40} = 6.75$ milligrams per liter. The mean drops because the removed samples were above the original mean.",
+   "accept": [
+    "27/4"
+   ],
+   "reject_reason": "[template] Whole-group mean plus one subgroup mean, find the mean of the rest: exactly the total-minus-part computation of b-0068 (100 bolts, 40 from machine 1) and c-004 (five numbers, three of them known), with only new numbers and a new story. Item 7 here extends it to three groups."
+  },
+  {
+   "id": "b-one-variable-data-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "The five-number summary of the delivery times, in minutes, for 100 orders from a restaurant is: minimum 10, first quartile 25, median 40, third quartile 55, and maximum 120. The restaurant calls a delivery time unusually long if it is greater than the third quartile plus 1.5 times the interquartile range. Delivery times greater than which value are unusually long?",
+   "choices": {
+    "A": "45",
+    "B": "85",
+    "C": "100",
+    "D": "220"
+   },
+   "answer": "C",
+   "explanation": "The interquartile range is $55 - 25 = 30$. One and a half times that is $1.5 \\times 30 = 45$. Adding this to the third quartile gives $55 + 45 = 100$. So delivery times greater than 100 minutes are unusually long; the maximum of 120 minutes is one of them.",
+   "rationales": {
+    "A": "This is only 1.5 times the interquartile range, $1.5 \\times 30$; it still needs to be added to the third quartile.",
+    "B": "This adds 1.5 times the interquartile range to the median, 40, instead of to the third quartile, 55.",
+    "D": "This uses 1.5 times the range, $1.5 \\times 110$, instead of 1.5 times the interquartile range."
+   },
+   "reject_reason": "[out-of-scope] The whole question is the 1.5 x IQR outlier fence, which the Digital SAT does not test; because the stem spells the rule out, what is left is plugging 55 + 1.5(30) into a given formula."
+  },
+  {
+   "id": "b-one-variable-data-0225",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 2,
+   "source": "original",
+   "prompt": "A data set consists of the 9 numbers 6, 15, 16, 17, 18, 20, 21, 23, and 40. The first quartile is the median of the numbers less than the median, the third quartile is the median of the numbers greater than the median, and a number is an outlier if it is more than 1.5 times the interquartile range above the third quartile or below the first quartile. Every number that is an outlier in this data set is removed. Compared with the original data set, how do the mean and the median of the remaining numbers change?",
+   "choices": {
+    "A": "The mean decreases, and the median decreases.",
+    "B": "The mean decreases, and the median does not change.",
+    "C": "The mean decreases, and the median increases.",
+    "D": "The mean increases, and the median increases."
+   },
+   "answer": "A",
+   "explanation": "The median is 18. The numbers less than 18 are 6, 15, 16, 17, so the first quartile is 15.5; the numbers greater than 18 are 20, 21, 23, 40, so the third quartile is 22. The interquartile range is 6.5, and the boundaries are $15.5 - 9.75 = 5.75$ and $22 + 9.75 = 31.75$. Only 40 is an outlier; 6 is not, since $6 > 5.75$. Removing 40 leaves 8 numbers with mean $\\frac{136}{8} = 17$, less than the original mean $\\frac{176}{9} \\approx 19.6$, and median $\\frac{17 + 18}{2} = 17.5$, less than 18. Both decrease.",
+   "rationales": {
+    "B": "This happens only if 6 is also removed, but 6 is above the lower boundary 5.75; removing just 40 leaves 8 numbers whose median is 17.5.",
+    "C": "This takes the new median as the mean of 18 and 20, but after 40 is removed, the middle two of the 8 numbers are 17 and 18.",
+    "D": "This treats 6 as the only outlier; 6 is above the lower boundary 5.75, while 40 is above the upper boundary 31.75 and its removal lowers both measures."
+   },
+   "reject_reason": "[out-of-scope] The whole question turns on applying the 1.5 x IQR outlier rule to both ends, which the Digital SAT doesn't test. Without the rule it is only 'remove the high value from nine numbers', which 0052, 0074 and 0083 already ask, so an edit can't save it."
   }
  ]
 }

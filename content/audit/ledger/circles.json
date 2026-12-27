@@ -101,7 +101,14 @@
    "b-circles-0156",
    "b-circles-0157",
    "b-circles-0159",
-   "b-circles-0161"
+   "b-circles-0161",
+   "b-circles-0166",
+   "b-circles-0167",
+   "b-circles-0168",
+   "b-circles-0170",
+   "b-circles-0171",
+   "b-circles-0174",
+   "b-circles-0185"
   ]
  },
  "changed": {
@@ -328,6 +335,149 @@
     "c-circles-008"
    ],
    "night": "1227"
+  },
+  "b-circles-0173": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Distance from an outside point to the center minus the radius, exactly as in b-circles-0171, with a 30-40-50 triple in place of 6-8-10. The greatest-distance items 0172 and 0174 use the same step with a plus sign, so this is the fourth of the family, and its center at the origin makes it the plainest.",
+   "dup_of": [
+    "b-circles-0171",
+    "b-circles-0172",
+    "b-circles-0174"
+   ],
+   "night": "1227"
+  },
+  "b-circles-0184": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0187": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0188": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0190": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0194": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0198": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0203": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0204": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0216": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0219": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0224": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Asking for the shortest of all chords through an interior point is a contest optimisation puzzle; the rubric rules that out. Stating that the point is the chord's midpoint keeps the same circle, right triangle, choices and key and asks it as the exam would.",
+   "patch": {
+    "prompt": "In the $xy$-plane, a circle has equation $x^2+y^2-2x-4y-20=0$. The point $(3, 3)$ is the midpoint of a chord of the circle. What is the length of this chord?",
+    "explanation": "Completing the square gives $(x-1)^2+(y-2)^2=25$, so the center is $(1, 2)$ and the radius is $5$. The segment from the center to the midpoint of a chord is perpendicular to the chord. Its length here is the distance from $(1, 2)$ to $(3, 3)$, which is $\\sqrt{4+1}=\\sqrt{5}$. That segment, half of the chord, and a radius form a right triangle whose hypotenuse is the radius, so half of the chord is $\\sqrt{25-5}=\\sqrt{20}=2\\sqrt{5}$. The full chord is $2\\cdot2\\sqrt{5}=4\\sqrt{5}$.",
+    "rationales.A": "This is the diameter, $2\\cdot5$. A chord with midpoint $(3, 3)$ is not a diameter, because the midpoint of every diameter is the center, $(1, 2)$.",
+    "rationales.B": "This is $\\sqrt{25-5}=\\sqrt{20}$, only half of the chord: the distance from the midpoint $(3, 3)$ to either endpoint."
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0233": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0254": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0258": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-circles-0260": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -355,6 +505,11 @@
    "night": "1227",
    "batch": "circles-05",
    "text": "Keys and rationales all checked out by calculation; the problem is repetition. The topic over-uses arc length with s = r theta (0098, 0110, 0142), sector area with arc length (c-008, 0155, 0156) and completing the square to report one measurement (0091, 0093, 0095, 0096, 0125); of that last group 0125 is among the better ones, since its radius is irrational and it asks for the diameter. The best items hide the radius: tangency to a wall, perimeter of a sector, two arcs making the whole circle. Replacements should use answers in terms of constants, a tangent or intersection condition with an unknown coefficient, and arc-angle links beyond substituting into one formula."
+  },
+  {
+   "night": "1227",
+   "batch": "circles-06",
+   "text": "All 23 keys are right and the rationales match their numbers. The batch over-uses point-to-circle distance (center distance plus or minus the radius) and half-chord right triangles built on 3-4-5 triples. Its best questions turn a condition into an equation: the tangent of length 3d, the circle through two points tangent to y = -2, the two wheels whose revolutions differ by 5, and the semicircle hidden in a square root. A replacement should avoid distances and chords. The skill could use more sector area or arc length answered in terms of constants, percent changes in radius or angle, and short items on reading a general-form equation with an unknown constant."
   }
  ],
  "batches": [
@@ -362,7 +517,8 @@
   "02",
   "03",
   "04",
-  "05"
+  "05",
+  "06"
  ],
  "ratings": {
   "c-circles-005": [
@@ -493,6 +649,16 @@
   "b-circles-0161": [
    2,
    1,
+   2
+  ],
+  "b-circles-0167": [
+   2,
+   1,
+   2
+  ],
+  "b-circles-0185": [
+   2,
+   3,
    2
   ]
  }

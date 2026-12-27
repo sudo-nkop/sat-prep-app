@@ -1,29 +1,6 @@
 {
  "questions": [
   {
-   "id": "b-probability-0121",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "At a bird-banding station, researchers captured 250 songbirds in one season. Of these birds, 90 were juveniles and the rest were adults. A total of 72 of the captured birds already wore a band from an earlier season, and 18 of those 72 birds were juveniles. If one of the captured adult birds is selected at random, what is the probability that it already wore a band?",
-   "choices": {
-    "A": "$\\frac{27}{80}$",
-    "B": "$\\frac{27}{125}$",
-    "C": "$\\frac{3}{4}$",
-    "D": "$\\frac{1}{5}$"
-   },
-   "answer": "A",
-   "explanation": "The condition is that the bird is an adult, so the denominator is the number of adults: $250-90=160$. The banded adults are the banded birds that are not juveniles: $72-18=54$. So the probability is $\\frac{54}{160}=\\frac{27}{80}$.",
-   "rationales": {
-    "B": "This is $\\frac{54}{250}$, which divides the 54 banded adults by all 250 birds instead of by the 160 adults named in the condition.",
-    "C": "This is $\\frac{54}{72}$, the probability that a banded bird is an adult. It swaps the condition and the event being asked about.",
-    "D": "This is $\\frac{18}{90}$, the probability for juvenile birds, not for adult birds as the question requires."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-probability-0122",
    "tier": "bank",
    "section": "math",
@@ -65,29 +42,6 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0125",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "A wildlife reserve uses two motion sensors at a watering hole. When an animal visits, the first sensor detects it with probability $0.9$ and the second sensor detects it with probability $0.75$, and the two sensors work independently. For a randomly selected visit, what is the probability that at least one of the sensors detects the animal?",
-   "choices": {
-    "A": "$0.675$",
-    "B": "$0.3$",
-    "C": "$0.025$",
-    "D": "$0.975$"
-   },
-   "answer": "D",
-   "explanation": "Use the complement. The first sensor misses with probability $1-0.9=0.1$ and the second misses with probability $1-0.75=0.25$. Because they are independent, both miss with probability $0.1(0.25)=0.025$. So at least one detects the animal with probability $1-0.025=0.975$.",
-   "rationales": {
-    "A": "This is $0.9(0.75)$, the probability that both sensors detect the animal, which is only one of the ways at least one sensor can.",
-    "B": "This is the probability that exactly one sensor detects the animal; it leaves out the visits when both sensors detect it.",
-    "C": "This is $0.1(0.25)$, the probability that neither sensor detects the animal, which is the complement of the event asked about."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-probability-0126",
    "tier": "bank",
    "section": "math",
@@ -104,7 +58,7 @@
    "answer": "B",
    "explanation": "The watered region is a circle of radius 3 meters, which fits inside the square because the center is 5 meters from each side. Its area is $\\pi(3)^2=9\\pi$ square meters, and the plot's area is $10^2=100$ square meters. The probability is the ratio of areas, $\\frac{9\\pi}{100}$.",
    "rationales": {
-    "A": "This uses a circle of radius 6 meters, as if the 3 meters were a radius doubled into a diameter, giving area $36\\pi$.",
+    "A": "This uses 6 meters, the diameter of the watered circle, as if it were the radius. That gives an area of $36\\pi$ square meters instead of $9\\pi$.",
     "C": "This compares lengths, 3 meters out of 10 meters, instead of comparing the areas of the watered circle and the square.",
     "D": "This uses $3^2=9$ as the circle's area, forgetting to multiply the squared radius by $\\pi$."
    },
@@ -116,7 +70,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "In a wetland survey, $60\\%$ of the frogs tagged by researchers belonged to species $G$ and the rest belonged to other species. Of the species $G$ frogs, $25\\%$ had spotted backs, and of the other frogs, $55\\%$ had spotted backs. If one of the tagged frogs with a spotted back is selected at random, what is the probability that it belongs to species $G$?",
    "choices": {
     "A": "$\\frac{1}{4}$",
@@ -144,29 +98,6 @@
    "type": "free-response",
    "answer": "6",
    "explanation": "Let $n$ be the number of phones. The first phone is an older-system phone with probability $\\frac{2}{n}$, and then the second is the other one with probability $\\frac{1}{n-1}$. So $\\frac{2}{n(n-1)}=\\frac{1}{15}$, which gives $n(n-1)=30$. Since $6\\cdot5=30$, there are 6 phones.",
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0130",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "An ecologist sets up 4 trail cameras in a forest. On a given night, each camera has a probability of $0.4$ of photographing a fox, and the cameras work independently of one another. What is the probability that at least one of the 4 cameras photographs a fox on a given night?",
-   "choices": {
-    "A": "$0.9744$",
-    "B": "$0.1296$",
-    "C": "$0.8704$",
-    "D": "$0.0256$"
-   },
-   "answer": "C",
-   "explanation": "Each camera misses the fox with probability $1-0.4=0.6$. Since the cameras are independent, all four miss with probability $0.6^4=0.1296$. At least one photographs a fox exactly when not all of them miss, so the probability is $1-0.1296=0.8704$.",
-   "rationales": {
-    "A": "This is $1-0.4^4$, the probability that not all four cameras photograph a fox. It subtracts the wrong event from 1.",
-    "B": "This is $0.6^4$, the probability that none of the cameras photographs a fox, so it is the complement of the answer.",
-    "D": "This is $0.4^4$, the probability that all four cameras photograph a fox, which is much stricter than at least one."
-   },
    "source": "original"
   },
   {
@@ -198,7 +129,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "A straight 30-meter transect line runs from post $J$ to post $K$. A researcher places a sampling frame at a point selected at random along the line. What is the probability that the point's distance from post $J$ is more than twice its distance from post $K$?",
    "type": "free-response",
    "answer": "1/3",
@@ -233,48 +164,6 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0134",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "An ecologist has marked 6 of the 20 fish in one pond and 4 of the 16 fish in a second pond. The ecologist catches one fish at random from each pond. What is the probability that exactly one of the two caught fish is marked?",
-   "choices": {
-    "A": "$\\frac{3}{40}$",
-    "B": "$\\frac{19}{40}$",
-    "C": "$\\frac{2}{5}$",
-    "D": "$\\frac{11}{20}$"
-   },
-   "answer": "C",
-   "explanation": "There are two ways. Marked from the first pond and unmarked from the second: $\\frac{6}{20}\\cdot\\frac{12}{16}=\\frac{72}{320}$. Unmarked from the first and marked from the second: $\\frac{14}{20}\\cdot\\frac{4}{16}=\\frac{56}{320}$. These cases cannot both happen, so add: $\\frac{128}{320}=\\frac{2}{5}$.",
-   "rationales": {
-    "A": "This is $\\frac{6}{20}\\cdot\\frac{4}{16}$, the probability that both caught fish are marked, which is a different event.",
-    "B": "This is the probability that at least one fish is marked; it wrongly includes the case where both fish are marked.",
-    "D": "This is $\\frac{6}{20}+\\frac{4}{16}$, which adds the two probabilities without accounting for what happens at the other pond."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0137",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "An integer is selected at random from the integers 1 through 150, inclusive. What is the probability that the integer is neither a multiple of 6 nor a multiple of 10?",
-   "type": "free-response",
-   "answer": "23/30",
-   "accept": [
-    ".7666",
-    ".7667",
-    "0.766",
-    "0.767"
-   ],
-   "explanation": "There are $\\frac{150}{6}=25$ multiples of 6 and $\\frac{150}{10}=15$ multiples of 10. Numbers that are multiples of both are multiples of 30, and there are 5 of them, so $25+15-5=35$ integers are multiples of 6 or 10. That leaves $150-35=115$, so the probability is $\\frac{115}{150}=\\frac{23}{30}$.",
-   "source": "original"
-  },
-  {
    "id": "b-probability-0139",
    "tier": "bank",
    "section": "math",
@@ -294,29 +183,6 @@
     "A": "This uses $4\\cdot4=16$ as the triangle's area, forgetting the factor of $\\frac{1}{2}$ in the triangle area formula.",
     "B": "This is the probability that $y\\le x+2$, the region below the line, which is the complement of the event.",
     "C": "This compares lengths on the $y$-axis, 2 out of 6, instead of finding the area of the region above the line."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0140",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "prompt": "An enclosure at a research station holds 12 lizards, and 5 of them have been tagged. A researcher catches 2 different lizards from the enclosure at random. What is the probability that exactly one of the 2 lizards caught is tagged?",
-   "choices": {
-    "A": "$\\frac{35}{132}$",
-    "B": "$\\frac{35}{72}$",
-    "C": "$\\frac{35}{66}$",
-    "D": "$\\frac{28}{33}$"
-   },
-   "answer": "C",
-   "explanation": "There are two orders. Tagged then untagged: $\\frac{5}{12}\\cdot\\frac{7}{11}=\\frac{35}{132}$. Untagged then tagged: $\\frac{7}{12}\\cdot\\frac{5}{11}=\\frac{35}{132}$. Adding gives $\\frac{70}{132}=\\frac{35}{66}$.",
-   "rationales": {
-    "A": "This counts only the order tagged-then-untagged and forgets the equally likely order untagged-then-tagged.",
-    "B": "This uses 12 lizards for both catches, as if the first lizard were returned before the second catch.",
-    "D": "This is 1 minus the probability that both are tagged, which wrongly includes the case where neither lizard is tagged."
    },
    "source": "original"
   },

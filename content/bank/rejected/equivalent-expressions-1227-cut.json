@@ -244,6 +244,273 @@
    "explanation": "Choose a value of $x$ that makes every power of $x - 1$ equal to $1$: when $x = 2$, $x - 1 = 1$, so the left side becomes $a + b + c + d$. The right side at $x = 2$ is $8 + 8 - 2 + 5 = 19$. So $a + b + c + d = 19$. (Expanding with $u = x - 1$ confirms it: $x^3 + 2x^2 - x + 5 = u^3 + 5u^2 + 6u + 7$, and $1 + 5 + 6 + 7 = 19$.)",
    "source": "original",
    "reject_reason": "[not-sat-style] Re-expanding a cubic in powers of (x - 1) and asking for the sum of the coefficients is the contest 'plug in the value that makes every power 1' trick. The SAT doesn't use this form; without the trick it is a long cubic expansion, and no small edit changes that idea."
+  },
+  {
+   "id": "b-equivalent-expressions-0008",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "Which expression is equivalent to $6x^2 + 15x$?",
+   "choices": {
+    "A": "$3x(2x + 5)$",
+    "B": "$3x(2x + 15)$",
+    "C": "$3(2x^2 + 5)$",
+    "D": "$x(6x + 5)$"
+   },
+   "answer": "A",
+   "explanation": "The greatest common factor of $6x^2$ and $15x$ is $3x$, since $3$ divides both $6$ and $15$ and each term contains at least one $x$. Dividing each term by $3x$ gives $2x$ and $5$, so $6x^2 + 15x = 3x(2x + 5)$. Distributing confirms it: $3x \\cdot 2x + 3x \\cdot 5 = 6x^2 + 15x$.",
+   "rationales": {
+    "B": "This divides only the first term by $3x$; distributing gives $6x^2 + 45x$, not $6x^2 + 15x$.",
+    "C": "This factors out $3$ but loses the $x$ from the second term; distributing gives $6x^2 + 15$ with no $x$.",
+    "D": "This factors out $x$ but then divides $15$ by $3$ without factoring $3$ out of $6x^2$; distributing gives $6x^2 + 5x$."
+   },
+   "reject_reason": "[template] Pulling the greatest common factor out of a short polynomial is already done by 4x^3 - 8x^2 + 12x and by 4x^2 + 12x = ax(x + b); this is the same single step with new numbers."
+  },
+  {
+   "id": "b-equivalent-expressions-0018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The expression $(x - 6)(x + 2)$ is equivalent to $x^2 + bx + c$, where $b$ and $c$ are constants. What is the value of $b$?",
+   "answer": "-4",
+   "explanation": "Expand the product: $x \\cdot x + x \\cdot 2 - 6 \\cdot x - 6 \\cdot 2 = x^2 + 2x - 6x - 12 = x^2 - 4x - 12$. Matching this with $x^2 + bx + c$ gives $b = -4$ (and $c = -12$).",
+   "reject_reason": "[template] Third expansion of two monic binomials with opposite signs, after (x + 5)(x - 3) and the (x + 3)(x - 2) rectangle; it only asks for the middle coefficient, the same step those two test."
+  },
+  {
+   "id": "b-equivalent-expressions-0032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "What is the value of $8^{2/3}$?",
+   "answer": "4",
+   "explanation": "Write the rational exponent as a root and a power: $8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2$. The cube root of $8$ is $2$, because $2^3 = 8$. Then $2^2 = 4$. So $8^{2/3} = 4$.",
+   "reject_reason": "[not-sat-style] Bare numerical evaluation: typing 8^(2/3) into Desmos returns 4, so no understanding of rational exponents is tested. The exam asks this skill with a variable base or an unknown exponent, and the bank already covers that in several items."
+  },
+  {
+   "id": "b-equivalent-expressions-0036",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "The area $A$ of a triangle with base $b$ and height $h$ is given by $A = \\dfrac{1}{2}bh$. Which equation correctly gives the height in terms of the area and the base?",
+   "choices": {
+    "A": "$h = \\dfrac{A}{2b}$",
+    "B": "$h = 2Ab$",
+    "C": "$h = \\dfrac{2A}{b}$",
+    "D": "$h = \\dfrac{b}{2A}$"
+   },
+   "answer": "C",
+   "explanation": "Start with $A = \\frac{1}{2}bh$. Multiply both sides by $2$ to clear the fraction: $2A = bh$. Then divide both sides by $b$: $h = \\frac{2A}{b}$. Checking with $b = 6$ and $h = 4$: $A = 12$, and $\\frac{2 \\cdot 12}{6} = 4$.",
+   "rationales": {
+    "A": "This divides by $2$ instead of multiplying by $2$ to undo the factor of $\\frac{1}{2}$.",
+    "B": "This multiplies by $b$ instead of dividing by $b$, so it undoes the multiplication by $b$ in the wrong direction.",
+    "D": "This inverts the correct expression, putting $b$ in the numerator and $2A$ in the denominator."
+   },
+   "reject_reason": "[near-duplicate] Same formula A = (1/2)bh, same variable solved for and same answer h = 2A/b as a live question in linear equations in one variable; a student who has done one has done the other."
+  },
+  {
+   "id": "b-equivalent-expressions-0038",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "What is the value of $\\dfrac{5^7}{5^5} + 7^0$?",
+   "answer": "26",
+   "explanation": "Use the quotient rule: $\\frac{5^7}{5^5} = 5^{7-5} = 5^2 = 25$. Any nonzero number raised to the zero power equals $1$, so $7^0 = 1$. The sum is $25 + 1 = 26$.",
+   "reject_reason": "[not-sat-style] Pure arithmetic with numerical bases: typing 5^7/5^5 + 7^0 into Desmos gives 26 with no exponent rule needed. It joins two unrelated rules in a worksheet drill, and the exam doesn't ask for bare evaluation like this."
+  },
+  {
+   "id": "b-equivalent-expressions-0040",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "If $x^2 - 49 = (x + a)(x - a)$ for all values of $x$, and $a > 0$, what is the value of $a$?",
+   "answer": "7",
+   "explanation": "Expanding the right side gives $(x + a)(x - a) = x^2 - a^2$. For this to equal $x^2 - 49$ for all $x$, we need $a^2 = 49$. Since $a > 0$, $a = 7$. Check: $(x + 7)(x - 7) = x^2 - 49$.",
+   "reject_reason": "[template] Third bare use of the difference-of-squares identity with no added idea: 4x^2-25 factors it and (3x-4)(3x+4) expands it. Here the factored form is already given, so the student only takes the square root of 49."
+  },
+  {
+   "id": "b-equivalent-expressions-0045",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "The perimeter $P$ of a rectangle with length $l$ and width $w$ is given by $P = 2l + 2w$. Which equation gives the width in terms of the perimeter and the length?",
+   "choices": {
+    "A": "$w = \\dfrac{P}{2} - 2l$",
+    "B": "$w = \\dfrac{P + 2l}{2}$",
+    "C": "$w = P - 2l$",
+    "D": "$w = \\dfrac{P - 2l}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Subtract $2l$ from both sides: $P - 2l = 2w$. Then divide both sides by $2$: $w = \\frac{P - 2l}{2}$. Check: a rectangle with $l = 5$ and $w = 3$ has $P = 16$, and $\\frac{16 - 10}{2} = 3$.",
+   "rationales": {
+    "A": "This divides only $P$ by $2$ and not the $2l$ term, so it subtracts twice as much length as it should.",
+    "B": "This adds $2l$ to $P$ instead of subtracting it, using the wrong inverse operation.",
+    "C": "This subtracts $2l$ correctly but forgets to divide by $2$, so it gives $2w$ instead of $w$."
+   },
+   "reject_reason": "[near-duplicate] Same formula P = 2l + 2w solved for w, with the same key (P-2l)/2 and two identical wrong choices, as a live question in linear equations in one variable; only the wording of the stem differs."
+  },
+  {
+   "id": "b-equivalent-expressions-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "For $x > 3$, the expression $\\dfrac{2}{x-3} + \\dfrac{5}{x+4}$ is equivalent to $\\dfrac{ax + b}{(x-3)(x+4)}$, where $a$ and $b$ are constants. What is the value of $b$?",
+   "type": "free-response",
+   "answer": "-7",
+   "explanation": "Over the common denominator, the numerator is $2(x+4) + 5(x-3) = 2x + 8 + 5x - 15 = 7x - 7$. So $a = 7$ and $b = -7$.",
+   "source": "original",
+   "reject_reason": "[template] Third plain sum of two fractions with unlike linear denominators. It repeats the cross-multiply-and-add step of 3/x + 2/(x+1) and x/(x-2) - 4/(x+2) with new numbers; those two have choices that catch the usual slips, while this one only asks for the constant 8 - 15."
+  },
+  {
+   "id": "b-equivalent-expressions-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "passage": "A rectangular rug has a length of $3x + 2$ feet and a width of $x - 4$ feet, where $x > 4$. The area of the rug, in square feet, can be written as $ax^2 + bx + c$, where $a$, $b$, and $c$ are constants.",
+   "prompt": "What is the value of $b$?",
+   "type": "free-response",
+   "answer": "-10",
+   "explanation": "The area is $(3x + 2)(x - 4) = 3x^2 - 12x + 2x - 8 = 3x^2 - 10x - 8$. The coefficient of $x$ comes from the two cross products, $-12x + 2x = -10x$, so $b = -10$.",
+   "source": "original",
+   "reject_reason": "[template] Another area-as-product-of-binomials item asking for the x-coefficient. The bank already has the rectangle (x+3)(x-2), the square tile (x+5) asking for b, and (x-6)(x+2) asking for b; the leading 3 adds nothing new."
+  },
+  {
+   "id": "b-equivalent-expressions-0079",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $\\left(\\frac{1}{2}x^2 - 3x + 4\\right) - \\left(\\frac{3}{2}x^2 + x - 6\\right)$?",
+   "choices": {
+    "A": "$-x^2 - 2x - 2$",
+    "B": "$-x^2 - 4x - 2$",
+    "C": "$-x^2 - 4x + 10$",
+    "D": "$2x^2 - 4x + 10$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This subtracts only the first term of the second polynomial and adds the rest, so $x$ and $-6$ keep their signs.",
+    "B": "This fails to change the sign of $-6$; subtracting $-6$ adds $6$, so the constant is $10$.",
+    "D": "This adds the $x^2$-coefficients, $\\frac{1}{2} + \\frac{3}{2}$, instead of subtracting them."
+   },
+   "explanation": "Distribute the subtraction: $\\frac{1}{2}x^2 - 3x + 4 - \\frac{3}{2}x^2 - x + 6$. Combine like terms: $\\left(\\frac{1}{2} - \\frac{3}{2}\\right)x^2 + (-3 - 1)x + (4 + 6) = -x^2 - 4x + 10$.",
+   "source": "original",
+   "reject_reason": "[template] Plain subtraction of one trinomial from another, the same task as (4x^2 - 3x + 5) - (2x^2 + 6x - 1) with halves that combine to a whole number. The two-variable subtraction and the trinomial sum also cover combining like terms."
+  },
+  {
+   "id": "b-equivalent-expressions-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $2x^2 + 12x + 5$?",
+   "choices": {
+    "A": "$2(x + 3)^2 - 4$",
+    "B": "$2(x + 6)^2 - 67$",
+    "C": "$2(x + 3)^2 + 23$",
+    "D": "$2(x + 3)^2 - 13$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This subtracts only $9$, forgetting that the $9$ inside the parentheses is multiplied by $2$.",
+    "B": "This halves $12$ before factoring out the $2$, so the square produces $24x$ instead of $12x$.",
+    "C": "This adds $18$ to $5$ instead of subtracting the $18$ that the square introduces."
+   },
+   "explanation": "Factor $2$ from the first two terms: $2(x^2 + 6x) + 5$. Half of $6$ is $3$, so $2(x^2 + 6x + 9) - 2(9) + 5 = 2(x + 3)^2 - 18 + 5 = 2(x + 3)^2 - 13$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Completes the square on 2x^2 + 12x + 5, while b-equivalent-expressions-0077 does it on 2x^2 + 12x + 25 with the same 2(x + 3)^2, the same subtraction of 18 and the same slips (subtract only 9, add 18). Only the constant term differs."
+  },
+  {
+   "id": "b-equivalent-expressions-0103",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $\\dfrac{x^2 + 5x - 2}{x + 3}$, for $x > 0$?",
+   "choices": {
+    "A": "$x + 2 + \\dfrac{8}{x + 3}$",
+    "B": "$x + 8 + \\dfrac{22}{x + 3}$",
+    "C": "$x + 2 - \\dfrac{2}{x + 3}$",
+    "D": "$x + 2 - \\dfrac{8}{x + 3}$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This has the wrong sign on the remainder; $-2 - 6 = -8$, so $8$ must be subtracted.",
+    "B": "This uses $3$ instead of $-3$ in synthetic division, which is what dividing by $x - 3$ would require.",
+    "C": "This uses the original constant term $-2$ as the remainder without subtracting the $6$ from $(x+3)(x+2)$."
+   },
+   "explanation": "Since $(x + 3)(x + 2) = x^2 + 5x + 6$, the numerator is $x^2 + 5x - 2 = (x + 3)(x + 2) - 8$. Dividing every part by $x + 3$ gives $x + 2 - \\dfrac{8}{x + 3}$.",
+   "source": "original",
+   "reject_reason": "[template] Divide by a linear binomial and write quotient plus remainder: questions 6, 7, 8 and 9 all do this. This one is a plain quadratic over x + 3, the same division as 0104, and lacks the missing-term trap of 0105 or the non-monic divisor of 0106."
+  },
+  {
+   "id": "b-equivalent-expressions-0111",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "The expression $\\dfrac{2^{3x}}{4^{x-1}}$ is equivalent to $2^{ax + b}$ for all values of $x$, where $a$ and $b$ are constants. What is the value of $a + b$?",
+   "type": "free-response",
+   "answer": "3",
+   "explanation": "Write $4^{x-1} = (2^2)^{x-1} = 2^{2x - 2}$. Dividing powers of $2$ subtracts exponents: $3x - (2x - 2) = x + 2$. So $a = 1$ and $b = 2$, and $a + b = 3$.",
+   "source": "original",
+   "reject_reason": "[template] Rewrites a power of 4 in base 2 and subtracts linear exponents, exactly as in 0138 (4^{x+1}/2^{x-3}) with the same sign trap; 0107 is the product version. A third copy adds nothing, and substituting x = 1 gives 8 = 2^3 at once."
+  },
+  {
+   "id": "b-equivalent-expressions-0154",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $\\left(16x^8y^{-4}\\right)^{\\frac{3}{4}}$, for $x > 0$ and $y > 0$?",
+   "choices": {
+    "A": "$\\dfrac{12x^6}{y^3}$",
+    "B": "$\\dfrac{8x^6}{y^3}$",
+    "C": "$\\dfrac{64x^6}{y^3}$",
+    "D": "$8x^6y^3$"
+   },
+   "answer": "B",
+   "explanation": "Apply the exponent $\\frac{3}{4}$ to each factor. $16^{\\frac{3}{4}} = \\left(\\sqrt[4]{16}\\right)^3 = 2^3 = 8$; $(x^8)^{\\frac{3}{4}} = x^6$; and $(y^{-4})^{\\frac{3}{4}} = y^{-3} = \\frac{1}{y^3}$. The product is $\\frac{8x^6}{y^3}$.",
+   "rationales": {
+    "A": "This multiplies the coefficient $16$ by $\\frac{3}{4}$ instead of raising $16$ to the $\\frac{3}{4}$ power.",
+    "C": "This evaluates $16^{\\frac{3}{4}}$ as $\\left(\\sqrt{16}\\right)^3$, using a square root instead of a fourth root.",
+    "D": "This drops the negative sign: $(y^{-4})^{\\frac{3}{4}} = y^{-3}$, which belongs in the denominator."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Contains (16x^8)^{3/4} from b-equivalent-expressions-0093 number for number, giving the same 8x^6; the only addition is y^{-4}. c-equivalent-expressions-020, (8x^6)^{2/3}, is the same drill again."
   }
  ]
 }

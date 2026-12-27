@@ -83,7 +83,44 @@
    "b-ratios-rates-units-0109",
    "b-ratios-rates-units-0110",
    "b-ratios-rates-units-0112",
-   "b-ratios-rates-units-0113"
+   "b-ratios-rates-units-0113",
+   "b-ratios-rates-units-0114",
+   "b-ratios-rates-units-0121",
+   "b-ratios-rates-units-0122",
+   "b-ratios-rates-units-0123",
+   "b-ratios-rates-units-0131",
+   "b-ratios-rates-units-0133",
+   "b-ratios-rates-units-0135",
+   "b-ratios-rates-units-0136",
+   "b-ratios-rates-units-0137",
+   "b-ratios-rates-units-0140",
+   "b-ratios-rates-units-0141",
+   "b-ratios-rates-units-0143",
+   "b-ratios-rates-units-0144",
+   "b-ratios-rates-units-0151",
+   "b-ratios-rates-units-0153",
+   "b-ratios-rates-units-0154",
+   "b-ratios-rates-units-0156",
+   "b-ratios-rates-units-0158",
+   "b-ratios-rates-units-0163",
+   "b-ratios-rates-units-0164",
+   "b-ratios-rates-units-0165",
+   "b-ratios-rates-units-0167",
+   "b-ratios-rates-units-0003",
+   "b-ratios-rates-units-0004",
+   "b-ratios-rates-units-0005",
+   "b-ratios-rates-units-0006",
+   "b-ratios-rates-units-0007",
+   "b-ratios-rates-units-0008",
+   "b-ratios-rates-units-0009",
+   "b-ratios-rates-units-0010",
+   "b-ratios-rates-units-0011",
+   "b-ratios-rates-units-0012",
+   "b-ratios-rates-units-0013",
+   "b-ratios-rates-units-0014",
+   "b-ratios-rates-units-0018",
+   "b-ratios-rates-units-0019",
+   "b-ratios-rates-units-0022"
   ]
  },
  "changed": {
@@ -329,6 +366,170 @@
     3
    ],
    "night": "1227"
+  },
+  "b-ratios-rates-units-0127": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 0.6 says the added salt is set equal to 60 times 3, but that gives 100x = 180 and x = 1.8. The choice 0.6 comes from setting the total salt equal to 180: 120 + 100x = 180.",
+   "patch": {
+    "rationales.C": "This sets the total salt, $120 + 100x$, equal to $60 \\cdot 3 = 180$, forgetting that the added solution also increases the volume of the mixture beyond $3$ liters."
+   },
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0138": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0160": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Two rationales describe mistakes that do not give their choices. A factor of 100 cubic centimeters per cubic meter is 0.1 liter, not 100 liters, and 100 squared cubic centimeters is 10 liters, not 10,000 liters. 16 minutes needs 100 liters per cubic meter and 26 hours 40 minutes needs 10,000 liters.",
+   "patch": {
+    "rationales.B": "This treats $1$ cubic meter as $100$ liters, which gives only $320$ liters. One cubic meter is $1{,}000{,}000$ cubic centimeters, or $1{,}000$ liters.",
+    "rationales.C": "This treats $1$ cubic meter as $100^2 = 10{,}000$ liters, which gives $32{,}000$ liters and $1{,}600$ minutes. The correct factor is $100^3$ cubic centimeters, which is only $1{,}000$ liters."
+   },
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0166": {
+   "verdict": "cut",
+   "flags": [
+    "template",
+    "weak-distractors"
+   ],
+   "why": "One division of powers of ten with both conversions handed over, the same maths as 0154 and 0171, which both stay. Two wrong choices are absurd as a count of photos: 6.7 x 10^-10 is less than one photo, and 1.35 x 10^22 is more photos than there are bytes of storage.",
+   "dup_of": [
+    "b-ratios-rates-units-0154",
+    "b-ratios-rates-units-0171"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0260": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0261": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0262": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0263": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The explanation says 'the medication balances', but the question never mentions a medication; the solutions contain an unnamed substance.",
+   "patch": {
+    "explanation": [
+     [
+      "the medication balances as",
+      "the number of milligrams of the dissolved substance balances as"
+     ]
+    ]
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0264": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Known amount at a known concentration, second concentration and target given, find the second amount. 0127 (3 L at 40, add 100, target 60) and 0192 (200 cc at 8, add 3, target 5) need exactly the same weighted-average equation; only the story changes to counties.",
+   "dup_of": [
+    "b-ratios-rates-units-0127",
+    "b-ratios-rates-units-0192"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0269": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step whole-number recipe proportion (3:2 = 12:x). 0033 (6 people, 4 cups, 15 people) and 0034 (18 muffins, 30 muffins) are the same recipe-scaling drill and ask slightly more, since their scale factors are not whole numbers.",
+   "dup_of": [
+    "b-ratios-rates-units-0033",
+    "b-ratios-rates-units-0034"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0002": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Divide a total by the sum of the ratio parts, then multiply by one part. 0013 (21 liters, 2:5) and 0091 (75 feet, 4:5:6) are the same two steps, with better wrong choices; here 4 games and 27 games tempt almost nobody.",
+   "dup_of": [
+    "b-ratios-rates-units-0013",
+    "b-ratios-rates-units-0091"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0016": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two divisions and a subtraction to compare unit rates. 0073 (price per pound of two bags) and 0098 (people per square mile of two towns) are the same maths, and Ana and Ben typing also reappears in 0261.",
+   "dup_of": [
+    "b-ratios-rates-units-0073",
+    "b-ratios-rates-units-0098"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0021": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Single division of an amount by a rate, 1500 / 25, with no obstacle at all. 0018 (12 acres at 1.5 per hour) and 0045 (1800 gallons at 12 per minute, answered in hours) already cover time = amount / rate and each has a real slip to avoid.",
+   "dup_of": [
+    "b-ratios-rates-units-0018",
+    "b-ratios-rates-units-0045"
+   ],
+   "night": "1227"
+  },
+  "b-ratios-rates-units-0023": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -351,13 +552,25 @@
    "night": "1227",
    "batch": "ratios-rates-units-04",
    "text": "The batch is accurate but uniform: nearly every item is a two- or three-step chain with all numbers given, ending in one product or quotient. Unit conversion with cost, density comparisons and three-part ratios recur across the skill. Best items (the 7:3 to 4:1 win ratio, slab thickness, ship-deck scale, boat round trip) turn a condition into an equation or rely on squared or cubed units, and each wrong choice comes from one realistic slip. Replacements should favour rates given in a table or graph, interpreting a rate in context, and short items with an unknown constant. Avoid more combined-work, price-per-unit or shopping-chain stories."
+  },
+  {
+   "night": "1227",
+   "batch": "ratios-rates-units-05",
+   "text": "The batch leans on multi-step conversion chains with every factor supplied: area or volume units, words per minute, kilowatt-hours, powers of ten. Nearly all have concrete numbers and end in arithmetic. The best ones (dogs and cats becoming equal, dilution, average speed with hovering, volunteers leaving, snowplows with rounding) make students set up a condition or resist a natural shortcut, and each wrong choice is a real slip. The skill has plenty of catch-up, map-scale and cost-per-area items. Replacements should use unknown constants, rates read from a table or graph, a rate compared across two representations, or a ratio condition that must be turned into an equation, with short stems."
+  },
+  {
+   "night": "1227",
+   "batch": "ratios-rates-units-07",
+   "text": "The keys are all sound; the weakness is repetition. The skill over-uses one-step drills (scale a recipe, amount divided by rate, split a total by ratio parts, difference of two unit rates) and two-component mixture equations retold with acid, alloy, paint, salt and population. The best items here link ideas: 0261 turns a ratio of words typed into a rate, 0262 finds an unknown time before using it, and 0269 weights two part-to-part ratios. Replacements should favour reading a rate from a graph or table, interpreting a rate in context, squared or cubed unit conversions, compound units and answers written in terms of constants, with short stems."
   }
  ],
  "batches": [
   "01",
   "02",
   "03",
-  "04"
+  "04",
+  "05",
+  "07"
  ],
  "ratings": {
   "c-ratios-rates-units-007": [
@@ -474,6 +687,51 @@
    2,
    3,
    2
+  ],
+  "b-ratios-rates-units-0127": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0136": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0144": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0153": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0156": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0163": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0164": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0165": [
+   2,
+   3,
+   2
+  ],
+  "b-ratios-rates-units-0013": [
+   1,
+   2,
+   1
   ]
  }
 }

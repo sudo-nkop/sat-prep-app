@@ -439,6 +439,78 @@
     "D": "This comes from computing the slope as run over rise, $-\\frac{1}{2}$; that line is $y = -\\frac{1}{2}x + 6$, which meets $x - y = 6$ at $(8, 2)$."
    },
    "reject_reason": "[template] Write a line from two points, intersect it with another line and report one coordinate: the same task as 0154 and 0166 (and 0076). This version is the least demanding, because the second line is already given as an equation."
+  },
+  {
+   "id": "b-linear-systems-0002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "$x = 3y - 1$\n$2x + y = 12$\n\nWhich ordered pair $(x, y)$ is the solution to the given system of equations?",
+   "choices": {
+    "A": "$(2, 5)$",
+    "B": "$(8, 3)$",
+    "C": "$(4, 4)$",
+    "D": "$(5, 2)$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $x = 3y - 1$ into $2x + y = 12$: $2(3y - 1) + y = 12$, so $6y - 2 + y = 12$, which gives $7y = 14$ and $y = 2$. Then $x = 3(2) - 1 = 5$. The pair $(5, 2)$ satisfies both equations.",
+   "rationales": {
+    "A": "This reverses the coordinates; with $x = 2$ and $y = 5$, the first equation gives $3(5) - 1 = 14$, not 2.",
+    "B": "This pair satisfies $x = 3y - 1$ but not the second equation, since $2(8) + 3 = 19$, not 12.",
+    "C": "This pair satisfies $2x + y = 12$ but not the first equation, since $3(4) - 1 = 11$, not 4."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step substitution of an isolated variable into a standard-form equation. 0101 has the same stem and asks for the ordered pair, and 0014 is the same work asking for one coordinate, so this routine drill adds nothing new."
+  },
+  {
+   "id": "b-linear-systems-0169",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A botanist tracks two seedlings. Seedling 1 is 6 centimeters tall on day 0 and grows 0.5 centimeter per day. The height of seedling 2 increases linearly; it is 2 centimeters tall on day 3 and 6 centimeters tall on day 7. If both continue growing at these rates, what will their common height be, in centimeters, on the day the two seedlings are the same height?",
+   "choices": {
+    "A": "$14$",
+    "B": "$6$",
+    "C": "$13$",
+    "D": "$11$"
+   },
+   "answer": "C",
+   "explanation": "Seedling 1: $h = 6 + 0.5d$. Seedling 2 grows $\\frac{6 - 2}{7 - 3} = 1$ centimeter per day, and $2 = 1(3) + b$ gives $b = -1$, so $h = d - 1$. Setting them equal: $6 + 0.5d = d - 1$, so $0.5d = 7$ and $d = 14$. On day 14, both are $14 - 1 = 13$ centimeters tall.",
+   "rationales": {
+    "A": "This is the day on which the heights are equal, not the common height.",
+    "B": "This is the height of seedling 1 on day 0, its starting height, rather than the height when they match.",
+    "D": "This uses $+1$ instead of $-1$ for seedling 2's starting height; then $6 + 0.5d = d + 1$ gives day 10 and height 11."
+   },
+   "reject_reason": "[template] Same maths as the spring question 0160: one linear model is given, the second comes from two data points, set them equal and report the common value rather than the input. The rental table 0073 also rebuilds linear models from data and equates them, so this is a third copy."
+  },
+  {
+   "id": "b-linear-systems-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$y = 2x - 3z$\n$x + 2y = 5(x - 2z) + 12$\n\nIf $(x, y, z)$ satisfies the given system of equations, what is the value of $z$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$-3$",
+    "C": "$\\frac{12}{7}$",
+    "D": "The value cannot be determined from the information given."
+   },
+   "answer": "A",
+   "explanation": "Substitute $y = 2x - 3z$ into the second equation: $x + 2(2x - 3z) = 5(x - 2z) + 12$. The left side is $5x - 6z$ and the right side is $5x - 10z + 12$. The $5x$ terms cancel, leaving $-6z = -10z + 12$, so $4z = 12$ and $z = 3$. Although $x$ and $y$ cannot be found individually, every solution has $z = 3$.",
+   "rationales": {
+    "B": "This comes from distributing the 5 to only the $x$ term, writing $5x - 2z$ instead of $5x - 10z$, which flips the sign of the result.",
+    "C": "This comes from distributing the 2 to only the $x$ term of $2x - 3z$, writing $4x - 3z$ instead of $4x - 6z$.",
+    "D": "Two equations in three unknowns usually cannot be solved, but here the $x$ terms cancel after substitution, so $z$ is determined."
+   },
+   "reject_reason": "[not-sat-style] The exam's skill is two linear equations in two variables. This has three unknowns and two equations, and z can be found only because the author built 5(x - 2z) so that the x terms happen to cancel. A real module would not set it, and no small edit removes the third variable."
   }
  ]
 }

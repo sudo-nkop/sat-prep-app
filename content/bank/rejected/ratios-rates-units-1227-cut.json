@@ -254,6 +254,130 @@
     "3.333"
    ],
    "reject_reason": "[template] Standard two-source mixture to a target ratio: turn each part-to-part ratio into a fraction and solve one linear equation. The copper-zinc alloy and acid-water questions already do this with part-to-part ratios, and the salt-solution question (0127) also gives one amount and asks for the other."
+  },
+  {
+   "id": "b-ratios-rates-units-0001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 1,
+   "prompt": "A pancake recipe uses flour and milk in a ratio of $3$ to $2$ by volume. If a cook uses $12$ cups of flour, how many cups of milk should be used to keep the same ratio?",
+   "choices": {
+    "A": "$18$",
+    "B": "$11$",
+    "C": "$8$",
+    "D": "$20$"
+   },
+   "answer": "C",
+   "explanation": "The ratio of flour to milk is $3:2$, so $\\frac{3}{2} = \\frac{12}{m}$. Cross-multiplying gives $3m = 24$, so $m = 8$. Check: $12:8$ simplifies to $3:2$, so $8$ cups of milk keeps the recipe's ratio the same.",
+   "rationales": {
+    "A": "This sets up the ratio upside down, computing $12 \\cdot \\frac{3}{2}$ and treating flour as the smaller part of the mix.",
+    "B": "This treats the ratio as a fixed difference of one cup, subtracting $1$ from $12$ instead of scaling both parts by $4$.",
+    "D": "This is the total number of cups of flour and milk combined ($12 + 8$), not the amount of milk alone."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step whole-number recipe proportion (3:2 = 12:x). 0033 (6 people, 4 cups, 15 people) and 0034 (18 muffins, 30 muffins) are the same recipe-scaling drill and ask slightly more, since their scale factors are not whole numbers."
+  },
+  {
+   "id": "b-ratios-rates-units-0002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 1,
+   "prompt": "A soccer team played $32$ games last season and had no ties. The ratio of games won to games lost was $5:3$. How many games did the team win?",
+   "choices": {
+    "A": "$20$",
+    "B": "$12$",
+    "C": "$4$",
+    "D": "$27$"
+   },
+   "answer": "A",
+   "explanation": "The ratio $5:3$ splits the games into $5 + 3 = 8$ equal parts. Each part is $32 \\div 8 = 4$ games. The team won $5$ parts, so it won $5 \\cdot 4 = 20$ games (and lost $3 \\cdot 4 = 12$; $20 + 12 = 32$ checks).",
+   "rationales": {
+    "B": "This is the number of games lost ($3$ parts of $4$), which answers the question about losses rather than wins.",
+    "C": "This is the size of one part of the ratio, $32 \\div 8$, before multiplying by the $5$ parts that represent wins.",
+    "D": "This subtracts $5$ from $32$ as if the ratio described a difference, instead of dividing the games into $8$ equal parts."
+   },
+   "source": "original",
+   "reject_reason": "[template] Divide a total by the sum of the ratio parts, then multiply by one part. 0013 (21 liters, 2:5) and 0091 (75 feet, 4:5:6) are the same two steps, with better wrong choices; here 4 games and 27 games tempt almost nobody."
+  },
+  {
+   "id": "b-ratios-rates-units-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 1,
+   "prompt": "Ana typed $1{,}560$ words in $24$ minutes, and Ben typed $1{,}200$ words in $20$ minutes. How many more words per minute did Ana type than Ben?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Find each unit rate. Ana: $1{,}560 \\div 24 = 65$ words per minute. Ben: $1{,}200 \\div 20 = 60$ words per minute. The difference is $65 - 60 = 5$ words per minute.",
+   "source": "original",
+   "reject_reason": "[template] Two divisions and a subtraction to compare unit rates. 0073 (price per pound of two bags) and 0098 (people per square mile of two towns) are the same maths, and Ana and Ben typing also reappears in 0261."
+  },
+  {
+   "id": "b-ratios-rates-units-0021",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 1,
+   "prompt": "A file of $1{,}500$ megabytes is downloaded at a constant speed of $25$ megabytes per second. How many seconds does the download take?",
+   "type": "free-response",
+   "answer": "60",
+   "explanation": "Time equals amount divided by rate: $1{,}500 \\div 25 = 60$ seconds. Check: $25$ megabytes per second for $60$ seconds is $25 \\cdot 60 = 1{,}500$ megabytes.",
+   "source": "original",
+   "reject_reason": "[template] Single division of an amount by a rate, 1500 / 25, with no obstacle at all. 0018 (12 acres at 1.5 per hour) and 0045 (1800 gallons at 12 per minute, answered in hours) already cover time = amount / rate and each has a real slip to avoid."
+  },
+  {
+   "id": "b-ratios-rates-units-0166",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "A data center stores $4.5$ petabytes of photos, where $1$ petabyte $= 10^{15}$ bytes. Each photo is $3$ megabytes, where $1$ megabyte $= 10^{6}$ bytes. How many photos does the data center store?",
+   "choices": {
+    "A": "$1.5 \\times 10^{15}$",
+    "B": "$6.7 \\times 10^{-10}$",
+    "C": "$1.5 \\times 10^{9}$",
+    "D": "$1.35 \\times 10^{22}$"
+   },
+   "answer": "C",
+   "explanation": "The total storage is $4.5 \\times 10^{15}$ bytes, and each photo uses $3 \\times 10^{6}$ bytes. The number of photos is $\\frac{4.5 \\times 10^{15}}{3 \\times 10^{6}} = 1.5 \\times 10^{15 - 6} = 1.5 \\times 10^{9}$, or $1.5$ billion photos.",
+   "rationales": {
+    "A": "This divides $4.5$ by $3$ but keeps the petabyte exponent, never converting the photo size into bytes.",
+    "B": "This divides the size of one photo by the total storage, giving the reciprocal of the number of photos.",
+    "D": "This multiplies the total storage by the photo size instead of dividing it into equal photo-sized pieces."
+   },
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] One division of powers of ten with both conversions handed over, the same maths as 0154 and 0171, which both stay. Two wrong choices are absurd as a count of photos: 6.7 x 10^-10 is less than one photo, and 1.35 x 10^22 is more photos than there are bytes of storage."
+  },
+  {
+   "id": "b-ratios-rates-units-0264",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "ratios-rates-units",
+   "difficulty": 2,
+   "prompt": "County $P$ has an area of $120$ square kilometers and a population density of $450$ people per square kilometer. County $Q$ has a population density of $200$ people per square kilometer. When the two counties are combined into one district, the district's population density is $300$ people per square kilometer. What is the area of county $Q$, in square kilometers?",
+   "explanation": "County $P$ has $120\\times 450=54{,}000$ people. If county $Q$'s area is $x$, it has $200x$ people. The district's density is total population over total area: $\\frac{54{,}000+200x}{120+x}=300$. Then $54{,}000+200x=36{,}000+300x$, so $100x=18{,}000$ and $x=180$ square kilometers.",
+   "source": "original",
+   "answer": "A",
+   "choices": {
+    "A": "$180$",
+    "B": "$80$",
+    "C": "$120$",
+    "D": "$270$"
+   },
+   "rationales": {
+    "B": "This reverses the weighting, using $\\frac{x}{120}=\\frac{100}{150}$; the district density is closer to $Q$'s, so $Q$ must have the larger area.",
+    "C": "This assumes equal areas, but equal areas would give a combined density of $\\frac{450+200}{2}=325$, not $300$.",
+    "D": "This gives county $Q$ the same population as county $P$, $\\frac{54{,}000}{200}$, which is not stated anywhere."
+   },
+   "reject_reason": "[template] Known amount at a known concentration, second concentration and target given, find the second amount. 0127 (3 L at 40, add 100, target 60) and 0192 (200 cc at 8, add 3, target 5) need exactly the same weighted-average equation; only the story changes to counties."
   }
  ]
 }

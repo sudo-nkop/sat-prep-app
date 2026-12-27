@@ -415,6 +415,446 @@
    },
    "source": "original",
    "reject_reason": "[out-of-scope, template] The key depends on computing a new margin of error by inverse-square-root scaling (4.9 times 2/3), a formula calculation the exam does not test. The same step, recover the margin from a range and rescale it for a larger sample, is already in 0134 and 0224."
+  },
+  {
+   "id": "b-sample-statistics-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A factory produced 5,000 light bulbs in one day. A quality inspector tested a random sample of 125 of these bulbs and found that 4 of them were defective. Based on the sample, about how many of the 5,000 bulbs are defective?",
+   "answer": "160",
+   "explanation": "The sample proportion of defective bulbs is $\\frac{4}{125} = 0.032$. Because the bulbs were sampled at random, this proportion estimates the defect rate for the whole day's production: $0.032 \\times 5{,}000 = 160$ defective bulbs.",
+   "source": "original",
+   "reject_reason": "[template] Same one-step scale-up as 0001 and 0002: sample count over sample size times population (4/125 of 5,000), only the story and numbers differ, and there is no extra trap."
+  },
+  {
+   "id": "b-sample-statistics-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A city transit agency surveyed a random sample of 300 bus riders about a proposed route change, and the margin of error for the results was 5.6 percentage points. If the agency had instead surveyed a random sample of 1,200 bus riders from the same population, which of the following would most likely be true about the margin of error?",
+   "choices": {
+    "A": "It would be greater than 5.6 percentage points.",
+    "B": "It would be equal to 5.6 percentage points.",
+    "C": "It would be about 4 times 5.6, or 22.4 percentage points.",
+    "D": "It would be less than 5.6 percentage points."
+   },
+   "answer": "D",
+   "explanation": "For random samples from the same population, a larger sample produces a more precise estimate. Surveying 1,200 riders instead of 300 would therefore most likely give a margin of error smaller than 5.6 percentage points.",
+   "rationales": {
+    "A": "This reverses the relationship; a larger random sample gives more information about the population, so the margin of error shrinks.",
+    "B": "The margin of error depends on sample size, so quadrupling the number of riders surveyed would change it.",
+    "C": "This multiplies the margin of error by the growth in sample size, but larger samples make the margin of error smaller, not larger."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third question giving two random sample sizes from one population and asking which margin of error is smaller; 0054 and 0097 test exactly this with better wrong choices (estimate doubles, no margin at all)."
+  },
+  {
+   "id": "b-sample-statistics-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A museum recorded the length of each visit for a random sample of its visitors. The mean visit length in the sample was 94 minutes, and the margin of error for estimating the mean visit length of all the museum's visitors was 8 minutes. Which of the following gives the plausible values, in minutes, for the mean visit length of all the museum's visitors?",
+   "choices": {
+    "A": "From 90 to 98",
+    "B": "From 94 to 102",
+    "C": "From 86 to 102",
+    "D": "From 78 to 110"
+   },
+   "answer": "C",
+   "explanation": "The plausible values for the population mean run from the sample mean minus the margin of error to the sample mean plus the margin of error: $94 - 8 = 86$ and $94 + 8 = 102$. So the plausible values are from 86 to 102 minutes.",
+   "rationales": {
+    "A": "This uses half of the 8-minute margin of error on each side; the full margin is subtracted from and added to 94.",
+    "B": "This only adds the margin of error; the population mean is just as plausibly below 94 minutes as above it.",
+    "D": "This uses twice the margin of error on each side, $94 \\pm 16$, which makes the range of plausible values too wide."
+   },
+   "source": "original",
+   "reject_reason": "[template] Asks only for estimate minus and plus the margin of error (94 and 8) as a range; 0048 and 0045 are the same task and each adds a real trap (percent of the estimate, minutes versus hours)."
+  },
+  {
+   "id": "b-sample-statistics-0038",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A transit agency recorded the number of miles driven in one day by each bus in a random sample of 60 of its buses. Based on the sample, the mean number of miles driven per day by all of the agency's buses is estimated to be 142, with a margin of error of 9 miles. What is the least plausible value, in miles, for the mean number of miles driven per day by all of the agency's buses?",
+   "answer": "133",
+   "explanation": "Plausible values for the population mean run from the estimate minus the margin of error to the estimate plus the margin of error: $142 - 9 = 133$ to $142 + 9 = 151$. The least plausible value is 133 miles.",
+   "source": "original",
+   "reject_reason": "[template] Single subtraction 142 - 9 for one end of the plausible interval; 0020 and 0053 already test an endpoint. 'Least plausible value' can also be read as the most implausible value, so the stem is awkward too."
+  },
+  {
+   "id": "b-sample-statistics-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A professional sports team surveyed a random sample of its season-ticket holders. Based on the sample, 74% of all the team's season-ticket holders are estimated to plan to renew their tickets, with a margin of error of 4 percentage points. What is the least plausible percent of all the team's season-ticket holders who plan to renew? (Disregard the % sign when entering your answer. For example, if your answer is 25%, enter 25.)",
+   "answer": "70",
+   "explanation": "Plausible values for the population percent run from the estimate minus the margin of error to the estimate plus the margin of error: $74 - 4 = 70$ to $74 + 4 = 78$. The least plausible percent is 70.",
+   "source": "original",
+   "reject_reason": "[template] Single subtraction 74 - 4 for one end of the plausible interval; 0020 is the same renewal-style percent question with an addition and 0053 is the mean version. 'Least plausible percent' also reads as 'most implausible percent'."
+  },
+  {
+   "id": "b-sample-statistics-0082",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "Hydrologists measured the pH of water from a random sample of 60 streams in a watershed. The sample mean pH was 6.8, with a margin of error of 0.3. Which of the following is NOT a plausible value for the mean pH of all streams in the watershed?",
+   "choices": {
+    "A": "7.2",
+    "B": "6.6",
+    "C": "7.0",
+    "D": "6.9"
+   },
+   "rationales": {
+    "B": "6.6 is between 6.5 and 7.1, so it is a plausible value even though it is below the sample mean.",
+    "C": "7.0 is inside the interval from 6.5 to 7.1, so it is a plausible value for the population mean.",
+    "D": "6.9 is only 0.1 above the sample mean, well within the margin of error of 0.3, so it is plausible."
+   },
+   "answer": "A",
+   "explanation": "The plausible values for the mean pH of all streams in the watershed are $6.8-0.3=6.5$ to $6.8+0.3=7.1$. The values 6.6, 6.9 and 7.0 all lie in this interval. The value 7.2 is greater than 7.1, so it is not a plausible value for the population mean.",
+   "source": "original",
+   "reject_reason": "[template] Checks which value lies outside estimate plus or minus margin (6.5 to 7.1); 0016 asks the same NOT-plausible question and 0041 the plausible version, both with closer wrong choices. Here 6.9 is only 0.1 from the mean."
+  },
+  {
+   "id": "b-sample-statistics-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A marine biologist randomly selected 40 tide pools along a 2-kilometer stretch of a rocky northern coastline and counted the periwinkle snails in each. She used the counts to estimate the mean number of snails per tide pool. Which of the following is the most appropriate conclusion about her estimate?",
+   "choices": {
+    "A": "It applies to all tide pools along the coastline of the entire state.",
+    "B": "It applies to tide pools along the 2-kilometer stretch from which the pools were selected.",
+    "C": "It applies to all tide pools in the world that contain periwinkle snails.",
+    "D": "It applies only to the 40 tide pools that were studied, because 40 is too few pools to generalize."
+   },
+   "rationales": {
+    "A": "The rest of the state's coastline was never sampled and may have different conditions, so this overgeneralizes.",
+    "C": "Pools in other regions had no chance of selection, so a sample from one stretch cannot represent tide pools worldwide.",
+    "D": "Random selection allows generalization to the sampled stretch; a smaller sample gives a larger margin of error, not an invalid one."
+   },
+   "answer": "B",
+   "explanation": "Because the 40 tide pools were selected at random from the pools along the 2-kilometer stretch, the sample is representative of that stretch, and the estimate can be generalized to its tide pools. Pools outside that stretch had no chance of being selected, so the estimate should not be extended to the state's coastline or beyond.",
+   "source": "original",
+   "reject_reason": "[template] Another 'to whom can this result be generalized' item with the same four scopes (sampled group, wider area, everyone, only those studied). 0004, 0091 and 0102 already ask exactly this, so a student learns nothing new from the tide-pool version."
+  },
+  {
+   "id": "b-sample-statistics-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "The owner of a restaurant wants to estimate the mean satisfaction rating, on a scale of 1 to 10, of all customers who ordered from the restaurant last month. Which of the following methods is most likely to produce an unbiased estimate?",
+   "choices": {
+    "A": "Survey customers who chose to post a review of the restaurant on a review website last month",
+    "B": "Survey every customer who dined at the restaurant on Friday evenings last month",
+    "C": "Survey customers enrolled in the restaurant's loyalty program",
+    "D": "Randomly select 100 receipts from all orders placed last month and survey the customers on those receipts"
+   },
+   "rationales": {
+    "A": "People who choose to post reviews, often after very good or very bad visits, form a voluntary-response sample that may not represent all customers.",
+    "B": "Friday evening diners may differ from lunch or weekday customers, so this sample leaves out much of the population.",
+    "C": "Loyalty members are frequent, likely satisfied customers, so their ratings would probably be higher than those of all customers."
+   },
+   "answer": "D",
+   "explanation": "An unbiased estimate requires that every customer from last month have a chance of being chosen, with no group favored. Randomly selecting receipts from all of last month's orders does this. The other methods sample only volunteers, only Friday evening diners, or only loyal customers, groups whose ratings may systematically differ from the whole customer population.",
+   "source": "original",
+   "reject_reason": "[template] Same choice set as 0005: random draw from the full list against website volunteers and convenience groups, and 0014 asks it again. The only choice containing 'Randomly select' is the key, so the third version adds only a new story."
+  },
+  {
+   "id": "b-sample-statistics-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "An agricultural extension agent wants to estimate the mean corn yield, in bushels per acre, of all farms in a county. She surveys every farmer who attends her workshop on high-yield planting methods. Which of the following best explains why her estimate may be biased?",
+   "choices": {
+    "A": "Farmers who choose to attend a high-yield workshop may manage their farms differently from other farmers in the county, so their yields may not be typical.",
+    "B": "Every farmer at the workshop was surveyed, and surveying an entire group always produces a biased estimate.",
+    "C": "Corn yields vary from year to year, so any single-year estimate is biased.",
+    "D": "The estimate is biased only if fewer than 100 farmers attended the workshop."
+   },
+   "rationales": {
+    "B": "Surveying a whole group is not the problem; the problem is that the group was not randomly selected from all county farms.",
+    "C": "Year-to-year variation is natural and does not by itself make the selection of farms unrepresentative of the county.",
+    "D": "Bias comes from how a sample is chosen, not from its size; even a large group of workshop attendees could be unrepresentative."
+   },
+   "answer": "A",
+   "explanation": "Bias arises when the selection method favors certain members of the population. Farmers who attend a workshop on high-yield methods chose themselves and are likely more focused on maximizing yield, so their yields may be systematically different from those of all county farms. A random sample from a list of all county farms would avoid this problem.",
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] Asks why a convenience sample may be biased, with the same key idea as 0019 and 0008 ('people at this place may not be typical'). Wrong choices B ('always produces a biased estimate') and D ('only if fewer than 100') are absolute claims few students would pick."
+  },
+  {
+   "id": "b-sample-statistics-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A restaurant review website has 18,000 reviews of a café chain. An analyst randomly selected 400 of these reviews. Of the selected reviews, 25% mentioned the service, and 60% of the reviews that mentioned the service described it positively. Based on the sample, how many of the 18,000 reviews are estimated to describe the service positively?",
+   "answer": "2700",
+   "explanation": "In the sample, $0.25\\times400=100$ reviews mentioned the service, and $0.60\\times100=60$ of those were positive. So $\\frac{60}{400}=0.15$ of the sampled reviews described the service positively. Applying this to all reviews gives $0.15\\times18{,}000=2{,}700$ reviews, the same as $18{,}000\\times0.25\\times0.60$.",
+   "source": "original",
+   "reject_reason": "[template] Percent of a percent applied to a population total. In the same skill 0103 is the same computation (30%, then one-fourth, times N) and 0095 gives the same nested counts, so this is the third copy with new numbers."
+  },
+  {
+   "id": "b-sample-statistics-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A survey of a random sample of 300 members of a national stargazing society estimated the percent of members who own a telescope, with a margin of error of 5.6 percentage points. A second survey used the same method with a random sample of 900 members of the same society. Which of the following is most likely the margin of error for the second survey?",
+   "choices": {
+    "A": "3.2 percentage points",
+    "B": "5.6 percentage points",
+    "C": "8.4 percentage points",
+    "D": "16.8 percentage points"
+   },
+   "rationales": {
+    "B": "Keeping the margin the same ignores that tripling the random sample size reduces sampling variability.",
+    "C": "This assumes a larger sample increases the margin of error; larger random samples make estimates more precise.",
+    "D": "This multiplies 5.6 by 3 because the sample tripled, which reverses the actual relationship between sample size and precision."
+   },
+   "answer": "A",
+   "explanation": "With the same population and method, a larger random sample gives a smaller margin of error. The second sample has 900 members, which is three times as many as the first sample of 300, so its margin of error should be less than 5.6 percentage points. The only choice smaller than 5.6 is 3.2 percentage points.",
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Repeats 0033 almost exactly: a sample of 300 with a 5.6-point margin, then a larger sample from the same population. 0043 already asks for the likely margin from a list of values. Only one choice is below 5.6, so it needs no more than the direction of change."
+  },
+  {
+   "id": "b-sample-statistics-0099",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A dining magazine randomly selected 250 diners leaving restaurants in the downtown district of one city. Of those selected, 70% said they had made a reservation in advance. The margin of error for this estimate is 6 percentage points. Which of the following conclusions is most appropriate?",
+   "choices": {
+    "A": "It is plausible that between 64% and 76% of diners at downtown restaurants in that city make a reservation in advance.",
+    "B": "It is plausible that between 64% and 76% of diners at all restaurants in the country make a reservation in advance.",
+    "C": "Exactly 70% of diners at downtown restaurants in that city make a reservation in advance.",
+    "D": "It is plausible that between 64% and 76% of all residents of that city make restaurant reservations in advance."
+   },
+   "rationales": {
+    "B": "The diners were selected only from one city's downtown district, so the results cannot be generalized to the whole country.",
+    "C": "This ignores the margin of error and treats the sample percent as the exact population percent.",
+    "D": "The population sampled was diners at downtown restaurants, not all city residents, many of whom were never at risk of being chosen."
+   },
+   "answer": "A",
+   "explanation": "The sample was randomly selected from diners at downtown restaurants in one city, so the results apply to that population only. Adding and subtracting the margin of error gives $70-6=64\\%$ and $70+6=76\\%$, so it is plausible that between 64% and 76% of diners at downtown restaurants in that city reserve in advance.",
+   "source": "original",
+   "reject_reason": "[template] Same frame as 0114 and 0012: percent plus or minus margin for the sampled population, with an 'exactly' choice and two choices that stretch the population. A student who did either has done this one."
+  },
+  {
+   "id": "b-sample-statistics-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A restaurant-finder app emailed a survey about delivery speed to all 50,000 of its users, and 8% of the users chose to respond. Which of the following is the most important reason the survey results may not represent all of the app's users?",
+   "choices": {
+    "A": "Only about 4,000 users responded, which is too small a sample to tell anything about 50,000 users.",
+    "B": "The users who chose to respond may have different opinions about delivery speed than the users who did not respond.",
+    "C": "Because the survey was sent to all users, it was a census, so the results describe all users exactly.",
+    "D": "The survey should have been conducted in person, since email surveys always give inaccurate results."
+   },
+   "rationales": {
+    "A": "4,000 is a large sample; the trouble is not its size but that respondents chose to take part.",
+    "C": "A census requires responses from everyone; with only 8% responding, the results cannot describe all users exactly.",
+    "D": "The format of the survey is not the main issue; self-selection would cause the same problem in person."
+   },
+   "answer": "B",
+   "explanation": "Only users who chose to respond are in the sample, so this is a voluntary-response sample. Users with strong feelings, such as those who had very slow deliveries, may be more likely to respond than others. Because respondents may differ systematically from nonrespondents, the results may not represent all 50,000 users, even though about $0.08\\times50{,}000=4{,}000$ responded.",
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Same question as 0013: respondents chose themselves, key says they may differ from the rest, and a wrong choice blames a sample that is too small. 0132 also emails every customer, gets a low response rate and has the same key with stronger wrong choices."
+  },
+  {
+   "id": "b-sample-statistics-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A consulting firm surveyed a random sample of customers of Chain P and, separately, a random sample of customers of Chain Q, two hardware chains in the same state. Of the Chain P customers surveyed, 58% said they had used the chain's mobile app in the past month, with a margin of error of 4 percentage points. Of the Chain Q customers surveyed, 47% said the same, with a margin of error of 5 percentage points. Which of the following conclusions is best supported by the surveys?",
+   "choices": {
+    "A": "The percent of all Chain P customers who used the app is exactly 11 percentage points greater than that of Chain Q.",
+    "B": "Because the two surveys have different margins of error, their results cannot be compared with each other at all.",
+    "C": "Between 42% and 62% of all hardware-store customers in the state used a store's mobile app in the past month.",
+    "D": "A greater percent of all Chain P customers than of all Chain Q customers used the chain's app in the past month."
+   },
+   "answer": "D",
+   "explanation": "The plausible values are $58\\pm4$, or 54% to 62%, for Chain P and $47\\pm5$, or 42% to 52%, for Chain Q. Every plausible value for Chain P is above every plausible value for Chain Q, because the intervals do not overlap. Since each survey randomly sampled its own chain's customers, the data support the conclusion that a greater percent of all Chain P customers used the app.",
+   "rationales": {
+    "A": "The 11-point gap is between the two sample percents; the true difference could plausibly be anywhere from 2 to 20 points.",
+    "B": "Results with different margins of error can still be compared by checking whether their ranges of plausible values overlap.",
+    "C": "This stitches the two intervals together and over-generalizes to every hardware store in the state, though only two chains' customers were sampled."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, template] Two non-overlapping surveys 11 points apart (58 and 47), like 0066 (62 and 51) and 0171 (72 and 61). It shares the 'exactly 11' wrong choice with both and the 'different margins cannot be compared' choice with 0066. 0171 asks for the same conclusion and also the size of the gap."
+  },
+  {
+   "id": "b-sample-statistics-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A research facility keeps a colony of 3,000 laboratory mice. A geneticist randomly selected 200 mice from the colony and found that 15% of them carry a particular coat-color allele. The margin of error for this estimate is 5 percentage points. Which of the following statements is best supported?",
+   "choices": {
+    "A": "Between 300 and 600 of the mice in the colony plausibly carry the allele.",
+    "B": "Between 20 and 40 of the mice in the colony plausibly carry the allele.",
+    "C": "Exactly 450 of the mice in the colony carry the coat-color allele.",
+    "D": "Between 10% and 20% of all laboratory mice in the country carry the allele."
+   },
+   "answer": "A",
+   "explanation": "The plausible values for the percent of colony mice with the allele are $15\\%\\pm5\\%$, or 10% to 20%. Applying these to the whole colony of 3,000 mice gives $0.10\\times3{,}000=300$ and $0.20\\times3{,}000=600$, so between 300 and 600 colony mice plausibly carry the allele.",
+   "rationales": {
+    "B": "These counts come from applying 10% and 20% to the 200 sampled mice instead of to the 3,000 mice in the colony.",
+    "C": "The count 450 is 15% of 3,000, a point estimate only; the margin of error shows the true count is not known exactly.",
+    "D": "The sample came from one facility's colony, so the result cannot be generalized to all laboratory mice in the country."
+   },
+   "source": "original",
+   "reject_reason": "[template] Percent plus or minus margin, multiplied by the population, is one of the most repeated forms in the bank. 0067 offers the same sample-count and population-count ranges, 0073 asks for one end, and 0077 even uses 15% of a colony-sized population."
+  },
+  {
+   "id": "b-sample-statistics-0143",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "Two researchers each selected a random sample of receipts from the 50,000 receipts issued by a grocery chain last month to estimate the percent of receipts that included fresh produce. The first researcher used 250 receipts and the second used 1,000 receipts. Assuming both used the same method and their sample percents were about the same, which of the following is most likely true?",
+   "choices": {
+    "A": "The second researcher's margin of error is about one-fourth of the first researcher's margin of error.",
+    "B": "The second researcher's margin of error is about half of the first researcher's margin of error.",
+    "C": "The second researcher's sample percent is certain to be closer to the true percent than the first's.",
+    "D": "The second researcher's range of plausible values must contain the first researcher's sample percent."
+   },
+   "answer": "B",
+   "explanation": "The margin of error for a sample percent is roughly inversely proportional to the square root of the sample size. The second sample is $\\frac{1{,}000}{250}=4$ times as large, so its margin of error is about $\\frac{1}{\\sqrt{4}}=\\frac{1}{2}$ of the first. Nothing about random samples guarantees which estimate is closer to the truth.",
+   "rationales": {
+    "A": "Four times the sample size divides the margin of error by $\\sqrt{4}=2$, not by 4; the relationship is not linear.",
+    "C": "A larger sample is more likely to be close, but by chance a smaller sample can land closer to the true percent.",
+    "D": "Two random samples can disagree by chance, so the larger sample's interval need not contain the other sample percent."
+   },
+   "source": "original",
+   "reject_reason": "[template] Quadrupling a random sample halves the margin of error, the same one-step scaling as 0174 (500 to 2,000 homes, stated rule) and 0098 and 0128. It is also the only one whose key needs the square-root rule without stating it: 'one-fourth' versus 'half' can't be settled by the conceptual fact the exam expects, that larger samples give smaller margins."
+  },
+  {
+   "id": "b-sample-statistics-0151",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "An electric utility randomly selected 300 of the 40,000 households it serves in a city and recorded each selected household's electricity use for January. The mean for the selected households was 870 kilowatt-hours (kWh), with a margin of error of 35 kWh for the mean of all 40,000 households. Which statement is best supported?",
+   "choices": {
+    "A": "The total January electricity use of all 40,000 households is plausibly between 835 and 905 kWh.",
+    "B": "Most of the 40,000 households used between 835 and 905 kWh of electricity in January.",
+    "C": "The mean January electricity use of the 300 selected households is plausibly between 835 and 905 kWh.",
+    "D": "The mean January electricity use of all 40,000 households is plausibly between 835 and 905 kWh."
+   },
+   "answer": "D",
+   "explanation": "Adding and subtracting the margin of error from the sample mean gives $870-35=835$ and $870+35=905$ kWh. Because the 300 households were chosen at random from all 40,000, this range gives plausible values for the mean January use of all 40,000 households. It is not a range for a total, for individual households, or for the sample itself.",
+   "rationales": {
+    "A": "The interval estimates the mean use per household; a total for 40,000 households would be tens of millions of kWh.",
+    "B": "The interval is for the population mean, and individual households can use far more or far less than the mean.",
+    "C": "The mean of the 300 selected households is known exactly, 870 kWh; the margin of error is about the unknown population mean."
+   },
+   "source": "original",
+   "reject_reason": "[template] Bare 'mean plus or minus margin applies to the population mean' item with the usual traps (most individuals, a total). 0126, 0142 and 0062 are the same question, and 0126 and 0142 have better traps; here choice A is off by a factor of 40,000 and nobody would weigh it."
+  },
+  {
+   "id": "b-sample-statistics-0154",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A linguist surveyed a random sample of 600 residents aged 18 to 25 in a bilingual region. Of the residents surveyed, 64% said they use both of the region's languages at home. The margin of error for this estimate is 4 percentage points. Which conclusion is best supported?",
+   "choices": {
+    "A": "Between 60% and 68% of all residents of the region, of any age, plausibly use both languages at home.",
+    "B": "Between 360 and 408 of the region's residents aged 18 to 25 use both of the region's languages at home.",
+    "C": "Between 60% and 68% of all residents of the region aged 18 to 25 plausibly use both languages at home.",
+    "D": "Exactly 64% of the region's residents aged 18 to 25 use both of the region's languages at home."
+   },
+   "answer": "C",
+   "explanation": "The plausible values are $64\\pm4$, or 60% to 68%. The sample was drawn at random from residents aged 18 to 25 in the region, so the range applies to that population only. It is neither an exact value nor a statement about residents of all ages.",
+   "rationales": {
+    "A": "Only residents aged 18 to 25 were sampled, so the result cannot be generalized to residents of every age.",
+    "B": "These counts apply 60% and 68% to the 600 people surveyed, not to the region's whole population of residents aged 18 to 25.",
+    "D": "The 64% describes the sample; the margin of error shows the population percent is plausibly anywhere from 60% to 68%."
+   },
+   "source": "original",
+   "reject_reason": "[template] Percent plus or minus margin, then pick the population that was sampled: 0099, 0114 and 0012 ask exactly this with the same traps (wider population, 'exactly' the sample percent). Only the story and 64 plus or minus 4 differ."
+  },
+  {
+   "id": "b-sample-statistics-0162",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A linguist randomly selected 120 of the calls in a radio station's archive of call-in shows and measured each caller's speaking rate. The mean rate for the selected calls was 168 words per minute, with a margin of error of 6 words per minute. Which conclusion is best supported?",
+   "choices": {
+    "A": "The mean speaking rate of all residents of the station's city in everyday talk is plausibly between 162 and 174 words per minute.",
+    "B": "The mean speaking rate of the callers in all the archived calls is plausibly between 162 and 174 words per minute.",
+    "C": "Most of the callers in the archived calls spoke at a rate between 162 and 174 words per minute during their calls.",
+    "D": "The mean speaking rate of all residents of the station's city is plausibly between 2.7 and 2.9 words per second."
+   },
+   "answer": "B",
+   "explanation": "Adding and subtracting the margin of error gives $168-6=162$ to $168+6=174$ words per minute. The calls were randomly selected from the archive, so the interval estimates the mean rate for all archived calls. It cannot be extended to all city residents or to individual callers.",
+   "rationales": {
+    "A": "Callers on a radio show are not a random sample of city residents, and on-air speech may differ from everyday conversation.",
+    "C": "The interval estimates the mean rate for all archived calls; individual callers can speak much faster or slower than that.",
+    "D": "The conversion to words per second is correct, but the conclusion is still wrongly extended to all residents of the city."
+   },
+   "source": "original",
+   "reject_reason": "[template] Another 'interval for the mean of the sampled population' item, the same as 0126, 0142 and 0062. Choices A and D make the same all-residents error twice, D only adding a pointless change to words per second, so there are really two distractors."
+  },
+  {
+   "id": "b-sample-statistics-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "To estimate the number of green crabs in a salt marsh, biologists caught 120 crabs, marked each one, and released them. A week later, they caught 80 crabs from the marsh, 15 of which were marked. Assume the marked crabs mixed evenly with the others and no crabs entered or left the marsh. Based on these results, what is the best estimate of the number of unmarked crabs in the marsh?",
+   "choices": {
+    "A": "65",
+    "B": "520",
+    "C": "640",
+    "D": "760"
+   },
+   "answer": "B",
+   "explanation": "The proportion of marked crabs in the second catch, $\\frac{15}{80}$, estimates the proportion in the whole marsh: $\\frac{15}{80}=\\frac{120}{N}$, so $N=\\frac{120\\times80}{15}=640$ crabs in total. The 120 marked crabs are part of that total, so the estimated number of unmarked crabs is $640-120=520$.",
+   "rationales": {
+    "A": "This is the number of unmarked crabs in the second catch of 80, not an estimate for the whole marsh.",
+    "C": "This is the estimate of all crabs in the marsh, which still includes the 120 marked crabs.",
+    "D": "This adds the 120 marked crabs to the total estimate, as if they were not already counted in it."
+   },
+   "source": "original",
+   "reject_reason": "[template] Mark-and-recapture proportion 120/N = 15/80, the same set-up as 0032, 0225, 0253 and 0255. The only addition is subtracting the 120 marked crabs at the end, and the exam rarely if ever uses this method, so a fifth version adds nothing."
   }
  ]
 }

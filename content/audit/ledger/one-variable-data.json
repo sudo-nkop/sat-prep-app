@@ -33,7 +33,37 @@
    "b-one-variable-data-0214",
    "b-one-variable-data-0217",
    "b-one-variable-data-0223",
-   "b-one-variable-data-0228"
+   "b-one-variable-data-0228",
+   "b-one-variable-data-0109",
+   "b-one-variable-data-0110",
+   "b-one-variable-data-0111",
+   "b-one-variable-data-0112",
+   "b-one-variable-data-0113",
+   "b-one-variable-data-0114",
+   "b-one-variable-data-0121",
+   "b-one-variable-data-0123",
+   "b-one-variable-data-0124",
+   "b-one-variable-data-0128",
+   "b-one-variable-data-0129",
+   "b-one-variable-data-0130",
+   "b-one-variable-data-0131",
+   "b-one-variable-data-0132",
+   "b-one-variable-data-0138",
+   "b-one-variable-data-0139",
+   "b-one-variable-data-0140",
+   "b-one-variable-data-0157",
+   "b-one-variable-data-0161",
+   "b-one-variable-data-0162",
+   "b-one-variable-data-0163",
+   "b-one-variable-data-0164",
+   "b-one-variable-data-0165",
+   "b-one-variable-data-0168",
+   "b-one-variable-data-0170",
+   "b-one-variable-data-0172",
+   "b-one-variable-data-0189",
+   "b-one-variable-data-0199",
+   "b-one-variable-data-0213",
+   "b-one-variable-data-0219"
   ]
  },
  "changed": {
@@ -191,6 +221,173 @@
    ],
    "why": "It applies the 1.5 x IQR outlier rule, which is off the test, again and again until nothing is removed: three rounds of quartiles and fences. This is long arithmetic on an untested procedure.",
    "night": "1227"
+  },
+  "b-one-variable-data-0133": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third version of transforming every value by a multiplier plus a constant and tracking center against spread; b-0093 already uses the same formula F = 1.8C + 32 with a mean and standard deviation, and b-0124 covers scale-then-shift for the standard deviation.",
+   "dup_of": [
+    "b-one-variable-data-0093",
+    "b-one-variable-data-0124"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0135": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Whole-group mean plus one subgroup mean, find the mean of the rest: exactly the total-minus-part computation of b-0068 (100 bolts, 40 from machine 1) and c-004 (five numbers, three of them known), with only new numbers and a new story. Item 7 here extends it to three groups.",
+   "dup_of": [
+    "b-one-variable-data-0068",
+    "c-one-variable-data-004"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0142": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0151": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0155": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope"
+   ],
+   "why": "The whole question is the 1.5 x IQR outlier fence, which the Digital SAT does not test; because the stem spells the rule out, what is left is plugging 55 + 1.5(30) into a given formula.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0159": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The key's reason says the values are 'as far from the mean as possible', which is only true if values are confined to 2 through 8, a limit the question never states; the correct reason is that they are typically farther from the mean than group 2's.",
+   "patch": {
+    "choices.A": "The standard deviation of group 1 is greater, because its values are typically farther from the mean."
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0167": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 54 stops at the range, 18, which is also the keyed answer, and never shows the tripling that gives 54, so a student reads the correct number as the mistake.",
+   "patch": {
+    "rationales.D": [
+     [
+      "This triples the range, $20 - 2 = 18$, instead of the interquartile range,",
+      "This triples the original range, $3(20 - 2) = 54$, instead of the original interquartile range,"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-one-variable-data-0185": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0190": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0196": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0197": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0200": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0216": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0218": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0225": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope"
+   ],
+   "why": "The whole question turns on applying the 1.5 x IQR outlier rule to both ends, which the Digital SAT doesn't test. Without the rule it is only 'remove the high value from nine numbers', which 0052, 0074 and 0083 already ask, so an edit can't save it.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0227": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0234": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0001": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Bare 'find the mean of a short list' drill with no other idea; the bank has the same one-step form with new numbers in 0022 (also five values), 0015 and c-001, and a template is allowed at most twice.",
+   "dup_of": [
+    "b-one-variable-data-0022",
+    "c-one-variable-data-001"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -203,11 +400,23 @@
    "night": "1227",
    "batch": "one-variable-data-02",
    "text": "This batch over-uses 'how many values of k', parity cases for a median, extremal bounds and quartile procedures defined in the stem. Its best questions turn one condition into an equation (a median of 2.5 splits a table in half) or test how a change moves the mean, median, range or spread, with each wrong choice a real misconception. Replacements should be shorter: dot plots, histograms and box plots read for centre and spread, effects of adding or removing a value, comparing two distributions by shape, a missing value from a mean, and weighted means with an unknown group size. Avoid outlier fences and counting cases."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-05",
+   "text": "The skill over-uses two routines: recovering a value or subgroup mean from totals (0018, 0068, 0114, 0121, 0123, c-003, c-004) and applying a linear change to mean and spread (0091, 0092, 0093, 0124, 0167, 0237). Replacements should avoid both. The best items here link two ideas cleanly: moving a number between data sets (0142), the least possible mean from grouped data (0138), the unknown value fixed by a median (0157), and random sampling versus random assignment (0140). Thin areas: comparing spread from dot plots or frequency tables, what changes a margin of error, and choosing a claim that must be true from summary statistics without heavy arithmetic."
+  },
+  {
+   "night": "1227",
+   "batch": "one-variable-data-06",
+   "text": "Sound batch: every key checks out. It leans on finding a constant from a mean and then reading off a median (items 4, 5, 7, 19, 22), and on weighted means. The best items make the shortcut land on a choice: undoing a reversing transformation, removing values inside one standard deviation, and moving students between sections. The bank has too many remove-the-outlier and mean-of-a-list drills; if 0001 goes, keep two of 0022, 0015 and c-001. Items 0224 and 0226 also use the 1.5 x IQR rule. Replacements could use histograms, box plots or dot plots, study-design scope and cause claims, and medians located from grouped data."
   }
  ],
  "batches": [
   "01",
-  "02"
+  "02",
+  "05",
+  "06"
  ],
  "ratings": {
   "c-one-variable-data-006": [
@@ -308,6 +517,51 @@
   "b-one-variable-data-0228": [
    3,
    2,
+   2
+  ],
+  "b-one-variable-data-0112": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0113": [
+   2,
+   1,
+   2
+  ],
+  "b-one-variable-data-0129": [
+   2,
+   1,
+   2
+  ],
+  "b-one-variable-data-0138": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0161": [
+   2,
+   1,
+   1
+  ],
+  "b-one-variable-data-0168": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0189": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0199": [
+   2,
+   3,
+   2
+  ],
+  "b-one-variable-data-0213": [
+   2,
+   3,
    2
   ]
  }
