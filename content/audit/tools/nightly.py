@@ -940,7 +940,7 @@ def cmd_sweeps(a):
             for i in g["cut"]:
                 if i in qs and i not in ids and i not in waiting and i not in stay and stay:
                     ids.append(i)
-                    items.append({"n": len(ids), "verdict": "cut", "flags": ["template" if len(stay) > 1 else "near-duplicate"],
+                    items.append({"n": len(ids), "verdict": "cut", "flags": ["template" if len(stay) > 1 and qs[i]["section"] == "math" else "near-duplicate"],
                                   "reason": f"{g['what']} {g['why']}", "dup_of": stay[:4]})
         used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-9?.batch.json")] + [
             int(n) for n in ledger(topic).get("batches", []) if int(n) >= 90]

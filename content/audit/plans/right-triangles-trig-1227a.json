@@ -1,0 +1,175 @@
+{
+ "topic": "right-triangles-trig",
+ "blueprints": [
+  {
+   "id": "b-right-triangles-trig-1001",
+   "replaces": "b-right-triangles-trig-0017",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Name the trigonometric ratio that a given quotient of two sides represents, with sides given only by letters.",
+   "stem": "Which of the following is equal to $\\frac{EF}{DF}$?",
+   "setup": "Full prompt: 'In right triangle $DEF$, angle $F$ is the right angle. Which of the following is equal to $\\frac{EF}{DF}$?' No side lengths and no story. Choices: A) $\\sin D$  B) $\\cos D$  C) $\\tan D$  D) $\\tan E$. Key C.",
+   "solution": "The right angle is at $F$, so $DE$ is the hypotenuse and $EF$ and $DF$ are the legs. The quotient has two legs, so it is a tangent. $EF$ is opposite angle $D$ and $DF$ is adjacent to angle $D$, so $\\frac{EF}{DF}=\\tan D$. Check with $EF=3$, $DF=4$, $DE=5$: quotient $0.75$; $\\sin D=0.6$, $\\cos D=0.8$, $\\tan D=0.75$, $\\tan E=\\frac{4}{3}$.",
+   "traps": [
+    "Sees 'opposite over ...' and stops, treating $DF$ as the hypotenuse; $\\sin D$ is really $\\frac{EF}{DE}$ -> $\\sin D$ (A)",
+    "Notices that $DF$ is adjacent to $D$ and picks cosine without checking for the hypotenuse; $\\cos D$ is really $\\frac{DF}{DE}$ -> $\\cos D$ (B)",
+    "Knows the quotient of legs is a tangent but reads it from the wrong angle; $\\tan E=\\frac{DF}{EF}$, the reciprocal -> $\\tan E$ (D)"
+   ],
+   "why_this_level": "Level 1: one idea (the definitions of the ratios), one step. The student only has to locate the hypotenuse and the reference angle.",
+   "unlike": "0014, 0015 and c-002 give all three side lengths and ask for a numerical ratio; 0128 (d3) asks for a side quotient in an altitude-to-hypotenuse figure. This runs from the side quotient to the name of the ratio, with no numbers and no altitude. Don't add lengths."
+  },
+  {
+   "id": "b-right-triangles-trig-1002",
+   "replaces": "b-right-triangles-trig-0047",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equation that models an unknown leg when the hypotenuse and the other leg are given in a real object.",
+   "stem": "Which equation can be used to find the value of $h$?",
+   "setup": "Full prompt: 'The screen of a television is a rectangle that is $40$ inches wide and $h$ inches tall. The diagonal of the screen is $46$ inches long. Which equation can be used to find the value of $h$?' Choices: A) $h^2+46^2=40^2$  B) $h^2+40^2=46^2$  C) $40^2+46^2=h^2$  D) $(h+40)^2=46^2$. Key B. Ask only for the equation, not for $h$.",
+   "solution": "The width, the height and the diagonal form a right triangle, because a corner of a rectangle is a right angle. The diagonal is opposite that corner, so it is the hypotenuse: $h^2+40^2=46^2$. (It gives $h=\\sqrt{516}\\approx 22.7$, a normal height for a 46-inch screen.)",
+   "traps": [
+    "Uses the right form but puts the width, $40$, alone as the hypotenuse; this would give $h^2=-516$, which is impossible -> $h^2+46^2=40^2$ (A)",
+    "Adds the squares of the two given numbers, as if $h$ were the longest side; gives $h\\approx 61$, a height greater than the diagonal -> $40^2+46^2=h^2$ (C)",
+    "Adds the two sides first and then squares; it means $h+40=46$, so $h=6$ -> $(h+40)^2=46^2$ (D)"
+   ],
+   "why_this_level": "Level 1: one translation, deciding which length is the hypotenuse. No calculation is needed.",
+   "unlike": "0048, 0049 and 0050 ask for a computed diagonal, area or path length in a rectangle. Here the student chooses the equation, and the decision is where the diagonal goes. No other item in the skill asks for a Pythagorean equation."
+  },
+  {
+   "id": "b-right-triangles-trig-1003",
+   "replaces": "b-right-triangles-trig-0024",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the value tangent = 1 as a statement about the sides of a right triangle.",
+   "stem": "Which of the following must be true?",
+   "setup": "Full prompt: 'In triangle $PQR$, angle $R$ is a right angle and $\\tan P=1$. Which of the following must be true?' Choices: A) $PQ=QR$  B) $PQ=PR$  C) $PQ=2\\cdot QR$  D) $PR=QR$. Key D.",
+   "solution": "$PQ$ is the hypotenuse. $\\tan P=\\frac{\\text{opposite}}{\\text{adjacent}}=\\frac{QR}{PR}$. A quotient equal to $1$ means that its numerator and denominator are equal, so $QR=PR$. (Angle $P$ measures $45^\\circ$ and $PQ=\\sqrt{2}\\cdot QR$.)",
+   "traps": [
+    "Uses opposite over hypotenuse (sine) for tangent, so $\\frac{QR}{PQ}=1$; a leg can't equal the hypotenuse -> $PQ=QR$ (A)",
+    "Uses adjacent over hypotenuse (cosine) for tangent, so $\\frac{PR}{PQ}=1$; again a leg can't equal the hypotenuse -> $PQ=PR$ (B)",
+    "Recalls that a special triangle is involved but uses the $30^\\circ$-$60^\\circ$-$90^\\circ$ fact that the hypotenuse is twice a leg; here it is $\\sqrt{2}$ times a leg -> $PQ=2\\cdot QR$ (C)"
+   ],
+   "why_this_level": "Level 1: one idea, reading a ratio of 1 as equal sides. No numbers to compute.",
+   "unlike": "0031, 0032 and 0034 name an isosceles right triangle and ask for a length; 0169 and 0170 compute a ratio. Here the student infers from the ratio which two sides are equal. Never write 'isosceles' or '45 degrees' in the prompt."
+  },
+  {
+   "id": "b-right-triangles-trig-1004",
+   "replaces": "c-right-triangles-trig-001",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use areas of squares on the legs of a right triangle directly as the squared lengths in the Pythagorean theorem.",
+   "stem": "What is the length, in meters, of the longest side of the patio?",
+   "setup": "Full prompt: 'A patio is shaped like a right triangle. A square flower bed is built along each of the two shorter sides of the patio, so that one side of each bed is a full side of the patio. The areas of the two beds are $28$ square meters and $53$ square meters. What is the length, in meters, of the longest side of the patio?' Free response, answer 9. No other accepted form.",
+   "solution": "The area of a square is its side length squared, so the squares of the legs are $28$ and $53$. The longest side of a right triangle is the hypotenuse, $c$, so $c^2=28+53=81$ and $c=9$. The legs themselves ($\\sqrt{28}\\approx 5.29$ and $\\sqrt{53}\\approx 7.28$) are never needed.",
+   "traps": [
+    "Stops at the square of the length -> enters 81",
+    "Squares the areas again as if they were side lengths, $\\sqrt{28^2+53^2}\\approx 59.94$ -> enters 59.94 or 59.9",
+    "Finds each side and adds them, $\\sqrt{28}+\\sqrt{53}\\approx 12.57$ -> enters 12.57 (subtracting instead, $\\sqrt{53-28}$, gives 5)"
+   ],
+   "why_this_level": "Level 1: one idea and two routine steps (add, take the root). The only decision is to see that the areas are already the squares.",
+   "unlike": "0002, 0004 and 0009 give the legs and ask for the hypotenuse or perimeter; 0254 (d3) puts a square on the hypotenuse and asks for a distance to its center. Here lengths of the legs are never given. The explanation must say why squaring 28 and 53 is wrong."
+  },
+  {
+   "id": "b-right-triangles-trig-1005",
+   "replaces": "c-right-triangles-trig-004",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Identify the relation between the tangents of the two acute angles that holds in every right triangle.",
+   "stem": "Which of the following equations must be true?",
+   "setup": "Full prompt: 'In triangle $ABC$, angle $C$ is a right angle. Which of the following equations must be true?' Choices: A) $\\tan A=\\frac{1}{\\tan B}$  B) $\\tan A=\\tan B$  C) $\\sin A=\\frac{1}{\\sin B}$  D) $\\cos A=1-\\cos B$. Key A. Give no lengths, angle measures or ratios.",
+   "solution": "$\\tan A=\\frac{BC}{AC}$ and $\\tan B=\\frac{AC}{BC}$. The leg opposite one acute angle is adjacent to the other, so the two tangents are reciprocals: $\\tan A=\\frac{1}{\\tan B}$. Test with $BC=3$, $AC=4$, $AB=5$: $\\tan A=\\frac34$, $\\frac{1}{\\tan B}=\\frac34$ (true); $\\tan B=\\frac43$; $\\sin A=\\frac35$ but $\\frac{1}{\\sin B}=\\frac54$; $\\cos A=\\frac45$ but $1-\\cos B=\\frac25$.",
+   "traps": [
+    "Stretches 'the sine of one acute angle equals the cosine of the other' to 'the tangents are equal'; this holds only when both angles are $45^\\circ$ -> $\\tan A=\\tan B$ (B)",
+    "Applies the reciprocal relation to sine; the two sines share the denominator $AB$, so they aren't reciprocals, and $\\frac{1}{\\sin B}$ is greater than $1$ while $\\sin A$ is less than $1$ -> $\\sin A=\\frac{1}{\\sin B}$ (C)",
+    "Carries '$A=90^\\circ-B$' over to the ratios as 'one ratio is $1$ minus the other'; with 3-4-5 it says $\\frac45=\\frac25$ -> $\\cos A=1-\\cos B$ (D)"
+   ],
+   "why_this_level": "Level 2: two steps, writing both ratios from the sides and comparing them, in a claim about every right triangle. Testing one ordinary triangle settles it, so it isn't level 3; testing only a 45-45-90 triangle leaves two choices standing.",
+   "unlike": "0061, 0064 and 0168 test sine of one angle = cosine of the other; 0140 asks for tan B in terms of p; 0228 (d3) uses tan J + tan K. No item asks for the tangent relation itself. Don't offer a sine-cosine equality as a choice: it would also be true."
+  },
+  {
+   "id": "b-right-triangles-trig-1006",
+   "replaces": "b-right-triangles-trig-0161",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use an angle of depression, measured from the horizontal, to find a horizontal distance.",
+   "stem": "What is the horizontal distance, in meters, from the sonar unit to the wreck?",
+   "setup": "Full prompt: 'A sonar unit on the surface of a lake detects a small wreck on the lake bed. The wreck is $24$ meters below the level of the surface, and the angle of depression from the sonar unit to the wreck is $30^\\circ$. What is the horizontal distance, in meters, from the sonar unit to the wreck?' Choices: A) $8\\sqrt{3}$  B) $12\\sqrt{3}$  C) $24\\sqrt{3}$  D) $48$. Key C. Don't explain 'angle of depression' in the prompt; define it in the explanation.",
+   "solution": "The angle of depression is measured down from the horizontal line through the sonar unit. In the right triangle with the horizontal distance $d$ and the depth $24$ as legs, the depth is opposite the $30^\\circ$ angle and $d$ is adjacent: $\\tan 30^\\circ=\\frac{24}{d}$, so $d=\\frac{24}{\\tan 30^\\circ}=24\\sqrt{3}\\approx 41.6$.",
+   "traps": [
+    "Measures the $30^\\circ$ from the vertical line instead of the horizontal, $d=24\\tan 30^\\circ$ -> $8\\sqrt{3}\\approx 13.9$ (A)",
+    "Treats the depth as the hypotenuse and finds the adjacent side with cosine, $24\\cos 30^\\circ$ -> $12\\sqrt{3}\\approx 20.8$ (B)",
+    "Finds the straight-line distance from the unit to the wreck, $\\frac{24}{\\sin 30^\\circ}$, and stops -> $48$ (D)"
+   ],
+   "why_this_level": "Level 2: one translation from words (placing the angle of depression) plus a tangent or a 30-60-90 step. Both common slips land on listed choices.",
+   "unlike": "0523 and 0534 (open PRs, d3) use a depression angle inside two-triangle problems; 0038 and 0045 give the hypotenuse and ask for a height. This is the skill's only short depression question: under water, depth given, horizontal distance asked."
+  },
+  {
+   "id": "b-right-triangles-trig-1007",
+   "replaces": "b-right-triangles-trig-0033",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the measure of an angle from two side lengths, choosing the correct one of the two acute angles.",
+   "stem": "What is the measure, in degrees, of angle $ACD$?",
+   "setup": "Full prompt: 'In rectangle $ABCD$, $AB=6$ and $BC=6\\sqrt{3}$. Diagonal $\\overline{AC}$ is drawn. What is the measure, in degrees, of angle $ACD$?' (Letters go around the rectangle in order.) Free response, answer 60. Don't print a degree sign in the answer.",
+   "solution": "Angle $ACD$ is in right triangle $ACD$, with the right angle at $D$. Opposite sides of a rectangle are equal, so $CD=AB=6$ and $AD=BC=6\\sqrt{3}$. For the angle at $C$, the opposite side is $AD$ and the adjacent side is $CD$: $\\tan(\\angle ACD)=\\frac{6\\sqrt3}{6}=\\sqrt{3}$, so the angle measures $60^\\circ$. Check: it is opposite the longer side, so it must be greater than $45^\\circ$.",
+   "traps": [
+    "Finds the other angle at $C$, angle $ACB$, where $\\tan=\\frac{6}{6\\sqrt3}$ (or inverts the tangent) -> enters 30",
+    "Assumes that the diagonal bisects the right angle at $C$, as it would in a square -> enters 45",
+    "Reads the inverse tangent in radians, $\\tan^{-1}\\sqrt3\\approx 1.047$ -> enters 1.047"
+   ],
+   "why_this_level": "Level 2: move two given lengths to the correct triangle, then go from a ratio to an angle. The tempting slip is the other acute angle, 30.",
+   "unlike": "0162 (d3) asks for an angle inside a box, with a base diagonal to find first; 0190 gives the angle between diagonals and asks for a perimeter; 0049 asks for a diagonal length. This goes from lengths to an angle in a flat figure. The explanation must name the 30 slip."
+  },
+  {
+   "id": "b-right-triangles-trig-1008",
+   "replaces": "b-right-triangles-trig-0074",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret an expression that combines a hypotenuse and a trigonometric ratio in a context.",
+   "stem": "Which of the following is the best interpretation of the expression $300-300\\cos 28^\\circ$ in this context?",
+   "setup": "Full prompt: 'A straight section of a mountain railway track is $300$ meters long and rises at an angle of $28^\\circ$ above the horizontal. Which of the following is the best interpretation of the expression $300-300\\cos 28^\\circ$ in this context?' Choices, all in meters: A) 'The vertical rise, in meters, of the section of track'  B) 'The horizontal distance, in meters, covered by the section of track'  C) 'How much longer, in meters, the section of track is than its vertical rise'  D) 'How much longer, in meters, the section of track is than the horizontal distance it covers'. Key D. (Rack and cable railways do climb at this angle; don't name a real line.)",
+   "solution": "The track is the hypotenuse, $300$. The horizontal distance is adjacent to the $28^\\circ$ angle, so it equals $300\\cos 28^\\circ\\approx 264.9$. Subtracting it from the track length gives how much longer the track is than the horizontal distance, about $35.1$ meters. The vertical rise is $300\\sin 28^\\circ\\approx 140.8$.",
+   "traps": [
+    "Thinks that taking the horizontal part away from the track length leaves the vertical part; lengths of a right triangle's sides don't subtract that way ($35.1$ against $140.8$) -> 'The vertical rise ...' (A)",
+    "Interprets only the term $300\\cos 28^\\circ$ and ignores '$300-$' -> 'The horizontal distance ...' (B)",
+    "Interprets the subtraction correctly but takes cosine as the ratio for the vertical side; that would be $300-300\\sin 28^\\circ\\approx 159.2$ -> 'How much longer ... than its vertical rise' (C)"
+   ],
+   "why_this_level": "Level 2: two parts to read, which side the cosine term gives and what the subtraction does. Each half-right reading is a listed choice.",
+   "unlike": "c-006 asks for the expression for a kite's height; 0050 and 0510 compute how much longer one path is than another. No live item gives an expression and asks for its meaning. Don't ask for its value."
+  },
+  {
+   "id": "b-right-triangles-trig-1009",
+   "replaces": "b-right-triangles-trig-0080",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write an expression for the hypotenuse from an adjacent leg and a non-special angle, so the ratio is in the denominator.",
+   "stem": "Which expression represents the length, in feet, of the brace?",
+   "setup": "Full prompt: 'The bottom rail of a rectangular wooden gate is horizontal and $4$ feet long. A straight brace runs from one end of the bottom rail to a point on the vertical post at the other end of the rail. The brace makes a $32^\\circ$ angle with the bottom rail. Which expression represents the length, in feet, of the brace?' Choices: A) $4\\cos 32^\\circ$  B) $4\\tan 32^\\circ$  C) $\\frac{4}{\\sin 32^\\circ}$  D) $\\frac{4}{\\cos 32^\\circ}$. Key D. Ignore the widths of the wood; don't mention them.",
+   "solution": "The rail and the post meet at a right angle, so the brace is the hypotenuse. The rail is adjacent to the $32^\\circ$ angle: $\\cos 32^\\circ=\\frac{4}{L}$. Multiply by $L$ and divide by $\\cos 32^\\circ$: $L=\\frac{4}{\\cos 32^\\circ}\\approx 4.72$. Check: the hypotenuse must be longer than $4$.",
+   "traps": [
+    "Chooses the right ratio but multiplies, as if $4$ were the hypotenuse; gives about $3.39$, shorter than the rail -> $4\\cos 32^\\circ$ (A)",
+    "Uses tangent, which gives the height at which the brace meets the post, about $2.50$ -> $4\\tan 32^\\circ$ (B)",
+    "Knows to divide but treats the rail as the side opposite the $32^\\circ$ angle; gives about $7.55$ -> $\\frac{4}{\\sin 32^\\circ}$ (C)"
+   ],
+   "why_this_level": "Level 2: translate the description into a triangle, choose the ratio, then rearrange for an unknown in the denominator. The common slip of multiplying is listed.",
+   "unlike": "c-006 is the only item that asks for an expression: a kite height, hypotenuse given, sine, multiplication. Here the leg is given and the hypotenuse is asked, so the ratio divides. Keep the angle non-special so no exact value can replace the expression."
+  },
+  {
+   "id": "b-right-triangles-trig-1010",
+   "replaces": "c-right-triangles-trig-007",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Decide which extra condition on the acute angles is sufficient to determine a side of a right triangle: an equation true in every right triangle adds nothing, while a relation between the two sines fixes the shape.",
+   "stem": "Which of these is sufficient, by itself, to determine the length of $\\overline{AB}$?",
+   "setup": "Full prompt, written as running text so that it needs no line breaks: 'In triangle $ABC$, angle $C$ is a right angle and $AC=12$. Consider two additional pieces of information. (I) $\\cos A=\\sin B$ (II) $\\sin A=2\\sin B$ Which of these is sufficient, by itself, to determine the length of $\\overline{AB}$?' Choices: A) 'I is sufficient, but II is not.'  B) 'II is sufficient, but I is not.'  C) 'I is sufficient, and II is also sufficient.'  D) 'Neither I nor II is sufficient.' Key B.",
+   "solution": "(I) $\\cos A=\\frac{AC}{AB}$ and $\\sin B=\\frac{AC}{AB}$ are the same quotient, so $\\cos A=\\sin B$ in every right triangle with its right angle at $C$. It rules out nothing: with $AC=12$, $BC$ could be $5$ ($AB=13$) or $16$ ($AB=20$). (II) $\\sin A=\\frac{BC}{AB}$ and $\\sin B=\\frac{AC}{AB}$, so $\\frac{BC}{AB}=2\\cdot\\frac{AC}{AB}$ and $BC=2\\cdot AC=24$. Then $AB=\\sqrt{12^2+24^2}=12\\sqrt5\\approx 26.8$, one value. Only II is sufficient.",
+   "traps": [
+    "Reads (I) as saying that angles $A$ and $B$ are equal, takes a 45-45-90 triangle with $AB=12\\sqrt2$, and sees no length in (II) -> 'I is sufficient, but II is not.' (A)",
+    "Counts equations: each piece of information is an equation about the angles, so each one seems to fix the triangle; misses that (I) is always true -> 'I is sufficient, and II is also sufficient.' (C)",
+    "Expects an angle measure, a ratio's value or a second side length; neither piece gives one directly, so both seem too weak; misses that (II) makes $BC$ twice $AC$ -> 'Neither I nor II is sufficient.' (D)"
+   ],
+   "why_this_level": "Level 3: a claim that must hold in every case, plus a condition to turn into an equation. The shortcut that fails is judging by appearance: 'each is an equation, so each is enough' lands on 'both', and 'no angle or second side is given' lands on 'neither'. The work is two short lines once both sines are written over $AB$, and Desmos doesn't settle it.",
+   "unlike": "0061, 0064 and 0168 use sin A = cos B to find a value; 0228 uses tan J + tan K to find an area; b-1005 asks which tangent relation always holds. No item in the skill asks about sufficiency. The explanation should show two triangles that both satisfy (I). Don't ask for the length of AB."
+  }
+ ]
+}

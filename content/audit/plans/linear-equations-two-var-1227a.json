@@ -1,0 +1,175 @@
+{
+ "topic": "linear-equations-two-var",
+ "blueprints": [
+  {
+   "id": "b-linear-equations-two-var-1001",
+   "replaces": "b-linear-equations-two-var-0039",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the standard-form equation that every row of an (x, y) table satisfies.",
+   "stem": "Which equation represents this relationship?",
+   "setup": "Show a pipe-format table in `passage`, with no equation or intercept given: header | $x$ | $y$ |, rows | 2 | 11 |, | 4 | 8 |, | 6 | 5 |. Prompt: \"The table shows three values of $x$ and their corresponding values of $y$, where there is a linear relationship between $x$ and $y$. Which equation represents this relationship?\" No context. Choices: $3x + 2y = 28$ (key); $2x + 3y = 37$; $3x - 2y = -16$; $x + y = 13$.",
+   "solution": "x rises by 2 while y falls by 3, so the slope is -3/2, which matches 3x + 2y = c. From (2, 11), c = 6 + 22 = 28. Check the other rows: 12 + 16 = 28 and 18 + 10 = 28. All four choices are true for the first row, so the explanation should show that a second row is what decides: (4, 8) gives 32, not 37; -4, not -16; and 12, not 13.",
+   "traps": [
+    "swaps the coefficients (uses the change in x for x and the change in y for y) and gets the constant from the first row → $2x + 3y = 37$ (4 + 33 = 37, but row 2 gives 32)",
+    "loses the negative sign of the slope and gets the constant from the first row → $3x - 2y = -16$ (6 - 22 = -16, but row 2 gives -4)",
+    "adds the first row and assumes every pair has that sum → $x + y = 13$ (row 2 gives 12)"
+   ],
+   "why_this_level": "One idea with two routine steps: test a second row, or read the slope from the table. The one slip, checking only the first row, is easy to avoid.",
+   "unlike": "b-linear-equations-two-var-0076 and c-linear-equations-two-var-006 give two points in a sentence; b-linear-equations-two-var-0001 and b-linear-equations-two-var-0021 test a single point. Here the source is a table, every choice passes the first row, and the relationship must hold for all rows."
+  },
+  {
+   "id": "b-linear-equations-two-var-1002",
+   "replaces": "b-linear-equations-two-var-0109",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use the slope as a rise and run to move from one point on a line to another.",
+   "stem": "Which of the following points also lies on line $\\ell$?",
+   "setup": "Prompt: \"In the $xy$-plane, line $\\ell$ has a slope of $-\\frac{4}{3}$ and passes through the point $(-2, 5)$. Which of the following points also lies on line $\\ell$?\" No equation is given. Choices: $(1, 1)$ (key); $(1, 9)$; $(2, 2)$; $(-5, 1)$.",
+   "solution": "A slope of -4/3 means that when x increases by 3, y decreases by 4. From (-2, 5): (-2 + 3, 5 - 4) = (1, 1). Check: (1 - 5)/(1 - (-2)) = -4/3. The slopes from (-2, 5) to the other points are 4/3, -3/4 and 4/3.",
+   "traps": [
+    "moves right 3 but up 4, ignoring the negative sign → $(1, 9)$",
+    "swaps rise and run: right 4, down 3 → $(2, 2)$",
+    "moves down 4 but left 3, so both changes are negative and the slope is positive → $(-5, 1)$"
+   ],
+   "why_this_level": "One idea (what the slope says about the two changes) and one step. The signs are the only thing to watch.",
+   "unlike": "b-linear-equations-two-var-0053 asks for the equation from a slope and a point; b-linear-equations-two-var-0034, b-linear-equations-two-var-0104 and b-linear-equations-two-var-0113 start from a standard-form equation and ask for a change; b-linear-equations-two-var-0139 and PR 0516 use letters for the coordinates. Here no equation is given or asked for."
+  },
+  {
+   "id": "b-linear-equations-two-var-1003",
+   "replaces": "b-linear-equations-two-var-0007",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write ax + by = c by counting how many times each length is used in a described figure.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: \"A carpenter makes a rectangular window frame that is $w$ feet wide and $h$ feet tall. Strips of wood form the four sides of the frame, and one more strip, also $w$ feet long, runs across the middle from the left side to the right side. The total length of the strips is 20 feet. Which equation represents this situation?\" Choices: $3w + 2h = 20$ (key); $2w + 2h = 20$; $2w + 3h = 20$; $3w + 3h = 20$. Do not mention the thickness of the strips or any overlap.",
+   "solution": "Strips of length w: top, bottom and the middle strip, so 3w. Strips of length h: left and right, so 2h. Total 3w + 2h = 20. (A believable size: w = 4, h = 4 gives 12 + 8 = 20.)",
+   "traps": [
+    "writes only the perimeter and leaves out the middle strip → $2w + 2h = 20$",
+    "counts the middle strip as a height rather than a width → $2w + 3h = 20$",
+    "counts one middle strip in each direction → $3w + 3h = 20$"
+   ],
+   "why_this_level": "One translation from words with nothing to compute. The student only has to count the strips of each length, and the text says which length the extra strip has.",
+   "unlike": "The set-up items (b-linear-equations-two-var-0015, c-linear-equations-two-var-003, b-linear-equations-two-var-0062, b-linear-equations-two-var-0124, b-linear-equations-two-var-0131) state the two unit values outright and are prices, weights or legs. Here the coefficients are not printed; they come from counting sides. No question in the skill uses perimeter."
+  },
+  {
+   "id": "b-linear-equations-two-var-1004",
+   "replaces": "b-linear-equations-two-var-0040",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the constant in ax - by = c, where one amount is subtracted from the other.",
+   "stem": "What is the best interpretation of 900 in this context?",
+   "setup": "Prompt: \"A sailplane climbs at a rate of 120 meters per minute in rising air and loses altitude at a rate of 60 meters per minute in still air. The equation $120c - 60s = 900$ represents one part of a flight in which the sailplane spends $c$ minutes in rising air and $s$ minutes in still air. What is the best interpretation of $900$ in this context?\" Choices, all of similar length: \"The number of meters by which the sailplane's altitude increases from the start to the end of this part of the flight\" (key); \"The total number of meters the sailplane climbs in rising air during this part of the flight\"; \"The total number of meters the sailplane climbs and descends during this part of the flight\"; \"The number of meters the sailplane loses in still air during this part of the flight\". Do not call 900 the altitude in the stem or in any choice.",
+   "solution": "120c is the number of meters gained and 60s is the number of meters lost. Gained minus lost is the overall change in altitude, so 900 means the sailplane ends 900 meters higher than it started this part of the flight. Example for the explanation: c = 20, s = 25 gives 2,400 - 1,500 = 900.",
+   "traps": [
+    "reads 900 as the first term alone, 120c → the total number of meters climbed (in the example, 2,400)",
+    "reads the subtraction as a sum, as in the usual \"total\" equation → the total number of meters climbed and descended (in the example, 3,900)",
+    "attaches 900 to the term it stands next to, 60s → the number of meters lost in still air (in the example, 1,500)"
+   ],
+   "why_this_level": "One idea: the difference of a gain and a loss is a net change. Both rates and both variables are defined in the text and there is nothing to compute.",
+   "unlike": "b-linear-equations-two-var-0036 asks what the total in a sum represents; b-linear-equations-two-var-0035, b-linear-equations-two-var-0046 and b-linear-equations-two-var-0066 ask about a coefficient or one term. Here a loss is subtracted, so the constant is a net change and not a total. b-linear-equations-two-var-0141 also has a subtraction but asks about an intercept."
+  },
+  {
+   "id": "b-linear-equations-two-var-1005",
+   "replaces": "b-linear-equations-two-var-0047",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the y-intercept of a decreasing real relationship from two later points, and say what it means.",
+   "stem": "Which of the following is the best interpretation of the $y$-intercept of the graph in this context?",
+   "setup": "Prompt: \"A 3D printer uses plastic filament at a constant rate during a long print job. The graph of the relationship between $x$, the number of hours since the job started, and $y$, the number of grams of filament left on the spool, is a line in the $xy$-plane that passes through the points $(5, 640)$ and $(15, 440)$. Which of the following is the best interpretation of the $y$-intercept of the graph in this context?\" Choices: \"When the job started, there were 740 grams of filament on the spool.\" (key); \"When the job started, there were 640 grams of filament on the spool.\"; \"When the job started, there were 840 grams of filament on the spool.\"; \"The filament on the spool would run out 37 hours after the job started.\" Do not state the rate or the starting amount in the stem.",
+   "solution": "Slope = (440 - 640)/(15 - 5) = -20, so 20 grams are used each hour. Going back 5 hours from (5, 640) adds 5 × 20 = 100 grams: y-intercept 740. At x = 0 the job has just started, so 740 grams were on the spool then. The equation is y = -20x + 740.",
+   "traps": [
+    "takes the first point listed as the start of the job, although its x-value is 5 → 640 grams at the start",
+    "goes back a full 10-hour step (200 grams) instead of 5 hours: 640 + 200 → 840 grams at the start",
+    "finds the other intercept: 740/20 = 37 is where y = 0, a true fact about the x-intercept → runs out after 37 hours"
+   ],
+   "why_this_level": "Three short steps: slope, step back to x = 0, meaning in context. The value has to be computed because three choices describe the start of the job, and reading the first point as the start lands on a choice.",
+   "unlike": "b-linear-equations-two-var-0105, b-linear-equations-two-var-0132 and b-linear-equations-two-var-0141 hand over the equation or the intercept and ask only for its meaning; b-linear-equations-two-var-0045 finds a y-intercept from two points with no context. Here the two points come from a decreasing situation and the value and the meaning are both needed."
+  },
+  {
+   "id": "b-linear-equations-two-var-1006",
+   "replaces": "b-linear-equations-two-var-0172",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Solve a contextual linear equation containing parentheses for the other variable.",
+   "stem": "Which equation gives $n$ in terms of $H$?",
+   "setup": "Prompt: \"When identical chairs are stacked, the first chair has a height of 82 centimeters and each additional chair adds 9 centimeters to the height of the stack. The height $H$, in centimeters, of a stack of $n$ chairs is given by $H = 82 + 9(n - 1)$. Which equation gives $n$ in terms of $H$?\" Choices: $n = \\frac{H - 73}{9}$ (key); $n = \\frac{H - 82}{9}$; $n = \\frac{H - 91}{9}$; $n = \\frac{H - 81}{9}$.",
+   "solution": "Distribute: H = 82 + 9n - 9 = 73 + 9n, so H - 73 = 9n and n = (H - 73)/9. Check with n = 2: H = 91 and (91 - 73)/9 = 2. The wrong choices give 1, 0 and 10/9 for H = 91. The explanation should point out that substituting a small stack is a quick check.",
+   "traps": [
+    "undoes the 82 and the 9 but not the \"- 1\", so the result is the number of additional chairs → $n = \\frac{H - 82}{9}$",
+    "reaches 9n - 9 = H - 82, then subtracts 9 instead of adding it → $n = \\frac{H - 91}{9}$",
+    "reaches 9(n - 1) = H - 82, then adds the 1 to the numerator before dividing by 9 → $n = \\frac{H - 81}{9}$"
+   ],
+   "why_this_level": "Two or three algebra steps with one honest obstacle, the parentheses. The most common slip, stopping at n - 1, is a listed choice.",
+   "unlike": "b-linear-equations-two-var-0069 rearranges C = 45p + 0.2m, which has no parentheses and no constant to combine; b-linear-equations-two-var-0079 is a bare equation. Here the \"- 1\" has a meaning (the first chair is already counted), and each wrong choice handles it wrongly."
+  },
+  {
+   "id": "b-linear-equations-two-var-1007",
+   "replaces": "b-linear-equations-two-var-0163",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find an intercept of the line parallel to a standard-form line through a point that is not on an axis.",
+   "stem": "What is the value of $b$?",
+   "setup": "Prompt: \"In the $xy$-plane, line $m$ is parallel to the graph of $4x - 3y = 6$ and passes through the point $(6, -1)$. Line $m$ crosses the $y$-axis at $(0, b)$. What is the value of $b$?\" Answer -9, with no other accepted entry.",
+   "solution": "Parallel lines have the same slope, so line m can be written 4x - 3y = c. At (6, -1): c = 24 + 3 = 27. At x = 0: -3y = 27, so b = -9. The other route: slope 4/3, and -1 = (4/3)(6) + b gives b = -9. The explanation should show the first route and mention the second.",
+   "traps": [
+    "takes the slope as -4/3 because the coefficients 4 and -3 have opposite signs → 7",
+    "inverts the slope to 3/4 → -5.5",
+    "gives the y-intercept of the original line, 4x - 3y = 6 → -2 (stopping at the constant c gives 27)"
+   ],
+   "why_this_level": "Two linked steps: carry the slope over, then use the point to find the new constant before finding the intercept. The sign of the y-coefficient causes the usual slip.",
+   "unlike": "b-linear-equations-two-var-0102 gives the y-intercept of the parallel line and asks for the constant; b-linear-equations-two-var-0097 only recognises a parallel line; b-linear-equations-two-var-0152 is perpendicular. Here the known point is on neither axis and the intercept is what is asked for."
+  },
+  {
+   "id": "b-linear-equations-two-var-1008",
+   "replaces": "b-linear-equations-two-var-0070",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use one data pair to find an unknown coefficient in a model, then say what the coefficient means.",
+   "stem": "Which of the following is the best interpretation of the value of $k$ in this context?",
+   "setup": "Prompt: \"A campground's showers and outdoor taps use exactly 1,000 liters of water in one day. The equation $8x + ky = 1{,}000$, where $k$ is a constant, represents this situation, where the showers run for a total of $x$ minutes and the outdoor taps run for a total of $y$ minutes. That day, the showers ran for a total of 80 minutes and the outdoor taps ran for a total of 40 minutes. Which of the following is the best interpretation of the value of $k$ in this context?\" Choices: \"Each outdoor tap uses 9 liters of water per minute.\" (key); \"Each outdoor tap uses 25 liters of water per minute.\"; \"Each shower uses 9 liters of water per minute.\"; \"The outdoor taps used a total of 9 liters of water that day.\" Do not say in the stem what 8 or $k$ stands for.",
+   "solution": "Substitute: 8(80) + k(40) = 1,000, so 640 + 40k = 1,000, 40k = 360 and k = 9. The product ky is the number of liters the taps use and y is a number of minutes, so k is in liters per minute: a tap uses 9 liters each minute. (Showers: 8 liters per minute, 640 liters. Taps: 360 liters in total.)",
+   "traps": [
+    "leaves out the 640 liters used by the showers and divides 1,000 by 40 → each tap uses 25 liters per minute",
+    "finds 9 but attaches it to the other variable; the showers use 8 liters per minute → each shower uses 9 liters per minute",
+    "finds 9 but takes a coefficient for a total; the taps used 40 × 9 = 360 liters → the taps used 9 liters in total"
+   ],
+   "why_this_level": "Two ideas in sequence, neither hard: find the constant from the given pair, then interpret it. A right value with the wrong meaning, or the right meaning with a wrong value, is a listed choice.",
+   "unlike": "b-linear-equations-two-var-0063, b-linear-equations-two-var-0129 and c-linear-equations-two-var-007 find a coefficient with no context; b-linear-equations-two-var-0035 interprets a coefficient that is printed in the equation; PR 0512 finds two unknown coefficients and asks for a number. Here the student finds the value and then says what it means."
+  },
+  {
+   "id": "b-linear-equations-two-var-1009",
+   "replaces": "b-linear-equations-two-var-0095",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find a missing table entry in a linear relationship when the x-values are not evenly spaced.",
+   "stem": "What is the value of $k$?",
+   "setup": "Show a pipe-format table in `passage`: header | Number of pages, $x$ | Thickness, $y$ (millimeters) |, rows | 120 | 14 |, | 200 | 20 |, | 360 | $k$ |. Prompt: \"A publisher prints books of different lengths on the same paper with the same type of cover. The table shows the thickness $y$, in millimeters, of a book with $x$ pages, where there is a linear relationship between $x$ and $y$ and $k$ is a constant. What is the value of $k$?\" Answer 32, with no other accepted entry.",
+   "solution": "From 120 to 200 pages is 80 more pages and 6 more millimeters. From 200 to 360 pages is 160 more pages, twice as many, so the thickness grows by 12: k = 20 + 12 = 32. As an equation: y = 0.075x + 5, and 0.075(360) + 5 = 32, where the 5 millimeters are the covers.",
+   "traps": [
+    "sees 14 and 20 and adds 6 again without looking at the page counts → 26",
+    "treats thickness as proportional to pages, using the second row: 20 × 360/200 → 36",
+    "treats thickness as proportional to pages, using the first row: 14 × 360/120, because 360 is 3 times 120 → 42"
+   ],
+   "why_this_level": "Two steps, a rate and then an uneven step, and two natural patterns (repeat the last change; scale up in proportion) both give a wrong number.",
+   "unlike": "b-linear-equations-two-var-0155 and b-linear-equations-two-var-0212 have three points with linked unknowns and are level 3; b-linear-equations-two-var-0161 asks for an equation from two data pairs. Different from b-linear-equations-two-var-1001 in this set: that one tests equations against a complete table, this one extends a table with uneven steps in a context."
+  },
+  {
+   "id": "b-linear-equations-two-var-1010",
+   "replaces": "b-linear-equations-two-var-0229",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write the equation of a line, in terms of a constant k, from a table whose x-values are multiples of k.",
+   "stem": "Which equation represents this relationship?",
+   "setup": "Show a pipe-format table in `passage`: header | $x$ | $y$ |, rows | $2k$ | 14 |, | $5k$ | 8 |, | $8k$ | 2 |. Prompt: \"The table shows three values of $x$ and their corresponding values of $y$, where $k$ is a constant greater than 1 and there is a linear relationship between $x$ and $y$. Which equation represents this relationship?\" Choices: $2x + ky = 18k$ (key); $2x + ky = 18$; $2x + y = 18k$; $2kx + y = 18$. Keep \"greater than 1\": when k = 1 all four equations are the same line.",
+   "solution": "x rises by 3k while y falls by 6, so the slope is -6/(3k) = -2/k. From (2k, 14): 14 = (-2/k)(2k) + b = -4 + b, so b = 18 and y = -(2/k)x + 18. Multiply every term by k: ky = -2x + 18k, so 2x + ky = 18k. Check: 2(2k) + 14k = 18k, 2(5k) + 8k = 18k, 2(8k) + 2k = 18k. The explanation should also show the direct check, substituting $x = 2k$, $y = 14$ into each choice.",
+   "traps": [
+    "has y = -(2/k)x + 18 but, when clearing the fraction, does not multiply the 18 by k → $2x + ky = 18$ (the first row gives 18k)",
+    "has y = -(2/k)x + 18 but, when clearing the fraction, does not multiply the y by k → $2x + y = 18k$ (the first row gives 4k + 14)",
+    "counts \"down 2 for each k\" and writes the slope as -2k instead of -2/k → $2kx + y = 18$ (the first row gives 4k² + 14)"
+   ],
+   "why_this_level": "The answer is in terms of a constant, and the slope has that constant in its denominator. The shortcut that fails: treat the x-values as 2, 5 and 8, find 2x + y = 18, and then put k back in by feel. With k = 1 all four choices reduce to 2x + y = 18, so that shortcut cannot tell them apart and tends to give 2kx + y = 18. The work itself is short.",
+   "unlike": "PR 0501 has the constant in the y-values and asks for an intercept, where the constant cancels; b-linear-equations-two-var-0081 uses two intercepts a and b; b-linear-equations-two-var-0155 finds the numerical value of k. Here k stays in the answer and the source is a table. Different from b-linear-equations-two-var-1001 in this set, whose table and equation are all numbers."
+  }
+ ]
+}

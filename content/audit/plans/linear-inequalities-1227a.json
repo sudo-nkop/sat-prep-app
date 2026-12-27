@@ -1,0 +1,175 @@
+{
+ "topic": "linear-inequalities",
+ "blueprints": [
+  {
+   "id": "b-linear-inequalities-1001",
+   "replaces": "c-linear-inequalities-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write 'at least a and at most b' about one real quantity as a single compound inequality, including both endpoints.",
+   "stem": "Which inequality represents all the soil pH values, $p$, that the guide recommends?",
+   "setup": "No passage. Prompt: 'A gardening guide recommends growing tomatoes in soil that has a pH of at least 6.0 and at most 6.8.' then the stem. Choices: $6.0 \\le p \\le 6.8$ (key); $6.0 < p < 6.8$; $p \\le 6.8$; $p \\ge 6.0$. Give no other numbers and don't define pH.",
+   "solution": "'At least 6.0' means $p \\ge 6.0$. 'At most 6.8' means $p \\le 6.8$. Both must hold, so $6.0 \\le p \\le 6.8$. Both endpoints count: a pH of exactly 6.0 is 'at least 6.0'.",
+   "traps": [
+    "reads 'at least' and 'at most' as leaving out the limits themselves → $6.0 < p < 6.8$",
+    "translates only the second condition → $p \\le 6.8$, which would allow a pH of 4",
+    "translates only the first condition → $p \\ge 6.0$, which would allow a pH of 9"
+   ],
+   "why_this_level": "One idea, a direct translation with no calculation. The only decisions are keeping both limits and including the endpoints.",
+   "unlike": "b-linear-inequalities-0033 needs 8 kg subtracted from each limit and b-linear-inequalities-0052 converts a given range to Fahrenheit; this one only reads the two limits. It fills the audit's listed gap for a plain range about a real quantity."
+  },
+  {
+   "id": "b-linear-inequalities-1002",
+   "replaces": "b-linear-inequalities-0023",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a whole term (weight per item times number of items, with the number written as total minus variable) in a one-variable inequality model.",
+   "stem": "Which of the following is the best interpretation of $2(28 - h)$ in this context?",
+   "setup": "No passage. Prompt: 'A library cart will be loaded with 28 books, of which $h$ are hardcover books and the rest are paperback books. Each hardcover book weighs 5 pounds, and each paperback book weighs 2 pounds. The inequality $5h + 2(28 - h) \\le 95$ represents the condition that the total weight of the books is no more than 95 pounds.' then the stem. Choices, all noun phrases of similar length: 'The total weight, in pounds, of the paperback books on the cart' (key); 'The number of paperback books on the cart'; 'The total weight, in pounds, of the hardcover books on the cart'; 'The weight, in pounds, of each paperback book on the cart'.",
+   "solution": "All 28 books are hardcover or paperback, so $28 - h$ is the number of paperbacks. Each weighs 2 pounds, so $2(28 - h)$ is the total weight of the paperbacks in pounds. The other term, $5h$, is the total weight of the hardcovers. The model is realistic: it allows $h \\le 13$, since $5(13) + 2(15) = 95$; the question doesn't ask for this.",
+   "traps": [
+    "stops at the parentheses and ignores the factor 2 → 'The number of paperback books on the cart' (that is $28 - h$)",
+    "ties the variable $h$ in the term to hardcovers → 'The total weight, in pounds, of the hardcover books on the cart' (that is $5h$)",
+    "looks only at the factor 2 → 'The weight, in pounds, of each paperback book on the cart'"
+   ],
+   "why_this_level": "One idea: read the term from the inside out. Nothing is solved, and every quantity is named in the story.",
+   "unlike": "b-linear-inequalities-0073 asks what a coefficient means, b-linear-inequalities-0159 asks what a solved range means and b-linear-inequalities-0082 asks students to build a similar model. This asks for the meaning of a compound term."
+  },
+  {
+   "id": "b-linear-inequalities-1003",
+   "replaces": "c-linear-inequalities-004",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Turn a limit on a rectangle's perimeter into an inequality and find the greatest possible length.",
+   "stem": "What is the greatest possible length, in feet, of the banner?",
+   "setup": "No passage. Prompt: 'Ribbon will be sewn along all four sides of a rectangular banner, with no overlap. The banner is 8 feet high, and there are 54 feet of ribbon available.' then the stem. Answer: 19, no other accepted forms. The builder should keep the words 'all four sides' and not print a formula or an inequality.",
+   "solution": "Let $L$ be the length in feet. All four sides use $2L + 2(8)$ feet of ribbon, so $2L + 16 \\le 54$. Then $2L \\le 38$ and $L \\le 19$. The greatest length is 19 feet; check: $19 + 19 + 8 + 8 = 54$.",
+   "traps": [
+    "subtracts only one 8-foot side before halving, $(54 - 8) \\div 2$ → 23",
+    "finds $2L \\le 38$ and forgets that there are two long sides → 38",
+    "uses area instead of perimeter, $54 \\div 8$ → 6.75"
+   ],
+   "why_this_level": "One familiar formula and two routine steps with whole numbers. The answer is exact, so there is no rounding.",
+   "unlike": "b-linear-inequalities-0234 is a level 3 triangle with an unknown expression. No question in the skill uses a rectangle's perimeter. It isn't a fee-plus-rate story: the fixed amount, 16, has to be built from two sides."
+  },
+  {
+   "id": "b-linear-inequalities-1004",
+   "replaces": "c-linear-inequalities-003",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide that an upper limit on time means a lower limit on rate, and write that inequality.",
+   "stem": "Which inequality represents all values of $r$ for which the pump meets this requirement?",
+   "setup": "No passage. Prompt: 'A pump must remove 4,200 gallons of water from a flooded basement in no more than 6 hours. The pump removes water at a constant rate of $r$ gallons per hour.' then the stem. Choices: $r \\ge 700$ (key); $r \\le 700$; $r \\ge 25{,}200$; $r \\le 25{,}200$. Write 4,200 as $4{,}200$ in math.",
+   "solution": "In 6 hours the pump removes $6r$ gallons, and that must be at least all the water: $6r \\ge 4{,}200$, so $r \\ge 700$. A faster pump finishes sooner: at 840 gallons per hour the job takes 5 hours, which meets the limit. At 600 gallons per hour it takes 7 hours, which doesn't.",
+   "traps": [
+    "carries 'no more than' over from the time to the rate → $r \\le 700$",
+    "multiplies 4,200 by 6 instead of dividing, with the right direction → $r \\ge 25{,}200$",
+    "multiplies and also carries over 'no more than' → $r \\le 25{,}200$"
+   ],
+   "why_this_level": "One division and one decision about direction that common sense settles (a faster pump takes less time).",
+   "unlike": "b-linear-inequalities-0037 and b-linear-inequalities-0051 copy the direction straight from the words. Here the words limit time but the variable is a rate, so the direction reverses. b-linear-inequalities-0143 converts a fuel range to distance, with no reversal."
+  },
+  {
+   "id": "b-linear-inequalities-1005",
+   "replaces": "b-linear-inequalities-0096",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which linear inequality is satisfied by every row of a table of $(x, y)$ values, including rows that lie on the boundary line.",
+   "stem": "The table shows three values of $x$ and their corresponding values of $y$. All three ordered pairs $(x, y)$ are solutions to which of the following inequalities?",
+   "setup": "Passage is a pipe table: '| $x$ | $y$ |' then '| 2 | 8 |', '| 5 | 15 |', '| 9 | 22 |'. Prompt is the stem. Choices: $y \\ge 2x + 4$ (key); $y > 2x + 4$; $y \\le 2x + 4$; $y \\ge 3x - 1$. Row by row: $2x + 4$ is 8, 14, 22 and $3x - 1$ is 5, 14, 26. The three points aren't on one line, so no equation fits them; don't say anything in the prompt about boundary points.",
+   "solution": "Substitute every row. $2x + 4$ gives 8, 14 and 22, and the $y$-values are 8, 15 and 22: equal, greater, equal. So $y \\ge 2x + 4$ holds in every row. The first and last points lie on the boundary line $y = 2x + 4$, so the symbol has to include equality.",
+   "traps": [
+    "treats a point on the line as a solution to a strict inequality, or notices only that $15 > 14$ → $y > 2x + 4$ (fails for the rows with $x = 2$ and $x = 9$)",
+    "checks the first and last rows and skips the middle one → $y \\le 2x + 4$ (fails because $15 \\le 14$ is false)",
+    "stops after the first two rows, where $8 \\ge 5$ and $15 \\ge 14$ → $y \\ge 3x - 1$ (fails because $22 \\ge 26$ is false)"
+   ],
+   "why_this_level": "The student must check every row and then make a decision about equality. Each wrong choice passes at least one row, so partial checking lands on a listed choice.",
+   "unlike": "b-linear-inequalities-0017, b-linear-inequalities-0018 and b-linear-inequalities-0097 test four points against one given inequality or system, and one check settles each choice. b-linear-inequalities-0100 tests one point against four systems. Here all rows of a table must work at once, a table form the auditors list as missing. Tables can't be shown in answer choices in this app, so the table is the passage and the inequalities are the choices."
+  },
+  {
+   "id": "b-linear-inequalities-1006",
+   "replaces": "c-linear-inequalities-008",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use the triangle inequality on two given sides, then turn the third side's range into the range of the perimeter.",
+   "stem": "Which inequality represents all possible values of $P$?",
+   "setup": "No passage. Prompt: 'Two sides of a triangle have lengths of 7 centimeters and 15 centimeters. The perimeter of the triangle is $P$ centimeters.' then the stem. Choices: $30 < P < 44$ (key); $8 < P < 22$; $22 < P < 44$; $22 < P < 37$. Don't state the triangle inequality in the prompt.",
+   "solution": "Let $x$ be the third side in centimeters. Each side is shorter than the sum of the other two, so $x < 7 + 15 = 22$ and $15 < 7 + x$, which gives $x > 8$. So $8 < x < 22$. The perimeter is $P = x + 22$, so add 22 to all three parts: $30 < P < 44$.",
+   "traps": [
+    "finds the third side's range and stops → $8 < P < 22$",
+    "uses only 'shorter than the sum of the other two' for the third side and assumes any positive length works below that, $0 < x < 22$ → $22 < P < 44$",
+    "assumes the 15-centimeter side must be the longest, $0 < x < 15$ → $22 < P < 37$"
+   ],
+   "why_this_level": "Two steps: a range for the unnamed third side, then a shift to the quantity asked for. Stopping early gives a listed choice.",
+   "unlike": "b-linear-inequalities-0234 has sides $x$ and $2x + 1$, a perimeter cap and asks for a longest side, at level 3. This has two fixed sides and asks for the whole range of the perimeter."
+  },
+  {
+   "id": "b-linear-inequalities-1007",
+   "replaces": "c-linear-inequalities-007",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the greatest price when a percent is added to the price but not to a separate fixed fee, under a limit on the total.",
+   "stem": "What is the greatest possible price, in dollars, of the food?",
+   "setup": "No passage. Prompt: 'A customer is ordering food for delivery. The total cost will be the price of the food, a tip equal to $15\\%$ of the price of the food, and a delivery fee of $\\$4$. The customer wants the total cost to be no more than $\\$50$.' then the stem. Answer: 40, no other accepted forms needed. Say 'the total cost will be' so that no tax is implied.",
+   "solution": "Let $f$ be the price of the food in dollars. The tip is $0.15f$, so the total is $f + 0.15f + 4 = 1.15f + 4$. Then $1.15f + 4 \\le 50$, so $1.15f \\le 46$ and $f \\le 40$. Check: $40 + 6 + 4 = 50$.",
+   "traps": [
+    "takes $15\\%$ off the remaining $\\$46$ instead of dividing by 1.15, $0.85 \\times 46$ → 39.1",
+    "divides the whole $\\$50$ by 1.15, forgetting the fee → about 43.48 (typed as 43.47 or 43.48)",
+    "subtracts only the fee and ignores the tip → 46"
+   ],
+   "why_this_level": "The student has to combine the price and its percent into $1.15f$ and keep the fee outside it. The common slip, taking $15\\%$ off the limit, gives a believable answer because the percent then has the wrong base.",
+   "unlike": "b-linear-inequalities-0503 and b-linear-inequalities-0040 are tiered rates, b-linear-inequalities-0038 is a fixed amount plus items with rounding, and b-linear-inequalities-0186 is a level 3 payment-fee story with a count of items. No question in the skill has a percent added to the unknown price itself, which the audit lists as missing. The answer is exact, so nothing is rounded."
+  },
+  {
+   "id": "b-linear-inequalities-1008",
+   "replaces": "b-linear-inequalities-0071",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which quadrants of the $xy$-plane contain no solutions to a system of two linear inequalities.",
+   "stem": "In the $xy$-plane, which quadrant or quadrants contain no solutions to the system?",
+   "setup": "No passage. Prompt: 'Consider the system of inequalities $y \\le 3x - 6$ and $y \\le -x + 1$.' then the stem. Choices: 'Quadrants I and II' (key); 'Quadrant I only'; 'Quadrant II only'; 'Quadrants III and IV'.",
+   "solution": "A solution in Quadrant I or II needs $y > 0$. From the first inequality, $y > 0$ needs $3x - 6 > 0$, so $x > 2$. From the second, $y > 0$ needs $-x + 1 > 0$, so $x < 1$. No number is both greater than 2 and less than 1, so no solution has $y > 0$, and Quadrants I and II have none. Quadrant III has $(-1, -10)$ and Quadrant IV has $(1, -4)$, so both contain solutions. The boundary lines meet at $(\\frac{7}{4}, -\\frac{3}{4})$, below the $x$-axis, and the region lies below both lines.",
+   "traps": [
+    "checks each inequality separately: $y \\le 3x - 6$ rules out only Quadrant II, and $y \\le -x + 1$ alone reaches all four → 'Quadrant II only'",
+    "sees that the two inequalities conflict where both coordinates are positive but never tests negative $x$ in the first inequality → 'Quadrant I only'",
+    "names the quadrants that do contain solutions → 'Quadrants III and IV'"
+   ],
+   "why_this_level": "A sketch or a graphing calculator shows the region, so it isn't hard, but the student must combine both inequalities: each one alone does reach Quadrant I. Answering the opposite question is also a listed choice.",
+   "unlike": "b-linear-inequalities-0153 has one inequality per choice and asks only about Quadrant II, b-linear-inequalities-0169 asks for a bound on a coordinate, and b-linear-inequalities-0185 has an unknown constant. The stem about quadrants with no solutions to a given system isn't in the skill yet."
+  },
+  {
+   "id": "b-linear-inequalities-1009",
+   "replaces": "b-linear-inequalities-0081",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find a linear function's equation from a table whose $x$-values go up by 2, then solve $f(x) < c$ with a negative slope.",
+   "stem": "The table shows three values of $x$ and their corresponding values of $f(x)$ for the linear function $f$. Which inequality represents all values of $x$ for which $f(x) < -10$?",
+   "setup": "Passage is a pipe table: '| $x$ | $f(x)$ |' then '| 1 | 20 |', '| 3 | 14 |', '| 5 | 8 |'. Prompt is the stem. Choices: $x > 11$ (key); $x < 11$; $x > 10$; $x > 6$.",
+   "solution": "When $x$ goes up by 2, $f(x)$ goes down by 6, so the slope is $-3$. From $f(1) = 20$, $f(0) = 23$, so $f(x) = -3x + 23$. Solve $-3x + 23 < -10$: $-3x < -33$, and dividing by $-3$ reverses the symbol, so $x > 11$. This fits the table: the values fall as $x$ grows, so $f(x)$ is below $-10$ to the right of 11, where $f(11) = -10$.",
+   "traps": [
+    "doesn't reverse the symbol when dividing by $-3$ → $x < 11$ (but the table shows $f(1) = 20$, which isn't less than $-10$)",
+    "uses the first table value, 20, as the $y$-intercept: $-3x + 20 < -10$ → $x > 10$",
+    "uses the change between rows, $-6$, as the slope: through $(1, 20)$ this gives $-6x + 26 < -10$ → $x > 6$"
+   ],
+   "why_this_level": "Two linked routine steps, a slope from rows 2 apart and an inequality with a negative coefficient. Each has a common slip that lands on a choice.",
+   "unlike": "b-linear-functions-0033 asks only where a function from a table equals 0. b-linear-inequalities-0221 has function notation with an unknown constant at level 3, and b-linear-inequalities-0002 is a bare solve. No question in this skill starts from a table of a linear function. b-linear-inequalities-1005 uses a table to test inequalities, not to build a function."
+  },
+  {
+   "id": "b-linear-inequalities-1010",
+   "replaces": "b-linear-inequalities-0195",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve an inequality for the total time in terms of constants when a flat fee covers the first hours and an hourly rate applies only beyond them.",
+   "stem": "Which inequality represents all possible values of $x$?",
+   "setup": "No passage. Prompt: 'A shop rents kayaks. The shop charges a flat fee of $a$ dollars that covers the first 2 hours of a rental, plus $b$ dollars per hour for any time beyond the first 2 hours. A customer rents a kayak for a total of $x$ hours, where $x > 2$, and is charged no more than $c$ dollars. In this situation, $a$, $b$, and $c$ are positive constants and $c > a$.' then the stem. Choices, all in the same form: $2 < x \\le \\frac{c - a + 2b}{b}$ (key); $2 < x \\le \\frac{c - a}{b}$; $2 < x \\le \\frac{c - a + 2}{b}$; $2 < x \\le \\frac{c - a - 2b}{b}$. Keep $x$ defined as total hours in one plain phrase and don't add a warning about it.",
+   "solution": "Only $x - 2$ hours are charged by the hour, so the cost is $a + b(x - 2)$ and $a + b(x - 2) \\le c$. Subtract $a$: $b(x - 2) \\le c - a$. Distribute: $bx - 2b \\le c - a$, so $bx \\le c - a + 2b$. Since $b > 0$, $x \\le \\frac{c - a + 2b}{b}$, which is the same as $x \\le \\frac{c - a}{b} + 2$. Check with numbers: $a = 30$, $b = 12$, $c = 90$ gives 7 hours, and $30 + 12(5) = 90$. The other three limits give 5, about 5.2 and 3 hours.",
+   "traps": [
+    "the shortcut that fails: models the cost as the fee plus $b$ times all $x$ hours, $a + bx \\le c$ (or finds the extra hours and reports them as the total) → $2 < x \\le \\frac{c - a}{b}$",
+    "adds the 2 hours back before dividing, or distributes $b(x - 2)$ as $bx - 2$ → $2 < x \\le \\frac{c - a + 2}{b}$",
+    "subtracts $2b$ instead of adding it when isolating $bx$ → $2 < x \\le \\frac{c - a - 2b}{b}$"
+   ],
+   "why_this_level": "The answer is in terms of other constants, and two ideas are linked: the rate applies to $x - 2$, not $x$, and that shift becomes $2b$ in the numerator. The familiar fee-plus-rate shortcut gives a neat wrong choice. Nothing can be typed straight into a calculator without choosing values first.",
+   "unlike": "b-linear-inequalities-0503 and b-linear-inequalities-0040 are tiered prices with numbers that can be worked backward by arithmetic. b-linear-inequalities-0171 has an answer in constants but no context. Unlike most level 3 items here, it asks nothing about a condition on a solution set, a kind the skill has too many of."
+  }
+ ]
+}

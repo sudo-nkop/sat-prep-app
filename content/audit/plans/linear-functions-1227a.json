@@ -1,0 +1,175 @@
+{
+ "topic": "linear-functions",
+ "blueprints": [
+  {
+   "id": "b-linear-functions-1001",
+   "replaces": "b-linear-functions-0004",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise that a quantity that stays the same is modelled by a constant function, f(t) = c.",
+   "stem": "Which function models the temperature $T(t)$, in degrees Celsius, of the sample $t$ minutes after it begins to melt, while it is still melting?",
+   "setup": "Science context, all in the prompt, no table. 'A solid sample with a temperature of $21$ degrees Celsius is heated. Its temperature rises by $3.5$ degrees Celsius per minute until it reaches $63$ degrees Celsius, when the sample begins to melt. While the sample is melting, its temperature does not change.' Then the stem. Choices, in the form T(t) = ...: $T(t) = 63$ (KEY); $T(t) = 63t$; $T(t) = 3.5t + 21$; $T(t) = 3.5t + 63$. Don't name the substance and don't say 'constant function' in the prompt.",
+   "solution": "The clock t starts when melting starts. At that moment the temperature is 63, and it does not change while the sample melts, so the output is 63 for every t in the melting period: T(t) = 63, a line with slope 0. The 21 and the 3.5 describe the heating before melting, which is over by t = 0 (it took (63 - 21)/3.5 = 12 minutes).",
+   "traps": [
+    "Writes the model for the heating stage, with its own start value and rate, instead of the melting stage -> $T(t) = 3.5t + 21$",
+    "Starts at 63 but lets the heating rate carry on although the temperature no longer changes -> $T(t) = 3.5t + 63$",
+    "Takes 63 as an amount per minute, so the constant is multiplied by t; this gives 0 degrees at t = 0 -> $T(t) = 63t$"
+   ],
+   "why_this_level": "One idea (no change means no t-term) and nothing to compute. The only care needed is to see which stage the question is about.",
+   "unlike": "b-linear-functions-0021 (oven: solve start + rate x time = target) and b-linear-functions-0020 (choose start + rate): here the rate that matters is zero, and nothing is solved. b-linear-equations-two-var-0004 asks for a horizontal line through a point with no context. The linear-functions inventory has no constant function."
+  },
+  {
+   "id": "b-linear-functions-1002",
+   "replaces": "c-linear-functions-006",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write a direct proportional relationship as a function f(x) = kx from one pair of values.",
+   "stem": "Which function gives the mass $M(x)$, in grams, of a piece of this wire that is $x$ meters long?",
+   "setup": "Prompt: 'The mass of a piece of a certain copper wire is directly proportional to the length of the piece. A piece of this wire that is $12$ meters long has a mass of $30$ grams.' Then the stem. Choices, in the form M(x) = ...: $M(x) = 2.5x$ (KEY); $M(x) = 0.4x$; $M(x) = x + 18$; $M(x) = 30x$.",
+   "solution": "Proportional means M(x) = kx with no constant term. From M(12) = 30, k = 30/12 = 2.5 grams per meter, so M(x) = 2.5x. Check: 2.5(12) = 30.",
+   "traps": [
+    "Divides length by mass (12/30 = 0.4 meter per gram) -> $M(x) = 0.4x$; it gives 4.8 grams for 12 meters",
+    "Compares by subtracting (30 - 12 = 18) and adds the difference; it fits the one pair but gives a wire of length 0 a mass of 18 grams, so it isn't proportional -> $M(x) = x + 18$",
+    "Takes the mass of the whole 12-meter piece as the mass of each meter -> $M(x) = 30x$"
+   ],
+   "why_this_level": "One idea and one division. The additive choice fits the given pair, so the student must use the word 'proportional', but that is stated outright.",
+   "unlike": "b-linear-functions-0232 (PR) gives p(t) = 18t and solves for t; here the rule must be written. b-linear-functions-0039 only asks which line passes through the origin and falls. b-linear-functions-0032, 0040 and 0096 build a rule with a nonzero constant from several rows; this one has one pair and no constant."
+  },
+  {
+   "id": "b-linear-functions-1003",
+   "replaces": "b-linear-functions-0031",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise a linear function in a table by its constant change in output for equal steps in input.",
+   "stem": "Which of the functions $f$, $g$, $h$, and $k$ could be linear?",
+   "setup": "One table in the passage, in pipe format, exactly these rows: header $x$ | $f(x)$ | $g(x)$ | $h(x)$ | $k(x)$; row 0 | 3 | 20 | 4 | 2; row 2 | 6 | 17 | 7 | 5; row 4 | 12 | 14 | 10 | 10; row 6 | 24 | 11 | 14 | 17. Prompt: 'The table shows four values of $x$ and their corresponding values for the functions $f$, $g$, $h$, and $k$.' Then the stem. Choices: $f$; $g$ (KEY); $h$; $k$.",
+   "solution": "The x-values go up by 2 each time, so a linear function must change by the same amount from row to row. f changes by 3, 6, 12; g by -3, -3, -3; h by 3, 3, 4; k by 3, 5, 7. Only g has a constant change, so only g could be linear (slope -3/2). A linear function may decrease.",
+   "traps": [
+    "Takes a constant ratio (each output is twice the one before) for a constant change; that is exponential -> $f$",
+    "Checks only the first two steps (+3, +3) and misses the last one (+4) -> $h$",
+    "Sees outputs that always rise by a regular-looking pattern (+3, +5, +7) and rules out the decreasing column -> $k$"
+   ],
+   "why_this_level": "One idea and simple subtraction, in plain sight in the table. No rule has to be written.",
+   "unlike": "b-nonlinear-functions-0036 asks which described situation is exponential; c-two-variable-data-003 names a model type for one table. Here four functions share one table and the test is equal differences. b-linear-functions-0096 and 0032 say the function is linear and ask for its equation."
+  },
+  {
+   "id": "b-linear-functions-1004",
+   "replaces": "b-linear-functions-0003",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Turn a calendar year into the model's input before evaluating a linear model.",
+   "stem": "According to the function, how many students were enrolled in the program in $2023$?",
+   "setup": "Prompt: 'The function $S(t) = 240 + 35t$ models the number of students enrolled in a college's nursing program $t$ years after $2015$, where $0 \\le t \\le 10$.' Then the stem. Answer 520. No choices.",
+   "solution": "t counts years after 2015, so 2023 is t = 2023 - 2015 = 8. S(8) = 240 + 35(8) = 240 + 280 = 520.",
+   "traps": [
+    "Counts one year too few (t = 7) -> enters 485",
+    "Finds only the growth, 35(8), and leaves out the starting 240 -> enters 280",
+    "Adds 35 once, as if 2023 were one year after 2015 -> enters 275"
+   ],
+   "why_this_level": "Two routine steps. The meaning of t is stated in the prompt, so the only decision is which input stands for 2023.",
+   "unlike": "b-linear-functions-0012 (taxi fare F(9)) hands over the input. b-linear-functions-0161 (level 3) rewrites a model in terms of the calendar year, and 0171 extends a table of years; neither is a plain read of what t means."
+  },
+  {
+   "id": "b-linear-functions-1005",
+   "replaces": "b-linear-functions-0109",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write a linear model for a flat charge that covers a first block, plus a rate on the amount beyond the block.",
+   "stem": "Which function gives the total charge $C(h)$, in dollars, for using the microscope for $h$ hours, where $h \\ge 3$?",
+   "setup": "Prompt: 'A university lab charges researchers to use its electron microscope. The charge is $\\$180$ in total for the first $3$ hours of use and $\\$45$ for each additional hour.' Then the stem. All choices are simplified: $C(h) = 45h + 45$ (KEY); $C(h) = 45h + 135$; $C(h) = 45h + 180$; $C(h) = 60h$. The key must stay simplified: 180 + 45(h - 3) would give the idea away. Say 'in total for the first 3 hours' so that nobody reads $180 per hour.",
+   "solution": "For h >= 3 the number of additional hours is h - 3, so C(h) = 180 + 45(h - 3) = 180 + 45h - 135 = 45h + 45. Check: C(3) = 180 and C(4) = 225.",
+   "traps": [
+    "Charges $45 for all h hours on top of the $180, so the first 3 hours are paid for twice -> $C(h) = 45h + 180$",
+    "Treats the $180 as covering only the first hour: 180 + 45(h - 1) -> $C(h) = 45h + 135$",
+    "Divides 180 by 3 and uses $60 for every hour; it is right at h = 3 but gives $240, not $225, at h = 4 -> $C(h) = 60h$"
+   ],
+   "why_this_level": "One translation (additional hours = h - 3) and then a simplification that hides the $180. The common slip, 45h + 180, is listed.",
+   "unlike": "b-linear-functions-0237 (PR, drone) gives A(t) = 60 + 4(t - 12) and asks what 60 means. b-linear-functions-0202 recovers a fee from two bills with two rates. b-linear-equations-one-var-0081 (garage) solves for the hours. Here the model has to be written and simplified."
+  },
+  {
+   "id": "b-linear-functions-1006",
+   "replaces": "b-linear-functions-0108",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Compare the rate of change and the value at 0 of two linear functions, one given by a table and one by an equation.",
+   "stem": "Based on the models, which statement correctly compares compound $P$ with compound $Q$?",
+   "setup": "Table in the passage, pipe format: header Temperature, $t$ (°C) | Solubility of $P$, $p(t)$ (grams); rows 10 | 22; 30 | 34; 50 | 46. Prompt: 'The solubility of a compound is the greatest number of grams of it that dissolve in $100$ grams of water. For temperatures from $0$ to $60$ degrees Celsius, the solubilities of compounds $P$ and $Q$ are modeled by linear functions of the temperature $t$, in degrees Celsius. The table shows three values of $t$ and their corresponding values of $p(t)$ for compound $P$. The solubility of compound $Q$, in grams, is given by $q(t) = 0.8t + 18$.' Then the stem. Choices, all in one frame: 'For each increase of $1$ degree Celsius, the solubility of $P$ increases by [less/more] than the solubility of $Q$ does, and at $0$ degrees Celsius the solubility of $P$ is [less/greater] than that of $Q$.' The four combinations are the four choices; KEY = less, less.",
+   "solution": "Rate for P: (34 - 22)/(30 - 10) = 12/20 = 0.6 gram per degree, less than Q's 0.8. Value at 0: go back 10 degrees from 22, so p(0) = 22 - 10(0.6) = 16, less than q(0) = 18. Both comparisons are 'less'.",
+   "traps": [
+    "Finds the rate 0.6 correctly but takes the first table entry, 22, as P's value at 0 and compares 22 with 18 -> less per degree, greater at 0",
+    "Uses the row-to-row change of 12 (for 20 degrees) as the change per degree and compares 12 with 0.8, but finds p(0) = 16 correctly -> more per degree, less at 0",
+    "Makes both slips: 12 for the rate and 22 for the value at 0 -> more per degree, greater at 0"
+   ],
+   "why_this_level": "Two values must be found from a table that starts at 10 and goes up by 20s, then compared with an equation. Each common slip lands on its own choice, and so do both together.",
+   "unlike": "b-linear-functions-0040 and 0052 read one table; none in the inventory sets a table against an equation. b-linear-functions-0099 is a two-by-two choice set about the signs of one line. b-linear-functions-0106 and 0093 look for when two quantities meet, which isn't asked here."
+  },
+  {
+   "id": "b-linear-functions-1007",
+   "replaces": "b-linear-functions-0069",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Recover the equation of f from the graph of y = f(x) - 4, described by two of its points.",
+   "stem": "Which equation defines $f$?",
+   "setup": "No context. Prompt: 'For the linear function $f$, the graph of $y = f(x) - 4$ in the $xy$-plane passes through the points $(-2, 4)$ and $(6, 0)$.' Then the stem. Choices: $f(x) = -\\frac{1}{2}x + 7$ (KEY); $f(x) = -\\frac{1}{2}x + 3$; $f(x) = -\\frac{1}{2}x + 1$; $f(x) = -\\frac{1}{2}x - 1$.",
+   "solution": "The graphed line has slope (0 - 4)/(6 - (-2)) = -1/2 and, from (6, 0), y-intercept 3, so f(x) - 4 = -(1/2)x + 3. Add 4 to both sides: f(x) = -(1/2)x + 7. Check: f(6) - 4 = 4 - 4 = 0 and f(-2) - 4 = 8 - 4 = 4.",
+   "traps": [
+    "Stops at the equation of the graphed line, which is f(x) - 4 and not f(x) -> $f(x) = -\\frac{1}{2}x + 3$",
+    "Subtracts 4 again instead of undoing the subtraction -> $f(x) = -\\frac{1}{2}x - 1$",
+    "Reads f(x) - 4 as f(x - 4), a shift to the right, and undoes it by replacing x with x + 4: -(1/2)(x + 4) + 3 -> $f(x) = -\\frac{1}{2}x + 1$"
+   ],
+   "why_this_level": "Two steps: find the line, then undo the shift. Stopping early gives a listed choice, and so does shifting the wrong way.",
+   "unlike": "b-linear-functions-0102 goes the other way (f given, find an intercept of f(x) - 6). b-linear-functions-0195 (level 3) and 0247 (PR) combine two different graphs. b-linear-functions-0101 and 0104 are horizontal shifts of a given f."
+  },
+  {
+   "id": "b-linear-functions-1008",
+   "replaces": "b-linear-functions-0094",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use a slope in reverse: from a difference in output to the difference in input, with the constant term dropping out.",
+   "stem": "According to the function, how many years older is the tree with the wider trunk than the other tree?",
+   "setup": "Prompt: 'For a certain species of oak, the function $D(a) = 0.4a + 2$ gives the estimated trunk diameter $D(a)$, in centimeters, of a tree that is $a$ years old, where $10 \\le a \\le 90$. For two of these trees, both between $10$ and $90$ years old, the diameters given by the function differ by $6$ centimeters.' Then the stem.. Answer 15. No choices. Give neither diameter: the point is that they aren't needed.",
+   "solution": "The constant 2 is in both diameters, so it cancels: D(a2) - D(a1) = 0.4(a2 - a1) = 6, and a2 - a1 = 6/0.4 = 15 years. Example: ages 20 and 35 give 10 and 16 centimeters.",
+   "traps": [
+    "Multiplies instead of dividing, 0.4(6), which would be the diameter gained in 6 years -> enters 2.4",
+    "Treats the difference of 6 as a diameter and solves 0.4a + 2 = 6 -> enters 10",
+    "Adds the 2 instead of cancelling it, (6 + 2)/0.4 -> enters 20"
+   ],
+   "why_this_level": "The student must see that a difference in output, not an output, is given, and must use the rate backwards. Solving D(a) = 6 is the common slip.",
+   "unlike": "c-linear-functions-012 (cricket chirps) and b-linear-functions-0011 go forwards, from a change in input to a change in output. b-linear-functions-0139 asks what 1/0.04 means in words. b-two-variable-data-0161 and 0185 use lines of best fit for other questions."
+  },
+  {
+   "id": "b-linear-functions-1009",
+   "replaces": "b-linear-functions-0105",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the input values for which a linear model makes sense in its context (a limited domain).",
+   "stem": "Which inequality gives all the values of $t$ for which this function models the depth of the hole while the new drill is running?",
+   "setup": "Prompt: 'Scientists are drilling through a glacier to collect ice. The hole is already $120$ meters deep when a new drill is started, and the new drill deepens it at a constant rate of $5$ meters per hour. The drilling stops when the hole reaches the rock under the glacier, at a depth of $480$ meters. The function $d(t) = 120 + 5t$ models the depth of the hole, in meters, $t$ hours after the new drill is started.' Then the stem. Choices: $0 \\le t \\le 72$ (KEY); $0 \\le t \\le 96$; $24 \\le t \\le 96$; $120 \\le t \\le 480$.",
+   "solution": "t is the time since the new drill was started, so t is at least 0. Drilling stops when 120 + 5t = 480, so 5t = 360 and t = 72. The model holds for 0 <= t <= 72. The numbers 120 and 480 are depths (outputs), not times.",
+   "traps": [
+    "Finds the time to drill 480 meters from the surface, 480/5 = 96, and ignores the 120 meters already there -> $0 \\le t \\le 96$",
+    "Counts time as if the new drill had started at the surface: 120/5 = 24 hours to reach 120 meters, 480/5 = 96 to reach the rock -> $24 \\le t \\le 96$",
+    "Gives the range of depths, the outputs, instead of the times -> $120 \\le t \\le 480$"
+   ],
+   "why_this_level": "One equation to solve plus a decision about which quantity t is and where it starts. Two common slips and the input/output swap are all listed.",
+   "unlike": "b-linear-functions-0021 and c-linear-functions-008 ask only for the time at a target. b-linear-functions-0224 uses a domain and a range with no context at level 3. No question in the inventory asks for the inputs for which a model is valid."
+  },
+  {
+   "id": "b-linear-functions-1010",
+   "replaces": "b-linear-functions-0215",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use a percent increase in a linear function with an unknown constant term to find a later percent increase, taken from a changed base.",
+   "stem": "By what percent does the run time increase when the number of records increases from $4{,}000$ to $8{,}000$? (Disregard the percent sign when entering your answer. For example, if your answer is $39\\%$, enter 39)",
+   "setup": "Prompt: 'The time that a computer program takes to run is a linear function of the number of records it processes. When the number of records increases from $2{,}000$ to $4{,}000$, the run time increases by $25\\%$.' Then the stem. No run time in seconds is given, and the prompt must not hint at the fixed part or say that one is needed. Answer 40. No choices. The explanation should work it with one letter or with a run time of 100 for 2,000 records, and show why any starting run time gives the same percent.",
+   "solution": "Let the run time for 2,000 records be r. The 2,000 extra records add 0.25r, so by linearity every 2,000 records add 0.25r. Run time at 4,000: 1.25r. From 4,000 to 8,000 there are 4,000 more records, which add 0.5r, giving 1.75r. Percent increase: 0.5r/1.25r = 0.4 = 40%.",
+   "traps": [
+    "Assumes that every doubling of the records raises the run time by the same percent; that would be a power relationship, not a linear one -> enters 25",
+    "Doubles the percent because twice as many records are added, but keeps the run time at 2,000 records as the base -> enters 50",
+    "Compares the run time at 8,000 with the one at 2,000 (1.75r with r) -> enters 75"
+   ],
+   "why_this_level": "No values are given, so the condition has to become a relation between the slope and the constant term, and then the base of the percent changes. The shortcut that fails is 'doubling again gives 25% again'; the next one, 50%, uses the right added amount over the old base. Desmos doesn't settle it, because nothing can be graphed until a run time is assumed.",
+   "unlike": "b-linear-functions-0246 (PR, club members) turns 40% growth and a later count into a number of members; here no amount is given and the answer is a second percent on a new base. b-linear-functions-0167 and 0221 use average cost per unit, not percent change. b-percentages items have no linear model."
+  }
+ ]
+}

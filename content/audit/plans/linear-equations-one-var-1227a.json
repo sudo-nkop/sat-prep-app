@@ -1,0 +1,214 @@
+{
+  "topic": "linear-equations-one-var",
+  "blueprints": [
+    {
+      "id": "b-linear-equations-one-var-1001",
+      "replaces": "b-linear-equations-one-var-0011",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Choose the one-variable equation for a total made of two parts at two different daily rates, where one part's number of days is known and the other's is the unknown.",
+      "stem": "Which equation represents this situation?",
+      "setup": "Full text: 'A crew working on a forest restoration project planted 40 saplings per day for the first 5 days. The crew then planted 55 saplings per day for each of the next $d$ days. The crew planted a total of 585 saplings during this time.' Choices, all in the same unsimplified form: $40(5) + 55d = 585$ (key); $40 + 55d = 585$; $40d + 55(5) = 585$; $40(5) + 55(d - 5) = 585$. Keep 40(5) unsimplified. No other facts.",
+      "solution": "First part: 40 per day for 5 days = 40(5) = 200 saplings. Second part: 55 per day for d days = 55d. Total: 40(5) + 55d = 585. Check: d = 7 gives 200 + 385 = 585. The three wrong equations have other solutions (109/11, 31/4 and 12), so none is equivalent to the key.",
+      "traps": [
+        "Treats the first rate as a one-time amount and never multiplies it by the 5 days -> $40 + 55d = 585$",
+        "Attaches the unknown number of days to the first rate and the 5 days to the second -> $40d + 55(5) = 585$",
+        "Reads d as the total number of days instead of the number of days after the first 5 -> $40(5) + 55(d - 5) = 585$"
+      ],
+      "why_this_level": "One idea (rate times days for each part, then add) with a single translation; the text says 'the next d days' outright.",
+      "unlike": [
+        "b-linear-equations-one-var-0023: a fixed fee plus one rate; here both parts are rates times days, and the first must be multiplied out.",
+        "b-linear-equations-one-var-0082: compares an amount with 3 times itself; here two parts add to a total.",
+        "b-linear-equations-one-var-0190: splits a known total between two speeds and solves; here only the equation is asked and one part is fully known."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1002",
+      "replaces": "c-linear-equations-one-var-001",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Recognise an equation equivalent to a given linear equation, produced by dividing every term on both sides by the same number.",
+      "stem": "Which equation has the same solution as the given equation?",
+      "setup": "Pure algebra, no context. Show the equation $4x - 20 = 36$ on its own line above the stem. Choices: $x - 5 = 9$ (key); $x - 5 = 36$; $x - 20 = 9$; $4x = 16$.",
+      "solution": "Divide each side of 4x - 20 = 36 by 4, dividing every term: x - 5 = 9. Both equations have the solution x = 14 (4(14) - 20 = 36 and 14 - 5 = 9). The wrong choices have the solutions 41, 29 and 4.",
+      "traps": [
+        "Divides the left side by 4 but leaves the right side unchanged -> $x - 5 = 36$ (solution 41)",
+        "Divides 4x and 36 by 4 but forgets to divide the 20 -> $x - 20 = 9$ (solution 29)",
+        "Subtracts 20 from the right side instead of adding it when clearing the -20 -> $4x = 16$ (solution 4)"
+      ],
+      "why_this_level": "One idea, one routine step, small whole numbers. Solving all five equations also works but is slower.",
+      "unlike": [
+        "b-linear-equations-one-var-0508 (open PR): level 3, asks for an equation whose solution is one more than c; this asks for the same solution.",
+        "b-linear-equations-one-var-0008 and b-linear-equations-one-var-0074: ask for the value of a related expression; here the choices are equations and the skill is what keeps an equation equivalent."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1003",
+      "replaces": "b-linear-equations-one-var-0014",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Interpret a product (amount per item times number of items) inside a one-variable equation.",
+      "stem": "What is the best interpretation of $5n$ in this context?",
+      "setup": "Full text: 'A lab technician fills $n$ identical test tubes. The technician puts 3 milliliters of water and 5 milliliters of a dye solution into each test tube and uses a total of 96 milliliters of the two liquids. The equation $3n + 5n = 96$ represents this situation.' Choices, parallel in form: 'The total volume, in milliliters, of dye solution in all $n$ test tubes' (key); 'The volume, in milliliters, of dye solution in each test tube'; 'The total volume, in milliliters, of both liquids in all $n$ test tubes'; 'The total volume, in milliliters, of water in all $n$ test tubes'.",
+      "solution": "Each tube gets 5 mL of dye solution and there are n tubes, so 5n is the total volume of dye solution, in mL, in all the tubes. Check: 8n = 96 gives n = 12, so 5n = 60 mL of dye solution and 3n = 36 mL of water, which add to 96 mL.",
+      "traps": [
+        "Interprets the coefficient 5 alone instead of the product 5n -> 'The volume, in milliliters, of dye solution in each test tube'",
+        "Takes one term for the whole left side of the equation -> 'The total volume, in milliliters, of both liquids in all n test tubes'",
+        "Matches the term with the wrong liquid, reading 5n as the 3n term -> 'The total volume, in milliliters, of water in all n test tubes'"
+      ],
+      "why_this_level": "One idea: per-tube amount times number of tubes is a total. Every number is labelled in the text.",
+      "unlike": [
+        "b-linear-equations-one-var-0111: 1.06p is a price with tax; here the term is a rate times a count and the main trap is per-tube against total.",
+        "b-linear-equations-one-var-0020 and b-linear-equations-one-var-0022: ask about a constant and about a solution, not a term."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1004",
+      "replaces": "b-linear-equations-one-var-0037",
+      "difficulty": 1,
+      "type": "free-response",
+      "subskill": "Turn a stated equality of two totals into an equation with the unknown on both sides, and solve it.",
+      "stem": "What is the mass, in grams, of each bead?",
+      "setup": "Full text: 'A pan balance is level when the total masses on its two pans are equal. The balance is level when the left pan holds 5 identical beads and a 12-gram weight and the right pan holds 2 of the same beads and a 45-gram weight.' Then the stem. Answer 11. No choices.",
+      "solution": "Let m be the mass of one bead, in grams. 5m + 12 = 2m + 45. Subtract 2m: 3m + 12 = 45. Subtract 12: 3m = 33. Divide by 3: m = 11. Check: 55 + 12 = 67 and 22 + 45 = 67. Answer: 11 (no other accept forms needed).",
+      "traps": [
+        "Adds 12 to 45 instead of subtracting it: 3m = 57 -> enters 19",
+        "Adds the beads on the two pans instead of subtracting: 7m = 33 -> enters 33/7",
+        "Stops at 3m = 33 -> enters 33"
+      ],
+      "why_this_level": "One direct translation ('level' means equal totals) and routine solving with small whole numbers.",
+      "unlike": [
+        "b-linear-equations-one-var-0038 and c-linear-equations-one-var-004: bare equations with x on both sides; this one must be set up from one physical fact.",
+        "b-linear-equations-one-var-0109: interprets the solution of an equal-price equation; this one is solved, and no rate over time is involved."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1005",
+      "replaces": "b-linear-equations-one-var-0105",
+      "difficulty": 2,
+      "type": "mc",
+      "subskill": "Choose the equation for a two-period total in which the second amount is a percent decrease of the unknown first amount.",
+      "stem": "Which equation represents this situation?",
+      "setup": "Full text: 'A school used $x$ kilowatt-hours of electricity in March. In April, after new lights were installed, the school used 15% less electricity than it used in March. The school used a total of 37,000 kilowatt-hours of electricity in the two months.' Choices, all of the form x + ... = 37,000: $x + 0.85x = 37{,}000$ (key); $x + 0.15x = 37{,}000$; $x + 1.15x = 37{,}000$; $x + (x - 0.15) = 37{,}000$.",
+      "solution": "April's use is 100% - 15% = 85% of March's use, so it is 0.85x. The two months together: x + 0.85x = 37,000. Check: 1.85x = 37,000 gives x = 20,000; April is 17,000, which is 3,000 (15% of 20,000) less, and the sum is 37,000.",
+      "traps": [
+        "Uses the size of the decrease as April's amount -> $x + 0.15x = 37{,}000$",
+        "Reads '15% less' as a 15% increase -> $x + 1.15x = 37{,}000$",
+        "Subtracts the decimal 0.15 itself instead of 15% of x -> $x + (x - 0.15) = 37{,}000$"
+      ],
+      "why_this_level": "Two linked translation steps: turn '15% less' into 0.85x, then add both months. The common slip of writing 0.15x is a listed choice.",
+      "unlike": [
+        "b-linear-equations-one-var-0036: solves the bare equation x + 0.2x = 54, where x and its percent change are already written; here the student must decide between 0.15x and 0.85x.",
+        "b-linear-equations-one-var-0129: two schools with percent increases and equal final values, solved for a number.",
+        "b-linear-equations-one-var-1001 (this plan): two known rates, no percent."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1006",
+      "replaces": "b-linear-equations-one-var-0079",
+      "difficulty": 2,
+      "type": "mc",
+      "subskill": "Decide how many solutions a linear equation has when the constants match but the x-coefficients differ, so that x = 0 is the only solution.",
+      "stem": "How many solutions does the given equation have?",
+      "setup": "Pure algebra. Show $3(2x - 4) + x = 5x - 12$ on its own line above the stem. Choices: 'Exactly one' (key); 'Exactly two'; 'Infinitely many'; 'Zero'.",
+      "solution": "Distribute: 6x - 12 + x = 5x - 12, so 7x - 12 = 5x - 12. Add 12 to each side: 7x = 5x. Subtract 5x: 2x = 0, so x = 0. Zero is a number like any other, so x = 0 is a solution: 3(-4) + 0 = -12 and 5(0) - 12 = -12. The coefficients 7 and 5 differ, so it is the only one: exactly one solution. The explanation must say that x = 0 differs from a false statement such as 0 = 5.",
+      "traps": [
+        "Reaches 2x = 0 or x = 0 and takes '0' to mean that there is no solution -> 'Zero'",
+        "Sees -12 on both sides after distributing and concludes the sides are identical, ignoring 7x and 5x -> 'Infinitely many'",
+        "Assumes one solution for each side of the equation because x appears on both sides -> 'Exactly two'"
+      ],
+      "why_this_level": "A distribution, a comparison and then the correct reading of x = 0; the common misreading 'x = 0 means none' is a listed choice.",
+      "unlike": [
+        "b-linear-equations-one-var-0067 (no solution) and b-linear-equations-one-var-0136 (infinitely many): same stem, different outcome; neither meets x = 0.",
+        "b-linear-equations-one-var-0155: compares four equations at level 3.",
+        "b-linear-equations-one-var-0156: a factor x - 3 with a constant k; here there are only numbers."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1007",
+      "replaces": "b-linear-equations-one-var-0113",
+      "difficulty": 2,
+      "type": "mc",
+      "subskill": "Interpret a compound term, rate times (total time minus first time), in an equation that models a two-stage process.",
+      "stem": "What is the best interpretation of $35(50 - t)$ in this context?",
+      "setup": "Full text: 'A research submersible took 50 minutes to descend from the ocean's surface to a depth of 1,450 meters. It descended at a constant rate of 20 meters per minute for the first $t$ minutes and at a constant rate of 35 meters per minute for the rest of the descent. The equation $20t + 35(50 - t) = 1{,}450$ represents this situation.' Choices, parallel: 'The distance, in meters, the submersible descended at the faster rate' (key); 'The time, in minutes, the submersible descended at the faster rate'; 'The distance, in meters, the submersible descended at the slower rate'; 'The distance, in meters, the submersible descended in all 50 minutes'.",
+      "solution": "50 - t is the number of minutes left after the first t minutes, which is the time spent at 35 meters per minute. Rate times time gives distance, so 35(50 - t) is the distance, in meters, descended at the faster rate. Check: t = 20, so 20(20) = 400 m at the slower rate and 35(30) = 1,050 m at the faster rate; 400 + 1,050 = 1,450.",
+      "traps": [
+        "Interprets only the factor 50 - t and forgets the multiplication by 35 -> 'The time, in minutes, the submersible descended at the faster rate'",
+        "Links the t inside the parentheses to the first t minutes -> 'The distance, in meters, the submersible descended at the slower rate'",
+        "Sees 35 multiplied by an expression with 50 and ignores the - t, or takes the term for the whole total -> 'The distance, in meters, the submersible descended in all 50 minutes'"
+      ],
+      "why_this_level": "Two steps: give a meaning to 50 - t, then to its product with a rate. Stopping after the first step gives a listed choice.",
+      "unlike": [
+        "b-linear-equations-one-var-1003 (this plan): a single per-item product with everything stated; here the time factor itself must be interpreted first.",
+        "b-linear-equations-one-var-0190: a similar two-speed split, but solved for a distance; here nothing is solved.",
+        "b-linear-equations-one-var-0103: rearranges 150 + 45(h - 2) for h; it asks for no meaning."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1008",
+      "replaces": "b-linear-equations-one-var-0216",
+      "difficulty": 2,
+      "type": "free-response",
+      "subskill": "Set up a total from one group, a multiple of that group and a known leftover, then report the larger group rather than the variable.",
+      "stem": "How many of the residents supported the plan?",
+      "setup": "Full text: 'In a survey, 410 residents of a town were asked about a plan to build a skate park. Each resident supported the plan, opposed it, or had no opinion. The number of residents who supported the plan was 4 times the number who opposed it, and 35 residents had no opinion.' Then the stem. Answer 300. No choices.",
+      "solution": "Let n be the number who opposed the plan. Then 4n supported it, so 4n + n + 35 = 410. Combine: 5n + 35 = 410, so 5n = 375 and n = 75. The question asks for the supporters: 4(75) = 300. Check: 300 + 75 + 35 = 410. Answer: 300.",
+      "traps": [
+        "Solves for the variable and stops: the number who opposed -> enters 75",
+        "Leaves out the 35 with no opinion and takes 4/5 of 410 -> enters 328",
+        "Adds 35 to 410 instead of subtracting it: 5n = 445, 4n = 356 -> enters 356"
+      ],
+      "why_this_level": "One translation, two solving steps and a final step because the quantity asked for is not the natural variable; stopping early gives 75.",
+      "unlike": [
+        "b-linear-equations-one-var-0017: two groups that make the whole total, and asks for the smaller; here a third group must be removed first and the larger is asked for.",
+        "b-linear-equations-one-var-0142: three linked shares of money, each defined from the one before.",
+        "b-linear-equations-one-var-0214: 'more than a fraction of' with rounding up to whole buses."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1009",
+      "replaces": "b-linear-equations-one-var-0200",
+      "difficulty": 2,
+      "type": "free-response",
+      "subskill": "Model a constant-rate change when the clock starts later than the change does, and report the clock reading.",
+      "stem": "What will the stopwatch read, in minutes, when the temperature of the liquid reaches $75^\\circ\\text{C}$?",
+      "setup": "Full text: 'A student begins heating a liquid that has a temperature of $19^\\circ\\text{C}$. The temperature of the liquid increases at a constant rate of $3.5^\\circ\\text{C}$ per minute. The student starts a stopwatch 6 minutes after the heating begins.' Then the stem. Answer 10. No choices. Do not name the liquid. The stopwatch starts from 0 and is not paused.",
+      "solution": "Let s be the stopwatch reading, in minutes. The liquid has then been heated for s + 6 minutes, so 19 + 3.5(s + 6) = 75. Subtract 19: 3.5(s + 6) = 56. Divide by 3.5: s + 6 = 16. So s = 10. Check: after 6 minutes the liquid is at 19 + 21 = 40 degrees; 10 more minutes add 35 degrees, giving 75. Answer: 10.",
+      "traps": [
+        "Finds the total heating time and stops: 56/3.5 -> enters 16",
+        "Leaves the 6 minutes unmultiplied by the rate: 19 + 3.5s + 6 = 75, so 3.5s = 50 -> enters 14.28 or 14.29 (100/7)",
+        "Shifts the time the wrong way, using s - 6 for the heating time: s - 6 = 16 -> enters 22"
+      ],
+      "why_this_level": "The rate equation is routine, but the time asked for is not the time the rate acts on, so the student must decide on s + 6; the natural shortcut enters 16.",
+      "unlike": [
+        "b-linear-equations-one-var-0157: two moving cyclists with a late start; here there is one quantity and the shift is in the clock.",
+        "b-linear-equations-one-var-0140: temperature against elevation, no shift in the variable.",
+        "b-linear-equations-one-var-0253: a clock running at a wrong rate; this stopwatch is accurate and only starts late."
+      ]
+    },
+    {
+      "id": "b-linear-equations-one-var-1010",
+      "replaces": "b-linear-equations-one-var-0122",
+      "difficulty": 3,
+      "type": "mc",
+      "subskill": "From the fact that ax + b = cx + d has no solution, deduce both a = c and b not equal to d, and use both to decide which rearranged equation always has exactly one solution.",
+      "stem": "Which of the following equations must have exactly one solution?",
+      "setup": "Full text: 'In the equation $ax + b = cx + d$, $a$, $b$, $c$, and $d$ are constants. The equation has no solution.' Then the stem. Choices: $bx + a = dx + c$ (key); $ax + c = bx + d$; $ax + b = cx + 2d$; $2ax + b = 2cx + d$. No numbers, no context, no extra restrictions on the constants.",
+      "solution": "No solution means the x-coefficients are equal and the constants are not: a = c and b is not equal to d. In bx + a = dx + c the constants a and c are equal, so the equation becomes bx = dx, or (b - d)x = 0. Since b - d is not 0, x = 0 is the only solution, whatever the constants are. The others: ax + c = bx + d has different coefficients only if a and b differ, which isn't given (a = c = 2, b = 2, d = 5 gives 2x + 2 = 2x + 5, no solution). ax + b = cx + 2d still has equal coefficients, so it has no solution, or infinitely many if b = 2d. 2ax + b = 2cx + d has equal coefficients 2a = 2c and unequal constants, so it never has a solution. Checked by computer over all integer constants from -4 to 4.",
+      "traps": [
+        "Takes the different letters a and b for different numbers, so assumes the coefficients must differ -> $ax + c = bx + d$",
+        "Thinks that 'no solution' comes only from the constants, so changing one constant creates a solution -> $ax + b = cx + 2d$",
+        "Thinks that changing the coefficients is enough, without noticing that both are doubled and stay equal -> $2ax + b = 2cx + d$"
+      ],
+      "why_this_level": "A condition must be turned into two facts about unknown constants, and the claim must hold in every case. Shortcut that fails: 'swapping the letters keeps the equation without a solution', which rejects the key; testing one set of numbers (such as a = c = 2, b = 3, d = 5) also leaves ax + c = bx + d alive, because it has one solution there.",
+      "unlike": [
+        "b-linear-equations-one-var-0123: asks what must be true of k and m when an equation has no solution; here that is only the first step.",
+        "b-linear-equations-one-var-0155: four numerical equations, one with a single solution, each settled by simplifying.",
+        "b-linear-equations-one-var-0274 (open PR): infinitely many solutions, then one constant changes; here the roles of coefficients and constants swap.",
+        "b-linear-equations-one-var-0234: doubles a coefficient and solves for a number.",
+        "b-linear-equations-one-var-1006 (this plan): a numerical equation simplified to x = 0; here a no-solution condition on letters must first give a = c and b not equal to d."
+      ]
+    }
+  ]
+}

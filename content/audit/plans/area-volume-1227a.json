@@ -1,0 +1,175 @@
+{
+ "topic": "area-volume",
+ "blueprints": [
+  {
+   "id": "b-area-volume-1001",
+   "replaces": "b-area-volume-0128",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn a condition on a cylinder's total and lateral surface areas into a relation between r and h, then write the volume in terms of h alone.",
+   "stem": "Which expression gives the volume, in cubic centimeters, of the cylinder in terms of $h$?",
+   "setup": "Bare, no story. \"A closed right circular cylinder has a height of $h$ centimeters. The total surface area of the cylinder, including its two circular bases, is $3$ times the area of its curved lateral surface.\" Then the stem. Choices: $4\\pi h^3$ (key), $9\\pi h^3$, $16\\pi h^3$, $\\frac{1}{4}\\pi h^3$. Do not give $r$ a value or name it in the stem; the student introduces it.",
+   "solution": "Let the radius be r. Total = 2πr² + 2πrh and lateral = 2πrh. Condition: 2πr² + 2πrh = 3(2πrh), so 2πr² = 4πrh and, since r > 0, r = 2h. Volume = πr²h = π(2h)²h = 4πh³. Check with h = 1, r = 2: lateral 4π, total 8π + 4π = 12π = 3(4π); volume 4π. Quick idea to teach: the total already contains one lateral area, so the two bases make up the other 2 lateral areas.",
+   "traps": [
+    "Shortcut that fails: reads \"3 times\" as comparing the two bases with the lateral surface, so 2πr² = 3(2πrh), r = 3h → $9\\pi h^3$",
+    "Counts only one circular base in the total: πr² + 2πrh = 6πrh, r = 4h → $16\\pi h^3$",
+    "Finds the right relation but reverses it, using r = h/2 instead of r = 2h → $\\frac{1}{4}\\pi h^3$"
+   ],
+   "why_this_level": "An answer in terms of an unspecified constant, and a condition to turn into an equation before any volume can be written. The natural shortcut (bases = 3 times the side) lands on a choice. Desmos cannot settle it because no numbers are given.",
+   "unlike": "c-area-volume-012 (label area L and height h, one substitution, no condition linking areas); 0164 and 0112 (numeric total surface area and one dimension, numeric volume); 0219 (hexagonal prism, numeric); 0185 (cylinder and sphere)."
+  },
+  {
+   "id": "b-area-volume-1002",
+   "replaces": "b-area-volume-0063",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write the function for the area of a triangle when its height is described in words in terms of its base.",
+   "stem": "Which function gives the area $A(b)$, in square inches, of the pane in terms of $b$?",
+   "setup": "\"A pane of stained glass is shaped like a triangle. The height of the pane is $6$ inches less than twice the length of its base. The length of the base is $b$ inches, where $b > 3$.\" Then the stem. Choices: $A(b) = b^2 - 3b$ (key), $A(b) = 2b^2 - 6b$, $A(b) = b^2 - 6b$, $A(b) = b^2 - 6$.",
+   "solution": "Height = 2b - 6. Area = (1/2)(b)(2b - 6) = b(b - 3) = b² - 3b. Check with b = 10: height 14, area 70, and 100 - 30 = 70. The wrong choices give 140, 40 and 94 at b = 10.",
+   "traps": [
+    "Multiplies base by height and leaves out the one-half → $A(b) = 2b^2 - 6b$",
+    "Applies the one-half to the first term only → $A(b) = b^2 - 6b$",
+    "Takes half of b times 2b and then subtracts 6 from the area instead of from the height → $A(b) = b^2 - 6$"
+   ],
+   "why_this_level": "One translation from words (\"6 less than twice\") and one distribution with the one-half. Each common slip is a listed choice. No equation has to be solved.",
+   "unlike": "0072 (triangular banner, area given, solve a quadratic for a number); 0133 (cube volume difference); b-equivalent-expressions-0011 (both side expressions are handed over, only expand)."
+  },
+  {
+   "id": "b-area-volume-1003",
+   "replaces": "c-area-volume-004",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret one term of a given surface area function by matching it to the faces of the solid.",
+   "stem": "Which of the following is the best interpretation of $36x$ in this context?",
+   "setup": "\"A company makes closed boxes in the shape of a right rectangular prism with a square base. All the boxes have the same height, but the side length of the base varies. The function $S(x) = 2x^2 + 36x$ gives the total surface area, in square inches, of a box whose base has sides $x$ inches long.\" Then the stem. The height is NOT stated (it is 9 inches); the explanation may show it. Choices, all parallel and all areas in square inches: \"The combined area, in square inches, of the four side faces\" (key); \"The area, in square inches, of one of the four side faces\"; \"The combined area, in square inches, of the top and bottom faces\"; \"The combined area, in square inches, of all the faces except the top\".",
+   "solution": "The top and the bottom are squares with side x, so together they have area 2x². The total surface area is top and bottom plus the four side faces, so the remaining term, 36x, is the combined area of the four side faces. Each side face is x by the height, so 4(x)(height) = 36x and the height is 9 inches; one side face has area 9x. Check x = 5: total 50 + 180 = 230; four sides 4(5)(9) = 180.",
+   "traps": [
+    "Sees 36x as \"side length times height\" and forgets the factor 4 for the four faces → area of one side face (that is 9x)",
+    "Matches the terms the wrong way round, giving 36x to the bases → combined area of top and bottom (that is 2x²)",
+    "Thinks only one square is separate from the 36x term → all faces except the top (that is x² + 36x)"
+   ],
+   "why_this_level": "Nothing to compute, but the student must split the surface area of the solid into parts and notice that 2x² uses up both bases. \"One side face\" is tempting because 36x looks like one length times one width.",
+   "unlike": "0008, 0018, 0019 (compute a surface area); 0133 and c-area-volume-012 (choose an expression). No live area-volume question interprets a term."
+  },
+  {
+   "id": "b-area-volume-1004",
+   "replaces": "b-area-volume-0204",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the factor by which a triangle's height changes when the factors for its base and its area are given.",
+   "stem": "What is the value of $k$?",
+   "setup": "Bare, no story. \"The base of triangle $Q$ is $5$ times the base of triangle $P$. The area of triangle $Q$ is $2$ times the area of triangle $P$. The height of triangle $Q$ is $k$ times the height of triangle $P$, where $k$ is a constant and each height is measured perpendicular to the base.\" Then the stem. Answer 2/5; accept 0.4, .4.",
+   "solution": "Let P have base b and height h, so its area is (1/2)bh. The area of Q is (1/2)(5b)(kh) = 5k · (1/2)bh. This equals 2 · (1/2)bh, so 5k = 2 and k = 2/5. The one-half appears on both sides, so it cancels. Check: P with base 4 and height 10 has area 20; Q with base 20 and height 4 has area 40.",
+   "traps": [
+    "Multiplies the two factors instead of dividing → 10",
+    "Divides the wrong way → 5/2 (2.5)",
+    "Keeps the one-half for triangle Q only, (1/2)(5)(k) = 2 → 4/5 (0.8); or treats the triangles as similar and divides by 5² → 2/25"
+   ],
+   "why_this_level": "No lengths are given, so the student must work with factors, and the result is less than 1 although base and area both grow. Two short steps once the areas are written.",
+   "unlike": "0161, 0201 and c-area-volume-008 (percent changes to solids, resulting volume asked); 0066 and 0079 (similar figures, one scale factor). Here the figures are not similar and the missing factor is asked."
+  },
+  {
+   "id": "b-area-volume-1005",
+   "replaces": "b-area-volume-0105",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use a density per unit of area and a squared-unit conversion to get a rectangle's area, then find its missing length.",
+   "stem": "What is the length, in meters, of the orchard?",
+   "setup": "\"A rectangular walnut orchard is $250$ meters wide. It contains $900$ trees, and its planting density is $60$ trees per hectare. What is the length, in meters, of the orchard? ($1$ hectare $= 10{,}000$ square meters)\" Answer 600.",
+   "solution": "Area = 900 ÷ 60 = 15 hectares. In square meters, 15 × 10,000 = 150,000. Length = 150,000 ÷ 250 = 600 meters. Check: 600 × 250 = 150,000 square meters = 15 hectares, and 15 × 60 = 900 trees.",
+   "traps": [
+    "Stops at the area in hectares → 15",
+    "Treats a hectare as 1,000 square meters → 60",
+    "Treats a hectare as 100 square meters → 6 (or divides the number of trees by the width → 3.6)"
+   ],
+   "why_this_level": "Three short steps with friendly numbers and one real decision: density is trees per area, so the trees must be divided by it before the unit can change. Stopping early gives a plausible number.",
+   "unlike": "b-ratios-rates-units-0254 and 0113 (dimensions or area given, cost asked); 0535 (mass density of a pyramid, height asked); 0040 and 0052 (bare area conversion). This one runs from a count back to a length."
+  },
+  {
+   "id": "b-area-volume-1006",
+   "replaces": "b-area-volume-0132",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use the square of the side ratio of two similar triangles to find the area of the quadrilateral left when the smaller is removed.",
+   "stem": "What is the area, in square centimeters, of quadrilateral $DBCE$?",
+   "setup": "Abstract figure in words. \"In triangle $ABC$, point $D$ lies on side $\\overline{AB}$ and point $E$ lies on side $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. The length of $\\overline{AB}$ is $3$ times the length of $\\overline{AD}$. The area of triangle $ADE$ is $7$ square centimeters.\" Then the stem. Choices: 14, 21, 56 (key), 63. Say $AB = 3 \\cdot AD$ in words exactly as above; do not write AD : DB.",
+   "solution": "DE is parallel to BC, so triangle ABC is similar to triangle ADE with side ratio AB/AD = 3. Areas scale by 3² = 9, so triangle ABC has area 9 × 7 = 63. The quadrilateral is what is left: 63 - 7 = 56. Coordinate check: A(0,0), B(3,0), C(0,42), D(1,0), E(0,14): ADE = 7, ABC = 63, difference 56.",
+   "traps": [
+    "Finds the area of the whole triangle ABC and stops → 63",
+    "Multiplies the area by 3 instead of 3², then subtracts: 21 - 7 → 14",
+    "Multiplies the area by 3 and takes that as the answer → 21"
+   ],
+   "why_this_level": "Two linked steps (square the ratio, then subtract) with a stop-early choice and a linear-scaling choice. The ratio is handed over directly, so it stays below level 3.",
+   "unlike": "0066 and 0079 (separate similar rectangles or a scale drawing); 0138, 0194, 0510 (similar cones); b-lines-angles-triangles-0140 (which statements must be true). None removes one similar triangle from another."
+  },
+  {
+   "id": "b-area-volume-1007",
+   "replaces": "c-area-volume-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Compare the volumes of cylinders from a small table of radii and heights.",
+   "stem": "Which jar has the greatest volume?",
+   "setup": "passage: a pipe table, one row per line, no separator row: \"| Jar | Radius (inches) | Height (inches) |\" then \"| $P$ | $2$ | $10$ |\", \"| $Q$ | $3$ | $7$ |\", \"| $R$ | $4$ | $5$ |\", \"| $S$ | $5$ | $3$ |\". Prompt: \"The table gives the interior radius and height of each of four jars at a tea shop. Each jar is shaped like a right circular cylinder. Which jar has the greatest volume?\" Choices: Jar $P$, Jar $Q$, Jar $R$ (key), Jar $S$.",
+   "solution": "V = πr²h. P: 4 × 10 = 40, so 40π. Q: 9 × 7 = 63, so 63π. R: 16 × 5 = 80, so 80π. S: 25 × 3 = 75, so 75π. Jar R is greatest. π is common to all four, so comparing r²h is enough.",
+   "traps": [
+    "Picks the tallest jar → Jar P",
+    "Forgets to square the radius and compares r times h (20, 21, 20, 15), or compares the curved side areas → Jar Q",
+    "Picks the widest jar because the radius is squared, ignoring its small height → Jar S"
+   ],
+   "why_this_level": "One formula used four times with small whole numbers and one clear question. The decision is that the radius counts twice, so neither the tallest nor the widest jar wins automatically.",
+   "unlike": "0024 (two rectangular boxes, difference of volumes); 0035 (one cylinder from a diameter); 0108 (equal volumes, find a height). No live area-volume question uses a table."
+  },
+  {
+   "id": "b-area-volume-1008",
+   "replaces": "b-area-volume-0046",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Decide which two of three given sides of a right triangle are its base and height, then find the area.",
+   "stem": "What is the area, in square units, of the triangle?",
+   "setup": "Bare: \"The side lengths of a right triangle are $12$ units, $35$ units, and $37$ units. What is the area, in square units, of the triangle?\" Answer 210. Do not say which sides are the legs.",
+   "solution": "In a right triangle the longest side, 37, is the hypotenuse, so the legs are 12 and 35 and they are perpendicular (12² + 35² = 144 + 1,225 = 1,369 = 37²). The legs are a base and its height: area = (1/2)(12)(35) = 210.",
+   "traps": [
+    "Multiplies the legs and forgets the one-half → 420",
+    "Uses the hypotenuse as the height with the shortest side: (1/2)(12)(37) → 222",
+    "Uses the two longest sides: (1/2)(35)(37) → 647.5; or adds the three sides → 84"
+   ],
+   "why_this_level": "One formula and one clear decision: the hypotenuse is never the height for a leg. No side has to be found.",
+   "unlike": "0002 (vertices on axes); 0016 (half a rectangle, two numbers given); 0159 (hypotenuse and area given, level 3); 0217 (three sides, not a right triangle). Here one of the three given numbers must be left out."
+  },
+  {
+   "id": "b-area-volume-1009",
+   "replaces": "b-area-volume-0001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the expression for a rectangular area with a smaller fixed rectangle left out, when one dimension is a variable.",
+   "stem": "Which expression represents the area, in square feet, of the part of the wall that will be covered by the mural?",
+   "setup": "\"A rectangular wall is $x$ feet long and $9$ feet high. The wall has one rectangular door that is $3$ feet wide and $7$ feet high. A mural will cover all of the wall except the door.\" Then the stem. Choices: $9x - 21$ (key), $9x - 27$, $9x - 20$, $9x - 10$. All four have the same form.",
+   "solution": "Area of the wall = 9x square feet. Area of the door = 3 × 7 = 21 square feet. The mural covers the difference, 9x - 21. Check with x = 20: 180 - 21 = 159.",
+   "traps": [
+    "Takes the door out over the full height of the wall, 3 × 9 → $9x - 27$",
+    "Subtracts the perimeter of the door, 2(3 + 7) = 20, instead of its area → $9x - 20$",
+    "Adds the dimensions of the door, 3 + 7 = 10, instead of multiplying → $9x - 10$"
+   ],
+   "why_this_level": "Two one-step areas and one subtraction. The situation is familiar and the only decision is what to subtract.",
+   "unlike": "0004 (rug on a floor, all numbers, numeric answer); 0500 (four walls, opening area given, paint asked); b-equivalent-expressions-0073 (path around a garden, quadratic). Here the answer is a linear expression."
+  },
+  {
+   "id": "b-area-volume-1010",
+   "replaces": "b-area-volume-0007",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use volume = base area times height for a prism whose base is not a rectangle, to find the area of one base.",
+   "stem": "What is the area, in square centimeters, of one of the bases?",
+   "setup": "\"A solid glass award is shaped like a right prism. Its two bases are congruent pentagons, and its height, the distance between the two bases, is $15$ centimeters. The volume of the award is $390$ cubic centimeters.\" Then the stem. Choices: 5.2, 13, 26 (key), 78. Numeric choices in increasing order.",
+   "solution": "For any right prism, volume = (area of one base) × (height). So 390 = B × 15 and B = 390 ÷ 15 = 26. The number of sides of the base does not matter and no pentagon formula is needed.",
+   "traps": [
+    "Uses the pyramid formula, 390 = (1/3)B(15) → 78",
+    "Finds 26 but thinks it covers both bases and halves it → 13",
+    "Finds 26 and divides by 5 because the base has 5 sides → 5.2"
+   ],
+   "why_this_level": "One relation and one division. The only hurdle is seeing that the pentagon is not an obstacle, because base area times height works for every prism.",
+   "unlike": "0034 and 0044 (cylinder and pyramid, height asked); 0219 (hexagonal prism with an area condition, level 3); 0102 and 0103 (triangular prisms, volume asked from side lengths)."
+  }
+ ]
+}

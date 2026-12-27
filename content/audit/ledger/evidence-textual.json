@@ -119,27 +119,14 @@
  },
  "changed": {
   "c-evidence-textual-002": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "giveaway",
-    "not-sat-style"
+    "near-duplicate"
    ],
-   "why": "The wrong choice ending 'shining towers.' is the first half of the key word for word, so a test-wise student can drop the short version and favor the long one without weighing the claim. The claim also sits in the question ('Based on the text, Marguerite is disappointed...'), a stem the SAT never uses; it states the claim in the text and asks which quotation illustrates it.",
-   "patch": {
-    "passage": [
-     [
-      "Marguerite has just arrived in a new city.",
-      "The narrator suggests that Marguerite, who has just arrived in a new city, is disappointed by her first view of it."
-     ],
-     [
-      "Marguerite had imagined the city",
-      "On the train, she had already begun a letter home about the wonders she expected to see. Marguerite had imagined the city"
-     ]
-    ],
-    "prompt": "Which quotation from the text most effectively illustrates the claim?",
-    "choices.B": "\"On the train, she had already begun a letter home about the wonders she expected to see.\"",
-    "rationales.B": "This shows her high hopes before she arrived, not how the real city compares with them, so it does not show disappointment."
-   },
+   "why": "A traveler arrives in a city she had pictured as splendid and is disappointed; pick the line that sets the imagined city against the real one. Both keys have the same shape: palaces or avenues she had pictured, then what was really there. 0050 states the claim about the work and offers four separate quotations, as the exam does. 002 prints the whole passage and asks the student to pick one of its sentences, which the exam does not do in this skill, and its mud and maze lines come close to illustrating the claim too.",
+   "dup_of": [
+    "b-evidence-textual-0050"
+   ],
    "night": "1227"
   },
   "c-evidence-textual-003": {
@@ -208,31 +195,15 @@
    "night": "1227"
   },
   "c-evidence-textual-009": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "language"
+    "near-duplicate"
    ],
-   "why": "The key is an either/or, 'scored the same as or higher than', but a finding is one result, and no study reports two outcomes at once; it is also the only hedged choice. The text also calls the reading 'an article' and then 'the passage', the word every choice uses.",
-   "patch": {
-    "passage": [
-     [
-      "an article on volcanoes",
-      "a passage on volcanoes"
-     ]
-    ],
-    "choices.D": "Students who reread the passage scored slightly higher than those who explained it.",
-    "explanation": [
-     [
-      "scored the same or better",
-      "scored slightly higher"
-     ]
-    ]
-   },
-   "night": "1227",
-   "relabel": [
-    2,
-    1
-   ]
+   "why": "Students who simply reread a text are compared with students who did something active with it; a test a week later weakens the claim because rereading did at least as well. The experiment, the one-week test, the stem and the reasoning are the same; only recalling versus explaining aloud differs. 0007 has the subtler key (an equal result is enough to weaken a 'better than' claim) and a tempting reversed choice. In 009 the key simply reverses the claim and two choices (prior study, both groups interested) are filler.",
+   "dup_of": [
+    "b-evidence-textual-0007"
+   ],
+   "night": "1227"
   },
   "c-evidence-textual-010": {
    "verdict": "fix",
@@ -318,24 +289,22 @@
   "c-evidence-textual-013": {
    "verdict": "fix",
    "flags": [
-    "two-answers",
-    "not-sat-style"
+    "not-sat-style",
+    "template",
+    "two-answers"
    ],
-   "why": "'Ruth argued with herself as she packed the last boxes' is also defensible: arguing with oneself while closing the shop is what feeling conflicted means, and the rationale only calls it less effective. Changing that sentence leaves one quotation that shows both sides. The claim also sits in the question instead of the text, a stem the SAT never uses.",
+   "why": "'Ruth argued with herself as she packed the last boxes' is also defensible: arguing with oneself while closing the shop is what feeling conflicted means, and the rationale only calls it less effective. Changing that sentence leaves one quotation that shows both sides. The claim also sits in the question instead of the text, a stem the SAT never uses. / The passage idea is not a repeat, so a cut is not justified, but the printed passage is not exam format and the vague claim lets the unfinished-book line compete. Stating both halves of the conflict in a summary repairs both.",
    "patch": {
-    "passage": [
-     [
-      "Ruth is helping her grandfather close his bookshop.",
-      "The narrator suggests that Ruth, who is helping her grandfather close his bookshop, feels conflicted about the closing."
-     ],
-     [
-      "Ruth argued with herself as she packed the last boxes.",
-      "Ruth said little as she packed the last boxes."
-     ]
-    ],
-    "prompt": "Which quotation from the text most effectively illustrates the claim?",
-    "choices.B": "\"Ruth said little as she packed the last boxes.\"",
-    "rationales.B": "Her silence may hint that something is on her mind, but the line does not show two opposing feelings about the closing."
+    "passage": "“The Last Shelf” is an original short story written in the style of the 1950s. In the story, a young woman named Ruth helps her grandfather close the bookshop he has run since before she was born. The narrator suggests that Ruth feels conflicted about the closing: she understands why the shop cannot stay open, yet she remains deeply attached to it.",
+    "prompt": "Which quotation from “The Last Shelf” most effectively illustrates the claim?",
+    "choices.B": "“Ruth said little as she packed the last boxes.”",
+    "rationales.B": "Her silence may hint that something is on her mind, but the line shows neither her understanding of the closing nor her attachment to the shop.",
+    "choices.A": "“Closing the shop felt to her like closing a book she had not finished.”",
+    "choices.C": "“She could still see the corner where he had read her fairy tales and the ladder she had climbed to reach the atlases.”",
+    "choices.D": "“She knew the shop had been losing money for years and that her grandfather was tired. But every shelf held a memory.”",
+    "explanation": "The claim has two parts: Ruth understands why the shop must close, and she is still attached to it. The shop's losses and her grandfather's tiredness are the reasons she accepts, while “every shelf held a memory” shows her attachment. The word “But” sets the two against each other, which is the conflict the narrator suggests.",
+    "rationales.A": "This shows that Ruth is reluctant to let the shop go, but not that she understands why it cannot stay open, so only half of the claim appears.",
+    "rationales.C": "These memories show Ruth's attachment to the shop, but nothing here suggests that she understands why it has to close."
    },
    "night": "1227"
   },
@@ -690,10 +659,13 @@
    "night": "1227"
   },
   "b-evidence-textual-0190": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "A benefactor known for generosity to others makes sure the gift is seen; pick the line in which the timing of the gift gives away the vanity. 0190 and 0235 rest on the same image: the trunk goes in when the rival is at her window, the broth goes down the lane when it is fullest. 0235 asks for more because the narrator's praise must be sincere and mocking at once. 0251 (open pull request) keeps the 'critic reads the gifts differently' move of 0190 but with control as the motive. Until it merges, 0235 alone still covers the shared idea.",
+   "dup_of": [
+    "b-evidence-textual-0235"
    ],
    "night": "1227"
   },
@@ -1144,7 +1116,8 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "90"
  ],
  "ratings": {
   "c-evidence-textual-010": [
