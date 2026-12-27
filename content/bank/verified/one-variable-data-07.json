@@ -14,29 +14,6 @@
    "explanation": "The sum of the 6 numbers is $6(11) = 66$, so $x + y = 66 - 38 = 28$. Because $x < y$, $x < 14 < y$. With 6 numbers, the median is the mean of the 3rd and 4th numbers in order, so those two numbers must add to 20. If $x \\le 8$, the 3rd and 4th numbers are 8 and 11, whose mean is 9.5, not 10. If $11 \\le x < 14$, the 3rd and 4th numbers are 11 and $x$, which add to at least 22, too large. So $8 < x < 11$, and the 3rd and 4th numbers are $x$ and 11: $x + 11 = 20$ gives $x = 9$. Then $y = 28 - 9 = 19$. Check: 3, 8, 9, 11, 16, 19 has sum 66 and median 10."
   },
   {
-   "id": "b-one-variable-data-0182",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A list of 7 positive integers has a mean of 10 and a median of 9. The list has exactly one mode, which is 12. What is the least possible range of the list?",
-   "choices": {
-    "A": "3",
-    "B": "4",
-    "C": "5",
-    "D": "10"
-   },
-   "answer": "B",
-   "explanation": "The sum is $7(10) = 70$. In order the list is $a \\le b \\le c \\le 9 \\le e \\le f \\le g$, and since 12 is the mode and is greater than the median, 12 fills at least two of $e$, $f$, $g$. The range is $g - a$ with $g \\ge 12$; a range of 3 or less would force $a = b = c = 9$, making 9 appear four times and become the mode. A range of 4 with $a = 9$ (and $g = 13$) fails the same way, so a range of 4 needs $a = 8$ and $g = 12$. Then $e = f = g = 12$, and $a + b + c = 70 - 9 - 36 = 25$ with each of $a$, $b$, $c$ equal to 8 or 9. Taking 8, 8, 9 works: the list 8, 8, 9, 9, 12, 12, 12 has sum 70, median 9, and the single mode 12 (three times). So the least range is $12 - 8 = 4$.",
-   "rationales": {
-    "A": "This is $12 - 9$, which treats the median as the smallest value; the values below the median must be smaller and pull the range above 3.",
-    "C": "This comes from 8, 8, 8, 9, 12, 12, 13, which has the right sum and median but makes 8 (three times) the mode instead of 12.",
-    "D": "This assumes 12 appears exactly twice, as in 6, 7, 8, 9, 12, 12, 16; letting 12 appear three times allows a much smaller range."
-   }
-  },
-  {
    "id": "b-one-variable-data-0183",
    "tier": "bank",
    "section": "math",
@@ -322,29 +299,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0199",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "prompt": "Consider the following three data sets.\n\nData set $X$: 2, 4, 6, 8, 10\nData set $Y$: 0, 5, 5, 5, 5, 5, 5, 10\nData set $Z$: 3, 3, 3, 9, 9, 9\n\nWhich of the following correctly orders the standard deviations of the three data sets from least to greatest?",
-   "choices": {
-    "A": "$Y$, $X$, $Z$",
-    "B": "$Z$, $X$, $Y$",
-    "C": "$X$, $Y$, $Z$",
-    "D": "$Y$, $Z$, $X$"
-   },
-   "answer": "A",
-   "explanation": "Compare the distances from the mean. Data set $X$ has mean 6, and its distances are 4, 2, 0, 2, 4. Data set $Y$ has mean 5, and 6 of its 8 values are exactly at the mean, with only two values 5 away. Data set $Z$ has mean 6, and every value is exactly 3 away. So the standard deviation of $Z$ is 3. For $X$, the mean squared distance is $\\frac{16 + 4 + 0 + 4 + 16}{5} = 8$, so its standard deviation is $\\sqrt{8} < 3$. For $Y$, it is $\\frac{25 + 25}{8} = 6.25$, so its standard deviation is 2.5. The order from least to greatest is $Y$, $X$, $Z$, even though the ranges (10, 8, 6) are in the opposite order.",
-   "rationales": {
-    "B": "This orders the data sets by range, but range uses only the two extreme values; most of $Y$'s values sit at its mean, while every value of $Z$ is 3 from its mean.",
-    "C": "This places $Y$ in the middle because of its extreme values 0 and 10, ignoring that six of its eight values are exactly at the mean.",
-    "D": "This correctly puts $Y$ first but ranks $Z$ below $X$; every value of $Z$ is 3 from the mean, while most values of $X$ are closer than 3."
-   }
-  },
-  {
    "id": "b-one-variable-data-0200",
    "tier": "bank",
    "section": "math",
@@ -401,29 +355,6 @@
     "A": "This assumes the low scores are 0, giving $100(12 - k) \\ge 960$ and $k \\le 2.4$; scores just under 50 let more students fall below 50.",
     "B": "This treats each low score as about 25, the middle of 0 to 50, giving $k \\le 3.2$; the greatest number comes from scores just under 50.",
     "D": "This rounds $k < 4.8$ up to 5; with 5 scores below 50, the total is less than $250 + 700 = 950$, short of 960."
-   }
-  },
-  {
-   "id": "b-one-variable-data-0204",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A data set consists of 9 positive integers. The median of the data set is 10, and the mean of the data set is 10. Which of the following could be the range of the data set?",
-   "choices": {
-    "A": "1",
-    "B": "45",
-    "C": "46",
-    "D": "81"
-   },
-   "answer": "B",
-   "explanation": "The sum is $9(10) = 90$. In order, the 5th integer is 10. For the largest range, make the greatest integer as large as possible: the four smallest integers are at least 1 each, and the 6th, 7th, and 8th are at least 10 each, so the greatest integer is at most $90 - 4 - 10 - 30 = 46$, and the range is at most $46 - 1 = 45$. The data set 1, 1, 1, 1, 10, 10, 10, 10, 46 has median 10, mean 10, and range 45. (A range of 1 is impossible: all values would be 9 and 10 or 10 and 11, and a mean of exactly 10 would then force every value to be 10.)",
-   "rationales": {
-    "A": "A range of 1 means the values are all 9s and 10s or all 10s and 11s; either way, a mean of 10 forces every value to be 10 and the range to be 0.",
-    "C": "This is the greatest possible value of the largest integer, 46; the range subtracts the least integer, 1, giving at most 45.",
-    "D": "This ignores the median, letting eight integers equal 1 so that the largest is 82; but the 6th, 7th, and 8th integers must be at least 10."
    }
   },
   {

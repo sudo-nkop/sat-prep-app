@@ -70,29 +70,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0215",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A data set consists of 7 positive integers. The median of the data set is 10, the mean is 11, and the range is 12. Which of the following could be the greatest number in the data set?",
-   "choices": {
-    "A": "13",
-    "B": "14",
-    "C": "17",
-    "D": "21"
-   },
-   "answer": "C",
-   "explanation": "Order the numbers $a_1 \\le a_2 \\le \\cdots \\le a_7$, and let $g = a_7$. Then $a_4 = 10$, the sum is $7(11) = 77$, and $a_1 = g - 12$. The sum is as large as possible when $a_2 = a_3 = 10$ and $a_5 = a_6 = g$, giving $(g - 12) + 30 + 3g = 4g + 18$; this must be at least 77, so $g \\ge 14.75$. The sum is as small as possible when $a_2 = a_3 = g - 12$ and $a_5 = a_6 = 10$, giving $3(g - 12) + 30 + g = 4g - 6$; this must be at most 77, so $g \\le 20.75$. So $g$ is an integer from 15 to 20, and only 17 is among the choices. For example, 5, 10, 10, 10, 10, 15, 17 has median 10, sum 77, and range 12.",
-   "rationales": {
-    "A": "With a greatest number of 13, the sum is at most $4(13) + 18 = 70$, which is less than the required 77, even though the least number, 1, is positive.",
-    "B": "This rounds the bound $g \\ge 14.75$ down instead of up; with $g = 14$ the sum is at most $4(14) + 18 = 74$, which is too small.",
-    "D": "This checks only that the least number, $21 - 12 = 9$, is at most the median; the smallest possible sum would then be $4(21) - 6 = 78$, which exceeds 77."
-   }
-  },
-  {
    "id": "b-one-variable-data-0216",
    "tier": "bank",
    "section": "math",
@@ -286,29 +263,6 @@
     "A": "Here the mode is 1 and the median is 3, but the mean is $\\frac{82}{27} \\approx 3.04$, slightly greater than the median, so the order fails.",
     "C": "With 34 values, the 17th value is 2 and the 18th is 3, so the median is 2.5, which is less than the mean $\\frac{89}{34} \\approx 2.62$.",
     "D": "With 35 values, the median is the 18th value, which is 2, and the mean $\\frac{90}{35} \\approx 2.57$ is greater than the median."
-   }
-  },
-  {
-   "id": "b-one-variable-data-0232",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "Data set $P$ consists of 10 numbers with a mean of 34 and a median of 30. Data set $Q$ consists of 15 numbers with a mean of 32 and a median of 40. The two data sets are combined into one data set of 25 numbers. Which of the following must be true about the combined data set?",
-   "choices": {
-    "A": "The mean is 33.",
-    "B": "The median is 35.",
-    "C": "The mean is greater than the median.",
-    "D": "The median is at least 30 and at most 40."
-   },
-   "answer": "D",
-   "explanation": "The combined median is the 13th of 25 numbers. In $P$, the median is the mean of the 5th and 6th numbers, so at least 5 numbers are at most 30 and at least 5 are at least 30. In $Q$, the median is the 8th number, so at least 8 numbers are at most 40 and at least 8 are at least 40. So at least $5 + 8 = 13$ numbers are at most 40, making the 13th number at most 40, and at least 13 numbers are at least 30, making the 13th number at least 30. The other claims can fail. The combined mean is $\\frac{10(34) + 15(32)}{25} = 32.8$, not 33. If $P$ is nine 30s and one 70 and $Q$ is seven numbers equal to $\\frac{160}{7}$ and eight 40s, the median is 30; if $P$ is five 10s, four 50s and one 90 with the same $Q$, the median is 40, which is greater than the mean.",
-   "rationales": {
-    "A": "This averages the two means without weighting by size; the combined mean is $\\frac{340 + 480}{25} = 32.8$.",
-    "B": "This averages the two medians, but the combined median depends on how the values are arranged; it can be 30 or 40, for example.",
-    "C": "The mean is always 32.8, but the median can be as high as 40, for example when the 13th number is one of the 40s in $Q$."
    }
   },
   {

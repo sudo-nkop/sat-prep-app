@@ -20,12 +20,10 @@
    "b-sample-statistics-0193",
    "b-sample-statistics-0195",
    "b-sample-statistics-0196",
-   "b-sample-statistics-0197",
    "b-sample-statistics-0200",
    "b-sample-statistics-0201",
    "b-sample-statistics-0202",
    "b-sample-statistics-0205",
-   "b-sample-statistics-0214",
    "b-sample-statistics-0218",
    "b-sample-statistics-0221",
    "b-sample-statistics-0222",
@@ -46,12 +44,9 @@
    "b-sample-statistics-0052",
    "b-sample-statistics-0063",
    "b-sample-statistics-0064",
-   "b-sample-statistics-0065",
    "b-sample-statistics-0068",
    "b-sample-statistics-0072",
    "b-sample-statistics-0075",
-   "b-sample-statistics-0077",
-   "b-sample-statistics-0079",
    "b-sample-statistics-0080",
    "b-sample-statistics-0081",
    "b-sample-statistics-0083",
@@ -63,7 +58,6 @@
    "b-sample-statistics-0106",
    "b-sample-statistics-0108",
    "b-sample-statistics-0109",
-   "b-sample-statistics-0110",
    "b-sample-statistics-0111",
    "b-sample-statistics-0112",
    "b-sample-statistics-0113",
@@ -74,43 +68,28 @@
    "b-sample-statistics-0138",
    "b-sample-statistics-0139",
    "b-sample-statistics-0142",
-   "b-sample-statistics-0152",
    "b-sample-statistics-0153",
-   "b-sample-statistics-0155",
    "b-sample-statistics-0156",
    "b-sample-statistics-0157",
    "b-sample-statistics-0166",
    "b-sample-statistics-0168",
-   "b-sample-statistics-0173",
-   "b-sample-statistics-0174",
    "b-sample-statistics-0203",
    "b-sample-statistics-0023",
-   "b-sample-statistics-0035",
-   "b-sample-statistics-0037",
    "b-sample-statistics-0041",
-   "b-sample-statistics-0044",
    "b-sample-statistics-0047",
-   "b-sample-statistics-0048",
    "b-sample-statistics-0053",
-   "b-sample-statistics-0054",
-   "b-sample-statistics-0091",
-   "b-sample-statistics-0097",
    "b-sample-statistics-0104",
    "b-sample-statistics-0204",
-   "b-sample-statistics-0219",
    "b-sample-statistics-0233",
    "b-sample-statistics-0002",
    "b-sample-statistics-0005",
    "b-sample-statistics-0008",
    "b-sample-statistics-0009",
    "b-sample-statistics-0010",
-   "b-sample-statistics-0011",
    "b-sample-statistics-0013",
    "b-sample-statistics-0014",
-   "b-sample-statistics-0016",
    "b-sample-statistics-0017",
    "b-sample-statistics-0019",
-   "b-sample-statistics-0020",
    "b-sample-statistics-0021",
    "b-sample-statistics-0022"
   ]
@@ -178,31 +157,17 @@
    "night": "1227"
   },
   "b-sample-statistics-0169": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "unrealistic"
+    "template"
    ],
-   "why": "A margin of 40 therms from 100 homes implies a standard deviation near 200 therms, far more than a typical home's whole monthly gas use; margins of 8 and 2 therms keep the same factor of 4 and every choice.",
-   "patch": {
-    "prompt": [
-     [
-      "margin of error of 40 therms",
-      "margin of error of 8 therms"
-     ],
-     [
-      "no more than 10 therms",
-      "no more than 2 therms"
-     ]
-    ],
-    "explanation": [
-     [
-      "from 40 to 10 therms",
-      "from 8 to 2 therms"
-     ]
-    ]
-   },
-   "night": "1227",
-   "checked": "Wisconsin PSC gas filings; Texas RRC averages; own calculation"
+   "why": "Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added.",
+   "dup_of": [
+    "b-sample-statistics-0128",
+    "b-sample-statistics-0134",
+    "b-sample-statistics-0183"
+   ],
+   "night": "1227"
   },
   "b-sample-statistics-0187": {
    "verdict": "fix",
@@ -615,10 +580,14 @@
    "night": "1227"
   },
   "b-sample-statistics-0136": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "An interval that contains a target value, so meeting the target is plausible but not established. 0160 is the clearest mean version, 0223 separates plausible from convincing in I/II/III form, and 0257 has the claim just at the end of the interval. 0136 is the open-PR question 0260 with fish (a count threshold inside the interval). 0213 is 0160 after a table mean, and its key is the only choice that quotes the interval. If 0260 is not merged, keep 0136.",
+   "dup_of": [
+    "b-sample-statistics-0160",
+    "b-sample-statistics-0223"
    ],
    "night": "1227"
   },
@@ -683,29 +652,15 @@
    "night": "1227"
   },
   "b-sample-statistics-0167": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "ambiguous"
+    "template"
    ],
-   "why": "'Least plausible number' normally means the number that is hardest to believe, not the smallest plausible one, so the stem can be misread; the explanation repeats the phrase twice.",
-   "patch": {
-    "prompt": [
-     [
-      "what is the least plausible number of orchids in the entire meadow?",
-      "what is the smallest plausible value for the number of orchids in the entire meadow?"
-     ]
-    ],
-    "explanation": [
-     [
-      "The least plausible mean density is",
-      "The smallest plausible mean density is"
-     ],
-     [
-      "orchids, the least plausible total.",
-      "orchids, the smallest plausible total."
-     ]
-    ]
-   },
+   "why": "Turn a mean and margin of error into a range for the population total by multiplying by the number of units. 0139 is the direct form and 0123 also needs the mean found from a total. 0167 is the same product with a hectare conversion, and 0196 already covers plots and area in the harder direction. 0197 is the same product behind a chain of gram and milligram conversions, which is long arithmetic more than statistics.",
+   "dup_of": [
+    "b-sample-statistics-0139",
+    "b-sample-statistics-0123"
+   ],
    "night": "1227"
   },
   "b-sample-statistics-0183": {
@@ -794,10 +749,14 @@
    "night": "1227"
   },
   "b-sample-statistics-0042": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A margin of error for a mean is about the population mean, not about individual values. All three hinge on rejecting 'every' or 'most' items lie in the interval. 0126 adds the 'another sample' misreading and 0075 asks it from the other side with NOT. 0042 adds nothing to those.",
+   "dup_of": [
+    "b-sample-statistics-0075",
+    "b-sample-statistics-0126"
    ],
    "night": "1227"
   },
@@ -886,10 +845,14 @@
    "night": "1227"
   },
   "b-sample-statistics-0213": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "An interval that contains a target value, so meeting the target is plausible but not established. 0160 is the clearest mean version, 0223 separates plausible from convincing in I/II/III form, and 0257 has the claim just at the end of the interval. 0136 is the open-PR question 0260 with fish (a count threshold inside the interval). 0213 is 0160 after a table mean, and its key is the only choice that quotes the interval. If 0260 is not merged, keep 0136.",
+   "dup_of": [
+    "b-sample-statistics-0160",
+    "b-sample-statistics-0223"
    ],
    "night": "1227"
   },
@@ -910,10 +873,15 @@
    "night": "1227"
   },
   "b-sample-statistics-0224": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added.",
+   "dup_of": [
+    "b-sample-statistics-0128",
+    "b-sample-statistics-0134",
+    "b-sample-statistics-0183"
    ],
    "night": "1227"
   },
@@ -972,10 +940,14 @@
    "night": "1227"
   },
   "b-sample-statistics-0007": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Best interpretation of the margin of error for one estimate. 0069 (percent) and 0166 (mean, with the individual-value trap) cover the stem. 0007 has the same stem as 0069, and its key is the only choice that talks about all residents and plausibility.",
+   "dup_of": [
+    "b-sample-statistics-0069",
+    "b-sample-statistics-0166"
    ],
    "night": "1227"
   },
@@ -1007,12 +979,15 @@
    "night": "1227"
   },
   "b-sample-statistics-0107": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "Goal is all state orchards; only the key samples randomly from that list.",
+   "why": "Replace a narrow sample with a random sample from the full list so the result covers the whole population. In all three the key is 'select at random from a list of all of them'. 0009 is the level 1 form and 0131 has the tempting 'more units from the same layer' choice. 0107 has the same choices as 0131 with orchards in one valley.",
+   "dup_of": [
+    "b-sample-statistics-0009",
+    "b-sample-statistics-0131"
+   ],
    "night": "1227"
   },
   "b-sample-statistics-0131": {
@@ -1022,6 +997,322 @@
     1
    ],
    "why": "Key repeats the stated goal of all three layers; the other choices clearly do not cover it.",
+   "night": "1227"
+  },
+  "b-sample-statistics-0016": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends.",
+   "dup_of": [
+    "b-sample-statistics-0041",
+    "b-sample-statistics-0053",
+    "b-sample-statistics-0045"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0020": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends.",
+   "dup_of": [
+    "b-sample-statistics-0041",
+    "b-sample-statistics-0053",
+    "b-sample-statistics-0045"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0048": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends.",
+   "dup_of": [
+    "b-sample-statistics-0041",
+    "b-sample-statistics-0053",
+    "b-sample-statistics-0045"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0012": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Pick the statement that puts a percent interval on the whole sampled population, against 'exactly', 'every sample member' or a wider population. 0061 makes the student separate the sample from the population and 0114 turns on reading the sampling frame. 0012 is the same question as the open-PR version 0500 with a margin of 5 instead of 4, and 0035 repeats it with a soccer league. If 0500 is not merged, keep 0012.",
+   "dup_of": [
+    "b-sample-statistics-0061",
+    "b-sample-statistics-0114"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0035": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Pick the statement that puts a percent interval on the whole sampled population, against 'exactly', 'every sample member' or a wider population. 0061 makes the student separate the sample from the population and 0114 turns on reading the sampling frame. 0012 is the same question as the open-PR version 0500 with a margin of 5 instead of 4, and 0035 repeats it with a soccer league. If 0500 is not merged, keep 0012.",
+   "dup_of": [
+    "b-sample-statistics-0061",
+    "b-sample-statistics-0114"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0037": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller.",
+   "dup_of": [
+    "b-sample-statistics-0104",
+    "b-sample-statistics-0043",
+    "b-sample-statistics-0047",
+    "b-sample-statistics-0112"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0054": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller.",
+   "dup_of": [
+    "b-sample-statistics-0104",
+    "b-sample-statistics-0043",
+    "b-sample-statistics-0047",
+    "b-sample-statistics-0112"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0097": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller.",
+   "dup_of": [
+    "b-sample-statistics-0104",
+    "b-sample-statistics-0043",
+    "b-sample-statistics-0047",
+    "b-sample-statistics-0112"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0174": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added.",
+   "dup_of": [
+    "b-sample-statistics-0128",
+    "b-sample-statistics-0134",
+    "b-sample-statistics-0183"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0077": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Turn a percent and margin of error into a range of counts by multiplying by the population size. 0067 gives the range with good wrong choices (sample counts, margin used as a count) and 0068 has the student find the sample percent first and then the upper end. 0077 only tests values against the range, and 0079 is the width of the range in 0067.",
+   "dup_of": [
+    "b-sample-statistics-0067",
+    "b-sample-statistics-0068"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0079": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Turn a percent and margin of error into a range of counts by multiplying by the population size. 0067 gives the range with good wrong choices (sample counts, margin used as a count) and 0068 has the student find the sample percent first and then the upper end. 0077 only tests values against the range, and 0079 is the width of the range in 0067.",
+   "dup_of": [
+    "b-sample-statistics-0067",
+    "b-sample-statistics-0068"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0197": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Turn a mean and margin of error into a range for the population total by multiplying by the number of units. 0139 is the direct form and 0123 also needs the mean found from a total. 0167 is the same product with a hectare conversion, and 0196 already covers plots and area in the harder direction. 0197 is the same product behind a chain of gram and milligram conversions, which is long arithmetic more than statistics.",
+   "dup_of": [
+    "b-sample-statistics-0139",
+    "b-sample-statistics-0123"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0152": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the endpoints of an interval for a mean, then convert the unit. 0045 converts the margin before adding, and 0153 has the square-unit trap (100, not 10). 0152 divides the upper end by 60 and 0173 multiplies both ends by 8,760; neither adds a decision about the statistics.",
+   "dup_of": [
+    "b-sample-statistics-0045",
+    "b-sample-statistics-0153"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0173": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the endpoints of an interval for a mean, then convert the unit. 0045 converts the margin before adding, and 0153 has the square-unit trap (100, not 10). 0152 divides the upper end by 60 and 0173 multiplies both ends by 8,760; neither adds a decision about the statistics.",
+   "dup_of": [
+    "b-sample-statistics-0045",
+    "b-sample-statistics-0153"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0065": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form.",
+   "dup_of": [
+    "b-sample-statistics-0076",
+    "b-sample-statistics-0133",
+    "b-sample-statistics-0140"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0159": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form.",
+   "dup_of": [
+    "b-sample-statistics-0076",
+    "b-sample-statistics-0133",
+    "b-sample-statistics-0140"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0164": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form.",
+   "dup_of": [
+    "b-sample-statistics-0076",
+    "b-sample-statistics-0133",
+    "b-sample-statistics-0140"
+   ],
+   "night": "1227"
+  },
+  "c-sample-statistics-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form.",
+   "dup_of": [
+    "b-sample-statistics-0076",
+    "b-sample-statistics-0133",
+    "b-sample-statistics-0140"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0155": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Combine estimates from separate samples of groups of unequal size by weighting each by its group's size. 0137 starts from sample counts, 0163 weights means with equal samples as the trap, and 0254 asks for the combined percent. 0155 gives both percents ready-made and is the second half of 0137.",
+   "dup_of": [
+    "b-sample-statistics-0137",
+    "b-sample-statistics-0163"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0214": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Range of possible percents when nothing is assumed about people who were missed. 0201 is the clean version (nobody or everybody among the missing) and 0259 scales it to the city. 0214 is the same bound with a margin of error and list coverage stacked on top, which is more conditions than an exam question carries.",
+   "dup_of": [
+    "b-sample-statistics-0201"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0091": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Name the group a random sample's result can be generalized to. 0102 depends on when visitors were sampled and c-005 on both the chain and the state. In 0091 the population is stated in the first line and the other choices are easy to drop.",
+   "dup_of": [
+    "b-sample-statistics-0102",
+    "c-sample-statistics-005"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Scale a sample proportion up to a stated population in one step. 0002 is the standard count, 0021 asks for the expression, and 0010 asks for the percent. 0011 gives the percent already, so it is only 15% of 1,800. 0044 is 0010 with frogs and an answer one point away (15 for 16).",
+   "dup_of": [
+    "b-sample-statistics-0002",
+    "b-sample-statistics-0021",
+    "b-sample-statistics-0010"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0044": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Scale a sample proportion up to a stated population in one step. 0002 is the standard count, 0021 asks for the expression, and 0010 asks for the percent. 0011 gives the percent already, so it is only 15% of 1,800. 0044 is 0010 with frogs and an answer one point away (15 for 16).",
+   "dup_of": [
+    "b-sample-statistics-0002",
+    "b-sample-statistics-0021",
+    "b-sample-statistics-0010"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0110": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Scale up the part of the sample that does not have the stated property. 0006 needs two groups removed and 0049 hides the complement in passed and failed. 0110 is the same single complement as 0049 with reviews.",
+   "dup_of": [
+    "b-sample-statistics-0006",
+    "b-sample-statistics-0049"
+   ],
+   "night": "1227"
+  },
+  "b-sample-statistics-0219": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Several studies with different margins: trust the one that sampled at random from the whole population, not the one with the smallest margin. 0156 weighs coverage against precision, 0144 weighs chosen units against random ones, and 0233 checks both against a census. 0219 asks for the same choice among four studies in a very long text, and the choices only repeat the four intervals.",
+   "dup_of": [
+    "b-sample-statistics-0156",
+    "b-sample-statistics-0144",
+    "b-sample-statistics-0233"
+   ],
    "night": "1227"
   }
  },
@@ -1069,7 +1360,9 @@
   "04",
   "05",
   "07",
-  "06"
+  "06",
+  "90",
+  "91"
  ],
  "ratings": {
   "b-sample-statistics-0128": [

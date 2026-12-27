@@ -917,6 +917,735 @@
    },
    "source": "original",
    "reject_reason": "[template] Same stem and idea as 0102 (random sample of one venue's visitors at certain times generalizes only to those visitors) and the same 'to which group can the results be generalized' form as 0091; nothing new is asked."
+  },
+  {
+   "id": "c-sample-statistics-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A random sample of residents of City P found a mean commute time of 28 minutes, with a margin of error of 2.1 minutes. A random sample of residents of City Q found a mean commute time of 25 minutes, with a margin of error of 1.8 minutes. Which conclusion is most appropriate?",
+   "choices": {
+    "A": "The mean commute time in City P is definitely 3 minutes longer than in City Q.",
+    "B": "It is plausible that the two cities have the same mean commute time, because the intervals 25.9 to 30.1 minutes and 23.2 to 26.8 minutes overlap.",
+    "C": "The mean commute time in City P is greater than in City Q, because 28 is greater than 25.",
+    "D": "The samples cannot be compared because their margins of error are different."
+   },
+   "answer": "B",
+   "explanation": "The plausible values for City P's mean are $28 \\pm 2.1$, or 25.9 to 30.1 minutes, and for City Q's mean $25 \\pm 1.8$, or 23.2 to 26.8 minutes. The intervals overlap (for example, both include 26), so the data do not show that the means differ.",
+   "rationales": {
+    "A": "A difference in sample means is only an estimate; with these margins of error the true difference could be close to zero.",
+    "C": "This compares only the sample means and ignores the margins of error, which create overlapping intervals.",
+    "D": "Estimates with different margins of error can still be compared by examining their intervals."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form."
+  },
+  {
+   "id": "b-sample-statistics-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A survey of randomly selected residents of a town estimated that 35% of the town's residents visited the public library in the past month. The margin of error for the estimate is 3 percentage points. Which of the following is the best interpretation of the margin of error?",
+   "choices": {
+    "A": "Between 32% and 38% of the residents in the sample visited the library in the past month.",
+    "B": "About 3% of the residents in the sample gave inaccurate answers to the survey.",
+    "C": "Exactly 35% of the town's residents visited the library, and 3% of residents were not surveyed.",
+    "D": "It is plausible that between 32% and 38% of all the town's residents visited the library in the past month."
+   },
+   "answer": "D",
+   "explanation": "The margin of error builds a range of plausible values for the population percent: $35 - 3 = 32$ to $35 + 3 = 38$. So it is plausible that the percent of all residents who visited the library is between 32% and 38%.",
+   "rationales": {
+    "A": "The sample percent is known exactly, 35%; the margin of error describes uncertainty about all residents, not the sample.",
+    "B": "A margin of error does not measure dishonest or mistaken answers; it reflects the variation that comes from random sampling.",
+    "C": "This treats the estimate as exact and misreads the margin of error as the share of residents left out of the survey."
+   },
+   "source": "original",
+   "reject_reason": "[template] Best interpretation of the margin of error for one estimate. 0069 (percent) and 0166 (mean, with the individual-value trap) cover the stem. 0007 has the same stem as 0069, and its key is the only choice that talks about all residents and plausibility."
+  },
+  {
+   "id": "b-sample-statistics-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "In a random sample of dog owners who use a city's dog park, 15% said they visit the park every day. About 1,800 dog owners use the dog park. Based on the sample, about how many of these dog owners visit the park every day?",
+   "choices": {
+    "A": "120",
+    "B": "270",
+    "C": "1,530",
+    "D": "2,700"
+   },
+   "answer": "B",
+   "explanation": "Since the sample was random, 15% is a reasonable estimate for all dog owners who use the park. Converting 15% to the decimal 0.15 gives $0.15 \\times 1{,}800 = 270$ dog owners who visit every day.",
+   "rationales": {
+    "A": "This divides 1,800 by 15 instead of finding 15% of 1,800; dividing by 15 does not compute a percent.",
+    "C": "This is the estimated number of dog owners who do NOT visit every day, $1{,}800 - 270$, which answers the opposite question.",
+    "D": "This multiplies 1,800 by 1.5 instead of 0.15, misplacing the decimal point when converting 15% to a decimal."
+   },
+   "source": "original",
+   "reject_reason": "[template] Scale a sample proportion up to a stated population in one step. 0002 is the standard count, 0021 asks for the expression, and 0010 asks for the percent. 0011 gives the percent already, so it is only 15% of 1,800. 0044 is 0010 with frogs and an answer one point away (15 for 16)."
+  },
+  {
+   "id": "b-sample-statistics-0012",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A researcher surveyed a random sample of 500 shoppers at farmers' markets in Elm County. Of the shoppers surveyed, 70% said they bought fresh vegetables, and the margin of error for this estimate is 5 percentage points. Which of the following conclusions is most appropriate?",
+   "choices": {
+    "A": "Between 65% and 75% of all shoppers at Elm County farmers' markets likely bought fresh vegetables.",
+    "B": "Between 65% and 75% of shoppers at farmers' markets in every county likely bought fresh vegetables.",
+    "C": "At most 70% of all shoppers at Elm County farmers' markets bought fresh vegetables.",
+    "D": "Exactly 350 shoppers at Elm County farmers' markets bought fresh vegetables."
+   },
+   "answer": "A",
+   "explanation": "The plausible range for the population percent is $70 - 5 = 65$ to $70 + 5 = 75$. Because the sample came from Elm County farmers' market shoppers, this range applies to that population: between 65% and 75% likely bought fresh vegetables.",
+   "rationales": {
+    "B": "Only Elm County shoppers were sampled, so the results cannot be generalized to farmers' markets in other counties.",
+    "C": "The margin of error goes in both directions, so the true percent could plausibly be as high as 75%, not capped at 70%.",
+    "D": "The number 350 is 70% of the 500 sampled shoppers; it counts the sample, not all shoppers, and it ignores the margin of error."
+   },
+   "source": "original",
+   "reject_reason": "[template] Pick the statement that puts a percent interval on the whole sampled population, against 'exactly', 'every sample member' or a wider population. 0061 makes the student separate the sample from the population and 0114 turns on reading the sampling frame. 0012 is the same question as the open-PR version 0500 with a margin of 5 instead of 4, and 0035 repeats it with a soccer league. If 0500 is not merged, keep 0012."
+  },
+  {
+   "id": "b-sample-statistics-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "Based on a random sample of its students, a school estimates that 48% of its students ride a bus to school, with a margin of error of 6 percentage points. Which of the following is NOT a plausible value for the percent of all the school's students who ride a bus to school?",
+   "choices": {
+    "A": "43%",
+    "B": "47%",
+    "C": "53%",
+    "D": "56%"
+   },
+   "answer": "D",
+   "explanation": "The plausible values run from $48 - 6 = 42$ to $48 + 6 = 54$ percent. Of the choices, 43%, 47%, and 53% all fall in this range, but 56% is greater than 54%, so it is not a plausible value.",
+   "rationales": {
+    "A": "This value lies inside the plausible range from 42% to 54%, so it is a plausible value, not an implausible one.",
+    "B": "This value is just below the estimate of 48% and well within the range from 42% to 54%, so it is plausible.",
+    "C": "This value is above 48% but still within 6 points of it, inside the range from 42% to 54%, so it is plausible."
+   },
+   "source": "original",
+   "reject_reason": "[template] Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends."
+  },
+  {
+   "id": "b-sample-statistics-0020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A random sample of a public library's members was asked whether the library should extend its weekend hours. Based on the sample, 58% of all members are estimated to favor extending the hours, with a margin of error of 3 percentage points. What is the greatest plausible percent of all the library's members who favor extending the hours? (Disregard the % sign when entering your answer. For example, if your answer is 25%, enter 25.)",
+   "answer": "61",
+   "explanation": "The plausible values for the population percent run from the estimate minus the margin of error to the estimate plus the margin of error, which is $58 - 3 = 55$ to $58 + 3 = 61$. The greatest plausible percent is 61.",
+   "source": "original",
+   "reject_reason": "[template] Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends."
+  },
+  {
+   "id": "b-sample-statistics-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A youth soccer league surveyed a random sample of its players, and 40% of the players surveyed said they plan to play in the league again next season. The margin of error for the estimate is 5 percentage points. Which of the following statements is best supported by the survey?",
+   "choices": {
+    "A": "It is plausible that between 35% and 45% of all the league's players plan to play again next season.",
+    "B": "Each player in the league has between a 35% and a 45% chance of playing again next season.",
+    "C": "Exactly 40% of all the league's players plan to play again next season.",
+    "D": "Between 35% and 45% of players in all youth soccer leagues plan to play again next season."
+   },
+   "answer": "A",
+   "explanation": "The plausible range for the population percent is $40 - 5 = 35$ to $40 + 5 = 45$. Since the sample came from this league's players, the conclusion is about the percent of all players in this league, not about individual players or other leagues.",
+   "rationales": {
+    "B": "The interval describes the percent of the whole league, not the chance that any one player returns; each player's plans differ.",
+    "C": "This treats the sample estimate as exact; the margin of error shows the league-wide percent could differ from 40%.",
+    "D": "Only this league's players were sampled, so the result cannot be generalized to players in other youth soccer leagues."
+   },
+   "source": "original",
+   "reject_reason": "[template] Pick the statement that puts a percent interval on the whole sampled population, against 'exactly', 'every sample member' or a wider population. 0061 makes the student separate the sample from the population and 0114 turns on reading the sampling frame. 0012 is the same question as the open-PR version 0500 with a margin of 5 instead of 4, and 0035 repeats it with a soccer league. If 0500 is not merged, keep 0012."
+  },
+  {
+   "id": "b-sample-statistics-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A researcher plans to estimate the mean battery life of a new smartphone model by testing a random sample of the phones. Which of the following changes would most likely decrease the margin of error of the estimate?",
+   "choices": {
+    "A": "Testing a smaller random sample of the phones",
+    "B": "Testing a larger random sample of the phones",
+    "C": "Testing only phones that customers have returned to stores",
+    "D": "Reporting the estimate with more decimal places"
+   },
+   "answer": "B",
+   "explanation": "The margin of error of an estimate from a random sample depends on the size of the sample: larger random samples from the same population vary less from the true value. Testing more randomly chosen phones would most likely decrease the margin of error.",
+   "rationales": {
+    "A": "A smaller sample gives less information about all the phones, so the margin of error would most likely increase.",
+    "C": "Returned phones may differ from typical phones, so this adds bias rather than making a random estimate more precise.",
+    "D": "Extra decimal places change only how the number is written; they do not make the estimate any more precise."
+   },
+   "source": "original",
+   "reject_reason": "[template] A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller."
+  },
+  {
+   "id": "b-sample-statistics-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A city's transit department chose a random sample of trips on its light-rail line and counted the riders on each trip. Based on the sample, the mean number of riders per trip for all trips on the line is estimated to be 85, with a margin of error of 7 riders. Which of the following statements is best supported by this estimate?",
+   "choices": {
+    "A": "Every trip on the light-rail line carries between 78 and 92 riders.",
+    "B": "Most trips on the light-rail line carry exactly 85 riders.",
+    "C": "It is plausible that the mean number of riders per trip for all trips on the line is between 78 and 92.",
+    "D": "The mean number of riders per trip on all of the city's transit lines is between 78 and 92."
+   },
+   "answer": "C",
+   "explanation": "The estimate and margin of error give plausible values for the population mean: $85 - 7 = 78$ to $85 + 7 = 92$. This describes the mean for all trips on the light-rail line, not the number of riders on any single trip and not other lines.",
+   "rationales": {
+    "A": "The interval is about the mean of all trips; individual trips, such as late-night ones, can carry far fewer or far more riders.",
+    "B": "A mean of about 85 does not mean most trips have that exact count; individual trips vary around the mean.",
+    "D": "Only trips on the light-rail line were sampled, so the estimate cannot be generalized to the city's other transit lines."
+   },
+   "source": "original",
+   "reject_reason": "[template] A margin of error for a mean is about the population mean, not about individual values. All three hinge on rejecting 'every' or 'most' items lie in the interval. 0126 adds the 'another sample' misreading and 0075 asks it from the other side with NOT. 0042 adds nothing to those."
+  },
+  {
+   "id": "b-sample-statistics-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "Researchers caught a random sample of 80 frogs from a wetland and found that 12 of them had a certain skin condition. Based on the sample, what percent of all the frogs in the wetland are estimated to have the skin condition? (Disregard the % sign when entering your answer. For example, if your answer is 25%, enter 25.)",
+   "answer": "15",
+   "explanation": "The sample proportion is $\\frac{12}{80} = 0.15$. Because the frogs were sampled at random, this proportion estimates the proportion for all frogs in the wetland. As a percent, $0.15 \\times 100 = 15$, so about 15% have the condition.",
+   "source": "original",
+   "reject_reason": "[template] Scale a sample proportion up to a stated population in one step. 0002 is the standard count, 0021 asks for the expression, and 0010 asks for the percent. 0011 gives the percent already, so it is only 15% of 1,800. 0044 is 0010 with frogs and an answer one point away (15 for 16)."
+  },
+  {
+   "id": "b-sample-statistics-0048",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A tech company surveyed a random sample of 1,000 users of its music app and found that 23% of them use the app's dark mode. The margin of error for the estimate is 2.6 percentage points. Which of the following gives the plausible values for the percent of all the app's users who use dark mode?",
+   "choices": {
+    "A": "From 20.4% to 25.6%",
+    "B": "From 21.7% to 24.3%",
+    "C": "From 22.4% to 23.6%",
+    "D": "From 17.8% to 28.2%"
+   },
+   "answer": "A",
+   "explanation": "A margin of error in percentage points is added to and subtracted from the estimate: $23 - 2.6 = 20.4$ and $23 + 2.6 = 25.6$. So it is plausible that between 20.4% and 25.6% of all users use dark mode.",
+   "rationales": {
+    "B": "This uses half of the margin of error, 1.3 points, on each side instead of the full 2.6 percentage points.",
+    "C": "This takes 2.6% of 23%, about 0.6 point, but the margin of error is 2.6 percentage points, not a percent of the estimate.",
+    "D": "This uses twice the margin of error, 5.2 points, on each side, which makes the range of plausible values too wide."
+   },
+   "source": "original",
+   "reject_reason": "[template] Add or subtract a stated margin of error once to get an endpoint, the range, or a value inside it. Five level 1 questions are the single step estimate plus or minus margin. 0041 has the usual stem (which value is plausible) for a percent and 0053 does an endpoint for a mean. 0045 stays because the margin is in minutes and the mean in hours. 0016 is 0041 with NOT, 0020 is 0053 with a percent, and 0048 only writes out both ends."
+  },
+  {
+   "id": "b-sample-statistics-0054",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A researcher used a random sample of 50 of a city's bike-share stations to estimate the mean number of bikes rented per station per day. The researcher then takes a new random sample of 100 stations in the same city. Compared with the first estimate, which of the following is most likely true of the estimate from the new sample?",
+   "choices": {
+    "A": "Its margin of error will be smaller.",
+    "B": "Its margin of error will be twice as large.",
+    "C": "Its estimated mean will be about twice as large.",
+    "D": "It will have no margin of error because the sample is larger."
+   },
+   "answer": "A",
+   "explanation": "A larger random sample from the same population produces a more precise estimate. With 100 stations instead of 50, the margin of error will most likely be smaller, while the estimated mean per station should stay about the same.",
+   "rationales": {
+    "B": "This links a larger sample to a larger margin of error, but more data makes the estimate more precise, not less.",
+    "C": "The mean is an average per station, so doubling the number of stations sampled does not double the mean.",
+    "D": "Any estimate from a sample, rather than from every station, still has a margin of error, even if it is smaller."
+   },
+   "source": "original",
+   "reject_reason": "[template] A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller."
+  },
+  {
+   "id": "b-sample-statistics-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A manufacturer tested a random sample of circuit boards from each of its two plants. At Plant 1, 3.2% of the sampled boards were defective, with a margin of error of 1.1 percentage points. At Plant 2, 4.0% of the sampled boards were defective, with a margin of error of 1.3 percentage points. Which of the following conclusions is best supported?",
+   "choices": {
+    "A": "The defect rate for all boards made at Plant 2 is higher than the defect rate for all boards made at Plant 1.",
+    "B": "The defect rate for all boards made at Plant 1 is higher than the defect rate for all boards made at Plant 2.",
+    "C": "The data do not provide convincing evidence that the defect rates for all boards made at the two plants are different.",
+    "D": "The defect rate for all boards made at Plant 2 is exactly 0.8 percentage point higher than at Plant 1."
+   },
+   "rationales": {
+    "A": "This compares only the sample percents and ignores the margins of error; the intervals overlap, so the true rates could be equal.",
+    "B": "Nothing in the data points this way: Plant 1 has the lower sample rate, and the intervals overlap, so no ordering is supported.",
+    "D": "The 0.8 difference is between the two sample percents only; treating it as the exact population difference ignores both margins of error."
+   },
+   "answer": "C",
+   "explanation": "The plausible defect rates are $3.2\\pm1.1$, or 2.1% to 4.3%, for Plant 1 and $4.0\\pm1.3$, or 2.7% to 5.3%, for Plant 2. These intervals overlap from 2.7% to 4.3%, so a single rate (such as 3.5%) is plausible for both plants. Therefore the data do not convincingly show that the true defect rates differ.",
+   "source": "original",
+   "reject_reason": "[template] Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form."
+  },
+  {
+   "id": "b-sample-statistics-0077",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A forest ranger estimated, from a random sample of trees, that 15% of the 2,000 trees in a park are infested with a certain beetle. The margin of error for this estimate is 4 percentage points. Which of the following numbers of infested trees in the park is NOT consistent with this estimate?",
+   "choices": {
+    "A": "240",
+    "B": "300",
+    "C": "400",
+    "D": "370"
+   },
+   "rationales": {
+    "A": "240 trees is 12% of 2,000, which is inside the plausible range of 11% to 19%, so it is consistent.",
+    "B": "300 trees is exactly the point estimate, 15% of 2,000, so it is certainly consistent with the estimate.",
+    "D": "370 trees is 18.5% of 2,000, close to the upper end but still within 19%, so it is consistent."
+   },
+   "answer": "C",
+   "explanation": "The plausible percents are $15-4=11\\%$ to $15+4=19\\%$. For 2,000 trees, that is $0.11\\times2{,}000=220$ to $0.19\\times2{,}000=380$ infested trees. Since 400 trees is 20% of the park's trees and lies above 380, it is the only number not consistent with the estimate.",
+   "source": "original",
+   "reject_reason": "[template] Turn a percent and margin of error into a range of counts by multiplying by the population size. 0067 gives the range with good wrong choices (sample counts, margin used as a count) and 0068 has the student find the sample percent first and then the upper end. 0077 only tests values against the range, and 0079 is the width of the range in 0067."
+  },
+  {
+   "id": "b-sample-statistics-0079",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A company made 40,000 phone cases last month. A random sample of 500 of these cases included 14 defective cases. The margin of error for the percent of defective cases is 1.2 percentage points. What is the difference between the greatest plausible number and the least plausible number of defective cases among all 40,000 cases made last month?",
+   "answer": "960",
+   "explanation": "The sample percent is $\\frac{14}{500}=0.028$, or 2.8%. The plausible percents are $2.8-1.2=1.6\\%$ to $2.8+1.2=4.0\\%$. For 40,000 cases, that is $0.016\\times40{,}000=640$ to $0.040\\times40{,}000=1{,}600$. The difference is $1{,}600-640=960$, which also equals $2\\times0.012\\times40{,}000$.",
+   "source": "original",
+   "reject_reason": "[template] Turn a percent and margin of error into a range of counts by multiplying by the population size. 0067 gives the range with good wrong choices (sample counts, margin used as a count) and 0068 has the student find the sample percent first and then the upper end. 0077 only tests values against the range, and 0079 is the width of the range in 0067."
+  },
+  {
+   "id": "b-sample-statistics-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "An astronomy club has 600 members. The club's officers randomly selected 120 members and asked whether they would prefer a reflector or a refractor telescope for the club's next purchase. To which of the following groups can the results of the survey most appropriately be generalized?",
+   "choices": {
+    "A": "Only the 120 members who were surveyed",
+    "B": "All amateur astronomers in the country",
+    "C": "All 600 members of the astronomy club",
+    "D": "All residents of the city where the club meets"
+   },
+   "rationales": {
+    "A": "Because the 120 members were chosen at random from all members, the results can extend beyond the sample to the whole club.",
+    "B": "The sample came only from this club, and its members may differ from amateur astronomers elsewhere, so this generalizes too far.",
+    "D": "City residents who are not club members had no chance of being selected, so the results cannot represent them."
+   },
+   "answer": "C",
+   "explanation": "Results from a random sample can be generalized to the population from which the sample was randomly selected, and to no larger group. The 120 members were randomly chosen from the club's 600 members, so the survey results apply to all 600 members, but not to astronomers or residents who had no chance of being chosen.",
+   "source": "original",
+   "reject_reason": "[template] Name the group a random sample's result can be generalized to. 0102 depends on when visitors were sampled and c-005 on both the chain and the state. In 0091 the population is stated in the first line and the other choices are easy to drop."
+  },
+  {
+   "id": "b-sample-statistics-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "Two research teams estimated the mean length of a fish species in the same bay. The first team measured a random sample of 50 fish of the species, and the second team measured a random sample of 200 fish of the species. Each team calculated a margin of error for its estimate using the same method. Which of the following is most likely true?",
+   "choices": {
+    "A": "The margin of error for the first team is smaller, because measuring fewer fish leads to fewer measurement mistakes.",
+    "B": "The two margins of error are equal, because both teams sampled from the same population.",
+    "C": "The margin of error for the second team is smaller.",
+    "D": "The second team's sample mean is larger, because it measured more fish."
+   },
+   "rationales": {
+    "A": "Smaller random samples produce more sampling variability and therefore larger, not smaller, margins of error.",
+    "B": "Sampling from the same population does not make margins equal; the margin of error also depends on sample size.",
+    "D": "Sample size affects how precise an estimate is, not whether it tends to be larger or smaller."
+   },
+   "answer": "C",
+   "explanation": "When random samples are drawn from the same population by the same method, a larger sample tends to give a sample mean closer to the population mean, so its margin of error is smaller. The second team measured 200 fish, four times as many as the first team, so its margin of error is most likely the smaller one.",
+   "source": "original",
+   "reject_reason": "[template] A larger random sample from the same population gives a smaller margin of error. Eight questions rest on this one fact. The kept ones ask it in different ways: change the design (0104), pick a possible margin (0043), work back from margin or interval width to sample size (0047, 0112), and judge two surveys that disagree (0108). 0037 is 0104 with weaker wrong choices; 0054 and 0097 only ask which margin is smaller."
+  },
+  {
+   "id": "b-sample-statistics-0107",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 1,
+   "prompt": "A researcher wants to estimate the mean peach yield per tree for all peach orchards in a state. She randomly selected 30 orchards located in a single valley and measured yields there. Which of the following changes would best allow her results to be generalized to all peach orchards in the state?",
+   "choices": {
+    "A": "Randomly selecting 90 orchards in the same valley instead of 30",
+    "B": "Measuring the same 30 orchards for three more years",
+    "C": "Randomly selecting orchards from a list of all peach orchards in the state",
+    "D": "Selecting the orchard with the highest yield from each county in the state"
+   },
+   "rationales": {
+    "A": "A larger sample from the same valley still excludes orchards elsewhere in the state, so it cannot represent the whole state.",
+    "B": "Repeating measurements in the same valley adds data over time but still covers only one part of the state.",
+    "D": "Choosing top-yielding orchards is not random and would overestimate the mean yield for the state."
+   },
+   "answer": "C",
+   "explanation": "Results can be generalized to a population only if the sample is randomly selected from that population. To generalize to all peach orchards in the state, the researcher must give every orchard in the state a chance of selection, for example by randomly selecting from a complete list. More data from the same valley would not fix the problem.",
+   "source": "original",
+   "reject_reason": "[template] Replace a narrow sample with a random sample from the full list so the result covers the whole population. In all three the key is 'select at random from a list of all of them'. 0009 is the level 1 form and 0131 has the tempting 'more units from the same layer' choice. 0107 has the same choices as 0131 with orchards in one valley."
+  },
+  {
+   "id": "b-sample-statistics-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A food blog randomly selected 80 of the 2,000 online reviews of a bakery, and 28 of the selected reviews gave the bakery a 5-star rating. Based on the sample, how many of the 2,000 reviews are estimated to give the bakery a rating other than 5 stars?",
+   "answer": "1300",
+   "explanation": "In the sample, $80-28=52$ reviews gave a rating other than 5 stars, so the sample proportion is $\\frac{52}{80}=0.65$. Applying this proportion to all 2,000 reviews gives $0.65\\times2{,}000=1{,}300$ reviews. (The estimate for 5-star reviews, $\\frac{28}{80}\\times2{,}000=700$, is the complement.)",
+   "source": "original",
+   "reject_reason": "[template] Scale up the part of the sample that does not have the stated property. 0006 needs two groups removed and 0049 hides the complement in passed and failed. 0110 is the same single complement as 0049 with reviews."
+  },
+  {
+   "id": "b-sample-statistics-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A zebrafish facility houses 4,800 fish. A geneticist screened a random sample of 160 of the fish and found that 40 of them carry a fluorescent marker. The margin of error for the percent of all fish in the facility that carry the marker is 6 percentage points. The facility will need a new tank system if more than 1,000 of its fish carry the marker. Which of the following statements is best supported?",
+   "choices": {
+    "A": "It is plausible that more than 1,000 of the fish carry the marker, but it is also plausible that fewer than 1,000 do.",
+    "B": "More than 1,000 of the fish carry the marker, because 25% of the 4,800 fish in the facility is 1,200.",
+    "C": "Fewer than 1,000 of the fish carry the marker, because only 40 of the screened fish carry it.",
+    "D": "Between 34 and 46 of the 4,800 fish in the facility plausibly carry the fluorescent marker."
+   },
+   "answer": "A",
+   "explanation": "The sample percent is $\\frac{40}{160}=25\\%$, so plausible values for the facility are $25\\pm6$, or 19% to 31%. In counts, that is $0.19\\times4{,}800=912$ to $0.31\\times4{,}800=1{,}488$ fish. This range includes numbers both below and above 1,000, so either outcome is plausible.",
+   "rationales": {
+    "B": "The count 1,200 is only the point estimate; once the margin of error is applied, counts as low as 912 are also plausible.",
+    "C": "The 40 carriers are in the sample of 160, not the facility; the sample count must be scaled up to all 4,800 fish.",
+    "D": "This applies the margin of error to the sample count, 40, as if it were a number of fish, instead of to the percent."
+   },
+   "source": "original",
+   "reject_reason": "[template] An interval that contains a target value, so meeting the target is plausible but not established. 0160 is the clearest mean version, 0223 separates plausible from convincing in I/II/III form, and 0257 has the claim just at the end of the interval. 0136 is the open-PR question 0260 with fish (a count threshold inside the interval). 0213 is 0160 after a table mean, and its key is the only choice that quotes the interval. If 0260 is not merged, keep 0136."
+  },
+  {
+   "id": "b-sample-statistics-0152",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "An airline randomly selected 150 of its flights from last year and recorded each selected flight's departure delay. The mean delay for the sample was 18 minutes, with a margin of error of 4.5 minutes for the mean delay of all the airline's flights last year. What is the upper endpoint, in hours, of the range of plausible values for the mean departure delay of all the airline's flights last year?",
+   "answer": "0.375",
+   "explanation": "The upper endpoint in minutes is the sample mean plus the margin of error: $18+4.5=22.5$ minutes. Converting to hours by dividing by 60 gives $\\frac{22.5}{60}=0.375$ hour. So the mean delay of all last year's flights is plausibly at most 0.375 hour.",
+   "accept": [
+    ".375",
+    "3/8"
+   ],
+   "source": "original",
+   "reject_reason": "[template] Find the endpoints of an interval for a mean, then convert the unit. 0045 converts the margin before adding, and 0153 has the square-unit trap (100, not 10). 0152 divides the upper end by 60 and 0173 multiplies both ends by 8,760; neither adds a decision about the statistics."
+  },
+  {
+   "id": "b-sample-statistics-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A utility has 24,000 residential customers and 3,000 commercial customers. From a random sample of residential customers, the utility estimated that 15% of its residential customers have rooftop solar panels. From a separate random sample of commercial customers, it estimated that 40% of its commercial customers have rooftop solar panels. Based on these estimates, about how many of the utility's 27,000 customers have rooftop solar panels?",
+   "choices": {
+    "A": "4,800",
+    "B": "3,600",
+    "C": "7,425",
+    "D": "10,050"
+   },
+   "answer": "A",
+   "explanation": "Apply each estimate to its own group. Residential: $0.15\\times24{,}000=3{,}600$ customers. Commercial: $0.40\\times3{,}000=1{,}200$ customers. The total estimate is $3{,}600+1{,}200=4{,}800$ customers, or about 17.8% of all 27,000 customers.",
+   "rationales": {
+    "B": "This counts only the residential customers with panels and leaves out the commercial customers, who also need to be added.",
+    "C": "This averages 15% and 40% to get 27.5% and applies it to all customers, ignoring that there are 8 times as many residential customers.",
+    "D": "This swaps the rates, applying 40% to the 24,000 residential customers and 15% to the 3,000 commercial customers."
+   },
+   "source": "original",
+   "reject_reason": "[template] Combine estimates from separate samples of groups of unequal size by weighting each by its group's size. 0137 starts from sample counts, 0163 weights means with equal samples as the trap, and 0254 asks for the combined percent. 0155 gives both percents ready-made and is the second half of 0137."
+  },
+  {
+   "id": "b-sample-statistics-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A city measured the daily electricity use of a random sample of households before launching an efficiency program and of a new random sample of households one year after the launch. Before the launch, the sample mean was 31.4 kilowatt-hours (kWh), with a margin of error of 1.6 kWh. One year after, the sample mean was 28.9 kWh, with a margin of error of 1.1 kWh. Which statement is best supported?",
+   "choices": {
+    "A": "The efficiency program caused the mean daily electricity use of all households in the city to fall by 2.5 kWh.",
+    "B": "The mean daily electricity use of all households in the city fell, because 28.9 kWh is less than 31.4 kWh.",
+    "C": "The data do not provide convincing evidence that the mean daily electricity use of all households in the city changed.",
+    "D": "Because the drop could plausibly be as large as 5.2 kWh, the data show that the efficiency program was effective."
+   },
+   "answer": "C",
+   "explanation": "The plausible values for the mean are $31.4\\pm1.6$, or 29.8 to 33.0 kWh, before the launch and $28.9\\pm1.1$, or 27.8 to 30.0 kWh, after. These ranges overlap from 29.8 to 30.0 kWh, so the mean could plausibly be the same in both years. The data therefore do not convincingly show a change, let alone one caused by the program.",
+   "rationales": {
+    "A": "This claims both an exact change and a cause, but the intervals overlap and nothing rules out other explanations for a change.",
+    "B": "Comparing only the sample means ignores the margins of error; the ranges 29.8 to 33.0 and 27.8 to 30.0 overlap.",
+    "D": "A large drop is plausible, but so is no drop at all, because a value such as 29.9 kWh lies in both ranges."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form."
+  },
+  {
+   "id": "b-sample-statistics-0164",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "Botanists measured random samples of mature plants of two species in a nature reserve. For species W, the mean height was 34.2 centimeters, with a margin of error of 2.5 centimeters. For species Z, the mean height was 0.31 meter, with a margin of error of 0.02 meter. Which statement is best supported?",
+   "choices": {
+    "A": "The mean height of all species W plants in the reserve is greater than that of species Z, because 34.2 centimeters is more than 31 centimeters.",
+    "B": "The mean height of all species W plants in the reserve is more than 100 times the mean height of all species Z plants.",
+    "C": "Because the two ranges of plausible values overlap, the mean heights of all plants of the two species in the reserve are equal.",
+    "D": "The data do not provide convincing evidence that the mean heights of all plants of the two species in the reserve differ."
+   },
+   "answer": "D",
+   "explanation": "Convert species Z to centimeters: 0.31 meter is 31 centimeters and 0.02 meter is 2 centimeters, so its plausible mean heights are 29 to 33 cm. For species W, they are $34.2\\pm2.5$, or 31.7 to 36.7 cm. The ranges overlap from 31.7 to 33 cm, so the two species could plausibly have the same mean height, and no difference is established.",
+   "rationales": {
+    "A": "This compares only the sample means; after converting, the ranges 31.7 to 36.7 cm and 29 to 33 cm overlap.",
+    "B": "This compares 34.2 with 0.31 without converting meters to centimeters; 0.31 meter is 31 centimeters.",
+    "C": "Overlap means equal means are plausible, not that they are certain; the means could still differ by a few centimeters."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two sample estimates whose intervals overlap, so no difference is shown. Nine questions end at 'the intervals overlap'. 0076 judges a claimed increase, 0133 has the tempting 'gap exceeds each margin' choice, and 0140 asks for a value plausible for both. c-sample-statistics-004 is the open-PR question c-006 with 28 for 27. 0065 is the bare form, 0159 is 0076 with a mean, and 0164 adds only metres to centimetres. If c-006 is not merged, keep 0065 as the plain form."
+  },
+  {
+   "id": "b-sample-statistics-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A meadow has an area of 2 hectares (1 hectare = 10,000 square meters). An ecologist counted the wild orchids in a random sample of 25 plots in the meadow, each with an area of 1 square meter. The mean for the sample was 3.6 orchids per square meter, with a margin of error of 0.8 orchid per square meter. Based on these results, what is the smallest plausible value for the number of orchids in the entire meadow?",
+   "answer": "56000",
+   "explanation": "The meadow's area is $2\\times10{,}000=20{,}000$ square meters. The smallest plausible mean density is $3.6-0.8=2.8$ orchids per square meter. Multiplying by the area gives $2.8\\times20{,}000=56{,}000$ orchids, the smallest plausible total. (The point estimate is $3.6\\times20{,}000=72{,}000$.)",
+   "source": "original",
+   "reject_reason": "[template] Turn a mean and margin of error into a range for the population total by multiplying by the number of units. 0139 is the direct form and 0123 also needs the mean found from a total. 0167 is the same product with a hectare conversion, and 0196 already covers plots and area in the harder direction. 0197 is the same product behind a chain of gram and milligram conversions, which is long arithmetic more than statistics."
+  },
+  {
+   "id": "b-sample-statistics-0169",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A utility estimated the mean monthly natural gas use of the homes it serves from a random sample of 100 home audits, with a margin of error of 8 therms. A regulator requires a margin of error of no more than 2 therms. Each audit costs $\\$50$. Assume the margin of error is inversely proportional to the square root of the number of homes audited. About how much more must the utility spend on new audits, beyond the 100 already done, to meet the requirement?",
+   "choices": {
+    "A": "$\\$15{,}000$",
+    "B": "$\\$75{,}000$",
+    "C": "$\\$20{,}000$",
+    "D": "$\\$80{,}000$"
+   },
+   "answer": "B",
+   "explanation": "Reducing the margin of error from 8 to 2 therms divides it by 4, which requires multiplying the sample size by $4^2=16$. So the utility needs $16\\times100=1{,}600$ audits, or $1{,}600-100=1{,}500$ new audits. At $\\$50$ each, that costs $1{,}500\\times50=\\$75{,}000$ more.",
+   "rationales": {
+    "A": "This assumes 4 times as many audits cut the margin of error to one-fourth, but 4 times as many audits only halve it.",
+    "C": "This uses the incorrect 400-audit sample and also counts it as the total cost, including the 100 audits already done.",
+    "D": "This is the cost of all 1,600 audits, including the 100 already paid for, rather than the additional cost."
+   },
+   "source": "original",
+   "reject_reason": "[template] Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added."
+  },
+  {
+   "id": "b-sample-statistics-0173",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A manufacturer tested a random sample of refrigerators of one model and estimated that the mean power draw of all refrigerators of that model is 0.15 kilowatt, with a margin of error of 0.01 kilowatt. Assuming a refrigerator runs continuously for a 365-day year, which of the following gives the range of plausible values for the mean annual energy use, in kilowatt-hours, of all refrigerators of this model?",
+   "choices": {
+    "A": "3.36 to 3.84",
+    "B": "1,226.4 to 1,401.6",
+    "C": "51.1 to 58.4",
+    "D": "1,313.99 to 1,314.01"
+   },
+   "answer": "B",
+   "explanation": "A year has $24\\times365=8{,}760$ hours, and energy in kilowatt-hours equals power in kilowatts times hours. Plausible mean power is $0.15\\pm0.01$, or 0.14 to 0.16 kilowatt. Multiplying gives $0.14\\times8{,}760=1{,}226.4$ and $0.16\\times8{,}760=1{,}401.6$ kilowatt-hours per year.",
+   "rationales": {
+    "A": "These values multiply by 24 hours only, giving energy use for one day rather than for a full year.",
+    "C": "These values multiply by 365 days but leave out the 24 hours in each day, so they understate the annual energy.",
+    "D": "This converts the mean to annual energy but does not multiply the margin of error by the 8,760 hours in a year."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the endpoints of an interval for a mean, then convert the unit. 0045 converts the margin before adding, and 0153 has the square-unit trap (100, not 10). 0152 divides the upper end by 60 and 0173 multiplies both ends by 8,760; neither adds a decision about the statistics."
+  },
+  {
+   "id": "b-sample-statistics-0174",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "From a random sample of 500 homes, a utility estimated the mean monthly electricity use of all homes it serves, with a margin of error of 30 kilowatt-hours (kWh). From the same sample, it also estimated the percent of all homes it serves that have a heat pump, with a margin of error of 4 percentage points. Next year the utility will use a new random sample of 2,000 homes. Assume each margin of error is inversely proportional to the square root of the sample size. Which pair of margins of error is most likely for next year's estimates?",
+   "choices": {
+    "A": "7.5 kWh and 1 percentage point",
+    "B": "15 kWh and 4 percentage points",
+    "C": "15 kWh and 2 percentage points",
+    "D": "60 kWh and 8 percentage points"
+   },
+   "answer": "C",
+   "explanation": "The new sample is $\\frac{2{,}000}{500}=4$ times as large, so each margin of error is divided by $\\sqrt{4}=2$. The mean's margin becomes $\\frac{30}{2}=15$ kWh and the percent's margin becomes $\\frac{4}{2}=2$ percentage points. The same rule applies to both kinds of estimates.",
+   "rationales": {
+    "A": "Dividing each margin by 4 treats the margin as inversely proportional to the sample size itself rather than its square root.",
+    "B": "The margin of error for a percent also depends on sample size, so it shrinks by the same factor as the mean's margin.",
+    "D": "A larger sample gives smaller margins of error, so doubling both margins goes in the wrong direction."
+   },
+   "source": "original",
+   "reject_reason": "[template] Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added."
+  },
+  {
+   "id": "b-sample-statistics-0197",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A bakery baked 12,000 loaves of bread, each weighing 800 grams. A food scientist randomly selected 50 of the loaves and measured their sodium content. The mean for the sample was 340 milligrams of sodium per 100 grams of bread, with a margin of error of 15 milligrams per 100 grams. Based on these results, what is the greatest plausible total amount of sodium, in kilograms, in all 12,000 loaves? (1 kilogram = 1,000 grams, and 1 gram = 1,000 milligrams)",
+   "choices": {
+    "A": "4.26",
+    "B": "32.64",
+    "C": "34.08",
+    "D": "34,080"
+   },
+   "answer": "C",
+   "explanation": "The greatest plausible mean is $340+15=355$ mg per 100 g. Each 800-gram loaf contains 8 portions of 100 g, so it has $8\\times355=2{,}840$ mg. For 12,000 loaves, that is $2{,}840\\times12{,}000=34{,}080{,}000$ mg. Dividing by $1{,}000$ gives $34{,}080$ g, and dividing by $1{,}000$ again gives $34.08$ kg.",
+   "rationales": {
+    "A": "This treats 355 mg as the sodium in a whole loaf, forgetting that each 800-gram loaf contains eight 100-gram portions.",
+    "B": "This uses the sample mean of 340 mg per 100 g, which gives the point estimate rather than the greatest plausible total.",
+    "D": "This converts milligrams to grams but stops there; 34,080 is the total in grams, not kilograms."
+   },
+   "source": "original",
+   "reject_reason": "[template] Turn a mean and margin of error into a range for the population total by multiplying by the number of units. 0139 is the direct form and 0123 also needs the mean found from a total. 0167 is the same product with a hectare conversion, and 0196 already covers plots and area in the harder direction. 0197 is the same product behind a chain of gram and milligram conversions, which is long arithmetic more than statistics."
+  },
+  {
+   "id": "b-sample-statistics-0213",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A town library has a goal that the households in the town borrow a mean of at least 2 books per month. A random sample of 60 of the town's households was asked how many library books the household borrowed last month. Of the sampled households, 9 borrowed 0 books, 15 borrowed 1 book, 18 borrowed 2 books, 12 borrowed 3 books, and 6 borrowed 4 books. The margin of error for the mean number of books borrowed last month by all households in the town is 0.30 book. Which of the following is best supported?",
+   "choices": {
+    "A": "Plausible values for the mean of all households are 1.55 to 2.15 books, so it is plausible, but not established, that the goal was met last month.",
+    "B": "The goal was met last month, because the median number of books borrowed by the sampled households is 2.",
+    "C": "The goal was not met last month, because the sample mean, 1.85 books, is less than 2 books.",
+    "D": "The goal was met last month, because the greatest plausible value for the mean, 2.15 books, is greater than 2 books."
+   },
+   "answer": "A",
+   "explanation": "The sampled households borrowed $0(9)+1(15)+2(18)+3(12)+4(6)=111$ books, so the sample mean is $\\frac{111}{60}=1.85$ books. Plausible values for the mean of all households are $1.85\\pm0.30$, or 1.55 to 2.15 books. Some plausible values are at least 2 and some are below 2, so meeting the goal is plausible but not established. The median, 2, is irrelevant because the goal concerns the mean.",
+   "rationales": {
+    "B": "The goal concerns the mean, not the median; the sample mean is $\\frac{111}{60}=1.85$ books, and the plausible means range from 1.55 to 2.15.",
+    "C": "This ignores the 0.30 margin of error; plausible values for the mean of all households run up to 2.15 books, so meeting the goal is plausible.",
+    "D": "One plausible value above 2 does not establish the goal, because means as low as 1.55 books are also plausible."
+   },
+   "source": "original",
+   "reject_reason": "[template] An interval that contains a target value, so meeting the target is plausible but not established. 0160 is the clearest mean version, 0223 separates plausible from convincing in I/II/III form, and 0257 has the claim just at the end of the interval. 0136 is the open-PR question 0260 with fish (a count threshold inside the interval). 0213 is 0160 after a table mean, and its key is the only choice that quotes the interval. If 0260 is not merged, keep 0136."
+  },
+  {
+   "id": "b-sample-statistics-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "prompt": "A city has 50,000 adult residents. A survey firm randomly selected 600 adults from the city's list of residential utility account holders, which includes 80% of the city's adult residents; the other 20% are not on the list. Of the 600 adults surveyed, 240 said they compost food scraps. The margin of error for the percent of all adults on the list who compost is 4 percentage points. Without making any assumption about the adults who are not on the list, which of the following gives all plausible values for the percent of all the city's adult residents who compost?",
+   "choices": {
+    "A": "36% to 44%",
+    "B": "28.8% to 55.2%",
+    "C": "28.8% to 35.2%",
+    "D": "32% to 52%"
+   },
+   "answer": "B",
+   "explanation": "The sample percent is $\\frac{240}{600}=40\\%$, so plausible values for adults on the list are 36% to 44%. The overall percent is $0.8p+0.2q$, where $p$ is the percent on the list and $q$, the percent among adults not on the list, could be anything from 0% to 100%. The least plausible value is $0.8(36)+0.2(0)=28.8\\%$, and the greatest is $0.8(44)+0.2(100)=55.2\\%$.",
+   "rationales": {
+    "A": "This applies the list-based range to the whole city, but 20% of adults were never on the list, and nothing is known about them.",
+    "C": "This assumes that none of the adults who are not on the list compost, but without assumptions they could all compost, adding up to 20 points.",
+    "D": "This accounts for the adults not on the list but uses only the sample percent, 40%, and ignores the 4-point margin of error."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Range of possible percents when nothing is assumed about people who were missed. 0201 is the clean version (nobody or everybody among the missing) and 0259 scales it to the city. 0214 is the same bound with a margin of error and list coverage stacked on top, which is more conditions than an exam question carries."
+  },
+  {
+   "id": "b-sample-statistics-0219",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A city has 40,000 households. Four groups each estimated the percent of all households in the city that have a rain barrel. Group 1 surveyed 500 shoppers at a garden center and found 22%, with a margin of error of 3.6 percentage points. Group 2 posted an online survey that 1,200 residents chose to answer and found 15%, with a margin of error of 2.0 percentage points. Group 3 randomly selected 300 households from a complete list of the city's households and found 6%, with a margin of error of 2.7 percentage points. Group 4 randomly selected 300 households from a list of the households in one neighborhood of the city and found 9%, with a margin of error of 3.2 percentage points. Based on these studies, which of the following is the most appropriate statement about all households in the city?",
+   "choices": {
+    "A": "It is plausible that between 18.4% and 25.6% of the city's households have a rain barrel.",
+    "B": "It is plausible that between 3.3% and 8.7% of the city's households have a rain barrel.",
+    "C": "It is plausible that between 13% and 17% of the city's households have a rain barrel.",
+    "D": "It is plausible that between 5.8% and 12.2% of the city's households have a rain barrel."
+   },
+   "answer": "B",
+   "explanation": "Only Group 3 selected households at random from the whole population of interest, the city's households, so only its result can be generalized to the city. Its plausible values are $6\\pm2.7$, or 3.3% to 8.7%. Group 1 (garden-center shoppers) and Group 2 (self-selected respondents) used biased samples, and Group 4's random sample represents only one neighborhood. A margin of error does not correct any of these problems.",
+   "rationales": {
+    "A": "Garden-center shoppers are likely more interested in gardening than typical residents, so Group 1's sample is biased and cannot represent the city.",
+    "C": "Group 2's respondents chose to answer, so the sample is self-selected; its larger size and smaller margin of error do not remove that bias.",
+    "D": "Group 4 sampled only one neighborhood, so its result applies to that neighborhood, not to all 40,000 households in the city."
+   },
+   "source": "original",
+   "reject_reason": "[template] Several studies with different margins: trust the one that sampled at random from the whole population, not the one with the smallest margin. 0156 weighs coverage against precision, 0144 weighs chosen units against random ones, and 0233 checks both against a census. 0219 asks for the same choice among four studies in a very long text, and the choices only repeat the four intervals."
+  },
+  {
+   "id": "b-sample-statistics-0224",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A pilot study used a random sample of 64 trees in a forest and reported that the plausible values for the mean trunk diameter of all trees in the forest range from 49.0 to 55.0 centimeters; this range was found by adding the margin of error to and subtracting it from the sample mean. A follow-up study will use a new random sample of 256 trees from the same forest. Assume the margin of error is inversely proportional to the square root of the sample size. The forest will qualify for a conservation grant if the least plausible value for the mean trunk diameter in the follow-up study is at least 50.0 centimeters. What is the least sample mean, in centimeters, the follow-up study can have for the forest to qualify?",
+   "answer": "51.5",
+   "explanation": "The pilot's margin of error is $\\frac{55.0-49.0}{2}=3.0$ cm. The follow-up sample is $\\frac{256}{64}=4$ times as large, so its margin is $3.0\\div\\sqrt{4}=1.5$ cm. The least plausible value is the sample mean minus 1.5, which must be at least 50.0, so the sample mean must be at least $50.0+1.5=51.5$ cm. (Dividing the margin by 4 would give 50.75, and keeping the pilot's margin would give 53.0.)",
+   "accept": [
+    "51.50"
+   ],
+   "source": "original",
+   "reject_reason": "[template] Margin of error stated to be inversely proportional to the square root of the sample size: scale the sample by 4 or 16. The exam keeps this idea qualitative, so six is far too many. 0128 needs the student to see that a subgroup is a smaller sample, 0134 works from an interval and 0183 asks for additional units. 0169 is 0183 with a cost per audit, 0174 is the bare halving, and 0224 is 0134 with a grant condition added."
   }
  ]
 }

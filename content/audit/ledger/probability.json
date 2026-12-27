@@ -10,7 +10,6 @@
    "b-probability-0170",
    "b-probability-0182",
    "b-probability-0186",
-   "b-probability-0187",
    "b-probability-0189",
    "b-probability-0192",
    "b-probability-0194",
@@ -18,7 +17,6 @@
    "b-probability-0257",
    "b-probability-0259",
    "b-probability-0066",
-   "b-probability-0068",
    "b-probability-0070",
    "b-probability-0071",
    "b-probability-0072",
@@ -28,10 +26,7 @@
    "b-probability-0080",
    "b-probability-0081",
    "b-probability-0082",
-   "b-probability-0091",
-   "b-probability-0093",
    "b-probability-0101",
-   "b-probability-0103",
    "b-probability-0104",
    "b-probability-0107",
    "b-probability-0108",
@@ -68,13 +63,9 @@
    "b-probability-0013",
    "b-probability-0014",
    "b-probability-0016",
-   "b-probability-0017",
-   "b-probability-0018",
    "b-probability-0020",
    "b-probability-0021",
    "b-probability-0023",
-   "b-probability-0024",
-   "b-probability-0198",
    "b-probability-0200",
    "b-probability-0201",
    "b-probability-0202",
@@ -84,7 +75,6 @@
    "b-probability-0235",
    "b-probability-0241",
    "b-probability-0242",
-   "b-probability-0244",
    "b-probability-0246",
    "b-probability-0247",
    "b-probability-0253",
@@ -95,7 +85,6 @@
    "b-probability-0038",
    "b-probability-0039",
    "b-probability-0046",
-   "b-probability-0050",
    "b-probability-0051"
   ]
  },
@@ -279,10 +268,15 @@
    "night": "1227"
   },
   "b-probability-0067": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition.",
+   "dup_of": [
+    "b-probability-0037",
+    "b-probability-0049",
+    "b-probability-0157"
    ],
    "night": "1227"
   },
@@ -484,10 +478,13 @@
    "night": "1227"
   },
   "b-probability-0128": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two groups with known sizes and a rate for each; weight the rates and find the share of one group among the items with the outcome. Same weighted two-branch calculation. 0172 (counts, with the complement of a stated rate) and 0507 (sizes as a ratio, wrongly sorted items) each ask for one more decision; 0128 is the bare version with percents. 0507 is in an open pull request, so make this cut once it merges.",
+   "dup_of": [
+    "b-probability-0172"
    ],
    "night": "1227"
   },
@@ -500,10 +497,13 @@
    "night": "1227"
   },
   "b-probability-0132": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "A point is chosen on a segment; find where one distance is more than a fixed multiple of another. 0268 (segment AB, in an open pull request) asks for either distance to be the larger, so it contains the one-sided case of 0132. 0242 uses two interior points, which changes the set-up.",
+   "dup_of": [
+    "b-probability-0242"
    ],
    "night": "1227"
   },
@@ -969,27 +969,15 @@
    "night": "1227"
   },
   "b-probability-0249": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "language"
+    "template"
    ],
-   "why": "The stem says 'For a plot selected at random, the probability that a fertilized plot has a high yield', which mixes a selection from all plots with three different conditional groups; each selection group should be stated.",
-   "patch": {
-    "prompt": [
-     [
-      "For a plot selected at random, the probability that a fertilized plot has a high yield is",
-      "If a fertilized plot is selected at random, the probability that it has a high yield is"
-     ],
-     [
-      ", the probability that a high-yield plot is fertilized is",
-      ". If a high-yield plot is selected at random, the probability that it was fertilized is"
-     ],
-     [
-      ", and the probability that an unfertilized plot has a high yield is",
-      ". If an unfertilized plot is selected at random, the probability that it has a high yield is"
-     ]
-    ]
-   },
+   "why": "The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper.",
+   "dup_of": [
+    "b-probability-0186",
+    "b-probability-0246"
+   ],
    "night": "1227"
   },
   "b-probability-0250": {
@@ -1033,10 +1021,14 @@
    "night": "1227"
   },
   "b-probability-0035": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Compute the mean of a small data set, then count the values on one side of it and divide. 0041 (table, whole group) and 0162 (table, with a condition that shrinks the group) show the idea at two levels. 0035 is the same task from a list; 0160 already covers a list, with the median and a condition.",
+   "dup_of": [
+    "b-probability-0041",
+    "b-probability-0162"
    ],
    "night": "1227"
   },
@@ -1177,6 +1169,186 @@
    ],
    "why": "One division, 6/0.025, on the calculator; routine expected-count template with no distractor.",
    "night": "1227"
+  },
+  "b-probability-0244": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two groups of known relative size, one group's rate and the overall rate are given; subtract to get the other group's part, then find its share of the outcome. All three run the same chain: size of group 1 times its rate, subtract from the overall outcome, divide. 0163 does it with counts at medium level and 0170 adds the complement (seeds that did NOT sprout) at hard level; 0244 only changes the story and uses decimals.",
+   "dup_of": [
+    "b-probability-0163",
+    "b-probability-0170"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0068": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition.",
+   "dup_of": [
+    "b-probability-0037",
+    "b-probability-0049",
+    "b-probability-0157"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0103": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A survey gives the sizes of two overlapping sets and the overlap; divide the overlap by the size of the condition set. 0039 is the easy version, 0075 the medium one with a tempting wrong denominator, and 0109 asks for the complement inside the condition. 0103 repeats 0075 with shoppers: overlap over the stated condition total.",
+   "dup_of": [
+    "b-probability-0039",
+    "b-probability-0075",
+    "b-probability-0109"
+   ],
+   "night": "1227"
+  },
+  "c-probability-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two overlapping sets and their overlap are given; add, subtract the overlap, and take the complement if asked for neither. 0072 asks for 'or' from counts and 0074 for 'neither' from percents. c-004 is the same 'neither' computation with small counts, with no further step in spite of its hard label.",
+   "dup_of": [
+    "b-probability-0072",
+    "b-probability-0074"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0198": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper.",
+   "dup_of": [
+    "b-probability-0186",
+    "b-probability-0246"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0050": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read a short frequency table or list and add the counts at or beyond a cutoff, divided by the total. One-step threshold counting three times at easy level. 0009 (table, 'at least') and 0046 (raw list, 'at least') differ in how the data is read; 0050 is 0009 with 'fewer than'.",
+   "dup_of": [
+    "b-probability-0009",
+    "b-probability-0046"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0024": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A favorable count over a total that is stated or a simple sum, with no condition. 0001 needs the total to be added up and 0013 reads a survey result. 0024 is 0013 with raffle tickets, and raffle tickets are used again in 0157.",
+   "dup_of": [
+    "b-probability-0001",
+    "b-probability-0013"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0017": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step complement: the probability that a randomly selected item is NOT of a kind. 0010 subtracts a probability from 1 and 0021 works from counts whose total must be found. 0017 is the same subtraction with a stated total.",
+   "dup_of": [
+    "b-probability-0010",
+    "b-probability-0021"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Multiply a given or obvious probability by a number of items to get an expected count. 0007 (decimal probability of a group) and 0012 (the probability must be found first) are enough at easy level; 0018 is 0007 with visits instead of animals.",
+   "dup_of": [
+    "b-probability-0007",
+    "b-probability-0012"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0093": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Turn a sample proportion into an expected count for a larger group. 0023 is the direct easy version; 0108 asks for the complement from a random sample, the more exam-like wording. 0093 is the same complement-and-scale step with seeds.",
+   "dup_of": [
+    "b-probability-0023",
+    "b-probability-0108"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0091": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fill in a partly completed two-way table by subtraction, then read one probability. 0107 asks for a joint probability, 0112 needs a longer chain in a 3-by-3 table, and 0262 (the museum audio-guide question in an open pull request) fills a cell from a probability. 0091 is the 0112 task in a smaller table.",
+   "dup_of": [
+    "b-probability-0107",
+    "b-probability-0112"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0187": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two row proportions of a table with an unknown count are equal; cross-multiply to a quadratic, solve and read off another probability. 0182 is the plain form, 0197 states the equality as independence, and 0277 (the apartment and dog question in an open pull request) can be solved by seeing that structure. 0187 combines the equation of 0182 with the 'n new members join' change already used in 0204.",
+   "dup_of": [
+    "b-probability-0182",
+    "b-probability-0197"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0159": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Table entries are written in terms of one variable; one stated total or overall probability gives a linear equation, then read off the answer. 0221 and 0159 both set the overall share of a column equal to a number and solve a linear equation; 0221 goes on to a conditional probability, while 0159 stops at a row total. 0168 keeps the simpler version based on the total.",
+   "dup_of": [
+    "b-probability-0221",
+    "b-two-variable-data-0168"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0184": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two draws without replacement give a stated probability; write a product equation in the unknown number of items and solve the quadratic. Same product equation three times. 0129 is the shortest and 0269 (22 marbles, in an open pull request) compares two events; 0184 is the longest algebra and also needs a rejected root. All three are two-draw questions, which the rubric calls not SAT style, so keep no more than these.",
+   "dup_of": [
+    "b-probability-0129"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0143": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two integers or number cubes are chosen, and the parity of a sum or product is reasoned out by cases. 0229 already needs the both-even count of 0143 and adds a condition; 0283 (open pull request) moves to number cubes and multiples of 6. 0143 adds nothing to them, and multi-draw parity is off the exam.",
+   "dup_of": [
+    "b-probability-0229"
+   ],
+   "night": "1227"
   }
  },
  "notes": [
@@ -1229,7 +1401,9 @@
   "06",
   "07",
   "02",
-  "08"
+  "08",
+  "90",
+  "91"
  ],
  "ratings": {
   "c-probability-003": [

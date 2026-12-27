@@ -1525,6 +1525,433 @@
    },
    "source": "original",
    "reject_reason": "[not-sat-style] Two independent machines, an 'exactly one' equation giving a quadratic in p, a root rejected by a condition on 'both', then an 'at least one' request. Compound independent events and case rejection are not SAT probability."
+  },
+  {
+   "id": "c-probability-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a group of 50 people, 28 like tea, 22 like coffee, and 9 like both. If a person is chosen at random from the group, what is the probability that the person likes neither tea nor coffee? Give your answer as a fraction.",
+   "type": "free-response",
+   "answer": "9/50",
+   "accept": [
+    "0.18",
+    ".18"
+   ],
+   "explanation": "People who like at least one drink: $28 + 22 - 9 = 41$ (subtract the 9 counted twice). So $50 - 41 = 9$ people like neither. The probability is $\\frac{9}{50}$.",
+   "source": "original",
+   "reject_reason": "[template] Two overlapping sets and their overlap are given; add, subtract the overlap, and take the complement if asked for neither. 0072 asks for 'or' from counts and 0074 for 'neither' from percents. c-004 is the same 'neither' computation with small counts, with no further step in spite of its hard label."
+  },
+  {
+   "id": "b-probability-0017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "In a class of 32 students, 12 students wear glasses. If one student from the class is selected at random, what is the probability that the student does NOT wear glasses?",
+   "type": "free-response",
+   "answer": "5/8",
+   "accept": [
+    ".625",
+    "0.625",
+    "20/32",
+    "10/16"
+   ],
+   "explanation": "There are $32-12=20$ students who do not wear glasses. The probability of choosing one of them is $\\frac{20}{32}=\\frac{5}{8}$, or $0.625$. This also equals $1-\\frac{12}{32}$.",
+   "source": "original",
+   "reject_reason": "[template] One-step complement: the probability that a randomly selected item is NOT of a kind. 0010 subtracts a probability from 1 and 0021 works from counts whose total must be found. 0017 is the same subtraction with a stated total."
+  },
+  {
+   "id": "b-probability-0018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a veterinary clinic, the probability that a randomly selected visit is for a vaccination is $0.15$. The clinic expects 480 visits next month. Based on this probability, how many of next month's visits are expected to be for a vaccination?",
+   "choices": {
+    "A": "$72$",
+    "B": "$408$",
+    "C": "$32$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "The expected count is the probability multiplied by the number of visits: $0.15\\times 480=72$. So about 72 of the 480 visits are expected to be for a vaccination.",
+   "rationales": {
+    "B": "This is $0.85\\times 480$, the expected number of visits that are NOT for a vaccination.",
+    "C": "This divides 480 by 15 instead of multiplying 480 by the probability $0.15$.",
+    "D": "This reads the probability $0.15$ as a count of 15 visits rather than as a fraction of all visits."
+   },
+   "source": "original",
+   "reject_reason": "[template] Multiply a given or obvious probability by a number of items to get an expected count. 0007 (decimal probability of a group) and 0012 (the probability must be found first) are enough at easy level; 0018 is 0007 with visits instead of animals."
+  },
+  {
+   "id": "b-probability-0024",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "For a class raffle, 150 tickets were sold, and one winning ticket will be drawn at random. Omar bought 6 of the tickets. What is the probability that Omar wins the raffle?",
+   "choices": {
+    "A": "$\\frac{1}{25}$",
+    "B": "$\\frac{1}{24}$",
+    "C": "$\\frac{1}{150}$",
+    "D": "$\\frac{24}{25}$"
+   },
+   "answer": "A",
+   "explanation": "Every ticket is equally likely to be drawn, and Omar holds 6 of the 150 tickets. So the probability that the winning ticket is one of his is $\\frac{6}{150}=\\frac{1}{25}$.",
+   "rationales": {
+    "B": "This is $\\frac{6}{144}$, which compares Omar's tickets with everyone else's tickets and gives odds instead of a probability.",
+    "C": "This is the chance that one particular ticket wins; Omar holds 6 tickets, so his chance is 6 times greater.",
+    "D": "This is $\\frac{144}{150}$, the probability that Omar does NOT win, the complement of the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[template] A favorable count over a total that is stated or a simple sum, with no condition. 0001 needs the total to be added up and 0013 reads a survey result. 0024 is 0013 with raffle tickets, and raffle tickets are used again in 0157."
+  },
+  {
+   "id": "b-probability-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A basketball player scored the following numbers of points in 8 games: 12, 18, 9, 21, 15, 10, 24, 11. If one of these games is selected at random, what is the probability that the player scored more points in that game than the mean number of points for the 8 games?",
+   "type": "free-response",
+   "answer": "3/8",
+   "accept": [
+    ".375",
+    "0.375"
+   ],
+   "explanation": "The total is $12+18+9+21+15+10+24+11=120$, so the mean is $\\frac{120}{8}=15$ points. The games with more than 15 points are 18, 21, and 24, which is 3 of the 8 games, so the probability is $\\frac{3}{8}=0.375$.",
+   "source": "original",
+   "reject_reason": "[template] Compute the mean of a small data set, then count the values on one side of it and divide. 0041 (table, whole group) and 0162 (table, with a condition that shrinks the group) show the idea at two levels. 0035 is the same task from a list; 0160 already covers a list, with the median and a condition."
+  },
+  {
+   "id": "b-probability-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Goals scored | Number of games |\n| 0 | 3 |\n| 1 | 6 |\n| 2 | 5 |\n| 3 | 4 |\n| 4 | 2 |",
+   "prompt": "The table shows the number of goals a soccer team scored in each of its 20 games last season. If one of these games is selected at random, what is the probability that the team scored fewer than 2 goals in that game?",
+   "type": "free-response",
+   "answer": "9/20",
+   "accept": [
+    ".45",
+    "0.45"
+   ],
+   "explanation": "Fewer than 2 goals means 0 or 1 goal. The team scored 0 goals in 3 games and 1 goal in 6 games, which is 9 games. The table accounts for 20 games, so the probability is $\\frac{9}{20}=0.45$.",
+   "source": "original",
+   "reject_reason": "[template] Read a short frequency table or list and add the counts at or beyond a cutoff, divided by the total. One-step threshold counting three times at easy level. 0009 (table, 'at least') and 0046 (raw list, 'at least') differ in how the data is read; 0050 is 0009 with 'fewer than'."
+  },
+  {
+   "id": "b-probability-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A transit agency has 60 buses, and the probability that a randomly selected bus in its fleet is electric is $0.15$. The agency then adds new electric buses to the fleet and keeps all of its current buses. After the additions, the probability that a randomly selected bus is electric is $0.25$. How many electric buses did the agency add?",
+   "type": "free-response",
+   "answer": "8",
+   "explanation": "At first the fleet has $0.15(60)=9$ electric buses. If $x$ electric buses are added, there are $9+x$ electric buses out of $60+x$ buses, so $\\frac{9+x}{60+x}=\\frac{1}{4}$. Then $36+4x=60+x$, so $3x=24$ and $x=8$.",
+   "source": "original",
+   "reject_reason": "[template] A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition."
+  },
+  {
+   "id": "b-probability-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A car rental lot has 21 sedans and 6 vans. Some of the sedans are rented out, and no vans leave the lot. After that, the probability that a randomly selected vehicle on the lot is a van is $\\frac{2}{5}$. How many sedans were rented out?",
+   "choices": {
+    "A": "$12$",
+    "B": "$6$",
+    "C": "$9$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Let $x$ sedans be rented out. Then $27-x$ vehicles remain, 6 of which are vans, so $\\frac{6}{27-x}=\\frac{2}{5}$. Cross-multiplying gives $30=54-2x$, so $x=12$. Check: 9 sedans and 6 vans remain, and $\\frac{6}{15}=\\frac{2}{5}$.",
+   "rationales": {
+    "B": "This comes from $\\frac{6}{21-x}=\\frac{2}{5}$, which uses only the sedans as the total, as if the ratio of vans to sedans had to be $2:5$.",
+    "C": "This is the number of sedans that remain on the lot, $21-12$, not the number that were rented out.",
+    "D": "This is the number of vehicles left on the lot, from $6\\div\\frac{2}{5}=15$; the sedans rented out are $27-15$."
+   },
+   "source": "original",
+   "reject_reason": "[template] A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition."
+  },
+  {
+   "id": "b-probability-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Light source | Flowered | Did not flower | Total |\n| LED lamp | 36 |  | 60 |\n| Sunlight |  | 18 |  |\n| Total | 78 |  | 120 |",
+   "prompt": "In a lab experiment, 120 plants were grown under either an LED lamp or sunlight. The partially completed table shows whether each plant flowered. If one of the plants that did not flower is selected at random, what is the probability that it was grown under the LED lamp?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{4}{7}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{3}{7}$"
+   },
+   "answer": "B",
+   "explanation": "First complete the table. LED plants that did not flower: $60-36=24$. Sunlight plants: $120-60=60$, so sunlight plants that flowered are $60-18=42$ (which matches $78-36$). Plants that did not flower total $24+18=42$. The probability is $\\frac{24}{42}=\\frac{4}{7}$.",
+   "rationales": {
+    "A": "This is $\\frac{24}{60}$, the probability that an LED plant did not flower. It swaps the condition by dividing by the LED total instead of the did-not-flower total.",
+    "C": "This is $\\frac{24}{120}$, which divides by all 120 plants instead of only the 42 plants that did not flower.",
+    "D": "This is $\\frac{18}{42}$, the probability that a plant that did not flower was grown in sunlight, which is the other row."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fill in a partly completed two-way table by subtraction, then read one probability. 0107 asks for a joint probability, 0112 needs a longer chain in a 3-by-3 table, and 0262 (the museum audio-guide question in an open pull request) fills a cell from a probability. 0091 is the 0112 task in a smaller table."
+  },
+  {
+   "id": "b-probability-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a germination trial, 48 of 64 bean seeds sprouted. Based on these results, how many seeds in a batch of 480 bean seeds would be expected NOT to sprout?",
+   "choices": {
+    "A": "$360$",
+    "B": "$160$",
+    "C": "$416$",
+    "D": "$120$"
+   },
+   "answer": "D",
+   "explanation": "In the trial, $64-48=16$ seeds did not sprout, so the estimated probability of not sprouting is $\\frac{16}{64}=\\frac{1}{4}$. For 480 seeds, the expected number that do not sprout is $480\\cdot\\frac{1}{4}=120$.",
+   "rationales": {
+    "A": "This is $480\\cdot\\frac{48}{64}$, the expected number of seeds that sprout; the question asks how many would not sprout.",
+    "B": "This is $480\\cdot\\frac{16}{48}$, which compares seeds that did not sprout with seeds that did. That ratio is odds, not a probability.",
+    "C": "This is $480-64$, which subtracts the size of the trial instead of using the trial's rate of seeds that did not sprout."
+   },
+   "source": "original",
+   "reject_reason": "[template] Turn a sample proportion into an expected count for a larger group. 0023 is the direct easy version; 0108 asks for the complement from a random sample, the more exam-like wording. 0093 is the same complement-and-scale step with seeds."
+  },
+  {
+   "id": "b-probability-0103",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A clothing store surveyed 200 shoppers. Of these shoppers, 120 had shopped on the store's website in the past month, 95 had shopped in the store in the past month, and 45 had done both. If one of the shoppers who had shopped in the store is selected at random, what is the probability that the shopper had also shopped on the website?",
+   "choices": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{9}{40}$",
+    "C": "$\\frac{9}{19}$",
+    "D": "$\\frac{10}{19}$"
+   },
+   "answer": "C",
+   "explanation": "The selection is restricted to the 95 shoppers who had shopped in the store. Of them, 45 had also shopped on the website. The probability is $\\frac{45}{95}=\\frac{9}{19}$.",
+   "rationales": {
+    "A": "This is $\\frac{45}{120}$, the probability that a website shopper had also shopped in the store. It uses the website group as the condition.",
+    "B": "This is $\\frac{45}{200}$, which divides by all 200 shoppers instead of the 95 who had shopped in the store.",
+    "D": "This is $\\frac{95-45}{95}$, the probability that an in-store shopper had not shopped on the website."
+   },
+   "source": "original",
+   "reject_reason": "[template] A survey gives the sizes of two overlapping sets and the overlap; divide the overlap by the size of the condition set. 0039 is the easy version, 0075 the medium one with a tempting wrong denominator, and 0109 asks for the complement inside the condition. 0103 repeats 0075 with shoppers: overlap over the stated condition total."
+  },
+  {
+   "id": "b-probability-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a wetland survey, $60\\%$ of the frogs tagged by researchers belonged to species $G$ and the rest belonged to other species. Of the species $G$ frogs, $25\\%$ had spotted backs, and of the other frogs, $55\\%$ had spotted backs. If one of the tagged frogs with a spotted back is selected at random, what is the probability that it belongs to species $G$?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{37}{100}$",
+    "C": "$\\frac{3}{20}$",
+    "D": "$\\frac{15}{37}$"
+   },
+   "answer": "D",
+   "explanation": "Think of 100 tagged frogs: 60 are species $G$ and 40 are not. Spotted species $G$ frogs: $0.25(60)=15$. Spotted other frogs: $0.55(40)=22$. So 37 frogs are spotted, and 15 of them are species $G$. The probability is $\\frac{15}{37}$.",
+   "rationales": {
+    "A": "This is $0.25$, the probability that a species $G$ frog has a spotted back, which reverses the condition in the question.",
+    "B": "This is $0.37$, the probability that a randomly selected tagged frog has a spotted back, not the probability of species $G$ among spotted frogs.",
+    "C": "This is $0.15$, the probability that a tagged frog is both species $G$ and spotted, divided by all frogs instead of by spotted frogs."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two groups with known sizes and a rate for each; weight the rates and find the share of one group among the items with the outcome. Same weighted two-branch calculation. 0172 (counts, with the complement of a stated rate) and 0507 (sizes as a ratio, wrongly sorted items) each ask for one more decision; 0128 is the bare version with percents. 0507 is in an open pull request, so make this cut once it merges."
+  },
+  {
+   "id": "b-probability-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A straight 30-meter transect line runs from post $J$ to post $K$. A researcher places a sampling frame at a point selected at random along the line. What is the probability that the point's distance from post $J$ is more than twice its distance from post $K$?",
+   "type": "free-response",
+   "answer": "1/3",
+   "accept": [
+    ".3333",
+    "0.333"
+   ],
+   "explanation": "Let $x$ be the distance from post $J$, so the distance from post $K$ is $30-x$. The condition is $x>2(30-x)$, so $x>60-2x$, $3x>60$, and $x>20$. The favorable points lie between 20 and 30 meters from $J$, a length of 10 out of 30, so the probability is $\\frac{10}{30}=\\frac{1}{3}$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A point is chosen on a segment; find where one distance is more than a fixed multiple of another. 0268 (segment AB, in an open pull request) asks for either distance to be the larger, so it contains the one-sided case of 0132. 0242 uses two interior points, which changes the set-up."
+  },
+  {
+   "id": "b-probability-0143",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A computer program selects two different digits at random from the digits 1 through 9. What is the probability that the sum of the two selected digits is even?",
+   "choices": {
+    "A": "$\\frac{4}{9}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{41}{81}$",
+    "D": "$\\frac{5}{18}$"
+   },
+   "answer": "A",
+   "explanation": "The sum is even when both digits are odd or both are even. There are 5 odd digits and 4 even digits. Both odd: $\\frac{5}{9}\\cdot\\frac{4}{8}=\\frac{20}{72}$. Both even: $\\frac{4}{9}\\cdot\\frac{3}{8}=\\frac{12}{72}$. Total: $\\frac{32}{72}=\\frac{4}{9}$.",
+   "rationales": {
+    "B": "This assumes even and odd sums are equally likely, but there are more odd digits than even digits and the digits must be different.",
+    "C": "This is $\\frac{25+16}{81}$, which allows the same digit to be selected twice instead of requiring two different digits.",
+    "D": "This counts only the case where both digits are odd and leaves out the case where both digits are even."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two integers or number cubes are chosen, and the parity of a sum or product is reasoned out by cases. 0229 already needs the both-even count of 0143 and adds a condition; 0283 (open pull request) moves to number cubes and multiples of 6. 0143 adds nothing to them, and multi-draw parity is off the exam."
+  },
+  {
+   "id": "b-probability-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A box contains $n$ green tea bags and 6 black tea bags, and there are more green tea bags than black tea bags. Two tea bags are selected from the box at random, one after the other, without replacement. If the probability that the two tea bags are the same type of tea is $\\frac{1}{2}$, what is the value of $n$?",
+   "answer": "10",
+   "explanation": "The box holds $n+6$ bags. The probability that both are green is $\\frac{n(n-1)}{(n+6)(n+5)}$ and the probability that both are black is $\\frac{6\\cdot5}{(n+6)(n+5)}$. So $\\frac{n^2-n+30}{(n+6)(n+5)}=\\frac{1}{2}$, giving $2n^2-2n+60=n^2+11n+30$, or $n^2-13n+30=0$. This factors as $(n-3)(n-10)=0$, so $n=3$ or $n=10$. Both work in the equation, but there are more green bags than black bags, so $n>6$ and $n=10$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two draws without replacement give a stated probability; write a product equation in the unknown number of items and solve the quadratic. Same product equation three times. 0129 is the shortest and 0269 (22 marbles, in an open pull request) compares two events; 0184 is the longest algebra and also needs a rejected root. All three are two-draw questions, which the rubric calls not SAT style, so keep no more than these."
+  },
+  {
+   "id": "b-probability-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Grade | Plays brass | Does not play brass |\n| Tenth | 6 | 14 |\n| Eleventh | 19 | 11 |",
+   "prompt": "The table shows the members of a school band by grade and by whether they play a brass instrument. Then $n$ new members join the band: $n$ tenth graders who play brass and $n$ eleventh graders who do not play brass. Afterward, the proportion of tenth graders who play brass is equal to the proportion of eleventh graders who play brass. After the new members join, if a band member who plays brass is selected at random, what is the probability that the member is a tenth grader?",
+   "choices": {
+    "A": "$\\frac{6}{25}$",
+    "B": "$\\frac{14}{33}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{19}{33}$"
+   },
+   "answer": "B",
+   "explanation": "After the change there are $20+n$ tenth graders, $6+n$ of whom play brass, and $30+n$ eleventh graders, 19 of whom play brass. Setting $\\frac{6+n}{20+n}=\\frac{19}{30+n}$ gives $(6+n)(30+n)=19(20+n)$, so $n^2+36n+180=380+19n$, or $n^2+17n-200=0$. This factors as $(n+25)(n-8)=0$, and since $n$ is positive, $n=8$. Brass players are then $14$ tenth graders and $19$ eleventh graders, so the probability is $\\frac{14}{33}$.",
+   "rationales": {
+    "A": "This is $\\frac{6}{25}$, the share of brass players who were tenth graders before any new members joined.",
+    "C": "This is the proportion of tenth graders who play brass after the change, which conditions on grade instead of on brass.",
+    "D": "This is the probability that a brass player is an eleventh grader, which is the other grade."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two row proportions of a table with an unknown count are equal; cross-multiply to a quadratic, solve and read off another probability. 0182 is the plain form, 0197 states the equality as independence, and 0277 (the apartment and dog question in an open pull request) can be solved by seeing that structure. 0187 combines the equation of 0182 with the 'n new members join' change already used in 0204."
+  },
+  {
+   "id": "b-probability-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A school has fewer than 100 students in its senior class. Of these seniors, $30\\%$ are in the robotics club. If a senior in the robotics club is selected at random, the probability that the senior is also in the chess club is $\\frac{5}{9}$. If a senior in the chess club is selected at random, the probability that the senior is also in the robotics club is $\\frac{2}{7}$. How many seniors are in neither club?",
+   "answer": "17",
+   "explanation": "Let $N$ be the number of seniors. Robotics: $0.3N=\\frac{3N}{10}$. Both clubs: $\\frac{5}{9}\\cdot\\frac{3N}{10}=\\frac{N}{6}$. Chess: $\\frac{N/6}{2/7}=\\frac{7N}{12}$. Each count must be a whole number, so $N$ is a multiple of 10, 6, and 12, that is, of 60. Since $N<100$, $N=60$: robotics 18, both 10, chess 35. At least one club: $18+35-10=43$, so $60-43=17$ seniors are in neither club.",
+   "source": "original",
+   "reject_reason": "[template] The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper."
+  },
+  {
+   "id": "b-probability-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A café buys all of its muffins from two bakeries. South Bakery supplies 1.5 times as many of the café's muffins as North Bakery does. Of the muffins from North Bakery, $2\\%$ are underbaked, and of all the café's muffins, $3.2\\%$ are underbaked. If one of the café's underbaked muffins is selected at random, what is the probability that it came from South Bakery?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{3}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{1}{25}$"
+   },
+   "answer": "C",
+   "explanation": "If North supplies $2k$ muffins, South supplies $3k$, so North's share is $\\frac25$ and South's is $\\frac35$. Let $r$ be South's underbaked rate. Then $\\frac25(0.02)+\\frac35 r=0.032$, so $0.008+0.6r=0.032$ and $r=0.04$. The underbaked muffins from South make up $\\frac35(0.04)=0.024$ of all muffins, out of $0.032$ underbaked in all. So $P(\\text{South}\\mid\\text{underbaked})=\\frac{0.024}{0.032}=\\frac34$.",
+   "rationales": {
+    "A": "This is South Bakery's share of all muffins; it ignores that South's muffins are underbaked at a higher rate.",
+    "B": "This compares the two underbaking rates, $\\frac{4}{4+2}$, as if both bakeries supplied the same number of muffins.",
+    "D": "This is the probability that a South Bakery muffin is underbaked, the reverse conditional of the one asked for."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two groups of known relative size, one group's rate and the overall rate are given; subtract to get the other group's part, then find its share of the outcome. All three run the same chain: size of group 1 times its rate, subtract from the overall outcome, divide. 0163 does it with counts at medium level and 0170 adds the complement (seeds that did NOT sprout) at hard level; 0244 only changes the story and uses decimals."
+  },
+  {
+   "id": "b-probability-0249",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| | High yield | Not high yield | Total |\n| Fertilized |  |  |  |\n| Not fertilized |  |  |  |\n| Total |  |  | 200 |",
+   "prompt": "An agronomist recorded whether each of 200 test plots was fertilized and whether it produced a high yield. Some entries in the table are missing. If a fertilized plot is selected at random, the probability that it has a high yield is $\\frac{3}{4}$. If a high-yield plot is selected at random, the probability that it was fertilized is $\\frac{3}{5}$. If an unfertilized plot is selected at random, the probability that it has a high yield is $\\frac{1}{3}$. If a plot that did not have a high yield is selected at random, what is the probability that it was fertilized?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Let $f$ be the number of fertilized plots. Fertilized high-yield plots number $\\frac34f$, and since they are $\\frac35$ of all high-yield plots, there are $\\frac34f\\div\\frac35=\\frac54f$ high-yield plots. So unfertilized high-yield plots number $\\frac54f-\\frac34f=\\frac12f$, which must equal $\\frac13(200-f)$. Then $\\frac32f=200-f$, so $f=80$. There are 100 high-yield plots and 100 others; fertilized plots without a high yield number $80-60=20$. The probability is $\\frac{20}{100}=\\frac15$.",
+   "rationales": {
+    "A": "This is the probability that a fertilized plot did not have a high yield, which reverses the event and the condition.",
+    "B": "This divides the 20 fertilized plots without a high yield by all 200 plots instead of by the 100 plots without a high yield.",
+    "D": "This is the proportion of all plots that were fertilized, 80 of 200, which ignores the given condition about yield."
+   },
+   "source": "original",
+   "reject_reason": "[template] The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper."
+  },
+  {
+   "id": "b-two-variable-data-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "source": "original",
+   "difficulty": 3,
+   "passage": "| Grade | Yes | No |\n| 9th | $k$ | 40 |\n| 10th | $2k$ | 50 |",
+   "prompt": "A school surveyed 9th- and 10th-grade students about whether they would join a new astronomy club. The table shows the results in terms of $k$. If one of the surveyed students is selected at random, the probability that the student answered yes is $0.4$. How many 10th-grade students were surveyed?",
+   "choices": {
+    "A": "40",
+    "B": "90",
+    "C": "20",
+    "D": "60"
+   },
+   "answer": "B",
+   "explanation": "The number who answered yes is $k + 2k = 3k$, and the total surveyed is $3k + 40 + 50 = 3k + 90$. Setting $\\frac{3k}{3k + 90} = 0.4$ gives $3k = 1.2k + 36$, so $1.8k = 36$ and $k = 20$. The number of 10th graders is $2k + 50 = 40 + 50 = 90$.",
+   "rationales": {
+    "A": "This is $2k$, the number of 10th graders who answered yes; the 50 who answered no must be added.",
+    "C": "This is the value of $k$, which is the number of 9th graders who answered yes, not a count of 10th graders.",
+    "D": "This is $3k$, the total number of students who answered yes in both grades."
+   },
+   "reject_reason": "[template] Table entries are written in terms of one variable; one stated total or overall probability gives a linear equation, then read off the answer. 0221 and 0159 both set the overall share of a column equal to a number and solve a linear equation; 0221 goes on to a conditional probability, while 0159 stops at a row total. 0168 keeps the simpler version based on the total."
   }
  ]
 }

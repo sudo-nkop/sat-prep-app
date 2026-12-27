@@ -2,7 +2,6 @@
  "topic": "one-variable-data",
  "keep": {
   "1227": [
-   "c-one-variable-data-002",
    "c-one-variable-data-004",
    "b-one-variable-data-0122",
    "b-one-variable-data-0173",
@@ -38,7 +37,6 @@
    "b-one-variable-data-0110",
    "b-one-variable-data-0111",
    "b-one-variable-data-0113",
-   "b-one-variable-data-0114",
    "b-one-variable-data-0121",
    "b-one-variable-data-0123",
    "b-one-variable-data-0124",
@@ -52,52 +50,40 @@
    "b-one-variable-data-0140",
    "b-one-variable-data-0157",
    "b-one-variable-data-0161",
-   "b-one-variable-data-0162",
    "b-one-variable-data-0163",
    "b-one-variable-data-0164",
    "b-one-variable-data-0165",
    "b-one-variable-data-0168",
-   "b-one-variable-data-0170",
    "b-one-variable-data-0172",
    "b-one-variable-data-0189",
-   "b-one-variable-data-0199",
    "b-one-variable-data-0213",
    "b-one-variable-data-0219",
    "b-one-variable-data-0230",
    "b-one-variable-data-0231",
-   "b-one-variable-data-0232",
    "b-one-variable-data-0233",
    "b-one-variable-data-0235",
    "b-one-variable-data-0064",
    "b-one-variable-data-0065",
    "b-one-variable-data-0069",
-   "b-one-variable-data-0070",
    "b-one-variable-data-0071",
    "b-one-variable-data-0076",
    "b-one-variable-data-0078",
    "b-one-variable-data-0003",
    "b-one-variable-data-0005",
    "b-one-variable-data-0006",
-   "b-one-variable-data-0007",
    "b-one-variable-data-0008",
    "b-one-variable-data-0009",
    "b-one-variable-data-0011",
    "b-one-variable-data-0012",
-   "b-one-variable-data-0015",
    "b-one-variable-data-0016",
    "b-one-variable-data-0017",
-   "b-one-variable-data-0019",
-   "b-one-variable-data-0022",
    "b-one-variable-data-0024",
    "b-one-variable-data-0079",
    "b-one-variable-data-0080",
-   "b-one-variable-data-0083",
    "b-one-variable-data-0084",
-   "b-one-variable-data-0092",
    "b-one-variable-data-0093",
    "b-one-variable-data-0094",
    "b-one-variable-data-0097",
-   "b-one-variable-data-0098",
    "b-one-variable-data-0100",
    "b-one-variable-data-0101",
    "b-one-variable-data-0102",
@@ -110,14 +96,13 @@
    "b-one-variable-data-0034",
    "b-one-variable-data-0038",
    "b-one-variable-data-0039",
-   "b-one-variable-data-0040",
    "b-one-variable-data-0043",
    "b-one-variable-data-0044",
    "b-one-variable-data-0045",
    "b-one-variable-data-0046",
    "b-one-variable-data-0048",
    "b-one-variable-data-0049",
-   "b-one-variable-data-0053"
+   "b-one-variable-data-0192"
   ]
  },
  "changed": {
@@ -144,16 +129,15 @@
    "night": "1227"
   },
   "c-one-variable-data-005": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "format",
-    "wrong-explanation"
+    "template"
    ],
-   "why": "The stem says 'a frequency table shows' but strings the data into a sentence ('0 pets: 6 students; 1 pet: 7 students'); the exam would show the table itself, as b-one-variable-data-0011 and b-one-variable-data-0062 do. Also, the rationale for 2 says it is the middle of the list of categories, but the middle of 0, 1, 2, 3 is 1.5, which is another choice. 2 is the middle of 1, 2, 3.",
-   "patch": {
-    "prompt": "Twenty students were asked how many pets they own. The results are shown in the table.\n\n| Pets owned | Number of students |\n| 0 | 6 |\n| 1 | 7 |\n| 2 | 4 |\n| 3 | 3 |\n\nWhat is the median number of pets owned by the 20 students?",
-    "rationales.C": "This is the middle of 1, 2, and 3, which leaves out the students with no pets and ignores the counts. Only $4 + 3 = 7$ of the 20 students own 2 or more pets, so the 10th and 11th values are less than 2."
-   },
+   "why": "Count through a frequency table to the middle position to find the median. 0011 has an odd total. In 0064 the total is even and the two middle values differ, so the median is 2.5. In c-005 both middle values are 1, so it is 0011 again with an easier decision than 0064.",
+   "dup_of": [
+    "b-one-variable-data-0011",
+    "b-one-variable-data-0064"
+   ],
    "night": "1227"
   },
   "c-one-variable-data-006": {
@@ -309,10 +293,13 @@
    "night": "1227"
   },
   "b-one-variable-data-0151": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "A frequency table has one unknown frequency; use the given mean to find it. 0168 and open-PR question 0255 both solve for k from the mean and then find the median. 0151 stops after the first of those steps, so doing 0168 covers it.",
+   "dup_of": [
+    "b-one-variable-data-0168"
    ],
    "night": "1227"
   },
@@ -336,19 +323,15 @@
    "night": "1227"
   },
   "b-one-variable-data-0167": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "thin-explanation"
+    "template"
    ],
-   "why": "The rationale for 54 stops at the range, 18, which is also the keyed answer, and never shows the tripling that gives 54, so a student reads the correct number as the mistake.",
-   "patch": {
-    "rationales.D": [
-     [
-      "This triples the range, $20 - 2 = 18$, instead of the interquartile range,",
-      "This triples the original range, $3(20 - 2) = 54$, instead of the original interquartile range,"
-     ]
-    ]
-   },
+   "why": "Forward linear transformation: only the multiplier changes a measure of spread, and the added constant does not. 0093 (Celsius to Fahrenheit, mean and standard deviation) and 0124 (a percent raise plus a flat amount) are realistic and carry the add-the-constant trap. 0092 has the multiplier only. 0167 is the same decision with a bare IQR, which 0113 already pairs with a shift. The backward version is covered by 0139 and an open-PR question, 0237.",
+   "dup_of": [
+    "b-one-variable-data-0093",
+    "b-one-variable-data-0124"
+   ],
    "night": "1227"
   },
   "b-one-variable-data-0185": {
@@ -599,10 +582,15 @@
    "night": "1227"
   },
   "b-one-variable-data-0010": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Compute a mean from a frequency table (a weighted sum over the total count). 0024 is the plain form. 0078 (table) and 0079 (dot plot) also need the median. 0010 repeats 0024 with pets, and the calculation is inside 0078.",
+   "dup_of": [
+    "b-one-variable-data-0024",
+    "b-one-variable-data-0078",
+    "b-one-variable-data-0079"
    ],
    "night": "1227"
   },
@@ -771,17 +759,16 @@
    "night": "1227"
   },
   "b-one-variable-data-0035": {
-   "verdict": "fix",
+   "verdict": "cut",
    "flags": [
-    "unrealistic"
+    "template"
    ],
-   "why": "The last list includes a song that is 0 minutes long, which cannot exist on a playlist; 1 and 11 keep the same idea, mean and key.",
-   "patch": {
-    "choices.D": "1, 6, 6, 6, 11",
-    "rationales.D": "Three values equal the mean, but 1 and 11 are each 5 minutes away, which makes the spread larger than in the correct list."
-   },
-   "night": "1227",
-   "checked": "Common knowledge"
+   "why": "Compare standard deviations by eye for short data sets with the same mean, where the more spread-out set has the greater one. 0034 compares two lists at the easy level. 0106 has two lists with equal range as near rivals, so spread must be judged from all the values. 0035 is a reversed 0106 (even the 1, 1, 6, 11, 11 pattern matches), and 0053 states the spread outright.",
+   "dup_of": [
+    "b-one-variable-data-0034",
+    "b-one-variable-data-0106"
+   ],
+   "night": "1227"
   },
   "b-one-variable-data-0036": {
    "verdict": "relabel",
@@ -833,18 +820,26 @@
    "night": "1227"
   },
   "b-one-variable-data-0050": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One value in a fixed-size data set changes, so the mean moves by that change divided by the count, asked forward or backward. 0049 and 0098 are the same recording-error question, and 0050 is the forward step with the change already given. 0051 and 0100 are both the backward step; 0100 also asks for the new value itself, which is a fuller question. One forward and one backward question are enough.",
+   "dup_of": [
+    "b-one-variable-data-0049",
+    "b-one-variable-data-0100"
    ],
    "night": "1227"
   },
   "b-one-variable-data-0051": {
-   "verdict": "relabel",
-   "relabel": [
-    1,
-    2
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One value in a fixed-size data set changes, so the mean moves by that change divided by the count, asked forward or backward. 0049 and 0098 are the same recording-error question, and 0050 is the forward step with the change already given. 0051 and 0100 are both the backward step; 0100 also asks for the new value itself, which is a fuller question. One forward and one backward question are enough.",
+   "dup_of": [
+    "b-one-variable-data-0049",
+    "b-one-variable-data-0100"
    ],
    "night": "1227"
   },
@@ -883,12 +878,16 @@
    "night": "1227"
   },
   "b-one-variable-data-0073": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    1
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "why": "One step: add and subtract 35 from 1,180; the key is also the choice nearest the mean.",
+   "why": "The sample result plus or minus the margin of error gives the plausible values for the population the sample came from. 0163 tests the interval statement for a mean, including the individuals-versus-mean trap. 0082 tests a claim about a majority, and 0111 converts the interval to a count. 0070 is 0163 with a percentage, 0073 is the interval check that 0111 contains, and 0162 is 0111 asking for the endpoint.",
+   "dup_of": [
+    "b-one-variable-data-0082",
+    "b-one-variable-data-0111",
+    "b-one-variable-data-0163"
+   ],
    "night": "1227"
   },
   "b-one-variable-data-0081": {
@@ -907,6 +906,237 @@
     1
    ],
    "why": "Equal medians read straight from the table, two subtractions; confusing IQR with range still gives the key.",
+   "night": "1227"
+  },
+  "b-one-variable-data-0015": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Add a short list of values and divide to get the mean. Four one-step list means. c-001 is the clean standard form, and 0032 first removes a value, so the divisor changes. 0015 and 0022 only swap in rainfall and raffle tickets.",
+   "dup_of": [
+    "c-one-variable-data-001",
+    "b-one-variable-data-0032"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0022": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Add a short list of values and divide to get the mean. Four one-step list means. c-001 is the clean standard form, and 0032 first removes a value, so the divisor changes. 0015 and 0022 only swap in rainfall and raffle tickets.",
+   "dup_of": [
+    "c-one-variable-data-001",
+    "b-one-variable-data-0032"
+   ],
+   "night": "1227"
+  },
+  "c-one-variable-data-002": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Put a short unordered list in order and read the median. 0003 covers an odd count and 0016 an even count. c-002 is a second even-count list without a context.",
+   "dup_of": [
+    "b-one-variable-data-0003",
+    "b-one-variable-data-0016"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0040": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read or subtract entries of a single five-number summary to get a range or an interquartile range. 0039 is the standard IQR form and 0094 needs both the range and the IQR. 0040 is just the first half of 0094, and the range is also tested from raw lists in 0006 and 0017.",
+   "dup_of": [
+    "b-one-variable-data-0039",
+    "b-one-variable-data-0094"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0114": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find one new value from the old mean, the new mean and the counts by subtracting totals. 0114 and c-003 have the same set-up (a mean over n values, then a new mean over n + 1), and c-003 is the shorter version. 0002 asks for the needed fifth score with the first four listed, so it stays as the applied form.",
+   "dup_of": [
+    "b-one-variable-data-0002",
+    "c-one-variable-data-003"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0098": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One value in a fixed-size data set changes, so the mean moves by that change divided by the count, asked forward or backward. 0049 and 0098 are the same recording-error question, and 0050 is the forward step with the change already given. 0051 and 0100 are both the backward step; 0100 also asks for the new value itself, which is a fuller question. One forward and one backward question are enough.",
+   "dup_of": [
+    "b-one-variable-data-0049",
+    "b-one-variable-data-0100"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0019": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Every value is multiplied by a constant (perhaps with a constant added), so the mean or median changes in the same way. 0008 is the unit-conversion form and 0025 the abstract multiply-then-add form. 0019 applies one 10% factor to a mean, the same step as 0008.",
+   "dup_of": [
+    "b-one-variable-data-0008",
+    "b-one-variable-data-0025"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0007": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The same constant is added to or subtracted from every value: measures of center shift and measures of spread do not. 0009 asks for the principle directly, and 0113 applies it to an IQR and a median read from a five-number summary. 0007 is an easier 0113, with the mean and range given.",
+   "dup_of": [
+    "b-one-variable-data-0009",
+    "b-one-variable-data-0113"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0092": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Forward linear transformation: only the multiplier changes a measure of spread, and the added constant does not. 0093 (Celsius to Fahrenheit, mean and standard deviation) and 0124 (a percent raise plus a flat amount) are realistic and carry the add-the-constant trap. 0092 has the multiplier only. 0167 is the same decision with a bare IQR, which 0113 already pairs with a shift. The backward version is covered by 0139 and an open-PR question, 0237.",
+   "dup_of": [
+    "b-one-variable-data-0093",
+    "b-one-variable-data-0124"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0083": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Remove an outlier from a nine-value list and say how the mean, median and range respond. 0052 and 0083 are the same set-up: nine ordered values with one extreme one removed. 0052 tests the main idea (the mean moves more than the median), and 0033 is the adding version. 0102 (a corrected value), 0134 (no list given) and 0075 (which measure is typical) test other decisions and are not part of this group.",
+   "dup_of": [
+    "b-one-variable-data-0052",
+    "b-one-variable-data-0033"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0053": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Compare standard deviations by eye for short data sets with the same mean, where the more spread-out set has the greater one. 0034 compares two lists at the easy level. 0106 has two lists with equal range as near rivals, so spread must be judged from all the values. 0035 is a reversed 0106 (even the 1, 1, 6, 11, 11 pattern matches), and 0053 states the spread outright.",
+   "dup_of": [
+    "b-one-variable-data-0034",
+    "b-one-variable-data-0106"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0199": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Compare standard deviations where the range misleads, because the values cluster at the center or at the extremes. 0159 is the clear two-set version, 0214 the harder one with frequencies, and 0228 adds the mirror-image idea. 0199 ranks three sets of different sizes by the same reasoning, and its sets X and Y are close enough to push students into calculating.",
+   "dup_of": [
+    "b-one-variable-data-0159",
+    "b-one-variable-data-0214",
+    "b-one-variable-data-0228"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0232": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The median of two combined data sets must lie between the two medians. 0173 states the principle cleanly. 0223 needs the quartiles to narrow the possible values. 0232 has the same key as 0173 (at least one median, at most the other) with a weighted mean attached as a wrong choice.",
+   "dup_of": [
+    "b-one-variable-data-0173",
+    "b-one-variable-data-0223"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0182": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A few positive integers have a given median and mean (perhaps with a range or a mode); find an extreme or possible value by pushing the others to their limits. Eight questions run the same bounding argument, three of them in open PRs. 0154 is the clean greatest-value version and 0221 bounds the median with known values. 0215 and 0182 give the same clues as open-PR question 0250 (seven integers with a median, mean, range or mode), and 0204 needs a long feasibility check. These are closest to contest puzzles, so the skill should hold few of them.",
+   "dup_of": [
+    "b-one-variable-data-0154",
+    "b-one-variable-data-0221"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0204": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A few positive integers have a given median and mean (perhaps with a range or a mode); find an extreme or possible value by pushing the others to their limits. Eight questions run the same bounding argument, three of them in open PRs. 0154 is the clean greatest-value version and 0221 bounds the median with known values. 0215 and 0182 give the same clues as open-PR question 0250 (seven integers with a median, mean, range or mode), and 0204 needs a long feasibility check. These are closest to contest puzzles, so the skill should hold few of them.",
+   "dup_of": [
+    "b-one-variable-data-0154",
+    "b-one-variable-data-0221"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0215": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A few positive integers have a given median and mean (perhaps with a range or a mode); find an extreme or possible value by pushing the others to their limits. Eight questions run the same bounding argument, three of them in open PRs. 0154 is the clean greatest-value version and 0221 bounds the median with known values. 0215 and 0182 give the same clues as open-PR question 0250 (seven integers with a median, mean, range or mode), and 0204 needs a long feasibility check. These are closest to contest puzzles, so the skill should hold few of them.",
+   "dup_of": [
+    "b-one-variable-data-0154",
+    "b-one-variable-data-0221"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0070": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The sample result plus or minus the margin of error gives the plausible values for the population the sample came from. 0163 tests the interval statement for a mean, including the individuals-versus-mean trap. 0082 tests a claim about a majority, and 0111 converts the interval to a count. 0070 is 0163 with a percentage, 0073 is the interval check that 0111 contains, and 0162 is 0111 asking for the endpoint.",
+   "dup_of": [
+    "b-one-variable-data-0082",
+    "b-one-variable-data-0111",
+    "b-one-variable-data-0163"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0162": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The sample result plus or minus the margin of error gives the plausible values for the population the sample came from. 0163 tests the interval statement for a mean, including the individuals-versus-mean trap. 0082 tests a claim about a majority, and 0111 converts the interval to a count. 0070 is 0163 with a percentage, 0073 is the interval check that 0111 contains, and 0162 is 0111 asking for the endpoint.",
+   "dup_of": [
+    "b-one-variable-data-0082",
+    "b-one-variable-data-0111",
+    "b-one-variable-data-0163"
+   ],
+   "night": "1227"
+  },
+  "b-one-variable-data-0170": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Scale the share of a random sample that belongs to a subgroup of a subgroup up to the population. 0110 and 0170 are the same question: a sample count, a subgroup, a smaller group inside it, and the same wrong bases. 0110 is clearer. 0109 adds a cost step and has only one group.",
+   "dup_of": [
+    "b-one-variable-data-0109",
+    "b-one-variable-data-0110"
+   ],
    "night": "1227"
   }
  },
@@ -960,7 +1190,9 @@
   "03",
   "07",
   "04",
-  "08"
+  "08",
+  "90",
+  "91"
  ],
  "ratings": {
   "c-one-variable-data-006": [
