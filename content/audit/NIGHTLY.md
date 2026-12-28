@@ -28,6 +28,8 @@ What we learned about running it:
 - The first pass finds errors well but misses repeats, because the inventory cuts questions short. Use a full-text sweep of
   each skill for that.
 - Fact corrections are often made from memory. `nightly.py facts <file>` lists the ones nobody has checked yet.
+- Judging choices after reading the text hides the most common flaw. Run the cover-the-text test on every new reading
+  question (`nightly.py cover --new`).
 
 ## Needs the owner
 
@@ -51,7 +53,24 @@ What we learned about running it:
   A separate skeptic looks for that in every new question, and anything traceable to a known item is removed.
 - **Labels.** A hard label drops only if one blind solver put it two levels lower and a comparison inside the skill agrees.
 
-## Night of 27 December 2026
+## Night of 28 December 2026
+
+**The main finding: most reading questions could be answered without reading.** Agents saw only the question and the four
+choices, with the text hidden, and guessed the key. On the 1,099 main-idea, evidence, inference, structure and cross-text
+questions they were right 96% of the time, and a small, quick model was right 82% of the time (chance is 25%). The key was
+usually the one careful, balanced choice beside sweeping or odd ones. The first pass missed this because it judged the
+choices after reading each text.
+
+What changed because of it:
+
+- `BUILDING.md` has a "Cover the text" section, and `RUBRIC.md` counts such a key as a `giveaway`.
+- `nightly.py cover --night <MMDD>` makes test sheets, a quick model answers them (`choices <sheet>`, `guess <sheet>`), and
+  `nightly.py covered --weak <file>` prints the hit rate per skill and lists the questions guessed with confidence.
+- `nightly.py weakbatches <file>` turns that list into repair batches: one agent rebuilds the wrong choices
+  (`weak <batch>`, then `submit <batch> trim`), the quick model guesses again, whatever it still gets with confidence is
+  reworked (`weak <batch> --left`), and a second agent solves the new version blind and judges it (`confirm`). The text, the
+  question and the right answer stay, so the ID stays.
+
 
 First pass over all 6,307 live questions that pull request 121 doesn't touch: done. Every question was solved blind; every
 cut, fix and factual correction was confirmed by a second agent. No wrong key was found. The full list of changes is in

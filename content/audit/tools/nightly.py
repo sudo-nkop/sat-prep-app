@@ -15,7 +15,7 @@ Agents:
   findings <topic>               what the audit cut and fixed in the skill, and the auditors' notes
   lint <incoming file>           strict check, doubled words, similarity, key-length tells
   weak <batch> [--left]          repair batches: questions with key, explanation and rationales, and why the key was guessed
-  choices <batch>                repair batches: the repaired questions without their texts, for a blind guesser
+  choices <batch>                questions without their texts, for a blind guesser (repair batches and cover-the-text sheets)
   guess <batch>                  store its guesses from stdin, one per line: "n pick confidence reason"
 
   roles: trim, confirm, recheck  (existing questions)
@@ -31,6 +31,8 @@ Maintainer:
   facts <file>                   write the factual corrections nobody has checked against a source yet
   levels <topic>                 the close calls on difficulty, next to the questions both raters agree are hard
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
+  cover --night <MMDD>           sheets for the cover-the-text test of the reading skills (--new: only questions never tested)
+  covered [--weak file.json]     collect the guesses in content/audit/cover-test.json and print the hit rate per skill
   weakbatches <file.json>        repair batches from {id: what gave the key away}
   again --level 3 --topics a,b   batches for a second look at audited questions (--rationales: only check the rationales)
   report --night <MMDD>[,<MMDD>]  the changes of one or more nights as Markdown, for the pull request description
@@ -52,6 +54,7 @@ ROOT = Path(__file__).resolve().parents[3]
 AUDIT = ROOT / "content" / "audit"
 FLY = AUDIT / "inflight"
 LEDGER = AUDIT / "ledger"
+COVER = AUDIT / "cover-test.json"
 CACHE = AUDIT / ".cache"
 CORE = ROOT / "content" / "core"
 BANK = ROOT / "content" / "bank"
@@ -425,10 +428,54 @@ def guess_order(batch, n, rounds, q):
     return order
 
 
+def cmd_cover(a):
+    """Sheets of live reading questions for the cover-the-text test: a quick model guesses each key without the text."""
+    pick = [q for q in live().values() if q["topic"] in a.topics.split(",") and q.get("choices") and q.get("passage")]
+    if a.new:
+        pick = [q for q in pick if q["id"] not in load(COVER, {})]
+    random.Random(a.night).shuffle(pick)
+    pick.sort(key=lambda q: q["topic"])
+    count, names = max(1, round(len(pick) / a.size)) if pick else 0, []
+    for k in range(count):
+        names.append(f"cover-{k + 1:02d}")
+        save(FLY / f"{names[-1]}.sheet.json", {"night": a.night, "ids": [q["id"] for q in pick[len(pick) * k // count: len(pick) * (k + 1) // count]]}, indent=None)
+    print(len(pick), json.dumps(names))
+
+
+def on_sheet(name):
+    qs = live()
+    return {n: qs[i] for n, i in enumerate(load(FLY / f"{name}.sheet.json")["ids"], 1)}
+
+
+def cmd_covered(a):
+    """Add the finished sheets to content/audit/cover-test.json and print the hit rate per skill. --weak FILE: write {id: tell} for weakbatches."""
+    done, qs, now = load(COVER, {}), live(), {}
+    for f in sorted(FLY.glob("cover-*.sheet.json")):
+        name = f.name.split(".")[0]
+        got = load(stored(name, "guess"))
+        if not got:
+            continue
+        for n, q in on_sheet(name).items():
+            g = got[-1][str(n)]
+            now[q["id"]] = done[q["id"]] = {"night": load(f)["night"], "right": g["right"], "confidence": g["confidence"], "tell": g["tell"]}
+        f.unlink()
+        stored(name, "guess").unlink()
+    save(COVER, dict(sorted(done.items())))
+    by = defaultdict(list)
+    for i, g in now.items():
+        by[qs[i]["topic"]].append(g)
+    for t, v in [*by.items(), ("all", list(now.values()))]:
+        if v:
+            sure = sum(g["right"] and g["confidence"] >= 4 for g in v)
+            print(f"{t:26} {len(v):5}  guessed {sum(g['right'] for g in v) / len(v):4.0%}  guessed with confidence {sure / len(v):4.0%}")
+    if a.weak:
+        Path(a.weak).write_text(json.dumps({i: g["tell"] for i, g in now.items() if g["right"] and g["confidence"] >= 4}, ensure_ascii=False))
+
+
 def cmd_choices(a):
-    """The repaired questions without their texts, choices shuffled."""
+    """Questions without their texts, choices shuffled: a cover-the-text sheet, or what a repair batch changed."""
     rounds = len(load(stored(a.batch, "guess"), []))
-    for n, q in repaired(a.batch).items():
+    for n, q in (on_sheet(a.batch) if a.batch.startswith("cover-") else repaired(a.batch)).items():
         print(f"[{n}] ({SKILLS[q['topic']]['name']}) {q['prompt']}")
         for k, letter in enumerate(guess_order(a.batch, n, rounds, q), 1):
             print(f"  {k}) {q['choices'][letter]}")
@@ -437,7 +484,8 @@ def cmd_choices(a):
 
 def cmd_guess(a):
     """Store guesses from stdin, one per line: "n pick confidence reason"."""
-    rounds, new, got = load(stored(a.batch, "guess"), []), repaired(a.batch), {}
+    sheet = a.batch.startswith("cover-")
+    rounds, new, got = load(stored(a.batch, "guess"), []), on_sheet(a.batch) if sheet else repaired(a.batch), {}
     for line in sys.stdin.read().splitlines():
         m = re.match(r"\s*\[?(\d+)\]?\s+([1-4])\s+([1-5])\s*(.*)", line)
         if m and int(m[1]) in new:
@@ -448,6 +496,9 @@ def cmd_guess(a):
     if missing:
         sys.exit(f"Not saved. Missing or unreadable: {missing}. Format: n pick(1-4) confidence(1-5) reason")
     save(stored(a.batch, "guess"), rounds + [got])
+    if sheet:
+        print(f"Saved {len(got)} guesses.")
+        return
     print(f"Saved {len(got)} guesses. Left: {sum(g['right'] and g['confidence'] >= 4 for g in got.values())}")
 
 
@@ -1270,6 +1321,9 @@ def main():
     x = s.add_parser("weak"); x.add_argument("batch"); x.add_argument("--left", action="store_true"); x.set_defaults(fn=cmd_weak)
     x = s.add_parser("choices"); x.add_argument("batch"); x.set_defaults(fn=cmd_choices)
     x = s.add_parser("guess"); x.add_argument("batch"); x.set_defaults(fn=cmd_guess)
+    x = s.add_parser("cover"); x.add_argument("--night", required=True); x.add_argument("--new", action="store_true"); x.add_argument("--size", type=int, default=40)
+    x.add_argument("--topics", default="text-structure-purpose,cross-text,central-ideas,evidence-textual,evidence-quantitative,inferences"); x.set_defaults(fn=cmd_cover)
+    x = s.add_parser("covered"); x.add_argument("--weak"); x.set_defaults(fn=cmd_covered)
     x = s.add_parser("weakbatches"); x.add_argument("file"); x.add_argument("--size", type=int, default=15); x.set_defaults(fn=cmd_weakbatches)
     x = s.add_parser("again"); x.add_argument("--level", required=True); x.add_argument("--rationales", action="store_true"); x.add_argument("--topics", required=True)
     x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_again)
