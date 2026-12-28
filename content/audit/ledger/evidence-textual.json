@@ -2,8 +2,6 @@
  "topic": "evidence-textual",
  "keep": {
   "1227": [
-   "c-evidence-textual-001",
-   "c-evidence-textual-004",
    "c-evidence-textual-006",
    "c-evidence-textual-015",
    "c-evidence-textual-020",
@@ -68,10 +66,7 @@
    "b-evidence-textual-0109",
    "b-evidence-textual-0204",
    "b-evidence-textual-0221",
-   "b-evidence-textual-0225",
    "b-evidence-textual-0228",
-   "b-evidence-textual-0232",
-   "b-evidence-textual-0233",
    "b-evidence-textual-0234",
    "b-evidence-textual-0009",
    "b-evidence-textual-0012",
@@ -116,10 +111,11 @@
   "c-evidence-textual-005": {
    "verdict": "fix",
    "flags": [
-    "wrong-explanation",
-    "language"
+    "giveaway",
+    "language",
+    "wrong-explanation"
    ],
-   "why": "The choice says trips became 15 percent faster, but the explanation calls this 'a 15 percent drop in average travel times'. A trip that is 15 percent faster takes 1/1.15 of the time, about 13 percent less, so the explanation states a wrong number. The ridership rationale also has an agreement error, 'More riders does not show'.",
+   "why": "The choice says trips became 15 percent faster, but the explanation calls this 'a 15 percent drop in average travel times'. A trip that is 15 percent faster takes 1/1.15 of the time, about 13 percent less, so the explanation states a wrong number. The ridership rationale also has an agreement error, 'More riders does not show'. / Only the key gave a measured effect of the lanes; now all four report a 15 percent change after the lanes opened, and the claim about bus travel times decides.",
    "patch": {
     "explanation": [
      [
@@ -127,14 +123,14 @@
       "On the routes that got lanes, trips became 15 percent faster on average, so buses spent less time traveling, which directly supports that claim."
      ]
     ],
-    "rationales.B": [
-     [
-      "More riders does not show",
-      "An increase in riders does not show"
-     ]
-    ]
+    "rationales.B": "More riders doesn't show that trips became faster. Ricci's claim is about how long trips take, and ridership could rise for other reasons.",
+    "choices.A": "Crowding aboard buses on routes with the new lanes fell by 15 percent on average.",
+    "rationales.A": "Less crowding makes a trip more comfortable, not shorter. Ricci's claim is about travel times.",
+    "choices.B": "Ridership on routes with the new lanes grew by 15 percent on average.",
+    "choices.C": "Car trips on streets near the new lanes became 15 percent slower on average.",
+    "rationales.C": "This fits what the critics say, that traffic moved onto other streets. It concerns cars and doesn't show whether bus trips got shorter."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "c-evidence-textual-007": {
    "verdict": "fix",
@@ -208,11 +204,12 @@
   "c-evidence-textual-011": {
    "verdict": "fix",
    "flags": [
-    "unrealistic",
     "factual-error",
-    "language"
+    "giveaway",
+    "language",
+    "unrealistic"
    ],
-   "why": "The text says both kinds of fields got the same amount of fertilizer, but the key reports clover fields on half the usual amount, so the study described could never produce the keyed finding. 'Few studies have measured' clover's effect on corn's fertilizer needs is also false: field trials in Minnesota, Wisconsin, Iowa, Tennessee and Japan have, with mixed results. And 'nitrogen to the soil, a nutrient corn needs' is a misplaced modifier.",
+   "why": "The text says both kinds of fields got the same amount of fertilizer, but the key reports clover fields on half the usual amount, so the study described could never produce the keyed finding. 'Few studies have measured' clover's effect on corn's fertilizer needs is also false: field trials in Minnesota, Wisconsin, Iowa, Tennessee and Japan have, with mixed results. And 'nitrogen to the soil, a nutrient corn needs' is a misplaced modifier. / The key was the only choice in which clover clearly did something useful, so it could be picked without the text.",
    "patch": {
     "passage": [
      [
@@ -227,27 +224,36 @@
       "but few studies have measured its effect on fertilizer needs for corn",
       "but its effect on fertilizer needs for corn has varied from study to study"
      ]
-    ]
+    ],
+    "choices.A": "With the full amount of fertilizer, corn with clover yielded more than corn without clover did with the full amount.",
+    "choices.B": "With half the usual fertilizer, corn with clover yielded as much as corn without clover did with the full amount.",
+    "choices.C": "With half the usual fertilizer, corn without clover yielded as much as corn with clover did with the full amount.",
+    "choices.D": "With half the usual fertilizer, corn without clover yielded as much as corn without clover did with the full amount.",
+    "rationales.A": "Both fields got the full amount of fertilizer, so this shows clover raising yields on top of it. Mehta's claim is that corn grown with clover needs less fertilizer, which this doesn't test.",
+    "rationales.C": "Here the corn without clover is the one that manages on less fertilizer. That works against Mehta's claim that clover “reduces the need for chemical fertilizer.”",
+    "rationales.D": "This suggests that the usual amount is more than corn needs even without clover, so it gives clover no part in reducing the need.",
+    "explanation": "Mehta claims clover reduces the need for fertilizer. If corn with clover and only half the fertilizer matched the yield of corn without clover that got the full amount, clover would be replacing part of the fertilizer, directly supporting the claim."
    },
-   "night": "1227",
-   "checked": "University of Minnesota Extension and thesis; Iowa State report; AGRIS abstracts (Japan, Tennessee)"
+   "night": "1228"
   },
   "c-evidence-textual-012": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "language"
    ],
-   "why": "The key is hard to read for the wrong reason: 'high-seating neighborhoods' is not natural English, and 'talked with neighbors far more often than others' can be read as 'than with others'. The explanation repeats 'high-seating' and adds 'low-seating'.",
+   "why": "The key is hard to read for the wrong reason: 'high-seating neighborhoods' is not natural English, and 'talked with neighbors far more often than others' can be read as 'than with others'. The explanation repeats 'high-seating' and adds 'low-seating'. / Seating and conversation were the themes shared by most choices, so the choice that joined them stood out.",
    "patch": {
     "choices.B": "Where there was more public seating, residents talked with neighbors far more often.",
-    "explanation": [
-     [
-      "Finding that residents of high-seating neighborhoods talk with neighbors far more often than those in low-seating neighborhoods directly supports that link.",
-      "Finding that residents talked with neighbors far more often where there was more seating directly supports that link."
-     ]
-    ]
+    "explanation": "Aydin's claim links more public seating with more frequent neighbor conversations. Finding that residents talked with neighbors far more often where there was more seating directly supports that link.",
+    "choices.A": "Where there was more public seating, residents trusted their neighbors far more.",
+    "choices.C": "Where there were more evening walkers, residents talked with neighbors far more often.",
+    "choices.D": "Where there were more evening walkers, residents trusted their neighbors far more.",
+    "rationales.A": "Trust isn't conversation. Aydin claims that people near more seating have “more frequent conversations with neighbors,” and this doesn't say how often they talk.",
+    "rationales.C": "This ties conversation to walking, which Aydin also recorded. It doesn't show the link with benches and plazas that he claims.",
+    "rationales.D": "Aydin did count evening walkers, but his claim links public seating to frequent conversations. This finding mentions neither one."
    },
-   "night": "1227",
+   "night": "1228",
    "relabel": [
     2,
     1
@@ -278,10 +284,11 @@
   "c-evidence-textual-014": {
    "verdict": "fix",
    "flags": [
-    "unrealistic",
-    "language"
+    "giveaway",
+    "language",
+    "unrealistic"
    ],
-   "why": "A planet 'several times the size of Jupiter' cannot exist in this setting: the largest well-measured transiting planets are about twice Jupiter's radius, and an object several times Jupiter's size would be a small star. 'Last the same length of time each occurrence' is also ungrammatical, in the text and again in the explanation.",
+   "why": "A planet 'several times the size of Jupiter' cannot exist in this setting: the largest well-measured transiting planets are about twice Jupiter's radius, and an object several times Jupiter's size would be a small star. 'Last the same length of time each occurrence' is also ungrammatical, in the text and again in the explanation. / Only the key had a precise period and duration; now all four report three years of data with both measures, and the text's two-part prediction decides.",
    "patch": {
     "passage": [
      [
@@ -298,22 +305,41 @@
       "last the same time each occurrence",
       "last equally long each time"
      ]
-    ]
+    ],
+    "choices.A": "Over three years of observations, the star dimmed every 42 days, and each dimming lasted from 2 hours to 3 days.",
+    "rationales.A": "The regular timing fits, but the text says that dimming caused by a planet should “last equally long each time,” and these durations vary widely.",
+    "choices.B": "Over three years of observations, the star dimmed every 20 to 60 days, and each dimming lasted about 9 hours.",
+    "rationales.B": "The equal durations fit, but the text says that dimming caused by a planet should “repeat at regular intervals,” and gaps of 20 to 60 days are irregular.",
+    "choices.C": "Over three years of observations, the star dimmed every 20 to 60 days, and each dimming lasted from 2 hours to 3 days.",
+    "rationales.C": "Both the gaps between dimmings and their lengths vary here, so this fails both parts of the prediction in the text."
    },
-   "night": "1227",
-   "checked": "Live Science; Wikipedia (List of largest exoplanets)",
+   "night": "1228",
    "relabel": [
     2,
     1
    ]
   },
   "c-evidence-textual-016": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only choice in which sleep clearly helped memory, so it could be picked without the text.",
+   "patch": {
+    "choices.A": "Participants who slept between learning and testing recalled more word pairs after twelve hours than they had right after learning the list.",
+    "choices.B": "Participants who slept between learning and testing recalled as many word pairs after twelve hours as those who had rested quietly awake.",
+    "choices.C": "Participants who learned the list in the evening recalled more word pairs right after learning it than those who learned it in the morning.",
+    "choices.D": "Participants who slept between learning and testing recalled more word pairs after twelve hours than those who had stayed awake.",
+    "rationales.A": "These participants slept, but twelve hours also passed. Without a group that stayed awake, the gain could come from “the passage of time,” the explanation that Engstrom rejects.",
+    "rationales.B": "Equal recall after equal time would suggest that sleep itself made no difference, which weakens Engstrom's claim.",
+    "rationales.C": "This difference appears before anyone has slept, so it can't show an effect of sleep. It suggests that the time of day matters for learning.",
+    "explanation": "Both groups waited twelve hours, so the passage of time was equal. If the sleep group recalled more, the difference must come from sleep rather than time, which directly supports Engstrom's claim. A gain seen only within the sleep group couldn't separate the two."
+   },
+   "night": "1228",
    "relabel": [
     3,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "c-evidence-textual-017": {
    "verdict": "fix",
@@ -652,18 +678,25 @@
   "b-evidence-textual-0137": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "language"
    ],
-   "why": "A cargo cannot be 'the final stage' of a trade route; the sentence means the ship's voyage was that stage.",
+   "why": "A cargo cannot be 'the final stage' of a trade route; the sentence means the ship's voyage was that stage. / Only the key gave a decisive match with one source; now each choice reports a clear isotope match, and only the text says which metal and region matter.",
    "patch": {
     "passage": [
      [
       "would make the ship's cargo the final stage",
       "would make the ship's voyage the final stage"
      ]
-    ]
+    ],
+    "choices.A": "The isotope ratios of the tin ingots match those of ore samples from Anatolia and differ clearly from those of ore samples from Central Asia.",
+    "rationales.A": "This would place the tin's source in Anatolia, the nearby region that Aksoy says it did not come from, so it contradicts her argument.",
+    "choices.B": "The isotope ratios of about half the tin ingots match those of ore samples from Anatolia, and those of the rest match ore samples from Central Asia.",
+    "rationales.B": "Aksoy argues that the ship's tin was mined “not in Anatolia” but in Central Asia. If half the ingots came from Anatolia, her argument would fail for much of the cargo.",
+    "choices.D": "The isotope ratios of the copper ingots on the ship match those of ore samples from Cyprus and differ clearly from those of ore samples from Anatolia.",
+    "rationales.D": "This traces the ship's copper, a different metal. Aksoy's argument is about where the tin was mined, and the copper's source doesn't settle that."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-evidence-textual-0190": {
    "verdict": "cut",
@@ -1199,13 +1232,24 @@
    "night": "1227"
   },
   "b-evidence-textual-0139": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only quotation with a theme; now every quotation joins the surveyors' work to a different view of the sea, so Wade's claim has to be read.",
+   "patch": {
+    "choices.A": "“The sea gave up its secrets to our lead; / we wrote them down, and it was strange no more.”",
+    "rationales.A": "Here the measuring succeeds in making the sea known and familiar. Wade says the opposite: the sea goes on “exactly as before,” unaffected by the surveyors' work.",
+    "choices.B": "“We marked the reef; that night the swell rose black / and broke our boats as if it knew our aim.”",
+    "rationales.B": "A sea that strikes back “as if it knew our aim” is hostile and seems to respond to the surveyors. Wade claims that it is “wholly indifferent” to them.",
+    "choices.C": "“We gave each cove the name of someone's child, / and loved the cold gray water for their sake.”",
+    "rationales.C": "This shows what the names mean to the surveyors, but it says nothing about how the sea takes them, so the indifference at the center of Wade's claim is missing."
+   },
+   "night": "1228",
    "relabel": [
     3,
     2
-   ],
-   "why": "Answer pairs naming and charting with an unaffected tide; no rival contains both.",
-   "night": "1227"
+   ]
   },
   "b-evidence-textual-0140": {
    "verdict": "relabel",
@@ -1790,6 +1834,121 @@
     "rationales.C": "The fines are new, but work still begins at sunrise, so daylight has not been replaced by fixed hours as the argument says."
    },
    "night": "1228"
+  },
+  "b-evidence-textual-0225": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Only the key showed gophers and mound centers with a controlled test; the others now give equally detailed two-part findings that fit rival accounts of the mounds.",
+   "patch": {
+    "choices.A": "Gophers nested inside mounds far more often than in the ground between them, and their mound nests stayed dry through the wet season.",
+    "rationales.A": "The text already says that gophers favor deep, well-drained soil, so they might simply move into mounds that something else made. This doesn't show that they built them.",
+    "choices.B": "Gophers carried marked soil grains away from mound centers, and mounds in a plot fenced against gophers for decades stayed taller than others.",
+    "rationales.B": "This would mean that gophers wear the mounds down. Achterberg argues that they build the mounds by pushing soil “toward the centers of their territories.”",
+    "choices.D": "Mounds in areas once covered by glaciers were larger than those elsewhere, and their soil held gravel of a kind that meltwater carries.",
+    "rationales.D": "This would point toward glacial meltwater, one of the rival explanations the text mentions, and not toward gophers."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0232": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only choice set at the Welsh source with matching details, so it could be picked without the text.",
+   "patch": {
+    "choices.A": "In the Preseli Hills, excavators found stone wedges and a quarrying platform at two bluestone outcrops, dated to just before Stonehenge was built.",
+    "choices.B": "On Salisbury Plain, excavators found wooden sledges and lengths of rope, suited to loads as heavy as the bluestones, dated to just before Stonehenge was built.",
+    "choices.C": "In the Preseli Hills, researchers found two more outcrops whose rock closely matches the chemistry of bluestones standing at Stonehenge.",
+    "choices.D": "Between the Preseli Hills and Salisbury Plain, excavators found bluestone boulders lying along a single overland route, in ground laid down long before Stonehenge was built.",
+    "rationales.B": "Sledges on the plain would fit both accounts. In the geologists' version, builders still “gathered” stones scattered near the site, so this doesn't show who brought them from Wales.",
+    "rationales.C": "Both sides accept that the bluestones came from Wales. Another chemical match confirms the source, but the dispute “concerns only how the stones crossed the distance.”",
+    "rationales.D": "Boulders dropped along the way long before construction would fit glaciers moving the stones in an ice age. The archaeologists say that people moved them “shortly before setting them up.”",
+    "explanation": "Only the archaeologists' account has people removing the stones from Welsh outcrops around 5,000 years ago. Quarrying tools and a platform at the source, dated to just before construction, show extraction then, whereas glaciers would have moved the stones ages earlier."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0233": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Only the key set drivers against riders; now all four report both sides of the market from one city's data, so Saurel's ranking of the two effects decides.",
+   "patch": {
+    "choices.A": "In one city's data, driver numbers in surging areas rose sharply during surges, while ride requests there fell only slightly after fares rose.",
+    "rationales.A": "A large rise in drivers with a small drop in requests is just what Saurel describes: supply does most of the work and demand is secondary. This supports her.",
+    "choices.B": "In one city's data, ride requests in surging areas barely changed during surges, while driver numbers in quieter areas nearby fell sharply.",
+    "rationales.B": "Drivers leaving quieter areas fits Saurel's view that higher fares “draw working drivers from quieter parts of the city.” With requests steady, reduced demand can't explain shorter waits.",
+    "choices.D": "In one city's data, riders who saw a surge fare often closed the app, while off-duty drivers who saw one often headed for the busy area within minutes.",
+    "rationales.D": "Saurel accepts that some riders are discouraged, and off-duty drivers heading for the busy area is the effect she stresses. Nothing here shows that the lost requests matter more."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-1006": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only finding about timing and cause; now the others include its counterpart and an equally pointed after-the-fact finding, so the direction of Echols's claim matters.",
+   "patch": {
+    "choices.A": "The neighborhoods that now have associations were waiting about as long for repairs as the others before the associations formed.",
+    "rationales.A": "If the two groups waited equally long until associations formed, the associations look more likely to be the cause of the gap. This supports Echols.",
+    "choices.B": "The neighborhoods whose associations broke up were waiting about nine days longer for repairs within a year of losing them.",
+    "rationales.B": "Losing the advantage along with the association is what Echols's explanation predicts, so this supports her claim that the associations are the reason for faster repairs.",
+    "choices.D": "The neighborhoods with associations gave the city's repair work about the same ratings as the neighborhoods without them did.",
+    "rationales.D": "Echols's argument is about how soon repairs were made, which she took from city records. The text says nothing about how residents rated the work, and equal ratings wouldn't change the nine-day gap or its cause."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-1007": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was one of only two choices with a clear contrast, and car ownership ran through three choices.",
+   "patch": {
+    "choices.A": "In the affected precincts, turnout barely changed where nearly every household had a car and fell sharply where few did.",
+    "choices.B": "In the affected precincts, turnout barely changed where the trip grew by a few blocks and fell sharply where it grew by miles.",
+    "choices.C": "In the affected precincts, turnout barely changed where nearly every household had been told of the move and fell sharply where few had.",
+    "choices.D": "In the affected precincts, turnout barely changed where nearly every resident had voted in past elections and fell sharply where few had.",
+    "rationales.B": "This makes distance itself the thing that kept people from voting. Tran argues that distance did not discourage most people and that the drop came mainly from residents without a car.",
+    "rationales.C": "This would suggest that people stayed home because they didn't know where to vote. Tran blames the longer trip for residents without a car, and the text never mentions notices.",
+    "rationales.D": "This would tie the drop to voting habits. Tran says that turnout fell mainly among residents “who did not have a car,” and this finding says nothing about cars.",
+    "explanation": "Tran accepts that turnout fell and limits the effect mainly to one group, residents without a car. Support must therefore split the affected precincts by car ownership and show the drop mostly on one side. Turnout that “barely changed” where nearly every household had a car but “fell sharply” where few did is that pattern. A split by the length of the trip would instead support the idea that distance itself kept people away, which Tran rejects."
+   },
+   "night": "1228"
+  },
+  "c-evidence-textual-001": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Only the key showed beetles getting water straight from droplets, so it stood out without the text.",
+   "patch": {
+    "choices.A": "Droplets form on dune grass on clear, still nights and then run down to beetles drinking at the base.",
+    "choices.B": "Droplets form on the backs of beetles facing foggy wind and then evaporate, cooling their bodies.",
+    "choices.D": "Droplets form on burrow walls from the breath of resting beetles and then are drunk before sunrise.",
+    "rationales.A": "Here the water forms on grass on clear nights. Okonjo's idea is that the beetles gather water from fog, on their own backs.",
+    "rationales.B": "If the droplets evaporate, the beetles don't drink them. Okonjo thinks that the droplets roll toward the mouth and serve as drinking water.",
+    "rationales.D": "This water comes from the beetles' own breath inside a burrow. Okonjo's hypothesis is about fog that collects on beetles' backs at the tops of dunes.",
+    "explanation": "Okonjo's hypothesis is that fog droplets collect on the beetle's back and roll toward its mouth. Observing droplets forming on the backs of beetles in foggy wind and running toward their mouths would directly confirm that process."
+   },
+   "night": "1228"
+  },
+  "c-evidence-textual-004": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only full image and its opening 'Yet' announced a turn; all four are now single lines, and only the poem shows that the small green fists are buds.",
+   "patch": {
+    "choices.C": "\"No leaf, no bird, no blossom there.\"",
+    "rationales.C": "This line shows only the orchard's bareness, the first half of the claim, and contains no hint of spring.",
+    "choices.D": "\"Small fists of green against the air.\"",
+    "explanation": "The claim combines two ideas: the orchard is bare, yet it holds the promise of spring. In the poem, the \"Small fists of green\" are the buds that \"lie curled\" in each twig, so the line shows new growth waiting inside the bare branches and illustrates that promise."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1841,7 +2000,8 @@
   "200",
   "201",
   "202",
-  "203"
+  "203",
+  "204"
  ],
  "ratings": {
   "c-evidence-textual-010": [
@@ -2255,7 +2415,21 @@
    "b-evidence-textual-0111",
    "b-evidence-textual-0127",
    "b-evidence-textual-0134",
-   "b-evidence-textual-0136"
+   "b-evidence-textual-0136",
+   "b-evidence-textual-0137",
+   "b-evidence-textual-0139",
+   "b-evidence-textual-0225",
+   "b-evidence-textual-0232",
+   "b-evidence-textual-0233",
+   "b-evidence-textual-1006",
+   "b-evidence-textual-1007",
+   "c-evidence-textual-001",
+   "c-evidence-textual-004",
+   "c-evidence-textual-005",
+   "c-evidence-textual-011",
+   "c-evidence-textual-012",
+   "c-evidence-textual-014",
+   "c-evidence-textual-016"
   ]
  }
 }
