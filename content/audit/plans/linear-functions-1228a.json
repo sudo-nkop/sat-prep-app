@@ -8,7 +8,7 @@
    "type": "mc",
    "subskill": "State what the slope of a described graph means in context, with the right size and the right units for each variable.",
    "stem": "Which statement is the best interpretation of the slope of the graph?",
-   "setup": "Science context, all in the prompt; the graph is described in words. 'In the $xy$-plane, the graph of a linear function gives the amount of electricity $y$, in kilowatt-hours, that a solar farm produces per day from $x$ square meters of solar panels. The graph passes through the points $(0, 0)$ and $(25, 20)$.' Then the stem. Choices, in this order: (A) 'For each additional kilowatt-hour of electricity produced per day, the area of the panels increases by $0.8$ square meter.' (B) 'For each additional square meter of panels, the electricity produced per day increases by $0.8$ kilowatt-hour.' (KEY) (C) 'For each additional square meter of panels, the electricity produced per day increases by $1.25$ kilowatt-hours.' (D) 'For each additional square meter of panels, the electricity produced per day increases by $20$ kilowatt-hours.' Don't use the pairing '1.25 square meters for each kilowatt-hour' anywhere as a choice: that statement is true.",
+   "setup": "Science context, all in the prompt; the graph is described in words. 'In the $xy$-plane, the graph of a linear function models the amount of electricity $y$, in kilowatt-hours, produced per day by $x$ square meters of solar panels at a certain location. The graph passes through the points $(0, 0)$ and $(25, 20)$.' Then the stem. Choices, in this order: (A) 'For each additional kilowatt-hour of electricity produced per day, the area of the panels increases by $0.8$ square meter.' (B) 'For each additional square meter of panels, the electricity produced per day increases by $0.8$ kilowatt-hour.' (KEY) (C) 'For each additional square meter of panels, the electricity produced per day increases by $1.25$ kilowatt-hours.' (D) 'For each additional square meter of panels, the electricity produced per day increases by $20$ kilowatt-hours.' Don't use the pairing '1.25 square meters for each kilowatt-hour' anywhere as a choice: that statement is true.",
    "solution": "Slope = change in y / change in x = (20 - 0)/(25 - 0) = 0.8. The y-axis carries kilowatt-hours per day and the x-axis carries square meters, so the slope is 0.8 kilowatt-hour per day for each additional square meter of panels.",
    "traps": [
     "Has the right number, 0.8, but swaps the two variables (the true figure per kilowatt-hour would be 1.25 square meters) -> choice A",
@@ -16,7 +16,11 @@
     "Reads the y-coordinate of the second point as the increase for one square meter, when it goes with 25 square meters -> choice D"
    ],
    "why_this_level": "One division, then match the number to its units. The variables and their units are stated outright. The coordinates are chosen with x greater than y, so the reversed division looks tidy.",
-   "unlike": "b-linear-functions-1002 (copper wire) asks for the rule M(x) = kx from one pair; here no rule is written, and the choices differ in units and meaning. c-linear-functions-003 and b-linear-functions-0016 read a slope off a given equation; here it comes from a graph. b-linear-functions-0042 and 0049 are about intercepts."
+   "unlike": "b-linear-functions-1002 (copper wire) asks for the rule M(x) = kx from one pair; here no rule is written, and the choices differ in units and meaning. c-linear-functions-003 and b-linear-functions-0016 read a slope off a given equation; here it comes from a graph. b-linear-functions-0042 and 0049 are about intercepts.",
+   "review": {
+    "ok": true,
+    "note": "Solved: slope 20/25 = 0.8 kWh per day per square meter, a realistic yield. A is false (true figure 1.25), so one key. Repaired: 25 square meters isn't a 'solar farm', so the prompt now says panels at a certain location."
+   }
   },
   {
    "id": "b-linear-functions-1012",
@@ -33,7 +37,11 @@
     "Doubles the 40 but leaves out the 250 already tagged, so it counts only the new ones, not the total -> $M(d) = 80d$"
    ],
    "why_this_level": "One idea (which number is the daily amount) and one multiplication. Nothing has to be solved.",
-   "unlike": "b-linear-functions-0020 and 0233 (PR) build a model from a start and a rate; here a model is given and a condition changes. b-linear-functions-0189 (level 3) works out how a price rise changes a profit in factored form and what follows from it; this is a single change, read directly."
+   "unlike": "b-linear-functions-0020 and 0233 (PR) build a model from a start and a rate; here a model is given and a condition changes. b-linear-functions-0189 (level 3) works out how a price rise changes a profit in factored form and what follows from it; this is a single change, read directly.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 80d + 250. All three traps reproduce their choices; 'total' and 'by June 1' rule out 80d and 80d + 500. No close match in the inventory."
+   }
   },
   {
    "id": "b-linear-functions-1013",
@@ -50,7 +58,11 @@
     "Treats the function as proportional: 8 for an input of 2 means 4 per unit, 4(11) -> enters 44"
    ],
    "why_this_level": "One idea and no real computation: equal outputs at two inputs mean slope 0. The two equal numbers are in plain sight.",
-   "unlike": "b-linear-functions-1001 (melting sample) chooses the equation T(t) = 63 from a story; here the zero slope must be seen in two points, and a value is asked for. c-linear-functions-004 and b-linear-functions-0162 extend a line with a nonzero slope. b-linear-equations-two-var-0004 asks for the equation of a horizontal line that is named as horizontal."
+   "unlike": "b-linear-functions-1001 (melting sample) chooses the equation T(t) = 63 from a story; here the zero slope must be seen in two points, and a value is asked for. c-linear-functions-004 and b-linear-functions-0162 extend a line with a nonzero slope. b-linear-equations-two-var-0004 asks for the equation of a horizontal line that is named as horizontal.",
+   "review": {
+    "ok": true,
+    "note": "Solved: slope 0, f(11) = 8. Traps 17, 0 and 44 checked. Zero slope from two points isn't in the skill yet."
+   }
   },
   {
    "id": "b-linear-functions-1014",
@@ -67,7 +79,11 @@
     "Sees that a difference is needed but swaps input and output -> $B(900) - B(0) = 12$"
    ],
    "why_this_level": "One translation from words. The prompt states what the input and output are and that the collection didn't start at zero, so each wrong choice is ruled out openly.",
-   "unlike": "c-linear-functions-017 (level 3, reservoir) gives W(t + 5) - W(t) = -90 and asks what it means; this goes from words to notation with fixed inputs. b-linear-functions-0014 interprets one value, F(5) = 18.80. b-linear-functions-0064 computes with differences and has no context."
+   "unlike": "c-linear-functions-017 (level 3, reservoir) gives W(t + 5) - W(t) = -90 and asks what it means; this goes from words to notation with fixed inputs. b-linear-functions-0014 interprets one value, F(5) = 18.80. b-linear-functions-0064 computes with differences and has no context.",
+   "review": {
+    "ok": true,
+    "note": "Solved: B(12) - B(0) = 900. The nonzero starting collection rules out B(12) = 900; B(900) reads 900 as weeks. Keep the sentence about the books at opening: the key depends on it."
+   }
   },
   {
    "id": "b-linear-functions-1015",
@@ -84,7 +100,11 @@
     "Takes 15x + 60 as two daily amounts added together; that situation is 75x -> choice D"
    ],
    "why_this_level": "One idea: the constant is the amount at x = 0 and the coefficient is the daily change. Each wrong situation fails at x = 0 or x = 1.",
-   "unlike": "b-linear-functions-0020, 0233 (PR) and 0032 go from a situation to an equation; b-linear-functions-0002 interprets one number. No question in the skill gives the function and asks which situation it models. b-nonlinear-functions-0036 only asks which situation is exponential."
+   "unlike": "b-linear-functions-0020, 0233 (PR) and 0032 go from a situation to an equation; b-linear-functions-0002 interprets one number. No question in the skill gives the function and asks which situation it models. b-nonlinear-functions-0036 only asks which situation is exponential.",
+   "review": {
+    "ok": true,
+    "note": "Solved: the four situations give 15x + 60, 60x + 15, 60 - 15x and 75x, all different. The function-to-situation direction is new in the skill."
+   }
   },
   {
    "id": "b-linear-functions-1016",
@@ -92,8 +112,8 @@
    "difficulty": 1,
    "type": "mc",
    "subskill": "Compare the rates of several decreasing linear functions by the size of the coefficient, not its sign or the constant term.",
-   "stem": "At which station is the depth of the snow decreasing at the greatest rate?",
-   "setup": "Passage: a table in pipe format, with no separator row: header | Station | Depth of snow (centimeters) |; rows | $P$ | $p(d) = 120 - 5d$ |; | $Q$ | $q(d) = 84 - 7d$ |; | $R$ | $r(d) = 45 - 6d$ |; | $S$ | $s(d) = 80 - 2d$ |. Prompt: 'The table shows functions that model the depth of the snow, in centimeters, at four mountain stations $d$ days after April 1, until the snow at each station has melted.' Then the stem. Choices in this order: (A) Station $P$; (B) Station $Q$ (KEY); (C) Station $R$; (D) Station $S$.",
+   "stem": "According to the functions, at which station is the depth of the snow decreasing at the greatest rate?",
+   "setup": "Passage: a table in pipe format, with no separator row: header | Station | Depth after $d$ days (centimeters) |; rows | $P$ | $p(d) = 120 - 5d$ |; | $Q$ | $q(d) = 84 - 7d$ |; | $R$ | $r(d) = 45 - 6d$ |; | $S$ | $s(d) = 80 - 2d$ |. Prompt: 'The table shows functions that model the depth of the snow, in centimeters, at four mountain stations $d$ days after April 1, until the snow at each station has melted.' Then the stem. Choices in this order: (A) Station $P$; (B) Station $Q$ (KEY); (C) Station $R$; (D) Station $S$.",
    "solution": "In a model of the form a - rd, the depth goes down by r centimeters each day and a is only the depth on April 1. The daily decreases are 5, 7, 6 and 2 centimeters. The greatest is 7, at station Q.",
    "traps": [
     "Picks the greatest number in the table, the depth of 120 centimeters on April 1 -> Station P",
@@ -101,7 +121,11 @@
     "Compares the slopes -5, -7, -6 and -2 as signed numbers and takes the greatest, -2, which is the slowest decrease -> Station S"
    ],
    "why_this_level": "One idea and no computation: read the daily change in each row. 'Decreasing at the greatest rate' is a plain question once the constant is set aside.",
-   "unlike": "b-linear-functions-1006 compares two functions on rate and starting value, one of them from a table of values, and needs work. b-linear-functions-0106, 0093 and 0190 ask when two quantities meet. b-linear-functions-0039 is about direction and the origin, not size. No question in the skill ranks several rates."
+   "unlike": "b-linear-functions-1006 compares two functions on rate and starting value, one of them from a table of values, and needs work. b-linear-functions-0106, 0093 and 0190 ask when two quantities meet. b-linear-functions-0039 is about direction and the origin, not size. No question in the skill ranks several rates.",
+   "review": {
+    "ok": true,
+    "note": "Solved: daily decreases 5, 7, 6, 2, so Q. Melt times 24, 12, 7.5 and 40 days, so trap R holds. Repaired: clearer column header, and the stem now refers to the functions."
+   }
   },
   {
    "id": "b-linear-functions-1017",
@@ -118,7 +142,11 @@
     "Reverses the relationship: takes the window to be 20 more than twice the fabric, w = 2F + 20, and solves for F -> $F(w) = \\frac{1}{2}w - 10$"
    ],
    "why_this_level": "One sentence to translate, with the order of the operations given by the words. Testing one window width settles it.",
-   "unlike": "b-linear-functions-0020 and 0233 (PR) are start plus rate times time; here nothing changes over time and the order 'double, then add' is what is tested. b-linear-equations-one-var-0019 and 0040 use similar wording but give a value and solve for the unknown."
+   "unlike": "b-linear-functions-0020 and 0233 (PR) are start plus rate times time; here nothing changes over time and the order 'double, then add' is what is tested. b-linear-equations-one-var-0019 and 0040 use similar wording but give a value and solve for the unknown.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 2w + 20; w = 2F + 20 does give F = w/2 - 10. Each trap is a common translation slip. Realistic for curtain fabric."
+   }
   },
   {
    "id": "b-linear-functions-1018",
@@ -126,7 +154,7 @@
    "difficulty": 2,
    "type": "mc",
    "subskill": "Choose the equivalent form of a linear function that shows the output for a stated input as a constant.",
-   "stem": "Which of the following equivalent forms of $V(w)$ displays, as a constant or coefficient, the number of words the student is expected to know after $10$ weeks?",
+   "stem": "Which of the following equivalent forms of $V(w)$ displays, as a constant or coefficient, the number of words the student is expected to know $10$ weeks after the course begins?",
    "setup": "Prompt: 'The function $V(w) = 12w + 150$ gives the number of words of Portuguese that a student is expected to know $w$ weeks after a course begins.' Then the stem. All four choices are equal to 12w + 150 for every w. In this order: (A) $V(w) = 10(1.2w + 15)$; (B) $V(w) = 12(w + 10) + 30$; (C) $V(w) = 12(w - 10) + 270$ (KEY); (D) $V(w) = 12(w + 12.5)$. Say in the explanation that all four are equivalent, so the question is only what each one shows. Don't add $270 - 12(10 - w)$ or any other form that contains 270.",
    "solution": "After 10 weeks the number is V(10) = 12(10) + 150 = 270, so the form has to show 270. In 12(w - 10) + 270 the first term is 0 when w = 10, which leaves 270. Check: 12w - 120 + 270 = 12w + 150.",
    "traps": [
@@ -135,7 +163,11 @@
     "Factors out the 12 because that is the usual way to 'show' something; this form shows the input that makes V equal 0, w = -12.5 -> $V(w) = 12(w + 12.5)$"
    ],
    "why_this_level": "Two ideas: find or picture V(10), then see which form lets the variable term vanish at w = 10. The sign in w + 10 is the common slip, and since every choice is equivalent, expanding them doesn't separate them.",
-   "unlike": "b-linear-functions-0237 (PR, drone) gives 60 + 4(t - 12) and asks what 60 means; here the form has to be chosen. b-linear-functions-0009 finds a y-intercept from 4(x - 3) + 2. b-nonlinear-functions-0077, 0125 and 0138 ask for the form that shows a minimum or maximum of a quadratic."
+   "unlike": "b-linear-functions-0237 (PR, drone) gives 60 + 4(t - 12) and asks what 60 means; here the form has to be chosen. b-linear-functions-0009 finds a y-intercept from 4(x - 3) + 2. b-nonlinear-functions-0077, 0125 and 0138 ask for the form that shows a minimum or maximum of a quadratic.",
+   "review": {
+    "ok": true,
+    "note": "Checked by computer: all four forms equal 12w + 150; V(10) = 270 is displayed only in 12(w - 10) + 270. Repaired: the stem now says '10 weeks after the course begins', to match the prompt."
+   }
   },
   {
    "id": "b-linear-functions-1019",
@@ -152,7 +184,11 @@
     "Adds the two functions instead of subtracting -> $E(m) = 1{,}520 - 10m$"
    ],
    "why_this_level": "Two steps: see that e-books are the total minus the printed copies, then subtract an expression with a negative term. The sign slip lands on a listed choice.",
-   "unlike": "b-linear-functions-0110 has a profit whose three terms are given. c-linear-functions-016 adds 2x to a function found from two points. b-linear-functions-0106 and 0093 ask when two quantities are equal; nothing is solved here. b-two-variable-data-0204 multiplies a total by a fraction."
+   "unlike": "b-linear-functions-0110 has a profit whose three terms are given. c-linear-functions-016 adds 2x to a function found from two points. b-linear-functions-0106 and 0093 ask when two quantities are equal; nothing is solved here. b-two-variable-data-0204 multiplies a total by a fraction.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 280 + 20m, checked at m = 0, 10 and 30; printed sales stay positive (170) through m = 30. Each sign slip gives its choice."
+   }
   },
   {
    "id": "b-linear-functions-1020",
@@ -169,7 +205,11 @@
     "Subtracts the number of seconds from the starting mass, as if 1 metric ton burned per second -> enters 490"
    ],
    "why_this_level": "Two or three steps with one translation: what each intercept means, the rate, then the amount left. The amount burned, 225, is the natural place to stop too early.",
-   "unlike": "b-linear-functions-0112 asks only for a slope from two intercepts, with no context. b-linear-functions-0042 asks what an x-intercept means. b-linear-functions-0107 (laptop battery) starts from two readings and looks for the time of zero; here the time of zero is given and a value in between is asked for. b-linear-functions-0249 (PR) has a tank as fractions."
+   "unlike": "b-linear-functions-0112 asks only for a slope from two intercepts, with no context. b-linear-functions-0042 asks what an x-intercept means. b-linear-functions-0107 (laptop battery) starts from two readings and looks for the time of zero; here the time of zero is given and a value in between is asked for. b-linear-functions-0249 (PR) has a tank as fractions.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 540 - 4.5(50) = 315. Mass and burn time are realistic for a large solid booster. Traps 225, 4.5 and 490 checked."
+   }
   },
   {
    "id": "b-linear-functions-1021",
@@ -186,24 +226,32 @@
     "Handles the new start correctly but divides by 12, as if there were less growth in a year than in a month -> $R(y) = \\frac{a}{12}y + 6a + b$"
    ],
    "why_this_level": "The answer is in terms of other constants, and two changes have to be linked: a unit and a starting date. The shortcut 'multiply the rate by 12' gives a listed choice, and doing both changes in the wrong order gives another. With letters for the numbers there is nothing to graph directly.",
-   "unlike": "b-linear-functions-0161 shifts the start to a calendar year, with numbers and no change of unit. b-linear-functions-0075 and 0074 change hours to minutes with numbers and no shift. b-linear-functions-0181 has f(2x - 3) with no context and solves for constants."
+   "unlike": "b-linear-functions-0161 shifts the start to a calendar year, with numbers and no change of unit. b-linear-functions-0075 and 0074 change hours to minutes with numbers and no shift. b-linear-functions-0181 has f(2x - 3) with no context and solves for constants.",
+   "review": {
+    "ok": true,
+    "note": "Checked: N(12y + 6) = 12ay + 6a + b. Each trap reproduces its choice, and the shortcut 12ay + b fails at y = 0. Level 3 is fair: constants plus two linked changes."
+   }
   },
   {
    "id": "b-linear-functions-1022",
    "replaces": "b-linear-functions-0225",
    "difficulty": 3,
    "type": "free-response",
-   "subskill": "See that in a linear model with a fixed part, two separate charges contain the fixed part twice, and use that to find a value for a doubled input.",
-   "stem": "What is the charge, in dollars, for sending one $24$-kilogram package?",
-   "setup": "Prompt: 'The amount a courier charges to send one package is a linear function of the mass of the package. Sending a $5$-kilogram package and a $7$-kilogram package separately costs a total of $\\$34.00$. Sending one $12$-kilogram package costs $\\$27.50$.' Then the stem. Answer 48.5; accept ['48.50', '97/2']. No choices. Don't mention a fixed fee in the prompt.",
-   "solution": "Let the charge for x kilograms be f(x) = mx + b. The two packages cost (5m + b) + (7m + b) = 12m + 2b = 34, and the single one costs 12m + b = 27.5. Subtracting gives b = 6.5: the only difference is that the fixed part is paid twice. A 24-kilogram package costs 24m + b = 2(12m + b) - b = 2(27.5) - 6.5 = 48.5. The rate isn't needed (it is 1.75 dollars per kilogram). Check: 5 kg costs 15.25, 7 kg costs 18.75, together 34; 12 kg costs 27.50; 24 kg costs 48.50.",
+   "subskill": "See that when a fixed total mass is split into packages, only the fixed part of a linear charge is repeated, and use that to find the total for another number of packages.",
+   "stem": "What is the total charge, in dollars, for sending $7$ separate packages whose masses add up to $20$ kilograms?",
+   "setup": "Prompt: 'The amount a courier charges to send one package is a linear function of the mass of the package. Sending one $20$-kilogram package costs $\\$41.50$. Sending $4$ separate packages whose masses add up to $20$ kilograms costs a total of $\\$61.00$.' Then the stem. Answer 80.5; accept ['80.50', '161/2']. No choices. Don't mention a fixed fee in the prompt, and don't give the masses of the separate packages: the total doesn't depend on them, and the explanation should say why.",
+   "solution": "Let the charge for x kilograms be f(x) = mx + b. One 20-kilogram package costs 20m + b = 41.5. Four packages with masses p, q, r and s cost m(p + q + r + s) + 4b = 20m + 4b = 61, however the 20 kilograms are split. Subtracting gives 3b = 19.5, so b = 6.5. Seven packages cost 20m + 7b, which is 3b more than four: 61 + 3(6.5) = 80.5. The rate isn't needed (it is 1.75 dollars per kilogram). Check: 20(1.75) = 35, and 35 + 6.5 = 41.5, 35 + 26 = 61, 35 + 45.5 = 80.5.",
    "traps": [
-    "The shortcut: twice the mass costs twice as much, 2(27.50), which charges the fixed part twice -> enters 55",
-    "Finds the difference 6.50 but adds it to 55 instead of taking it off -> enters 61.5",
-    "Doubles only the part that depends on mass, 2(21), and leaves out the fixed part -> enters 42"
+    "The shortcut: takes the total as proportional to the number of packages, 61/4 = 15.25 each, 7(15.25) -> enters 106.75 (or a shortened form of it)",
+    "Finds b = 6.5 but adds seven of them to the 41.50, which already contains one -> enters 87",
+    "Divides the extra 19.50 by 4 packages instead of the 3 extra ones, 4.875, and adds three of those to 61 -> enters 75.625 (or a shortened form of it)"
    ],
-   "why_this_level": "The total for two packages has to be turned into f(5) + f(7), which has the constant twice; that one insight links the two conditions. The natural shortcut, doubling the $27.50, gives $55. No two points of the graph are given, so nothing can be plotted until the condition is written as an equation.",
-   "unlike": "b-linear-functions-0121 gives f(1) + f(3) and a difference that hands over the slope, with no context; here comparing f(5) + f(7) with f(12) isolates the constant. b-linear-functions-0167 and 0221 use average cost per unit. b-linear-functions-0202 has two rates. b-linear-functions-1010 uses percent increases. b-linear-systems-0188 has three separate fees to solve for."
+   "why_this_level": "A condition has to be turned into an equation: whatever the split, the mass part of the charge stays at 20m while the constant is repeated once per package. The masses are deliberately not given, so f can't be evaluated or plotted from the prompt. Scaling the $61 by 7/4 fails because the mass doesn't grow, and counting 4 or 7 extra fixed parts instead of 3 or 6 fails too.",
+   "unlike": "b-linear-functions-0222 (bathroom scale) also has a constant counted twice, but there one difference gives b and a test weight gives the slope, and an input is asked for; here the total input is held fixed, the constant is repeated 4 and 7 times, no single mass is known, and a total is asked for. b-linear-functions-0121 gives f(1) + f(3) and a slope condition, with no context. b-linear-functions-0167 and 0221 use average cost per unit. b-linear-systems-0188 has three separate fees to solve for.",
+   "review": {
+    "ok": true,
+    "note": "The first version (f(5) + f(7) against f(12)) used the same idea as b-linear-functions-0222, which the plan had missed. Repaired: the total mass is fixed and the number of packages changes, so the constant is repeated 4 and then 7 times. Computed answer 80.5 with b = 6.5 and rate 1.75; it holds for any split of the mass. Build from the new setup, stem and traps."
+   }
   }
  ]
 }
