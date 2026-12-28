@@ -46,7 +46,8 @@ What we learned about running it:
 
 ## Rules settled along the way
 
-- **Repeats.** A maths template may appear twice; the third copy goes. In reading and conventions only a retold passage
+- **Repeats.** A maths template may appear twice; the third copy goes. A copy that exists only in an unmerged pull request
+  doesn't count as the one that stays (`apply` enforces this). In reading and conventions only a retold passage
   counts as a repeat. Sharing a grammar rule, a goal type or a reasoning pattern doesn't.
 - **Scope.** Two-draw probability, 1.5 × IQR outliers, contest puzzles and adverb or comparative forms are out.
 - **Originality.** Planners who are told which exam forms are missing tend to rebuild official questions from memory.
@@ -70,6 +71,37 @@ What changed because of it:
   (`weak <batch>`, then `submit <batch> trim`), the quick model guesses again, whatever it still gets with confidence is
   reworked (`weak <batch> --left`), and a second agent solves the new version blind and judges it (`confirm`). The text, the
   question and the right answer stay, so the ID stays.
+- A third agent then hunts for second right answers in every repaired question, because that is the risk of making wrong
+  choices sound sensible. It found about one real one per hundred, and small slips in about one in twenty. Those went
+  through `weakbatches --findings` and another confirmation.
+
+@@RESULT@@
+
+**Second look.** 1,890 questions were solved and judged again by fresh agents: every hard question outside those six
+skills, and all of vocabulary, transitions and synthesis. 195 were repaired and 23 cut (12%), against 8 of 67 in a pilot. The first
+pass had missed second defensible answers in transitions ("indeed" and "for example" often fit a second reading) and
+vocabulary ("insoluble" for a problem unsolved for 350 years), and maths questions that elimination settles.
+
+**New questions** went where a full practice test would start repeating itself soonest, not in equal numbers per skill. That is
+Advanced Math first (above all easy ones), then the Craft and Structure and Expression of Ideas skills, then easy Algebra.
+Data analysis and grammar have plenty.
+
+Checked and clean, so nobody needs to repeat it: the rationales of easy and medium maths (76 questions, every described
+mistake carried out, none wrong), the accepted forms of all typed answers, and Synthesis choices without their goal (guessed
+at chance level). A scan for two choices that are the same expression in disguise found four questions, now repaired.
+
+@@END@@
+
+Next, in this order:
+
+1. Finish anything left in `content/bank/incoming/` and the reviews listed under "How the night ended".
+2. Second look at the questions that have had only one: easy and medium maths and grammar, about 3,400
+   (`nightly.py again --level 1,2 --topics ...`). Expect fewer finds than the 12% on hard ones.
+3. `nightly.py cover --night <MMDD>`, then repair what is still guessed with confidence. Three evidence questions state the
+   whole claim in the stem and need a new stem or text, not new choices: c-evidence-textual-007 and two others noted there.
+4. Modifiers: the right answer is the shortest choice in 56% of questions (25% is chance). Lengthen keys or shorten wrong
+   choices.
+5. More replacements while the bank with the open pull requests stays under about 7,200, scarcest skills first.
 
 
 First pass over all 6,307 live questions that pull request 121 doesn't touch: done. Every question was solved blind; every
@@ -90,22 +122,3 @@ What the audit found most:
 How the night ended: 5,853 live questions (6,678 on `main`), 1,056 cut, 761 fixed, 1,031 relabelled, 230 added. The
 last allowance ran out at about 08:30, so the final round of replacements stopped partway. `check_questions.py`,
 `content_check.js` (9 of 9) and `practice.js` (103 of 103) all pass on this bank.
-
-Next, in this order:
-
-1. **Check the 83 maths drafts in `content/bank/incoming/`** (14 files, not in the live bank). They follow approved
-   blueprints, but no blind checker has seen them and some builders were cut off before their own final check. Fix what
-   `nightly.py lint <file>` reports first: five near-copies (`b-linear-inequalities-1015`, `-1017`, `b-linear-systems-1016`,
-   `-1022`, `b-nonlinear-functions-1017`) and a missing `domain` in `right-triangles-trig-1227bb`. Then `show <file> check1`
-   and `accept`.
-2. **Finish reviewing 41 new questions that are already in the bank.** They passed their blind checks but not the separate
-   search for look-alikes of known items: `b-boundaries-1001` to `-1011`, `b-evidence-textual-1001` to `-1010`,
-   `b-modifiers-1001` to `-1012`, `b-linear-equations-two-var-1011` to `-1016`, `b-lines-angles-triangles-1012` to `-1015`.
-   The 31 reading ones also need their real-world facts checked against sources. Of the new questions already reviewed, 6 of
-   195 were dropped at the first step, and 3 of 30 passages needed a detail softened at the second.
-3. Review the 72 blueprints nobody has read yet (`content/audit/plans/*-1227b.json` for central-ideas, cross-text,
-   evidence-quantitative, evaluating-claims, one-variable-data, probability and sample-statistics). Their planners were cut
-   off, so treat them as drafts.
-4. More replacements for the smallest skills (`nightly.py jobs`). `content/audit/sweeps/` says what each skill is missing.
-5. Second pass on the hard reading questions: two defensible answers and wrong choices nobody would pick.
-6. Even out the length of the choices in evidence-textual and rhetorical-synthesis, where the key is too often a long one.

@@ -131,9 +131,7 @@
    "b-two-variable-data-0104",
    "b-two-variable-data-0166"
   ],
-  "1228": [
-   "b-two-variable-data-0254"
-  ]
+  "1228": []
  },
  "changed": {
   "c-two-variable-data-001": {
@@ -1316,6 +1314,18 @@
    "patch": {
     "prompt": "The least-squares line of best fit for the five data points $(1, 5)$, $(2, 5)$, $(4, 7)$, $(5, 9)$, and $(8, k)$, where $k$ is a constant, is $y = 2x + 1$. A least-squares line always passes through the point whose coordinates are the mean of the $x$-values and the mean of the $y$-values. What is the value of $k$?",
     "explanation": "The mean of the $x$-values is $\\frac{1 + 2 + 4 + 5 + 8}{5} = 4$, and the mean of the $y$-values is $\\frac{5 + 5 + 7 + 9 + k}{5} = \\frac{26 + k}{5}$. The line passes through the mean point, so the mean of the $y$-values is $2(4) + 1 = 9$. Then $26 + k = 45$, so $k = 19$. Substituting $x = 8$ into the line gives $17$, but that is the predicted value, not the actual one: a data point does not have to lie on the line of best fit. Here the residual for $x = 8$ is $19 - 17 = 2$."
+   },
+   "night": "1228"
+  },
+  "b-two-variable-data-0254": {
+   "verdict": "fix",
+   "flags": [
+    "near-duplicate",
+    "wrong-skill"
+   ],
+   "why": "Wrong-skill is right: there is no data or fitting, only a line meeting a parabola once. The duplicate isn't established: the tool marks nonlinear-equations-0210 as not live, and its text command returns a different question under that ID (x^2 + y = 40, y = 4). The live relative, 0121, has other numbers (m = 7) and gives the sign of m, while here the solver must reject m = 14 because its double root x = -3 is negative. That is a pair, which the template rule allows. I checked m = 2 as the only answer, so refile it. If the open-PR version of 0210 with y = mx - 6 lands, that one should go instead.",
+   "patch": {
+    "topic": "nonlinear-equations"
    },
    "night": "1228"
   }
