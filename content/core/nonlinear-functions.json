@@ -188,14 +188,14 @@
    "choices": {
     "A": "$-1$",
     "B": "$-5$",
-    "C": "$1$",
+    "C": "$-9$",
     "D": "$8$"
    },
    "answer": "A",
    "explanation": "The vertex is at $x = 2$, and the parabola is symmetric about the line $x = 2$. The intercept $(5, 0)$ is 3 units to the right of the axis, so the other intercept is 3 units to the left, at $x = -1$. (Indeed $9a - 18 = 0$ gives $a = 2$, and $f(-1) = 2(9) - 18 = 0$.)",
    "rationales": {
     "B": "This reflects 5 across the $y$-axis instead of across the axis of symmetry $x = 2$.",
-    "C": "This is 1 unit from the axis instead of 3; $f(1) = 2(1) - 18 = -16$.",
+    "C": "This misreads the sign in $(x - 2)^2$ and takes the axis of symmetry to be $x = -2$. Reflecting 5 across that line gives $-2 - 7 = -9$.",
     "D": "This adds 3 to 5 instead of reflecting across $x = 2$."
    },
    "source": "original"
@@ -269,10 +269,10 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "A quadratic function $f$ has its vertex at $(3, -4)$, and its graph in the $xy$-plane passes through $(0, 5)$. What is the value of $f(7)$?",
+   "prompt": "A quadratic function $f$ has its vertex at $(3, -20)$, and its graph in the $xy$-plane passes through $(0, -2)$. What is the value of $f(7)$?",
    "type": "free-response",
    "answer": "12",
-   "explanation": "Write $f(x) = a(x - 3)^2 - 4$. Since $f(0) = 5$, $9a - 4 = 5$, so $a = 1$. Then $f(7) = (7 - 3)^2 - 4 = 16 - 4 = 12$. As a check, the graph is symmetric about $x = 3$, so $f(6) = f(0) = 5$, and $f(7)$ must be greater than 5.",
+   "explanation": "Write $f(x) = a(x - 3)^2 - 20$, where $a$ is not known yet. The point $(0, -2)$ gives $a(0 - 3)^2 - 20 = -2$, so $9a = 18$ and $a = 2$. Then $f(7) = 2(7 - 3)^2 - 20 = 2(16) - 20 = 12$. Leaving out $a$ and using $(x - 3)^2 - 20$ would give $-4$, but that parabola passes through $(0, -11)$, not $(0, -2)$.",
    "source": "original"
   },
   {
@@ -295,29 +295,6 @@
     "A": "This is the value of $k$, not a zero of the function.",
     "B": "This takes the square root of $k$ instead of using the distance from the vertex, $\\sqrt{20}$.",
     "D": "This forgets to divide $6 \\pm \\sqrt{80}$ by 2 in the quadratic formula for one of the terms."
-   },
-   "source": "original"
-  },
-  {
-   "id": "c-nonlinear-functions-030",
-   "tier": "core",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The function $f$ is defined by $f(x) = x^2 - 4x$. The function $g$ is defined by $g(x) = f(x - 2) + 3$. What are the coordinates of the vertex of the graph of $y = g(x)$ in the $xy$-plane?",
-   "choices": {
-    "A": "$(4, -1)$",
-    "B": "$(0, -7)$",
-    "C": "$(0, -1)$",
-    "D": "$(4, -7)$"
-   },
-   "answer": "A",
-   "explanation": "Completing the square, $f(x) = (x - 2)^2 - 4$, so the vertex of $f$ is $(2, -4)$. Replacing $x$ with $x - 2$ shifts the graph 2 units right, and adding 3 shifts it 3 units up, so the vertex of $g$ is $(2 + 2, -4 + 3) = (4, -1)$.",
-   "rationales": {
-    "B": "This shifts the graph left and down, reversing both shifts.",
-    "C": "This shifts the graph left; replacing $x$ with $x - 2$ moves a graph to the right.",
-    "D": "This shifts the graph down by 3 instead of up."
    },
    "source": "original"
   }

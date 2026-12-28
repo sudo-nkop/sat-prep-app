@@ -1,0 +1,90 @@
+{
+ "questions": [
+  {
+   "id": "c-nonlinear-functions-030",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x) = x^2 - 4x$. The function $g$ is defined by $g(x) = f(x - 2) + 3$. What are the coordinates of the vertex of the graph of $y = g(x)$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(4, -1)$",
+    "B": "$(0, -7)$",
+    "C": "$(0, -1)$",
+    "D": "$(4, -7)$"
+   },
+   "answer": "A",
+   "explanation": "Completing the square, $f(x) = (x - 2)^2 - 4$, so the vertex of $f$ is $(2, -4)$. Replacing $x$ with $x - 2$ shifts the graph 2 units right, and adding 3 shifts it 3 units up, so the vertex of $g$ is $(2 + 2, -4 + 3) = (4, -1)$.",
+   "rationales": {
+    "B": "This shifts the graph left and down, reversing both shifts.",
+    "C": "This shifts the graph left; replacing $x$ with $x - 2$ moves a graph to the right.",
+    "D": "This shifts the graph down by 3 instead of up."
+   },
+   "source": "original",
+   "reject_reason": "[template] Moving a parabola's vertex by a horizontal and a vertical shift is already asked forward in 0045 and in reverse in 0223. This one adds only a routine completed square, and Desmos shows the vertex as soon as both functions are typed."
+  },
+  {
+   "id": "b-nonlinear-functions-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The function $g$ is defined by $g(x)=\\sqrt{k-2x}+\\sqrt{x-3}$, where $k$ is a constant. Exactly $5$ integer values of $x$ are in the domain of $g$. What is the greatest possible integer value of $k$?",
+   "answer": "15",
+   "explanation": "Both square roots must be real. From $x-3\\ge0$, $x\\ge3$; from $k-2x\\ge0$, $x\\le\\frac{k}{2}$. The domain is $3\\le x\\le\\frac{k}{2}$, whose integers start at $3$. Exactly $5$ integers means $3,4,5,6,7$ are included but $8$ is not: $7\\le\\frac{k}{2}<8$, so $14\\le k<16$. The greatest integer value of $k$ is $15$ (at $k=16$, $x=8$ would also be allowed, giving $6$ integers).",
+   "source": "original",
+   "reject_reason": "[not-sat-style] The domain of a sum of two radicals, narrowed to exactly five integers and then maximised over integer k, is a contest counting puzzle. The only obstacle is an endpoint count (15 versus 16 or 14), not a function idea the SAT tests, and no small edit changes that."
+  },
+  {
+   "id": "b-nonlinear-functions-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=x^2-2kx+3k+18$, where $k$ is a constant. For how many integer values of $k$ does the graph of $y=f(x)$ in the $xy$-plane lie entirely above the line $y=2x+12$?",
+   "choices": {
+    "A": "$6$",
+    "B": "Infinitely many",
+    "C": "$4$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "The graph lies entirely above the line exactly when $f(x)-(2x+12)>0$ for every $x$. That difference is $x^2-(2k+2)x+3k+6$, an upward-opening parabola, so it is always positive exactly when it has no real zeros: its discriminant must be negative. $(2k+2)^2-4(3k+6)<0$ simplifies to $4(k^2-k-5)<0$, so $k^2-k-5<0$. The roots of $k^2-k-5=0$ are $\\frac{1\\pm\\sqrt{21}}{2}\\approx-1.79$ and $2.79$, so $-1.79<k<2.79$. The integers are $-1$, $0$, $1$, and $2$: there are $4$.",
+   "rationales": {
+    "A": "This adds $2x$ instead of subtracting it when forming $f(x)-(2x+12)$, which leads to $k^2-5k-5<0$ and the six integers $0$ through $5$.",
+    "B": "This reverses the discriminant inequality; values of $k$ outside the interval make the parabola cross the line at two points.",
+    "D": "This finds when the graph lies above the $x$-axis, $k^2-3k-18<0$, ignoring the line $y=2x+12$ entirely."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] After the discriminant step the student must solve a quadratic inequality in the parameter, k^2-k-5<0, with irrational endpoints and then count integers between them. The SAT's no-intersection questions give a linear condition on the constant; this stacks a contest-style count on top and needs new numbers throughout to repair."
+  },
+  {
+   "id": "b-nonlinear-functions-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The graph of the quadratic function $g$ in the $xy$-plane has its vertex at $(1,4)$ and passes through the point $(3,-4)$. A function $f$ satisfies $g(x)=f(x+2)-3$ for all values of $x$. What is the value of $f(0)$?",
+   "choices": {
+    "A": "$-1$",
+    "B": "$-11$",
+    "C": "$-17$",
+    "D": "$5$"
+   },
+   "answer": "B",
+   "explanation": "First find $g$: $g(x)=a(x-1)^2+4$ and $g(3)=4a+4=-4$, so $a=-2$. Next, solve $g(x)=f(x+2)-3$ for $f$: replacing $x$ by $x-2$ gives $g(x-2)=f(x)-3$, so $f(x)=g(x-2)+3$. Then $f(0)=g(-2)+3=-2(-3)^2+4+3=-18+7=-11$. Equivalently, $f(0)=g(-2)+3$ because $g(-2)=f(0)-3$.",
+   "rationales": {
+    "A": "This applies the transformation to $g$ again instead of undoing it, using $f(x)=g(x+2)-3$, so $f(0)=g(2)-3=-1$.",
+    "C": "This undoes the horizontal shift correctly but subtracts $3$ again instead of adding it back, using $f(x)=g(x-2)-3$.",
+    "D": "This adds $3$ back but shifts the wrong way, using $f(x)=g(x+2)+3$, which gives $g(2)+3=5$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same maths as two that stay: build the quadratic g from given features, then undo a horizontal shift of 2 and a vertical shift to get f. 0217 even asks for the same f(0) with the same four sign-error choices, and 0223 uses the identical relation g(x)=f(x+2)-3."
+  }
+ ]
+}

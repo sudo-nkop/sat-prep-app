@@ -8,20 +8,16 @@
    "c-nonlinear-functions-012",
    "c-nonlinear-functions-016",
    "c-nonlinear-functions-017",
-   "c-nonlinear-functions-019",
    "c-nonlinear-functions-020",
    "c-nonlinear-functions-022",
    "c-nonlinear-functions-025",
    "c-nonlinear-functions-028",
-   "c-nonlinear-functions-030",
    "b-nonlinear-functions-0122",
    "b-nonlinear-functions-0124",
    "b-nonlinear-functions-0128",
-   "b-nonlinear-functions-0132",
    "b-nonlinear-functions-0135",
    "b-nonlinear-functions-0137",
    "b-nonlinear-functions-0139",
-   "b-nonlinear-functions-0140",
    "b-nonlinear-functions-0151",
    "b-nonlinear-functions-0153",
    "b-nonlinear-functions-0167",
@@ -33,13 +29,9 @@
    "b-nonlinear-functions-0186",
    "b-nonlinear-functions-0188",
    "b-nonlinear-functions-0191",
-   "b-nonlinear-functions-0192",
    "b-nonlinear-functions-0194",
-   "b-nonlinear-functions-0195",
    "b-nonlinear-functions-0198",
-   "b-nonlinear-functions-0199",
    "b-nonlinear-functions-0200",
-   "b-nonlinear-functions-0203",
    "b-nonlinear-functions-0213",
    "b-nonlinear-functions-0214",
    "b-nonlinear-functions-0215",
@@ -123,7 +115,8 @@
    "b-nonlinear-functions-0048",
    "b-nonlinear-functions-0050",
    "b-nonlinear-functions-0051"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-nonlinear-functions-001": {
@@ -251,18 +244,24 @@
   "c-nonlinear-functions-026": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "language"
    ],
-   "why": "The last sentence of the explanation says 'A parabola is symmetric about x = 3', which is not true of parabolas in general, and it compares f(7) with f(-1), a value nobody has been given, so the check leads nowhere. Use the given point instead.",
+   "why": "The last sentence of the explanation says 'A parabola is symmetric about x = 3', which is not true of parabolas in general, and it compares f(7) with f(-1), a value nobody has been given, so the check leads nowhere. Use the given point instead. / With vertex (3, -4) and point (0, 5) the leading coefficient is 1, so a student who forgets a and writes (x - 3)^2 - 4 still gets 12 without using the point. Vertex (3, -20) and point (0, -2) make a = 2; the answer stays 12 and the shortcut now gives -4.",
    "patch": {
-    "explanation": [
+    "explanation": "Write $f(x) = a(x - 3)^2 - 20$, where $a$ is not known yet. The point $(0, -2)$ gives $a(0 - 3)^2 - 20 = -2$, so $9a = 18$ and $a = 2$. Then $f(7) = 2(7 - 3)^2 - 20 = 2(16) - 20 = 12$. Leaving out $a$ and using $(x - 3)^2 - 20$ would give $-4$, but that parabola passes through $(0, -11)$, not $(0, -2)$.",
+    "prompt": [
      [
-      "A parabola is symmetric about $x = 3$, so $f(7)$ also equals $f(-1)$.",
-      "As a check, the graph is symmetric about $x = 3$, so $f(6) = f(0) = 5$, and $f(7)$ must be greater than 5."
+      "$(3, -4)$",
+      "$(3, -20)$"
+     ],
+     [
+      "$(0, 5)$",
+      "$(0, -2)$"
      ]
     ]
    },
-   "night": "1227"
+   "night": "1228"
   },
   "c-nonlinear-functions-027": {
    "verdict": "cut",
@@ -303,13 +302,22 @@
   "b-nonlinear-functions-0152": {
    "verdict": "fix",
    "flags": [
+    "ambiguous",
     "wrong-explanation"
    ],
-   "why": "The rationale for '1<x<4 only' blames a sign switch at every zero, but switching at every zero from a positive middle interval would also make x<-2 positive, so that mistake does not give this choice.",
+   "why": "The rationale for '1<x<4 only' blames a sign switch at every zero, but switching at every zero from a positive middle interval would also make x<-2 positive, so that mistake does not give this choice. / Alternating signs at every zero with the leading negative kept gives x<-2 or 1<x<4, not the choice -2<x<1 or x>4; that choice also needs the leading negative ignored. The stem 'for which of the following values' also makes 1<x<4 literally true, rescued only by an odd 'only'.",
    "patch": {
-    "rationales.B": "This stops at $x=1$, as if $p(x)$ could not be positive on the other side of that zero. The squared factor $(x-1)^2$ is positive on both sides of $x=1$, so $-2<x<1$ also works; for example, $p(0)=-(2)(1)(-4)=8>0$."
+    "rationales.B": "This stops at $x=1$, as if $p(x)$ could not be positive on the other side of that zero. The squared factor $(x-1)^2$ is positive on both sides of $x=1$, so $-2<x<1$ also works; for example, $p(0)=-(2)(1)(-4)=8>0$.",
+    "prompt": [
+     [
+      "For which of the following values of $x$ is $p(x)>0$?",
+      "Which of the following describes all values of $x$ for which $p(x)>0$?"
+     ]
+    ],
+    "choices.B": "$1<x<4$",
+    "rationales.D": "This ignores the leading negative sign and also assumes that the sign changes at every zero. In fact $p(x)$ is negative for $x>4$, and it does not change sign at $x=1$, because $(x-1)^2$ is never negative."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-nonlinear-functions-0169": {
    "verdict": "fix",
@@ -561,12 +569,16 @@
    "night": "1227"
   },
   "b-nonlinear-functions-0205": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "template"
    ],
-   "night": "1227"
+   "why": "Same maths as two that stay: build the quadratic g from given features, then undo a horizontal shift of 2 and a vertical shift to get f. 0217 even asks for the same f(0) with the same four sign-error choices, and 0223 uses the identical relation g(x)=f(x+2)-3.",
+   "dup_of": [
+    "b-nonlinear-functions-0217",
+    "b-nonlinear-functions-0223"
+   ],
+   "night": "1228"
   },
   "b-nonlinear-functions-0226": {
    "verdict": "relabel",
@@ -894,6 +906,101 @@
     "b-nonlinear-functions-0162"
    ],
    "night": "1227"
+  },
+  "b-nonlinear-functions-0132": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "A yearly loss of 27.1% (the stem's own three-year figure) or of 90% cannot fit a 27.1% loss over three years, so only 9% competes with 10%. Replacing 27.1% with the result of taking the cube root of 1.271 gives a second real rival.",
+   "patch": {
+    "choices.C": "$8.3\\%$",
+    "rationales.C": "This treats the change as growth: the cube root of $1.271$ is about $1.083$, which describes an increase of about $8.3\\%$ each year. For a decrease, the three-year factor is $1-0.271=0.729$."
+   },
+   "night": "1228"
+  },
+  "b-nonlinear-functions-0140": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem calls all four choices 'equivalent forms of the model', but only the keyed one is equivalent, as the rationales themselves say. The stem should ask for the function that is equivalent and shows the factor.",
+   "patch": {
+    "prompt": [
+     [
+      "Which of the following equivalent forms of the model shows, as a constant,",
+      "Which of the following is equivalent to the model and shows, as a constant,"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-nonlinear-functions-0192": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "$h$ and $k$ are both plainly positive from a one-line sketch, so two choices drop out at once and only $a+k$ competes with the key. Expressions whose sign really is undetermined make the student test each one.",
+   "patch": {
+    "choices.A": "$ah+k$",
+    "choices.B": "$k-h$",
+    "rationales.A": "This drops the square on $h$, so it is not $f(0)$, and its sign is not determined: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $ah+k=1$, which is positive.",
+    "rationales.B": "Both $h$ and $k$ are positive, but either can be larger: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $k-h=1$, which is positive."
+   },
+   "night": "1228"
+  },
+  "b-nonlinear-functions-0195": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The domain of a sum of two radicals, narrowed to exactly five integers and then maximised over integer k, is a contest counting puzzle. The only obstacle is an endpoint count (15 versus 16 or 14), not a function idea the SAT tests, and no small edit changes that.",
+   "night": "1228"
+  },
+  "b-nonlinear-functions-0199": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "After the discriminant step the student must solve a quadratic inequality in the parameter, k^2-k-5<0, with irrational endpoints and then count integers between them. The SAT's no-intersection questions give a linear condition on the constant; this stacks a contest-style count on top and needs new numbers throughout to repair.",
+   "night": "1228"
+  },
+  "b-nonlinear-functions-0203": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Since $f(1)/f(0)=b$, the choices $b>1$ and $f(1)/f(0)>1$ are the same statement, so both can be struck without any work on the conditions, leaving a two-way contest between opposite inequalities.",
+   "patch": {
+    "choices.D": "$a+b<0$",
+    "rationales.D": "This holds for some functions, such as $f(x)=-8(0.5)^x$, but not all: $f(x)=-0.1(0.5)^x$ also meets both conditions, and there $a+b=-0.1+0.5=0.4$, which is positive."
+   },
+   "night": "1228"
+  },
+  "c-nonlinear-functions-019": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation",
+    "weak-distractors"
+   ],
+   "why": "The choice 1 comes from no real mistake: its rationale only says it is 1 unit from the axis. The common slip, reading the axis as x = -2 from (x - 2), is missing and gives -9.",
+   "patch": {
+    "choices.C": "$-9$",
+    "rationales.C": "This misreads the sign in $(x - 2)^2$ and takes the axis of symmetry to be $x = -2$. Reflecting 5 across that line gives $-2 - 7 = -9$."
+   },
+   "night": "1228"
+  },
+  "c-nonlinear-functions-030": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Moving a parabola's vertex by a horizontal and a vertical shift is already asked forward in 0045 and in reverse in 0223. This one adds only a routine completed square, and Desmos shows the vertex as soon as both functions are typed.",
+   "dup_of": [
+    "b-nonlinear-functions-0045",
+    "b-nonlinear-functions-0223"
+   ],
+   "night": "1228"
   }
  },
  "notes": [
@@ -931,6 +1038,21 @@
    "night": "1227",
    "batch": "nonlinear-functions-07",
    "text": "Every key is right and the rationales check out, but the batch is almost all one-step level 1 work: plug in a number, compose at a number, read a zero or a vertex. The best items make the student interpret or connect: R(10)=800 with its input and output swaps, the values list where only p(3)=0 gives a factor, the two-direction vertex shift, and the exponential overtaking the line. The skill lacks easy and medium questions built on a graph or a table: reading an intercept, maximum or asymptote in context, matching an equation to a drawn curve, or finding a shifted function's value from a table. Replacements should use those, not more bare substitution or composition."
+  },
+  {
+   "night": "1228",
+   "batch": "nonlinear-functions-100",
+   "text": "The batch leans on parabolas with one or two unknown constants (vertex, zeros, maximum) and on exponential models with a changed time unit; the skill already has many of both. The best questions make one condition do the work: zeros k and k+6 with a fixed leading coefficient, a+b+c read as the value at x=1, a cubic that touches at one zero, and the exponential and line that meet at both 0 and 1. Several items labelled hard are two-step or settled by a graph. Missing are hard questions that start from a graph or a table, rational or radical functions with constants in context, and answers written in terms of constants."
+  },
+  {
+   "night": "1228",
+   "batch": "nonlinear-functions-101",
+   "text": "The batch leans on quadratics with an unknown constant, and on counting integers or summing 'all possible values', which feels like a contest when it is the only obstacle. Undoing g(x)=f(x-h)+k is over-supplied. The best items turn a graph or identity into structure: f(x)-g(x)=a(x-1)(x-5), matching 4x^2-12x+9 to a squared linear expression, and f(0) in terms of m and n; each wrong choice there is one real slip. In 'must be true' items, avoid choices that restate each other or the givens. Missing here: graphs and tables as stimulus, exponential models in context with a unit change, rational functions in context, and polynomial zeros read from a graph."
+  },
+  {
+   "night": "1228",
+   "batch": "nonlinear-functions-102",
+   "text": "This batch is almost all quadratics: vertex, axis of symmetry and shifts carry most of it, with single items on absolute value, rational and exponential functions. The best questions turn a condition into an equation and make the student reject a value (4, 5), use a restricted domain (8), or link an excluded input to no solution (10). Replacements should avoid more vertex translations and plain vertex-plus-point items. The skill could use constants in exponential and rational models, functions read from a table or graph, answers in terms of other constants, and leading coefficients other than 1, so that ignoring the coefficient gives a wrong answer."
   }
  ],
  "batches": [
@@ -941,12 +1063,15 @@
   "05",
   "06",
   "07",
-  "90"
+  "90",
+  "100",
+  "101",
+  "102"
  ],
  "ratings": {
   "c-nonlinear-functions-019": [
    3,
-   2,
+   1,
    2
   ],
   "c-nonlinear-functions-022": [
@@ -1002,7 +1127,7 @@
   "b-nonlinear-functions-0140": [
    3,
    2,
-   3
+   2
   ],
   "b-nonlinear-functions-0151": [
    3,
@@ -1108,6 +1233,76 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-nonlinear-functions-0095",
+   "b-nonlinear-functions-0097",
+   "b-nonlinear-functions-0106",
+   "b-nonlinear-functions-0122",
+   "b-nonlinear-functions-0124",
+   "b-nonlinear-functions-0127",
+   "b-nonlinear-functions-0128",
+   "b-nonlinear-functions-0129",
+   "b-nonlinear-functions-0132",
+   "b-nonlinear-functions-0135",
+   "b-nonlinear-functions-0137",
+   "b-nonlinear-functions-0139",
+   "b-nonlinear-functions-0140",
+   "b-nonlinear-functions-0151",
+   "b-nonlinear-functions-0152",
+   "b-nonlinear-functions-0153",
+   "b-nonlinear-functions-0167",
+   "b-nonlinear-functions-0168",
+   "b-nonlinear-functions-0181",
+   "b-nonlinear-functions-0182",
+   "b-nonlinear-functions-0183",
+   "b-nonlinear-functions-0184",
+   "b-nonlinear-functions-0186",
+   "b-nonlinear-functions-0187",
+   "b-nonlinear-functions-0188",
+   "b-nonlinear-functions-0191",
+   "b-nonlinear-functions-0192",
+   "b-nonlinear-functions-0193",
+   "b-nonlinear-functions-0194",
+   "b-nonlinear-functions-0195",
+   "b-nonlinear-functions-0197",
+   "b-nonlinear-functions-0198",
+   "b-nonlinear-functions-0199",
+   "b-nonlinear-functions-0200",
+   "b-nonlinear-functions-0201",
+   "b-nonlinear-functions-0203",
+   "b-nonlinear-functions-0204",
+   "b-nonlinear-functions-0205",
+   "b-nonlinear-functions-0211",
+   "b-nonlinear-functions-0213",
+   "b-nonlinear-functions-0214",
+   "b-nonlinear-functions-0215",
+   "b-nonlinear-functions-0216",
+   "b-nonlinear-functions-0217",
+   "b-nonlinear-functions-0218",
+   "b-nonlinear-functions-0219",
+   "b-nonlinear-functions-0220",
+   "b-nonlinear-functions-0221",
+   "b-nonlinear-functions-0222",
+   "b-nonlinear-functions-0223",
+   "b-nonlinear-functions-0224",
+   "b-nonlinear-functions-0225",
+   "b-nonlinear-functions-0226",
+   "b-nonlinear-functions-0227",
+   "b-nonlinear-functions-0228",
+   "b-nonlinear-functions-0229",
+   "b-nonlinear-functions-0231",
+   "b-nonlinear-functions-0232",
+   "b-nonlinear-functions-0233",
+   "b-nonlinear-functions-0234",
+   "c-nonlinear-functions-019",
+   "c-nonlinear-functions-022",
+   "c-nonlinear-functions-025",
+   "c-nonlinear-functions-026",
+   "c-nonlinear-functions-028",
+   "c-nonlinear-functions-030"
   ]
  }
 }

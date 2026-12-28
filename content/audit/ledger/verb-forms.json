@@ -22,12 +22,10 @@
    "b-verb-forms-0153",
    "b-verb-forms-0154",
    "b-verb-forms-0161",
-   "b-verb-forms-0163",
    "b-verb-forms-0181",
    "b-verb-forms-0182",
    "b-verb-forms-0186",
    "b-verb-forms-0187",
-   "b-verb-forms-0190",
    "b-verb-forms-0192",
    "b-verb-forms-0201",
    "b-verb-forms-0204",
@@ -39,7 +37,6 @@
    "b-verb-forms-0221",
    "b-verb-forms-0230",
    "b-verb-forms-0234",
-   "b-verb-forms-0160",
    "b-verb-forms-0074",
    "b-verb-forms-0075",
    "b-verb-forms-0077",
@@ -82,7 +79,6 @@
    "b-verb-forms-0242",
    "b-verb-forms-0247",
    "b-verb-forms-0249",
-   "b-verb-forms-0261",
    "b-verb-forms-0036",
    "b-verb-forms-0042",
    "b-verb-forms-0062",
@@ -159,7 +155,8 @@
    "b-verb-forms-0082",
    "b-verb-forms-0091",
    "b-verb-forms-0108"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-verb-forms-003": {
@@ -469,18 +466,25 @@
   "b-verb-forms-0263": {
    "verdict": "fix",
    "flags": [
+    "factual-error",
     "not-sat-style",
     "weak-distractors"
    ],
-   "why": "The flew/flown choices are indeed weak, but the modal-perfect idea is sound; swapping those two for a tense error and a nonfinite form saves it.",
+   "why": "The flew/flown choices are indeed weak, but the modal-perfect idea is sound; swapping those two for a tense error and a nonfinite form saves it. / 'Has been exploring since 2021' is false: Perseverance landed in 2021, reached the delta front in 2022, and climbed out over the crater rim in December 2024, so it is no longer exploring the deposit.",
    "patch": {
     "choices.B": "has flowed",
     "choices.C": "flowing",
     "rationales.B": "The present perfect \"has flowed\" cannot be combined with a finished past time such as \"more than three billion years ago.\"",
     "rationales.C": "The participle \"flowing\" leaves \"a river\" without a finite verb, so the clause after \"conclude that\" is incomplete.",
-    "explanation": "The clause after \"conclude that\" needs a finite verb, and it states an inference about an event \"more than three billion years ago.\" The modal \"must\" followed by the perfect \"have flowed\" expresses a confident conclusion about the past."
+    "explanation": "The clause after \"conclude that\" needs a finite verb, and it states an inference about an event \"more than three billion years ago.\" The modal \"must\" followed by the perfect \"have flowed\" expresses a confident conclusion about the past.",
+    "passage": [
+     [
+      "which NASA's Perseverance rover has been exploring since 2021",
+      "which NASA's Perseverance rover studied up close after landing nearby in 2021"
+     ]
+    ]
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-verb-forms-0063": {
    "verdict": "fix",
@@ -1087,6 +1091,61 @@
    ],
    "why": "'Continue to move' and 'every year' signal the present; all other choices are past.",
    "night": "1227"
+  },
+  "b-verb-forms-0160": {
+   "verdict": "fix",
+   "flags": [
+    "language",
+    "factual-error"
+   ],
+   "why": "The sentence opens with a dangling 'Based on' modifier (the flutes are not based on radiocarbon dates), a fault this bank teaches students to avoid, and radiocarbon dates come from bone or charcoal in the layers, not from the sediment itself.",
+   "patch": {
+    "passage": [
+     [
+      "Based on radiocarbon dates from the surrounding sediment, the flutes",
+      "On the evidence of radiocarbon dates from animal bones in the same layers, the flutes"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-verb-forms-0163": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "The text credits residents alone with collecting over two tonnes of Allende fragments; that total was gathered by local people together with visiting scientists, including Smithsonian field collectors.",
+   "patch": {
+    "passage": [
+     [
+      "residents collected",
+      "residents and visiting scientists collected"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-verb-forms-0190": {
+   "verdict": "fix",
+   "flags": [
+    "out-of-scope"
+   ],
+   "why": "Choice C, 'had been born', differs from the key only by the born/borne spelling, a confused-words test that the Digital SAT conventions questions do not include; a wrong tense in the passive tests the actual skill.",
+   "patch": {
+    "choices.C": "would be borne",
+    "rationales.C": "\"Would be borne\" looks ahead from 1902 to a payment still to come, but the weavers \"had quietly paid\" for the 1890 restoration years before the audit.",
+    "explanation": "Two things must line up. The cost was paid by the weavers, so the verb must be passive. And the payment was already complete when the council discovered it in 1902, as \"had quietly paid\" confirms, so the past perfect is needed to mark the earlier of two past events. Only \"had been borne\" is both passive and past perfect (\"borne\" is the past participle of \"bear,\" here meaning \"pay\")."
+   },
+   "night": "1228"
+  },
+  "b-verb-forms-0261": {
+   "verdict": "cut",
+   "flags": [
+    "weak-distractors",
+    "not-sat-style"
+   ],
+   "why": "It is an English-learner drill on 'were made to'. 'Were made grind', 'were made grinding' and 'were made ground' all sound wrong at once to any fluent reader, so no choice competes with the key, and neither tense nor finite/nonfinite sentence structure is tested. New choices would need a new sentence.",
+   "night": "1228"
   }
  },
  "notes": [
@@ -1134,6 +1193,16 @@
    "night": "1227",
    "batch": "verb-forms-09",
    "text": "This batch is almost all one-cue, easy items: a date or time phrase fixes the tense, a by-phrase forces the passive, or a preposition forces a gerund. Four items only drill irregular participles after a printed had, which the exam does not do. The best ones (Yellowstone wolves, the library tools, salt crystals, the tree survey) put words between the cue and the blank and use realistic wrong forms. Replacements should be medium and hard: finite versus nonfinite verbs in long sentences with interrupting clauses, relative clauses that tempt students to add or drop a main verb, and past perfect or present perfect chosen from a relation between two events, not from a single signal word."
+  },
+  {
+   "night": "1228",
+   "batch": "verb-forms-100",
+   "text": "The batch over-uses one frame: noun subject, long appositive or which-clause, blank, with a lone finite verb against -ing, having + participle and to + verb (1, 2, 4, 6, 8, 10, 13, 14, 26). Students can choose the only finite form without reading. All 27 are labelled hard, yet most of these feel medium. The best items (19, 20, 21, 25) make tense, voice and structure compete, and a word such as 'today' or 'now' settles it. Replacements should offer two or three finite choices, sequence of tenses across sentences, verbs inside relative clauses, and cases where a nonfinite form is correct because the main verb comes later."
+  },
+  {
+   "night": "1228",
+   "batch": "verb-forms-101",
+   "text": "The batch leans on two patterns: a missing main verb after a long interruption (8, 9, 19, 20, 24, 26, 27) and unreal conditionals (3, 7, 11, 14, 21). Its best questions plant a nearby verb that pulls toward the wrong tense, as in 11, 21 and 24, or hide the governing verb far back, as in 5. The inversion pair (12, 13) is enough. Replacements could test an absolute phrase or reduced clause in natural prose, tense shifts between a study's past method and its present finding, or a future-in-the-past 'would'. Avoid idiom drills where every wrong choice simply sounds foreign."
   }
  ],
  "batches": [
@@ -1145,7 +1214,9 @@
   "06",
   "07",
   "08",
-  "09"
+  "09",
+  "100",
+  "101"
  ],
  "ratings": {
   "c-verb-forms-006": [
@@ -1241,7 +1312,7 @@
   "b-verb-forms-0190": [
    3,
    2,
-   3
+   2
   ],
   "b-verb-forms-0201": [
    3,
@@ -1291,7 +1362,7 @@
   "b-verb-forms-0160": [
    3,
    2,
-   1
+   2
   ],
   "b-verb-forms-0077": [
    2,
@@ -1477,6 +1548,65 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-verb-forms-0121",
+   "b-verb-forms-0125",
+   "b-verb-forms-0128",
+   "b-verb-forms-0129",
+   "b-verb-forms-0131",
+   "b-verb-forms-0133",
+   "b-verb-forms-0135",
+   "b-verb-forms-0137",
+   "b-verb-forms-0139",
+   "b-verb-forms-0141",
+   "b-verb-forms-0143",
+   "b-verb-forms-0151",
+   "b-verb-forms-0152",
+   "b-verb-forms-0153",
+   "b-verb-forms-0154",
+   "b-verb-forms-0160",
+   "b-verb-forms-0161",
+   "b-verb-forms-0163",
+   "b-verb-forms-0181",
+   "b-verb-forms-0182",
+   "b-verb-forms-0183",
+   "b-verb-forms-0186",
+   "b-verb-forms-0187",
+   "b-verb-forms-0190",
+   "b-verb-forms-0192",
+   "b-verb-forms-0201",
+   "b-verb-forms-0204",
+   "b-verb-forms-0211",
+   "b-verb-forms-0212",
+   "b-verb-forms-0213",
+   "b-verb-forms-0215",
+   "b-verb-forms-0216",
+   "b-verb-forms-0217",
+   "b-verb-forms-0219",
+   "b-verb-forms-0220",
+   "b-verb-forms-0221",
+   "b-verb-forms-0222",
+   "b-verb-forms-0230",
+   "b-verb-forms-0234",
+   "b-verb-forms-0242",
+   "b-verb-forms-0245",
+   "b-verb-forms-0247",
+   "b-verb-forms-0249",
+   "b-verb-forms-0253",
+   "b-verb-forms-0254",
+   "b-verb-forms-0256",
+   "b-verb-forms-0258",
+   "b-verb-forms-0259",
+   "b-verb-forms-0260",
+   "b-verb-forms-0261",
+   "b-verb-forms-0262",
+   "b-verb-forms-0263",
+   "b-verb-forms-0267",
+   "c-verb-forms-008",
+   "c-verb-forms-009"
   ]
  }
 }

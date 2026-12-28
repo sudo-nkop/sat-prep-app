@@ -12,15 +12,12 @@
    "c-transitions-015",
    "c-transitions-018",
    "c-transitions-019",
-   "c-transitions-020",
-   "c-transitions-022",
    "c-transitions-023",
    "b-transitions-0121",
    "b-transitions-0122",
    "b-transitions-0126",
    "b-transitions-0130",
    "b-transitions-0131",
-   "b-transitions-0132",
    "b-transitions-0134",
    "b-transitions-0136",
    "b-transitions-0137",
@@ -30,7 +27,6 @@
    "b-transitions-0162",
    "b-transitions-0167",
    "b-transitions-0171",
-   "b-transitions-0183",
    "b-transitions-0185",
    "b-transitions-0110",
    "b-transitions-0111",
@@ -54,19 +50,14 @@
    "b-transitions-0166",
    "b-transitions-0186",
    "b-transitions-0188",
-   "b-transitions-0193",
    "b-transitions-0195",
    "b-transitions-0197",
    "b-transitions-0198",
    "b-transitions-0199",
-   "b-transitions-0200",
    "b-transitions-0203",
    "b-transitions-0211",
    "b-transitions-0214",
    "b-transitions-0216",
-   "b-transitions-0218",
-   "b-transitions-0221",
-   "b-transitions-0223",
    "b-transitions-0226",
    "b-transitions-0228",
    "b-transitions-0233",
@@ -74,7 +65,6 @@
    "b-transitions-0245",
    "b-transitions-0247",
    "b-transitions-0249",
-   "b-transitions-0251",
    "b-transitions-0252",
    "b-transitions-0254",
    "b-transitions-0255",
@@ -285,9 +275,10 @@
   "c-transitions-017": {
    "verdict": "fix",
    "flags": [
-    "ambiguous"
+    "ambiguous",
+    "weak-distractors"
    ],
-   "why": "The added closing sentence is a real improvement, but the proposed explanation still calls the critics' confusion the final sentence, which is no longer true.",
+   "why": "The added closing sentence is a real improvement, but the proposed explanation still calls the critics' confusion the final sentence, which is no longer true. / 'Similarly' and 'For instance' have nothing in the text to tempt anyone, so 'Initially' wins by default. A contrast word and a wrong time word test whether the student sees how the two reactions are ordered.",
    "patch": {
     "passage": [
      [
@@ -301,9 +292,13 @@
       "summary of the whole text",
       "summary of what came before"
      ]
-    ]
+    ],
+    "choices.C": "Nevertheless,",
+    "choices.D": "Finally,",
+    "rationales.C": "\"Nevertheless\" would set the critics' confusion against the change in style, but the confusion is what such a change would be expected to cause. The contrast in the text comes later, when critics begin to praise the studies.",
+    "rationales.D": "\"Finally\" would make the confusion the last stage of the story, but the next sentence reports a later one: within a few years, some of the same critics admired the studies."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "c-transitions-024": {
    "verdict": "fix",
@@ -981,23 +976,178 @@
   "b-transitions-1010": {
    "verdict": "fix",
    "flags": [
-    "giveaway"
+    "giveaway",
+    "two-answers"
    ],
-   "why": "The clause \"so that the colors would stay consistent\" states the answer to b-inferences-1004, which is about the same painter's method. Without it the transition still concludes from the described method.",
+   "why": "The clause \"so that the colors would stay consistent\" states the answer to b-inferences-1004, which is about the same painter's method. Without it the transition still concludes from the described method. / 'The repetition, however, is no accident' is an ordinary idiom: 'no accident' denies an impression the reader may have, so 'however' is defensible. The explanation itself concedes the wording may suggest a contrast. Removing 'is no accident' leaves only the conclusion.",
    "patch": {
     "passage": [
      [
-      "applying one color wherever it was needed across the whole set before he moved on to the next, so that the colors would stay consistent.",
-      "applying one color wherever it was needed across the whole set before he moved on to the next."
+      "is no accident: it was built into the way he worked, and it helps",
+      "was built into the way he worked, and it helps"
+     ]
+    ],
+    "explanation": "The text first points out that a few colors repeat, then explains Lawrence's method: he applied each color \"across the whole set\" before he turned to the next one. The last sentence returns to the repetition and concludes from that method that it \"was built into the way he worked.\" Placed after the subject, \"then\" means \"as this shows\" and marks a conclusion drawn from what was just said, so it fits.",
+    "rationales.A": "The previous sentence describes a method that naturally makes the same colors return across the panels. Saying that the repetition was built into his way of working agrees with that, so a contrast word doesn't fit."
+   },
+   "night": "1228"
+  },
+  "b-transitions-0132": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"For example\" is defensible: the first sentence is about \"brain scans\" in general and the next narrows to one kind, \"functional MRI\", so the fMRI discussion (what it can show, then its limits) reads as the illustrating case. Naming fMRI in the first sentence removes that general-to-specific step and leaves only the concession.",
+   "patch": {
+    "passage": [
+     [
+      "overstate what brain scans can reveal",
+      "overstate what functional MRI, a type of brain scan, can reveal"
+     ],
+     [
+      "functional MRI can show which",
+      "the scans can show which"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0183": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"Indeed\" also has a concessive use (\"undeniably, it is true that\"), and \"Indeed, tomatoes ... wilt and die. But Calderón notes\" reads naturally as exactly that concession, so it competes with \"Granted\". \"Moreover\" keeps a trap for students who link the lab result to the opening fact about juglone, but has no concessive sense.",
+   "patch": {
+    "choices.B": "Moreover,",
+    "rationales.B": "\"Moreover\" would add a further point in support of Calderón's claim that juglone is overblamed. The laboratory result does add to the opening fact that juglone harms plants, which is the trap, but it follows her claim and cuts against it."
+   },
+   "night": "1228"
+  },
+  "b-transitions-0193": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "In a villanelle each refrain appears four times, so it returns only three times; 'must each return ... four times' misstates the form.",
+   "patch": {
+    "passage": [
+     [
+      "must each return, word for word, four times",
+      "must each appear, word for word, four times"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0200": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "'Varying the number's apparent source' followed by 'some participants ... while others' leaves room for further conditions, so 'For example' is defensible; stating that there were exactly two sources makes the sentence the full design.",
+   "patch": {
+    "passage": [
+     [
+      "varying the number's apparent source",
+      "giving the number two different apparent sources"
+     ],
+     [
+      "some participants watched",
+      "half the participants watched"
+     ],
+     [
+      "while others were told",
+      "while the other half were told"
      ]
     ],
     "explanation": [
      [
-      "he applied one color at a time across all the panels 'so that the colors would stay consistent'.",
-      "he applied each color 'across the whole set' before he turned to the next one."
+      "says Moreno varied \"the number's apparent source\" without saying how",
+      "says that Moreno gave the number \"two different apparent sources\" without saying what they were"
      ]
-    ],
-    "rationales.A": "The previous sentence describes a method that naturally makes the same colors return across the panels. Saying that the repetition was deliberate agrees with that, so a contrast word doesn't fit."
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0218": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "The sentence plainly reverses the complaint, yet no wrong choice signals contrast; 'In addition' and 'Similarly' tempt nobody, so the key wins by elimination.",
+   "patch": {
+    "choices.C": "Even so,",
+    "rationales.C": "\"Even so\" would set the claim against Rautio's finding that the complaint is misdirected, but heightened differences among keys are her grounds for that finding. The sentence opposes the critics, not the sentence just before it.",
+    "explanation": [
+     [
+      "and the sentence is neither an example nor a similar point.",
+      "\"For example\" fails because the sentence is not an instance of anything before it, and \"Even so\" would set the sentence against Rautio's view, which it supports."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0221": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "Rewriting a novel four times gives an original plus four rewrites, five drafts, but the text then says 'all four drafts'; the count contradicts itself.",
+   "patch": {
+    "passage": [
+     [
+      "rewrote her third novel from the first page four times, and",
+      "wrote four complete drafts of her third novel, starting each from a blank page, and"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0223": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "'Chromium is not less reactive than iron; for example, it reacts with oxygen so readily' reads naturally, since oxidising readily is an instance of its reactivity; the choice needs replacing.",
+   "patch": {
+    "choices.B": "even so,",
+    "rationales.B": "\"Even so\" would make chromium's quick reaction with oxygen surprising in light of the first clause, but a metal that is not less reactive than iron would be expected to react readily, so the two clauses agree."
+   },
+   "night": "1228"
+  },
+  "b-transitions-0251": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 'For example' says the postposition 'concerns prepositions', which contradicts itself and never says what the final sentence really does (applies the general rule to Hindi).",
+   "patch": {
+    "rationales.B": "\"For example\" would make the last sentence an instance of Hindi placing verbs after objects, but the position of \"in\" is a separate feature, one that the general tendency lets us predict from Hindi's verb order."
+   },
+   "night": "1228"
+  },
+  "c-transitions-020": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "'Similarly' and 'For example' are both implausible, and 'Even so' is the only contrast word offered, so noticing any contrast is enough. A contrast word of the wrong kind makes the student choose the exact relation.",
+   "patch": {
+    "choices.A": "Instead,",
+    "rationales.A": "\"Instead\" would present the final sentence as an alternative that replaces the researchers' use of oral traditions and voyages, but the sentence states a limit that remains even though they use those methods."
+   },
+   "night": "1228"
+  },
+  "c-transitions-022": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "'Even so', 'Still' and 'Granted' all signal contrast or concession, and the first two mean the same here, so 'Indeed' is the odd one out and can be picked by elimination. A cause word adds a real rival.",
+   "patch": {
+    "choices.C": "As a result,",
+    "rationales.C": "\"As a result\" would mean the wolves formed packs because the ecologists' concerns were unfounded, which reverses the logic: the growth of the packs is the evidence that shows the concerns were unfounded."
    },
    "night": "1228"
   }
@@ -1047,6 +1197,21 @@
    "night": "1227",
    "batch": "transitions-09",
    "text": "All 25 items are easy: short two- or three-sentence texts whose relation is plain, with single stock transitions as choices. Example, similarity, result and sequence items dominate, and the same few wrong choices (Similarly, For example, Instead) recur. The best ones hold a textual clue that settles the relation, such as 'labor, too' in the wage item or the 'does not have to' set-up in the barter item. Replacements should aim higher: dense texts where two choices survive a first read, concession versus contrast, addition versus specification, 'that is' or 'in fact' restatements, 'to that end', 'by the same token', 'granted', and relations that span more than the adjacent sentence. Fewer astronomy and sea-life topics would also help."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-100",
+   "text": "Over-used: six of the 21 questions (6, 11, 12, 14, 16, 18) share one skeleton: a scholar's or author's position, a blank conceding a point, then a sentence opening with But, keyed Admittedly, Granted or To be sure. Four more (1, 3, 10, 13) deny something and then replace it, keyed Rather or Instead. Fillers such as Similarly, For example and Consequently recur almost everywhere. The best items (15, 19, 20, 21) make a wrong choice tempting through a real feature of the text, such as a list signal or examples inside a generalisation. Missing: sequence and time (Subsequently, Meanwhile), purpose (To that end), alternatives (Alternatively, Otherwise), specification (Specifically) and concessions without a But giving the pattern away."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-101",
+   "text": "The batch over-uses the invented scholar who 'argues' something, and four items turn on conceding a point (Admittedly, Granted, To be sure, That said). Two rest on setting aside an unresolved debate (Regardless, In any case). Its best items (TRAPPIST-1, Okonedo's ferry, Kober) let the words after the blank decide, so a student must read the whole text. Weak spots are elaboration items where 'For example' stays arguable, and throwaway 'Similarly' choices. The skill could use more plain cause and effect, sequence and simultaneity items, such as Accordingly, Instead, Meanwhile, Finally and Alternatively, with contrast choices that truly compete."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-102",
+   "text": "The batch leans on science and history texts of three or four sentences in which the blank opens the last sentence, and on support or concession relations (after all, indeed, even so, nonetheless). The best items (On balance, If anything, Subsequently, After all) make the student weigh the whole text or reject a causal reading the text rules out. The older c- items are weaker: their wrong choices are stock words such as 'Similarly' and 'For instance' that match nothing in the text. The skill could use more blanks inside a sentence or in the middle of a text, wrong choices from the same family as the key, and humanities passages where the relation depends on a qualification two sentences earlier."
   }
  ],
  "batches": [
@@ -1060,7 +1225,10 @@
   "08",
   "09",
   "90",
-  "91"
+  "91",
+  "100",
+  "101",
+  "102"
  ],
  "ratings": {
   "c-transitions-016": [
@@ -1412,6 +1580,78 @@
    1,
    2,
    1
+  ],
+  "b-transitions-0251": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-transitions-0121",
+   "b-transitions-0122",
+   "b-transitions-0126",
+   "b-transitions-0130",
+   "b-transitions-0131",
+   "b-transitions-0132",
+   "b-transitions-0134",
+   "b-transitions-0136",
+   "b-transitions-0137",
+   "b-transitions-0151",
+   "b-transitions-0152",
+   "b-transitions-0157",
+   "b-transitions-0161",
+   "b-transitions-0162",
+   "b-transitions-0167",
+   "b-transitions-0171",
+   "b-transitions-0182",
+   "b-transitions-0183",
+   "b-transitions-0185",
+   "b-transitions-0186",
+   "b-transitions-0188",
+   "b-transitions-0190",
+   "b-transitions-0193",
+   "b-transitions-0195",
+   "b-transitions-0197",
+   "b-transitions-0198",
+   "b-transitions-0199",
+   "b-transitions-0200",
+   "b-transitions-0201",
+   "b-transitions-0203",
+   "b-transitions-0205",
+   "b-transitions-0211",
+   "b-transitions-0214",
+   "b-transitions-0216",
+   "b-transitions-0217",
+   "b-transitions-0218",
+   "b-transitions-0221",
+   "b-transitions-0223",
+   "b-transitions-0224",
+   "b-transitions-0226",
+   "b-transitions-0228",
+   "b-transitions-0233",
+   "b-transitions-0235",
+   "b-transitions-0242",
+   "b-transitions-0244",
+   "b-transitions-0245",
+   "b-transitions-0246",
+   "b-transitions-0247",
+   "b-transitions-0249",
+   "b-transitions-0251",
+   "b-transitions-0252",
+   "b-transitions-0254",
+   "b-transitions-0255",
+   "b-transitions-0256",
+   "b-transitions-0257",
+   "b-transitions-0259",
+   "b-transitions-0260",
+   "b-transitions-1010",
+   "c-transitions-017",
+   "c-transitions-018",
+   "c-transitions-020",
+   "c-transitions-022",
+   "c-transitions-023"
   ]
  }
 }

@@ -33,8 +33,6 @@
    "b-agreement-0188",
    "b-agreement-0192",
    "b-agreement-0195",
-   "b-agreement-0199",
-   "b-agreement-0201",
    "b-agreement-0203",
    "b-agreement-0205",
    "b-agreement-0212",
@@ -53,7 +51,6 @@
    "b-agreement-0061",
    "b-agreement-0062",
    "b-agreement-0063",
-   "b-agreement-0139",
    "b-agreement-0065",
    "b-agreement-0066",
    "b-agreement-0067",
@@ -127,7 +124,8 @@
    "b-agreement-0020",
    "b-agreement-0021",
    "b-agreement-0022"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-agreement-002": {
@@ -252,27 +250,25 @@
   "c-agreement-012": {
    "verdict": "fix",
    "flags": [
-    "near-duplicate"
+    "language",
+    "near-duplicate",
+    "thin-explanation"
    ],
-   "why": "Same passage idea and same device as b-agreement-0034: conservators use infrared cameras, make a surprise find, and an inverted sentence opening 'Beneath the ... layers of' reveals a hidden sketch of a sea scene (a harbor there, a ship here). This one is the stronger of the two, with no 'there' to signal the inversion, so it is worth moving to a new scene instead of cutting. The sentence frame, the key and the trap stay the same.",
+   "why": "Same passage idea and same device as b-agreement-0034: conservators use infrared cameras, make a surprise find, and an inverted sentence opening 'Beneath the ... layers of' reveals a hidden sketch of a sea scene (a harbor there, a ship here). This one is the stronger of the two, with no 'there' to signal the inversion, so it is worth moving to a new scene instead of cutting. The sentence frame, the key and the trap stay the same. / The text is a past narrative ('lifted', 'found more than they expected'), so the present-tense key 'lie' jars where a reader expects 'lay', and the explanation never mentions tense. A present-perfect opening makes 'lie' natural; two rationales also only say 'singular' without naming the misleading noun.",
    "patch": {
-    "passage": "When builders lifted the chapel's cracked stone floor to repair it, they found more than they expected. Beneath the worn slabs and the thin bed of mortar laid in the nineteenth century ______ two earlier floors, one of them a mosaic of ships at sea.",
+    "passage": [
+     [
+      "When builders lifted the chapel's cracked stone floor to repair it, they found more than they expected.",
+      "Repairs to the chapel's cracked stone floor have revealed more than the builders expected."
+     ]
+    ],
     "explanation": [
      [
-      "\"two earlier designs,\"",
-      "\"two earlier floors,\""
-     ],
-     [
-      "\"Soot,\" \"coat,\" and \"varnish\" are",
-      "\"Slabs,\" \"bed,\" and \"mortar\" are"
+      "are objects of prepositions, not subjects.",
+      "are objects of prepositions, not subjects. The present tense fits because the floors are still there under the slabs."
      ]
     ],
-    "rationales.A": [
-     [
-      "\"designs.\"",
-      "\"floors.\""
-     ]
-    ],
+    "rationales.A": "\"Has lain\" is singular; it agrees with \"bed\" or \"mortar\" in the opening phrase rather than with the plural subject \"two earlier floors,\" which follows the verb.",
     "rationales.B": [
      [
       "\"varnish\" or \"coat,\"",
@@ -283,17 +279,9 @@
       "\"two earlier floors.\""
      ]
     ],
-    "rationales.C": [
-     [
-      "\"designs.\"",
-      "\"floors.\""
-     ]
-    ]
+    "rationales.C": "\"Is lying\" is singular; it matches a nearby singular noun such as \"bed\" or \"mortar,\" or the \"one\" after \"floors,\" instead of the plural subject \"two earlier floors.\""
    },
-   "dup_of": [
-    "b-agreement-0034"
-   ],
-   "night": "1227"
+   "night": "1228"
   },
   "b-agreement-0123": {
    "verdict": "fix",
@@ -1142,6 +1130,60 @@
     "b-agreement-0154"
    ],
    "night": "1227"
+  },
+  "b-agreement-0139": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "\"an original novel written in the style of the 1890s\" is a leftover authoring note, not something a real passage would say about a book; describe the novel's setting instead.",
+   "patch": {
+    "passage": [
+     [
+      "an original novel written in the style of the 1890s",
+      "a novel set in the 1890s"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-agreement-0199": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "The text gives white mangroves rows of pencil-like breathing roots, but that is the black mangrove's trait; white mangroves often show no aerial roots, or only shorter, blunter peg roots (Florida Museum, Puerto Rico Sea Grant).",
+   "patch": {
+    "passage": [
+     [
+      "the black and white mangroves that grow",
+      "the black mangroves that grow"
+     ]
+    ],
+    "rationales.A": [
+     [
+      "the black and white mangroves",
+      "the black mangroves"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-agreement-0201": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "\"An original novel written in the style of the 1950s\" reads like a leaked authoring note; no real text introduces a novel that way, and it tells the student nothing about the book.",
+   "patch": {
+    "passage": [
+     [
+      "an original novel written in the style of the 1950s,",
+      "a novel set on a family fruit farm in the 1950s,"
+     ]
+    ]
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1184,6 +1226,21 @@
    "night": "1227",
    "batch": "agreement-07",
    "text": "The batch leans on bare one-rule drills: four compound subjects joined by \"and\" (7 to 10), three uses of \"each of\" (11, 13, 14), three collective nouns directly before the verb (16 to 18) and two \"-s\" subject names (23, 24). Most have little between subject and verb, so nearly all are easy. The best are 1 (singular subject, plural complement) and 2 (either/or with an interrupter), where the ear misleads. Replacements should add inverted sentences, long modifiers with plural nouns inside, subjects that are clauses or gerunds, relative clauses whose verb depends on the antecedent, \"one of the few who,\" and pronouns with two plausible antecedents. Mix singular and plural wrong choices so the odd one out is not always the key."
+  },
+  {
+   "night": "1228",
+   "batch": "agreement-100",
+   "text": "All but one item is subject-verb agreement, and the batch leans on four frames: inverted sentences opening with a participle or place phrase (1, 2, 3, 13, 14, 16), a singular head noun buried under plural modifiers (5, 6, 7, 9, 21), 'along with' interrupters (17-19) and 'one of the few that' (10, 12). The three wrong verbs always share one number, so the odd one out is the key. The best items (4, 8, 15, 21) hide the subject by structure and put a misleading noun beside the blank. Missing: pronoun-antecedent items (only 20), collective or indefinite pronoun subjects, 'each' and 'neither' subjects, gerund subjects, and compound subjects that need a plural verb."
+  },
+  {
+   "night": "1228",
+   "batch": "agreement-101",
+   "text": "Every item is subject-verb number with an interrupter; only one (the red mangrove) touches pronouns, so the skill lacks pronoun-antecedent items (it/they, its/their, one/those) and shifts in person. Three fraction subjects sit side by side, and several items rest on a memorised idiom (many a, more than one, each and each, not X but Y) rather than on finding the subject; many a is the least exam-like, so don't write more. The best ones hide structure: the paired gerunds on plaster, the whether clause on Stonehenge, the what clause and the inverted anti-tail sentence. Wrong choices nearly always split three of one number against one, so mix in tense contrasts and pronoun choices."
+  },
+  {
+   "night": "1228",
+   "batch": "agreement-102",
+   "text": "Eight of 22 items are inversions (there, not until, only after, such, so, nowhere, among, beneath), and two are clefts. In most items the key is the only choice with its number, so a test-wise student can pick the odd one out without parsing. The best items make tense and number both matter (the excavators, Gothic buttresses, vowel shift) or pair a verb with a pronoun (ladybird coloring, two museums). The skill needs more pronoun-antecedent items, long noun-phrase subjects without inversion, collective nouns, gerund subjects, and choice sets split two singular and two plural. Many labels of 3 are really 2; the weaver item is a 1."
   }
  ],
  "batches": [
@@ -1196,7 +1253,10 @@
   "05",
   "07",
   "90",
-  "91"
+  "91",
+  "100",
+  "101",
+  "102"
  ],
  "ratings": {
   "c-agreement-007": [
@@ -1217,7 +1277,7 @@
   "c-agreement-012": [
    3,
    2,
-   3
+   2
   ],
   "b-agreement-0121": [
    3,
@@ -1326,7 +1386,7 @@
   ],
   "b-agreement-0199": [
    3,
-   2,
+   1,
    2
   ],
   "b-agreement-0201": [
@@ -1387,7 +1447,7 @@
   "b-agreement-0139": [
    3,
    2,
-   1
+   2
   ],
   "b-agreement-0072": [
    2,
@@ -1503,6 +1563,75 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-agreement-0092",
+   "b-agreement-0093",
+   "b-agreement-0094",
+   "b-agreement-0097",
+   "b-agreement-0121",
+   "b-agreement-0122",
+   "b-agreement-0123",
+   "b-agreement-0124",
+   "b-agreement-0125",
+   "b-agreement-0126",
+   "b-agreement-0127",
+   "b-agreement-0128",
+   "b-agreement-0130",
+   "b-agreement-0131",
+   "b-agreement-0132",
+   "b-agreement-0133",
+   "b-agreement-0134",
+   "b-agreement-0135",
+   "b-agreement-0136",
+   "b-agreement-0139",
+   "b-agreement-0143",
+   "b-agreement-0159",
+   "b-agreement-0161",
+   "b-agreement-0162",
+   "b-agreement-0173",
+   "b-agreement-0181",
+   "b-agreement-0182",
+   "b-agreement-0183",
+   "b-agreement-0185",
+   "b-agreement-0186",
+   "b-agreement-0187",
+   "b-agreement-0188",
+   "b-agreement-0190",
+   "b-agreement-0192",
+   "b-agreement-0195",
+   "b-agreement-0196",
+   "b-agreement-0197",
+   "b-agreement-0199",
+   "b-agreement-0201",
+   "b-agreement-0203",
+   "b-agreement-0204",
+   "b-agreement-0205",
+   "b-agreement-0211",
+   "b-agreement-0212",
+   "b-agreement-0214",
+   "b-agreement-0215",
+   "b-agreement-0216",
+   "b-agreement-0217",
+   "b-agreement-0218",
+   "b-agreement-0219",
+   "b-agreement-0221",
+   "b-agreement-0222",
+   "b-agreement-0223",
+   "b-agreement-0224",
+   "b-agreement-0225",
+   "b-agreement-0226",
+   "b-agreement-0227",
+   "b-agreement-0228",
+   "b-agreement-0229",
+   "b-agreement-0230",
+   "b-agreement-0231",
+   "c-agreement-007",
+   "c-agreement-008",
+   "c-agreement-011",
+   "c-agreement-012"
   ]
  }
 }

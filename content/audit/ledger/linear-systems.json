@@ -5,17 +5,14 @@
    "c-linear-systems-005",
    "c-linear-systems-007",
    "c-linear-systems-009",
-   "c-linear-systems-013",
    "c-linear-systems-014",
    "c-linear-systems-015",
-   "c-linear-systems-016",
    "b-linear-systems-0123",
    "b-linear-systems-0124",
    "b-linear-systems-0125",
    "b-linear-systems-0126",
    "b-linear-systems-0128",
    "b-linear-systems-0131",
-   "b-linear-systems-0135",
    "b-linear-systems-0224",
    "b-linear-systems-0225",
    "b-linear-systems-0226",
@@ -69,7 +66,6 @@
    "b-linear-systems-0187",
    "b-linear-systems-0189",
    "b-linear-systems-0190",
-   "b-linear-systems-0192",
    "b-linear-systems-0194",
    "b-linear-systems-0195",
    "b-linear-systems-0199",
@@ -549,9 +545,10 @@
   "b-linear-systems-0213": {
    "verdict": "fix",
    "flags": [
-    "not-sat-style"
+    "not-sat-style",
+    "weak-distractors"
    ],
-   "why": "The miscopying story is a stock textbook puzzle, but stating directly which graph passes through which point keeps the same maths, key and choices in a normal exam stem. Checked: a = 2, b = 5, solution (4, 3).",
+   "why": "The miscopying story is a stock textbook puzzle, but stating directly which graph passes through which point keeps the same maths, key and choices in a normal exam stem. Checked: a = 2, b = 5, solution (4, 3). / Choices C and D are both just x - y for a point quoted in the stem, so no choice catches an algebra slip; -15 in particular is one nobody who understood the question would pick. The sign slip 3(-6) = 18 gives b = 1, solution (10, -3) and x - y = 13, a real competitor.",
    "patch": {
     "prompt": [
      [
@@ -566,9 +563,10 @@
     "explanation": "A point on a graph satisfies its equation. Substituting $(5, 2)$ into the first equation gives $5a + 2(2) = 14$, so $a = 2$. Substituting $(-6, 9)$ into the second equation gives $3(-6) + 9b = 27$, so $b = 5$. The system is $2x + 2y = 14$ and $3x + 5y = 27$. From the first equation, $x = 7 - y$; then $21 - 3y + 5y = 27$, so $y = 3$ and $x = 4$. Thus $x - y = 1$.",
     "rationales.A": "This is the value of $x + y$ for the solution $(4, 3)$; the question asks for the difference $x - y$.",
     "rationales.C": "This is $x - y$ for the point $(5, 2)$, which lies on the graph of the first equation only, so it is not the solution to the system.",
-    "rationales.D": "This is $x - y$ for the point $(-6, 9)$, which lies on the graph of the second equation only, so it is not the solution to the system."
+    "rationales.D": "This drops the negative sign when substituting $(-6, 9)$, writing $18 + 9b = 27$ and getting $b = 1$ instead of $b = 5$. The system $2x + 2y = 14$ and $3x + y = 27$ then gives $(10, -3)$ and a difference of $13$.",
+    "choices.D": "$13$"
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-linear-systems-0010": {
    "verdict": "cut",
@@ -1079,6 +1077,60 @@
     "rationales.C": "This is the share each person would pay if 1 friend left, a neighboring quantity, not the total bill."
    },
    "night": "1228"
+  },
+  "b-linear-systems-0135": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third copy of one item: a system with one unknown constant in the coefficients, infinitely many solutions, and constants that show a multiplier of 2. Here the constants 5 and 10 give 2a = 6 at once, so the a + 1 condition is never needed and the item is one step. 'No such value exists' matches no computation, and its rationale names no mistake. The k = 4 or -4 item does the same job with a real trap.",
+   "dup_of": [
+    "b-linear-systems-0093",
+    "c-linear-systems-015"
+   ],
+   "night": "1228"
+  },
+  "b-linear-systems-0192": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The closing note says two errors 'are the traps' but never shows what they give, so a student who entered 16 or 0.2 in this grid-in cannot recognise the mistake.",
+   "patch": {
+    "explanation": [
+     [
+      "(Forgetting the 10-minute head start, or answering in km per minute, are the traps.)",
+      "If you got 16, you gave runner 1 only 30 minutes instead of 40, leaving out the 10-minute head start: $8$ km in half an hour is 16 kilometers per hour. If you got $\\frac{1}{5}$ or 0.2, you left the speed in kilometers per minute."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "c-linear-systems-013": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The stock two-rate problem (a total and a weighted total, find one part) with an interest story: 0.02b = 110 after one substitution, or read straight off Desmos. The concert tickets, acid mixture and flamingo questions already do exactly this, and it is labelled hard without an added idea.",
+   "dup_of": [
+    "b-linear-systems-0009",
+    "b-linear-systems-0065",
+    "b-linear-systems-0138"
+   ],
+   "night": "1228"
+  },
+  "c-linear-systems-016": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Mirrored coefficients, combine the two equations to get x - y or x + y: the same single move as three live questions. Fractions add only a multiplication by 6, and Desmos shows the intersection (12, -6) at once, so the hard label rests on nothing new.",
+   "dup_of": [
+    "b-linear-systems-0050",
+    "b-linear-systems-0031",
+    "b-linear-systems-0040"
+   ],
+   "night": "1228"
   }
  },
  "notes": [
@@ -1116,6 +1168,16 @@
    "night": "1227",
    "batch": "linear-systems-07",
    "text": "The keys are all correct and the rationales name real slips, but the batch is made of easy items built on a few repeated moves: subtract the equations to get the expression, count solutions from slopes, equate two start-plus-rate models, and interpret a meeting point. The best ones make each wrong choice a specific error, such as the distribution mistakes in the ordered-pair question, the salary-gap item, and the parallel-caterers interpretation. The skill needs medium items with other work: reading a system from a graph or table, interpreting a coefficient or one equation of a system, building a system whose second condition is a comparison, and spotting structure where scaling is needed before combining. Avoid more cafe prices, tickets, tanks and temperatures."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-systems-100",
+   "text": "The batch leans on two-unknown word problems (mixture, prices, rates) whose only extra is a unit change or a last step: bakery, trail mix, flamingos, fertilizer, cyclist and presses are all labelled hard but feel medium, and the equivalent-system item is easy with Desmos or a substitution check. The best items turn a condition into structure: the k-free value of x + 4y, the translated line with h in every choice, and f and g swapping values so the graphs always meet at x = 7/2. Infinitely-many-solutions items with multiplier 2 are overused. Replacements could use a parameter with no obvious multiplier, a claim true for every constant, or answers written in terms of other constants."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-systems-101",
+   "text": "The batch leans on constants in the coefficients and on revenue or count stories with two item types. Its best questions (2, 11, 15, 19, 21, 22) turn a condition into an equation and punish a natural shortcut: an extraneous root that makes the lines coincide, a product that is fixed though its factors are not, a claim that must hold for every multiple. The weakest are textbook templates labelled hard: two-rate investment and mirrored coefficients. Replacements should avoid total-plus-weighted-total stories. Useful gaps: conditions on the solution's sign or position, interpreting a changed constant in context, systems given by a graph or table with an unknown entry, and expressing a solution in terms of constants."
   }
  ],
  "batches": [
@@ -1126,7 +1188,9 @@
   "02",
   "06",
   "07",
-  "90"
+  "90",
+  "100",
+  "101"
  ],
  "ratings": {
   "c-linear-systems-013": [
@@ -1318,6 +1382,66 @@
    1,
    2,
    1
+  ],
+  "b-linear-systems-0213": [
+   3,
+   2,
+   3
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-linear-systems-0079",
+   "b-linear-systems-0113",
+   "b-linear-systems-0123",
+   "b-linear-systems-0124",
+   "b-linear-systems-0125",
+   "b-linear-systems-0126",
+   "b-linear-systems-0128",
+   "b-linear-systems-0131",
+   "b-linear-systems-0135",
+   "b-linear-systems-0138",
+   "b-linear-systems-0157",
+   "b-linear-systems-0159",
+   "b-linear-systems-0161",
+   "b-linear-systems-0164",
+   "b-linear-systems-0170",
+   "b-linear-systems-0184",
+   "b-linear-systems-0185",
+   "b-linear-systems-0186",
+   "b-linear-systems-0187",
+   "b-linear-systems-0189",
+   "b-linear-systems-0190",
+   "b-linear-systems-0192",
+   "b-linear-systems-0193",
+   "b-linear-systems-0194",
+   "b-linear-systems-0195",
+   "b-linear-systems-0197",
+   "b-linear-systems-0199",
+   "b-linear-systems-0200",
+   "b-linear-systems-0202",
+   "b-linear-systems-0203",
+   "b-linear-systems-0204",
+   "b-linear-systems-0205",
+   "b-linear-systems-0212",
+   "b-linear-systems-0213",
+   "b-linear-systems-0214",
+   "b-linear-systems-0218",
+   "b-linear-systems-0219",
+   "b-linear-systems-0221",
+   "b-linear-systems-0224",
+   "b-linear-systems-0225",
+   "b-linear-systems-0226",
+   "b-linear-systems-0227",
+   "b-linear-systems-0229",
+   "b-linear-systems-0230",
+   "b-linear-systems-0231",
+   "b-linear-systems-0232",
+   "b-linear-systems-0233",
+   "c-linear-systems-013",
+   "c-linear-systems-014",
+   "c-linear-systems-015",
+   "c-linear-systems-016"
   ]
  }
 }

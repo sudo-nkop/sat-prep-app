@@ -6,7 +6,6 @@
    "b-linear-inequalities-0153",
    "b-linear-inequalities-0166",
    "b-linear-inequalities-0167",
-   "b-linear-inequalities-0168",
    "b-linear-inequalities-0169",
    "b-linear-inequalities-0171",
    "b-linear-inequalities-0172",
@@ -21,8 +20,6 @@
    "c-linear-inequalities-006",
    "c-linear-inequalities-009",
    "c-linear-inequalities-010",
-   "c-linear-inequalities-013",
-   "b-linear-inequalities-0121",
    "b-linear-inequalities-0122",
    "b-linear-inequalities-0124",
    "b-linear-inequalities-0128",
@@ -112,7 +109,8 @@
    "b-linear-inequalities-0050",
    "b-linear-inequalities-0051",
    "b-linear-inequalities-0052"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "b-linear-inequalities-0143": {
@@ -440,12 +438,27 @@
    ]
   },
   "b-linear-inequalities-0075": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "The values 0, 3 and 5 all satisfy k <= 5, so they fail together for one reason and 9 is the odd one out as the extreme value; no rationale for 0 or 3 names a mistake that leads there. Asking for the whole range makes the boundary, the symbol direction and the distribution step each matter.",
+   "patch": {
+    "prompt": "Which of the following describes all values of $k$ for which the inequality $4(x - 2) + k \\le 4x - 3$ has no solution?",
+    "choices.A": "$k > -1$",
+    "choices.B": "$k \\le 5$",
+    "choices.C": "$k \\ge 5$",
+    "choices.D": "$k > 5$",
+    "explanation": "Distribute: $4x - 8 + k \\le 4x - 3$. Subtracting $4x$ removes the variable, leaving $k - 8 \\le -3$, or $k \\le 5$. This statement does not contain $x$. If $k \\le 5$, it is true, so every $x$ is a solution. If $k > 5$, it is false, so no $x$ is a solution. The inequality has no solution exactly when $k > 5$.",
+    "rationales.A": "This multiplies only $x$ by 4, writing $4x - 2 + k \\le 4x - 3$, which is false when $k > -1$. The 4 must also multiply the $-2$, giving $-8$.",
+    "rationales.B": "These are the values of $k$ that make $k - 8 \\le -3$ true, so every real number is a solution, the opposite of no solution.",
+    "rationales.C": "This includes $k = 5$, but then the inequality becomes $-3 \\le -3$, which is true because the symbol includes equality, so every real number is a solution."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-inequalities-0077": {
    "verdict": "relabel",
@@ -614,12 +627,20 @@
    "night": "1227"
   },
   "b-linear-inequalities-0196": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Choices 1 and 11 are just the two y-intercepts, which nobody who sees that the vertex decides k would pick, so the only contest is 3 against 4. Replacing 1 with the value from a real sign slip in solving for the vertex gives a third contender.",
+   "patch": {
+    "choices.A": "$\\frac{13}{3}$",
+    "rationales.A": "This makes a sign error when solving $\\frac{1}{2}x + 1 = -2x + 11$, writing $\\frac{3}{2}x = 10$ instead of $\\frac{5}{2}x = 10$. That gives $x = \\frac{20}{3}$ and $y = \\frac{13}{3}$, but the lines meet at $(4, 3)$."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-inequalities-0197": {
    "verdict": "relabel",
@@ -1123,6 +1144,53 @@
     "b-linear-inequalities-0229"
    ],
    "night": "1227"
+  },
+  "b-linear-inequalities-0121": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for -1 says the x-terms were moved 'with the wrong sign', but adding 4x instead of subtracting it gives k = -7, not -1; the slip that gives -1 is subtracting in the wrong order, 3 - 4.",
+   "patch": {
+    "rationales.C": [
+     [
+      "This moves the $x$-terms with the wrong sign; with",
+      "This subtracts in the wrong order, using $k = 3 - 4$ instead of $k = 4 - 3$; with"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-linear-inequalities-0168": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The giveaway is real, since raising a only shrinks the region, but the proposed choices still never test the strict boundary and nobody would derive 3.5 as a least value. Replacing 3.5 with 5 catches students who think a = 4 still leaves the point (4, 2).",
+   "patch": {
+    "prompt": "In the system $x + y < 6$, $x \\ge a$, and $y \\ge 2$, $a$ is a constant. What is the least value of $a$ for which the system has no solution?",
+    "choices.A": "$5$",
+    "rationales.A": "The system has no solution when $a = 5$, but 5 is not the least such value. With $a = 4$, the point $(4, 2)$ gives $x + y = 6$, which is not less than 6, so there is already no solution.",
+    "rationales.B": "This is the greatest integer value of $a$ for which the system still has a solution: with $a = 3$, the point $(3, 2)$ gives $x + y = 5$, which is less than 6.",
+    "explanation": [
+     [
+      "so the system has no solution.",
+      "so the system has no solution. Any smaller value of $a$ leaves solutions, so the least value is 4."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "c-linear-inequalities-013": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for m < 160 says Basic is either more expensive or cheaper by less than 9 dollars below 160 miles, which is false at 100 miles, where both plans cost 60 dollars.",
+   "patch": {
+    "rationales.A": "This reverses the inequality; for fewer than 160 miles the Basic plan costs more than the Flex plan, costs the same (at 100 miles), or is cheaper by less than $\\$9$."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1165,6 +1233,16 @@
    "night": "1227",
    "batch": "linear-inequalities-08",
    "text": "The batch is almost all level 1: one translation or one substitution. It over-uses start-plus-rate stories (budget, goal, data plan), whole-number rounding, checking four ordered pairs against given inequalities, and describing a half-plane in words. The best items add one real decision: the phone plan asks for total rather than extra data, the gym pass has a tie at 8 classes that catches equality, and the point (2, b) turns a system into a range. The boundary-line item asking for b barely uses the inequality. Replacements should be medium: actual graphs or tables of values, inequalities from two linked conditions, interpreting a solution in context, and a constant fixed by a boundary point or a solution set."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-inequalities-100",
+   "text": "The batch over-uses constants that cancel the x-term or make lines parallel (six of 30 ask when a system or inequality has no solution or every solution), and about half of its hard labels are really medium. Its best questions tie each wrong choice to one real slip: the range of 2p - q, the Quadrant I region with k, the sign question on a, b and c, and the pair (k, c). Avoid 'which value' stems where the condition is monotonic, because the extreme choice wins by itself. The skill could use more hard items with tables, linear functions compared by inequality, and percent or rate contexts with a changing base, and fewer bare constant puzzles."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-inequalities-101",
+   "text": "The batch leans heavily on one stem: an inequality with a constant, then 'which describes all possible values of k', where one wrong choice only changes an endpoint's inclusion. The best items turn a condition into two inequalities and give every wrong choice a real slip: 0190, 0197, 0202, 0213 and 0217. Several items labelled hard (0196, 0211, 0232, 0235, 0238, c-013) are routine two- or three-step work. In c-010 the choice k > 2 is the weakest option. The skill lacks hard items built on graphs or tables, interpretation of a constant in a given inequality, and short stems whose answer is an expression in terms of other constants."
   }
  ],
  "batches": [
@@ -1176,7 +1254,9 @@
   "06",
   "07",
   "08",
-  "90"
+  "90",
+  "100",
+  "101"
  ],
  "ratings": {
   "b-linear-inequalities-0143": [
@@ -1348,6 +1428,80 @@
    1,
    2,
    1
+  ],
+  "b-linear-inequalities-0075": [
+   3,
+   2,
+   3
+  ],
+  "b-linear-inequalities-0196": [
+   3,
+   2,
+   3
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-linear-inequalities-0075",
+   "b-linear-inequalities-0077",
+   "b-linear-inequalities-0121",
+   "b-linear-inequalities-0122",
+   "b-linear-inequalities-0124",
+   "b-linear-inequalities-0125",
+   "b-linear-inequalities-0126",
+   "b-linear-inequalities-0128",
+   "b-linear-inequalities-0129",
+   "b-linear-inequalities-0135",
+   "b-linear-inequalities-0142",
+   "b-linear-inequalities-0143",
+   "b-linear-inequalities-0151",
+   "b-linear-inequalities-0153",
+   "b-linear-inequalities-0155",
+   "b-linear-inequalities-0166",
+   "b-linear-inequalities-0167",
+   "b-linear-inequalities-0168",
+   "b-linear-inequalities-0169",
+   "b-linear-inequalities-0171",
+   "b-linear-inequalities-0172",
+   "b-linear-inequalities-0173",
+   "b-linear-inequalities-0182",
+   "b-linear-inequalities-0183",
+   "b-linear-inequalities-0184",
+   "b-linear-inequalities-0185",
+   "b-linear-inequalities-0186",
+   "b-linear-inequalities-0187",
+   "b-linear-inequalities-0188",
+   "b-linear-inequalities-0189",
+   "b-linear-inequalities-0190",
+   "b-linear-inequalities-0192",
+   "b-linear-inequalities-0194",
+   "b-linear-inequalities-0196",
+   "b-linear-inequalities-0197",
+   "b-linear-inequalities-0198",
+   "b-linear-inequalities-0201",
+   "b-linear-inequalities-0202",
+   "b-linear-inequalities-0211",
+   "b-linear-inequalities-0213",
+   "b-linear-inequalities-0216",
+   "b-linear-inequalities-0217",
+   "b-linear-inequalities-0218",
+   "b-linear-inequalities-0219",
+   "b-linear-inequalities-0221",
+   "b-linear-inequalities-0224",
+   "b-linear-inequalities-0225",
+   "b-linear-inequalities-0226",
+   "b-linear-inequalities-0227",
+   "b-linear-inequalities-0228",
+   "b-linear-inequalities-0229",
+   "b-linear-inequalities-0230",
+   "b-linear-inequalities-0231",
+   "b-linear-inequalities-0232",
+   "b-linear-inequalities-0234",
+   "b-linear-inequalities-0235",
+   "b-linear-inequalities-0238",
+   "b-linear-inequalities-0240",
+   "c-linear-inequalities-010",
+   "c-linear-inequalities-013"
   ]
  }
 }

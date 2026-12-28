@@ -37,8 +37,6 @@
    "b-linear-equations-one-var-0234",
    "b-linear-equations-one-var-0242",
    "b-linear-equations-one-var-0243",
-   "b-linear-equations-one-var-0244",
-   "b-linear-equations-one-var-0247",
    "b-linear-equations-one-var-0251",
    "b-linear-equations-one-var-0252",
    "b-linear-equations-one-var-0255",
@@ -453,12 +451,21 @@
    "night": "1227"
   },
   "b-linear-equations-one-var-0127": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "12 and 15 are explained only as score differences, which nobody would report as a number of tests, so the real contest is 4 against 5. The common slip of adding 1 to a total that already includes the new test (6) is missing.",
+   "patch": {
+    "choices.C": "$6$",
+    "rationales.C": "This lets $n$ be the number of tests including the 97, correctly solves $82(n - 1) + 97 = 85n$ to get $n = 5$, and then adds 1 for a test that was already counted.",
+    "rationales.B": "This stops at $12 = 3n$ and reports 12 without dividing by 3 to find $n$, and it also leaves out the test on which she scored 97."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-equations-one-var-0199": {
    "verdict": "cut",
@@ -482,12 +489,20 @@
    "night": "1227"
   },
   "b-linear-equations-one-var-0203": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Four stages plus the fractions 9/32 and 7/12 over a denominator of 96 make this long arithmetic; the last 10 liters add work but no idea. Ending at 1/2 full after the water is used keeps the changing base and the answer 120.",
+   "patch": {
+    "prompt": "A water tank is $\\frac{3}{8}$ full. Then 35 liters of water are added. Next, $\\frac{1}{4}$ of the water then in the tank is used. The tank is now $\\frac{1}{2}$ full. What is the capacity, in liters, of the tank?",
+    "explanation": "Let $C$ be the capacity. After 35 liters are added, the tank holds $\\frac{3}{8}C + 35$ liters. The $\\frac{1}{4}$ that is used is a fraction of this amount, not of the capacity, so $\\frac{3}{4}$ of this amount remains: $\\frac{3}{4}\\left(\\frac{3}{8}C + 35\\right) = \\frac{1}{2}C$. Multiply both sides by $\\frac{4}{3}$: $\\frac{3}{8}C + 35 = \\frac{2}{3}C$. Multiply by 24: $9C + 840 = 16C$, so $7C = 840$ and $C = 120$ liters. Check: $45 + 35 = 80$, then $\\frac{3}{4}(80) = 60$, which is half of 120."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-equations-one-var-0219": {
    "verdict": "relabel",
@@ -742,12 +757,19 @@
    "night": "1227"
   },
   "b-linear-equations-one-var-0192": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 21.6 stops at w = 18, which is a width but looks exactly like the correct choice 18, and it never shows how the mistake reaches 21.6.",
+   "patch": {
+    "rationales.C": "This treats the 10% decrease as subtracting 10 percentage points from 120%, using $1.1w$ instead of $1.08w$ for the new length. That gives a width of $w = 18$ and an original length of $1.2(18) = 21.6$."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-equations-one-var-0193": {
    "verdict": "cut",
@@ -1082,6 +1104,30 @@
     "rationales.D": "This multiplies only the $h$ by 45 and leaves the $- 2$ as it is, which turns the equation into $C = 150 + 45h - 2 = 45h + 148$. The 45 must multiply both terms in the parentheses."
    },
    "night": "1228"
+  },
+  "b-linear-equations-one-var-0244": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Choice A, a perimeter of 4 cm, is impossible at sight because the length alone is more than 4 cm. All three wrong choices are also just unfinished steps, so no choice catches the real misreading of the 50% increase as 50 centimeters (1.5w + 14 = 50, w = 24, perimeter 200).",
+   "patch": {
+    "choices.A": "$200$",
+    "rationales.A": "This reads the 50% increase as an increase of 50 centimeters. The perimeter grows by $1.5w + 14$, and solving $1.5w + 14 = 50$ gives $w = 24$ and a perimeter of $8(24) + 8 = 200$."
+   },
+   "night": "1228"
+  },
+  "b-linear-equations-one-var-0247": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Choice D, 240 posts on the path, contradicts the stated total of 89 posts, so it is eliminated without any work. The most natural slip, giving the 48 gaps instead of the 49 posts, is missing from the choices.",
+   "patch": {
+    "choices.D": "$48$",
+    "rationales.D": "This is the number of 5-meter gaps along the path, $\\frac{240}{5} = 48$; with a post at each end, the path has one more post than it has gaps."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1124,6 +1170,16 @@
    "night": "1227",
    "batch": "linear-equations-one-var-07",
    "text": "Every key and every described mistake checks out; the weakness is sameness. The batch over-uses two-step ax + b = c drills, fee-plus-rate stories and scale-the-expression items. The form a(x + b) = c also appears three times across the skill; if one more must go, drop 6(x - 4) = 42 before the negative or decimal version kept here. The best questions (pizza split plus drinks, x/2 + x/3 = 10, x + 0.2x = 54, 360 - 24d = 120) attach each wrong choice to a real slip. Missing at the easy and medium levels: interpreting a term or coefficient inside a one-variable equation, choosing an equation when the unknown appears on both sides, and short contexts where the final question isn't simply the variable."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-equations-one-var-100",
+   "text": "The batch leans on equations with a letter constant (13 of 26) and on 'solve each equation for x, then link the solutions'. The best items make a condition do the work: 14 (x = 3 whatever k is), 18 (the tempting 'no such value'), 26 (no solution plus a gap at one input). Their wrong choices each come from one real slip. Stories are mostly rate, mixture and rectangle set-ups. Missing: interpreting a term or a changed constant in context at the hard level, and choosing which equation has a given number of solutions when constants stay unknown. Avoid more rectangle-change and multi-stage tank stories."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-equations-one-var-101",
+   "text": "All 26 keys are right and the rationales reproduce their choices. The batch leans on recovering an unknown constant from a given solution and on stories with two amounts; the student-error set-up and the solution-for-every-value-of-k set-up each appear twice, so add no more of either. The best items (0229, 0235, 0243, 0259) are short, need structure rather than arithmetic, and have wrong choices from real slips. The weaker ones fill choices with intermediate values, some impossible at sight. Several word problems labelled 3 are standard two- or three-step translations. Replacements could use no-solution conditions with an expression answer, or interpreting a term of an equation in context."
   }
  ],
  "batches": [
@@ -1136,7 +1192,9 @@
   "05",
   "07",
   "91",
-  "90"
+  "90",
+  "100",
+  "101"
  ],
  "ratings": {
   "c-linear-equations-one-var-012": [
@@ -1388,6 +1446,67 @@
    1,
    2,
    1
+  ],
+  "b-linear-equations-one-var-0127": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-linear-equations-one-var-0121",
+   "b-linear-equations-one-var-0123",
+   "b-linear-equations-one-var-0126",
+   "b-linear-equations-one-var-0127",
+   "b-linear-equations-one-var-0129",
+   "b-linear-equations-one-var-0131",
+   "b-linear-equations-one-var-0133",
+   "b-linear-equations-one-var-0137",
+   "b-linear-equations-one-var-0138",
+   "b-linear-equations-one-var-0139",
+   "b-linear-equations-one-var-0141",
+   "b-linear-equations-one-var-0154",
+   "b-linear-equations-one-var-0155",
+   "b-linear-equations-one-var-0156",
+   "b-linear-equations-one-var-0161",
+   "b-linear-equations-one-var-0165",
+   "b-linear-equations-one-var-0168",
+   "b-linear-equations-one-var-0181",
+   "b-linear-equations-one-var-0185",
+   "b-linear-equations-one-var-0189",
+   "b-linear-equations-one-var-0191",
+   "b-linear-equations-one-var-0192",
+   "b-linear-equations-one-var-0201",
+   "b-linear-equations-one-var-0203",
+   "b-linear-equations-one-var-0211",
+   "b-linear-equations-one-var-0212",
+   "b-linear-equations-one-var-0213",
+   "b-linear-equations-one-var-0215",
+   "b-linear-equations-one-var-0219",
+   "b-linear-equations-one-var-0220",
+   "b-linear-equations-one-var-0223",
+   "b-linear-equations-one-var-0229",
+   "b-linear-equations-one-var-0231",
+   "b-linear-equations-one-var-0234",
+   "b-linear-equations-one-var-0235",
+   "b-linear-equations-one-var-0241",
+   "b-linear-equations-one-var-0242",
+   "b-linear-equations-one-var-0243",
+   "b-linear-equations-one-var-0244",
+   "b-linear-equations-one-var-0245",
+   "b-linear-equations-one-var-0247",
+   "b-linear-equations-one-var-0249",
+   "b-linear-equations-one-var-0250",
+   "b-linear-equations-one-var-0251",
+   "b-linear-equations-one-var-0252",
+   "b-linear-equations-one-var-0255",
+   "b-linear-equations-one-var-0256",
+   "b-linear-equations-one-var-0259",
+   "b-linear-equations-one-var-0261",
+   "c-linear-equations-one-var-012",
+   "c-linear-equations-one-var-014",
+   "c-linear-equations-one-var-015"
   ]
  }
 }

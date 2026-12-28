@@ -10,7 +10,6 @@
    "c-linear-functions-012",
    "c-linear-functions-013",
    "c-linear-functions-014",
-   "c-linear-functions-015",
    "c-linear-functions-016",
    "c-linear-functions-017",
    "c-linear-functions-018",
@@ -34,7 +33,6 @@
    "b-linear-functions-0161",
    "b-linear-functions-0163",
    "b-linear-functions-0164",
-   "b-linear-functions-0165",
    "b-linear-functions-0166",
    "b-linear-functions-0167",
    "b-linear-functions-0181",
@@ -58,7 +56,6 @@
    "b-linear-functions-0191",
    "b-linear-functions-0192",
    "b-linear-functions-0193",
-   "b-linear-functions-0196",
    "b-linear-functions-0198",
    "b-linear-functions-0199",
    "b-linear-functions-0213",
@@ -414,12 +411,19 @@
    "night": "1227"
   },
   "b-linear-functions-0170": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "There is no function, graph or rate here: it is a linear equation in one variable that is true for all x, the infinitely-many-solutions idea the bank files under linear-equations-one-var.",
+   "patch": {
+    "topic": "linear-equations-one-var"
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-linear-functions-0182": {
    "verdict": "relabel",
@@ -880,6 +884,47 @@
     "rationales.D": "This uses the point $(2, -4)$, copying both signs from $y - 4 = k(x + 2)$, so $3(2) - 2(-4) = 14$. In point-slope form the signs are reversed: the point is $(-2, 4)$."
    },
    "night": "1228"
+  },
+  "b-linear-functions-0165": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "A line cannot be 'written as' an equation; the exam's wording is that an equation of the line can be written in a given form.",
+   "patch": {
+    "prompt": [
+     [
+      "The line can be written as",
+      "An equation of the line can be written as"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-linear-functions-0196": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "A positive slope for the first line needs k + 2 < 0, so k < -2, and -4 is the only listed choice below -2. The parallel condition, the whole point of the question, is never needed. One wrong choice must also be below -2.",
+   "patch": {
+    "choices.C": "$-14$",
+    "rationales.C": "This inverts the second slope, setting $\\frac{k + 2}{3} = \\frac{k - 2}{4}$, which gives $k = -14$. The slope of $4x + (k - 2)y = 1$ is $-\\frac{4}{k - 2}$, so with $k = -14$ the slopes are $4$ and $\\frac{1}{4}$, not equal."
+   },
+   "night": "1228"
+  },
+  "c-linear-functions-015": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two data points in a story, find the rate and starting value, then read off a third point: the same routine as the battery, sea-level and mine-shaft questions, which all stay. This is the plainest of the four, with no unit change, table or twist of its own.",
+   "dup_of": [
+    "b-linear-functions-0107",
+    "b-linear-functions-0171",
+    "b-linear-functions-0133"
+   ],
+   "night": "1228"
   }
  },
  "notes": [
@@ -927,6 +972,16 @@
    "night": "1228",
    "batch": "linear-functions-100",
    "text": "The batch leans on two-point slope work and on finding a value of f from abstract conditions; interpretation items reuse the ratio-or-reciprocal idea (springs, town population), and two-point stories with one unknown value are already common across the skill. The best questions (f(2) = g(-1) with swapped coefficients, f(c) and f(2c), the unequally spaced r, s, t) are short, need structure rather than arithmetic, and give each wrong choice a real slip. Replacements should favour graphs and tables read in context, slopes under a changed input unit, interpretation of expressions such as f(a + 3) - f(a), and parameters fixed by a stated graph feature, with fewer springs, towns and candles."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-functions-104",
+   "text": "The batch leans on finding an unknown constant k from one condition on two points or two lines, almost always with bare algebra. The best items (the k-table with unequal steps, the intercept ratio, commuting compositions, f(3x) = 3f(x) - 8) turn a condition into an equation, and every wrong choice comes from a real slip. Check wrong choices against the easier of two stated conditions: one item fell to its sign condition alone. The skill has enough point-and-constant items; replacements could use linear graphs to read, contexts where a rate or intercept must be reinterpreted after a change, and answers written in terms of constants. The open-PR item with g(x) = f(2x + 1) and slope 6 closely repeats question 7."
+  },
+  {
+   "night": "1228",
+   "batch": "linear-functions-105",
+   "text": "The batch leans on abstract function-notation items where a condition fixes a constant, often through a quadratic with one root rejected (1, 2, 4, 6, 13, 14). The best ones make structure do the work: the slope through (f(1), f(2)) and (f(3), f(5)), the intercept of f - g, the candles' constant ratio, average versus total cost. Their wrong choices come from slips that really produce the numbers. The c- items (16-22) are sound but routine, medium at most despite a hard label. Replacements should avoid another two-points-in-a-story extrapolation. The skill needs more hard items in context: rates compared in different units, a model rewritten with a new starting time, or a claim that must hold for every linear function."
   }
  ],
  "batches": [
@@ -940,7 +995,9 @@
   "08",
   "90",
   "100",
-  "103"
+  "103",
+  "104",
+  "105"
  ],
  "ratings": {
   "c-linear-functions-004": [
@@ -1197,6 +1254,11 @@
    1,
    2,
    1
+  ],
+  "b-linear-functions-0170": [
+   3,
+   2,
+   3
   ]
  },
  "again": {
@@ -1256,7 +1318,51 @@
    "b-linear-functions-0065",
    "b-linear-functions-0066",
    "b-linear-functions-0067",
-   "b-linear-functions-0070"
+   "b-linear-functions-0070",
+   "b-linear-functions-0163",
+   "b-linear-functions-0164",
+   "b-linear-functions-0165",
+   "b-linear-functions-0166",
+   "b-linear-functions-0167",
+   "b-linear-functions-0170",
+   "b-linear-functions-0181",
+   "b-linear-functions-0182",
+   "b-linear-functions-0183",
+   "b-linear-functions-0184",
+   "b-linear-functions-0186",
+   "b-linear-functions-0187",
+   "b-linear-functions-0188",
+   "b-linear-functions-0189",
+   "b-linear-functions-0191",
+   "b-linear-functions-0192",
+   "b-linear-functions-0193",
+   "b-linear-functions-0194",
+   "b-linear-functions-0195",
+   "b-linear-functions-0196",
+   "b-linear-functions-0198",
+   "b-linear-functions-0199",
+   "b-linear-functions-0200",
+   "b-linear-functions-0213",
+   "b-linear-functions-0216",
+   "b-linear-functions-0217",
+   "b-linear-functions-0218",
+   "b-linear-functions-0219",
+   "b-linear-functions-0220",
+   "b-linear-functions-0221",
+   "b-linear-functions-0223",
+   "b-linear-functions-0224",
+   "b-linear-functions-0226",
+   "b-linear-functions-0227",
+   "b-linear-functions-0228",
+   "b-linear-functions-0229",
+   "b-linear-functions-0230",
+   "c-linear-functions-011",
+   "c-linear-functions-013",
+   "c-linear-functions-014",
+   "c-linear-functions-015",
+   "c-linear-functions-016",
+   "c-linear-functions-017",
+   "c-linear-functions-018"
   ]
  }
 }

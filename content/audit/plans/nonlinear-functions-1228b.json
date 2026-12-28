@@ -1,0 +1,209 @@
+{
+ "topic": "nonlinear-functions",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-functions-1035",
+   "replaces": "b-nonlinear-functions-0037",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Compare two exponential models by reading the starting value and the percent growth rate from each equation.",
+   "stem": "Which statement best compares the two nurseries?",
+   "setup": "Prompt: \"Two nurseries grow coral fragments. The functions $A(t)=900(1.05)^t$ and $B(t)=600(1.2)^t$ give the estimated numbers of fragments in Nursery A and Nursery B, respectively, $t$ months after January 1.\" Then the stem. Four choices, the 2 by 2 set, all in this one form: \"On January 1, Nursery A has more fragments, and Nursery B's number of fragments grows by a greater percent each month.\" (KEY). The other three change only the nursery names: A has more and A grows by a greater percent; B has more and A grows by a greater percent; B has more and B grows by a greater percent. Don't state the percents or the starting numbers in the choices.",
+   "solution": "A(0) = 900 and B(0) = 600, so A has more on January 1. The factor 1.05 means 5% growth each month and 1.2 means 20%, so B grows by the greater percent. (Check: B passes A soon after month 3: A(3) = 1,041.9, B(3) = 1,036.8; A(4) = 1,094.0, B(4) = 1,244.2.)",
+   "traps": [
+    "Reads the factor 1.2 as 2% growth, which is less than 5% → A has more, A grows by a greater percent",
+    "Takes the factor as the starting amount and the coefficient as the growth → B has more, A grows by a greater percent",
+    "Thinks the faster-growing nursery must also have more fragments from the start → B has more, B grows by a greater percent"
+   ],
+   "why_this_level": "One idea, two numbers read straight from each equation, no calculation.",
+   "unlike": "0035, 0036 and c-007 ask what makes data exponential; 0004, 0005 and 0061 interpret one number in one model; c-014 picks a true statement about one model. None compares two exponential models. 0184 (level 3) solves for when two cultures are equal."
+  },
+  {
+   "id": "b-nonlinear-functions-1036",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Change the unit of a function's output by scaling the whole function, not its input.",
+   "stem": "Which function gives the height $C(t)$, in centimeters, of the wet part of the paper $t$ minutes after the end of the strip is placed in the water?",
+   "setup": "Prompt: \"The bottom end of a strip of paper is placed in water, and water moves up the strip. The function $D(t)=24\\sqrt{t}$ gives the height, in millimeters, of the wet part of the paper $t$ minutes after the end of the strip is placed in the water.\" Then the stem, then \"(1 centimeter = 10 millimeters)\". Choices: $C(t)=2.4\\sqrt{t}$ (KEY); $C(t)=240\\sqrt{t}$; $C(t)=24\\sqrt{\\frac{t}{10}}$; $C(t)=2.4\\sqrt{\\frac{t}{10}}$. The paper is thin and long enough; add no other facts.",
+   "solution": "The output is a length, so divide the output by 10: C(t) = 24 sqrt(t) / 10 = 2.4 sqrt(t). The time is still in minutes, so t doesn't change. Check at t = 25: D = 120 mm and C = 12 cm.",
+   "traps": [
+    "Multiplies by 10 instead of dividing (25 minutes gives 1,200 cm) → 240 sqrt(t)",
+    "Divides the input, the time, by 10 instead of the height (25 minutes gives about 37.9 cm) → 24 sqrt(t/10)",
+    "Divides both the output and the input by 10 (25 minutes gives about 3.8 cm) → 2.4 sqrt(t/10)"
+   ],
+   "why_this_level": "One idea and one division. The only decision is that the unit belongs to the output.",
+   "unlike": "No item in the skill scales a function's output. 0131 and 1007 change the time unit inside an exponent; 1005 finds two inputs of a square root model; 0043, 0046 and 0047 shift or reflect a graph."
+  },
+  {
+   "id": "b-nonlinear-functions-1037",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the function-notation expression for the change in the output between two inputs of a nonlinear model.",
+   "stem": "Which expression represents the volume of snow, in cubic centimeters, that was added to the snowball as its radius increased from $10$ centimeters to $25$ centimeters?",
+   "setup": "Prompt: \"A child rolls a snowball through fresh snow so that it grows. The snowball is always in the shape of a sphere, and the function $V(r)=\\frac{4}{3}\\pi r^3$ gives its volume, in cubic centimeters, when its radius is $r$ centimeters.\" Then the stem. Choices: $V(25)-V(10)$ (KEY); $V(15)$; $V(25)$; $\\frac{V(25)}{V(10)}$. Give no numbers for the volumes.",
+   "solution": "The volume added is the volume at the end minus the volume at the start: V(25) - V(10), about 65,450 - 4,189 = 61,261 cubic centimeters. V(15) is the volume of a whole snowball of radius 15 cm, about 14,137, which is far less, because the volume does not grow at a constant rate.",
+   "traps": [
+    "Subtracts the radii first and uses the change as an input → V(15)",
+    "Gives the final volume and forgets the snow already there → V(25)",
+    "Compares by dividing, which tells how many times as large the snowball became (15.625 times) → V(25)/V(10)"
+   ],
+   "why_this_level": "One idea, no calculation: subtract the outputs, not the inputs.",
+   "unlike": "No item in the skill asks for a difference of outputs in function notation. 1008 and 1021 build volume or surface functions; 1030 interprets a composition; 0202 and 0213 are level 3 algebra on differences of outputs. area-volume-1019 interprets V(w) and doesn't subtract."
+  },
+  {
+   "id": "b-nonlinear-functions-1038",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use the symmetry of a quadratic model to find the input with the greatest output from two inputs that have equal outputs.",
+   "stem": "According to the model, at what pH is the activity of the enzyme greatest?",
+   "setup": "Prompt: \"A quadratic function models the activity of a certain enzyme at different pH values. The graph of the function is a parabola that opens downward. According to the model, the activity of the enzyme at a pH of $6.2$ is equal to its activity at a pH of $9.0$.\" Then the stem. Free response. Don't name the enzyme and don't give any activity value.",
+   "solution": "Points at the same height on a parabola are the same distance from the axis of symmetry, so the greatest output is halfway between the inputs: (6.2 + 9.0)/2 = 15.2/2 = 7.6. Answer 7.6; accept 38/5.",
+   "traps": [
+    "Gives half the distance between the two pH values without adding it to 6.2 → 1.4",
+    "Gives the difference between the two pH values → 2.8",
+    "Adds the two values and forgets to divide by 2 → 15.2"
+   ],
+   "why_this_level": "One idea (halfway between equal outputs) and one average.",
+   "unlike": "1016 uses a table and symmetry to find another output (level 2); 0009 reads an axis from factored form; 0095, 0509 and 0220 use equal outputs at level 3 to find constants. This is the plain idea in a science context, with no equation at all, and it isn't a projectile."
+  },
+  {
+   "id": "b-nonlinear-functions-1039",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use the two zeros of a factored quadratic model to find a width in context.",
+   "stem": "What is the width, in meters, of the tunnel at ground level?",
+   "setup": "Prompt: \"A farmer grows vegetables in a long tunnel covered with plastic. The function $h(x)=-0.3(x-1)(x-7)$ models the height, in meters, of the tunnel above the ground at a horizontal distance of $x$ meters from a straight fence, where $1\\le x\\le 7$. The fence runs alongside the tunnel, and the two sides of the tunnel meet the ground where $h(x)=0$.\" Then the stem. Free response.",
+   "solution": "h(x) = 0 when x = 1 or x = 7, so the sides meet the ground 1 meter and 7 meters from the fence. The width is 7 - 1 = 6. (The greatest height, at x = 4, is 0.3(3)(3) = 2.7 meters, a realistic size.) Answer 6.",
+   "traps": [
+    "Takes the greater zero as the width and forgets the 1-meter gap by the fence → 7",
+    "Adds the zeros → 8",
+    "Finds the middle of the tunnel → 4, or its greatest height → 2.7"
+   ],
+   "why_this_level": "The zeros are visible in the equation; one subtraction answers the question.",
+   "unlike": "0080 (level 2) finds the distance between intercepts of a bare standard-form quadratic; 0008 and 0050 read zeros; 0040, 0128 and 0201 are arcs or arches that ask for a highest point or a constant. This one asks what both zeros mean together in a context."
+  },
+  {
+   "id": "b-nonlinear-functions-1040",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write the function defined by a rule given in words, keeping the order of the steps.",
+   "stem": "Which function gives the estimated number of board feet $B(d)$ of lumber from an $8$-foot log with a diameter of $d$ inches?",
+   "setup": "Prompt: \"A sawmill uses the following rule to estimate the amount of lumber, in board feet, that can be cut from a log that is $8$ feet long: subtract $4$ from the diameter of the log, in inches, then square the result, and then divide by $2$.\" Then the stem, adding \"where $d>4$\". Choices: $B(d)=\\frac{(d-4)^2}{2}$ (KEY); $B(d)=\\frac{d^2-4}{2}$; $B(d)=\\left(\\frac{d-4}{2}\\right)^2$; $B(d)=\\frac{d^2}{2}-4$. (Fact for the builder: this is the Doyle log rule, ((d - 4)/4)^2 times the length, with a length of 8 feet. Don't name it in the prompt.)",
+   "solution": "Subtract 4: d - 4. Square the result: (d - 4)^2. Divide by 2: (d - 4)^2 / 2. Check with d = 20: 16, then 256, then 128, and the function gives 128.",
+   "traps": [
+    "Squares the diameter before subtracting 4 (198 for d = 20) → (d^2 - 4)/2",
+    "Divides by 2 before squaring (64 for d = 20) → ((d - 4)/2)^2",
+    "Squares and divides first and subtracts 4 last (196 for d = 20) → d^2/2 - 4"
+   ],
+   "why_this_level": "A direct translation of three steps in the order given.",
+   "unlike": "No item in the skill builds a function from a rule in words. 0018 and 0063 write exponential models; 1008, 1021, 1024 and 1029 build functions from geometry or a mixture. nonlinear-equations-0503 gives a rule in words but asks to solve for the input."
+  },
+  {
+   "id": "b-nonlinear-functions-1041",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find the equation of a translated cubic graph from where one point moves.",
+   "stem": "Which equation defines $g$?",
+   "setup": "Prompt: \"In the $xy$-plane, the graph of $y=x^3$ is translated to give the graph of $y=g(x)$. This translation moves the point $(2,8)$ on the graph of $y=x^3$ to the point $(5,8)$ on the graph of $y=g(x)$.\" Then the stem. Choices: $g(x)=(x-3)^3$ (KEY); $g(x)=(x+3)^3$; $g(x)=x^3-3$; $g(x)=x^3+3$. Don't say \"right\" or \"3 units\" in the prompt.",
+   "solution": "The y-coordinate stays 8 and the x-coordinate goes from 2 to 5, so the graph moves 3 units to the right. A shift of 3 to the right replaces x with x - 3: g(x) = (x - 3)^3. Check: g(5) = 2^3 = 8.",
+   "traps": [
+    "Knows the shift is horizontal but writes a move to the right as x + 3 (this gives g(5) = 512) → (x + 3)^3",
+    "Remembers a minus sign for a shift to the right but puts it outside the cube (g(5) = 122) → x^3 - 3",
+    "Adds the change of 3 to the output, as if the point had moved up (g(5) = 128) → x^3 + 3"
+   ],
+   "why_this_level": "One standard idea; the point can be checked in each choice in seconds.",
+   "unlike": "0043, 0046, 0045 and 0096 state the shift in words or in function notation, on parabolas or an abstract f; 0157 (level 2) goes the other way, from the equation to the point; 1028 finds an intercept. No item shifts a cubic or infers the shift from a point."
+  },
+  {
+   "id": "b-nonlinear-functions-1042",
+   "replaces": "",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret the coefficient of the decaying term in a model of the form L - c(b)^n that levels off.",
+   "stem": "Which of the following is the best interpretation of the number $40$ in this context?",
+   "setup": "Prompt: \"The function $W(n)=65-40(0.9)^n$ models a person's typing speed, in words per minute, after $n$ weeks of practice.\" Then the stem. Choices, all noun phrases of about the same length: \"The amount, in words per minute, by which the starting speed is less than the speed the model approaches as $n$ increases\" (KEY); \"The speed, in words per minute, at which the model says the person types before any weeks of practice are completed\"; \"The speed, in words per minute, that the model approaches but does not reach as the number of weeks $n$ increases\"; \"The amount, in words per minute, by which the model says the speed increases during the first of the $n$ weeks of practice\". Don't state 25 or 65 in the choices.",
+   "solution": "At n = 0, W(0) = 65 - 40 = 25, so the starting speed is 25. As n increases, (0.9)^n gets closer to 0, so W(n) gets closer to 65. The number 40 is 65 - 25, the gap between the starting speed and the speed the model approaches.",
+   "traps": [
+    "Reads the coefficient of an exponential term as the initial value, as in a(b)^n (the starting speed is 25) → the speed before any practice",
+    "Mixes up the two constants; 65 is the speed the model approaches → the speed the model approaches but does not reach",
+    "Reads 40 as a change per week (the first week's increase is W(1) - W(0) = 29 - 25 = 4) → the increase during the first week"
+   ],
+   "why_this_level": "Two values, W(0) and the long-term value, must be found and compared; the familiar meaning of a coefficient, the initial value, is a listed choice.",
+   "unlike": "0004, 0005 and 0061 interpret a or b in a(b)^t, where the coefficient is the starting value. 1009 (level 2) builds a cooling model that falls to a limit and asks for the equation; 1023 matches an asymptote to an equation. Here the function rises to a limit and the question is what c means."
+  },
+  {
+   "id": "b-nonlinear-functions-1043",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the fact that a horizontal shift of an exponential function multiplies its outputs by a constant to find the shift.",
+   "stem": "What is the value of $k$?",
+   "setup": "Prompt: \"Two videos were posted online at the same time. The functions $A(t)=250(4)^{\\frac{t}{3}}$ and $B(t)=2{,}000(4)^{\\frac{t}{3}}$ model the total numbers of views of video A and video B, respectively, $t$ days after they were posted. According to the models, for every value of $t\\ge 0$, the total number of views of video B after $t$ days is equal to the total number of views of video A after $t+k$ days, where $k$ is a constant.\" Then the stem. Choices in increasing order: $1.5$; $2$; $4.5$ (KEY); $6$.",
+   "solution": "B(t) = A(t + k) for every t means 2,000(4)^(t/3) = 250(4)^((t + k)/3) = 250(4)^(t/3) (4)^(k/3). So 4^(k/3) = 2,000/250 = 8. Since 4 = 2^2 and 8 = 2^3, 2(k/3) = 3, so k/3 = 1.5 and k = 4.5. Check at t = 2: B(2) is about 5,039.7 and A(6.5) = 250(4)^(6.5/3) is about 5,039.7.",
+   "traps": [
+    "Solves 4^m = 8 and stops at the exponent m = k/3 → 1.5",
+    "Divides 8 by the base 4 and stops, treating growth as repeated addition → 2",
+    "Decides that 8 is 2 times 4, so 2 periods of 3 days are needed → 6"
+   ],
+   "why_this_level": "Two linked ideas: a shift in time is the same as a constant multiple, and the multiple 8 is not a whole power of 4 while the period is 3 days. The shortcut that fails: 8 is twice 4, so two 3-day periods, which gives 6 (in 6 days the views are multiplied by 16).",
+   "unlike": "0188 (level 3) gives the shift and asks about b; c-024 rewrites f(x + 2); 0106 finds a doubling time for one model; 0184 solves for when two different growth rates give equal numbers. Here the growth rates are the same and the unknown is the time lead. two-variable-data-0162 also has video views but compares average rates of change."
+  },
+  {
+   "id": "b-nonlinear-functions-1044",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn a percent decrease per two units of an exponential function into the percent increase for a step of one unit in the opposite direction.",
+   "stem": "According to the model, by what percent does the brightness increase each time one sheet is removed from the stack?",
+   "setup": "Prompt: \"The function $B(n)=a(b)^n$, where $a$ and $b$ are positive constants, models the brightness of a beam of light after it passes through a stack of $n$ identical sheets of dark glass. Each time $2$ sheets are added to the stack, the brightness decreases by $84\\%$.\" Then the stem. Choices in increasing order: $42\\%$; $60\\%$; $150\\%$ (KEY); $525\\%$.",
+   "solution": "A decrease of 84% leaves 16%, so b^2 = 0.16 and b = 0.4: each sheet lets 40% of the light through. Removing one sheet divides the brightness by 0.4, and 1/0.4 = 2.5, so the brightness becomes 250% of what it was, an increase of 150%. Check: from 40 to 100 is an increase of 60, and 60/40 = 1.5.",
+   "traps": [
+    "Halves 84% because one sheet is half of two → 42%",
+    "Finds that adding one sheet decreases the brightness by 60% and assumes that removing one increases it by the same percent → 60%",
+    "Reverses the change for 2 sheets, 1/0.16 = 6.25, and never changes to one sheet → 525%"
+   ],
+   "why_this_level": "The base of the percent changes twice: once for the size of the step and once for its direction. The shortcut that fails: a 60% decrease is undone by a 60% increase.",
+   "unlike": "0132 (level 3) stops at the yearly percent decrease, which here is only the first step and a wrong choice; 1019 (level 2) reads a rate from a base with exponent -x; 0187 combines two doses. The numbers are chosen so that neither 0.8 nor 25% appears, because 1019 uses them."
+  },
+  {
+   "id": "b-nonlinear-functions-1045",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use equal outputs at two inputs of a rational cost model to find its constant, then evaluate the model at a third input.",
+   "stem": "According to the model, what is the total yearly cost, in dollars, if the shop orders $30$ boxes at a time?",
+   "setup": "Prompt: \"A shop orders boxes of tea several times each year and stores them. When the shop orders $x$ boxes at a time, the function $C(x)=3x+\\frac{k}{x}$, where $k$ is a constant and $x\\ge 10$, models the shop's total yearly cost, in dollars, for storage and delivery. According to the model, the total yearly cost is the same when the shop orders $20$ boxes at a time as when it orders $50$ boxes at a time.\" Then the stem. Free response.",
+   "solution": "C(20) = C(50): 60 + k/20 = 150 + k/50. Then k/20 - k/50 = 90. Multiply by 100: 5k - 2k = 9,000, so k = 3,000. Both costs are 60 + 150 = 210 and 150 + 60 = 210. C(30) = 3(30) + 3,000/30 = 90 + 100 = 190. Answer 190.",
+   "traps": [
+    "Finds the shared cost and assumes the cost stays the same between 20 and 50 boxes → 210",
+    "Combines k/20 - k/50 as k/30, which gives k = 2,700 and C(30) = 90 + 90 → 180",
+    "Stops after finding the constant → 3000"
+   ],
+   "why_this_level": "An unknown constant must come from the condition of equal outputs, and only then can the question be answered. The shortcut that fails: equal costs at 20 and 50 suggest the same cost, 210, in between.",
+   "unlike": "1034 and 0231 use the average cost w/n + p; 0110 solves a given average cost; 0506 has c/(x + a). No item has a model with one term that rises and one that falls, or uses equal outputs on a function that isn't quadratic. equal-output items c-025, 0198 and 0220 are all parabolas."
+  },
+  {
+   "id": "b-nonlinear-functions-1046",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express the y-intercept of an absolute value graph in terms of its two x-intercepts.",
+   "stem": "Which expression is equal to $f(0)$?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=|x-a|-b$, where $a$ and $b$ are constants and $a>b>0$. In the $xy$-plane, the graph of $y=f(x)$ crosses the $x$-axis at $(p,0)$ and $(q,0)$, where $p<q$.\" Then the stem. Choices: $p$ (KEY); $pq$; $\\frac{p+q}{2}$; $\\frac{q-p}{2}$.",
+   "solution": "f(x) = 0 when |x - a| = b, so x = a - b or x = a + b. Because p < q, p = a - b and q = a + b. Since a > 0, f(0) = |0 - a| - b = a - b, which is p. (Check with a = 7, b = 3: the zeros are 4 and 10, and f(0) = 7 - 3 = 4. The other choices give 40, 7 and 3.) On the graph: the left part has slope -1, so moving p units left from (p, 0) raises the graph p units.",
+   "traps": [
+    "Treats the function like a quadratic (x - p)(x - q), whose y-intercept is pq → pq",
+    "Finds the axis of symmetry, x = a, or evaluates |0 - a| and forgets to subtract b → (p + q)/2",
+    "Finds b, the distance from the axis of symmetry to each x-intercept, and stops there → (q - p)/2"
+   ],
+   "why_this_level": "The answer is in terms of other constants and links the intercepts, the absolute value at 0 and the condition a > b. The shortcut that fails: the y-intercept is the product of the zeros, which is true only for (x - p)(x - q).",
+   "unlike": "1033 finds a minimum from two numerical points on an absolute value graph; 0224 counts integer values; 1004 and 1025 are level 1 contexts. nonlinear-equations-1021 and 1034 solve an absolute value equation with constants, but neither links the zeros to a y-intercept."
+  }
+ ]
+}
