@@ -4,7 +4,6 @@
   "1227": [
    "c-ratios-rates-units-001",
    "c-ratios-rates-units-006",
-   "c-ratios-rates-units-007",
    "b-ratios-rates-units-0125",
    "b-ratios-rates-units-0129",
    "b-ratios-rates-units-0130",
@@ -28,18 +27,14 @@
    "b-ratios-rates-units-0216",
    "b-ratios-rates-units-0219",
    "b-ratios-rates-units-0225",
-   "b-ratios-rates-units-0229",
    "b-ratios-rates-units-0230",
    "b-ratios-rates-units-0232",
    "b-ratios-rates-units-0242",
    "b-ratios-rates-units-0244",
-   "b-ratios-rates-units-0252",
    "b-ratios-rates-units-0254",
    "b-ratios-rates-units-0255",
    "b-ratios-rates-units-0256",
    "b-ratios-rates-units-0265",
-   "b-ratios-rates-units-0266",
-   "b-ratios-rates-units-0267",
    "b-ratios-rates-units-0270",
    "b-ratios-rates-units-0015",
    "b-ratios-rates-units-0017",
@@ -137,6 +132,9 @@
    "b-ratios-rates-units-0064",
    "b-ratios-rates-units-0104",
    "b-ratios-rates-units-0107"
+  ],
+  "1228": [
+   "b-sample-statistics-0187"
   ]
  },
  "changed": {
@@ -594,12 +592,20 @@
    "night": "1227"
   },
   "b-ratios-rates-units-0235": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "The most common slip, multiplying the area by the length scale without squaring it (18 x 3 = 54), is not offered, while 486 needs a student to cube the scale for an area, which almost nobody does.",
+   "patch": {
+    "choices.C": "$54$",
+    "rationales.C": "This multiplies by map $1$'s length scale without squaring it, $18\\times3=54$. A square centimeter on map $1$ is $3$ kilometers on each side, so it represents $9$ square kilometers, not $3$."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-ratios-rates-units-0245": {
    "verdict": "relabel",
@@ -945,6 +951,74 @@
     "b-ratios-rates-units-0134"
    ],
    "night": "1227"
+  },
+  "b-ratios-rates-units-0229": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "A mixture of densities 0.8 and 1.2 must land between them, so 12/25 and 25/12 are impossible at a glance and only two choices compete; the pairing error 26/25 is the missing trap.",
+   "patch": {
+    "choices.D": "$\\frac{26}{25}$",
+    "rationales.D": "This swaps the two volumes, using $\\frac{5}{6}$ milliliter of liquid $P$ and $1.25$ milliliters of liquid $Q$, which gives $\\frac{0.8(5/6)+1.2(1.25)}{25/12}=\\frac{26}{25}$. The less dense liquid $P$ actually fills more of the mixture, so the density is below $1$."
+   },
+   "night": "1228"
+  },
+  "b-ratios-rates-units-0252": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The explanation offers about 6.67 as the decimal answer, but only 20/3, 6.666 and 6.667 are accepted, so a student who entered 6.67 is marked wrong and then shown the same number.",
+   "patch": {
+    "explanation": [
+     [
+      "(about $6.67$ hours)",
+      "(enter $20/3$, $6.666$, or $6.667$; a decimal cut to $6.67$ is not precise enough)"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-ratios-rates-units-0266": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The explanation offers about 5.56 as the decimal answer, but only 50/9, 5.555 and 5.556 are accepted, so a student who entered 5.56 is marked wrong and then shown the same number.",
+   "patch": {
+    "explanation": [
+     [
+      "(about $5.56$ hours)",
+      "(enter $50/9$, $5.555$, or $5.556$; a decimal cut to $5.56$ is not precise enough)"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-ratios-rates-units-0267": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Ignoring the fee gives 1.08E < 135, so E < 125 and the greatest whole number is 124; at 125 euros the cost is exactly 135 dollars, not less, so the described mistake does not produce 125.",
+   "patch": {
+    "choices.C": "$124$",
+    "rationales.C": "This ignores the $2.5\\%$ fee: $1.08E<135$ gives $E<125$, so $124$ looks like the greatest whole-number price. With the fee, $124$ euros costs about $\\$137.27$, which is more than $\\$135$."
+   },
+   "night": "1228"
+  },
+  "c-ratios-rates-units-007": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 20 dollars finds a perimeter of 20 yards but never applies the 2.50 price; carried out, that mistake costs 50 dollars, so the listed choice does not match it.",
+   "patch": {
+    "choices.A": "$\\$50$",
+    "rationales.A": "This uses the perimeter in yards, $2(6+4)=20$, and pays $20\\times\\$2.50=\\$50$. The perimeter measures the border of the floor, but tile covers its area, $6\\times4=24$ square yards."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -987,6 +1061,11 @@
    "night": "1227",
    "batch": "ratios-rates-units-08",
    "text": "The batch over-uses the bare missing-value proportion (a per b, find the amount for c), often with a scale factor of 2.5; eight of 26 are that item in a new story. Its best questions hide a small unit trap that lands on a wrong choice: 3 minutes 20 seconds to seconds, kilometers per hour to minutes, and part-to-part against part-to-whole. Several number sets still lean on adding or multiplying everything. The skill's easy tier is missing rates read from a table or graph, interpreting a constant of proportionality or a unit rate in words, choosing which expression converts a rate, and comparing two rates given in different forms."
+  },
+  {
+   "night": "1228",
+   "batch": "ratios-rates-units-101",
+   "text": "Sound batch with no wrong keys. It over-uses work-rate and pipe stories, mixtures, and long unit-conversion chains that are labelled hard for length alone (the irrigation, herbicide, floor tile and typing items play as medium). The best questions turn one condition into an equation or an inequality: the pen-pack comparison, the cats and dogs ratio bounds, the road crew speed-up, and solving for y from two ratios. The skill needs more short hard items like these, with general constants, must-be-true claims, or a changing base, and fewer stories. Distractors should always include the unsquared scale for map areas, and every wrong choice should be computed right through to the final quantity asked."
   }
  ],
  "batches": [
@@ -999,7 +1078,8 @@
   "06",
   "08",
   "90",
-  "91"
+  "91",
+  "101"
  ],
  "ratings": {
   "c-ratios-rates-units-007": [
@@ -1201,6 +1281,53 @@
    2,
    3,
    2
+  ],
+  "b-ratios-rates-units-0235": [
+   3,
+   2,
+   3
+  ],
+  "b-ratios-rates-units-0252": [
+   3,
+   2,
+   3
+  ],
+  "b-ratios-rates-units-0267": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-ratios-rates-units-0217",
+   "b-ratios-rates-units-0219",
+   "b-ratios-rates-units-0222",
+   "b-ratios-rates-units-0225",
+   "b-ratios-rates-units-0229",
+   "b-ratios-rates-units-0230",
+   "b-ratios-rates-units-0232",
+   "b-ratios-rates-units-0234",
+   "b-ratios-rates-units-0235",
+   "b-ratios-rates-units-0242",
+   "b-ratios-rates-units-0244",
+   "b-ratios-rates-units-0245",
+   "b-ratios-rates-units-0246",
+   "b-ratios-rates-units-0247",
+   "b-ratios-rates-units-0252",
+   "b-ratios-rates-units-0254",
+   "b-ratios-rates-units-0255",
+   "b-ratios-rates-units-0256",
+   "b-ratios-rates-units-0260",
+   "b-ratios-rates-units-0261",
+   "b-ratios-rates-units-0262",
+   "b-ratios-rates-units-0265",
+   "b-ratios-rates-units-0266",
+   "b-ratios-rates-units-0267",
+   "b-ratios-rates-units-0269",
+   "b-ratios-rates-units-0270",
+   "b-sample-statistics-0187",
+   "c-ratios-rates-units-007"
   ]
  }
 }

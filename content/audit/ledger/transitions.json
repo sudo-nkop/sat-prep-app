@@ -71,7 +71,6 @@
    "b-transitions-0256",
    "b-transitions-0257",
    "b-transitions-0259",
-   "b-transitions-0061",
    "b-transitions-0062",
    "b-transitions-0063",
    "b-transitions-0066",
@@ -138,7 +137,6 @@
    "b-transitions-0019",
    "b-transitions-0020",
    "b-transitions-0021",
-   "b-transitions-0031",
    "b-transitions-0032",
    "b-transitions-0034",
    "b-transitions-0035",
@@ -149,7 +147,6 @@
    "b-transitions-0043",
    "b-transitions-0044",
    "b-transitions-0045",
-   "b-transitions-0046",
    "b-transitions-0047",
    "b-transitions-0049",
    "b-transitions-0050"
@@ -403,17 +400,23 @@
    "flags": [
     "two-answers"
    ],
-   "why": "The principle covers any 'artwork', but the second sentence narrows to 'a conservator treating a painting', which is one case of it, so 'For example' can be defended. Keeping the second sentence as general as the first leaves only a restatement.",
+   "why": "The principle covers any 'artwork', but the second sentence narrows to 'a conservator treating a painting', which is one case of it, so 'For example' can be defended. Keeping the second sentence as general as the first leaves only a restatement. / The second sentence describes 'a conservator treating an artwork today', which can be read as one illustrative case of the general principle, so 'For example' is arguable. Stating it about conservators and their successors in general leaves only a restatement.",
    "patch": {
     "passage": [
      [
-      "a conservator treating a painting today should leave it",
-      "a conservator treating an artwork today should leave it"
+      "a conservator treating an artwork today should leave it in a condition that allows a successor, perhaps equipped with better methods, to undo the treatment entirely.",
+      "whatever conservators do to artworks today, their successors, perhaps equipped with better methods, should be able to undo it entirely."
      ]
     ],
-    "rationales.A": "\"For example\" calls for a specific case, but the sentence is as general as the first: it still covers any conservator treating any artwork, so it restates the principle."
+    "rationales.A": "\"For example\" calls for a specific case, but the sentence is as general as the first: it covers whatever conservators do to any artwork, so it restates the principle.",
+    "explanation": [
+     [
+      "leave the work so a future conservator can undo the treatment",
+      "future conservators should be able to undo whatever is done today"
+     ]
+    ]
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-transitions-0201": {
    "verdict": "fix",
@@ -738,12 +741,20 @@
    "night": "1227"
   },
   "b-transitions-0042": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"For example\" is defensible: after \"Money removes this difficulty\" and the claim that no matching shoemaker is needed, selling wheat to anyone and buying from any shoemaker reads naturally as an illustration of how money helps.",
+   "patch": {
+    "choices.A": "Nevertheless,",
+    "rationales.A": "\"Nevertheless\" signals that the farmer can sell wheat to anyone despite not needing a special shoemaker, but the two ideas agree: free of that search, the farmer trades through money in its place."
+   },
+   "night": "1228",
    "relabel": [
     1,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-transitions-0048": {
    "verdict": "relabel",
@@ -924,13 +935,36 @@
    "night": "1227"
   },
   "b-transitions-0099": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "The text says crews started from both coasts at once, but published chronologies put the first British and French drives months apart (about December 1987 and early to mid 1988). They did dig simultaneously afterward, so 'worked' is accurate and still forces 'Meanwhile'.",
+   "patch": {
+    "passage": [
+     [
+      "tunnel-boring crews started from both coasts at once",
+      "tunnel-boring crews worked from both coasts at once"
+     ]
+    ],
+    "rationales.A": [
+     [
+      "both teams began at once as part of one plan",
+      "both teams were digging toward each other as part of one plan"
+     ]
+    ],
+    "rationales.C": [
+     [
+      "crews started from both coasts at the same time",
+      "crews worked from both coasts at the same time"
+     ]
+    ]
+   },
+   "night": "1228",
    "relabel": [
     2,
     1
-   ],
-   "why": "\"From both coasts at once\" states simultaneity outright.",
-   "night": "1227"
+   ]
   },
   "b-transitions-0103": {
    "verdict": "relabel",
@@ -1150,6 +1184,55 @@
     "rationales.C": "\"As a result\" would mean the wolves formed packs because the ecologists' concerns were unfounded, which reverses the logic: the growth of the packs is the evidence that shows the concerns were unfounded."
    },
    "night": "1228"
+  },
+  "b-transitions-0031": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "The first sentence ends by defining 'a pattern called tidal locking', so the next sentence can be read as giving instances of that named pattern, which makes 'For example' defensible beside 'Similarly'. Keeping the first sentence strictly about Earth's Moon closes that reading.",
+   "patch": {
+    "passage": [
+     [
+      "because it spins exactly once on its axis for each orbit it completes, a pattern called tidal locking.",
+      "because it is tidally locked: it spins exactly once on its axis for each orbit it completes."
+     ]
+    ],
+    "rationales.A": "\"For example\" would need a general statement to illustrate, but the first sentence is only about Earth's Moon; the moons of Jupiter and Saturn are separate cases that resemble it."
+   },
+   "night": "1228"
+  },
+  "b-transitions-0046": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The opening says sunlight \"never reaches the ocean\" below 1,000 meters, which is illogical; it means sunlight never reaches that part of the ocean.",
+   "patch": {
+    "passage": [
+     [
+      "Below about 1,000 meters, sunlight never reaches the ocean, yet many animals there",
+      "Sunlight never reaches the parts of the ocean below about 1,000 meters, yet many animals there"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0061": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"Even so\" is defensible because the last sentence says a Hawaiian speaker \"builds an entire vocabulary\" from few consonants, which reads as an achievement despite the small inventory. The sentence should only restate the ratio.",
+   "patch": {
+    "passage": [
+     [
+      "a speaker of Hawaiian builds an entire vocabulary from roughly a third as many consonants as an English speaker has to work with.",
+      "a speaker of Hawaiian has only about a third as many consonants to work with as a speaker of English does."
+     ]
+    ]
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1212,6 +1295,26 @@
    "night": "1228",
    "batch": "transitions-102",
    "text": "The batch leans on science and history texts of three or four sentences in which the blank opens the last sentence, and on support or concession relations (after all, indeed, even so, nonetheless). The best items (On balance, If anything, Subsequently, After all) make the student weigh the whole text or reject a causal reading the text rules out. The older c- items are weaker: their wrong choices are stock words such as 'Similarly' and 'For instance' that match nothing in the text. The skill could use more blanks inside a sentence or in the middle of a text, wrong choices from the same family as the key, and humanities passages where the relation depends on a qualification two sentences earlier."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-103",
+   "text": "All 26 are honest level-1 items: two or three sentences with one plain relation. The batch over-uses a general claim followed by 'For example/For instance', a popular belief corrected by 'However', and cause then 'As a result'; keys and wrong choices recycle the same dozen words, and most topics are familiar science facts. The best items, on the sea otter, the telegraph and the sprint, give a wrong choice a real pull. The skill needs harder replacements: relations that must be inferred across three sentences, concession or qualification ('that said', 'granted'), 'in fact', 'in other words', 'in particular', 'by the same token' and 'to that end', plus history, arts and social science subjects."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-104",
+   "text": "The batch leans on two moves: a negated statement followed by Instead or Rather (five items: fresco, barter, sea stars, ASL, Mosuo) and a parallel case with Similarly (six items). Similarly is also a wrong choice in most of the others, and Nevertheless or For example fills the rest, so students can eliminate by habit. The best items are the concessions, Admittedly and To be sure, where the sentence after the blank decides, along with That is and Even so. Missing are hard items whose relation spans several sentences, and keys such as by the same token, in fact, still, moreover, regardless, that said, and to that end, with wrong choices that match one tempting half of the text."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-105",
+   "text": "The batch is accurate but easy: most items join two sentences whose relation is plain on a first read, and nothing reaches level 3. Nevertheless, Similarly and For example recur as filler wrong choices, and Indeed, In other words and Moreover-type keys repeat. The best items make the reader follow the argument: the concession answered by a later 'however' (Silbo Gomero), the step from no harm to real benefit (green roofs), and the negated idea replaced by the true one (figured bass). Replacements should use longer chains where the relation depends on a sentence after the blank, keys such as 'That said', 'To that end', 'Accordingly' or 'Nonetheless' in subtle settings, and wrong choices that fit the topic but misread the logic."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-106",
+   "text": "The batch leans on science and history texts whose relation is plain once the two sentences are compared, and \"Nevertheless\" and \"Similarly\" recur as easy wrong choices. Three items use \"Instead\" right after a rejected or absent thing, and two use \"that is\" after a technical term. The best ones (canal, Neptune and Vulcan, bookkeeping) put a pull toward a wrong choice in an earlier sentence or offer a near neighbour such as \"In fact\". Missing: harder items where the relation runs across three sentences, concession followed by a return to the claim, \"by contrast\" against \"however\" style scope decisions, and rarer relations such as \"granted\", \"to that end\" and \"in turn\"."
   }
  ],
  "batches": [
@@ -1228,7 +1331,11 @@
   "91",
   "100",
   "101",
-  "102"
+  "102",
+  "103",
+  "104",
+  "105",
+  "106"
  ],
  "ratings": {
   "c-transitions-016": [
@@ -1349,7 +1456,7 @@
   "b-transitions-0158": [
    2,
    3,
-   2
+   1
   ],
   "b-transitions-0159": [
    2,
@@ -1651,7 +1758,113 @@
    "c-transitions-018",
    "c-transitions-020",
    "c-transitions-022",
-   "c-transitions-023"
+   "c-transitions-023",
+   "b-transitions-0001",
+   "b-transitions-0002",
+   "b-transitions-0003",
+   "b-transitions-0004",
+   "b-transitions-0005",
+   "b-transitions-0006",
+   "b-transitions-0007",
+   "b-transitions-0008",
+   "b-transitions-0009",
+   "b-transitions-0010",
+   "b-transitions-0011",
+   "b-transitions-0012",
+   "b-transitions-0013",
+   "b-transitions-0014",
+   "b-transitions-0015",
+   "b-transitions-0016",
+   "b-transitions-0017",
+   "b-transitions-0018",
+   "b-transitions-0019",
+   "b-transitions-0020",
+   "b-transitions-0021",
+   "b-transitions-0031",
+   "b-transitions-0032",
+   "b-transitions-0033",
+   "b-transitions-0034",
+   "b-transitions-0035",
+   "b-transitions-0036",
+   "b-transitions-0037",
+   "b-transitions-0038",
+   "b-transitions-0039",
+   "b-transitions-0040",
+   "b-transitions-0041",
+   "b-transitions-0042",
+   "b-transitions-0043",
+   "b-transitions-0044",
+   "b-transitions-0045",
+   "b-transitions-0046",
+   "b-transitions-0047",
+   "b-transitions-0048",
+   "b-transitions-0049",
+   "b-transitions-0050",
+   "b-transitions-0051",
+   "b-transitions-0061",
+   "b-transitions-0062",
+   "b-transitions-0063",
+   "b-transitions-0064",
+   "b-transitions-0065",
+   "b-transitions-0066",
+   "b-transitions-0067",
+   "b-transitions-0068",
+   "b-transitions-0069",
+   "b-transitions-0070",
+   "b-transitions-0071",
+   "b-transitions-0072",
+   "b-transitions-0073",
+   "b-transitions-0074",
+   "b-transitions-0075",
+   "b-transitions-0076",
+   "b-transitions-0077",
+   "b-transitions-0078",
+   "b-transitions-0079",
+   "b-transitions-0080",
+   "b-transitions-0081",
+   "b-transitions-0091",
+   "b-transitions-0092",
+   "b-transitions-0093",
+   "b-transitions-0094",
+   "b-transitions-0095",
+   "b-transitions-0096",
+   "b-transitions-0097",
+   "b-transitions-0098",
+   "b-transitions-0099",
+   "b-transitions-0100",
+   "b-transitions-0101",
+   "b-transitions-0102",
+   "b-transitions-0103",
+   "b-transitions-0104",
+   "b-transitions-0105",
+   "b-transitions-0106",
+   "b-transitions-0107",
+   "b-transitions-0108",
+   "b-transitions-0109",
+   "b-transitions-0110",
+   "b-transitions-0111",
+   "b-transitions-0123",
+   "b-transitions-0124",
+   "b-transitions-0125",
+   "b-transitions-0127",
+   "b-transitions-0128",
+   "b-transitions-0129",
+   "b-transitions-0133",
+   "b-transitions-0135",
+   "b-transitions-0138",
+   "b-transitions-0139",
+   "b-transitions-0140",
+   "b-transitions-0141",
+   "b-transitions-0153",
+   "b-transitions-0154",
+   "b-transitions-0155",
+   "b-transitions-0156",
+   "b-transitions-0158",
+   "b-transitions-0159",
+   "b-transitions-0160",
+   "b-transitions-0164",
+   "b-transitions-0165",
+   "b-transitions-0166"
   ]
  }
 }

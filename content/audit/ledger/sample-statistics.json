@@ -2,7 +2,6 @@
  "topic": "sample-statistics",
  "keep": {
   "1227": [
-   "b-sample-statistics-0128",
    "b-sample-statistics-0129",
    "b-sample-statistics-0134",
    "b-sample-statistics-0137",
@@ -20,7 +19,6 @@
    "b-sample-statistics-0193",
    "b-sample-statistics-0195",
    "b-sample-statistics-0196",
-   "b-sample-statistics-0200",
    "b-sample-statistics-0201",
    "b-sample-statistics-0202",
    "b-sample-statistics-0205",
@@ -286,45 +284,25 @@
   "b-sample-statistics-0217": {
    "verdict": "fix",
    "flags": [
+    "ambiguous",
     "unrealistic"
    ],
-   "why": "A margin of 40 with n = 40 implies a standard deviation near 129 hours, so the sum of squares is about 650,000; changing 1,880 to 1,080 removes about 445,000 of it and the standard deviation falls to about 72. The recomputed margin must then be about 22 hours, not 38. With 38 the data are impossible at any usual confidence level. The patched numbers (range 1,157 to 1,241, new margin 25) are consistent and keep the answer 1,154.",
+   "why": "A margin of 40 with n = 40 implies a standard deviation near 129 hours, so the sum of squares is about 650,000; changing 1,880 to 1,080 removes about 445,000 of it and the standard deviation falls to about 72. The recomputed margin must then be about 22 hours, not 38. With 38 the data are impossible at any usual confidence level. The patched numbers (range 1,157 to 1,241, new margin 25) are consistent and keep the answer 1,154. / In ordinary English 'the least plausible value' means the value that is hardest to believe, not the smallest plausible value, so the stem can be misread. 'Lowest plausible value' says what is meant.",
    "patch": {
     "prompt": [
      [
-      "1,172 to 1,252 hours",
-      "1,157 to 1,241 hours"
-     ],
-     [
-      "was 38 hours",
-      "was 25 hours"
+      "What is the least plausible value, in hours,",
+      "What is the lowest plausible value, in hours,"
      ]
     ],
     "explanation": [
      [
-      "\\frac{1{,}172+1{,}252}{2}=1{,}212",
-      "\\frac{1{,}157+1{,}241}{2}=1{,}199"
-     ],
-     [
-      "40(1{,}212)=48{,}480",
-      "40(1{,}199)=47{,}960"
-     ],
-     [
-      "\\frac{48{,}480-800}{40}=1{,}192",
-      "\\frac{47{,}960-800}{40}=1{,}179"
-     ],
-     [
-      "{,}192-38=1{,}154$",
-      "{,}179-25=1{,}154$"
-     ],
-     [
-      "old margin of 40 hours",
-      "old margin of 42 hours"
+      "The least plausible value is",
+      "The lowest plausible value is"
      ]
     ]
    },
-   "night": "1227",
-   "checked": "Own calculation with standard statistics formulas"
+   "night": "1228"
   },
   "b-sample-statistics-0018": {
    "verdict": "cut",
@@ -436,18 +414,25 @@
   "b-sample-statistics-0078": {
    "verdict": "fix",
    "flags": [
+    "ambiguous",
     "two-answers"
    ],
-   "why": "The choice 'Between 104 and 136 of the 400 residents surveyed had an eye exam' must also be true, because exactly 120 of them did and 120 lies between 104 and 136. Moving the range to a new sample keeps the misconception and makes the choice false.",
+   "why": "The choice 'Between 104 and 136 of the 400 residents surveyed had an eye exam' must also be true, because exactly 120 of them did and 120 lies between 104 and 136. Moving the range to a new sample keeps the misconception and makes the choice false. / The key claims exactly 120 of 400 'must be true', but the stem only says 30%, which could be a rounded figure (119/400 = 29.75% and 121/400 = 30.25% both report as 30%). On that ordinary reading no choice must be true. Saying 'exactly 30%' closes the gap.",
    "patch": {
     "choices.D": "In any other random sample of 400 residents of the city, between 104 and 136 would have had an eye exam in the past year.",
-    "rationales.D": "This treats 26% to 34% of 400 as a guarantee for every new sample, but results vary from one random sample to another, and a count outside 104 to 136 is possible."
+    "rationales.D": "This treats 26% to 34% of 400 as a guarantee for every new sample, but results vary from one random sample to another, and a count outside 104 to 136 is possible.",
+    "prompt": [
+     [
+      "found that 30% of them",
+      "found that exactly 30% of them"
+     ]
+    ]
    },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-sample-statistics-0092": {
    "verdict": "cut",
@@ -1331,6 +1316,29 @@
     ]
    },
    "night": "1228"
+  },
+  "b-sample-statistics-0128": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Third use of the handed-over rule 'margin is inversely proportional to the square root of sample size' with a sample-size factor of 4. The wells question (0134) and the nightly-builds question (0183) use the same rule and factor and each asks for more; here one step, 2.5 x 2, finishes it. The subgroup idea is already tested conceptually by 1015.",
+   "dup_of": [
+    "b-sample-statistics-0134",
+    "b-sample-statistics-0183"
+   ],
+   "night": "1228"
+  },
+  "b-sample-statistics-0200": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-skill"
+   ],
+   "why": "Nothing is estimated for a population and no margin of error or sampling idea is used: the work is finding the whole from 72% = 324, then adding 18 and subtracting from 500. That is a reverse-percent problem, like b-percentages-0139.",
+   "patch": {
+    "topic": "percentages"
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1368,6 +1376,16 @@
    "night": "1227",
    "batch": "sample-statistics-06",
    "text": "The level 1 half of this batch is saturated: scaling a sample count to a population, estimate plus or minus margin, naming the population, and picking a random sample from a list each have several copies in the bank, mostly set in schools, libraries and stores. The best items join two ideas: 0220 (least mean gives greatest count), 0226 (subgroup as the base), 0233 (a small margin does not fix bias) and 0204 (sampling frame decides the base). Replacements should not add more one-step intervals. Easy items are missing on what random assignment allows, on comparing two margins in plain words, and on reading a sample result from a table or graph."
+  },
+  {
+   "night": "1228",
+   "batch": "sample-statistics-100",
+   "text": "The batch over-uses three moves: scaling a mean or percent plus or minus its margin up to a population total, weighting strata by size (forwards in 7 and 11, backwards in 12 and 23), and a supplied inverse-square-root rule the exam would rarely state. Several items labelled hard are only multi-step arithmetic. The best ones make a tempting inference fail: disjoint ranges from one population (14), overlapping percents but separate counts (15), the midpoint that must be true (9), and the systematic sample that hits one time of day (21). The skill needs more short conceptual items: what a second sample would do, which population a flawed frame represents, and unknown-constant conditions on an interval. Replacements should avoid site, forest and ferry inventories, which recur constantly."
+  },
+  {
+   "night": "1228",
+   "batch": "sample-statistics-101",
+   "text": "The batch leans on 'convert the interval to counts, then take an endpoint' (1, 9, 10, 12, 18, 21, 23) and on 'plausible but not established' keys (12, 13, 19). The best items turn one idea around: dividing by an interval endpoint (9), percent versus percentage points (6), means that differ while totals overlap (22), and size-biased selection (24). Item 21 has the same structure as the pending 0249, 0258 and 0261 (a known group is added or removed after the survey), so write no more of those. Replacements should be shorter and more conceptual, using small tables of sample results, choosing which extra fact a conclusion needs, or judging who a sample represents, not long stories with several conversions."
   }
  ],
  "batches": [
@@ -1379,7 +1397,9 @@
   "07",
   "06",
   "90",
-  "91"
+  "91",
+  "100",
+  "101"
  ],
  "ratings": {
   "b-sample-statistics-0128": [
@@ -1561,6 +1581,62 @@
    1,
    2,
    1
+  ],
+  "b-sample-statistics-0078": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-sample-statistics-0074",
+   "b-sample-statistics-0078",
+   "b-sample-statistics-0123",
+   "b-sample-statistics-0128",
+   "b-sample-statistics-0129",
+   "b-sample-statistics-0134",
+   "b-sample-statistics-0137",
+   "b-sample-statistics-0144",
+   "b-sample-statistics-0158",
+   "b-sample-statistics-0160",
+   "b-sample-statistics-0163",
+   "b-sample-statistics-0165",
+   "b-sample-statistics-0170",
+   "b-sample-statistics-0172",
+   "b-sample-statistics-0181",
+   "b-sample-statistics-0182",
+   "b-sample-statistics-0183",
+   "b-sample-statistics-0184",
+   "b-sample-statistics-0185",
+   "b-sample-statistics-0186",
+   "b-sample-statistics-0189",
+   "b-sample-statistics-0193",
+   "b-sample-statistics-0195",
+   "b-sample-statistics-0196",
+   "b-sample-statistics-0200",
+   "b-sample-statistics-0201",
+   "b-sample-statistics-0202",
+   "b-sample-statistics-0205",
+   "b-sample-statistics-0215",
+   "b-sample-statistics-0216",
+   "b-sample-statistics-0217",
+   "b-sample-statistics-0218",
+   "b-sample-statistics-0220",
+   "b-sample-statistics-0221",
+   "b-sample-statistics-0222",
+   "b-sample-statistics-0223",
+   "b-sample-statistics-0225",
+   "b-sample-statistics-0226",
+   "b-sample-statistics-0227",
+   "b-sample-statistics-0228",
+   "b-sample-statistics-0229",
+   "b-sample-statistics-0230",
+   "b-sample-statistics-0231",
+   "b-sample-statistics-0232",
+   "b-sample-statistics-0234",
+   "b-sample-statistics-0235",
+   "b-sample-statistics-1022"
   ]
  }
 }

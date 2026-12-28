@@ -108,7 +108,8 @@
    "b-right-triangles-trig-0053",
    "b-right-triangles-trig-0076",
    "b-right-triangles-trig-0077"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-right-triangles-trig-001": {
@@ -581,18 +582,29 @@
   "b-right-triangles-trig-0235": {
    "verdict": "fix",
    "flags": [
+    "language",
     "wrong-explanation"
    ],
-   "why": "Multiplying the height by each tangent gives h=24 but puts Q 16 meters from the base, so the distance to Q is 8√13, not 30 (30 is the distance to P). The rationale's mistake does not produce the choice, so the choice is changed to the value it does produce.",
+   "why": "Multiplying the height by each tangent gives h=24 but puts Q 16 meters from the base, so the distance to Q is 8√13, not 30 (30 is the distance to P). The rationale's mistake does not produce the choice, so the choice is changed to the value it does produce. / The explanation writes \"$\\tan=\\frac{h}{PB}$\", a tangent with no angle, and uses the point B before saying it is the base of the pole.",
    "patch": {
     "choices.C": "$8\\sqrt{13}$",
-    "rationales.C": "This multiplies the height by each tangent to get the ground distances, so the height comes out as $24$, the distance from the base to $Q$ as $16$, and the answer as $\\sqrt{24^2+16^2}=8\\sqrt{13}$; a ground distance is the height divided by the tangent."
+    "rationales.C": "This multiplies the height by each tangent to get the ground distances, so the height comes out as $24$, the distance from the base to $Q$ as $16$, and the answer as $\\sqrt{24^2+16^2}=8\\sqrt{13}$; a ground distance is the height divided by the tangent.",
+    "explanation": [
+     [
+      "Let the pole have height $h$. From $P$, $\\tan=\\frac{h}{PB}=\\frac{3}{4}$, so",
+      "Let the pole have height $h$ and base $B$. The tangent of the angle at $P$ is $\\frac{h}{PB}=\\frac{3}{4}$, so"
+     ],
+     [
+      "from $Q$, $QB=\\frac{3h}{2}$, where $B$ is the base.",
+      "the tangent of the angle at $Q$ is $\\frac{h}{QB}=\\frac{2}{3}$, so $QB=\\frac{3h}{2}$."
+     ]
+    ]
    },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-right-triangles-trig-0259": {
    "verdict": "relabel",
@@ -1075,6 +1087,11 @@
    "night": "1227",
    "batch": "right-triangles-trig-07",
    "text": "The batch is correct and clearly explained but almost entirely one-step: Pythagoras with two sides given, the distance formula, unit conversions and special-triangle ratios, repeated with new numbers or a thin ladder, ramp or kite story. Its best questions link two ideas in few words: the complementary angle in radians with k, the similar triangle whose tangent does not change, the cofunction item and the equilateral height. Replacements should keep an easy level but vary the task: a right triangle inside a described figure, choosing which trig expression models a length, reading a ratio from only two sides, or a side given in terms of a constant. Avoid more ladders, kites, ramps and 3-4-5, 5-12-13 or 8-15-17 triples."
+  },
+  {
+   "night": "1228",
+   "batch": "right-triangles-trig-101",
+   "text": "Sound batch: every key holds and each multiple-choice distractor comes from a mistake that really gives its value. It leans heavily on 3-4-5, 5-12-13 and 7-24-25 triangles, on area giving a sine (1, 12, 21), and on two Pythagorean equations subtracted (5, 14). The best items (3, 4, 19, 23, 25) hide one structural step and make the shortcut land on a choice. The ships (9) and two-perimeter (6) items are closer to medium than hard. Replacements should favour answers in terms of constants, complementary-angle reasoning with unknowns, similar triangles sharing trig ratios, and short radian or unit-circle items, not more story problems with a tower, ramp or cable."
   }
  ],
  "batches": [
@@ -1085,7 +1102,8 @@
   "05",
   "06",
   "07",
-  "90"
+  "90",
+  "101"
  ],
  "ratings": {
   "b-right-triangles-trig-0198": [
@@ -1197,6 +1215,41 @@
    1,
    2,
    1
+  ],
+  "b-right-triangles-trig-0235": [
+   3,
+   2,
+   3
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-right-triangles-trig-0213",
+   "b-right-triangles-trig-0215",
+   "b-right-triangles-trig-0219",
+   "b-right-triangles-trig-0220",
+   "b-right-triangles-trig-0221",
+   "b-right-triangles-trig-0222",
+   "b-right-triangles-trig-0224",
+   "b-right-triangles-trig-0225",
+   "b-right-triangles-trig-0227",
+   "b-right-triangles-trig-0228",
+   "b-right-triangles-trig-0229",
+   "b-right-triangles-trig-0230",
+   "b-right-triangles-trig-0231",
+   "b-right-triangles-trig-0233",
+   "b-right-triangles-trig-0234",
+   "b-right-triangles-trig-0235",
+   "b-right-triangles-trig-0245",
+   "b-right-triangles-trig-0253",
+   "b-right-triangles-trig-0255",
+   "b-right-triangles-trig-0257",
+   "b-right-triangles-trig-0258",
+   "b-right-triangles-trig-0259",
+   "b-right-triangles-trig-0260",
+   "b-right-triangles-trig-0261",
+   "b-right-triangles-trig-0263",
+   "b-right-triangles-trig-1010"
   ]
  }
 }

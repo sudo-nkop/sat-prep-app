@@ -20,8 +20,6 @@
    "b-percentages-0256",
    "b-percentages-0257",
    "b-percentages-0260",
-   "b-percentages-0264",
-   "b-percentages-0265",
    "b-percentages-0267",
    "b-percentages-0268",
    "b-percentages-0062",
@@ -89,7 +87,6 @@
    "b-percentages-0228",
    "b-percentages-0229",
    "b-percentages-0232",
-   "b-percentages-0233",
    "b-percentages-0235",
    "b-percentages-0139",
    "b-percentages-0140",
@@ -132,7 +129,9 @@
   "1228": [
    "b-evaluating-claims-0183",
    "b-evaluating-claims-0193",
-   "b-evaluating-claims-0200"
+   "b-evaluating-claims-0200",
+   "b-two-variable-data-0255",
+   "b-two-variable-data-0257"
   ]
  },
  "changed": {
@@ -1220,6 +1219,49 @@
     "rationales.D": "This takes $6\\%$ off the reduced price, as if the tax were a second discount. A tax is added, so the reduced price is multiplied by 1.06."
    },
    "night": "1228"
+  },
+  "b-percentages-0233": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The explanation defines f with the invented phrase 'out of 1 member-unit', which a student who missed the question will not understand at the very step that sets up the model.",
+   "patch": {
+    "explanation": [
+     [
+      "Let $f$ be last year's fraction under $25$, out of $1$ member-unit. This year there are $1.6f$ members under $25$ and $0.8(1 - f)$ others.",
+      "Take last year's total membership as $1$, and let $f$ be the fraction of those members who were under $25$, so $1 - f$ were not. This year the under-$25$ group is $1.6f$ and the other group is $0.8(1 - f)$."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-percentages-0264": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "The solution removes 25% of all fiction books, but the stem never says that every book is hardcover or paperback. If other bindings existed, the donation total would be unknown, so the condition must be stated.",
+   "patch": {
+    "prompt": [
+     [
+      "and every book is either fiction or nonfiction.",
+      "every book is either fiction or nonfiction, and every book is either hardcover or paperback."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-percentages-0265": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 46 2/3 describes swapping the weights, but carrying that out gives k < 46 2/3, the opposite inequality, as the rationale itself admits. The mistake that leads to this cutoff is reporting the mild-case share as the severe-case share.",
+   "patch": {
+    "rationales.B": "This uses the cutoff for mild cases instead of severe cases. Clinic $2$ falls behind when fewer than $46\\frac{2}{3}\\%$ of its patients have mild cases, but $k\\%$ is the share with severe cases, so the cutoff for $k$ is $100 - 46\\frac{2}{3} = 53\\frac{1}{3}$."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1277,6 +1319,16 @@
    "night": "1228",
    "batch": "percentages-103",
    "text": "Question 37 (b-percentages-0070): the wrong choices 1.06m - 5 and m - 5 + 0.06m are the same expression, so both can be ruled out at once."
+  },
+  {
+   "night": "1228",
+   "batch": "percentages-104",
+   "text": "All 22 are labelled hard, and nearly all rest on choosing a base of 1 or 100 and writing one linear equation. Shopping discounts and coupons appear in five items and two-group share changes in five more. The best ones (portfolio share, two mark-up bases, scale reading, swapped increase and decrease) have wrong choices that each come from a precise base error. The bicycle and scooter item needs the most reading for its idea. Replacements should avoid coupons, transfers and tiered commissions. The skill could use more short stems with an unknown constant, percent comparisons read from a small table or graph, and claims that must hold for every value."
+  },
+  {
+   "night": "1228",
+   "batch": "percentages-105",
+   "text": "The batch leans on two-group mixtures and on share-times-total changes; the bank now has several of the latter (0096, 0292, 0298), so no more are needed. Its best questions turn one condition into a short equation with a clean result: 0246 (cancellations and sign-ups on different bases), 0253 (percentage points against percent) and 0267 (share of growth). Their wrong choices are real intermediate values. Missing: short, plainly worded hard items, answers in terms of a constant, and interpreting a percent inside a given expression or model. Replacements should have two conditions at most and avoid invented business stories."
   }
  ],
  "batches": [
@@ -1293,7 +1345,9 @@
   "91",
   "92",
   "100",
-  "103"
+  "103",
+  "104",
+  "105"
  ],
  "ratings": {
   "b-percentages-0121": [
@@ -1601,7 +1655,51 @@
    "b-percentages-0073",
    "b-percentages-0074",
    "b-percentages-0076",
-   "b-percentages-0077"
+   "b-percentages-0077",
+   "b-percentages-0195",
+   "b-percentages-0199",
+   "b-percentages-0200",
+   "b-percentages-0201",
+   "b-percentages-0202",
+   "b-percentages-0204",
+   "b-percentages-0205",
+   "b-percentages-0211",
+   "b-percentages-0213",
+   "b-percentages-0216",
+   "b-percentages-0220",
+   "b-percentages-0221",
+   "b-percentages-0222",
+   "b-percentages-0223",
+   "b-percentages-0224",
+   "b-percentages-0226",
+   "b-percentages-0228",
+   "b-percentages-0229",
+   "b-percentages-0230",
+   "b-percentages-0231",
+   "b-percentages-0232",
+   "b-percentages-0233",
+   "b-percentages-0235",
+   "b-percentages-0246",
+   "b-percentages-0249",
+   "b-percentages-0250",
+   "b-percentages-0251",
+   "b-percentages-0252",
+   "b-percentages-0253",
+   "b-percentages-0254",
+   "b-percentages-0255",
+   "b-percentages-0256",
+   "b-percentages-0257",
+   "b-percentages-0259",
+   "b-percentages-0260",
+   "b-percentages-0263",
+   "b-percentages-0264",
+   "b-percentages-0265",
+   "b-percentages-0267",
+   "b-percentages-0268",
+   "b-percentages-0269",
+   "b-percentages-0270",
+   "b-two-variable-data-0255",
+   "b-two-variable-data-0257"
   ]
  }
 }

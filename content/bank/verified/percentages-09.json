@@ -381,7 +381,7 @@
    "domain": "psda",
    "topic": "percentages",
    "difficulty": 3,
-   "prompt": "In a library, $20\\%$ of the fiction books and $50\\%$ of the nonfiction books are hardcover, and every book is either fiction or nonfiction. The library donates $25\\%$ of its hardcover fiction books and $25\\%$ of its paperback fiction books. No other books are added or removed. After the donation, $40\\%$ of the library's books are hardcover. Before the donation, what percent of the library's books were fiction?",
+   "prompt": "In a library, $20\\%$ of the fiction books and $50\\%$ of the nonfiction books are hardcover, every book is either fiction or nonfiction, and every book is either hardcover or paperback. The library donates $25\\%$ of its hardcover fiction books and $25\\%$ of its paperback fiction books. No other books are added or removed. After the donation, $40\\%$ of the library's books are hardcover. Before the donation, what percent of the library's books were fiction?",
    "type": "free-response",
    "answer": "40",
    "explanation": "Let $f$ be the fraction of books that were fiction, with $100$ books total for convenience. Hardcover books: $0.20(100f) + 0.50(100 - 100f) = 50 - 30f$. The donation removes $25\\%$ of the $100f$ fiction books, or $25f$ books, including $25\\%$ of the $20f$ hardcover fiction books, or $5f$ books, leaving $100 - 25f$ books, of which $50 - 30f - 5f = 50 - 35f$ are hardcover. Then $\\frac{50 - 35f}{100 - 25f} = 0.40$, so $50 - 35f = 40 - 10f$, which gives $25f = 10$ and $f = 0.4$. So $40\\%$ of the books were fiction. Check with $100$ books: $8 + 30 = 38$ hardcover; donating $10$ fiction books, $2$ of them hardcover, leaves $\\frac{36}{90} = 40\\%$.",
@@ -405,7 +405,7 @@
    "explanation": "Clinic $1$'s overall rate is $0.80(0.80) + 0.50(0.20) = 0.74$. With $K = \\frac{k}{100}$, clinic $2$'s overall rate is $0.90(1 - K) + 0.60K = 0.90 - 0.30K$. This is lower than $0.74$ when $0.30K > 0.16$, or $K > \\frac{8}{15}$, which is $k > 53\\frac{1}{3}$. So clinic $2$ can be better at each type of case yet worse overall if more than $53\\frac{1}{3}\\%$ of its patients are severe.",
    "rationales": {
     "A": "This assumes clinic $2$ falls behind as soon as its share of severe cases exceeds clinic $1$'s, but clinic $2$'s higher success rates offset a larger share for a while.",
-    "B": "This cutoff comes from swapping the weights, writing clinic $2$'s rate as $0.90K + 0.60(1 - K)$; that version gives $k < 46\\frac{2}{3}$, which describes the share of mild cases ($100 - 53\\frac{1}{3}$), not the share of severe cases.",
+    "B": "This uses the cutoff for mild cases instead of severe cases. Clinic $2$ falls behind when fewer than $46\\frac{2}{3}\\%$ of its patients have mild cases, but $k\\%$ is the share with severe cases, so the cutoff for $k$ is $100 - 46\\frac{2}{3} = 53\\frac{1}{3}$.",
     "C": "This compares clinic $2$ with the unweighted average $\\frac{80 + 50}{2} = 65\\%$ for clinic $1$, ignoring that only $20\\%$ of clinic $1$'s patients are severe."
    },
    "source": "original"

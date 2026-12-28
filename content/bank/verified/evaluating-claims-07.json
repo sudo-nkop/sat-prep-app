@@ -24,19 +24,6 @@
    "source": "original"
   },
   {
-   "id": "b-evaluating-claims-0182",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "type": "free-response",
-   "prompt": "At a sports-training camp, the 24 athletes in the morning group had a mean vertical jump of 52 centimeters, and the athletes in the afternoon group had a mean vertical jump of 46 centimeters. The camp's brochure claims that the mean vertical jump of all athletes in the two groups combined was at least 50 centimeters. What is the greatest number of athletes the afternoon group could have had for the brochure's claim to be true?",
-   "answer": "12",
-   "explanation": "Let $n$ be the number of athletes in the afternoon group. The combined mean is $\\frac{24(52) + 46n}{24 + n} = \\frac{1{,}248 + 46n}{24 + n}$. The claim requires $\\frac{1{,}248 + 46n}{24 + n} \\ge 50$, so $1{,}248 + 46n \\ge 1{,}200 + 50n$, which gives $48 \\ge 4n$, or $n \\le 12$. With $12$ athletes the combined mean is exactly $\\frac{1{,}800}{36} = 50$. The combined mean is a weighted mean: the fewer afternoon athletes there are, the closer it stays to 52, so a simple average of 52 and 46 cannot decide the claim.",
-   "source": "original"
-  },
-  {
    "id": "b-evaluating-claims-0183",
    "tier": "bank",
    "section": "math",
@@ -279,14 +266,14 @@
    "prompt": "In a sleep study, 50 adults slept with blackout curtains for a month. Their mean nightly sleep was 438 minutes, and no adult in the group averaged more than 470 minutes. Which statement must be true about the adults in this group?",
    "choices": {
     "A": "At least 10 of them averaged more than 430 minutes of sleep per night.",
-    "B": "More than half of them averaged more than 438 minutes of sleep per night.",
+    "B": "At least half of them averaged 438 minutes of sleep or less per night.",
     "C": "At least one of them averaged exactly 438 minutes of sleep per night.",
-    "D": "At least 40 of them averaged more than 430 minutes of sleep per night."
+    "D": "At most 10 of them averaged more than 430 minutes of sleep per night."
    },
    "rationales": {
-    "B": "That is a claim about the median, which is not given; a few values near 470 could balance many values slightly below 438.",
+    "B": "This treats the mean as if it were the median. For example, 49 adults at 439 minutes and 1 adult at 389 minutes have a mean of 438, and only one adult is at 438 or less.",
     "C": "A mean need not equal any data value; for example, the 50 averages could all be either 430 or 470 minutes.",
-    "D": "This reverses the bound: 10 adults at 470 minutes and 40 at exactly 430 minutes give a mean of 438, so only 10 must be above 430."
+    "D": "This turns the least possible number into the greatest. All 50 adults could have averaged exactly 438 minutes, and then all 50 would be above 430."
    },
    "answer": "A",
    "explanation": "The total sleep is $50(438) = 21{,}900$ minutes. Suppose only $k$ adults averaged more than 430 minutes; each of them averaged at most 470, and the other $50 - k$ at most 430. Then $21{,}900 \\le 470k + 430(50 - k) = 21{,}500 + 40k$, so $k \\ge 10$. The value $k = 10$ is possible (10 adults at 470 and 40 at 430), so at least 10, but not necessarily more, averaged above 430 minutes.",

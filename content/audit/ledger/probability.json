@@ -3,7 +3,6 @@
  "keep": {
   "1227": [
    "c-probability-003",
-   "b-probability-0139",
    "b-probability-0154",
    "b-probability-0157",
    "b-probability-0162",
@@ -86,7 +85,8 @@
    "b-probability-0039",
    "b-probability-0046",
    "b-probability-0051"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-probability-001": {
@@ -431,12 +431,19 @@
    "night": "1227"
   },
   "b-probability-0113": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "The 3/8 describes customers of the store in general, so it can't fix one day's exact counts; only an estimate would follow. Tying the random selection to that day's customers makes 208 forced.",
+   "patch": {
+    "prompt": "One of the customers who entered a bookstore on a certain day is selected at random. The probability that the customer made a purchase that day is $\\frac{3}{8}$. On that day, 52 more customers who entered did not make a purchase than did make a purchase. How many customers entered the store that day?"
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-probability-0114": {
    "verdict": "cut",
@@ -1349,6 +1356,17 @@
     "b-probability-0229"
    ],
    "night": "1227"
+  },
+  "b-probability-0139": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale C describes comparing lengths on the y-axis as 2 out of 6, but the part of that axis above the line is 4 of 6, giving 2/3, not 1/3. The real slip giving 1/3 is a triangle with legs 4 and 6.",
+   "patch": {
+    "rationales.C": "This is $\\frac{12}{36}$, which uses 6, the whole top side of the square, as a leg of the triangle. The line meets the top side at $(4, 6)$, so that leg is only 4 units long."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1391,6 +1409,11 @@
    "night": "1227",
    "batch": "probability-08",
    "text": "The batch over-uses the product rule for two independent trials (seven of 26), which the exam does not test, and one-step reads from a table or list. Its best questions make the denominator the decision: the e-reader question against its conditional twin, the member count against the mean of a frequency table, and the lemon-and-lime total that grows as fruit is added. Their wrong choices each come from one real slip. Replacements should stay with a single selection and add missing ideas: table entries the student must complete first, an unknown count in a table, conditions stated in words rather than by a row label, percent-based groups, and simple area models."
+  },
+  {
+   "night": "1228",
+   "batch": "probability-100",
+   "text": "This batch leans on two-group tables with one unknown k and on 'find the group share, then reverse the condition'. Items 19 and 23 share the same first step (rates in ratio 3 to 1, half of the buyers in one group, so a share of 1/4), so write no more with that set-up. Item 15 is the upper limit for stacked conditions. The best questions, 16, 18 and 25, need structure or bounds rather than arithmetic, and every wrong choice is a believable belief. Replacements should use more 'must be true' and 'could be' reasoning, probabilities given as expressions, sufficiency of information, and relative frequency tables, and state clearly which finite group the random selection comes from."
   }
  ],
  "batches": [
@@ -1403,7 +1426,8 @@
   "02",
   "08",
   "90",
-  "91"
+  "91",
+  "100"
  ],
  "ratings": {
   "c-probability-003": [
@@ -1414,7 +1438,7 @@
   "b-probability-0139": [
    3,
    2,
-   2
+   3
   ],
   "b-probability-0154": [
    3,
@@ -1495,6 +1519,40 @@
    3,
    2,
    3
+  ],
+  "b-probability-0113": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-probability-0069",
+   "b-probability-0113",
+   "b-probability-0139",
+   "b-probability-0154",
+   "b-probability-0157",
+   "b-probability-0162",
+   "b-probability-0170",
+   "b-probability-0182",
+   "b-probability-0183",
+   "b-probability-0185",
+   "b-probability-0186",
+   "b-probability-0188",
+   "b-probability-0189",
+   "b-probability-0190",
+   "b-probability-0191",
+   "b-probability-0192",
+   "b-probability-0193",
+   "b-probability-0194",
+   "b-probability-0195",
+   "b-probability-0196",
+   "b-probability-0197",
+   "b-probability-0199",
+   "b-probability-0200",
+   "b-probability-0201",
+   "b-probability-0202"
   ]
  }
 }

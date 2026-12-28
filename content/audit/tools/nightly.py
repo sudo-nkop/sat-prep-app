@@ -415,7 +415,7 @@ def cmd_weak(a):
         shown += 1
         text = f"\nTEXT: {q['passage']}" if q.get("passage") else ""
         print(f"[{n}] {qid} | {SKILLS[q['topic']]['name']} | level {q['difficulty']} | key {q['answer']}{text}\nASK: {q['prompt']}")
-        for k, v in q["choices"].items():
+        for k, v in (q.get("choices") or {}).items():
             print(f"  {'*' if k == q['answer'] else ' '}{k}) {v}")
         explain(q)
         said = {"choices": "GUESSED WITHOUT THE TEXT BECAUSE", "findings": "REVIEWER SAYS"}.get(b.get("kind"))

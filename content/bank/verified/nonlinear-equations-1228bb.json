@@ -1,0 +1,127 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-1041",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A train travels at a constant speed along a straight track, passing through a station without stopping. The distance, in miles, between the train and the station $t$ hours after 8:00 a.m. is given by $|180 - 60t|$, where $0 \\le t \\le 6$. If the train is $30$ miles from the station, what is one possible value of $t$?",
+   "answer": "2.5",
+   "accept": [
+    "5/2",
+    "3.5",
+    "7/2"
+   ],
+   "explanation": "The expression $|180 - 60t|$ is the distance, so set the whole expression equal to $30$: $|180 - 60t| = 30$. An absolute value of $30$ means that the inside is $30$ or $-30$. If $180 - 60t = 30$, then $60t = 150$ and $t = 2.5$. If $180 - 60t = -30$, then $60t = 210$ and $t = 3.5$. Both values are between $0$ and $6$, so either $2.5$ or $3.5$ is correct. At $t = 2.5$ the train is still $30$ miles before the station, and at $t = 3.5$ it is $30$ miles past it. Entering $3$ answers a different question: that is when the train is at the station, where the distance is $0$.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "A pottery studio charges a group of $10$ people $\\$30$ per person for a class. For a larger group, the price per person is reduced by $\\$1$ for each person in the group beyond the first $10$. A group of $n$ people, where $n > 10$, paid a total of $\\$396$ for a class. Which equation represents this situation?",
+   "choices": {
+    "A": "$n(20 - n) = 396$",
+    "B": "$n(30 - n) = 396$",
+    "C": "$n(40 - n) = 396$",
+    "D": "$(n + 10)(30 - n) = 396$"
+   },
+   "answer": "C",
+   "explanation": "The total paid is the number of people times the price per person. The group has $n$ people, so the number of people beyond the first $10$ is $n - 10$. The price drops by $\\$1$ for each of them, so the price per person, in dollars, is $30 - (n - 10)$. Distributing the minus sign gives $30 - n + 10 = 40 - n$. The total is therefore $n(40 - n) = 396$. A quick check on the expression: a group of exactly $10$ should pay $10 \\cdot 30 = 300$ dollars, and $10(40 - 10) = 300$. The left sides of the other equations give $100$, $200$ and $400$ when $n = 10$.",
+   "rationales": {
+    "A": "This uses $30 - 10 - n$ for the price. Subtracting the extra people means subtracting all of $n - 10$, so the $10$ is added back: $30 - (n - 10) = 40 - n$.",
+    "B": "This takes $\\$1$ off for every person in the group. The reduction counts only the people beyond the first $10$, which is $n - 10$ people, not $n$.",
+    "D": "This would be correct if $n$ were the number of people beyond the first $10$. Here $n$ is the size of the whole group, so the number of people is $n$, not $n + 10$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1043",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $a(b)^x = c$, $a$, $b$, and $c$ are positive constants and $b \\ne 1$. The solution to this equation is $x = 7$. What is the solution to the equation $a(b)^{2x - 3} = cb^2$?",
+   "answer": "6",
+   "explanation": "The constants can't be found one by one, but the known solution links them. Because $x = 7$ is the solution to the first equation, $c = a(b)^7$. Substitute this for $c$ in the second equation: $a(b)^{2x - 3} = a(b)^7 \\cdot b^2$. Powers of the same base are multiplied by adding the exponents, so the right side is $a(b)^9$. Dividing both sides by $a$ gives $b^{2x - 3} = b^9$. Since $b$ is positive and not $1$, the exponents must be equal: $2x - 3 = 9$, so $x = 6$. Setting $2x - 3 = 7$ ignores the factor $b^2$ and gives $5$. Check with $a = 1$, $b = 2$, $c = 2^7 = 128$: $2^{2(6) - 3} = 2^9 = 512$, and $128 \\cdot 2^2 = 512$.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "$\\sqrt{x^2 + c} = x + d$\n\nIn the given equation, $c$ and $d$ are positive constants. Which of the following describes all values of $c$, in terms of $d$, for which the solution to the equation is negative?",
+   "choices": {
+    "A": "$0 < c < d$",
+    "B": "$0 < c < d^2$",
+    "C": "$c > d$",
+    "D": "$c > d^2$"
+   },
+   "answer": "B",
+   "explanation": "Solve for $x$ first, then decide when the result is negative. Squaring both sides gives $x^2 + c = x^2 + 2dx + d^2$. The $x^2$ terms cancel, so $2dx = c - d^2$ and $x = \\frac{c - d^2}{2d}$. This value always checks, because $x + d = \\frac{c + d^2}{2d}$ is positive. Since $2d$ is positive, $x$ is negative exactly when $c - d^2 < 0$, or $c < d^2$. With $c$ positive, that is $0 < c < d^2$. Comparing $c$ with $d$ itself doesn't work, because squaring the right side turns $d$ into $d^2$. For example, if $d = 3$ and $c = 5$, then $x = \\frac{5 - 9}{6} = -\\frac{2}{3}$, which is negative even though $c > d$.",
+   "rationales": {
+    "A": "This compares $c$ with $d$ and forgets that squaring $x + d$ produces $d^2$. It misses values that work: $d = 3$ and $c = 5$ give the negative solution $-\\frac{2}{3}$.",
+    "C": "This comes from leaving $d$ unsquared and also reversing the subtraction, as in $2dx = d - c$. For $d = 3$ and $c = 15$, which fits $c > d$, the solution is $1$, not a negative number.",
+    "D": "This reverses the sign when isolating $x$, as in $2dx = d^2 - c$. The correct step is $2dx = c - d^2$, so $c > d^2$ makes the solution positive."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1045",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "Two paintings are squares of different sizes. The sum of the side lengths of the two paintings is $s$ feet, and the area of the larger painting is $d$ square feet greater than the area of the smaller painting. Which expression gives the side length, in feet, of the smaller painting?",
+   "choices": {
+    "A": "$\\frac{d}{s}$",
+    "B": "$\\frac{s - d}{2}$",
+    "C": "$\\frac{s^2 - d}{2s}$",
+    "D": "$\\frac{s^2 + d}{2s}$"
+   },
+   "answer": "C",
+   "explanation": "Let $x$ be the side length of the larger painting and $y$ the side length of the smaller one, in feet. Then $x + y = s$ and, because the areas differ by $d$, $x^2 - y^2 = d$. Factor the difference of squares: $(x + y)(x - y) = d$. Replacing $x + y$ with $s$ gives $x - y = \\frac{d}{s}$. Subtract this equation from $x + y = s$: $2y = s - \\frac{d}{s} = \\frac{s^2 - d}{s}$, so $y = \\frac{s^2 - d}{2s}$. Note that $d$ is a difference of areas, so it can't be used directly as $x - y$. To check, sides of $4$ and $3$ feet give $s = 7$ and $d = 16 - 9 = 7$, and $\\frac{49 - 7}{14} = 3$, the smaller side.",
+   "rationales": {
+    "A": "This is $x - y$, the difference between the two side lengths. It is a step on the way; the smaller side is half of $s$ minus this difference.",
+    "B": "This treats $d$ as the difference between the side lengths. But $d$ is the difference between the areas, so the difference between the side lengths is $\\frac{d}{s}$.",
+    "D": "This is the side length of the larger painting. It comes from adding $x + y = s$ and $x - y = \\frac{d}{s}$ instead of subtracting them."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "prompt": "$y = a(x + 2)^2 + 7$\n$y = b(x + 2)^2 + 1$\n\nIn the given system of equations, $a$ and $b$ are nonzero constants. If the graphs of the equations in the $xy$-plane intersect at exactly two points, which of the following must be true?",
+   "choices": {
+    "A": "$a < b$",
+    "B": "$a > b$",
+    "C": "$ab < 0$",
+    "D": "$ab > 0$"
+   },
+   "answer": "A",
+   "explanation": "At an intersection point the $y$-values are equal, so $a(x + 2)^2 + 7 = b(x + 2)^2 + 1$. Collect the squared terms on one side: $6 = (b - a)(x + 2)^2$. A square is never negative, so this equation has a solution only if $b - a$ is positive. In that case $(x + 2)^2 = \\frac{6}{b - a}$, which gives two values of $x$, one on each side of $-2$. So two intersection points require $b - a > 0$, or $a < b$. The signs of $a$ and $b$ alone don't settle it. With $a = -1$ and $b = 1$ the parabolas open in opposite directions and meet twice, but with $a = 1$ and $b = 2$ both open upward and they also meet twice.",
+   "rationales": {
+    "B": "This comes from subtracting in the wrong order, as in $(a - b)(x + 2)^2 = 6$. If $a > b$, then $(b - a)(x + 2)^2$ is never positive, so it can't equal $6$ and the graphs don't meet.",
+    "C": "Parabolas that open in opposite directions can meet twice, but they don't have to be of this kind. With $a = 1$ and $b = 2$ there are two intersection points, and $ab$ is positive.",
+    "D": "Two parabolas that open in the same direction can meet twice, but this isn't required. With $a = -1$ and $b = 1$ there are two intersection points, and $ab$ is negative."
+   },
+   "source": "original"
+  }
+ ]
+}

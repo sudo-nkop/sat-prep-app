@@ -1,0 +1,42 @@
+{
+ "questions": [
+  {
+   "id": "b-two-variable-data-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "The value of an investment account, in dollars, is modeled by $V = 4{,}000(1.02)^{4t}$, where $t$ is the number of years since the account was opened. According to the model, the account's value increases by $p\\%$ each year. What is the value of $p$, rounded to the nearest tenth?",
+   "type": "free-response",
+   "answer": "8.2",
+   "explanation": "Rewrite the model with a yearly growth factor: $(1.02)^{4t} = \\left((1.02)^4\\right)^t \\approx (1.08243)^t$. So each year the value is multiplied by about $1.0824$, which is an increase of about $8.24\\%$. Rounded to the nearest tenth, $p = 8.2$. Note that $4 \\times 2\\% = 8\\%$ ignores compounding.",
+   "reject_reason": "[template] The whole task is to raise the growth factor to the number of periods and subtract 1 to get a percent change ($1.02^4 - 1$). b-two-variable-data-0144 ($0.98^{12}$) and b-nonlinear-functions-0135 ($1.1^{10}$) ask exactly this of a one-line value model, and both offer the 'multiply the rate by the number of periods' trap as a choice, which this typed-answer version cannot."
+  },
+  {
+   "id": "b-two-variable-data-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "Researchers modeled the number of nesting pairs of a wading bird in a wetland with $N = 6{,}400(0.81)^{t/2}$, where $t$ is the number of years since the survey began. Which choice best describes how the number of nesting pairs changes each year, according to the model?",
+   "choices": {
+    "A": "It decreases by $9.5\\%$ each year.",
+    "B": "It decreases by $19\\%$ each year.",
+    "C": "It decreases by $90\\%$ each year.",
+    "D": "It decreases by $10\\%$ each year."
+   },
+   "answer": "D",
+   "explanation": "Rewrite the model with a yearly factor: $(0.81)^{t/2} = \\left((0.81)^{1/2}\\right)^t = (0.9)^t$. Each year the number of nesting pairs is multiplied by $0.9$, so $90\\%$ remains and the number decreases by $10\\%$ each year. Check: $0.9 \\times 0.9 = 0.81$, the stated two-year factor.",
+   "rationales": {
+    "A": "This splits the $19\\%$ two-year decrease evenly into two halves, but percent decreases compound, so two yearly decreases of $9.5\\%$ do not produce a $19\\%$ decrease.",
+    "B": "This is the decrease over a two-year period, because the exponent is $\\frac{t}{2}$; it is not the yearly decrease.",
+    "C": "This confuses the yearly factor $0.9$, which is the fraction that remains, with the fraction that is lost each year."
+   },
+   "reject_reason": "[near-duplicate] Same maths and set-up as b-percentages-0157: a quantity modeled by $a(\\text{perfect square})^{t/2}$, asked for the yearly percent decrease, solved by one exact square root ($\\sqrt{0.81}=0.9$ against $\\sqrt{0.64}=0.8$). Both use the same two traps, the full two-year percent and half of it, so a student who has done one has done the other."
+  }
+ ]
+}
