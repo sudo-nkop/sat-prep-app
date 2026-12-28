@@ -16,7 +16,7 @@
     "D": "$(18, -4)$"
    },
    "answer": "C",
-   "explanation": "Look at the structure, because the constants can't be found. The second system can be written as $a(3x) + b(-y) = c$ and $d(3x) + e(-y) = f$. This is the first system with $3x$ in place of $x$ and $-y$ in place of $y$. The first system is true only for the pair $(6, -4)$, so $3x = 6$ and $-y = -4$, which gives $x = 2$ and $y = 4$. Check: $3a(2) - b(4) = 6a - 4b$, which equals $c$ because $(6, -4)$ is a solution to the first system. Tripling the coefficient makes the $x$-coordinate three times smaller, not larger: a larger coefficient needs a smaller $x$ to give the same product.",
+   "explanation": "Look at the structure, because the constants can't be found. The second system can be written as $a(3x) + b(-y) = c$ and $d(3x) + e(-y) = f$. This is the first system with $3x$ in place of $x$ and $-y$ in place of $y$. The first system is true only for the pair $(6, -4)$, so $3x = 6$ and $-y = -4$, which gives $x = 2$ and $y = 4$. Check: $3a(2) - b(4) = 6a - 4b$, which equals $c$ because $(6, -4)$ is a solution to the first system. Tripling the coefficient makes the $x$-coordinate one third as large, not three times as large: a larger coefficient needs a smaller $x$ to give the same product.",
    "rationales": {
     "A": "This multiplies 6 by 3 instead of dividing. Substituting $(18, 4)$ gives $3a(18) - b(4) = 54a - 4b$, but $c$ equals $6a - 4b$.",
     "B": "This divides 6 by 3 correctly but overlooks that the sign of the $y$-term changed. Substituting $(2, -4)$ gives $6a + 4b$, not $6a - 4b$.",
@@ -124,10 +124,13 @@
    "source": "original",
    "difficulty": 2,
    "type": "free-response",
-   "prompt": "$2x + 3y = 12$\n$5x - 2y = k$\n\nIn the given system of equations, $k$ is a constant. In the $xy$-plane, the graphs of the two equations intersect at a point on the $y$-axis. What is the value of $k$?",
-   "answer": "-8",
-   "accept": [],
-   "explanation": "Every point on the $y$-axis has an $x$-coordinate of 0, because the $y$-axis is where a point is neither left nor right of the origin. Substitute $x = 0$ into the first equation: $3y = 12$, so $y = 4$, and the graphs intersect at $(0, 4)$. This point is also on the graph of the second equation, so $5(0) - 2(4) = k$ and $k = -8$. Setting $y = 0$ instead would use a point on the $x$-axis and give $k = 30$, and dropping the minus sign in $-2y$ would give 8."
+   "prompt": "$2x + 3y = 12$\n$y = mx + b$\n\nIn the given system of equations, $m$ and $b$ are constants. The graph of the second equation in the $xy$-plane passes through the point $(8, 10)$, and it crosses the graph of the first equation on the $y$-axis. What is the value of $m$?",
+   "answer": "3/4",
+   "accept": [
+    "0.75",
+    ".75"
+   ],
+   "explanation": "Every point on the $y$-axis has an $x$-coordinate of 0, so the crossing point is where the first graph has $x = 0$. Substituting gives $3y = 12$, so $y = 4$, and the graphs cross at $(0, 4)$. The second graph therefore passes through $(0, 4)$ and $(8, 10)$. Its slope is $m = \\frac{10 - 4}{8 - 0} = \\frac{6}{8} = \\frac{3}{4}$. Check: $\\frac{3}{4}(8) + 4 = 10$. Setting $y = 0$ instead of $x = 0$ would use $(6, 0)$, the point where the first graph meets the $x$-axis, and would give a slope of 5."
   }
  ]
 }

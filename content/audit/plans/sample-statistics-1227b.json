@@ -8,15 +8,19 @@
    "type": "mc",
    "subskill": "Compare estimated percents for several groups when the random samples have different sizes: divide each count by its own sample size.",
    "stem": "Based on the samples, which neighborhood is estimated to have the greatest percent of streetlights that are not working?",
-   "setup": "Put this table in `passage` in pipe format:\n| Neighborhood | Streetlights checked | Streetlights not working |\n| North | 40 | 5 |\n| East | 60 | 12 |\n| South | 150 | 24 |\n| West | 200 | 22 |\nPrompt: A city checked a random sample of the streetlights in each of four neighborhoods. The table shows the results. Then the stem. Choices in table order: North; East KEY; South; West.",
+   "setup": "Put this table in `passage` in pipe format:\n| Neighborhood | Streetlights checked | Streetlights not working |\n| North | 40 | 5 |\n| East | 60 | 12 |\n| South | 150 | 24 |\n| West | 200 | 22 |\nPrompt: A city checked a random sample of the streetlights in each of its four neighborhoods. The table shows the results. Then the stem. Choices in table order: North; East KEY; South; West.",
    "solution": "Each neighborhood's estimate is the number not working divided by the number checked there. North 5/40 = 12.5%; East 12/60 = 20%; South 24/150 = 16%; West 22/200 = 11%. East has the greatest percent. South has the most broken lights in its sample only because far more lights were checked there than in East.",
    "traps": [
     "Compares the counts and picks the most lights not working, 24 -> South",
-    "Picks the neighborhood where the most lights were checked, 200 -> West",
-    "Divides the wrong way round, checked over not working (8, 5, 6.25, about 9.1), and picks a large quotient, or assumes that the smallest sample must give the greatest percent -> North"
+    "Divides the wrong way round, checked over not working (8, 5, 6.25, about 9.1), and picks the greatest quotient; or picks the most lights checked, 200 -> West",
+    "Thinks that the smallest sample must give the greatest percent, because its base is the smallest -> North"
    ],
    "why_this_level": "Level 1: one idea (each percent has its own base) and four short divisions. The only thing to misread is a count for a percent.",
-   "unlike": "0036 scales two samples to equal populations and asks for a difference in counts. 0080 compares three regions by their margins of error. 1008 scales one row of a one-way table. This one has no population and no margin: only the choice of base matters."
+   "unlike": "0036 scales two samples to equal populations and asks for a difference in counts. 0080 compares three regions by their margins of error. 1008 scales one row of a one-way table. This one has no population and no margin: only the choice of base matters.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed 12.5, 20, 16 and 11 percent. Repaired the traps: the inverted division gives West, not North."
+   }
   },
   {
    "id": "b-sample-statistics-1012",
@@ -33,7 +37,11 @@
     "Adds the 150 extra people in the sample to the number of cars instead of scaling, 12,400 + 150 -> 12550"
    ],
    "why_this_level": "Level 1: two routine steps. The only decision is which way round the ratio goes, and common sense (more people than cars) checks it.",
-   "unlike": "0002, 0010 and 1008 scale a fraction of the sample that has a property. 0139 gives the mean and adds a margin of error, and 0123 finds a total, a mean, a margin and then an end of the range at level 3. This has one ratio above 1 and no margin of error."
+   "unlike": "0002, 0010 and 1008 scale a fraction of the sample that has a property. 0139 gives the mean and adds a margin of error, and 0123 finds a total, a mean, a margin and then an end of the range at level 3. This has one ratio above 1 and no margin of error.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed 1.6 x 12,400 = 19,840 and the wrong entries. One reading, no margin of error; distinct from 0123 and 0203."
+   }
   },
   {
    "id": "b-sample-statistics-1013",
@@ -50,7 +58,11 @@
     "Gives the estimated total waiting time for all appointments instead of the mean, 12 x 1,500 -> $18{,}000$"
    ],
    "why_this_level": "Level 1: one division, and one idea (a mean carries over unchanged). The population size 1,500 is there to be left unused.",
-   "unlike": "0126, 0139 and 0166 give the sample mean and a margin of error. 0123 and 0182 build ranges from a sample total at level 3. No live question tests that the mean, unlike a count, is not scaled up."
+   "unlike": "0126, 0139 and 0166 give the sample mean and a margin of error. 0123 and 0182 build ranges from a sample total at level 3. No live question tests that the mean, unlike a count, is not scaled up.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed 12, 0.48, 300 and 18,000. Each wrong choice is a real scaling slip; the idea is new to the skill."
+   }
   },
   {
    "id": "b-sample-statistics-1014",
@@ -59,15 +71,19 @@
    "type": "mc",
    "subskill": "Recognize that the population size is what is needed to turn a sample percent into an estimated count.",
    "stem": "Which additional piece of information is needed to estimate the number of tickets sold last year that were bought on the day of the show?",
-   "setup": "A theater looked at a random sample of $320$ of the tickets it sold last year. Of the tickets in the sample, $15\\%$ were bought on the day of the show. Then the stem. Choices, parallel noun phrases: (1) 'The total number of tickets the theater sold last year' KEY; (2) 'The number of tickets in the sample that were bought on the day of the show'; (3) 'The total number of shows the theater put on last year'; (4) 'The mean price of the tickets in the sample'. Don't offer 'the number of tickets not in the sample': with the 320 it would also be enough.",
+   "setup": "A theater looked at a random sample of $320$ of the tickets it sold last year. Of the tickets in the sample, $15\\%$ were bought on the day of the show. Then the stem. Choices, parallel noun phrases: (1) 'The total number of tickets the theater sold last year' KEY; (2) 'The number of tickets in the sample that were bought on the day of the show'; (3) 'The total number of shows the theater put on last year'; (4) 'The number of seats the theater has for each show'. Don't offer 'the number of tickets not in the sample': with the 320 it would also be enough.",
    "solution": "The sample suggests that about 15% of all tickets sold last year were bought on the day of the show. To turn that percent into a number of tickets, multiply it by the total number of tickets sold last year, which isn't given. The number in the sample is already known from the data, 0.15 x 320 = 48, and it says nothing about how many tickets there were in all.",
    "traps": [
     "Thinks the count in the sample is missing, though 0.15 x 320 = 48 already gives it -> 'The number of tickets in the sample that were bought on the day of the show'",
     "Mixes up the unit, multiplying a percent of tickets by a number of shows -> 'The total number of shows the theater put on last year'",
-    "Confuses the number of tickets with ticket sales in money, for which a mean price would matter -> 'The mean price of the tickets in the sample'"
+    "Takes the capacity of the theater for the number of tickets sold, though a show may not sell out -> 'The number of seats the theater has for each show'"
    ],
    "why_this_level": "Level 1: nothing to calculate; the one decision is what the 15% has to be a percent of.",
-   "unlike": "0002, 0021 and 1010 all state the population and ask for the number, the expression or its meaning. Here the population size is what's missing."
+   "unlike": "0002, 0021 and 1010 all state the population and ask for the number, the expression or its meaning. Here the population size is what's missing.",
+   "review": {
+    "ok": true,
+    "note": "Only the population size turns 15% into a count. Replaced the mean-price choice, which nobody would pick, with the number of seats for each show; alone it is not enough."
+   }
   },
   {
    "id": "b-sample-statistics-1015",
@@ -84,7 +100,11 @@
     "Thinks the smallest percent is the least certain result -> 18 to 34"
    ],
    "why_this_level": "Level 1: one fact (fewer people, larger margin of error) and one decision, which column to look at.",
-   "unlike": "0043 and 0047 give two surveys and link their margins to their sample sizes in sentences. 0128 needs a square-root calculation for a subgroup. 1002 is about population size. Here a table offers a tempting second column, and the student has to see that each age group is a sample of its own size."
+   "unlike": "0043 and 0047 give two surveys and link their margins to their sample sizes in sentences. 0128 needs a square-root calculation for a subgroup. 1002 is about population size. Here a table offers a tempting second column, and the student has to see that each age group is a sample of its own size.",
+   "review": {
+    "ok": true,
+    "note": "Rows sum to 400. Checked margins of about 9.4, 8.4, 8.9 and 13.7 points: 65 and older is clearly the greatest, and it has neither the greatest nor the smallest percent."
+   }
   },
   {
    "id": "b-sample-statistics-1016",
@@ -101,7 +121,11 @@
     "Uses all the missed appointments in the sample, 38/240 x 1,400 -> 221.6 or 221.7"
    ],
    "why_this_level": "Level 2: the base has to be built from one row, and the stated 240 is a tempting wrong base that gives a clean, believable 105.",
-   "unlike": "1008 and 1004 use one-way tables whose whole column is the base. 0095 and 0226 give nested groups in sentences. b-two-variable-data-0098 has a two-way table with totals shown. Here no row total is shown and the population given is that of one row."
+   "unlike": "1008 and 1004 use one-way tables whose whole column is the base. 0095 and 0226 give nested groups in sentences. b-two-variable-data-0098 has a two-way table with totals shown. Here no row total is shown and the population given is that of one row.",
+   "review": {
+    "ok": true,
+    "note": "Cells sum to 240; 18/120 x 1,400 = 210; wrong entries 105, 247 and 221.7 confirmed. Close to b-two-variable-data-0098, but the base must be built here and a wrong base of 240 is stated. Keep the table without totals."
+   }
   },
   {
    "id": "b-sample-statistics-1017",
@@ -118,7 +142,11 @@
     "Finds the estimated number of riders and stops -> 870 (using all 2,400 students gives 48)"
    ],
    "why_this_level": "Level 2: scale up, divide by the bus size, then decide which way to round; the usual rounding rule gives 17.",
-   "unlike": "0002, 0049 and 0052 stop at the estimated count or work back to a population. No live question uses the estimate to make a decision with a second quantity."
+   "unlike": "0002, 0049 and 0052 stop at the estimated count or work back to a population. No live question uses the estimate to make a decision with a second quantity.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed 870 riders and 17.4, so 18 buses. Rounding to the nearest gives 17. No similar question in the bank."
+   }
   },
   {
    "id": "b-sample-statistics-1018",
@@ -135,7 +163,11 @@
     "Splits the sample evenly and adds the whole difference to one side, 90 + 30 = 120, though that makes the difference 60 -> $120$"
    ],
    "why_this_level": "Level 2: a change from town to sample, then a short equation from a sum and a difference. Every wrong choice is a real stopping point or a common slip.",
-   "unlike": "0100 goes forwards from sample counts to a difference in the population. 0055, 0052 and 0106 recover one number from one estimate. Here only the difference is given, and the sample size supplies the second condition."
+   "unlike": "0100 goes forwards from sample counts to a difference in the population. 0055, 0052 and 0106 recover one number from one estimate. Here only the difference is given, and the sample size supplies the second condition.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed 105 and 75: 4,200 - 3,000 = 1,200. All wrong choices follow from the named slips; not a backsolve from one glance."
+   }
   },
   {
    "id": "b-sample-statistics-1019",
@@ -152,7 +184,11 @@
     "Reads the multiplier 40 as the percent of the town with the property -> 'For any number of yes answers in the sample, an estimated 40% of the town's adults donated blood'"
    ],
    "why_this_level": "Level 2: no calculation, but the student has to connect a slope with the way a sample stands for a population, and one wrong choice only swaps the two groups.",
-   "unlike": "1010 gives a finished number, 960, and asks what it means. 1006 uses the same scale factor to find a change and never shows it. 0021 asks which expression to use. Linear-model questions interpret slopes for time or cost, not for a sample."
+   "unlike": "1010 gives a finished number, 960, and asks what it means. 1006 uses the same scale factor to find a change and never shows it. 0021 asks which expression to use. Linear-model questions interpret slopes for time or cost, not for a sample.",
+   "review": {
+    "ok": true,
+    "note": "Only the first choice reads the slope correctly. The population is not stated, so the 40 has to be interpreted. Distinct from 1010 and 1006."
+   }
   },
   {
    "id": "b-sample-statistics-1020",
@@ -161,15 +197,19 @@
    "type": "mc",
    "subskill": "Compare the make-up of a sample with the make-up of the population and find the group that is underrepresented.",
    "stem": "The riders of which line make up a smaller percent of the sample than of all the daily riders?",
-   "setup": "Put this table in `passage` in pipe format:\n| Train line | Riders in the sample | All daily riders |\n| Red | 60 | 8,000 |\n| Blue | 75 | 11,200 |\n| Green | 65 | 13,600 |\n| Orange | 50 | 7,200 |\nPrompt: A transit agency surveyed $250$ of a city's $40{,}000$ daily train riders. Each daily rider uses exactly one of four lines. The table shows the number of riders of each line in the sample and in the city. Then the stem. Don't say how the 250 were chosen, and don't call the sample random. Choices in table order: Red; Blue; Green KEY; Orange.",
-   "solution": "Compare each line's share of the sample with its share of all riders. Red: 60/250 = 24% and 8,000/40,000 = 20%. Blue: 75/250 = 30% and 11,200/40,000 = 28%. Green: 65/250 = 26% and 13,600/40,000 = 34%. Orange: 50/250 = 20% and 7,200/40,000 = 18%. Only Green has a smaller share of the sample than of the riders, so the sample underrepresents Green line riders. A quicker route: a sample with the city's make-up would have 34% of 250 = 85 Green riders, and it has only 65.",
+   "setup": "Put this table in `passage` in pipe format:\n| Train line | Riders in the sample | All daily riders |\n| Red | 55 | 8,000 |\n| Blue | 95 | 14,400 |\n| Green | 52 | 10,400 |\n| Orange | 48 | 7,200 |\nPrompt: A transit agency surveyed $250$ of a city's $40{,}000$ daily train riders. Each daily rider uses exactly one of four lines. The table shows the number of riders of each line in the sample and in the city. Then the stem. Don't say how the 250 were chosen, and don't call the sample random. Choices in table order: Red; Blue; Green KEY; Orange.",
+   "solution": "Compare each line's share of the sample with its share of all riders. Red: 55/250 = 22% and 8,000/40,000 = 20%. Blue: 95/250 = 38% and 14,400/40,000 = 36%. Green: 52/250 = 20.8% and 10,400/40,000 = 26%. Orange: 48/250 = 19.2% and 7,200/40,000 = 18%. Only Green has a smaller share of the sample than of the riders, so the sample underrepresents Green line riders. A quicker route: a sample with the city's make-up would have 26% of 250 = 65 Green riders, and it has only 52.",
    "traps": [
     "Picks the line with the fewest riders in the sample, without comparing it with the city -> Orange",
-    "Reverses the comparison and picks the line whose share of the sample is furthest above its share of the riders, 24% against 20% -> Red",
-    "Picks the line with the most riders in the sample and takes the comparison no further -> Blue"
+    "Reverses the comparison and picks the line that is most overrepresented, 22% against 20%, the greatest ratio of sample share to rider share -> Red",
+    "Compares counts, not shares, and picks the line with the greatest gap between all its riders and its riders in the sample, 14,400 - 95 -> Blue"
    ],
    "why_this_level": "Level 2: the counts have to become shares of two different totals before they can be compared, and the smallest count in the table belongs to the wrong line.",
-   "unlike": "0019, 0022 and 0102 describe a poor sample in words and ask why it fails. 0163 and 0202 weight groups to combine estimates. No live question uses data to check whether a sample matches its population."
+   "unlike": "0019, 0022 and 0102 describe a poor sample in words and ask why it fails. 0163 and 0202 weight groups to combine estimates. No live question uses data to check whether a sample matches its population.",
+   "review": {
+    "ok": true,
+    "note": "Changed the numbers: Green had the most riders in the city, so a wrong method also gave the key. Now Green is neither the greatest nor the least in either column. New rows sum to 250 and 40,000; only Green's share falls (20.8% against 26%)."
+   }
   },
   {
    "id": "b-sample-statistics-1021",
@@ -186,24 +226,32 @@
     "Applies a result for the whole month to every single day -> 'About 30% of the lunches the cafeteria sold on each day last month were bought by ninth graders'"
    ],
    "why_this_level": "Level 2: no arithmetic, but all four choices use the same 30%, and the first wrong one sounds the same until the student asks what was counted.",
-   "unlike": "0017, 0114 and 0142 stretch the result to a wider population of the same things. 0203 estimates a number of residents from sampled households. 0085 is about one individual against a mean. Here the population of lunches is right and the unit (lunch or student) decides."
+   "unlike": "0017, 0114 and 0142 stretch the result to a wider population of the same things. 0203 estimates a number of residents from sampled households. 0085 is about one individual against a mean. Here the population of lunches is right and the unit (lunch or student) decides.",
+   "review": {
+    "ok": true,
+    "note": "Only the first choice keeps the unit and the time span of the sample. The student, reversed-percent and each-day choices all go beyond the data. Good conceptual level 2."
+   }
   },
   {
    "id": "b-sample-statistics-1022",
    "replaces": "b-sample-statistics-0198",
    "difficulty": 3,
    "type": "mc",
-   "subskill": "See that choosing individuals at random gives larger groups more chances to be chosen, so an estimate of the mean per group is too high.",
-   "stem": "Which of the following best describes how the mean of the $100$ answers most likely compares with the actual mean number of registered children per family?",
-   "setup": "A youth sports program has a list of all $1{,}500$ children registered in it. Many families have more than one registered child. To estimate the mean number of registered children per family for all families with at least one registered child, a coordinator randomly selected $100$ children from the list and asked each one how many children in his or her family are registered. Then the stem. Choices, all as 'It is likely ..., because ...': (1) 'It is likely greater, because families with more registered children are more likely to be selected.' KEY; (2) 'It is likely greater, because families with no registered children are not on the list.'; (3) 'It is likely less, because only some of the registered children were selected.'; (4) 'It is likely about equal, because the children were selected at random from the full list.' Keep the words 'for all families with at least one registered child': they rule out the second choice.",
-   "solution": "The children were chosen at random, but the mean asked for is per family. A family with 3 registered children is on the list 3 times and has 3 chances to be chosen; a family with 1 child has only 1. Larger families are therefore overrepresented among the answers, which makes the mean of the answers likely greater than the mean per family. A small example for the explanation: suppose there are only two families, one with 1 registered child and one with 3. The mean per family is (1 + 3)/2 = 2, but the four children would answer 1, 3, 3, 3, whose mean is 10/4 = 2.5. Families with no registered children don't matter, because the mean is defined only for families with at least one. (Planner's check with 700, 250 and 100 families of 1, 2 and 3 children, 1,500 children in all: 1.43 per family, but 1.73 on average in the children's answers.)",
+   "subskill": "See that choosing items at random gives members with more items more chances to be included, so an estimate of the mean per member is too high.",
+   "stem": "Which of the following best describes how the mean of the $100$ recorded numbers most likely compares with the actual mean number of books per member?",
+   "setup": "A library's members currently have a total of $1{,}500$ books checked out. Some of these members have only one book checked out, and others have several. To estimate the mean number of books checked out per member, for all members who have at least one book checked out, a librarian randomly selected $100$ of the $1{,}500$ books. For each selected book, the librarian recorded the total number of books checked out by the member who has that book. Then the stem. Choices, all as 'It is likely ..., because ...' and similar in length: (1) 'It is likely greater, because members with more books checked out are more likely to be included.' KEY; (2) 'It is likely greater, because members with no books checked out could not be included.'; (3) 'It is likely less, because only some of the books that are checked out were selected.'; (4) 'It is likely about equal, because the books were selected at random from all those checked out.' Keep the words 'for all members who have at least one book checked out': they rule out the second choice. Keep the sentence that says the numbers vary: without it, the means could be equal.",
+   "solution": "The books were chosen at random, but the mean asked for is per member. A member with 3 books has 3 chances to be included; a member with 1 book has only 1. Members with more books are therefore overrepresented among the recorded numbers, which makes their mean likely greater than the mean per member. A small example for the explanation: suppose there are only two members, one with 1 book and one with 3. The mean per member is (1 + 3)/2 = 2, but the four books would give the numbers 1, 3, 3, 3, whose mean is 10/4 = 2.5. Members with no books don't matter, because the mean is defined only for members with at least one. (Planner's check only, not for the explanation: with 700, 250 and 100 members who have 1, 2 and 3 books, 1,500 books in all, the mean is 1.43 per member but 1.73 per book.)",
    "traps": [
-    "Right direction, wrong reason: forgets that the mean asked for already leaves out families with no registered children -> 'It is likely greater, because families with no registered children are not on the list'",
-    "Thinks a part of the population must give a smaller mean than the whole -> 'It is likely less, because only some of the registered children were selected'",
-    "The shortcut: sees 'randomly selected' from a complete list and stops, though it is children, not families, that had equal chances -> 'It is likely about equal, because the children were selected at random from the full list'"
+    "Right direction, wrong reason: forgets that the mean asked for already leaves out members with no books -> 'It is likely greater, because members with no books checked out could not be included'",
+    "Thinks a part of the population must give a smaller mean than the whole -> 'It is likely less, because only some of the books that are checked out were selected'",
+    "The shortcut: sees a random selection from the full set and stops, though it is books, not members, that had equal chances -> 'It is likely about equal, because the books were selected at random from all those checked out'"
    ],
-   "why_this_level": "Level 3: two linked ideas, which unit had an equal chance of being chosen and how that moves a mean. The shortcut that fails is 'random sample from the full list, so no bias', the rule that works in almost every easier question of this skill.",
-   "unlike": "1003 and 0111 are about people or fish a plan misses; here nobody is missed and the list is complete. 0189 is a systematic sample that always lands on the emptiest crossing. 0221 compares plans by whether each student has an equal chance. 0203 samples households to count residents. This is the only one where equal chances for individuals mean unequal chances for families."
+   "why_this_level": "Level 3: two linked ideas, which unit had an equal chance of being chosen and how that moves a mean. The shortcut that fails is 'random selection from the full set, so no bias', the rule that works in almost every easier question of this skill.",
+   "unlike": "1003 and 0111 are about people or fish a plan misses; here every member in the population can be included. 0189 is a systematic sample that always lands on the emptiest crossing. 0221 compares plans by whether each student has an equal chance. 0203 samples households to count residents. 1021 asks what a percent of lunches describes. This is the only one where equal chances for items mean unequal chances for their holders.",
+   "review": {
+    "ok": true,
+    "note": "The idea and level hold, but asking children about family size is a well-known textbook example, so I moved it to library books and members. Added that the numbers vary, without which the means could be equal. Checked 2 against 2.5 and 1.43 against 1.73; one defensible answer."
+   }
   }
  ]
 }

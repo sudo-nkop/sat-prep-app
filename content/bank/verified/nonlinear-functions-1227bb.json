@@ -6,21 +6,21 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 1,
    "type": "mc",
-   "prompt": "The function $f$ is defined by $f(x)=320\\left(\\frac{1}{2}\\right)^x$. Which of the following equivalent forms of $f(x)$ displays the value of $f(3)$ as a constant or coefficient?",
+   "prompt": "The function $f$ is defined by $f(x)=a(b)^{x-3}$, where $a$ and $b$ are positive constants and $b\\neq1$. Which of the following is equal to $a$?",
    "choices": {
-    "A": "$f(x)=40\\left(\\frac{1}{2}\\right)^{x-3}$",
-    "B": "$f(x)=80\\left(\\frac{1}{2}\\right)^{x-2}$",
-    "C": "$f(x)=320\\left(\\frac{1}{8}\\right)^{x/3}$",
-    "D": "$f(x)=2{,}560\\left(\\frac{1}{2}\\right)^{x+3}$"
+    "A": "$f(-3)$",
+    "B": "$f(0)$",
+    "C": "$f(3)$",
+    "D": "$f(4)$"
    },
-   "answer": "A",
-   "explanation": "First find the value that has to be displayed: $f(3)=320\\left(\\frac{1}{2}\\right)^3=\\frac{320}{8}=40$. In a form such as $c\\left(\\frac{1}{2}\\right)^{x-h}$, the power equals $1$ when the exponent is $0$, so the coefficient $c$ is the value of the function at $x=h$. To display $f(3)$, the exponent must be $0$ at $x=3$, which gives $x-3$ and the coefficient $40$: $f(x)=40\\left(\\frac{1}{2}\\right)^{x-3}$. Check that it is equivalent: $40\\left(\\frac{1}{2}\\right)^{-3}=40(8)=320$, the original coefficient. All four forms define the same function, so graphing them can't separate them; only the number each one shows can.",
+   "answer": "C",
+   "explanation": "The value of $f(x)$ equals $a$ only when the power $(b)^{x-3}$ equals $1$. Since $b$ is positive and not equal to $1$, that happens only when the exponent is $0$. Setting $x-3=0$ gives $x=3$, and $f(3)=a(b)^0=a$. The tempting answer is $f(0)$, because in the more familiar form $a(b)^x$ the coefficient is the value at $x=0$. Here the exponent is $x-3$, so the coefficient shows the value at $x=3$ instead. For example, if $a=40$ and $b=2$, then $f(3)=40(2)^0=40$, but $f(0)=40(2)^{-3}=5$.",
    "rationales": {
-    "B": "The exponent $x-2$ is $0$ when $x=2$, so the coefficient $80$ is $f(2)$. Taking $320$, $160$, $80$ as the values at $1$, $2$ and $3$ leads here, but $320$ is the value at $x=0$.",
-    "C": "The $3$ in this exponent shows that the value is multiplied by $\\frac{1}{8}$ each time $x$ increases by $3$. The coefficient $320$ is $f(0)$, and $f(3)=40$ doesn't appear.",
-    "D": "The exponent $x+3$ is $0$ when $x=-3$, not when $x=3$, so the coefficient $2{,}560$ is $f(-3)$. This is a sign slip in the exponent."
+    "A": "This is a sign slip: the exponent $x-3$ is $0$ at $x=3$, not at $x=-3$. Substituting $-3$ gives $f(-3)=a(b)^{-6}$, which isn't equal to $a$.",
+    "B": "The coefficient is the value at $x=0$ in the form $a(b)^x$, but here the exponent is $x-3$. Substituting $0$ gives $f(0)=a(b)^{-3}$, which isn't equal to $a$.",
+    "D": "This makes the exponent equal to $1$ instead of $0$. Substituting $4$ gives $f(4)=a(b)^1=ab$, which isn't equal to $a$ because $b\\neq1$."
    },
    "source": "original"
   },
@@ -68,7 +68,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 1,
    "type": "mc",
    "passage": "| $p$ | $T(p)$ |\n| $1$ | $24$ |\n| $2$ | $12$ |\n| $4$ | $6$ |\n| $8$ | $3$ |",
    "prompt": "The table shows the time $T(p)$, in hours, needed to fully charge the empty battery of a certain electric car with a charger that supplies a constant power of $p$ kilowatts, for some values of $p$. Which of the following equations could define $T$?",

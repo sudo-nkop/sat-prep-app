@@ -1,0 +1,139 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-1018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "passage": "| Cause | 2 hours or less | More than 2 hours |\n| Weather | 50 | 70 |\n| All causes, including weather | 98 | 102 |",
+   "prompt": "An electric company recorded the cause and the length of each power outage in its region last year. The table shows the number of outages caused by weather and the number of outages from all causes. If one of the power outages that were not caused by weather is selected at random, what is the probability that it lasted more than 2 hours?",
+   "answer": "2/5",
+   "accept": [
+    ".4",
+    "0.4"
+   ],
+   "explanation": "The selection is made only from outages that were not caused by weather. The table has no row for them, so subtract the weather row from the row for all causes. Not caused by weather: $98-50=48$ outages lasted 2 hours or less, and $102-70=32$ lasted more than 2 hours. That makes $48+32=80$ outages in the group. The probability is $\\frac{32}{80}=\\frac{2}{5}$, or $0.4$. Dividing 102 by 200 would be a mistake, because the row for all causes still includes the weather outages. Dividing 32 by 200 finds the right outages but compares them with the wrong total.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1019",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Decade | Landscapes | Portraits | Buildings |\n| 1910s | 21 | 15 | $x$ |\n| 1920s | 10 | 3 | 2 |",
+   "prompt": "The table shows the numbers of postcards in a collection by subject and by the decade in which each postcard was printed, where $x$ is a constant. If one of the postcards printed in the 1910s is selected at random, the probability that it shows a landscape is $\\frac{3}{8}$. What is the value of $x$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$20$",
+    "C": "$35$",
+    "D": "$41$"
+   },
+   "answer": "B",
+   "explanation": "The postcard is selected from those printed in the 1910s, so only that row matters. It has $21+15+x=36+x$ postcards, and 21 of them show landscapes. Therefore $\\frac{21}{36+x}=\\frac{3}{8}$. Cross-multiplying gives $3(36+x)=168$, so $36+x=56$ and $x=20$. Check: $\\frac{21}{56}=\\frac{3}{8}$. The number 56 is the total for the whole row, so both the landscapes and the portraits must be subtracted from it to get $x$.",
+   "rationales": {
+    "A": "This comes from $\\frac{21}{51+x}=\\frac{3}{8}$, which counts the 15 postcards from the 1920s in the total. The selection is made only from the 1910s postcards.",
+    "C": "This is $56-21$, the number of 1910s postcards that don't show landscapes. The 15 portraits still have to be subtracted to leave only the buildings.",
+    "D": "This comes from $\\frac{21}{15+x}=\\frac{3}{8}$, which compares the landscapes with the other 1910s postcards. The total must include the 21 landscapes too."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A greenhouse at a botanical garden contains only palms, ferns, and orchids. There are $p$ palms, 3 times as many ferns as palms, and 40 orchids. If one of these plants is selected at random, which expression represents the probability that it is a fern?",
+   "choices": {
+    "A": "$\\frac{3p}{3p+40}$",
+    "B": "$\\frac{p}{4p+40}$",
+    "C": "$\\frac{3p}{4p+40}$",
+    "D": "$\\frac{3p}{p+40}$"
+   },
+   "answer": "C",
+   "explanation": "The probability is the number of ferns divided by the number of all the plants. There are 3 times as many ferns as palms, so there are $3p$ ferns. The total is palms plus ferns plus orchids: $p+3p+40=4p+40$. The probability is therefore $\\frac{3p}{4p+40}$. As a check, if $p=10$, there are 10 palms, 30 ferns, and 40 orchids, and $\\frac{30}{80}$ matches the expression. The common slip is to leave one of the three groups out of the total.",
+   "rationales": {
+    "A": "This leaves the $p$ palms out of the total. The denominator counts only ferns and orchids, but a palm could also be selected.",
+    "B": "This is the probability of selecting a palm. The numerator should be the number of ferns, which is $3p$, not the number of palms.",
+    "D": "This compares the ferns with the palms and orchids only. The denominator has to count every plant, so the $3p$ ferns belong in it as well."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1021",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A geographer recorded the area of each of 45 lakes in a region. No two of the lakes have the same area. If one of these lakes is selected at random, what is the probability that its area is greater than the median area of the 45 lakes?",
+   "choices": {
+    "A": "$\\frac{1}{45}$",
+    "B": "$\\frac{22}{45}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{23}{45}$"
+   },
+   "answer": "B",
+   "explanation": "When 45 different areas are listed in order, the median is the middle one, the 23rd value, because 22 values come before it and 22 come after it. So the median is the area of one of the lakes, and exactly 22 lakes have a greater area. The probability is $\\frac{22}{45}$. It's tempting to say that half of the values are above the median, but 45 is odd: the lake in the middle belongs to neither half, so the probability is slightly less than $\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is the probability that the selected lake is the one whose area equals the median, not a lake whose area is greater than the median.",
+    "C": "This assumes that exactly half of the lakes are above the median. With 45 different areas, the median is one lake's own area, and that lake isn't above the median.",
+    "D": "This counts the lake with the median area along with the 22 larger lakes. Its area is equal to the median, not greater than it."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1022",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Supplier | Passed | Failed |\n| $A$ | 140 | 22 |\n| $B$ | 162 | 26 |",
+   "prompt": "A lab tested 350 helmets from two suppliers and recorded the results in the table. The lab then found that 8 of the helmets from supplier $A$ that were recorded as failed had actually passed. All the other results in the table were correct, and the lab corrected the table. After this correction, if one of the helmets that failed the test is selected at random, what is the probability that it was made by supplier $B$?",
+   "choices": {
+    "A": "$\\frac{7}{20}$",
+    "B": "$\\frac{9}{20}$",
+    "C": "$\\frac{13}{24}$",
+    "D": "$\\frac{13}{20}$"
+   },
+   "answer": "D",
+   "explanation": "The selection is made only from the helmets that failed, so find the corrected number of failed helmets. For supplier $A$, 8 helmets move from failed to passed, which leaves $22-8=14$ failed helmets. Supplier $B$ still has 26. The new total of failed helmets is $14+26=40$, so the probability is $\\frac{26}{40}=\\frac{13}{20}$. The count for supplier $B$ doesn't change, but the probability does, because the group it is compared with is smaller.",
+   "rationales": {
+    "A": "This is $\\frac{14}{40}$, the probability that the failed helmet was made by supplier $A$. The question asks about supplier $B$.",
+    "B": "This is $\\frac{18}{40}$, which takes the 8 helmets away from supplier $B$. The wrongly recorded helmets were from supplier $A$.",
+    "C": "This is $\\frac{26}{48}$, which uses the table before the correction. After it, only 40 helmets are in the failed column, not 48."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1023",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Each of the $n$ guides at a historic site leads tours in the morning, in the afternoon, or both. Of these guides, $m$ lead tours in the morning and $a$ lead tours in the afternoon, where $m<n$, $a<n$, and $m+a>n$. If one of the guides who lead tours in the morning is selected at random, which expression represents the probability that the guide also leads tours in the afternoon?",
+   "choices": {
+    "A": "$\\frac{m+a-n}{m}$",
+    "B": "$\\frac{m+a-n}{n}$",
+    "C": "$\\frac{n-a}{m}$",
+    "D": "$\\frac{a}{n}$"
+   },
+   "answer": "A",
+   "explanation": "First find how many guides lead tours at both times. The sum $m+a$ counts those guides twice and every other guide once, so it is greater than $n$ by exactly the number who do both: $m+a-n$. The selection is made only from the $m$ morning guides, so the probability is $\\frac{m+a-n}{m}$. Check with $n=80$, $m=60$, and $a=45$: $60+45-80=25$ guides do both, and $\\frac{25}{60}=\\frac{5}{12}$. The share of all the guides who lead afternoon tours, $\\frac{45}{80}=\\frac{9}{16}$, is larger, because every guide who isn't in the morning group leads afternoon tours.",
+   "rationales": {
+    "B": "This has the correct number of guides who do both, but it divides by all $n$ guides. The guide is selected only from the $m$ who lead morning tours.",
+    "C": "The number $n-a$ counts the guides who lead tours only in the morning, so this is the probability that the selected guide does not lead afternoon tours.",
+    "D": "This is the share of all the guides who lead afternoon tours. The share among morning guides is smaller, because every guide outside the morning group leads afternoon tours."
+   },
+   "source": "original"
+  }
+ ]
+}
