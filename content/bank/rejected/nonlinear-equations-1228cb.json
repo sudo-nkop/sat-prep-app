@@ -1,0 +1,28 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-1056",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "A ball is thrown upward from a height of $6$ feet. Its height above the ground, in feet, $t$ seconds after it is thrown is modeled by $-16t^2 + vt + 6$, where $v$ is a positive constant. While it is in the air, the ball is at the same height $p$ seconds after it is thrown and $q$ seconds after it is thrown, where $0 < p < q$. Which of the following expressions gives $v$ in terms of $p$ and $q$?",
+   "choices": {
+    "A": "$8(p + q)$",
+    "B": "$16(q - p)$",
+    "C": "$16(p + q)$",
+    "D": "$16pq$"
+   },
+   "answer": "C",
+   "explanation": "Turn 'the same height' into an equation: $-16p^2 + vp + 6 = -16q^2 + vq + 6$. The $6$ cancels, and rearranging gives $16q^2 - 16p^2 = vq - vp$. Factor both sides: $16(q - p)(q + p) = v(q - p)$. Since $p < q$, $q - p$ isn't $0$, so divide both sides by it: $v = 16(p + q)$. Check with $p = 1$ and $q = 1.5$: $v = 16(2.5) = 40$, and the model gives a height of $30$ feet at both times. What matters is the sum of the two times, not the time between them, because the two moments are the same distance on either side of the time when the ball is highest.",
+   "rationales": {
+    "A": "The ball is highest halfway between the two times, at $\\frac{p + q}{2}$ seconds, and that time equals $\\frac{v}{32}$. Setting it equal to $\\frac{v}{16}$ instead gives half the correct value.",
+    "B": "This uses the time between the two moments. In $16(q - p)(q + p) = v(q - p)$, the factor that cancels is $q - p$, so the factor that stays is the sum $q + p$.",
+    "D": "This confuses the sum of two solutions with their product. The times $p$ and $q$ are the solutions to an equation of the form $16t^2 - vt + k = 0$, where $k$ is a constant, and $\\frac{v}{16}$ is their sum, not their product."
+   },
+   "reject_reason": "Same set-up as b-nonlinear-functions-0095: a ball thrown from 6 feet, -16t^2 + vt + 6, equal heights at two times, solve for v, and both give 40."
+  }
+ ]
+}
