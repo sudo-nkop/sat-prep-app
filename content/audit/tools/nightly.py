@@ -28,7 +28,8 @@ Maintainer:
   facts <file>                   write the factual corrections nobody has checked against a source yet
   levels <topic>                 the close calls on difficulty, next to the questions both raters agree are hard
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
-  report --night <MMDD>          the night's changes as Markdown, for the pull request description
+  again --level 3 --topics a,b   batches for a second look at audited questions
+  report --night <MMDD>[,<MMDD>]  the changes of one or more nights as Markdown, for the pull request description
 """
 import argparse
 import json
@@ -120,6 +121,10 @@ def audited_ids():
         d = load(f)
         out |= {i for ids in d["keep"].values() for i in ids} | set(d["changed"])
     return out
+
+
+def looked_at_again():
+    return {i for f in LEDGER.glob("*.json") for ids in load(f).get("again", {}).values() for i in ids}
 
 
 # ---------- text helpers ----------
@@ -287,6 +292,7 @@ def claims(batch):
         sys.exit(f"{batch} has no trim verdicts yet")
     rated = ratings(batch, "trim")
     items = {i["n"]: i for i in trim["items"]}
+    again = load(FLY / f"{batch}.batch.json").get("again")  # labels were calibrated after the first pass
     out = {}
     for n, qid in enumerate(ids, 1):
         q = qs[qid]
@@ -294,7 +300,7 @@ def claims(batch):
             c = dict(items[n], id=qid, q=q)
             c["shown"] = patched(q, c["patch"]) if c["verdict"] == "fix" else q
             out[n] = c
-        elif rated.get(n) != q["difficulty"]:
+        elif rated.get(n) != q["difficulty"] and not again:
             out[n] = {"n": n, "id": qid, "q": q, "shown": q, "verdict": "rate"}
     return out
 
@@ -732,6 +738,23 @@ def cmd_prep(a):
     print(f"{len(names)} batches, {sum(n for _, _, n in names)} questions, {len(skip)} skipped for open PRs")
 
 
+def cmd_again(a):
+    """Batches for a second look at audited questions, one skill and one level each. Skips what an open PR changes."""
+    skip = set(pr_data()["skip"]) | looked_at_again() | {i for f in FLY.glob("*.batch.json") for i in load(f)["ids"]}
+    done, names = audited_ids(), []
+    for topic in a.topics.split(","):
+        left = sorted(i for i, q in live().items() if q["topic"] == topic and q["difficulty"] == a.level and i in done - skip)
+        used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-[0-9]*.batch.json")] + [
+            int(n) for n in ledger(topic).get("batches", [])] + [99]
+        count = max(1, round(len(left) / a.size)) if left else 0
+        for i in range(count):
+            name = f"{topic}-{max(used) + i + 1}"
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "again": True,
+                                              "ids": left[len(left) * i // count: len(left) * (i + 1) // count]}, indent=None)
+            names.append(name)
+    print(json.dumps(names))
+
+
 def outcome(batch):
     """Final result per question, or None while a role is still missing."""
     trim, conf = load(stored(batch, "trim")), load(stored(batch, "confirm"))
@@ -817,6 +840,8 @@ def cmd_apply(a):
             led = book(qs[qid]["topic"])
             keeps = led["keep"].setdefault(a.night, [])
             tally["audited"] += 1
+            if b.get("again"):
+                led.setdefault("again", {}).setdefault(a.night, []).append(qid)
             if "rated" in r:
                 led.setdefault("ratings", {})[qid] = r.pop("rated")
                 tally["close call on difficulty"] += 1
@@ -1055,22 +1080,24 @@ REASONS = [("wrong-key", "wrong key"), ("no-answer", "no right answer"), ("two-a
 
 def cmd_report(a):
     """--full: every change with its reason. Otherwise the compact lists for the pull request description."""
-    night = lambda t: {i: c for i, c in ledger(t)["changed"].items() if c["night"] == a.night}
+    nights = a.night.split(",")
+    night = lambda t: {i: c for i, c in ledger(t)["changed"].items() if c["night"] in nights}
     short = lambda i, t: f"`{i.replace(t + '-', '')}`" if t in i else f"`{i}`"
     main = lambda c: next((k for k, _ in REASONS if k in c["flags"]), "format")
     books = {t: night(t) for t in SKILLS}
-    audited = sum(len(ledger(t)["keep"].get(a.night, [])) + len(books[t]) for t in SKILLS)
+    audited = sum(sum(len(ledger(t)["keep"].get(n, [])) for n in nights) + len(books[t]) for t in SKILLS)
+    again = sum(len(ledger(t).get("again", {}).get(n, [])) for t in SKILLS for n in nights)
     of = lambda verdict: {t: {i: c for i, c in b.items() if c["verdict"] == verdict} for t, b in books.items()}
     cut, fixed = of("cut"), of("fix")
     relabel = {t: {i: c["relabel"] for i, c in b.items() if "relabel" in c} for t, b in books.items()}
     keys = [(i, c) for t in SKILLS for i, c in fixed[t].items() if c["patch"].get("answer", c.get("old_answer")) != c.get("old_answer")]
-    plans = {b["id"]: b for f in (AUDIT / "plans").glob(f"*-{a.night}*.json") for b in load(f)["blueprints"]}
+    plans = {b["id"]: b for n in nights for f in (AUDIT / "plans").glob(f"*-{n}*.json") for b in load(f)["blueprints"]}
     added = defaultdict(list)
-    for f in sorted((BANK / "verified").glob(f"*-{a.night}*.json")):
+    for f in sorted(f for n in nights for f in (BANK / "verified").glob(f"*-{n}*.json")):
         for q in load(f)["questions"]:
             added[q["topic"]].append((q, plans.get(q["id"], {})))
     size = lambda d: sum(map(len, d.values()))
-    print(f"Audited {audited}. Wrong keys fixed {len(keys)}. Cut {size(cut)}. Fixed {size(fixed)}. Relabelled {size(relabel)}. Added {size(added)}.\n")
+    print(f"Audited {audited}{f' and looked at {again} of them again' if again else ''}. Wrong keys fixed {len(keys)}. Cut {size(cut)}. Fixed {size(fixed)}. Relabelled {size(relabel)}. Added {size(added)}.\n")
 
     def block(title, n, lines):
         if n:
@@ -1141,6 +1168,8 @@ def main():
     x.add_argument("--most", type=int, default=12, help="most new questions per skill in one round")
     x.add_argument("--limit", type=int, default=7200, help="most questions in the whole bank, open PRs included")
     x.add_argument("--only", default="", help="comma-separated skills")
+    x = s.add_parser("again"); x.add_argument("--level", type=int, required=True); x.add_argument("--topics", required=True)
+    x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_again)
     x = s.add_parser("report"); x.add_argument("--night", required=True); x.add_argument("--full", action="store_true"); x.set_defaults(fn=cmd_report)
     a = p.parse_args()
     a.fn(a)
