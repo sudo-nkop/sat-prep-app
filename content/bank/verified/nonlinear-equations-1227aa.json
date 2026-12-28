@@ -1,0 +1,103 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-1001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "A toy car rolls down a straight ramp. The distance $d$, in feet, that the car has rolled $t$ seconds after a timer starts is given by $d = vt + 2t^2$, where $v$ is a positive constant equal to the car's speed, in feet per second, when the timer starts. For $t > 0$, which of the following gives $t$ in terms of $d$ and $v$?",
+   "choices": {
+    "A": "$t = \\frac{-v + \\sqrt{v^2 - 8d}}{4}$",
+    "B": "$t = \\frac{-v + \\sqrt{v^2 + 8d}}{4}$",
+    "C": "$t = \\frac{v + \\sqrt{v^2 + 8d}}{4}$",
+    "D": "$t = \\frac{-v + \\sqrt{v^2 + 8d}}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Because $t$ appears in two terms, once squared and once not, it can't be isolated by dividing or by taking one square root. Treat the formula as a quadratic equation in $t$. Subtract $d$ from both sides to get $2t^2 + vt - d = 0$, so $a = 2$, $b = v$ and $c = -d$. The quadratic formula gives $t = \\frac{-v \\pm \\sqrt{v^2 - 4(2)(-d)}}{2(2)} = \\frac{-v \\pm \\sqrt{v^2 + 8d}}{4}$. When $t > 0$, $d$ is positive, so $\\sqrt{v^2 + 8d}$ is greater than $v$. Only the plus sign therefore gives a positive time: $t = \\frac{-v + \\sqrt{v^2 + 8d}}{4}$. As a check, $v = 1$ and $d = 3$ give $t = \\frac{-1 + 5}{4} = 1$, and $1(1) + 2(1)^2 = 3$. The step to watch is the sign of $c$: it is $-d$, because $d$ has to move to the other side before $a$, $b$ and $c$ are read off.",
+   "rationales": {
+    "A": "This uses $c = d$ instead of $c = -d$. Moving $d$ to the same side as the other terms makes it negative, so $-4ac$ is $+8d$, not $-8d$.",
+    "C": "This starts the quadratic formula with $b$ instead of $-b$. With $v = 1$ and $d = 3$ it gives $t = 1.5$, but the car has rolled 6 feet, not 3, after 1.5 seconds.",
+    "D": "This divides by $a = 2$ instead of $2a = 4$. With $v = 1$ and $d = 3$ it gives $t = 2$, twice the actual time of 1 second."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $kx(x - 6) = -50$, $k$ is a constant. The equation has no real solutions for every value of $k$ such that $0 < k < n$, where $n$ is a positive constant. What is the greatest possible value of $n$?",
+   "answer": "50/9",
+   "accept": [
+    "5.555",
+    "5.556"
+   ],
+   "explanation": "Write the equation in standard form by distributing $k$ to both terms: $kx^2 - 6kx + 50 = 0$. Here $a = k$, $b = -6k$ and $c = 50$. A quadratic equation has no real solutions when $b^2 - 4ac < 0$, so $(-6k)^2 - 4(k)(50) < 0$, or $36k^2 - 200k < 0$. Factoring gives $4k(9k - 50) < 0$. Since $k$ is positive, this is true exactly when $9k - 50 < 0$, that is, when $k < \\frac{50}{9}$. At $k = \\frac{50}{9}$ the discriminant is $0$ and there is one real solution, and for greater values of $k$ there are two. The interval $0 < k < n$ leaves out $n$ itself, so $n$ can equal $\\frac{50}{9}$ but can't be any greater. You can also see this from the graph: for $k > 0$, the least value of $kx(x - 6)$ occurs at $x = 3$ and is $-9k$, so the left side never reaches $-50$ as long as $-9k > -50$. A common slip is to use $b = -6$ instead of $-6k$, which leads to $\\frac{9}{50}$. Another is to answer $5$, but $k$ doesn't have to be a whole number.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "The light level $E$, in lux, at a distance of $d$ meters from a small lamp is modeled by $E = \\frac{k}{d^2}$, where $k$ is a constant. When a sensor is moved $5$ meters farther from the lamp, the light level at the sensor becomes $\\frac{4}{9}$ of its original value. According to the model, what was the original distance, in meters, between the sensor and the lamp?",
+   "choices": {
+    "A": "$4$",
+    "B": "$9$",
+    "C": "$10$",
+    "D": "$15$"
+   },
+   "answer": "C",
+   "explanation": "Let $d$ be the original distance, so the original light level is $\\frac{k}{d^2}$ and the new light level is $\\frac{k}{(d + 5)^2}$. The new level is $\\frac{4}{9}$ of the original, so $\\frac{k}{(d + 5)^2} = \\frac{4}{9} \\cdot \\frac{k}{d^2}$. The value of $k$ isn't needed: dividing both sides by $k$ and multiplying both sides by $d^2$ gives $\\left(\\frac{d}{d + 5}\\right)^2 = \\frac{4}{9}$. Both distances are positive, so take the positive square root: $\\frac{d}{d + 5} = \\frac{2}{3}$. Then $3d = 2d + 10$ and $d = 10$. As a check, the distance goes from 10 to 15 meters, and $\\frac{10^2}{15^2} = \\frac{100}{225} = \\frac{4}{9}$. The tempting route is to set the ratio of the distances equal to $\\frac{4}{9}$, but the light level depends on the square of the distance, so the ratio of the distances is $\\frac{2}{3}$.",
+   "rationales": {
+    "A": "This comes from $\\frac{d}{d + 5} = \\frac{4}{9}$, which leaves out the square. Moving from 4 to 9 meters would change the light level to $\\frac{16}{81}$ of its original value.",
+    "B": "This assumes that because the light level drops by $\\frac{5}{9}$, the 5 meters must be $\\frac{5}{9}$ of the original distance. The light level doesn't change in proportion to the distance.",
+    "D": "This is the new distance, $d + 5$, after the sensor is moved. The question asks for the original distance, which is 5 meters less."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "prompt": "A delivery driver traveled 180 miles from a store to a warehouse and then returned along the same route. The driver's average speed on the return trip was 15 miles per hour faster than on the way to the warehouse, and the total driving time for the two trips was 7 hours. Which equation represents this situation, where $x$ is the driver's average speed, in miles per hour, on the way to the warehouse?",
+   "choices": {
+    "A": "$\\frac{360}{x + (x + 15)} = 7$",
+    "B": "$\\frac{180}{x} - \\frac{180}{x + 15} = 7$",
+    "C": "$\\frac{180}{x} + \\frac{180}{x - 15} = 7$",
+    "D": "$\\frac{180}{x} + \\frac{180}{x + 15} = 7$"
+   },
+   "answer": "D",
+   "explanation": "Time equals distance divided by speed, so write a time for each trip. On the way to the warehouse the driver covered 180 miles at $x$ miles per hour, which took $\\frac{180}{x}$ hours. The return trip was also 180 miles, but the speed was 15 miles per hour faster, or $x + 15$, so it took $\\frac{180}{x + 15}$ hours. The 7 hours is the total for both trips, so the two times are added: $\\frac{180}{x} + \\frac{180}{x + 15} = 7$. The numbers can be checked with $x = 45$: the trips take $\\frac{180}{45} = 4$ hours and $\\frac{180}{60} = 3$ hours, for a total of 7 hours. Two details decide the answer: $x$ is the slower, outbound speed, and 7 is a sum of times, not a difference.",
+   "rationales": {
+    "A": "This divides the total distance by the sum of the two speeds. The driver never traveled at that combined speed, so each trip's time has to be found separately and then added.",
+    "B": "This says that the trip to the warehouse took 7 hours longer than the return trip. The 7 hours is the total of the two driving times, not the difference.",
+    "C": "This makes the return trip 15 miles per hour slower than the trip to the warehouse. It would be right only if $x$ were the speed on the return trip."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-equations-1005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$2x + y = 19$\n$xy = 42$\n\nIf $(x, y)$ is a solution to the system of equations shown, what is the greatest possible value of $y$?",
+   "answer": "12",
+   "explanation": "Solve the first equation for $y$ to get $y = 19 - 2x$, then substitute this into the second equation: $x(19 - 2x) = 42$. Rearranging gives $2x^2 - 19x + 42 = 0$, which factors as $(2x - 7)(x - 6) = 0$. So $x = \\frac{7}{2}$ or $x = 6$. The question asks about $y$, so return to $y = 19 - 2x$ for each value. If $x = \\frac{7}{2}$, then $y = 19 - 7 = 12$. If $x = 6$, then $y = 19 - 12 = 7$. The greatest possible value of $y$ is $12$. As a check, $2(3.5) + 12 = 19$ and $(3.5)(12) = 42$. Two slips to avoid are entering $6$, which is a value of $x$, and assuming that the greater $x$ goes with the greater $y$. Here $y$ decreases as $x$ increases, so the lesser value of $x$ gives the greater value of $y$.",
+   "source": "original"
+  }
+ ]
+}

@@ -51,7 +51,7 @@
     "D": "$-1$"
    },
    "answer": "D",
-   "explanation": "Since the two expressions are equal for every $x > 5$, the polynomials $(x^2 + kx + 12)(x - 5)$ and $(x + 3)(x^2 + px + q)$ must be identical. Their constant terms give $-60 = 3q$, so $q = -20$. Matching $x^2$-coefficients gives $k - 5 = p + 3$, and matching $x$-coefficients gives $12 - 5k = q + 3p = -20 + 3p$. Substituting $k = p + 8$: $12 - 5p - 40 = -20 + 3p$, so $-8p = 8$ and $p = -1$ (then $k = 7$). Check: $\\dfrac{(x + 3)(x + 4)}{(x - 5)(x + 4)} = \\dfrac{x + 3}{x - 5}$.",
+   "explanation": "The fraction reduces to $\\dfrac{x + 3}{x - 5}$, so a linear factor shared by the numerator and denominator must have canceled. Call it $x + s$. Then the numerator is $(x + 3)(x + s) = x^2 + (3 + s)x + 3s$. Its constant term is $12$, so $3s = 12$ and $s = 4$. The denominator is therefore $(x - 5)(x + 4) = x^2 - x - 20$, which gives $p = -1$ (and $q = -20$). The numerator is $(x + 3)(x + 4) = x^2 + 7x + 12$, so $k = 7$.",
    "rationales": {
     "A": "This builds the denominator as $(x + 5)(x + 4)$, flipping the sign of the factor $x - 5$, which gives $p = 9$.",
     "B": "This is the value of $k$, the $x$-coefficient of the numerator $(x + 3)(x + 4)$, not the coefficient $p$ in the denominator.",
@@ -65,7 +65,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "For $x > 3$, the expression $\\dfrac{x + k}{x - 3} - \\dfrac{x}{x + 3}$, where $k$ is a constant, is equivalent to $\\dfrac{mx + 18}{x^2 - 9}$, where $m$ is a constant. What is the value of $m$?",
    "type": "free-response",
    "answer": "12",
@@ -184,7 +184,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "For a constant $k$, the expression $(x + k)^2 - (x - 2k)^2$ is equivalent to $24x + n$ for all values of $x$, where $n$ is a constant. What is the value of $n$?",
    "type": "free-response",
    "answer": "-48",
@@ -233,7 +233,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The expression $(x^2 + 3x + a)(x - b)$, where $a$ and $b$ are constants, is equivalent to $x^3 + c$, where $c$ is a constant. What is the value of $c$?",
    "type": "free-response",
    "answer": "-27",
@@ -249,7 +249,7 @@
    "difficulty": 3,
    "prompt": "The function $f$ is defined by $f(x) = a(x - p)(x - q)$, where $a$, $p$, and $q$ are constants with $a < 0$ and $p < 0 < q$. When $f(x)$ is written in the equivalent form $ax^2 + bx + c$, where $b$ and $c$ are constants, which of the following must be positive?",
    "choices": {
-    "A": "$a$",
+    "A": "$ac$",
     "B": "$b$",
     "C": "$pq$",
     "D": "$c$"
@@ -257,7 +257,7 @@
    "answer": "D",
    "explanation": "Expanding, $a(x - p)(x - q) = ax^2 - a(p + q)x + apq$, so $b = -a(p + q)$ and $c = apq$. Because $p < 0 < q$, the product $pq$ is negative, and $a$ is negative, so $c = a \\cdot pq$ is a product of two negatives and must be positive. The sign of $b$ depends on whether $p + q$ is positive or negative, so it is not determined.",
    "rationales": {
-    "A": "The problem states that $a < 0$, so $a$ is negative; it is the leading coefficient of a downward-opening parabola.",
+    "A": "This would be positive if $c$ were negative like $a$, which comes from taking $c = pq$ and forgetting the factor $a$. Since $c = apq$ is positive, $ac$ is negative.",
     "B": "Since $b = -a(p + q)$ and the sign of $p + q$ is unknown, $b$ can be positive, negative, or zero.",
     "C": "One of $p$ and $q$ is negative and the other is positive, so their product $pq$ is negative, not positive."
    },
@@ -292,7 +292,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The function $p$ is defined by $p(x) = x^2 + bx + c$, where $b$ and $c$ are constants. The expression $p(x)$ is equivalent to $(x - h)^2 - 9$, where $h$ is a positive constant. If $p(1) = 7$, what is the value of $c$?",
    "choices": {
     "A": "$0$",
@@ -306,29 +306,6 @@
     "A": "This uses $h = -3$, which gives $(x + 3)^2 - 9 = x^2 + 6x$; that value of $h$ is not positive.",
     "B": "This is $h^2$, the constant from expanding $(x - 5)^2$, without subtracting the $9$ from the vertex form.",
     "C": "This takes the constant from the vertex form, $-9$, as $c$, but expanding $(x - h)^2$ adds $h^2$ to it."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-equivalent-expressions-0197",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "equivalent-expressions",
-   "difficulty": 3,
-   "prompt": "Which of the following is a factor of $(x^2 + 3x)(x^2 + 3x + 2) - 24$?",
-   "choices": {
-    "A": "$x + 4$",
-    "B": "$x - 4$",
-    "C": "$x + 1$",
-    "D": "$x + 6$"
-   },
-   "answer": "A",
-   "explanation": "Let $u = x^2 + 3x$. The expression becomes $u(u + 2) - 24 = u^2 + 2u - 24 = (u + 6)(u - 4)$. Substituting back: $(x^2 + 3x + 6)(x^2 + 3x - 4)$, and $x^2 + 3x - 4 = (x + 4)(x - 1)$. So the full factorization is $(x^2 + 3x + 6)(x + 4)(x - 1)$, and $x + 4$ is a factor.",
-   "rationales": {
-    "B": "This replaces $u$ with $x$ in the factor $u - 4$, but $u$ stands for $x^2 + 3x$, so $x - 4$ is not a factor.",
-    "C": "This factors $x^2 + 3x - 4$ as $(x - 4)(x + 1)$, which expands to $x^2 - 3x - 4$, a sign error.",
-    "D": "This replaces $u$ with $x$ in the factor $u + 6$; the factor is actually $x^2 + 3x + 6$, which has no linear factors."
    },
    "source": "original"
   },
@@ -347,7 +324,7 @@
     "D": "$\\dfrac{2x - 5}{2\\sqrt{x} + 1}$"
    },
    "answer": "B",
-   "explanation": "For $x > 0$, $x = (\\sqrt{x})^2$, so each numerator is a difference of squares: $x - 4 = (\\sqrt{x} - 2)(\\sqrt{x} + 2)$ and $x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$. Cancelling gives $(\\sqrt{x} - 2) + (\\sqrt{x} + 1) = 2\\sqrt{x} - 1$. The condition $x > 1$ keeps $\\sqrt{x} - 1$ from being zero.",
+   "explanation": "For $x > 0$, $x = (\\sqrt{x})^2$, so each numerator is a difference of squares: $x - 4 = (\\sqrt{x} - 2)(\\sqrt{x} + 2)$ and $x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$. Canceling gives $(\\sqrt{x} - 2) + (\\sqrt{x} + 1) = 2\\sqrt{x} - 1$. The condition $x > 1$ keeps $\\sqrt{x} - 1$ from being zero.",
    "rationales": {
     "A": "This simplifies the first fraction to $\\sqrt{x} + 2$ instead of $\\sqrt{x} - 2$, keeping the factor that should cancel.",
     "C": "This simplifies the second fraction to $\\sqrt{x} - 1$ instead of $\\sqrt{x} + 1$, keeping the factor that should cancel.",
@@ -361,7 +338,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "equivalent-expressions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The function $f$ is defined by $f(x) = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants. The expression $f(x)$ is equivalent to $a(x - 1)(x - 5)$ and also to $a(x - 3)^2 - 8$. What is the value of $c$?",
    "type": "free-response",
    "answer": "10",
@@ -472,19 +449,6 @@
     "B": "This forgets to take the square root when solving $(x - h)^2 = k$, treating the distance from $h$ to each zero as $k$.",
     "C": "This puts the factor $2$ inside the square root; the distance from $h$ to each zero is $\\sqrt{k}$, so the total is $2\\sqrt{k}$."
    },
-   "source": "original"
-  },
-  {
-   "id": "b-equivalent-expressions-0205",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "equivalent-expressions",
-   "difficulty": 3,
-   "prompt": "If $a(x - 1)^3 + b(x - 1)^2 + c(x - 1) + d = x^3 + 2x^2 - x + 5$ for all values of $x$, where $a$, $b$, $c$, and $d$ are constants, what is the value of $a + b + c + d$?",
-   "type": "free-response",
-   "answer": "19",
-   "explanation": "Choose a value of $x$ that makes every power of $x - 1$ equal to $1$: when $x = 2$, $x - 1 = 1$, so the left side becomes $a + b + c + d$. The right side at $x = 2$ is $8 + 8 - 2 + 5 = 19$. So $a + b + c + d = 19$. (Expanding with $u = x - 1$ confirms it: $x^3 + 2x^2 - x + 5 = u^3 + 5u^2 + 6u + 7$, and $1 + 5 + 6 + 7 = 19$.)",
    "source": "original"
   }
  ]

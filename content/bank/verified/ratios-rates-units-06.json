@@ -164,7 +164,7 @@
    "prompt": "Gold has a density of $19.3$ grams per cubic centimeter. A gold bar has a mass of $12.5$ kilograms. Using $1$ inch $= 2.54$ centimeters, what is the volume of the bar, in cubic inches, rounded to the nearest whole number?",
    "type": "free-response",
    "answer": "40",
-   "explanation": "The mass is $12{,}500$ grams, so the volume is $\\frac{12{,}500}{19.3} \\approx 647.7$ cubic centimeters. One cubic inch is $2.54^3 \\approx 16.387$ cubic centimeters, so the volume is $\\frac{647.7}{16.387} \\approx 39.5$ cubic inches, which rounds to $40$. (Dividing by $2.54$ only once would give about $255$.)",
+   "explanation": "The mass is $12{,}500$ grams, so the volume is $\\frac{12{,}500}{19.3} \\approx 647.7$ cubic centimeters. One cubic inch is $2.54^3 \\approx 16.387$ cubic centimeters. Without rounding along the way, the volume is $\\frac{12{,}500}{19.3 \\cdot 2.54^3} \\approx 39.52$ cubic inches, which rounds to $40$. Round only at the end: using $16.4$ for $2.54^3$ gives about $39.49$, which would wrongly round to $39$. (Dividing by $2.54$ only once would give about $255$.)",
    "source": "original"
   },
   {
@@ -184,8 +184,8 @@
    "answer": "A",
    "explanation": "The volume is $2.5 \\cdot 1.6 \\cdot 0.8 = 3.2$ cubic meters. One cubic meter is $100^3 = 1{,}000{,}000$ cubic centimeters, or $1{,}000$ liters, so the pond holds $3{,}200$ liters. At $20$ liters per minute, filling takes $\\frac{3{,}200}{20} = 160$ minutes, which is $2$ hours $40$ minutes.",
    "rationales": {
-    "B": "This converts cubic meters to cubic centimeters with a factor of $100$, treating $1$ cubic meter as only $100$ liters.",
-    "C": "This squares the conversion factor instead of cubing it, treating $1$ cubic meter as $10{,}000$ liters.",
+    "B": "This treats $1$ cubic meter as $100$ liters, which gives only $320$ liters. One cubic meter is $1{,}000{,}000$ cubic centimeters, or $1{,}000$ liters.",
+    "C": "This treats $1$ cubic meter as $100^2 = 10{,}000$ liters, which gives $32{,}000$ liters and $1{,}600$ minutes. The correct factor is $100^3$ cubic centimeters, which is only $1{,}000$ liters.",
     "D": "This computes the correct number, $160$, but labels it as hours when it is actually the number of minutes."
    },
    "source": "original"
@@ -306,29 +306,6 @@
    "source": "original"
   },
   {
-   "id": "b-ratios-rates-units-0166",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "ratios-rates-units",
-   "difficulty": 2,
-   "prompt": "A data center stores $4.5$ petabytes of photos, where $1$ petabyte $= 10^{15}$ bytes. Each photo is $3$ megabytes, where $1$ megabyte $= 10^{6}$ bytes. How many photos does the data center store?",
-   "choices": {
-    "A": "$1.5 \\times 10^{15}$",
-    "B": "$6.7 \\times 10^{-10}$",
-    "C": "$1.5 \\times 10^{9}$",
-    "D": "$1.35 \\times 10^{22}$"
-   },
-   "answer": "C",
-   "explanation": "The total storage is $4.5 \\times 10^{15}$ bytes, and each photo uses $3 \\times 10^{6}$ bytes. The number of photos is $\\frac{4.5 \\times 10^{15}}{3 \\times 10^{6}} = 1.5 \\times 10^{15 - 6} = 1.5 \\times 10^{9}$, or $1.5$ billion photos.",
-   "rationales": {
-    "A": "This divides $4.5$ by $3$ but keeps the petabyte exponent, never converting the photo size into bytes.",
-    "B": "This divides the size of one photo by the total storage, giving the reciprocal of the number of photos.",
-    "D": "This multiplies the total storage by the photo size instead of dividing it into equal photo-sized pieces."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-ratios-rates-units-0167",
    "tier": "bank",
    "section": "math",
@@ -361,29 +338,6 @@
     "B": "This subtracts the times, but times do not combine by subtraction; the mowers' rates must be subtracted instead.",
     "C": "This adds the rates, which finds a combined time for two mowers rather than isolating the push mower's rate.",
     "D": "This is the push mower's rate, in fields per hour; the time alone is the reciprocal of this rate."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-ratios-rates-units-0169",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "ratios-rates-units",
-   "difficulty": 3,
-   "prompt": "In a certain compound, the ratio of the mass of element $X$ to the mass of element $Y$ is $3:4$, and the ratio of the mass of element $Y$ to the mass of element $Z$ is $6:5$. The compound contains only these three elements. What is the mass of element $Z$, in grams, in a $186$-gram sample of the compound?",
-   "choices": {
-    "A": "$72$",
-    "B": "$54$",
-    "C": "$77.5$",
-    "D": "$60$"
-   },
-   "answer": "D",
-   "explanation": "Rescale so element $Y$ matches: $3:4 = 9:12$ and $6:5 = 12:10$, so $X:Y:Z = 9:12:10$, a total of $31$ parts. Each part is $\\frac{186}{31} = 6$ grams, so element $Z$ has $10 \\cdot 6 = 60$ grams (and $X$ has $54$, $Y$ has $72$).",
-   "rationales": {
-    "A": "This is the mass of element $Y$, $12$ parts of $6$ grams each, rather than element $Z$.",
-    "B": "This is the mass of element $X$, $9$ parts of $6$ grams each, rather than element $Z$.",
-    "C": "This writes the combined ratio as $3:4:5$ without rescaling so that element $Y$ has the same number of parts in both ratios."
    },
    "source": "original"
   },

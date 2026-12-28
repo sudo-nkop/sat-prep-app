@@ -1,0 +1,215 @@
+{
+ "topic": "circles",
+ "blueprints": [
+  {
+   "id": "b-circles-1001",
+   "replaces": "c-circles-003",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Know that a minor arc and its major arc together make the whole circle, and compare their lengths when one is given as a fraction of the circumference.",
+   "stem": "The length of major arc $JK$ is how many times the length of minor arc $JK$?",
+   "setup": "Full prompt: \"Points $J$ and $K$ lie on a circle. The length of minor arc $JK$ is $\\frac{1}{6}$ of the circumference of the circle. The length of major arc $JK$ is how many times the length of minor arc $JK$?\" No story, no $\\pi$, no radius, no lengths.",
+   "solution": "The two arcs with endpoints J and K make up the whole circle, so major arc JK is 1 - 1/6 = 5/6 of the circumference. Then (5/6) / (1/6) = 5. Picture: six equal parts, one in the minor arc and five in the major arc. Answer 5; no other accepted form.",
+   "traps": [
+    "Compares the whole circumference, not the major arc, with the minor arc -> 6",
+    "Stops at the major arc's fraction of the circumference -> 5/6",
+    "Turns the comparison round, minor arc to major arc -> 1/5"
+   ],
+   "why_this_level": "Level 1: one idea (the two arcs make the circle), with small friendly numbers and nothing to calculate from a formula. The decision is which two lengths are compared.",
+   "unlike": "b-circles-0140 gives both arc lengths and asks for a radian measure; b-circles-0100 turns a fraction of the circumference into radians; b-circles-0526 needs a tangent angle first; b-circles-0505 gives a ratio of arcs in a semicircle and asks for an angle. None compares a major arc with its minor arc.",
+   "review": {
+    "ok": true,
+    "note": "Repaired. The draft (45 - 16) was bare subtraction, a worksheet drill. It now gives the minor arc as 1/6 of the circumference and asks for major : minor. Checked: (5/6)/(1/6) = 5, one answer; the likely wrong entries 6, 5/6 and 1/5 each come from a real slip."
+   }
+  },
+  {
+   "id": "b-circles-1002",
+   "replaces": "b-circles-0011",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write an arc length as the right fraction of the circumference, in terms of the circumference C.",
+   "stem": "Which expression represents the length, in inches, of the arc intercepted by this angle?",
+   "setup": "Full prompt: \"A circle has a circumference of $C$ inches. A central angle of the circle measures $40^\\circ$. Which expression represents the length, in inches, of the arc intercepted by this angle?\" Choices: $\\frac{C}{9}$ (key), $\\frac{2C}{9}$, $\\frac{C}{40}$, $9C$. Give no radius and don't mention $\\pi$.",
+   "solution": "A full turn is 360 degrees, so the arc is 40/360 = 1/9 of the circle. Its length is C/9. The explanation should add that no radius is needed, because the circumference is already the length of the whole way round.",
+   "traps": [
+    "Uses 180 degrees as the full turn: 40/180 = 2/9 -> $\\frac{2C}{9}$",
+    "Divides the circumference by the angle measure itself, as if the angle said how many equal arcs there are -> $\\frac{C}{40}$",
+    "Finds that 360/40 = 9 and multiplies by 9 instead of dividing -> $9C$ (longer than the whole circle)"
+   ],
+   "why_this_level": "Level 1: one idea, the arc is the same fraction of the circumference as the angle is of 360 degrees. The letter C replaces a number but nothing has to be solved.",
+   "unlike": "b-circles-0061 and b-circles-0082 start from a radius or diameter and compute a multiple of pi; b-circles-0100 turns a fraction of the circumference into radians. Here the circumference is the given quantity and the answer is an expression in it.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 40/360 = 1/9, so C/9. Traps checked: 40/180 = 2/9, C/40 and 9C each follow from the named slip. No inventory question takes the circumference as given in this way. Level 1 is honest."
+   }
+  },
+  {
+   "id": "b-circles-1003",
+   "replaces": "b-circles-0017",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use the right angle between a tangent line and the radius to the point of tangency to find an angle of a triangle.",
+   "stem": "What is the measure, in degrees, of $\\angle SOT$?",
+   "setup": "Full prompt: \"Line $ST$ is tangent to a circle with center $O$ at point $T$. The measure of $\\angle OST$ is $37^\\circ$. What is the measure, in degrees, of $\\angle SOT$?\" S is not T, so S is outside the circle; no lengths are given.",
+   "solution": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle OTS = 90 degrees. The angles of triangle OST add to 180, so angle SOT = 180 - 90 - 37 = 53. Answer 53.",
+   "traps": [
+    "Thinks triangle OST is isosceles with equal angles at S and O -> 37",
+    "Leaves out the right angle and takes 180 - 37 -> 143",
+    "Puts the right angle at O, where the question asks, instead of at T -> 90"
+   ],
+   "why_this_level": "Level 1: one circle fact in plain sight (tangent meets radius at 90 degrees), then one routine angle sum. No equation and no length.",
+   "unlike": "b-circles-0075 has two tangents and a quadrilateral; b-circles-0073, 0074 and 0076 use the same right angle for lengths with the Pythagorean theorem; b-circles-0071 uses the right angle in a semicircle. This is the only one that asks for an angle from a single tangent.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 180 - 90 - 37 = 53, one answer. No circles question, and none found in the triangle skills, asks for this angle from a single tangent. Level 1 is honest."
+   }
+  },
+  {
+   "id": "b-circles-1004",
+   "replaces": "b-circles-0032",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find an extreme point of a circle (the one farthest left) from its equation by moving one radius horizontally from the center.",
+   "stem": "Which point on the circle has the least $x$-coordinate?",
+   "setup": "Full prompt: \"In the $xy$-plane, the graph of $(x-3)^2+(y+5)^2=49$ is a circle. Which point on the circle has the least $x$-coordinate?\" Choices: $(-4,-5)$ (key), $(-10,5)$, $(3,-12)$, $(-46,-5)$.",
+   "solution": "The center is (3, -5) and the radius is sqrt(49) = 7. The point with the least x-coordinate is directly left of the center, one radius away: (3 - 7, -5) = (-4, -5). Check: (-4-3)^2 + 0 = 49.",
+   "traps": [
+    "Reads the center with both signs reversed, (-3, 5), then moves 7 left -> $(-10,5)$",
+    "Moves 7 down instead of 7 left, giving the point with the least y-coordinate -> $(3,-12)$",
+    "Uses 49 as the radius instead of its square root: 3 - 49 = -46 -> $(-46,-5)$"
+   ],
+   "why_this_level": "Level 1: read the center and radius, then one subtraction in the right direction. Every wrong choice is a single slip and a quick sketch or graph settles it.",
+   "unlike": "b-circles-0031 and 0045 only read the center or radius; b-circles-0039 tests points by substitution; b-circles-0053 fixes one coordinate and asks for the other; b-circles-0113 is about points inside a circle. None asks for an extreme point of the circle as the answer.",
+   "review": {
+    "ok": true,
+    "note": "Solved: center (3, -5), radius 7, so (-4, -5), which satisfies the equation. All three traps recomputed. (-46, -5) also catches a student who just picks the least x-value listed, so the explanation should say that it isn't on the circle. Level 1 is honest; a graph confirms it but doesn't replace the idea."
+   }
+  },
+  {
+   "id": "b-circles-1005",
+   "replaces": "b-circles-0096",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret a number inside a circle equation whose radius changes with time.",
+   "stem": "Which statement is the best interpretation of the number $2$ in $2t+5$ in this context?",
+   "setup": "Full prompt: \"A drop of ink forms a circular stain on a paper towel, and the stain spreads outward. On a coordinate grid measured in millimeters, the edge of the stain $t$ seconds after it was first measured is modeled by $(x-30)^2+(y-40)^2=(2t+5)^2$, where $0\\le t\\le 8$. Which statement is the best interpretation of the number $2$ in $2t+5$ in this context?\" Write the stem exactly like this, because the exponents are also 2. Choices, same form and length: \"The radius of the stain increases by $2$ millimeters each second.\" (key); \"The diameter of the stain increases by $2$ millimeters each second.\"; \"The area of the stain increases by $2$ square millimeters each second.\"; \"The radius of the stain was $2$ millimeters when it was first measured.\" The radius goes from 5 mm to 21 mm, which is believable.",
+   "solution": "In (x - h)^2 + (y - k)^2 = r^2 the right side is the radius squared, so the radius after t seconds is 2t + 5 millimeters (positive for these t). This is linear in t: at t = 0 the radius is 5, and each second adds 2. So 2 is the number of millimeters the radius grows each second. The diameter is 4t + 10, growing by 4 per second; the area is pi(2t + 5)^2, which doesn't grow by a constant amount.",
+   "traps": [
+    "Treats 2t + 5 as the diameter, the distance across the stain; the diameter really grows by 4 mm each second -> \"The diameter of the stain increases by 2 millimeters each second.\"",
+    "Sees the squared right side and links it to area without the pi or the square -> \"The area of the stain increases by 2 square millimeters each second.\"",
+    "Confuses the coefficient with the constant term; the radius at t = 0 is 5 mm -> \"The radius of the stain was 2 millimeters when it was first measured.\""
+   ],
+   "why_this_level": "Level 2: links two steps, seeing that 2t + 5 is the radius (not the diameter or area) and then reading a linear model's rate. The diameter choice is tempting.",
+   "unlike": "b-circles-0022 compares two areas of a ripple by computation. b-circles-0043, 0095, 0107 and 0138 put a fixed circle in a context and compute. No circles question asks what a number in the equation means or has a radius that depends on time.",
+   "review": {
+    "ok": true,
+    "note": "Checked: radius 2t + 5 goes from 5 to 21 mm over 0 to 8 s; diameter grows 4 mm per second; area growth isn't constant. Exactly one statement is true, and naming '2 in 2t+5' removes the clash with the exponents. New idea for the skill."
+   }
+  },
+  {
+   "id": "b-circles-1006",
+   "replaces": "b-circles-0125",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write the equation of a circle after its radius grows by a percent while its center stays the same.",
+   "stem": "Which equation models the boundary of the new safety zone?",
+   "setup": "Full prompt: \"On a coordinate map measured in meters, the boundary of a circular safety zone around a fireworks launch site is modeled by $(x-20)^2+(y-35)^2=1{,}600$. For a larger show, the center of the zone stays the same and the radius of the zone is increased by $25\\%$. Which equation models the boundary of the new safety zone?\" All four choices keep the left side $(x-20)^2+(y-35)^2$; right sides: $2{,}500$ (key), $2{,}000$, $100$, $50$.",
+   "solution": "The radius is sqrt(1600) = 40 meters. Increasing it by 25% gives 40(1.25) = 50 meters. The right side of the equation is the radius squared, 50^2 = 2500, and the center is unchanged. Shortcut for the explanation: multiplying the radius by 1.25 multiplies the right side by 1.25^2 = 1.5625, and 1600(1.5625) = 2500.",
+   "traps": [
+    "Increases the right side by 25% instead of the radius: 1600(1.25) -> $2{,}000$",
+    "Uses 25% of the radius as the new radius: 40(0.25) = 10, and 10^2 -> $100$",
+    "Finds the new radius, 50, but doesn't square it -> $50$"
+   ],
+   "why_this_level": "Level 2: three short steps (square root, percent increase, square) with a tempting shortcut, 25% of the right side, on the list.",
+   "unlike": "b-circles-0168 doubles the radius of a circle with no context, so the right side is simply multiplied by 4; b-circles-0509 scales an area; b-circles-0506 compares arcs with percents. This is the only percent change carried into an equation.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 40(1.25) = 50, 50^2 = 2500. Traps 2000, 100 and 50 recomputed. Distinct from 0168, where the right side is just multiplied by 4. Level 2 is honest. Write 2{,}500 and 2{,}000 with the same comma style as the stem."
+   }
+  },
+  {
+   "id": "b-circles-1007",
+   "replaces": "b-circles-0098",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use the isosceles triangle formed by two radii and a chord to turn a relation between two angles into an equation.",
+   "stem": "What is the measure, in degrees, of $\\angle AOB$?",
+   "setup": "Full prompt: \"Points $A$ and $B$ lie on a circle with center $O$. In triangle $AOB$, the measure of $\\angle AOB$ is $3$ times the measure of $\\angle OAB$. What is the measure, in degrees, of $\\angle AOB$?\" Don't say that the triangle is isosceles or that OA = OB; the student has to see it.",
+   "solution": "OA and OB are radii, so OA = OB and the angles opposite them are equal: angle OAB = angle OBA = x. Angle AOB = 3x. Then x + x + 3x = 180, 5x = 180, x = 36, and angle AOB = 3(36) = 108. Check: 36 + 36 + 108 = 180. Answer 108.",
+   "traps": [
+    "Solves 5x = 180 and gives x, the measure of angle OAB -> 36",
+    "Forgets the second base angle and solves x + 3x = 180 -> 135",
+    "Forgets the second base angle and gives x from x + 3x = 180 -> 45"
+   ],
+   "why_this_level": "Level 2: one unstated fact (two radii make equal angles), one equation, and an answer that isn't the variable solved for.",
+   "unlike": "b-circles-0532 also starts from two radii, but its work is the inscribed angle theorem with algebraic expressions at level 3; b-circles-0143 is the equilateral case and asks for an arc; b-circles-0075 is about tangents. Here there is no inscribed angle, arc or length.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 5x = 180, x = 36, so 108; the figure exists. Wrong entries 36, 135 and 45 recomputed. The equal radii stay unstated, as planned. Not the same as 0532 or 0143. Level 2 is honest."
+   }
+  },
+  {
+   "id": "b-circles-1008",
+   "replaces": "b-circles-0109",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which extra fact fixes an arc length when the central angle is already known (a measure of size is needed, not another angle or ratio).",
+   "stem": "Which additional piece of information is sufficient to determine the length of minor arc $PQ$?",
+   "setup": "Full prompt: \"Points $P$ and $Q$ lie on a circle with center $O$, and the measure of $\\angle POQ$ is $80^\\circ$. Which additional piece of information is sufficient to determine the length of minor arc $PQ$?\" Choices, all noun phrases: \"The area of the circle\" (key); \"The measure of $\\angle OPQ$\"; \"The measure, in degrees, of major arc $PQ$\"; \"The ratio of the length of minor arc $PQ$ to the circumference of the circle\". The key is the shortest choice on purpose; don't lengthen it.",
+   "solution": "The angle says that the arc is 80/360 = 2/9 of the circumference, so what is missing is the size of the circle. The area gives it: area = pi r^2 gives r, and the arc length is (2/9)(2 pi r). The other three already follow from 80 degrees: angle OPQ = (180 - 80)/2 = 50 degrees because OP = OQ, major arc PQ = 360 - 80 = 280 degrees, and the ratio is 2/9. They are the same for every circle with an 80 degree central angle, large or small, so none of them can fix a length.",
+   "traps": [
+    "Thinks a second angle of triangle POQ fixes its size; it is 50 degrees in every such circle -> \"The measure of angle OPQ\"",
+    "Confuses the measure of an arc in degrees with its length; the measure is 280 degrees whatever the radius -> \"The measure, in degrees, of major arc PQ\"",
+    "Sees 'length' and 'circumference' in the choice and doesn't notice that a ratio, 2/9, is already known from the angle -> \"The ratio of the length of minor arc PQ to the circumference of the circle\""
+   ],
+   "why_this_level": "Level 2: no calculation, but the student has to see that an angle gives only a fraction of the circle. The ratio choice mentions the arc's length and is tempting.",
+   "unlike": "b-circles-0061, 0082 and 0139 compute an arc or angle from complete information. No circles question asks which information is enough. A similar stem exists only for triangle congruence.",
+   "review": {
+    "ok": true,
+    "note": "Checked each choice: area gives r and so the arc; the other three are fixed at 50 degrees, 280 degrees and 2/9 for every radius, so exactly one is sufficient. Closest stem is b-lines-angles-triangles-0095 (congruence), different maths. Keep the key short."
+   }
+  },
+  {
+   "id": "b-circles-1009",
+   "replaces": "b-circles-0155",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find how a sector's area changes when its radius and its central angle are scaled by different factors.",
+   "stem": "The area of sector $B$ is how many times the area of sector $A$?",
+   "setup": "Full prompt: \"Sector $A$ has a radius of $r$ and a central angle of $x^\\circ$. Sector $B$ has a radius of $3r$ and a central angle of $\\left(\\frac{x}{2}\\right)^\\circ$. The area of sector $B$ is how many times the area of sector $A$?\" Choices: $\\frac{9}{2}$ (key), $\\frac{3}{2}$, $\\frac{9}{4}$, $9$. No story.",
+   "solution": "Area of A = (x/360) pi r^2. Area of B = ((x/2)/360) pi (3r)^2 = (1/2)(9)(x/360) pi r^2, which is 9/2 times the area of A. The radius factor is squared because the radius is squared in the area; the angle factor isn't. Check with r = 2, x = 90: A = pi, B = (45/360)(36 pi) = 4.5 pi.",
+   "traps": [
+    "Uses the radius factor without squaring it: 3 x 1/2 (this is the ratio of the arc lengths) -> $\\frac{3}{2}$",
+    "Multiplies the factors first and squares the product, so the angle is squared too: (3/2)^2 -> $\\frac{9}{4}$",
+    "Squares the radius factor and leaves out the change in the angle -> $9$"
+   ],
+   "why_this_level": "Level 2: two effects to combine, one squared and one not. A student can test numbers, but each slip lands on a listed choice.",
+   "unlike": "b-circles-0157 gives two equal areas with numbers and solves for an angle; b-circles-0020 and 0012 scale a whole circle; b-circles-0506 compares arcs with percents; b-circles-0111 changes only the radius and asks for an arc. None changes radius and angle together for an area.",
+   "review": {
+    "ok": true,
+    "note": "Solved: (1/2)(3^2) = 9/2. Traps 3/2, 9/4 and 9 recomputed. No inventory question scales radius and angle together for an area; 0251 keeps the arc fixed and is a different problem. Level 2 is honest."
+   }
+  },
+  {
+   "id": "b-circles-1010",
+   "replaces": "c-circles-007",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the condition on one constant, in terms of another, for an equation in expanded form to have a circle as its graph.",
+   "stem": "Which inequality gives all values of $k$, in terms of $a$, for which the graph of the equation is a circle?",
+   "setup": "Full prompt: \"$x^2+y^2-6ax+8ay+k=0$. In the given equation, $a$ and $k$ are constants and $a\\ne 0$. Which inequality gives all values of $k$, in terms of $a$, for which the graph of the equation in the $xy$-plane is a circle?\" Set the equation on its own line. Choices: $k<25a^2$ (key), $k<25a$, $k<100a^2$, $k>-25a^2$. Keep the words \"all values\": $k<100a^2$ is true for every such circle but also allows values of k that give no circle, so \"must be true\" would make two answers right.",
+   "solution": "Group and complete the square: x^2 - 6ax = (x - 3a)^2 - 9a^2 and y^2 + 8ay = (y + 4a)^2 - 16a^2. So (x - 3a)^2 + (y + 4a)^2 = 9a^2 + 16a^2 - k = 25a^2 - k. The right side is the radius squared, so the graph is a circle exactly when 25a^2 - k > 0, that is k < 25a^2. (At k = 25a^2 the graph is a single point; above it there is no graph.) Checked by computer for positive, negative and fractional a.",
+   "traps": [
+    "Halves the coefficients but squares only the numbers, not a; also what a student is left with after testing only a = 1 -> $k<25a$",
+    "Squares 6a and 8a without halving them first: 36a^2 + 64a^2 -> $k<100a^2$",
+    "Moves k to the other side without changing its sign, so 25a^2 + k > 0 -> $k>-25a^2$"
+   ],
+   "why_this_level": "Level 3: a condition (radius squared is positive) has to be turned into an inequality, and the answer is in terms of another constant. The shortcut that fails: graphing or substituting with a = 1 gives k < 25, which fits both 25a and 25a^2, so the choice still depends on the structure or a second value of a.",
+   "unlike": "b-circles-0124 has number coefficients and asks for the least integer k; b-circles-0218 minimises an area over one constant; b-circles-0094 gives the radius. None asks for the whole condition as an inequality in a second constant.",
+   "review": {
+    "ok": true,
+    "note": "Solved: radius squared = 25a^2 - k, so k < 25a^2; tested at the boundary of each choice for a = -2, -1/2, 1/2, 1 and 3. 'All values' makes the key unique, since k < 100a^2 lets in values with no graph and k < 25a fails unless a = 1. Trying a = 1 leaves two choices, so level 3 is honest."
+   }
+  }
+ ]
+}

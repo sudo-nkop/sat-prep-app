@@ -1,0 +1,112 @@
+{
+ "questions": [
+  {
+   "id": "b-equivalent-expressions-1001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "Which expression is equivalent to $\\dfrac{(x + 3)^2 - y^2}{(x + y)^2 - 9}$, where $x > 3$ and $y > 0$?",
+   "choices": {
+    "A": "$\\dfrac{x - y - 3}{x + y - 3}$",
+    "B": "$\\dfrac{6x + 9 - y^2}{2xy + y^2 - 9}$",
+    "C": "$\\dfrac{x - y + 3}{x + y - 3}$",
+    "D": "$\\dfrac{x - y + 3}{x - y - 3}$"
+   },
+   "answer": "C",
+   "explanation": "Both the numerator and the denominator are differences of squares, with a binomial playing the part of one of the squared terms. Numerator: $(x + 3)^2 - y^2 = (x + 3 - y)(x + 3 + y)$. Denominator: $(x + y)^2 - 3^2 = (x + y - 3)(x + y + 3)$. The factor $x + y + 3$ appears in both, and it is positive because $x > 3$ and $y > 0$, so it can be canceled. That leaves $\\dfrac{x - y + 3}{x + y - 3}$. Expanding the squares first hides this shared factor and invites canceling $x^2$, which is a term of each sum and not a factor. Check with $x = 4$ and $y = 1$: the original is $\\frac{49 - 1}{25 - 9} = 3$, and $\\frac{4 - 1 + 3}{4 + 1 - 3} = 3$.",
+   "rationales": {
+    "A": "This puts a minus sign on the $3$ as well as on the $y$ in the numerator. Only $y$ is subtracted from $x + 3$, so that factor is $x + 3 - y$, not $x - y - 3$.",
+    "B": "This expands both squares and then crosses out $x^2$ from the top and bottom. Because $x^2$ is a term being added, not a factor of the whole numerator and denominator, it can't be canceled.",
+    "D": "This factors the denominator as $(x + y + 3)(x - y - 3)$, putting a minus sign on $y$ as well as on $3$. Only $3$ is subtracted from $x + y$, so the remaining factor is $x + y - 3$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "A dairy mixes $5$ liters of milk that is $p$ percent fat by volume with $v$ liters of cream that is $q$ percent fat by volume, where $p$ and $q$ are constants, $p < q$, and $v > 0$. The fat content of the mixture, in percent, is $\\dfrac{5p + qv}{v + 5}$. Which expression is equivalent to $\\dfrac{5p + qv}{v + 5}$?",
+   "choices": {
+    "A": "$q - \\dfrac{5(q - p)}{v + 5}$",
+    "B": "$q + \\dfrac{5(q - p)}{v + 5}$",
+    "C": "$q - \\dfrac{v(q - p)}{v + 5}$",
+    "D": "$q + \\dfrac{5p}{v + 5}$"
+   },
+   "answer": "A",
+   "explanation": "Each choice starts with $q$, so rewrite the numerator to contain $q$ times the whole denominator. Since $q(v + 5) = qv + 5q$, adding and subtracting $5q$ gives $5p + qv = q(v + 5) - 5q + 5p = q(v + 5) - 5(q - p)$. Dividing each part by $v + 5$ gives $q - \\dfrac{5(q - p)}{v + 5}$. This fits the situation: adding milk with less fat brings the mixture below $q$ percent. Canceling the $v$ in $\\dfrac{qv}{v + 5}$ is the tempting route, but $v$ is only one term of that denominator. Check with $p = 4$, $q = 36$, and $v = 3$: the original is $\\frac{20 + 108}{8} = 16$, and $36 - \\frac{5(32)}{8} = 16$.",
+   "rationales": {
+    "B": "This has the right size of correction but the wrong sign: $5p - 5q$ equals $-5(q - p)$, not $5(q - p)$. It would make the mixture more than $q$ percent fat, which is higher than either ingredient.",
+    "C": "This subtracts the cream's share of the difference, $\\frac{v}{v + 5}$, when it should subtract the milk's share, $\\frac{5}{v + 5}$. It simplifies to $\\dfrac{5q + pv}{v + 5}$, which swaps the two fat percentages.",
+    "D": "This splits the fraction and then cancels $v$ in $\\dfrac{qv}{v + 5}$ to leave $q$. The $v$ in the denominator is a term of the sum $v + 5$, not a factor, so it can't be canceled."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "A bus currently travels a route that is $d$ miles long at an average speed of $v$ miles per hour. If the bus's average speed were $10$ miles per hour greater, the travel time for the route would decrease. Which expression represents the decrease in travel time as a fraction of the current travel time?",
+   "choices": {
+    "A": "$\\dfrac{10}{v}$",
+    "B": "$\\dfrac{10d}{v(v + 10)}$",
+    "C": "$\\dfrac{v}{v + 10}$",
+    "D": "$\\dfrac{10}{v + 10}$"
+   },
+   "answer": "D",
+   "explanation": "Travel time is distance divided by speed, so the current time is $\\dfrac{d}{v}$ hours and the new time would be $\\dfrac{d}{v + 10}$ hours. The decrease is $\\dfrac{d}{v} - \\dfrac{d}{v + 10} = \\dfrac{d(v + 10) - dv}{v(v + 10)} = \\dfrac{10d}{v(v + 10)}$ hours. To write this as a fraction of the current time, divide it by $\\dfrac{d}{v}$: $\\dfrac{10d}{v(v + 10)} \\cdot \\dfrac{v}{d} = \\dfrac{10}{v + 10}$. The speed increases by the fraction $\\dfrac{10}{v}$, but the time does not decrease by that same fraction, because time is inversely related to speed. Check with $d = 120$ and $v = 30$: the time drops from $4$ hours to $3$ hours, a decrease of $\\frac{1}{4}$, and $\\frac{10}{30 + 10} = \\frac{1}{4}$.",
+   "rationales": {
+    "A": "This is the increase in speed as a fraction of the current speed. The travel time does not fall by the same fraction: going from $30$ to $40$ miles per hour raises the speed by $\\frac{1}{3}$ but cuts the time by only $\\frac{1}{4}$.",
+    "B": "This is the decrease in travel time measured in hours. It still has to be divided by the current travel time, $\\dfrac{d}{v}$, to become a fraction of that time.",
+    "C": "This is the new travel time divided by the current travel time, so it is the fraction of the time that remains. The decrease is $1$ minus this amount."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "A machine launches a ball upward. The ball's height above the ground, in meters, $t$ seconds after launch is modeled by $3 + 20t - 5t^2$. Which expression gives the ball's height above the ground, in meters, $u$ seconds after the ball reaches its maximum height, where $0 \\le u \\le 2$?",
+   "choices": {
+    "A": "$3 - 5u^2$",
+    "B": "$23 - 5u^2$",
+    "C": "$23 - 5(u - 2)^2$",
+    "D": "$23 + 20u - 5u^2$"
+   },
+   "answer": "B",
+   "explanation": "First find when the ball is highest by completing the square: $3 + 20t - 5t^2 = 3 - 5(t^2 - 4t) = 23 - 5(t - 2)^2$. The maximum height is $23$ meters, reached $2$ seconds after launch. A moment that is $u$ seconds after the maximum is therefore $t = u + 2$ seconds after launch, so $t - 2 = u$. Substituting gives $23 - 5u^2$. The common slip is to replace $t$ with $u$ in the vertex form and keep the $-2$, even though $u$ is already counted from the maximum. Check with $u = 0$, which should give the maximum: $23 - 5(0)^2 = 23$. Check with $u = 1$, or $t = 3$: the model gives $3 + 60 - 45 = 18$, and $23 - 5(1)^2 = 18$.",
+   "rationales": {
+    "A": "This correctly has no $u$-term but keeps $3$, the height at launch, as the starting value. At $u = 0$ the ball is at its maximum height of $23$ meters, not $3$ meters.",
+    "C": "This is the vertex form with $t$ simply replaced by $u$, so it still counts time from launch. At $u = 0$ it gives $23 - 20 = 3$ meters, the launch height, when it should give the maximum.",
+    "D": "This changes the starting height to $23$ but keeps the launch term $20u$, as if the ball were still moving upward at its highest point. It gives $38$ meters at $u = 1$, which is above the maximum."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "For all $x > 0$, the value of the expression $\\dfrac{8x + k}{kx + 18}$, where $k$ is a positive constant, does not depend on $x$. What is the value of $k$?",
+   "answer": "12",
+   "accept": [
+    "12"
+   ],
+   "explanation": "If the expression always has the same value, call that value $c$. Then $8x + k = c(kx + 18) = ckx + 18c$ for all $x > 0$, so the coefficients of $x$ must match and the constant terms must match: $8 = ck$ and $k = 18c$. In other words, the numerator is a multiple of the denominator. Solving each equation for $c$ gives $\\dfrac{8}{k} = \\dfrac{k}{18}$, so $k^2 = 144$. Because $k$ is positive, $k = 12$. Check: $\\dfrac{8x + 12}{12x + 18} = \\dfrac{4(2x + 3)}{6(2x + 3)} = \\dfrac{2}{3}$ for every $x > 0$. Choosing $k = 8$ so that the $x$-terms look the same does not work, because $\\dfrac{8x + 8}{8x + 18}$ is $\\frac{8}{13}$ at $x = 1$ but $\\frac{12}{17}$ at $x = 2$.",
+   "source": "original"
+  }
+ ]
+}

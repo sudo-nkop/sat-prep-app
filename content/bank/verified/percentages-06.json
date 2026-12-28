@@ -84,14 +84,14 @@
     "A": "$3$",
     "B": "$4$",
     "C": "$5$",
-    "D": "$7$"
+    "D": "$6$"
    },
    "answer": "C",
    "explanation": "Each year the number of users is multiplied by $0.85$. After $4$ years the factor is $(0.85)^4 \\approx 0.522$, which is still more than half. After $5$ years it is $(0.85)^5 \\approx 0.444$, which is less than half. So the number of users is first below half after $5$ full years.",
    "rationales": {
     "A": "This computes $\\frac{50}{15} \\approx 3.3$ and rounds down, treating the decrease as a fixed number of users each year.",
     "B": "This rounds $\\frac{50}{15}$ up; with compounding, after $4$ years about $52.2\\%$ of the users remain, still more than half.",
-    "D": "This is beyond the first year the users drop below half; $(0.85)^5 \\approx 0.444$ is already less than $0.5$."
+    "D": "This counts the current number as year $1$. In the list $1, 0.85, 0.7225, \\ldots$, the first value below $0.5$ is the $6$th, but it is $(0.85)^5 \\approx 0.444$, which is reached after only $5$ full years."
    },
    "source": "original"
   },
@@ -124,7 +124,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "percentages",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The mass, in grams, of a substance in a lab sample $t$ years after it was measured is modeled by $Q = 500(0.64)^{t/2}$. By what percent does the mass decrease each year?",
    "choices": {
     "A": "$18\\%$",
@@ -136,7 +136,7 @@
    "explanation": "Rewrite the model with an exponent of $t$: $(0.64)^{t/2} = \\left((0.64)^{1/2}\\right)^t = (0.8)^t$. So $Q = 500(0.8)^t$, and each year the mass is multiplied by $0.8$. The mass decreases by $1 - 0.8 = 0.2$, or $20\\%$, each year.",
    "rationales": {
     "A": "This splits the $36\\%$ two-year decrease evenly into $18\\%$ per year, but percent decreases compound rather than divide evenly.",
-    "C": "This halves the factor $0.64$ to get $0.32$, but a factor over two years splits into a square root, not a half.",
+    "C": "This halves $0.64$ to get $0.32$ and then reads that number as the yearly decrease. The two-year factor splits into two equal yearly factors by a square root, $\\sqrt{0.64} = 0.8$, and the decrease is $1 - 0.8$, not the factor itself.",
     "D": "This is the decrease over each $2$-year period, $1 - 0.64$, not the decrease over a single year."
    },
    "source": "original"
@@ -175,29 +175,6 @@
    "type": "free-response",
    "answer": "51",
    "explanation": "If the original side length is $s$, the new side is $0.7s$, and the new area is $(0.7s)^2 = 0.49s^2$. The new area is $49\\%$ of the original, so the area decreased by $100\\% - 49\\% = 51\\%$. The answer is not $30\\%$, because both dimensions shrink.",
-   "source": "original"
-  },
-  {
-   "id": "b-percentages-0160",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 2,
-   "prompt": "The radius of a right circular cylinder is increased by $10\\%$, and its height is decreased by $10\\%$. Which statement describes the volume of the new cylinder compared with the original?",
-   "choices": {
-    "A": "The volume is unchanged.",
-    "B": "The volume increases by $8.9\\%$.",
-    "C": "The volume increases by $10\\%$.",
-    "D": "The volume increases by $21\\%$."
-   },
-   "answer": "B",
-   "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. With radius $1.1r$ and height $0.9h$, the new volume is $\\pi(1.1r)^2(0.9h) = (1.21)(0.9)\\pi r^2 h = 1.089\\pi r^2 h$. So the volume increases by $8.9\\%$.",
-   "rationales": {
-    "A": "This assumes the $10\\%$ increase and $10\\%$ decrease cancel, but the radius is squared in the volume formula.",
-    "C": "This applies the radius change once and ignores the height decrease, also forgetting that the radius is squared.",
-    "D": "This accounts for the squared radius, $1.1^2 = 1.21$, but forgets to multiply by $0.9$ for the shorter height."
-   },
    "source": "original"
   },
   {
@@ -316,19 +293,6 @@
    "source": "original"
   },
   {
-   "id": "b-percentages-0166",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 2,
-   "prompt": "A salesperson earns a commission of $3\\%$ on the first $\\$10{,}000$ of sales in a month, $5\\%$ on the next $\\$15{,}000$ of sales, and $8\\%$ on all sales beyond the first $\\$25{,}000$. What is the salesperson's commission, in dollars, for a month with $\\$40{,}000$ in sales?",
-   "type": "free-response",
-   "answer": "2250",
-   "explanation": "Split the $\\$40{,}000$ into tiers. The first $\\$10{,}000$ earns $0.03(10{,}000) = \\$300$. The next $\\$15{,}000$ earns $0.05(15{,}000) = \\$750$. The remaining $\\$40{,}000 - \\$25{,}000 = \\$15{,}000$ earns $0.08(15{,}000) = \\$1{,}200$. The total commission is $300 + 750 + 1{,}200 = \\$2{,}250$.",
-   "source": "original"
-  },
-  {
    "id": "b-percentages-0167",
    "tier": "bank",
    "section": "math",
@@ -348,29 +312,6 @@
     "A": "This adds the two commission rates, solving $0.11s > 1{,}200$, instead of subtracting the smaller rate from the larger.",
     "B": "This divides the $\\$1{,}200$ base pay by $4\\%$, ignoring that Plan $1$ also grows with sales at $7\\%$.",
     "C": "This finds the correct break-even point but reverses the inequality; below $\\$40{,}000$ the base pay makes Plan $2$ better."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-percentages-0168",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "percentages",
-   "difficulty": 3,
-   "prompt": "The number of visitors to a city's tourism website increased by $75\\%$ from June to July. From July to August, the number of visitors decreased by $p\\%$, and the number of visitors in August was equal to the number in June. To the nearest tenth, what is the value of $p$?",
-   "choices": {
-    "A": "$25.0$",
-    "B": "$42.9$",
-    "C": "$57.1$",
-    "D": "$75.0$"
-   },
-   "answer": "B",
-   "explanation": "Let $v$ be the number of June visitors. July had $1.75v$ visitors, and August had $1.75v\\left(1 - \\frac{p}{100}\\right) = v$. So $1 - \\frac{p}{100} = \\frac{1}{1.75} \\approx 0.5714$, which gives $\\frac{p}{100} \\approx 0.4286$ and $p \\approx 42.9$. The decrease is smaller than $75\\%$ because it is measured from the larger July total.",
-   "rationales": {
-    "A": "This subtracts $75\\%$ from $100\\%$, which has no connection to undoing a $75\\%$ increase from the larger July total.",
-    "C": "This is August's total as a percent of July's total, about $57.1\\%$, not the percent decrease from July to August.",
-    "D": "This assumes a $75\\%$ decrease undoes a $75\\%$ increase, but $1.75 \\times 0.25 \\approx 0.44$, far below the June total."
    },
    "source": "original"
   },
@@ -464,7 +405,7 @@
    "explanation": "If the original edge length is $e$, the volume is $e^3$. The new edge is $1.1e$, so the new volume is $(1.1e)^3 = 1.331e^3$. The volume is $133.1\\%$ of the original, an increase of $33.1\\%$.",
    "rationales": {
     "A": "This assumes the volume changes by the same percent as each edge, but volume depends on three dimensions.",
-    "B": "This uses $(1.1)^2 = 1.21$, which is the percent increase in the area of a face, not in the volume.",
+    "B": "This uses $(1.1)^2 = 1.21$, which gives the $21\\%$ increase in the area of a face, not the increase in the volume.",
     "C": "This adds $10\\%$ three times, but the three length factors multiply: $1.1 \\times 1.1 \\times 1.1 = 1.331$."
    },
    "source": "original"

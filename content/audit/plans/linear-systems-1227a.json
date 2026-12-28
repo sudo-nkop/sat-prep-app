@@ -1,0 +1,215 @@
+{
+ "topic": "linear-systems",
+ "blueprints": [
+  {
+   "id": "b-linear-systems-1001",
+   "replaces": "b-linear-systems-0092",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Describe every solution of a system with infinitely many solutions by a point whose coordinates depend on a parameter.",
+   "stem": "Which ordered pair $(x, y)$ is a solution to the given system for every real number $r$?",
+   "setup": "Bare system, displayed one equation per line: $3x - 5y = 8$ and $10y = 6x - 16$. No context. Choices, all of the form (expression in $r$, expression in $r$): $(5r + 1, 3r - 1)$ [key]; $(3r + 1, 5r - 1)$; $(1 - 5r, 3r - 1)$; $(5r - 1, 3r + 1)$. Do not add any hint that the two lines are the same.",
+   "solution": "Rewrite the second equation: $6x - 10y = 16$, which is twice the first, so both graphs are the one line $3x - 5y = 8$. The point must satisfy that equation for every $r$. Substitute $(5r + 1, 3r - 1)$: $3(5r + 1) - 5(3r - 1) = 15r + 3 - 15r + 5 = 8$ for every $r$. The $r$ terms cancel, which is what 'for every real number $r$' requires. (Checked in Python for $r$ from $-3$ to $3$: the key always works.) The explanation should state the cancellation idea and say why one test value isn't enough. Second view worth one sentence: slope is $\\frac{3}{5}$, so $y$ gains 3 when $x$ gains 5.",
+   "traps": [
+    "Tests only $r = 0$, which gives $(1, -1)$, a true solution; or reads the slope $\\frac{3}{5}$ as 'x changes by 3, y by 5' -> $(3r + 1, 5r - 1)$; substitution gives $8 - 16r$, equal to 8 only when $r = 0$",
+    "Tests only $r = 0$ (again $(1, -1)$), or drops the sign when tracking the slope, so the point moves along a line of slope $-\\frac{3}{5}$ -> $(1 - 5r, 3r - 1)$; substitution gives $8 - 30r$",
+    "Checks only that the $r$ terms cancel, or that the slope is $\\frac{3}{5}$, and slips on the signs of the constants -> $(5r - 1, 3r + 1)$; substitution gives $-8$ for every $r$, a parallel line"
+   ],
+   "why_this_level": "Claim that must hold in every case (rubric level 3), linked to recognising that the two equations are one line. Failing shortcut: testing the single value $r = 0$ leaves three of the four choices standing, all giving $(1, -1)$; checking only the slope leaves two.",
+   "unlike": "0183 (find the one point common to a family of lines), 0091, 0093, 0113, 0135 and 015 (find a constant that makes infinitely many solutions). Nothing in the inventory asks for the solution set in terms of a parameter.",
+   "review": {
+    "ok": true,
+    "note": "Solved: the lines coincide, only the key gives 8 for every r (tested -3 to 3); traps give 8-16r, 8-30r and -8. Changed the stem: the old wording was that of a recognisable published item. Use the new stem as written. Shortcut r = 0 leaves three choices, so level 3 is fair."
+   }
+  },
+  {
+   "id": "b-linear-systems-1002",
+   "replaces": "b-linear-systems-0121",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the number of solutions of a system after simplifying both equations.",
+   "stem": "How many solutions does the given system of equations have?",
+   "setup": "Bare system, displayed one equation per line: $3(x - 2y) = x + 10$ and $x + y = 4y + 10$. Choices: 'Zero' [key], 'Exactly one', 'Exactly two', 'Infinitely many'.",
+   "solution": "First equation: $3x - 6y = x + 10$, so $2x - 6y = 10$, so $x - 3y = 5$. Second: $x - 3y = 10$. The same expression $x - 3y$ can't equal both 5 and 10, so there are zero solutions; the lines are parallel and distinct.",
+   "traps": [
+    "Gets $2x - 6y = 10$ and $x - 3y = 10$, sees matching coefficient ratios and the same constant 10, and doesn't divide the 10 as well -> 'Infinitely many'",
+    "Distributes 3 to $x$ only: $3x - 2y = x + 10$ gives $x - y = 5$, whose line has a different slope from $x - 3y = 10$ (they would meet at $(2.5, -2.5)$) -> 'Exactly one'",
+    "Counts the two variables, or the two values $x$ and $y$ of an ordered pair, as two solutions -> 'Exactly two' (two different lines can share at most one point)"
+   ],
+   "why_this_level": "Two short rearrangements and then a comparison; the missed distribution and the undivided constant each land on a listed choice.",
+   "unlike": "0042, 0046, 0053 and c-005 (equations already in standard or slope form), 0061 and 0062 (solve for a constant). Here variables are on both sides of both equations and there is no constant to find.",
+   "review": {
+    "ok": false,
+    "note": "Maths is right (zero solutions), but four live items already ask how many solutions a numeric system has (0042, 0046, 0053, c-005), so this is a template. Desmos shows two parallel lines at once, and 'Exactly two' is filler."
+   }
+  },
+  {
+   "id": "b-linear-systems-1003",
+   "replaces": "b-linear-systems-0068",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Read a line's equation from a table and choose the second equation that gives a system with no solution.",
+   "stem": "The table shows three values of $x$ and their corresponding values of $y$ for a linear equation in two variables. Which equation, together with the linear equation represented by the table, forms a system that has no solution?",
+   "setup": "Passage is a pipe table with header | $x$ | $y$ | and rows | $-1$ | $7$ |, | $2$ | $1$ |, | $5$ | $-5$ |. The first sentence of the stem may go directly under the table; the question sentence is the prompt. Choices: $4x + 2y = 7$ [key]; $6x + 3y = 15$; $x + 2y = 9$; $2x - y = 4$.",
+   "solution": "Slope: $\\frac{1 - 7}{2 - (-1)} = -2$. From $(2, 1)$, $y = -2x + 5$, or $2x + y = 5$. No solution needs the same slope and a different line. $4x + 2y = 7$ is $2x + y = 3.5$: slope $-2$, and $3.5 \\ne 5$, so the lines are parallel. Quick check: $(2, 1)$ gives $4(2) + 2(1) = 10 \\ne 7$.",
+   "traps": [
+    "Matches the slope $-2$ and stops, without checking whether it is the same line -> $6x + 3y = 15$, which is $2x + y = 5$ itself, so there are infinitely many solutions",
+    "Computes change in $x$ over change in $y$, $\\frac{3}{-6} = -\\frac{1}{2}$ -> $x + 2y = 9$; it meets the table's line at $(\\frac{1}{3}, \\frac{13}{3})$",
+    "Reads $2x - y = 4$ as having slope $-2$ because of the minus sign (its slope is 2) -> $2x - y = 4$; it meets the table's line at $(\\frac{9}{4}, \\frac{1}{2})$"
+   ],
+   "why_this_level": "Two linked steps: get slope and intercept from the table, then rule out the parallel-looking equation that is the same line.",
+   "unlike": "0045 (the first equation is given outright), 0067 and 0073 (tables, but asking where lines meet), 1010 in this set (reads the common point from a table of two lines).",
+   "review": {
+    "ok": true,
+    "note": "Table line is 2x + y = 5; 6x + 3y = 15 is the same line, 4x + 2y = 7 is parallel, the other two cross it at the stated points. Two choices have slope -2, so matching slope alone fails. Adds a real step beyond 0045."
+   }
+  },
+  {
+   "id": "b-linear-systems-1004",
+   "replaces": "b-linear-systems-0110",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret one whole equation of a system in context, when each term is a rate times a count.",
+   "stem": "Which of the following is the best interpretation of the equation $12t - 8p = 20$ in this context?",
+   "setup": "Last year, a conservator at a museum treated $t$ textiles and $p$ paintings. The conservator spent 12 hours on each textile and 8 hours on each painting. The system below represents this situation: $12t + 8p = 340$ and $12t - 8p = 20$. Don't give the solution. Choices, parallel in form: 'The conservator spent a total of 20 more hours on the textiles than on the paintings.' [key]; 'The conservator treated 20 more textiles than paintings.'; 'The conservator spent 20 more hours on each textile than on each painting.'; 'The conservator spent a total of 20 more hours on the paintings than on the textiles.'",
+   "solution": "$12t$ is hours per textile times number of textiles, so it is the total hours spent on textiles; $8p$ is the total hours spent on paintings. The difference $12t - 8p$ is therefore a difference of total hours, and it equals 20. Check: the solution is $(t, p) = (15, 20)$, so textiles took 180 hours and paintings 160. The conservator actually treated 5 fewer textiles than paintings, which shows the count reading is false.",
+   "traps": [
+    "Reads $t$ and $p$ and ignores the 12 and 8 -> 'treated 20 more textiles than paintings' (in fact 15 textiles and 20 paintings)",
+    "Takes 20 as a comparison of the hours for a single item -> '20 more hours on each textile than on each painting' (that difference is $12 - 8 = 4$)",
+    "Reverses the order of the subtraction -> '20 more hours on the paintings than on the textiles'"
+   ],
+   "why_this_level": "The student must combine the meanings of two products and the direction of a subtraction; the count-only reading is a tempting listed choice.",
+   "unlike": "0075 (what one coordinate of the solution means), 0142 and 0158 (what a meeting point means), 0077 (what no solution means), 1007 in this set (meaning of one term, level 1). No item asks what an entire equation says.",
+   "review": {
+    "ok": true,
+    "note": "Solution (15, 20) gives 180 and 160 hours, so the key is true and the other three are false in context. Differs from 0071 (meaning of a number) and 0075 (meaning of a coordinate). Keep the four choices parallel."
+   }
+  },
+  {
+   "id": "b-linear-systems-1005",
+   "replaces": "b-linear-systems-0140",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Write the missing second equation from a condition in words, then solve the system.",
+   "stem": "How many visible-light images did the satellite send?",
+   "setup": "During one pass over a ground station, a weather satellite sent only visible-light images and infrared images. Each visible-light image is 4 megabytes in size, and each infrared image is 2 megabytes in size. The total size of all the images was 560 megabytes. The equation $4v + 2n = 560$ represents this total, where $v$ is the number of visible-light images and $n$ is the number of infrared images sent. The total size, in megabytes, of the visible-light images was 3 times the total size, in megabytes, of the infrared images. Keep the words 'total size' in both places so the condition can't be read as a count.",
+   "solution": "The condition compares megabytes: $4v = 3(2n)$. Substitute into the given equation: $3(2n) + 2n = 560$, so $8n = 560$ and $n = 70$. Then $4v = 420$ and $v = 105$. Check: $4(105) + 2(70) = 420 + 140 = 560$ and $420 = 3(140)$. Faster: the visible-light images make up $\\frac{3}{4}$ of 560 megabytes, or 420, and $420 \\div 4 = 105$. Answer 105; no other accepted form.",
+   "traps": [
+    "Compares counts instead of sizes, $v = 3n$: $14n = 560$, $n = 40$ -> enters 120",
+    "Solves correctly but reports the infrared images -> enters 70",
+    "Finds the visible-light total size and stops -> enters 420"
+   ],
+   "why_this_level": "One translation from words where the compared quantity is a product, not a variable; the natural slip gives a clean whole number.",
+   "unlike": "0051 and 0080 (one price or weight is a multiple of the other, so the variables themselves are compared), 0009 and 0138 (count and weighted total). Here no count total is given, one equation is supplied, and the ratio is between the two terms.",
+   "review": {
+    "ok": true,
+    "note": "v = 105, n = 70 checked; the count reading gives a clean 120. Repaired the setup: the stated equation now has its 560 megabytes explained, and it no longer claims to represent the situation before the second condition is given."
+   }
+  },
+  {
+   "id": "b-linear-systems-1006",
+   "replaces": "b-linear-systems-0063",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use structure to find the solution of a system with an unknown coefficient, given a condition that ensures exactly one solution.",
+   "stem": "In the given system of equations, $a$ is a constant and $a \\ne 5$. If $(x, y)$ is the solution to the system, what is the value of $y$?",
+   "setup": "Bare system, displayed one equation per line: $ax + 4y = 12$ and $5x + 4y = 12$. Free response.",
+   "solution": "Subtract the equations: $(a - 5)x = 0$. Since $a \\ne 5$, the factor $a - 5$ isn't 0, so $x = 0$. Then $4y = 12$ and $y = 3$. In graph terms, both lines cross the $y$-axis at $(0, 3)$ and have different slopes, so that is their only common point. Checked for several values of $a$ (including 0 and negative values): always $(0, 3)$. Answer 3.",
+   "traps": [
+    "Reports the value of $x$ instead of $y$ -> enters 0",
+    "Sets $y = 0$ rather than $x = 0$ and reports the $x$-intercept of the second line -> enters 12/5 (2.4)",
+    "Doesn't divide by the coefficient 4 after finding $x = 0$ -> enters 12"
+   ],
+   "why_this_level": "An unknown constant, but the matching terms $4y$ and 12 are in plain sight and one subtraction settles it, so it stays at 2. Desmos also shows it with a slider once the student thinks to try values of $a$.",
+   "unlike": "0218 (level 3: eliminates $ap$ from two equations), 0183 (common point of a family of lines), 0061 and 0062 (find the constant that gives no solution). Here the constant is never found, and the condition is for exactly one solution.",
+   "review": {
+    "ok": true,
+    "note": "y = 3 for every integer a from -9 to 19 except 5; a = 0 also works. One answer, short and structural. Level 2 is honest because one subtraction or a Desmos slider settles it."
+   }
+  },
+  {
+   "id": "b-linear-systems-1007",
+   "replaces": "b-linear-systems-0066",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret one term (rate times time) of a system in context.",
+   "stem": "What is the best interpretation of $3c$ in this context?",
+   "setup": "To reach a remote field site, a biologist traveled by canoe and then on foot. The biologist traveled at an average speed of 3 miles per hour by canoe and 2 miles per hour on foot. The system below represents this situation, where $c$ is the time, in hours, spent traveling by canoe and $w$ is the time, in hours, spent traveling on foot: $c + w = 6$ and $3c + 2w = 14$. Choices: 'The distance, in miles, the biologist traveled by canoe' [key]; 'The time, in hours, the biologist traveled by canoe'; 'The average speed, in miles per hour, at which the biologist traveled by canoe'; 'The total distance, in miles, the biologist traveled'.",
+   "solution": "$c$ is a number of hours and 3 is a speed in miles per hour, so $3c$ is speed times time: the distance, in miles, traveled by canoe. The second equation adds it to $2w$, the distance on foot, to get 14 miles in all. (The solution is $c = 2$, $w = 4$: 6 miles by canoe and 8 on foot.)",
+   "traps": [
+    "Interprets only the variable $c$ and ignores the 3 -> 'The time, in hours, the biologist traveled by canoe'",
+    "Interprets only the coefficient 3 -> 'The average speed, in miles per hour, at which the biologist traveled by canoe'",
+    "Interprets the whole left side $3c + 2w$, or the 14 -> 'The total distance, in miles, the biologist traveled'"
+   ],
+   "why_this_level": "One idea (speed times time is distance), no solving, and the definition of each variable is given.",
+   "unlike": "0075 (meaning of a solution coordinate), 0107 (solve a two-speed trip), c-011 and 0096 (current and wind), 1004 in this set (meaning of a whole difference equation, level 2).",
+   "review": {
+    "ok": true,
+    "note": "Solution (2, 4) checked: 6 + 8 = 14 miles. Each wrong choice names a different part of the equation (variable, coefficient, whole side). Not the same as 0071 or 1004. Level 1 is right."
+   }
+  },
+  {
+   "id": "b-linear-systems-1008",
+   "replaces": "b-linear-systems-0099",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the system that represents a situation with a direct 'more than' comparison and a weighted total.",
+   "stem": "Which system of equations represents this situation, where $p$ is the number of LED panels and $h$ is the number of heat lamps?",
+   "setup": "A greenhouse is equipped with LED panels that each use 40 watts of power and heat lamps that each use 150 watts of power. The greenhouse has 14 more LED panels than heat lamps. When all of the LED panels and heat lamps are on, they use a total of 1,510 watts of power. Each choice shows its two equations on separate lines: [key] $p = h + 14$ and $40p + 150h = 1{,}510$; $h = p + 14$ and $40p + 150h = 1{,}510$; $p = h + 14$ and $150p + 40h = 1{,}510$; $p + h = 14$ and $40p + 150h = 1{,}510$.",
+   "solution": "'14 more LED panels than heat lamps' means the number of panels is the number of lamps plus 14: $p = h + 14$. Total power is watts per device times number of devices, added: $40p + 150h = 1{,}510$. Check: $h = 5$, $p = 19$ gives $760 + 750 = 1{,}510$, so the situation is possible.",
+   "traps": [
+    "Adds the 14 to the wrong group, making heat lamps the larger number -> $h = p + 14$ with the correct power equation",
+    "Attaches each wattage to the other device -> $p = h + 14$ with $150p + 40h = 1{,}510$",
+    "Treats 14 as the total number of devices instead of a difference -> $p + h = 14$ with the correct power equation"
+   ],
+   "why_this_level": "Two direct translations in the order the sentences give them, with nothing to solve.",
+   "unlike": "0070 (total count and weighted total, no comparison), 0008 and 0012 (solve a 'more than' problem, no set-up choice), 0082 (solve '12 fewer than twice').",
+   "review": {
+    "ok": true,
+    "note": "h = 5, p = 19 gives 1,510 watts. Each wrong system fails one stated condition. The comparison equation sets it apart from 0070."
+   }
+  },
+  {
+   "id": "b-linear-systems-1009",
+   "replaces": "b-linear-systems-0041",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the second equation of a system so that a given point is its solution.",
+   "stem": "The solution to a system of two linear equations is $(4, 2)$. One of the equations in the system is $5x - 2y = 16$. Which of the following could be the other equation in the system?",
+   "setup": "Bare, no context. Choices: $x + 3y = 10$ [key]; $3x + y = 10$; $x - 3y = 10$; $x + 3y = 14$.",
+   "solution": "The solution must make both equations true, so substitute $x = 4$ and $y = 2$ into each choice. $4 + 3(2) = 10$, so $x + 3y = 10$ works. The given equation is also true: $5(4) - 2(2) = 16$. The lines have different slopes, so $(4, 2)$ is the only solution. The other choices fail: $3(4) + 2 = 14$, $4 - 3(2) = -2$, and $4 + 3(2) = 10$, not 14.",
+   "traps": [
+    "Swaps the coordinates and uses $x = 2$, $y = 4$: $3(2) + 4 = 10$ -> $3x + y = 10$",
+    "Loses the minus sign and computes $4 + 3(2) = 10$ -> $x - 3y = 10$",
+    "Multiplies $x$ instead of $y$ by 3: $3(4) + 2 = 14$ -> $x + 3y = 14$"
+   ],
+   "why_this_level": "One idea, a solution satisfies both equations, checked by direct substitution.",
+   "unlike": "0018 (find the pair that solves a given system), 0130 (find two constants from a given solution), 0128 (level 3: equivalent systems), 0044 and 0045 (pair an equation to get infinitely many or no solutions).",
+   "review": {
+    "ok": true,
+    "note": "Only the key holds at (4, 2); each wrong choice comes from the stated slip (swap, lost sign, coefficient on the wrong variable). Level 1 is right."
+   }
+  },
+  {
+   "id": "b-linear-systems-1010",
+   "replaces": "b-linear-systems-0101",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read the solution of a system from a table that lists points on both lines.",
+   "stem": "The table shows some values of $x$ and the corresponding values of $y$ for lines $p$ and $q$ in the $xy$-plane. Which ordered pair $(x, y)$ is the solution to the system of equations represented by lines $p$ and $q$?",
+   "setup": "Passage is a pipe table with header | $x$ | $y$ for line $p$ | $y$ for line $q$ | and rows | 0 | 1 | 25 |, | 2 | 7 | 19 |, | 4 | 13 | 13 |, | 6 | 19 | 7 |. (Line $p$ is $y = 3x + 1$; line $q$ is $y = -3x + 25$; don't print the equations.) Choices: $(4, 13)$ [key]; $(13, 4)$; $(2, 7)$; $(6, 7)$.",
+   "solution": "The solution is the point on both lines, so one $x$-value must give the same $y$-value for both. In the row $x = 4$, both $y$-values are 13, so the solution is $(4, 13)$. The values 7 and 19 also appear in both columns, but at different $x$-values, so they aren't shared points. Check with the equations: $3(4) + 1 = 13$ and $-3(4) + 25 = 13$.",
+   "traps": [
+    "Finds the right row but writes the $y$-value first -> $(13, 4)$",
+    "Sees 7 in both $y$ columns and uses the row where line $p$ has it -> $(2, 7)$, which is on line $p$ only (line $q$ is at 19)",
+    "Sees 7 in both $y$ columns and uses the row where line $q$ has it -> $(6, 7)$, which is on line $q$ only (line $p$ is at 19)"
+   ],
+   "why_this_level": "One idea read directly from a table, no algebra; the only decision is that the match must be within one row.",
+   "unlike": "0067 (table for one line, equation for the other), 0073 (two rental companies, the meeting point isn't in the table), 1003 in this set (table of one line, no-solution partner).",
+   "review": {
+    "ok": true,
+    "note": "Table values match y = 3x + 1 and y = -3x + 25; only the row x = 4 agrees. The repeated 7 makes (2, 7) and (6, 7) real misreadings. Simple, but asks for a decision that no live level 1 item asks for."
+   }
+  }
+ ]
+}

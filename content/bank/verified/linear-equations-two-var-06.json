@@ -37,52 +37,6 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0153",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "Ines earns $\\$15$ per hour tutoring and $\\$12$ per hour at a bookstore. Last month she earned exactly $\\$300$ from the two jobs, working a whole number of hours at each job and at least 1 hour at each. How many different combinations of tutoring hours and bookstore hours are possible?",
-   "choices": {
-    "A": "$4$",
-    "B": "$5$",
-    "C": "$6$",
-    "D": "$8$"
-   },
-   "answer": "A",
-   "explanation": "If $t$ is tutoring hours and $b$ is bookstore hours, $15t + 12b = 300$, which simplifies to $5t + 4b = 100$. Since $4b$ and 100 are multiples of 4, $5t$ must be too, so $t$ is a multiple of 4. With $t \\ge 1$ and $b \\ge 1$: $t = 4, 8, 12, 16$ give $b = 20, 15, 10, 5$. That is 4 combinations.",
-   "rationales": {
-    "B": "Counts one of the combinations with 0 hours at a job, such as 20 hours tutoring and 0 at the bookstore.",
-    "C": "Includes both zero-hour combinations, $(0, 25)$ and $(20, 0)$, which break the at-least-1-hour condition.",
-    "D": "Counts every even number of tutoring hours from 2 to 16, but $12b = 300 - 15t$ needs $t$ to be a multiple of 4."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-two-var-0154",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "In the $xy$-plane, a line passes through the points $(p, q)$ and $(q, p)$, where $p$ and $q$ are different numbers whose sum is 7. Which of the following is an equation of the line?",
-   "choices": {
-    "A": "$x - y = 7$",
-    "B": "$y = x$",
-    "C": "$2x + y = 7$",
-    "D": "$x + y = 7$"
-   },
-   "answer": "D",
-   "explanation": "The slope through $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$, so the line has the form $x + y = c$. Both points give $c = p + q = 7$. So the equation is $x + y = 7$.",
-   "rationales": {
-    "A": "This line has slope 1; switching the coordinates of a point gives a line of slope $-1$, not 1.",
-    "B": "Points $(p, q)$ and $(q, p)$ are mirror images across $y = x$, so the line through them is perpendicular to $y = x$, not equal to it.",
-    "C": "This line has slope $-2$; the slope between $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-linear-equations-two-var-0155",
    "tier": "bank",
    "section": "math",
@@ -92,16 +46,16 @@
    "prompt": "The ordered pairs $(1, k)$, $(3, k + 5)$ and $(7, 20)$ satisfy a linear relationship between $x$ and $y$, where $k$ is a constant. Which equation represents this relationship?",
    "choices": {
     "A": "$5x - 2y = 5$",
-    "B": "$2x - 5y = -5$",
+    "B": "$5x - y = 15$",
     "C": "$5x - 2y = -5$",
-    "D": "$5x + 2y = -5$"
+    "D": "$5x + 2y = 75$"
    },
    "answer": "C",
-   "explanation": "From $x = 1$ to $x = 3$, $y$ rises by 5, so the slope is $\\frac{5}{2}$. From $x = 3$ to $x = 7$, $y$ must rise by $\\frac{5}{2}(4) = 10$, so $k + 5 + 10 = 20$ and $k = 5$. The line through $(1, 5)$ is $y - 5 = \\frac{5}{2}(x - 1)$, or $2y - 10 = 5x - 5$, which gives $5x - 2y = -5$. Check $(7, 20)$: $35 - 40 = -5$.",
+   "explanation": "From $x = 1$ to $x = 3$, $y$ rises by 5, so the slope is $\\frac{5}{2}$. From $x = 3$ to $x = 7$, $y$ must rise by $\\frac{5}{2}(4) = 10$, so $k + 5 + 10 = 20$ and $k = 5$. The line through $(1, 5)$ is $y - 5 = \\frac{5}{2}(x - 1)$, or $2y - 10 = 5x - 5$, which gives $5x - 2y = -5$. Check two points: $(7, 20)$ gives $35 - 40 = -5$ and $(1, 5)$ gives $5 - 10 = -5$. Checking $(7, 20)$ alone isn't enough, because other choices also pass through it.",
    "rationales": {
     "A": "Has the right slope, but a sign flip when moving the constant term gives the wrong line; $(7, 20)$ gives $-5$, not 5.",
-    "B": "Uses the reciprocal of the slope: this line has slope $\\frac{2}{5}$ instead of $\\frac{5}{2}$.",
-    "D": "Gives the line a negative slope, $-\\frac{5}{2}$, although $y$ increases as $x$ increases."
+    "B": "Takes the rise of 5 as the slope, but $y$ rises by 5 while $x$ rises by 2, so the slope is $\\frac{5}{2}$. This line passes through $(7, 20)$, but $y$ rises by 10, not 5, from $x = 1$ to $x = 3$.",
+    "D": "Passes through $(7, 20)$ but has slope $-\\frac{5}{2}$, a sign error; $y$ would fall by 5 from $x = 1$ to $x = 3$ instead of rising by 5."
    },
    "source": "original"
   },
@@ -116,29 +70,6 @@
    "prompt": "For some constant $c$, the ordered pairs $(0, 4)$, $(3, s)$ and $(t, -2)$ all satisfy the equation $2x + 3y = c$. What is the value of $s + t$?",
    "answer": "11",
    "explanation": "The pair $(0, 4)$ gives $c = 2(0) + 3(4) = 12$. Then $(3, s)$ gives $6 + 3s = 12$, so $s = 2$, and $(t, -2)$ gives $2t - 6 = 12$, so $t = 9$. Therefore $s + t = 2 + 9 = 11$.",
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-two-var-0157",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 2,
-   "prompt": "In the equation $\\frac{1}{2}x + \\frac{2}{3}y = c$, $c$ is a constant. The graph of the equation in the $xy$-plane passes through the point $(4, 3)$. What is the $x$-coordinate of the graph's $x$-intercept?",
-   "choices": {
-    "A": "$8$",
-    "B": "$6$",
-    "C": "$4$",
-    "D": "$2$"
-   },
-   "answer": "A",
-   "explanation": "Substitute $(4, 3)$: $c = \\frac{1}{2}(4) + \\frac{2}{3}(3) = 2 + 2 = 4$. At the $x$-intercept $y = 0$, so $\\frac{1}{2}x = 4$ and $x = 8$. The $x$-intercept is $(8, 0)$.",
-   "rationales": {
-    "B": "Finds the $y$-intercept instead: setting $x = 0$ gives $\\frac{2}{3}y = 4$, so $y = 6$.",
-    "C": "Stops at the constant $c = 4$; the $x$-intercept is $c$ divided by the coefficient $\\frac{1}{2}$.",
-    "D": "Multiplies $c$ by $\\frac{1}{2}$ instead of dividing by $\\frac{1}{2}$ when solving $\\frac{1}{2}x = 4$."
-   },
    "source": "original"
   },
   {
@@ -247,19 +178,6 @@
    "source": "original"
   },
   {
-   "id": "b-linear-equations-two-var-0163",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 2,
-   "type": "free-response",
-   "prompt": "In the $xy$-plane, line $n$ passes through the origin and is perpendicular to the graph of $5x + 2y = 10$. If the point $(k, 4)$ lies on line $n$, what is the value of $k$?",
-   "answer": "10",
-   "explanation": "The slope of $5x + 2y = 10$ is $-\\frac{5}{2}$, so line $n$ has slope $\\frac{2}{5}$ and, through the origin, equation $y = \\frac{2}{5}x$. Substituting $(k, 4)$: $4 = \\frac{2}{5}k$, so $k = 10$.",
-   "source": "original"
-  },
-  {
    "id": "b-linear-equations-two-var-0164",
    "tier": "bank",
    "section": "math",
@@ -283,52 +201,6 @@
    "prompt": "The graph of $3x - 4y = 24$ in the $xy$-plane and the two coordinate axes form a triangle. What is the area of the triangle?",
    "answer": "24",
    "explanation": "Setting $y = 0$ gives the $x$-intercept $(8, 0)$; setting $x = 0$ gives $-4y = 24$, so the $y$-intercept is $(0, -6)$. The triangle with vertices at the origin, $(8, 0)$ and $(0, -6)$ is a right triangle with legs 8 and 6, so its area is $\\frac{1}{2}(8)(6) = 24$.",
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-two-var-0166",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "A school play sells student tickets for $\\$6$ each and adult tickets for $\\$9$ each. One performance earned exactly $\\$252$ from ticket sales, with at least one student ticket sold. Which of the following could NOT be the number of adult tickets sold?",
-   "choices": {
-    "A": "$4$",
-    "B": "$21$",
-    "C": "$16$",
-    "D": "$26$"
-   },
-   "answer": "B",
-   "explanation": "With $s$ student and $a$ adult tickets, $6s + 9a = 252$, or $2s + 3a = 84$ after dividing by 3. Since $2s$ and 84 are even, $3a$ must be even, so $a$ must be even. With $a = 21$, $6s = 252 - 189 = 63$ and $s = 10.5$, which is not a whole number of tickets.",
-   "rationales": {
-    "A": "Four adult tickets bring in $\\$36$, leaving $\\$216$, which is exactly 36 student tickets, so 4 is possible.",
-    "C": "Sixteen adult tickets bring in $\\$144$, leaving $\\$108$ for 18 student tickets, so 16 is possible.",
-    "D": "Twenty-six adult tickets bring in $\\$234$, leaving $\\$18$ for 3 student tickets, so 26 is possible."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-two-var-0167",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "In a sediment core, a silt layer built up at 0.3 millimeter per year for $x$ years and a clay layer built up at 2 centimeters per century for $y$ years. The two layers are 60 centimeters thick in total. Which equation represents this situation?",
-   "choices": {
-    "A": "$3x + 2y = 6{,}000$",
-    "B": "$3x + 2y = 60$",
-    "C": "$3x + 200y = 6{,}000$",
-    "D": "$30x + 2y = 6{,}000$"
-   },
-   "answer": "A",
-   "explanation": "Use centimeters per year. Silt: 0.3 millimeter is 0.03 centimeter, so $0.03x$. Clay: 2 centimeters per 100 years is 0.02 centimeter per year, so $0.02y$. Then $0.03x + 0.02y = 60$, and multiplying by 100 gives $3x + 2y = 6{,}000$.",
-   "rationales": {
-    "B": "Gets the per-year rates in the right ratio but does not scale the 60-centimeter total along with them.",
-    "C": "Treats 2 centimeters per century as 2 centimeters per year, a factor of 100 too large.",
-    "D": "Reads 0.3 millimeter as 0.3 centimeter, making the silt rate 10 times too large."
-   },
    "source": "original"
   },
   {
@@ -420,29 +292,6 @@
     "B": "Has the correct perpendicular slope but copies the constant 6, so its $x$-intercept is 3 instead of 2.",
     "C": "Shares the $x$-intercept 2, but its slope $\\frac{2}{3}$ is positive, so the slopes multiply to 1, not $-1$.",
     "D": "Shares the $x$-intercept 2, but its slope $-\\frac{3}{2}$ is only the negative of the original slope, not the negative reciprocal."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-linear-equations-two-var-0172",
-   "tier": "bank",
-   "section": "math",
-   "domain": "algebra",
-   "topic": "linear-equations-two-var",
-   "difficulty": 3,
-   "prompt": "Sound travels about 1.5 kilometers per second in seawater and 0.34 kilometer per second in air. A sound signal covers 6 kilometers in total, traveling $w$ seconds through water and $a$ seconds through air, so $1.5w + 0.34a = 6$. Which equation gives $a$ in terms of $w$?",
-   "choices": {
-    "A": "$a = \\frac{6 - 0.34w}{1.5}$",
-    "B": "$a = \\frac{300 - 75w}{17}$",
-    "C": "$a = \\frac{75w - 300}{17}$",
-    "D": "$a = 0.34(6 - 1.5w)$"
-   },
-   "answer": "B",
-   "explanation": "Subtract $1.5w$ from both sides: $0.34a = 6 - 1.5w$. Divide by 0.34: $a = \\frac{6 - 1.5w}{0.34}$. Multiplying the numerator and denominator by 50 gives $a = \\frac{300 - 75w}{17}$.",
-   "rationales": {
-    "A": "Swaps the roles of the two speeds, isolating as if $a$ were multiplied by 1.5 and $w$ by 0.34.",
-    "C": "Flips the sign when moving $1.5w$ across the equals sign, so $a$ would grow as $w$ grows.",
-    "D": "Multiplies by 0.34 instead of dividing by it in the final step of isolating $a$."
    },
    "source": "original"
   }

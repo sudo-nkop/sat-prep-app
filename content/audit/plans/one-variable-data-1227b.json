@@ -1,0 +1,257 @@
+{
+ "topic": "one-variable-data",
+ "blueprints": [
+  {
+   "id": "b-one-variable-data-1011",
+   "replaces": "b-one-variable-data-0022",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the product of a mean and the number of data values as the total of the data values.",
+   "stem": "Which of the following is the best interpretation of $18 \\times 31$ in this context?",
+   "setup": "Biologists attached a depth recorder to each of 18 sea turtles and counted the dives each turtle made in one day. The mean number of dives was 31 per turtle. Choices, all noun phrases of similar length: (key) 'The total number of dives made by the 18 turtles that day'; 'The number of dives made by the turtle that dived the most'; 'The number of dives made by each of the 18 turtles'; 'The number of turtles that made at least 31 dives'. Don't state the value 558 in the prompt.",
+   "solution": "The mean is the total number of dives divided by the number of turtles: total / 18 = 31. So 18 x 31 (which is 558) is the total number of dives made by all 18 turtles that day.",
+   "traps": [
+    "Treats a product of two data numbers as the greatest value in the data -> The number of dives made by the turtle that dived the most",
+    "Confuses the total with the per-turtle amount, which is what the 31 alone describes on average -> The number of dives made by each of the 18 turtles",
+    "Reads 31 as a cutoff and the expression as a count of turtles; that count can't be more than 18 -> The number of turtles that made at least 31 dives"
+   ],
+   "why_this_level": "One idea (mean = total / count, read backward) and no calculation needed.",
+   "unlike": "1002 interprets a median; here an expression built from the mean is interpreted. 0018, 0038 and c-003 use mean x count inside a calculation of a missing value; nothing is calculated here. 0104 compares totals but is a must-be-true item with medians as bait.",
+   "review": {
+    "ok": true,
+    "note": "Only the total is defensible; 1002 has a similar stem but about a median. Don't print 558 in the prompt."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1012",
+   "replaces": "b-one-variable-data-0001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which group has the greatest mean when a table gives totals and group sizes.",
+   "stem": "For which village was the mean number of people per household the greatest?",
+   "setup": "A historian used old census records to make a table for four villages. Pipe table with headings 'Village', 'Number of households', 'Number of people': P: 60, 240; Q: 45, 225; R: 80, 344; S: 30, 141. Choices are the four villages: 'Village P', 'Village Q' (key), 'Village R', 'Village S', in that order. Don't name a real country or census.",
+   "solution": "Mean people per household = people / households. P: 240/60 = 4.0. Q: 225/45 = 5.0. R: 344/80 = 4.3. S: 141/30 = 4.7. The greatest is village Q.",
+   "traps": [
+    "Picks the village with the most people (344), or the most households, without dividing -> Village R",
+    "Assumes the fewest households must mean the most people in each one -> Village S",
+    "Divides households by people (0.25, 0.20, 0.23, 0.21) and picks the greatest result -> Village P"
+   ],
+   "why_this_level": "One idea, a mean is a total divided by a count, applied four times with easy division; the only decision is what to divide by what.",
+   "unlike": "0024 and 0036 compute one mean; c-001 averages a list. Here the totals are given and the decision is which ratio answers the question. 0036, 0037 and 0121 combine groups, which this doesn't.",
+   "review": {
+    "ok": true,
+    "note": "Means 4.0, 5.0, 4.3, 4.7 computed; Q is the only greatest and each trap gives its village."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1013",
+   "replaces": "b-one-variable-data-0018",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Count the data values that are greater than the mean of a skewed data set.",
+   "stem": "How many of the 8 lakes have a depth greater than the mean depth of the 8 lakes?",
+   "setup": "The table shows the maximum depths, in meters, of 8 small lakes in a nature reserve. Pipe table with headings 'Lake', 'Depth (meters)': A: 6; B: 14; C: 3; D: 9; E: 5; F: 25; G: 4; H: 6. (The word 'maximum' may be dropped to avoid confusion with the maximum of the data set.)",
+   "solution": "Sum = 6 + 14 + 3 + 9 + 5 + 25 + 4 + 6 = 72, and 72/8 = 9, so the mean depth is 9 meters. Depths greater than 9 are 14 and 25. Lake D has a depth equal to the mean, so it isn't counted. The answer is 2.",
+   "traps": [
+    "Assumes half of the values must be above the mean -> 4",
+    "Counts lake D, whose depth equals the mean -> 3 (using the median, 6, in place of the mean also gives 3)",
+    "Stops at the mean itself -> 9"
+   ],
+   "why_this_level": "Two routine steps: a mean that comes out whole, then a count. The question is plain, and only one value sits on the boundary.",
+   "unlike": "c-001 and 0032 stop at the mean of a list. 0076 and 0153 reason about how many values can lie above a mean or median from summary statistics; here every value is given. The point is that fewer than half the values can be above a mean.",
+   "review": {
+    "ok": true,
+    "note": "Sum 72, mean 9, two values above 9. The median route and the 'at least' slip both give 3. Drop the word 'maximum'."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1014",
+   "replaces": "b-one-variable-data-0040",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Identify the median of a data set from a described box plot.",
+   "stem": "What is the median diameter, in millimeters, of the 90 hailstones?",
+   "setup": "A box plot summarizes the diameters, in millimeters, of 90 hailstones collected after a storm. Describe it in words exactly so: 'In the box plot, a horizontal segment extends from 12 to 19, a box extends from 19 to 34 with a vertical segment inside it at 23, and another horizontal segment extends from 34 to 48.' Do not use the words quartile, minimum, maximum or median in the description.",
+   "solution": "In a box plot, the ends of the box mark the first and third quartiles, and the vertical segment inside the box marks the median. That segment is at 23, so the median diameter is 23 millimeters.",
+   "traps": [
+    "Takes the middle of the box, (19 + 34)/2 -> 26.5",
+    "Takes the middle of the whole plot, (12 + 48)/2 -> 30",
+    "Gives the length of the box, 34 - 19, which is the interquartile range -> 15"
+   ],
+   "why_this_level": "One fact about box plots and no calculation; the off-center segment only matters to a student who doesn't know the fact.",
+   "unlike": "0039, 0094 and 0113 give a labelled five-number summary and subtract. Nothing asks which mark on a box plot is the median. 1018 in this plan matches a list to a box plot.",
+   "review": {
+    "ok": true,
+    "note": "One defensible reading: 23. Traps 26.5, 30 and 15 recomputed. Corrected the comparison note."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1015",
+   "replaces": "b-one-variable-data-0007",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the range of a data set in context without calculating.",
+   "stem": "Which of the following is the best interpretation of the range in this context?",
+   "setup": "A geologist measured the masses, in grams, of 14 meteorites found in a desert. The range of the 14 masses was 35 grams. Choices, all one full sentence of similar length: (key) 'The greatest of the 14 masses was 35 grams more than the least.'; 'The greatest of the 14 masses was 35 grams.'; 'The mass of the last meteorite measured was 35 grams more than that of the first.'; 'The mass of a typical meteorite in the group was about 35 grams.' Never write a choice saying that every mass is within 35 grams of the mean: that is also true.",
+   "solution": "The range is the greatest value minus the least value. A range of 35 grams means that the greatest mass was 35 grams more than the least. It doesn't give any actual mass, and it doesn't depend on the order of measuring.",
+   "traps": [
+    "Confuses the range with the maximum -> The greatest of the 14 masses was 35 grams.",
+    "Subtracts in the order the meteorites were measured, not in order of size -> The mass of the last meteorite measured was 35 grams more than that of the first.",
+    "Treats the range as a measure of center -> The mass of a typical meteorite in the group was about 35 grams."
+   ],
+   "why_this_level": "One definition put into words, with no calculation and nothing to misread.",
+   "unlike": "1002 interprets a median (geyser) and its wrong choices are the mode, mean and midrange. 0006, 0017 and 1003 compute a range; none asks what a range means.",
+   "review": {
+    "ok": true,
+    "note": "Changed the context from chocolate to meteorites: a highest or typical melting temperature of 6 degrees C is absurd, which gave away two wrong choices. With masses and a range of 35 grams all four are believable."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1016",
+   "replaces": "b-one-variable-data-0225",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose an added value that raises the median of a data set but lowers its mean.",
+   "stem": "Which of the following depths for the ninth station would make the median of the 9 depths greater than the median of the first 8 depths and the mean of the 9 depths less than the mean of the first 8 depths?",
+   "setup": "Snow depths, in centimeters, were measured at 8 stations on a mountain: 20, 22, 23, 24, 28, 31, 40, 52. The depth at a ninth station will be added to the data. Choices: '24', '26', '28' (key), '31'. The builder may split the stem: 'When the ninth depth is added, the median increases and the mean decreases. Which of the following could be the depth, in centimeters, at the ninth station?'",
+   "solution": "First 8 depths: the sum is 240, so the mean is 30; the median is (24 + 28)/2 = 26. The mean falls only if the new depth is less than 30. The median rises only if the new depth is greater than 26. Of the choices only 28 is between 26 and 30. Check: the new median is 28 and the new mean is 268/9, about 29.8.",
+   "traps": [
+    "Checks only that the mean decreases (264/9, about 29.3); the median falls to 24 -> 24",
+    "Uses the old median itself, so the median stays at 26 -> 26",
+    "Checks only that the median increases (to 28); the mean rises to 271/9, about 30.1 -> 31"
+   ],
+   "why_this_level": "Two familiar statistics to find and two conditions to combine. Each wrong choice meets at most one of them. A student can also test the choices, so it is not level 3.",
+   "unlike": "0033 adds a given large value and both measures rise. 0054 picks a value that lowers the standard deviation. 0193 and 0242 are must-be-true items. Here the value is chosen so that the mean and median move in opposite directions.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed: mean 30, median 26; only 28 raises the median (28) and lowers the mean (29.8). Use the split stem; it reads more easily."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1017",
+   "replaces": "b-one-variable-data-0182",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the greatest possible range of whole-number data shown in a histogram, using the endpoint rule and an empty interval.",
+   "stem": "What is the greatest possible range of the numbers of lines in the 40 poems?",
+   "setup": "A literature student counted the number of lines in each of 40 poems by one poet and made a histogram. The table shows the height of each bar. Each interval includes its left endpoint but not its right endpoint. Pipe table with headings 'Number of lines', 'Number of poems': 8 to 12: 0; 12 to 16: 7; 16 to 20: 14; 20 to 24: 11; 24 to 28: 5; 28 to 32: 3. (Total 40.) Leave the poet unnamed. The prompt should say that every poem has a whole number of lines.",
+   "solution": "No poem has 8 to 11 lines, so the shortest possible poem has 12 lines. The last interval, 28 to 32, doesn't include 32, and the numbers are whole, so the longest possible poem has 31 lines. The greatest possible range is 31 - 12 = 19.",
+   "traps": [
+    "Uses 32 as the greatest value although the interval doesn't include it, 32 - 12 -> 20",
+    "Starts from the empty interval, 31 - 8 -> 23 (or 32 - 8 -> 24 with both slips)",
+    "Subtracts the least bar height from the greatest, 14 - 0 -> 14"
+   ],
+   "why_this_level": "Two honest decisions about the display (skip the empty bar, respect the open endpoint) before one subtraction. Each slip gives a believable entry.",
+   "unlike": "1003 reads an exact range from a dot plot. 0006 and 0017 use raw lists. 0138, 0144 and 0233 bound a mean from grouped data. No question bounds a range from a histogram, and this is not an integer-list puzzle: the two extremes are read off the bars.",
+   "review": {
+    "ok": true,
+    "note": "31 - 12 = 19 checked, both extremes attainable. State that each number of lines is whole and that intervals exclude the right endpoint."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1018",
+   "replaces": "b-one-variable-data-0155",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Match a data set to the box plot that represents it.",
+   "stem": "Which of the following could be the 7 root depths, in centimeters?",
+   "setup": "A botanist measured the root depths, in centimeters, of 7 desert seedlings and made a box plot of the 7 depths. 'The ends of the box plot are at 4 and 17, the ends of the box are at 6 and 14, and the segment inside the box is at 9.' Choices, each in increasing order: '4, 6, 6, 9, 14, 14, 17' (key); '4, 6, 8, 9, 14, 15, 17'; '4, 8, 8, 9, 10, 10, 17'; '4, 6, 9, 14, 14, 14, 17'. Do not change any number: the key gives quartiles 6 and 14 whether or not the median is counted in each half, and each wrong list fails by either method.",
+   "solution": "The box plot shows a minimum of 4, first quartile 6, median 9, third quartile 14 and maximum 17. In a list of 7 ordered values the median is the 4th value, so the 4th value must be 9. The first quartile is the middle of the lower values and must be 6, and the third quartile is the middle of the upper values and must be 14. In 4, 6, 6, 9, 14, 14, 17 the lower three values 4, 6, 6 have median 6 and the upper three 14, 14, 17 have median 14, so every mark matches.",
+   "traps": [
+    "Sees that 4, 6, 9, 14 and 17 are all in the list and that 9 is in the middle, but doesn't check the third quartile: the middle of 14, 15, 17 is 15 -> 4, 6, 8, 9, 14, 15, 17",
+    "Checks only the ends and the median and ignores the ends of the box (quartiles 8 and 10) -> 4, 8, 8, 9, 10, 10, 17",
+    "Checks only that all five marked numbers appear in the list; the 4th value, the median, is 14 -> 4, 6, 9, 14, 14, 14, 17"
+   ],
+   "why_this_level": "One translation (five marks to positions in an ordered list) and a check of all of them; a partial check leaves a wrong list standing.",
+   "unlike": "The hailstone question 1014 reads one mark. 0189 finds an unknown from a given quartile method. 1001 goes from a list to frequencies. Nothing goes from a box plot back to a data set.",
+   "review": {
+    "ok": true,
+    "note": "Replaced the list with median 10: the prompt shows the segment at 9, so a glance removed it. The new list 4, 6, 8, 9, 14, 15, 17 has the right ends and median but quartiles 6 and 15 (or 7 and 14.5). Only the key fits, by either quartile method."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1019",
+   "replaces": "b-one-variable-data-0083",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which of the mean, median and range change when one of several equal least values is removed.",
+   "stem": "Which of the mean, median, and range of the recorded masses change when this value is removed?",
+   "setup": "A dot plot shows the masses, in kilograms, recorded for 13 newborn seal pups. There are 3 dots above 12, 4 dots above 13, 5 dots above 14, and 1 dot above 17. There are no other dots. One of the pups with a recorded mass of 12 kilograms was found to belong to a different colony, so its value is removed. Choices: (key) 'The mean and the median only'; 'The mean and the range only'; 'The mean only'; 'The mean, the median, and the range'.",
+   "solution": "Mean: a value below the mean is removed, so the mean increases (175/13, about 13.46, to 163/12, about 13.58). Median: with 13 values the 7th is 13; with 12 values the 6th is 13 and the 7th is 14, so the median becomes 13.5. Range: two dots remain above 12, so the least value is still 12 and the range is still 17 - 12 = 5. Only the mean and the median change.",
+   "traps": [
+    "Thinks removing a least value must change the range and can't affect the median -> The mean and the range only",
+    "Sees that 12 is still the least value, but assumes the median never moves when an extreme value is removed -> The mean only",
+    "Finds the new median but assumes that removing a least value always changes the range -> The mean, the median, and the range"
+   ],
+   "why_this_level": "Three short checks. The two rules of thumb (extremes set the range, extremes leave the median alone) both fail here and lead to listed choices.",
+   "unlike": "0052, 0134 and 0123 remove an extreme outlier, so the mean and range obviously change. 0125 and 0240 raise a single greatest value. 0193 adds two values. Here the removed value is tied with others, so the range holds and the median moves.",
+   "review": {
+    "ok": true,
+    "note": "Mean 13.46 to 13.58, median 13 to 13.5, range 5 to 5. One key; the masses are realistic for some seal species."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1020",
+   "replaces": "b-one-variable-data-0010",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the percent of a total amount, not of the data values, that comes from one row of a frequency table.",
+   "stem": "Of all the trilobite fossils in the 25 slabs, what percent are in the slabs that contain exactly 4 fossils?",
+   "setup": "A museum has 25 slabs of rock that contain trilobite fossils. The table shows the number of trilobite fossils in each slab. Pipe table with headings 'Number of fossils in slab', 'Number of slabs': 1: 10; 2: 8; 3: 4; 4: 3. Choices: '6%', '12%', '24%' (key), '48%'.",
+   "solution": "The slabs contain 1(10) + 2(8) + 3(4) + 4(3) = 10 + 16 + 12 + 12 = 50 fossils in all. The 3 slabs with 4 fossils each hold 12 of them. 12/50 = 0.24, or 24%.",
+   "traps": [
+    "Divides the number of slabs by the number of fossils, 3/50 -> 6%",
+    "Finds the percent of the slabs, not of the fossils, 3/25 -> 12%",
+    "Finds the 12 fossils but divides by the number of slabs, 12/25 -> 48%"
+   ],
+   "why_this_level": "Two steps (total fossils, then the fossils in one row) and one real decision: both the part and the whole are fossils, not slabs.",
+   "unlike": "0012, 0024 and 0078 ask for a mode, mean or median of a count table. 0505 (parking charges) and 0508 (returned items) are level 3 and use a fee rule or conditional means. 1004 takes a percent of the data values, which is this question's trap.",
+   "review": {
+    "ok": true,
+    "note": "50 fossils, 12 in the row: 24%. Traps 6, 12 and 48% recomputed. The part-and-whole decision makes it more than a drill."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1021",
+   "replaces": "b-one-variable-data-0107",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use a mean and a standard deviation to separate how consistent measurements are from how close they are to a true value.",
+   "stem": "Which statement correctly compares the readings from the two scales?",
+   "setup": "To test two laboratory scales, a technician placed the same object, with an actual mass of 50.00 grams, on each scale 40 times. The table summarizes the 40 readings, in grams, from each scale. Pipe table with headings 'Scale', 'Mean', 'Standard deviation': P: 50.60, 0.05; Q: 50.02, 0.40. Choices, all built the same way: (key) 'The readings from scale P varied less, and the mean reading from scale Q was closer to the actual mass.'; 'The readings from scale P varied less, and the mean reading from scale P was closer to the actual mass.'; 'The readings from scale Q varied less, and the mean reading from scale Q was closer to the actual mass.'; 'The readings from scale Q varied less, and the mean reading from scale P was closer to the actual mass.'",
+   "solution": "The standard deviation measures how much the readings vary from their own mean. It is less for scale P (0.05 is less than 0.40), so scale P's readings varied less. Closeness to the actual mass depends on the mean: scale P's mean is 0.60 gram from 50.00 and scale Q's is 0.02 gram from 50.00, so scale Q's mean was closer. Consistent readings can still be consistently too high.",
+   "traps": [
+    "Assumes that readings that vary little must also be close to the actual mass, and doesn't check the means -> P varied less, P's mean closer",
+    "Compares the means correctly but assumes that the more accurate scale is also the more consistent one -> Q varied less, Q's mean closer",
+    "Swaps the two measures: takes the mean nearer 50.00 as a sign of less variation and the lesser standard deviation as a sign of closeness to the actual mass -> Q varied less, P's mean closer"
+   ],
+   "why_this_level": "Two statistics must each be matched to the right idea, and the two comparisons point to different scales. The belief that low spread means accurate is common.",
+   "unlike": "0034, 0106 and 0159 judge spread from lists. 1005 and 0137 compare measures of two groups, but not against a known true value. The sampling items on margin of error are about estimates of a population, not repeated measurement.",
+   "review": {
+    "ok": true,
+    "note": "Only one choice is right on both counts. An easy 2: the difficulty is the belief that consistent means accurate, so the explanation should name it."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1022",
+   "replaces": "b-one-variable-data-0212",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Combine two histograms of the same data, with different interval widths, to locate the median.",
+   "stem": "Which of the following could be the median age, in years, of the 41 trees?",
+   "setup": "A forester found the ages, in years, of 41 trees and made two histograms of the same 41 ages. In both, each interval includes its left endpoint but not its right endpoint. Two pipe tables give the bar heights, introduced as 'Histogram 1' and 'Histogram 2', headings 'Age (years)', 'Number of trees'. Histogram 1: 0 to 10: 5; 10 to 20: 13; 20 to 30: 12; 30 to 40: 8; 40 to 50: 3. Histogram 2: 0 to 25: 19; 25 to 50: 22. Choices: '15', '22', '27' (key), '37'. (A data set that fits both, for checking: 2, 4, 5, 7, 9, thirteen ages from 11 to 17, 22, then 25, 26, 27, 27, 27, 28, 28, 28, 29, 29, 29, then eight ages from 31 to 38, then 41, 43, 46; its median is 26. Swapping the 26 for a 27 makes the median 27.)",
+   "solution": "The median of 41 ages is the 21st in order. Histogram 1: 5 + 13 = 18 trees are younger than 20 and 18 + 12 = 30 are younger than 30, so the 21st age is at least 20 and less than 30. Histogram 2: only 19 trees are younger than 25, so the 21st age is at least 25. Both must hold, so the median is at least 25 and less than 30. Only 27 fits.",
+   "traps": [
+    "Takes the interval with the tallest bar in histogram 1 as the location of the median -> 15",
+    "The shortcut that fails: uses histogram 1 alone and reasons that the 21st age is only the 3rd of the 12 in the interval 20 to 30, so it must be near 20. Histogram 2 shows only 19 - 18 = 1 tree in 20 to 25 -> 22",
+    "Uses histogram 2 alone and takes the middle of the interval 25 to 50 that contains the median -> 37"
+   ],
+   "why_this_level": "Two linked ideas: the position of the median, and two overlapping conditions from two displays of the same data. The natural shortcut (one histogram, then an estimate of where in the bar the value lies) lands on 22. The arithmetic is two small sums, and Desmos has no list to work with.",
+   "unlike": "0065 finds the interval that contains a median from one table. 0126 has an unknown frequency. 0127 compares two different data sets. 0233 bounds a mean. No question shows the same data grouped in two ways.",
+   "review": {
+    "ok": true,
+    "note": "Both histograms total 41 and agree (18 below 20, 19 below 25, 30 below 30); the sample data set gives a median of 26, or 27 after the swap. Histogram 1 alone leaves 22 and 27, histogram 2 alone leaves 27 and 37, so both are needed."
+   }
+  }
+ ]
+}

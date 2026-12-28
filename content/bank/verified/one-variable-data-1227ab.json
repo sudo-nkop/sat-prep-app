@@ -1,0 +1,66 @@
+{
+ "questions": [
+  {
+   "id": "b-one-variable-data-1007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "Archaeologists divided a dig site into 10 squares of equal area and counted the stone tools found in each square. The table shows the distribution of the 10 counts, which form data set $P$.\n\n| Number of tools | Number of squares |\n| 1 | 3 |\n| 2 | 3 |\n| 3 | 1 |\n| 4 | 3 |\n\nData set $Q$ is formed by multiplying each of the 10 values in data set $P$ by 2. Data set $R$ is formed by keeping the values in data set $P$ but multiplying the frequency of each value by 2, so data set $R$ has 20 values. What are the means of data set $Q$ and data set $R$?",
+   "choices": {
+    "A": "Mean of $Q$: 4.8; mean of $R$: 2.4",
+    "B": "Mean of $Q$: 4.8; mean of $R$: 4.8",
+    "C": "Mean of $Q$: 2.4; mean of $R$: 4.8",
+    "D": "Mean of $Q$: 4.8; mean of $R$: 1.2"
+   },
+   "answer": "A",
+   "explanation": "A mean is a sum divided by a number of values, so follow what each change does to both. For data set $P$, the sum is $1(3)+2(3)+3(1)+4(3)=24$ and there are 10 values, so the mean is $\\frac{24}{10}=2.4$. Doubling each value doubles the sum to 48 but leaves 10 values, so the mean of $Q$ is $\\frac{48}{10}=4.8$. Doubling each frequency doubles the sum to 48 and also doubles the number of values to 20, so the mean of $R$ is $\\frac{48}{20}=2.4$. Repeating every value the same number of times does not change the mean.",
+   "rationales": {
+    "B": "This doubles the sum for data set $R$ to 48 but still divides by 10. Data set $R$ has 20 values, so its mean is $\\frac{48}{20}=2.4$.",
+    "C": "This swaps the two changes. Multiplying the values by 2 is what doubles the mean; multiplying the frequencies by 2 leaves it at 2.4.",
+    "D": "This divides by the 20 values in data set $R$ but keeps the old sum, $\\frac{24}{20}=1.2$. With every frequency doubled, the sum is 48, not 24."
+   }
+  },
+  {
+   "id": "b-one-variable-data-1009",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Every pea pod in a harvest contained 5, 6, 7, or 8 peas. The table shows the percent of the pods that contained each number of peas.\n\n| Number of peas | Percent of pods |\n| 5 | 10% |\n| 6 | 35% |\n| 7 | 40% |\n| 8 | 15% |\n\nWhat is the mean number of peas per pod?",
+   "answer": "6.6",
+   "accept": [
+    "33/5"
+   ],
+   "explanation": "The number of pods is not given, but it is not needed, because the percents show how much weight each number of peas gets. Multiply each number of peas by its percent written as a decimal, then add: $0.10(5)+0.35(6)+0.40(7)+0.15(8)=0.5+2.1+2.8+1.2=6.6$. To see why this works, imagine 100 pods: they would hold $50+210+280+120=660$ peas, and $\\frac{660}{100}=6.6$. Averaging 5, 6, 7, and 8 directly gives 6.5, which is wrong because it treats the four numbers as equally common. The weighted sum is already the mean, so do not divide it by 4."
+  },
+  {
+   "id": "b-one-variable-data-1010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "An energy audit recorded the power rating, in watts, of every lamp in a building. Of the lamps, 80% have a rating of $a$ watts, and the other 20% have a rating of $b$ watts, where $a$ and $b$ are constants and $a<b$. Which expression represents how many watts greater the mean of the ratings is than the median of the ratings?",
+   "choices": {
+    "A": "$\\frac{b-a}{2}$",
+    "B": "$\\frac{b-a}{5}$",
+    "C": "$\\frac{4a+b}{5}$",
+    "D": "$\\frac{4(b-a)}{5}$"
+   },
+   "answer": "B",
+   "explanation": "Find the median first. When the ratings are listed from least to greatest, the first 80% of the list is $a$, so the middle of the list is $a$ and the median is $a$. The mean weights each rating by its share of the lamps: $0.8a+0.2b=\\frac{4a+b}{5}$. The difference is $\\frac{4a+b}{5}-a=\\frac{4a+b-5a}{5}=\\frac{b-a}{5}$. To check, let $a=40$ and $b=90$ with five lamps rated 40, 40, 40, 40, and 90: the mean is 50, the median is 40, and the difference is $10=\\frac{90-40}{5}$. The tempting shortcut is to put the mean halfway between $a$ and $b$, but that works only when the two ratings are equally common.",
+   "rationales": {
+    "A": "This uses $\\frac{a+b}{2}$ as the mean because there are two different ratings. The ratings are not equally common, so the mean is closer to $a$ than to $b$.",
+    "C": "This is the mean of the ratings. The question asks how much greater the mean is than the median, so the median, $a$, still has to be subtracted.",
+    "D": "This attaches the 80% to the wrong rating, using $\\frac{a+4b}{5}$ as the mean before subtracting $a$. It is the rating of $a$ watts that 80% of the lamps have."
+   }
+  }
+ ]
+}

@@ -40,29 +40,6 @@
    "explanation": "A residual is the actual value minus the predicted value, so the predicted time was $47 - 3 = 44$ minutes. The line predicts $10m + 20$ minutes for 10 rooms, so $10m + 20 = 44$, $10m = 24$, and $m = 2.4$. Using $47 + 3 = 50$ by mistake would reverse the sign of the residual."
   },
   {
-   "id": "b-two-variable-data-0153",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "source": "original",
-   "difficulty": 2,
-   "prompt": "The number of members of a hiking club is modeled by $f(t) = 500(1.2)^t$, where $t$ is the number of years since the club began keeping records. According to the model, what is the average rate of change in the number of members from $t = 1$ to $t = 3$, in members per year?",
-   "choices": {
-    "A": "264",
-    "B": "132",
-    "C": "120",
-    "D": "144"
-   },
-   "answer": "B",
-   "explanation": "Evaluate the model at the endpoints: $f(1) = 500(1.2) = 600$ and $f(3) = 500(1.2)^3 = 500(1.728) = 864$. The average rate of change is $\\frac{864 - 600}{3 - 1} = \\frac{264}{2} = 132$ members per year.",
-   "rationales": {
-    "A": "This is the total change from $t = 1$ to $t = 3$; it must be divided by the 2 years in the interval to get a rate per year.",
-    "C": "This is only the change from $t = 1$ to $t = 2$; an exponential model grows by more in the second year, so one year's change is not the average.",
-    "D": "This is only the change from $t = 2$ to $t = 3$, the larger of the two yearly increases, rather than the average over both years."
-   }
-  },
-  {
    "id": "b-two-variable-data-0154",
    "tier": "bank",
    "section": "math",
@@ -107,7 +84,7 @@
    "topic": "two-variable-data",
    "source": "original",
    "difficulty": 3,
-   "passage": "| $x$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| $y$ | 8 | 8 | 12 | 12 | 16 | 16 | 18 | 20 |",
+   "passage": "| $x$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| $y$ | 6 | 8 | 13 | 12 | 17 | 18 | 18 | 20 |",
    "prompt": "A basketball coach recorded the hours of extra practice, $x$, and the number of baskets made in a 30-shot drill, $y$, for 8 players. The line of best fit is $y = 2x + 5$. The table shows the data. What percent of the data points have a positive residual?",
    "choices": {
     "A": "$62.5\\%$",
@@ -116,10 +93,10 @@
     "D": "$60\\%$"
    },
    "answer": "B",
-   "explanation": "A residual is positive when the actual $y$ is greater than the predicted value $2x + 5$. The predictions for $x = 1$ through 8 are 7, 9, 11, 13, 15, 17, 19, 21, so the residuals are $1, -1, 1, -1, 1, -1, -1, -1$. Only 3 of the 8 residuals are positive, and $\\frac{3}{8} = 37.5\\%$.",
+   "explanation": "A residual is positive when the actual $y$ is greater than the predicted value $2x + 5$. The predictions for $x = 1$ through 8 are 7, 9, 11, 13, 15, 17, 19, 21, so the residuals are $-1, -1, 2, -1, 2, 1, -1, -1$. Only 3 of the 8 residuals are positive, and $\\frac{3}{8} = 37.5\\%$.",
    "rationales": {
     "A": "This is the percent of points with a negative residual, which lie below the line because the line overestimates them.",
-    "C": "This assumes half of the points must lie above a line of best fit, but the residuals here are $+1$ for only 3 of the 8 points.",
+    "C": "This assumes half of the points must lie above a line of best fit, but only 3 of the 8 residuals here are positive.",
     "D": "This divides 3 points above the line by the 5 points below it, a ratio of the two groups instead of a part of the whole."
    }
   },
@@ -158,30 +135,6 @@
    "type": "free-response",
    "answer": "-5250",
    "explanation": "Evaluate the endpoints: $V(0) = 24{,}000$ and $V(2) = 24{,}000(0.75)^2 = 24{,}000(0.5625) = 13{,}500$. The average rate of change is $\\frac{13{,}500 - 24{,}000}{2 - 0} = \\frac{-10{,}500}{2} = -5{,}250$ dollars per year. The value is negative because the equipment loses value."
-  },
-  {
-   "id": "b-two-variable-data-0159",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "source": "original",
-   "difficulty": 3,
-   "passage": "| Grade | Yes | No |\n| 9th | $k$ | 40 |\n| 10th | $2k$ | 50 |",
-   "prompt": "A school surveyed 9th- and 10th-grade students about whether they would join a new astronomy club. The table shows the results in terms of $k$. If one of the surveyed students is selected at random, the probability that the student answered yes is $0.4$. How many 10th-grade students were surveyed?",
-   "choices": {
-    "A": "40",
-    "B": "90",
-    "C": "20",
-    "D": "60"
-   },
-   "answer": "B",
-   "explanation": "The number who answered yes is $k + 2k = 3k$, and the total surveyed is $3k + 40 + 50 = 3k + 90$. Setting $\\frac{3k}{3k + 90} = 0.4$ gives $3k = 1.2k + 36$, so $1.8k = 36$ and $k = 20$. The number of 10th graders is $2k + 50 = 40 + 50 = 90$.",
-   "rationales": {
-    "A": "This is $2k$, the number of 10th graders who answered yes; the 50 who answered no must be added.",
-    "C": "This is the value of $k$, which is the number of 9th graders who answered yes, not a count of 10th graders.",
-    "D": "This is $3k$, the total number of students who answered yes in both grades."
-   }
   },
   {
    "id": "b-two-variable-data-0160",
@@ -289,29 +242,6 @@
    }
   },
   {
-   "id": "b-two-variable-data-0165",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "source": "original",
-   "difficulty": 3,
-   "prompt": "A transportation survey of 400 residents of a town found that $55\\%$ of the residents own a bicycle. Of the residents who own a bicycle, $30\\%$ usually commute by bicycle, and of the residents who do not own a bicycle, $5\\%$ usually commute by bicycle (using a bike-share program). What percent of all 400 residents usually commute by bicycle?",
-   "choices": {
-    "A": "$18.75\\%$",
-    "B": "$16.5\\%$",
-    "C": "$17.5\\%$",
-    "D": "$35\\%$"
-   },
-   "answer": "A",
-   "explanation": "Owners: $0.55 \\times 400 = 220$, and $0.30 \\times 220 = 66$ of them commute by bicycle. Non-owners: $400 - 220 = 180$, and $0.05 \\times 180 = 9$ commute by bicycle. In all, $66 + 9 = 75$ residents commute by bicycle, and $\\frac{75}{400} = 18.75\\%$.",
-   "rationales": {
-    "B": "This counts only the 66 bicycle owners who commute by bicycle and leaves out the 9 non-owners who use bike-share.",
-    "C": "This averages $30\\%$ and $5\\%$, ignoring that the two groups are different sizes (220 owners and 180 non-owners).",
-    "D": "This adds the two percents, but each percent applies to a different group, so they cannot be added directly."
-   }
-  },
-  {
    "id": "b-two-variable-data-0166",
    "tier": "bank",
    "section": "math",
@@ -362,7 +292,7 @@
    "tier": "bank",
    "section": "math",
    "domain": "psda",
-   "topic": "two-variable-data",
+   "topic": "probability",
    "source": "original",
    "difficulty": 3,
    "passage": "| Age | Online | In store |\n| Under 40 | $3x$ | $x + 10$ |\n| 40 and over | $x$ | $2x + 30$ |",
@@ -401,29 +331,6 @@
    }
   },
   {
-   "id": "b-two-variable-data-0170",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "source": "original",
-   "difficulty": 3,
-   "prompt": "In a random sample of 400 students from a school district, students who slept more hours per night tended to have higher grade point averages (GPAs). Mia, a student in the district, sleeps 9 hours per night, and Jordan, another student in the district, sleeps 6 hours per night. Which statement is justified by the study?",
-   "choices": {
-    "A": "District students who sleep more tend to have higher GPAs, but Mia's GPA could still be lower than Jordan's.",
-    "B": "Mia's GPA must be higher than Jordan's because Mia sleeps 3 more hours per night.",
-    "C": "If Jordan begins sleeping 3 more hours per night, Jordan's GPA will increase.",
-    "D": "The trend applies only to the 400 students in the sample, not to other district students."
-   },
-   "answer": "A",
-   "explanation": "Since the sample was randomly selected from the district, the trend can be generalized to district students: those who sleep more tend to have higher GPAs. A trend does not hold for every pair of individuals, and the study was observational, so it cannot guarantee anything about Mia and Jordan or show that sleep causes higher GPAs.",
-   "rationales": {
-    "B": "An association describes a general trend, and individual students can fall far from it, so no conclusion about two particular students is guaranteed.",
-    "C": "The study observed students without assigning sleep amounts, so it cannot show that changing sleep would cause a change in GPA.",
-    "D": "This is too narrow: because the sample was random, the trend can be generalized to all students in the district."
-   }
-  },
-  {
    "id": "b-two-variable-data-0171",
    "tier": "bank",
    "section": "math",
@@ -458,30 +365,6 @@
    "type": "free-response",
    "answer": "300",
    "explanation": "Evaluate the endpoints: $N(4) = 200(3)^{4/4} = 200(3) = 600$ and $N(8) = 200(3)^{8/4} = 200(9) = 1{,}800$. The average rate of change is $\\frac{1{,}800 - 600}{8 - 4} = \\frac{1{,}200}{4} = 300$ flies per day."
-  },
-  {
-   "id": "b-two-variable-data-0173",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "source": "original",
-   "difficulty": 2,
-   "passage": "| Attempt | 1 | 2 | 3 | 4 | 5 | 6 |\n| Time (seconds) | 120 | 80 | 62 | 54 | 50 | 48 |",
-   "prompt": "A psychology student recorded the time, in seconds, that a volunteer needed to solve the same type of puzzle on each of 6 attempts, as shown in the table. Which choice best describes the association between attempt number and solving time?",
-   "choices": {
-    "A": "A negative, linear association",
-    "B": "A positive, nonlinear association",
-    "C": "No association",
-    "D": "A negative, nonlinear association"
-   },
-   "answer": "D",
-   "explanation": "As the attempt number increases, the time always decreases, so the association is negative. The decreases are 40, 18, 8, 4, and 2 seconds, which shrink as the times level off near 48 seconds, so the points follow a curve rather than a line. The association is negative and nonlinear.",
-   "rationales": {
-    "A": "The times do decrease, but by 40, 18, 8, 4, and 2 seconds, which are not constant amounts, so the pattern is not linear.",
-    "B": "This mistakes the curved shape for growth; the solving time goes down as the attempt number goes up, which is a negative association.",
-    "C": "There is a clear pattern: every attempt is faster than the one before, so the variables are associated."
-   }
   },
   {
    "id": "b-two-variable-data-0174",

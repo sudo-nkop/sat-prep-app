@@ -64,29 +64,6 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0244",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "A café buys all of its muffins from two bakeries. South Bakery supplies 1.5 times as many of the café's muffins as North Bakery does. Of the muffins from North Bakery, $2\\%$ are underbaked, and of all the café's muffins, $3.2\\%$ are underbaked. If one of the café's underbaked muffins is selected at random, what is the probability that it came from South Bakery?",
-   "choices": {
-    "A": "$\\frac{3}{5}$",
-    "B": "$\\frac{2}{3}$",
-    "C": "$\\frac{3}{4}$",
-    "D": "$\\frac{1}{25}$"
-   },
-   "answer": "C",
-   "explanation": "If North supplies $2k$ muffins, South supplies $3k$, so North's share is $\\frac25$ and South's is $\\frac35$. Let $r$ be South's underbaked rate. Then $\\frac25(0.02)+\\frac35 r=0.032$, so $0.008+0.6r=0.032$ and $r=0.04$. The underbaked muffins from South make up $\\frac35(0.04)=0.024$ of all muffins, out of $0.032$ underbaked in all. So $P(\\text{South}\\mid\\text{underbaked})=\\frac{0.024}{0.032}=\\frac34$.",
-   "rationales": {
-    "A": "This is South Bakery's share of all muffins; it ignores that South's muffins are underbaked at a higher rate.",
-    "B": "This compares the two underbaking rates, $\\frac{4}{4+2}$, as if both bakeries supplied the same number of muffins.",
-    "D": "This is the probability that a South Bakery muffin is underbaked, the reverse conditional of the one asked for."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-probability-0245",
    "tier": "bank",
    "section": "math",
@@ -149,7 +126,7 @@
    "topic": "probability",
    "difficulty": 3,
    "passage": "| Commute mode | Satisfied | Not satisfied | Total |\n| Car |  |  | 120 |\n| Transit |  |  | 120 |\n| Bike |  |  | 60 |\n| Total |  |  | 300 |",
-   "prompt": "A city surveyed 300 commuters about whether they are satisfied with their commute. Some entries in the table are missing. For a commuter selected at random, the probability that a transit commuter is satisfied is $\\frac{3}{4}$, and the probability that a bike commuter is satisfied is $\\frac{2}{3}$. Also, exactly $\\frac{1}{3}$ of the satisfied commuters travel by car. If a commuter who is not satisfied is selected at random, what is the probability that the commuter travels by transit?",
+   "prompt": "A city surveyed 300 commuters about whether they are satisfied with their commute. Some entries in the table are missing. If a transit commuter is selected at random, the probability that the commuter is satisfied is $\\frac{3}{4}$. If a bike commuter is selected at random, the probability that the commuter is satisfied is $\\frac{2}{3}$. Also, exactly $\\frac{1}{3}$ of the satisfied commuters travel by car. If a commuter who is not satisfied is selected at random, what is the probability that the commuter travels by transit?",
    "choices": {
     "A": "$\\frac{1}{4}$",
     "B": "$\\frac{2}{7}$",
@@ -166,49 +143,12 @@
    "source": "original"
   },
   {
-   "id": "b-probability-0249",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "passage": "| | High yield | Not high yield | Total |\n| Fertilized |  |  |  |\n| Not fertilized |  |  |  |\n| Total |  |  | 200 |",
-   "prompt": "An agronomist recorded whether each of 200 test plots was fertilized and whether it produced a high yield. Some entries in the table are missing. For a plot selected at random, the probability that a fertilized plot has a high yield is $\\frac{3}{4}$, the probability that a high-yield plot is fertilized is $\\frac{3}{5}$, and the probability that an unfertilized plot has a high yield is $\\frac{1}{3}$. If a plot that did not have a high yield is selected at random, what is the probability that it was fertilized?",
-   "choices": {
-    "A": "$\\frac{1}{4}$",
-    "B": "$\\frac{1}{10}$",
-    "C": "$\\frac{1}{5}$",
-    "D": "$\\frac{2}{5}$"
-   },
-   "answer": "C",
-   "explanation": "Let $f$ be the number of fertilized plots. Fertilized high-yield plots number $\\frac34f$, and since they are $\\frac35$ of all high-yield plots, there are $\\frac34f\\div\\frac35=\\frac54f$ high-yield plots. So unfertilized high-yield plots number $\\frac54f-\\frac34f=\\frac12f$, which must equal $\\frac13(200-f)$. Then $\\frac32f=200-f$, so $f=80$. There are 100 high-yield plots and 100 others; fertilized plots without a high yield number $80-60=20$. The probability is $\\frac{20}{100}=\\frac15$.",
-   "rationales": {
-    "A": "This is the probability that a fertilized plot did not have a high yield, which reverses the event and the condition.",
-    "B": "This divides the 20 fertilized plots without a high yield by all 200 plots instead of by the 100 plots without a high yield.",
-    "D": "This is the proportion of all plots that were fertilized, 80 of 200, which ignores the given condition about yield."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0250",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "type": "free-response",
-   "prompt": "A box contains some cards, and some of the cards are red. If two cards are selected at random with replacement (the first card is returned to the box before the second is selected), the probability that both cards are red is $\\frac{1}{9}$. If two cards are selected at random without replacement, the probability that both cards are red is $\\frac{1}{12}$. How many cards are in the box?",
-   "answer": "9",
-   "explanation": "Let $n$ be the number of cards and $r$ the number of red cards. With replacement, $\\left(\\frac{r}{n}\\right)^2=\\frac19$, so $r=\\frac{n}{3}$. Without replacement, $\\frac{r(r-1)}{n(n-1)}=\\frac1{12}$. Substituting, $\\frac{\\frac n3\\left(\\frac n3-1\\right)}{n(n-1)}=\\frac{n-3}{9(n-1)}=\\frac1{12}$, so $12(n-3)=9(n-1)$, $3n=27$, and $n=9$. Check: 3 red cards out of 9 give $\\frac19$ and $\\frac{3\\cdot2}{9\\cdot8}=\\frac1{12}$.",
-   "source": "original"
-  },
-  {
    "id": "b-probability-0251",
    "tier": "bank",
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "type": "free-response",
    "prompt": "Each of 240 students at a school chose exactly one lunch option: pasta, salad, or soup. If a student who did not choose soup is selected at random, the probability that the student chose pasta is $\\frac{2}{5}$. If a student who did not choose pasta is selected at random, the probability that the student chose soup is $\\frac{1}{2}$. How many students chose pasta?",
    "answer": "60",
@@ -267,8 +207,8 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
-   "prompt": "In a survey, each respondent was asked whether they own a car and whether they own a bike. For a respondent selected at random, the probability that a car owner also owns a bike is $\\frac{3}{8}$, and the probability that a bike owner also owns a car is $\\frac{1}{2}$. Which of the following could be the number of respondents who own a car?",
+   "difficulty": 3,
+   "prompt": "In a survey, each respondent was asked whether they own a car and whether they own a bike. If a respondent who owns a car is selected at random, the probability that the respondent also owns a bike is $\\frac{3}{8}$. If a respondent who owns a bike is selected at random, the probability that the respondent also owns a car is $\\frac{1}{2}$. Which of the following could be the number of respondents who own a car?",
    "choices": {
     "A": "$12$",
     "B": "$20$",
@@ -281,52 +221,6 @@
     "A": "With 12 car owners, $\\frac38$ of them would be $4.5$ respondents owning both, which is not a whole number of people.",
     "B": "With 20 car owners, the number owning both would be $\\frac38(20)=7.5$, which is impossible for a count of respondents.",
     "D": "With 30 car owners, the number owning both would be $11.25$ and bike owners $22.5$, neither a whole number."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0255",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "On any morning, the probability that the Route 1 bus is late is $0.3$, and whether the Route 1 bus is late is independent of whether the Route 2 bus is late. The probability that exactly one of the two buses is late on a given morning is $0.46$. On a morning when at least one of the two buses is late, what is the probability that the Route 1 bus is late?",
-   "choices": {
-    "A": "$\\frac{15}{29}$",
-    "B": "$\\frac{3}{10}$",
-    "C": "$\\frac{3}{7}$",
-    "D": "$\\frac{9}{29}$"
-   },
-   "answer": "A",
-   "explanation": "Let $q$ be the probability that the Route 2 bus is late. Exactly one late: $0.3(1-q)+0.7q=0.46$, so $0.3+0.4q=0.46$ and $q=0.4$. Then $P(\\text{both})=0.3(0.4)=0.12$ and $P(\\text{at least one})=0.3+0.4-0.12=0.58$. Since Route 1 being late is contained in at least one being late, $P(\\text{Route 1}\\mid\\text{at least one})=\\frac{0.3}{0.58}=\\frac{15}{29}$.",
-   "rationales": {
-    "B": "This is the unconditional probability that the Route 1 bus is late and ignores the information that at least one bus is late.",
-    "C": "This uses $0.3+0.4=0.7$ for the probability that at least one bus is late, forgetting to subtract the $0.12$ chance that both are late.",
-    "D": "This is the probability that only the Route 1 bus is late, $\\frac{0.18}{0.58}$, which leaves out mornings when both buses are late."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0256",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 3,
-   "prompt": "A print shop has two machines that jam independently of each other. On a given day, the probability that the first machine jams is $p$, and the probability that the second machine jams is $p+0.2$. The probability that exactly one of the two machines jams on a given day is $0.5$, and the probability that both machines jam on a given day is less than $0.3$. What is the probability that at least one machine jams on a given day?",
-   "choices": {
-    "A": "$0.65$",
-    "B": "$0.85$",
-    "C": "$0.80$",
-    "D": "$0.15$"
-   },
-   "answer": "A",
-   "explanation": "Exactly one jams with probability $p(1-(p+0.2))+(p+0.2)(1-p)=p(0.8-p)+(p+0.2)(1-p)=-2p^2+1.6p+0.2$. Setting this equal to $0.5$ gives $2p^2-1.6p+0.3=0$, so $p=\\frac{1.6\\pm\\sqrt{2.56-2.4}}{4}=\\frac{1.6\\pm0.4}{4}$, which is $0.5$ or $0.3$. If $p=0.5$, both jam with probability $0.5(0.7)=0.35$, which is not less than $0.3$; if $p=0.3$, both jam with probability $0.3(0.5)=0.15$. So $p=0.3$, and $P(\\text{at least one})=1-(0.7)(0.5)=0.65$.",
-   "rationales": {
-    "B": "This uses $p=0.5$, the other root of the equation, for which the probability that both machines jam is $0.35$, not less than $0.3$.",
-    "C": "This adds $p$ and $p+0.2$ with $p=0.3$ but does not subtract the probability that both machines jam.",
-    "D": "This is the probability that both machines jam with $p=0.3$, not the probability that at least one does."
    },
    "source": "original"
   },
@@ -352,23 +246,6 @@
     "C": "This is $\\frac{20}{830}$, which counts only people who were negative on the first test and leaves out the 100 people who were negative on the second test.",
     "D": "This is $\\frac{40}{1{,}000}$, a joint probability over all 1,000 people instead of a probability among the 930 people who were not classified as positive."
    },
-   "source": "original"
-  },
-  {
-   "id": "b-probability-0258",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "probability",
-   "difficulty": 2,
-   "type": "free-response",
-   "prompt": "Box 1 contains 10 batteries, 2 of which are dead. Box 2 contains 3 dead batteries and some number of working batteries. If all the batteries from both boxes are combined and one battery is selected at random, the probability that it is dead is $\\frac{1}{8}$. If instead one of the two boxes is chosen at random, with each box equally likely, and then one battery is selected at random from that box, what is the probability that the battery is dead?",
-   "answer": "3/20",
-   "explanation": "Let $n$ be the number of batteries in box 2. The combined bin has $10+n$ batteries, $2+3=5$ of them dead, so $\\frac{5}{10+n}=\\frac18$, giving $n=30$. Choosing a box first: the probability of a dead battery is $\\frac12\\cdot\\frac{2}{10}+\\frac12\\cdot\\frac{3}{30}=\\frac{1}{10}+\\frac{1}{20}=\\frac{3}{20}$. This is larger than $\\frac18$ because choosing a box first gives each battery in the smaller box 1 a greater chance of being picked.",
-   "accept": [
-    ".15",
-    "0.15"
-   ],
    "source": "original"
   },
   {
@@ -401,7 +278,7 @@
    "section": "math",
    "domain": "psda",
    "topic": "probability",
-   "difficulty": 2,
+   "difficulty": 3,
    "passage": "| Number of people in household | Number of households |\n| 1 | 6 |\n| 2 | 12 |\n| 3 | 10 |\n| 4 | 8 |\n| 5 | 4 |",
    "type": "free-response",
    "prompt": "The frequency table shows the number of people living in each of 40 households on a certain street. One of the people living in these households who does not live alone will be selected at random. What is the probability that the selected person lives in a household of 4 or more people?",

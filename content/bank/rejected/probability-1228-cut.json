@@ -1,0 +1,28 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0216",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An integer $x$ is selected at random from the integers 1 through 25, inclusive. What is the probability that the point $(x,\\,x^2-12x)$ lies below the line $y=2x-24$ in the $xy$-plane?",
+   "choices": {
+    "A": "$\\frac{11}{25}$",
+    "B": "$\\frac{9}{25}$",
+    "C": "$\\frac{14}{25}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The point lies below the line when $x^2-12x<2x-24$, or $x^2-14x+24<0$. Factoring gives $(x-2)(x-12)<0$, which holds when $2<x<12$. The integers that satisfy this are $3,4,\\ldots,11$, which is 9 integers. The probability is $\\frac{9}{25}$.",
+   "rationales": {
+    "A": "This uses $\\le$ and includes $x=2$ and $x=12$, where the point lies on the line rather than below it.",
+    "C": "This counts the integers outside the interval, $x=1$ and $x=13$ through $25$, where the point lies above the line.",
+    "D": "This finds the 10 integers from 2 through 11, which includes the root $x=2$ where the point is on the line."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The probability is a wrapper: all the work is solving the quadratic inequality x^2-14x+24<0 and counting integers, a task the SAT does not set, least of all in a probability question. Graphing both curves in Desmos shows the crossings at 2 and 12, so the hard label is not earned, and the only probability step is dividing 9 by 25. No small edit gives it a real probability idea."
+  }
+ ]
+}

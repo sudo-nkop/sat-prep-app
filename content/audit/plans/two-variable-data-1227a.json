@@ -1,0 +1,215 @@
+{
+ "topic": "two-variable-data",
+ "blueprints": [
+  {
+   "id": "b-two-variable-data-1001",
+   "replaces": "b-two-variable-data-0012",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a point that a line of best fit passes through as a predicted value, not as a data value.",
+   "stem": "Which statement is the best interpretation of the point $(30, 122)$ in this context?",
+   "setup": "An architecture student recorded the number of floors, $x$, and the height, $y$, in meters, of each of 25 office buildings and made a scatterplot of the data. The line of best fit for the data passes through the point $(30, 122)$. Don't give the equation of the line or any other point.",
+   "solution": "A point on the line of best fit pairs an x-value with the y-value the line predicts for it. x is the number of floors and y is the height in meters, so the key is: 'The line of best fit predicts a height of 122 meters for an office building with 30 floors.' The line need not pass through any data point, so nothing is known about an actual building with 30 floors.",
+   "traps": [
+    "Takes a point on the line for a data point -> 'One of the 25 office buildings has 30 floors and a height of 122 meters.'",
+    "Reverses the coordinates -> 'The line of best fit predicts a height of 30 meters for an office building with 122 floors.'",
+    "Reads the coordinates as a rate, as if the point were a slope -> 'The line of best fit predicts that the height increases by 122 meters for every 30 additional floors.'"
+   ],
+   "why_this_level": "Level 1: one idea, no computation. The only decision is predicted against actual, with the axes read the right way round. Keep all four statements close in length.",
+   "unlike": "0001, 0002, 0017 and 0108 interpret the slope or the y-intercept of a given equation. Here there is no equation, and an ordinary point on the line is interpreted.",
+   "review": {
+    "ok": true,
+    "note": "Repaired: dropped 'exactly' from the data-point choice, since the word flags it as wrong. One defensible answer; 122/30 is about 4 m per floor, realistic for offices. In the rationale for the rate choice, say that one point on a line doesn't give its slope."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1002",
+   "replaces": "b-two-variable-data-0010",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equation of a line of best fit for a scatterplot described in words, using the sign and rough size of the slope and the y-intercept.",
+   "stem": "Which equation is the most appropriate linear model for the data?",
+   "setup": "A mechanic measured the thickness $y$, in millimeters, of the brake pads on 40 cars whose pads had been used for $x$ thousand kilometers, where $0 \\le x \\le 40$, and made a scatterplot of the data. The points lie close to a line. Points with $x$-values near 0 have $y$-values near 12, and points with $x$-values near 40 have $y$-values near 4. Choices: $y = -0.2x + 12$ (key), $y = 0.2x + 4$, $y = -0.2x + 4$, $y = -5x + 12$.",
+   "solution": "Near x = 0 the thickness is about 12, so the y-intercept is about 12. From x = 0 to x = 40 the thickness changes by about 4 - 12 = -8, so the slope is about -8/40 = -0.2. The model is y = -0.2x + 12; check: -0.2(40) + 12 = 4.",
+   "traps": [
+    "Reads the trend from right to left, starting at 4 and rising to 12 -> $y = 0.2x + 4$",
+    "Finds the right slope but uses the thickness at x = 40 as the y-intercept -> $y = -0.2x + 4$ (it would give -4 millimeters at x = 40)",
+    "Divides the change in x by the change in y, 40/(-8) = -5 -> $y = -5x + 12$"
+   ],
+   "why_this_level": "Level 1: the start value gives the intercept and one division gives the slope, both read straight from the description. No conversion and no exact fit to check point by point.",
+   "unlike": "0024 gives a table of five snow depths with a positive slope of 3. This one has no table, a falling trend, a fractional slope and a described cloud, and the wrong choices come from reading the ends the wrong way round.",
+   "review": {
+    "ok": true,
+    "note": "Solved again: slope -8/40 = -0.2, intercept 12. Each wrong choice comes from its named slip and misses one end of the described cloud. 8 mm of wear over 40,000 km from a 12 mm pad is realistic."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1003",
+   "replaces": "b-two-variable-data-0037",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Match a scatterplot described as falling steeply and then leveling off to a decreasing exponential equation instead of a line.",
+   "stem": "Which equation is the most appropriate model for the data?",
+   "setup": "A scatterplot shows the number of views, $y$, in thousands, that a cooking video received on the day that was $x$ days after it was posted, where $0 \\le x \\le 14$. The point at $x = 0$ has a $y$-value of about 50. As $x$ increases, the $y$-values decrease quickly at first and then more and more slowly, getting close to 0 by $x = 14$. Choices: $y = 50(0.75)^x$ (key), $y = 50(1.25)^x$, $y = -3.5x + 50$, $y = 0.75(50)^x$.",
+   "solution": "A steep fall that slows and levels off near 0 is exponential decay, y = a(b)^x with 0 < b < 1. The value at x = 0 is a, so a is about 50. That leaves y = 50(0.75)^x: it gives 50 at x = 0, about 28.1 at x = 2, 15.8 at x = 4 and 0.9 at x = 14, a drop of about 22 in the first two days and very little at the end.",
+   "traps": [
+    "Matches the first and last points but ignores the curve: the line gives 50 at x = 0 and 1 at x = 14, but falls by the same 3.5 every day -> $y = -3.5x + 50$",
+    "Has the right start but takes a base greater than 1 for a decrease -> $y = 50(1.25)^x$",
+    "Swaps the starting value and the base; this starts at 0.75 and increases -> $y = 0.75(50)^x$"
+   ],
+   "why_this_level": "Level 1: the words 'quickly at first and then more and more slowly' and the start value settle the form, with no parameter to compute. The line is the one tempting choice because its end values fit.",
+   "unlike": "0020 only names the association (negative, nonlinear). 0067, 0126 and 0128 build an exponential equation from an exact table. 0033 and 0075 state the percent decrease. Here the shape of the plot decides between a line and a curve with the same ends.",
+   "review": {
+    "ok": true,
+    "note": "Computed: 50, 28.1, 15.8, 0.9 at x = 0, 2, 4, 14. The line fits both ends (50 and 1), so only the described curvature rules it out. No near match in the inventory."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1004",
+   "replaces": "b-two-variable-data-0009",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Compare actual values with the values predicted by a line of best fit when several data points share an x-value.",
+   "stem": "For how many of the 9 apartments is the actual electricity use greater than the electricity use predicted by the line of best fit?",
+   "setup": "Give this table: | Bedrooms, $x$ | Electricity use, $y$ (kilowatt-hours) | with the rows 1: 380; 1: 430; 1: 390; 2: 500; 2: 590; 2: 560; 3: 690; 3: 740; 3: 670 (nine rows, one per apartment). Text: the table shows the number of bedrooms and the electricity use last month for 9 apartments in one building. The line of best fit for the data is $y = 150x + 250$. (Checked: this is exactly the least-squares line for these nine points.) Don't use the word 'residual'.",
+   "solution": "The line gives one prediction for each number of bedrooms: 150(1) + 250 = 400, 150(2) + 250 = 550 and 150(3) + 250 = 700. Actual values above the prediction: 430 (1 bedroom); 590 and 560 (2 bedrooms); 740 (3 bedrooms). That is 4 apartments. Answer 4. The explanation should say that the prediction is a typical value for all apartments with that many bedrooms, so some are above it and some below.",
+   "traps": [
+    "Counts the apartments below the prediction (380, 390, 500, 690, 670) -> 5",
+    "Compares every value with the overall mean, 550, instead of the prediction for its own number of bedrooms (590, 560, 690, 740, 670 are above) -> 5",
+    "Counts the numbers of bedrooms that have some apartment above the line, not the apartments -> 3"
+   ],
+   "why_this_level": "Level 1: one idea, and only three substitutions with round numbers, followed by a direct comparison. No value ties with its prediction, so nothing turns on 'greater than' against 'at least'.",
+   "unlike": "0045 asks for a percent of five players who all have different x-values, 0053 and 0081 ask which point is farthest from the line. Here x-values repeat, so one prediction serves several apartments, and the answer is a plain count.",
+   "review": {
+    "ok": true,
+    "note": "Computed: the least-squares line is y = 150x + 250 and exactly 4 values are above it, with no ties. Realistic monthly use."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1005",
+   "replaces": "b-two-variable-data-0078",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Judge how well a drawn line fits a scatterplot and adjust its equation so that the points lie evenly around it.",
+   "stem": "Which equation is the most appropriate linear model for the data?",
+   "setup": "A restaurant manager made a scatterplot of the distance $x$, in kilometers, and the delivery time $y$, in minutes, for 30 deliveries with distances from 1 to 10 kilometers. The manager drew the line $y = 3x + 12$ on the scatterplot. For short, medium, and long distances alike, the data points are spread evenly between 4 and 8 minutes above the line. Choices: $y = 3x + 18$ (key), $y = 3x + 20$, $y = 3x + 6$, $y = 9x + 12$.",
+   "solution": "The gap between the points and the line is the same at every distance, so the slope 3 already matches the trend; only the height of the line is wrong. The points lie from 4 to 8 minutes above it, evenly spread, so moving the line up by the middle amount, 6, puts points on both sides: y = 3x + 12 + 6 = 3x + 18. Relative to this line the points run from 2 minutes below to 2 minutes above.",
+   "traps": [
+    "Moves the line up to the highest points, by 8, so that every point is on or below it -> $y = 3x + 20$",
+    "Moves the line the wrong way, subtracting 6 because the line 'misses' by 6 -> $y = 3x + 6$",
+    "Adds the 6 minutes to the slope instead of the constant; the change would then grow with distance, to 60 minutes at 10 kilometers -> $y = 9x + 12$"
+   ],
+   "why_this_level": "Level 2: needs two decisions, that a constant gap means the slope stays, and that the best line runs through the middle of the band and not along its edge. Both have a listed wrong choice.",
+   "unlike": "0182, 0193, 0251, 0260 and 0265 are algebra with residuals. None asks how to improve a badly placed line. 0024 picks a line from a table; here the starting line is given and the pattern of the misses decides.",
+   "review": {
+    "ok": true,
+    "note": "Checked: a constant gap keeps slope 3, and the middle of 4 to 8 is 6, giving 3x + 18 with points 2 below to 2 above. 3x + 20 leaves every point on or below the line, so it isn't defensible. Keep 'spread evenly' in the wording."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1006",
+   "replaces": "b-two-variable-data-0111",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Estimate the slope of a line of best fit from points on the line, not from data points near it, and give it its meaning.",
+   "stem": "Based on the line of best fit, what is the predicted increase in the length of a stop, in seconds, for each additional passenger who boards?",
+   "setup": "For 60 stops on a subway line, a scatterplot shows the number of passengers who boarded a train, $x$, and the length of the stop, $y$, in seconds. At one stop, 10 passengers boarded and the stop lasted 29 seconds. At another stop, 50 passengers boarded and the stop lasted 53 seconds. The line of best fit for the data passes through the points $(10, 32)$ and $(50, 48)$. Keep the two actual stops before the line in the text. Choices: 0.4 (key), 0.6, 0.96, 2.5.",
+   "solution": "The predicted increase per additional passenger is the slope of the line of best fit, so use the two points on the line: (48 - 32)/(50 - 10) = 16/40 = 0.4 second per passenger. The two actual stops are off the line, one 3 seconds below it and one 5 seconds above it, so they don't give its slope.",
+   "traps": [
+    "Uses the two actual stops, (53 - 29)/(50 - 10) = 24/40 -> 0.6",
+    "Divides the change in passengers by the change in time, 40/16 -> 2.5",
+    "Divides the two coordinates of one point on the line, 48/50, as if the line passed through the origin -> 0.96"
+   ],
+   "why_this_level": "Level 2: the student must see that 'predicted increase for each additional passenger' is a slope, and must pick the right pair of points from two pairs with the same x-values. Using the data gives a listed choice.",
+   "unlike": "0022 gives only two points on the line and asks for a prediction at x = 10; c-two-variable-data-005 asks for an actual value from a stated difference. Here competing data points are present and the slope itself is asked for in context.",
+   "review": {
+    "ok": true,
+    "note": "Repaired the stem: 0.4 is exact, so 'closest to' was replaced by 'what is the predicted increase'. Recomputed 16/40 = 0.4, 24/40 = 0.6, 48/50 = 0.96, 40/16 = 2.5."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1007",
+   "replaces": "b-two-variable-data-0079",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn a predicted change stated for several units of x, together with one predicted value, into the constant term of the line.",
+   "stem": "What is the value of $b$?",
+   "setup": "An energy company studied houses with attic insulation from 4 to 30 centimeters thick. The line of best fit $y = mx + b$, where $m$ and $b$ are constants, models a house's monthly heating cost $y$, in dollars, when the insulation is $x$ centimeters thick. According to the model, the predicted monthly heating cost decreases by $\\$6$ for every 4-centimeter increase in thickness, and the predicted cost for a house with insulation 10 centimeters thick is $\\$95$.",
+   "solution": "The slope is the change per 1 centimeter: m = -6/4 = -1.5. The line passes through (10, 95), so 95 = -1.5(10) + b and b = 95 + 15 = 110. Another way: going from x = 10 back to x = 0 is 10/4 = 2.5 steps of 4 centimeters, so the prediction rises by 2.5(6) = 15, to 110. Answer 110.",
+   "traps": [
+    "Uses 6 as the change per centimeter, 95 + 6(10) -> 155",
+    "Uses a positive slope, 95 - 1.5(10) -> 80",
+    "Takes the predicted cost at x = 10 for the constant term -> 95"
+   ],
+   "why_this_level": "Level 2: two steps, changing a rate over 4 units to a unit rate and then working back from x = 10 to x = 0. A slip in either gives a believable wrong entry.",
+   "unlike": "0226 also states a slope over several units but asks for which inputs the prediction exceeds the input (level 3). 0022 gives two points. 0023, 0106 and the cut 0107 and 0111 multiply a known slope by a change in x; here the slope has to be found first and used to work back to the constant.",
+   "review": {
+    "ok": true,
+    "note": "Solved both ways: m = -1.5, b = 110. Wrong entries 155, 80 and 95 each follow from the named slip. The unit-rate step sets it apart from 0022 and 0226."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1008",
+   "replaces": "b-two-variable-data-0068",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose between a linear and an exponential model from an approximate table whose x-values are unevenly spaced.",
+   "stem": "Which choice best describes an appropriate model for the relationship between $x$ and $y$?",
+   "setup": "Give this table: | Weeks, $x$ | Pages scanned, $y$ (hundreds) | with the rows 0: 20; 1: 26; 3: 37; 6: 57; 10: 79. Text: a town archive is scanning its old newspapers. The table shows the total number of pages scanned, $y$, in hundreds, $x$ weeks after a new scanner was installed. Choices: 'Linear, with $y$ increasing by about 6 per week' (key); 'Linear, with $y$ increasing by about 15 per week'; 'Exponential, with $y$ increasing by about 30% per week'; 'Exponential, with $y$ increasing by about 41% per week'. Keep this parallel form.",
+   "solution": "Divide each change in y by the change in x: 6/1 = 6, 11/2 = 5.5, 20/3 which is about 6.7, and 22/4 = 5.5. The rate per week stays close to 6 while y grows from 20 to 79, so a linear model with a slope of about 6 is appropriate; y = 6x + 20 gives 20, 26, 38, 56 and 80. A 30% weekly increase would give about 20(1.3)^10 = 276 in week 10, far more than 79.",
+   "traps": [
+    "Sees the changes from row to row (6, 11, 20, 22) growing and overlooks the uneven steps in x, then takes the percent from the first two rows, 26/20 = 1.3 -> 'Exponential, with $y$ increasing by about 30% per week'",
+    "Averages the four row-to-row changes, (79 - 20)/4 = 14.75, instead of dividing by the 10 weeks -> 'Linear, with $y$ increasing by about 15 per week'",
+    "Sees fairly similar row-to-row ratios (1.30, 1.42, 1.54, 1.39) and treats each row as one week; the typical factor is about 1.41 -> 'Exponential, with $y$ increasing by about 41% per week'"
+   ],
+   "why_this_level": "Level 2: the student must adjust for the step in x before comparing changes. Both the growing row-to-row changes and the similar row-to-row ratios point to a wrong choice.",
+   "unlike": "0031, 0032, c-two-variable-data-003 and 0110 have equal steps and exact patterns, so the differences or ratios can be read down the column. 0066 has equal 4-day steps. Here the steps are 1, 2, 3 and 4 and the data are only approximately linear.",
+   "review": {
+    "ok": true,
+    "note": "Computed: rates 6, 5.5, 6.7, 5.5 per week; least-squares slope 5.95. Row ratios average 1.41. Even the end-to-end exponential rate (about 15% a week) misses the middle rows, and it isn't a choice, so one answer stands."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1009",
+   "replaces": "b-two-variable-data-0093",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Match a scatterplot described as rising and then falling to a quadratic equation, using the direction of opening, the starting value and the position of the peak.",
+   "stem": "Which equation is the most appropriate model for the data?",
+   "setup": "A botanical garden opens for a 24-week season. A scatterplot shows the number of visitors, $y$, on a typical day $x$ weeks after opening day, where $0 \\le x \\le 24$. The $y$-values are near 180 when $x$ is near 0, increase to a maximum of about 900 when $x$ is near 12, and then decrease to about 180 when $x$ is near 24. Choices: $y = -5x^2 + 120x + 180$ (key), $y = 5x^2 - 120x + 900$, $y = -5x^2 - 120x + 180$, $y = -5x^2 + 120x + 900$.",
+   "solution": "The values rise and then fall, so the parabola opens downward and the coefficient of x^2 is negative. At x = 0 the model must give about 180, so the constant term is 180. The peak must be near x = 12: for y = -5x^2 + 120x + 180 the vertex is at x = -120/(2(-5)) = 12, with y = -720 + 1,440 + 180 = 900, and at x = 24 the value is 180 again. All three features match.",
+   "traps": [
+    "Uses the maximum as the constant term, so the model starts at 900 and reaches 1,620 at x = 12 -> $y = -5x^2 + 120x + 900$",
+    "Checks only the opening and the start; the vertex is at x = -12, so the values fall from the first day -> $y = -5x^2 - 120x + 180$",
+    "Finds a parabola with its turning point at x = 12 but opening upward, so 180 is a minimum -> $y = 5x^2 - 120x + 900$"
+   ],
+   "why_this_level": "Level 2: three features have to agree, and each wrong choice matches at least one of them. A graphing calculator helps, but the student must first turn the description into what to look for.",
+   "unlike": "0071, 0091, 0092 and 0151 give one quadratic and ask for or interpret its vertex. 0230 and 0232 are hard comparisons of constants. Here no equation is given first; the student chooses it from the shape of the data.",
+   "review": {
+    "ok": true,
+    "note": "Computed all four at x = 0, 12, 24: only the key gives 180, 900, 180. Each wrong choice misses a different feature. Desmos can confirm it, which is fine at level 2."
+   }
+  },
+  {
+   "id": "b-two-variable-data-1010",
+   "replaces": "b-two-variable-data-0231",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the ratio of two predicted values at inputs given in terms of a constant to find where a linear model reaches 0.",
+   "stem": "According to the model, after how many hours of cooking, in terms of $k$, will the tank be empty?",
+   "setup": "The owner of a food truck recorded the mass of propane left in a tank at several times and used a line of best fit to model the mass $y$, in kilograms, after $x$ hours of cooking. The predicted mass after $k$ hours of cooking is 3 times the predicted mass after $5k$ hours of cooking, where $k$ is a positive constant. Choices: $6k$, $7k$ (key), $\\frac{15k}{2}$, $9k$.",
+   "solution": "Let p be the predicted mass after 5k hours; then the predicted mass after k hours is 3p. From x = k to x = 5k, a span of 4k hours, the mass falls by 3p - p = 2p, so it falls by p in every 2k hours. At x = 5k the mass left is p, so the tank is empty 2k hours later, at x = 5k + 2k = 7k. Check with k = 1 and p = 10: the line through (1, 30) and (5, 10) has slope -5 and reaches 0 at x = 7.",
+   "traps": [
+    "The shortcut that fails: 4k hours use two-thirds of the propane, so all of it lasts 4k / (2/3) = 6k. That time is counted from x = k, not from x = 0 -> $6k$",
+    "Divides the drop of 2p by 5k hours, the reading at the later time, instead of the 4k hours between the two times, so p takes 5k/2 more hours: 5k + 5k/2 -> $\\frac{15k}{2}$",
+    "Assumes the last part of the propane takes as long as the drop from 3p to p, another 4k hours: 5k + 4k -> $9k$"
+   ],
+   "why_this_level": "Level 3: two quantities are unknown (k and the predicted mass), the ratio has to be turned into a rate, and the answer is in terms of k. The natural two-thirds shortcut lands on 6k because it forgets the k hours before the first reading. There is no long arithmetic.",
+   "unlike": "0195 has numerical days, an increasing length and a second condition that fixes the line; 0194 compares percent changes; 0183 rewrites constants for a new starting year. Here nothing fixes the amounts, only the ratio, and the x-intercept is asked for in terms of k.",
+   "review": {
+    "ok": true,
+    "note": "Solved again: 7k (k = 1: (1, 3) and (5, 1) reach 0 at x = 7). 6k, 15k/2 and 9k follow from the named slips, and the two-thirds shortcut does fail. Compared with 0195: a similar ratio condition, but there an equation is fixed by a second condition; here an intercept in terms of k is asked for."
+   }
+  }
+ ]
+}

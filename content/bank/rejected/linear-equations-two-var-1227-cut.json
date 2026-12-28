@@ -1,0 +1,1071 @@
+{
+ "questions": [
+  {
+   "id": "c-linear-equations-two-var-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A store sells notebooks for $\\$3$ each and binders for $\\$5$ each. Paulo spent exactly $\\$47$ on notebooks and binders and bought at least one of each. If he bought more binders than notebooks, how many binders did he buy?",
+   "type": "free-response",
+   "answer": "7",
+   "explanation": "Solve $3n + 5b = 47$ with positive integers. Since $47 - 5b$ must be a positive multiple of 3, try values: $b = 1$ gives $n = 14$, $b = 4$ gives $n = 9$, $b = 7$ gives $n = 4$. ($b = 2, 3, 5, 6, 8, 9$ fail, and $b \\ge 10$ leaves too little.) Only $b = 7, n = 4$ has more binders than notebooks, so he bought 7 binders.",
+   "source": "original",
+   "reject_reason": "[template, not-sat-style] Third question in the skill that gives two item sizes and an exact total and asks for the only whole-number pair, after b-0094 (7b + 11n = 100) and b-0101 (25p + 40v = 400), which have one solution without extra help. Here 3n + 5b = 47 has three solutions, so a fifth condition (more binders than notebooks) is bolted on, and the only route is listing cases, which the exam doesn't ask for."
+  },
+  {
+   "id": "c-linear-equations-two-var-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A theater sold adult tickets for $\\$14$ each and child tickets for $\\$9$ each, and ticket sales totaled exactly $\\$1,000$. Which of the following could be the number of child tickets sold?",
+   "choices": {
+    "A": "$38$",
+    "B": "$50$",
+    "C": "$45$",
+    "D": "$40$"
+   },
+   "answer": "A",
+   "explanation": "Let $a$ be the number of adult tickets and $c$ the number of child tickets, so $14a + 9c = 1000$. Because $a$ must be a whole number, $1000 - 9c$ must be a nonnegative multiple of 14. For $c = 38$: $1000 - 342 = 658 = 14 \\times 47$, so $a = 47$ works. Check: $14(47) + 9(38) = 658 + 342 = 1000$.",
+   "rationales": {
+    "B": "With 50 child tickets, $1000 - 450 = 550$, and $550 \\div 14 \\approx 39.3$ is not a whole number of adult tickets.",
+    "C": "With 45 child tickets, $1000 - 405 = 595$, and $595 \\div 14 = 42.5$ is not a whole number of adult tickets.",
+    "D": "With 40 child tickets, $1000 - 360 = 640$, and $640 \\div 14 \\approx 45.7$ is not a whole number of adult tickets."
+   },
+   "source": "original",
+   "reject_reason": "[template, weak-distractors] Same 'exact total, which could be the number' question as b-0008, b-0093, b-0108 and b-0166, and b-0166 is also about two kinds of play tickets. With 14, 9 and 1,000 there is no structure to notice, only four trial divisions by 14, and the wrong choices 40, 45 and 50 come from no mistake a student would make."
+  },
+  {
+   "id": "c-linear-equations-two-var-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "The equation $12x + 8y = 96$ represents the possible numbers of hours, $x$, that Dana tutors at $\\$12$ per hour and hours, $y$, that she babysits at $\\$8$ per hour to earn $\\$96$. If Dana babysits for 4.5 hours, how many hours does she tutor?",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Substitute $y = 4.5$: $12x + 8(4.5) = 96$, so $12x + 36 = 96$. Subtract 36: $12x = 60$. Divide by 12: $x = 5$. Dana tutors for 5 hours, earning $\\$60$, plus $\\$36$ from babysitting, for $\\$96$ in all.",
+   "source": "original",
+   "reject_reason": "[template, language] Puts one known amount into a two-rate total and solves for the other, the same single step as the baker (c-005), the bake sale with its equation given (b-0014), the cupcake boxes (b-0020) and the fertilizer (b-0067). It is the weakest of them: the stem squeezes both variables into one clause that has to be read twice, 'the possible numbers of hours, x, that Dana tutors at $12 per hour and hours, y, that she babysits'."
+  },
+  {
+   "id": "c-linear-equations-two-var-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $3x + ky = 12$, where $k$ is a positive constant, has an $x$-intercept that is twice its $y$-intercept. What is the slope of the graph?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$-\\frac{1}{2}$",
+    "D": "$-2$"
+   },
+   "answer": "C",
+   "explanation": "The $x$-intercept is $\\frac{12}{3} = 4$ and the $y$-intercept is $\\frac{12}{k}$. Since $4 = 2 \\cdot \\frac{12}{k}$, $k = 6$. The line $3x + 6y = 12$ passes through $(4, 0)$ and $(0, 2)$, so its slope is $\\frac{2 - 0}{0 - 4} = -\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This uses the coefficient of $x$ as the slope without dividing by $k$ or changing the sign appropriately.",
+    "B": "This drops the negative sign; a line with positive intercepts on both axes falls from left to right.",
+    "D": "This is the reciprocal of the slope, run over rise."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-explanation] b-0142 asks the same question about ax + by = c: the x-intercept is twice the y-intercept, find the slope, answer -1/2. That version is better, because there is no k to solve for and the student has to see that only the ratio of the intercepts matters. The rationale for -3 is also wrong: it says the sign wasn't changed, but the coefficient of x is +3, so the sign was changed and only the division by k was skipped."
+  },
+  {
+   "id": "b-linear-equations-two-var-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "Ines earns $\\$15$ per hour tutoring and $\\$12$ per hour at a bookstore. Last month she earned exactly $\\$300$ from the two jobs, working a whole number of hours at each job and at least 1 hour at each. How many different combinations of tutoring hours and bookstore hours are possible?",
+   "choices": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$6$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "If $t$ is tutoring hours and $b$ is bookstore hours, $15t + 12b = 300$, which simplifies to $5t + 4b = 100$. Since $4b$ and 100 are multiples of 4, $5t$ must be too, so $t$ is a multiple of 4. With $t \\ge 1$ and $b \\ge 1$: $t = 4, 8, 12, 16$ give $b = 20, 15, 10, 5$. That is 4 combinations.",
+   "rationales": {
+    "B": "Counts one of the combinations with 0 hours at a job, such as 20 hours tutoring and 0 at the bookstore.",
+    "C": "Includes both zero-hour combinations, $(0, 25)$ and $(20, 0)$, which break the at-least-1-hour condition.",
+    "D": "Counts every even number of tutoring hours from 2 to 16, but $12b = 300 - 15t$ needs $t$ to be a multiple of 4."
+   },
+   "source": "original",
+   "reject_reason": "[template, not-sat-style] Counts the whole-number solutions of a linear equation, which b-0162 (7x + 4y = 100, with the same multiple-of-4 step) and b-0236 (pens and notebooks) already do. The exam doesn't ask how many combinations are possible: the work is a divisibility argument plus chasing cases under five conditions (two pay rates, the total, whole hours, at least 1 hour at each job)."
+  },
+  {
+   "id": "b-linear-equations-two-var-0166",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A school play sells student tickets for $\\$6$ each and adult tickets for $\\$9$ each. One performance earned exactly $\\$252$ from ticket sales, with at least one student ticket sold. Which of the following could NOT be the number of adult tickets sold?",
+   "choices": {
+    "A": "$4$",
+    "B": "$21$",
+    "C": "$16$",
+    "D": "$26$"
+   },
+   "answer": "B",
+   "explanation": "With $s$ student and $a$ adult tickets, $6s + 9a = 252$, or $2s + 3a = 84$ after dividing by 3. Since $2s$ and 84 are even, $3a$ must be even, so $a$ must be even. With $a = 21$, $6s = 252 - 189 = 63$ and $s = 10.5$, which is not a whole number of tickets.",
+   "rationales": {
+    "A": "Four adult tickets bring in $\\$36$, leaving $\\$216$, which is exactly 36 student tickets, so 4 is possible.",
+    "C": "Sixteen adult tickets bring in $\\$144$, leaving $\\$108$ for 18 student tickets, so 16 is possible.",
+    "D": "Twenty-six adult tickets bring in $\\$234$, leaving $\\$18$ for 3 student tickets, so 26 is possible."
+   },
+   "source": "original",
+   "reject_reason": "[template] Whole-number solutions of ax + by = c with a ticket story is already asked many times; the 12-seat and 18-seat rows question even reduces to the same 2x + 3y parity argument. The key 21 is also the only odd choice, so it stands out without any work."
+  },
+  {
+   "id": "b-linear-equations-two-var-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In a sediment core, a silt layer built up at 0.3 millimeter per year for $x$ years and a clay layer built up at 2 centimeters per century for $y$ years. The two layers are 60 centimeters thick in total. Which equation represents this situation?",
+   "choices": {
+    "A": "$3x + 2y = 6{,}000$",
+    "B": "$3x + 2y = 60$",
+    "C": "$3x + 200y = 6{,}000$",
+    "D": "$30x + 2y = 6{,}000$"
+   },
+   "answer": "A",
+   "explanation": "Use centimeters per year. Silt: 0.3 millimeter is 0.03 centimeter, so $0.03x$. Clay: 2 centimeters per 100 years is 0.02 centimeter per year, so $0.02y$. Then $0.03x + 0.02y = 60$, and multiplying by 100 gives $3x + 2y = 6{,}000$.",
+   "rationales": {
+    "B": "Gets the per-year rates in the right ratio but does not scale the 60-centimeter total along with them.",
+    "C": "Treats 2 centimeters per century as 2 centimeters per year, a factor of 100 too large.",
+    "D": "Reads 0.3 millimeter as 0.3 centimeter, making the silt rate 10 times too large."
+   },
+   "source": "original",
+   "reject_reason": "[template] Writing ax + by = total after converting mismatched units is already covered by the grams and kilograms, ounces and pounds, and miles per hour and minutes questions. This one only stacks more conversions (millimeters per year against centimeters per century) and reuses the silt-and-clay core story of 0158."
+  },
+  {
+   "id": "b-linear-equations-two-var-0172",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "Sound travels about 1.5 kilometers per second in seawater and 0.34 kilometer per second in air. A sound signal covers 6 kilometers in total, traveling $w$ seconds through water and $a$ seconds through air, so $1.5w + 0.34a = 6$. Which equation gives $a$ in terms of $w$?",
+   "choices": {
+    "A": "$a = \\frac{6 - 0.34w}{1.5}$",
+    "B": "$a = \\frac{300 - 75w}{17}$",
+    "C": "$a = \\frac{75w - 300}{17}$",
+    "D": "$a = 0.34(6 - 1.5w)$"
+   },
+   "answer": "B",
+   "explanation": "Subtract $1.5w$ from both sides: $0.34a = 6 - 1.5w$. Divide by 0.34: $a = \\frac{6 - 1.5w}{0.34}$. Multiplying the numerator and denominator by 50 gives $a = \\frac{300 - 75w}{17}$.",
+   "rationales": {
+    "A": "Swaps the roles of the two speeds, isolating as if $a$ were multiplied by 1.5 and $w$ by 0.34.",
+    "C": "Flips the sign when moving $1.5w$ across the equals sign, so $a$ would grow as $w$ grows.",
+    "D": "Multiplies by 0.34 instead of dividing by it in the final step of isolating $a$."
+   },
+   "source": "original",
+   "reject_reason": "[template] The equation is given, so the task is only the routine rearranging of a linear equation for one variable, which three other questions already drill. The extra difficulty is clearing awkward decimals by multiplying by 50, which is arithmetic and not reasoning."
+  },
+  {
+   "id": "b-linear-equations-two-var-0186",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the equation $ax + (a - 1)y = 12$, $a$ is an integer other than 0 and 1. For how many values of $a$ are both the $x$-intercept and the $y$-intercept of the graph in the $xy$-plane at points with integer coordinates?",
+   "answer": "6",
+   "explanation": "The $x$-intercept is $\\left(\\frac{12}{a}, 0\\right)$ and the $y$-intercept is $\\left(0, \\frac{12}{a - 1}\\right)$, so both $a$ and $a - 1$ must be divisors of 12: $\\pm1, \\pm2, \\pm3, \\pm4, \\pm6, \\pm12$. Consecutive pairs $(a - 1, a)$ of divisors are $(1, 2)$, $(2, 3)$, $(3, 4)$, $(-2, -1)$, $(-3, -2)$ and $(-4, -3)$; the pair $(-1, 0)$ is excluded because $a \\ne 0$. So $a$ can be $2, 3, 4, -1, -2$ or $-3$: 6 values. Negative divisors are easy to miss.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] This is a number-theory contest puzzle: list all positive and negative divisors of 12, find consecutive pairs and count them. The line only supplies the two fractions, and the SAT never asks for a count of integer parameters by divisor cases."
+  },
+  {
+   "id": "b-linear-equations-two-var-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the graph of $x + ky = k - 4$, where $k$ is a constant, contains no point $(x, y)$ for which $x$ and $y$ are both positive. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$0 \\le k \\le 4$",
+    "B": "$k \\le 4$",
+    "C": "$0 < k < 4$",
+    "D": "$k \\ge 4$"
+   },
+   "answer": "A",
+   "explanation": "If $k = 0$, the graph is the vertical line $x = -4$, which never has $x > 0$. If $k \\ne 0$, the slope is $-\\frac{1}{k}$ and the $x$-intercept is $k - 4$. For $k < 0$ the slope is positive, and a line with positive slope always reaches points with both coordinates positive, so those $k$ fail. For $k > 0$ the line falls, so it avoids Quadrant I exactly when its $x$-intercept $k - 4$ is at most 0, that is, $k \\le 4$; at $k = 4$ the line $x + 4y = 0$ passes through the origin, which does not have positive coordinates. So $0 \\le k \\le 4$.",
+   "rationales": {
+    "B": "This uses only the intercept condition $k - 4 \\le 0$ and misses that every negative $k$ gives a rising line that enters Quadrant I.",
+    "C": "This excludes the endpoints, but $k = 0$ gives the line $x = -4$ and $k = 4$ gives a line through the origin; neither has a point with both coordinates positive.",
+    "D": "This reverses the intercept condition; for $k > 4$ the line falls from a positive $y$-intercept, so it passes through Quadrant I."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The solution is case chasing: negative, zero and positive k are treated separately, and the choice turns on two degenerate endpoints, the vertical line at k = 0 and the line through the origin at k = 4. The condition is also stated in a contorted way the exam would not use."
+  },
+  {
+   "id": "b-linear-equations-two-var-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A line in the $xy$-plane passes through the points $(-3, 2)$ and $(6, k)$, where $k$ is an integer and $-10 \\le k \\le 10$. For how many values of $k$ does the line pass through exactly three of the four quadrants?",
+   "choices": {
+    "A": "$21$",
+    "B": "$19$",
+    "C": "$20$",
+    "D": "$18$"
+   },
+   "answer": "B",
+   "explanation": "A line that is neither horizontal nor vertical passes through exactly three quadrants unless it passes through the origin, in which case it passes through only two. A horizontal line off the $x$-axis passes through two quadrants. This line is never vertical. It is horizontal when $k = 2$ (the line $y = 2$, in Quadrants I and II). It passes through the origin when $(6, k)$ is on the line $y = -\\frac{2}{3}x$, so $k = -4$. Of the 21 integers from $-10$ to 10, those two are excluded, leaving 19.",
+   "rationales": {
+    "A": "This counts every integer from $-10$ to 10, assuming every non-vertical line passes through three quadrants.",
+    "C": "This removes only one exceptional case, missing either the horizontal line at $k = 2$ or the line through the origin at $k = -4$.",
+    "D": "This also excludes $k = 0$, but a line through $(6, 0)$ that is not through the origin still passes through three quadrants."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest counting puzzle: the student counts 21 integers and removes two hidden exceptions, the horizontal line at k = 2 and the line through the origin at k = -4. The wrong choices 18, 20 and 21 only measure how many exceptions were spotted, and the SAT does not count parameter values this way."
+  },
+  {
+   "id": "b-linear-equations-two-var-0061",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "At a wildlife rescue center, each heron eats 400 grams of fish per day and each otter eats 1.2 kilograms of fish per day. On one day, the center's herons and otters eat exactly 36 kilograms of fish in all. If $h$ is the number of herons and $t$ is the number of otters, which equation represents this situation? (1 kilogram = 1,000 grams)",
+   "choices": {
+    "A": "$400h + 1{,}200t = 36{,}000$",
+    "B": "$400h + 1.2t = 36$",
+    "C": "$400h + 1{,}200t = 36$",
+    "D": "$1{,}200h + 400t = 36{,}000$"
+   },
+   "answer": "A",
+   "explanation": "Put everything in grams. Each heron eats 400 grams, so $h$ herons eat $400h$ grams. Each otter eats 1.2 kilograms, which is $1.2 \\times 1{,}000 = 1{,}200$ grams, so $t$ otters eat $1{,}200t$ grams. The total is 36 kilograms, or $36{,}000$ grams. So $400h + 1{,}200t = 36{,}000$.",
+   "rationales": {
+    "B": "This mixes units: the heron rate is in grams while the otter rate and the total are in kilograms, so the terms cannot be added.",
+    "C": "Both rates were converted to grams, but the 36-kilogram total was left in kilograms, so the two sides use different units.",
+    "D": "The rates are attached to the wrong animals; each heron eats 400 grams, not 1,200 grams, per day."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same task as three other set-up items: write ax + by = c when one rate is in a different unit from the total. 0131 (ounces and pounds) and 0124 (cents and dollars) do it better, because their choices also need simplifying."
+  },
+  {
+   "id": "b-linear-equations-two-var-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A line in the $xy$-plane has an $x$-intercept of $(6, 0)$ and a $y$-intercept of $(0, -4)$. Which equation represents the line?",
+   "choices": {
+    "A": "$3x - 2y = 12$",
+    "B": "$2x - 3y = 12$",
+    "C": "$-2x + 3y = 12$",
+    "D": "$2x + 3y = 12$"
+   },
+   "answer": "B",
+   "explanation": "Test the intercepts. In $2x - 3y = 12$, setting $y = 0$ gives $2x = 12$, so $x = 6$, giving $(6, 0)$. Setting $x = 0$ gives $-3y = 12$, so $y = -4$, giving $(0, -4)$. Both intercepts match, so $2x - 3y = 12$ is the line.",
+   "rationales": {
+    "A": "This swaps the coefficients. Its intercepts are $(4, 0)$ and $(0, -6)$, so the intercept values trade places.",
+    "C": "Every sign is flipped on the left side, which moves the intercepts to $(-6, 0)$ and $(0, 4)$.",
+    "D": "This has the correct $x$-intercept $(6, 0)$, but its $y$-intercept is $(0, 4)$ because the sign of the $y$-term is wrong."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] 0128 uses the same intercepts (6, 0) and (0, -4) and lists the same four coefficient sets (2,-3), (3,-2), (-2,3) and (2,3) with 12. Whoever has done one has done the other."
+  },
+  {
+   "id": "b-linear-equations-two-var-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A crafter makes bracelets that use 7 beads each and necklaces that use 11 beads each. She uses exactly 100 beads and makes at least one bracelet and at least one necklace. How many necklaces does she make?",
+   "answer": "4",
+   "explanation": "Let $b$ be bracelets and $n$ necklaces: $7b + 11n = 100$. Try whole values of $n$ from 1 to 9 and see whether $100 - 11n$ is a multiple of 7: the remainders are 89, 78, 67, 56, 45, 34, 23, 12, 1, and only $56 = 7 \\times 8$ works, at $n = 4$. So she makes 4 necklaces and 8 bracelets.",
+   "source": "original",
+   "reject_reason": "[template] Finds the only positive whole-number solution of 7b + 11n = 100 by trying up to nine values, as its own explanation does. 0101 already asks for a unique solution and 0162 covers integer points on 7x + 4y = 100; this adds only trial and error."
+  },
+  {
+   "id": "b-linear-equations-two-var-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Points $(x, y)$ lie on the graph of $2x + 5y = 40$ in the $xy$-plane. If the value of $x$ increases by 3, how does the value of $y$ change?",
+   "choices": {
+    "A": "It increases by $\\frac{6}{5}$.",
+    "B": "It decreases by $\\frac{15}{2}$.",
+    "C": "It decreases by $\\frac{2}{5}$.",
+    "D": "It decreases by $\\frac{6}{5}$."
+   },
+   "answer": "D",
+   "explanation": "Solve for $y$: $y = -\\frac{2}{5}x + 8$, so the slope is $-\\frac{2}{5}$. Each increase of 1 in $x$ changes $y$ by $-\\frac{2}{5}$, so an increase of 3 changes $y$ by $3 \\cdot \\left(-\\frac{2}{5}\\right) = -\\frac{6}{5}$. Equivalently, $2(3) + 5\\,\\Delta y = 0$ gives $\\Delta y = -\\frac{6}{5}$.",
+   "rationales": {
+    "A": "The direction is wrong; with both coefficients positive, a larger $x$ must be balanced by a smaller $y$.",
+    "B": "This uses the reciprocal slope $-\\frac{5}{2}$; the slope of $2x + 5y = 40$ is $-\\frac{2}{5}$.",
+    "C": "This is the change for an increase of 1 in $x$; the increase here is 3, so multiply the slope by 3."
+   },
+   "source": "original",
+   "reject_reason": "[template] Slope times a given change in one variable, with new numbers only. 0104 (y rises by 2) and 0109 (x rises by 4) ask the same question in almost the same words, and 0113 repeats it with p and p + 4."
+  },
+  {
+   "id": "b-linear-equations-two-var-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "The point $(k, k - 4)$ lies on the graph of $5x - 3y = 20$ in the $xy$-plane. What is the value of $k$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$12$",
+    "C": "$16$",
+    "D": "$8$"
+   },
+   "answer": "A",
+   "explanation": "Substitute $x = k$ and $y = k - 4$: $5k - 3(k - 4) = 20$. Distribute: $5k - 3k + 12 = 20$, so $2k + 12 = 20$, $2k = 8$, and $k = 4$. Check: the point is $(4, 0)$, and $5(4) - 3(0) = 20$.",
+   "rationales": {
+    "B": "This forgets to distribute $-3$ to the $-4$, writing $5k - 3k - 4 = 20$ instead of $5k - 3k + 12 = 20$.",
+    "C": "This distributes with the wrong sign, writing $-12$ instead of $+12$, since $-3 \\cdot (-4) = +12$.",
+    "D": "This reaches $2k = 8$ correctly but stops before dividing by 2."
+   },
+   "source": "original",
+   "reject_reason": "[template] Substitute a point written in one unknown into a line and solve a one-variable equation. 0103 with (t + 1, 3t) and 0123 with (k, 2k) on 5x - 3y = 14 are the same task with other numbers."
+  },
+  {
+   "id": "b-linear-equations-two-var-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A carpool program uses cars that carry 4 riders and vans that carry 7 riders. On a field trip, every seat is filled and $4c + 7v = 84$, where $c$ is the number of cars and $v$ is the number of vans. If the program uses 4 more vans but still carries exactly 84 riders with every seat filled, how must the number of cars change?",
+   "choices": {
+    "A": "It decreases by 4.",
+    "B": "It decreases by 7.",
+    "C": "It decreases by 28.",
+    "D": "It increases by 7."
+   },
+   "answer": "B",
+   "explanation": "Four more vans carry $4 \\times 7 = 28$ more riders. To keep the total at 84, the cars must carry 28 fewer riders, which is $28 \\div 4 = 7$ fewer cars. In the equation, $4\\,\\Delta c + 7(4) = 0$ gives $\\Delta c = -7$.",
+   "rationales": {
+    "A": "This matches the change in vans one for one, but a van carries 7 riders and a car carries only 4.",
+    "C": "28 is the number of extra riders the 4 vans carry; dividing by 4 riders per car gives 7 cars, not 28.",
+    "D": "The direction is wrong; adding vans adds riders, so fewer cars are needed to keep the total at 84."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same task as the acid-mixture and pasta/rice questions: a fixed total ax + by = c in context, one quantity rises by a given amount, find the matching change in the other. Only the story and numbers differ, and per-unit versions of it are in the bank as well."
+  },
+  {
+   "id": "b-linear-equations-two-var-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Which of the following equations is equivalent to $y = \\frac{3}{4}x - \\frac{5}{2}$?",
+   "choices": {
+    "A": "$3x - 4y = -10$",
+    "B": "$4x - 3y = 10$",
+    "C": "$3x - 4y = 10$",
+    "D": "$3x - 4y = 5$"
+   },
+   "answer": "C",
+   "explanation": "Multiply every term by 4 to clear the fractions: $4y = 3x - 10$. Subtract $4y$ from both sides and add 10 to both sides: $10 = 3x - 4y$, so $3x - 4y = 10$. Check with $x = 2$: the original gives $y = \\frac{3}{2} - \\frac{5}{2} = -1$, and $3(2) - 4(-1) = 10$.",
+   "rationales": {
+    "A": "Comes from a sign error when moving the constant term: $4y = 3x - 10$ gives $3x - 4y = 10$, not $-10$.",
+    "B": "Swaps the coefficients of $x$ and $y$; this line has slope $\\frac{4}{3}$, not $\\frac{3}{4}$.",
+    "D": "Multiplies the $x$- and $y$-terms by 4 but the constant $\\frac{5}{2}$ only by 2, so the equation is not scaled evenly."
+   },
+   "source": "original",
+   "reject_reason": "[template] Rewriting y = (3/4)x - 5/2 in standard form repeats the y = (2/3)x - 4 question with the same stem and the same sign, swap and unscaled-constant traps. The -3/4 x + 6 question asks for the same conversion again, so this is a third copy."
+  },
+  {
+   "id": "b-linear-equations-two-var-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "The numbers $x$ and $y$ satisfy $3x + 5y = 60$, with $x \\ge 0$ and $y \\ge 0$. What is the greatest possible value of $x + 2y$?",
+   "choices": {
+    "A": "$20$",
+    "B": "$32$",
+    "C": "$12$",
+    "D": "$24$"
+   },
+   "answer": "D",
+   "explanation": "From $3x + 5y = 60$, $x = 20 - \\frac{5}{3}y$, so $x + 2y = 20 - \\frac{5}{3}y + 2y = 20 + \\frac{1}{3}y$. This increases as $y$ increases, and the largest allowed $y$ (with $x \\ge 0$) is $y = 12$, at the point $(0, 12)$. So the greatest value is $20 + \\frac{12}{3} = 24$, which matches $0 + 2(12) = 24$.",
+   "rationales": {
+    "A": "This is the value at the point $(20, 0)$, which assumes the largest $x$ gives the largest result; increasing $y$ helps more.",
+    "B": "This adds the largest possible $x$ and the largest possible $y$, but they cannot occur together on the line.",
+    "C": "This is the largest possible value of $y$ alone; at that point $x + 2y$ equals $0 + 2(12)$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Maximising a second expression, x + 2y, along a segment is a linear-programming optimisation puzzle. The exam asks for the greatest value of a variable under a condition, not of an objective function, and testing the two endpoints gives 20 and 24 at once."
+  },
+  {
+   "id": "b-linear-equations-two-var-0002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "In the equation $3x + 4y = 31$, if $x = 5$, what is the value of $y$?",
+   "answer": "4",
+   "explanation": "Replace $x$ with 5: $3(5) + 4y = 31$, so $15 + 4y = 31$. Subtract 15 from both sides to get $4y = 16$, then divide both sides by 4 to get $y = 4$. Check: $15 + 16 = 31$.",
+   "source": "original",
+   "reject_reason": "[template] Bare one-step drill: substitute one given value into ax + by = c and solve for the other. The items with 7x - 3y = 2, y = 4 and with (1/2)x + y = 10, x = 8 ask exactly this, and each adds a sign or fraction obstacle plus diagnostic wrong choices that this one lacks."
+  },
+  {
+   "id": "b-linear-equations-two-var-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Priya buys only 60-cent stamps and 45-cent stamps and spends a total of $\\$9.00$. If $x$ is the number of 60-cent stamps and $y$ is the number of 45-cent stamps, which equation represents this situation?",
+   "choices": {
+    "A": "$60x + 45y = 9.00$",
+    "B": "$0.45x + 0.60y = 9.00$",
+    "C": "$0.60x + 0.45y = 9.00$",
+    "D": "$x + y = 9.00$"
+   },
+   "answer": "C",
+   "explanation": "Each 60-cent stamp costs $\\$0.60$, so $x$ of them cost $0.60x$ dollars. Each 45-cent stamp costs $\\$0.45$, so $y$ of them cost $0.45y$ dollars. The two costs add to the total spent, which gives $0.60x + 0.45y = 9.00$.",
+   "rationales": {
+    "A": "This mixes units: the prices are in cents but the total is in dollars, so the total should be 900, not 9.",
+    "B": "This attaches each price to the wrong variable; $x$ counts the 60-cent stamps, so it needs the 0.60.",
+    "D": "This sets the number of stamps equal to the amount of money, ignoring the price of each stamp."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third easy item that asks only to match two unit values and a total to ax + by = c, with the same wrong choices (swapped coefficients, x + y = total) as the ticket and the chickens-and-goats items. Its one extra idea, cents against dollars, is already tested better by the pencils-and-erasers item (0124)."
+  },
+  {
+   "id": "b-linear-equations-two-var-0012",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Which of the following points does NOT lie on the graph of $y = 3x - 2$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(0, -2)$",
+    "B": "$(1, 1)$",
+    "C": "$(3, 8)$",
+    "D": "$(2, 4)$"
+   },
+   "answer": "C",
+   "explanation": "Substitute each $x$-coordinate into $3x - 2$ and compare with the $y$-coordinate. For $x = 3$: $3(3) - 2 = 7$, but the point has $y = 8$, so $(3, 8)$ is not on the line. The other three points give matching values of $-2$, 1 and 4.",
+   "rationales": {
+    "A": "This point does lie on the line: $3(0) - 2 = -2$. It is the $y$-intercept.",
+    "B": "This point does lie on the line, because $3(1) - 2 = 1$ matches its $y$-coordinate.",
+    "D": "This point does lie on the line, because $3(2) - 2 = 4$ matches its $y$-coordinate."
+   },
+   "source": "original",
+   "reject_reason": "[template] Testing listed points in a linear equation is already done by 0001 and c-001. This version only turns it into a NOT question, and its three wrong choices are simply points on the line, so no choice catches a real error."
+  },
+  {
+   "id": "b-linear-equations-two-var-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A line in the $xy$-plane passes through the points $(-3, 5)$ and $(4, 5)$. What is the $y$-coordinate of every point on this line?",
+   "answer": "5",
+   "explanation": "The two points have the same $y$-coordinate, 5, so the line through them is horizontal. A horizontal line has an equation of the form $y = k$; here it is $y = 5$. So every point on the line has $y$-coordinate 5.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Both given points show y-coordinate 5 and the question asks for the y-coordinate, so the answer is copied from the stem with no mathematics. The exam would ask for the line's equation or another point on it, which 0004 and 0005 already do."
+  },
+  {
+   "id": "b-linear-equations-two-var-0020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A bakery packs cupcakes in small boxes that hold 6 cupcakes each and large boxes that hold 15 cupcakes each. Kai packed exactly 87 cupcakes, all boxes full, using 7 small boxes and some large boxes. How many large boxes did Kai use?",
+   "answer": "3",
+   "explanation": "Let $s$ be small boxes and $\\ell$ be large boxes, so $6s + 15\\ell = 87$. With $s = 7$: $42 + 15\\ell = 87$, so $15\\ell = 45$ and $\\ell = 3$. Check: $42 + 45 = 87$ cupcakes.",
+   "source": "original",
+   "reject_reason": "[template] Multiply the known count, subtract from the total and divide by the other rate: the same steps and set-up as c-005 (flour for loaves and muffins) and 0067 (fertilizer for corn and soybeans), with a new story only."
+  },
+  {
+   "id": "b-linear-equations-two-var-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "A line in the $xy$-plane passes through the points $(0, 3)$ and $(2, 7)$. Which equation represents the line?",
+   "choices": {
+    "A": "$y = 3x + 2$",
+    "B": "$y = \\frac{1}{2}x + 3$",
+    "C": "$y = 2x + 3$",
+    "D": "$y = 2x + 7$"
+   },
+   "answer": "C",
+   "explanation": "The slope is $\\frac{7 - 3}{2 - 0} = \\frac{4}{2} = 2$. The point $(0, 3)$ is on the $y$-axis, so the $y$-intercept is 3. The equation is $y = 2x + 3$. Check: $2(2) + 3 = 7$.",
+   "rationales": {
+    "A": "This swaps the slope and the $y$-intercept; the line crosses the $y$-axis at 3, not 2.",
+    "B": "This computes the slope as change in $x$ over change in $y$, $\\frac{2}{4}$, instead of $\\frac{4}{2}$.",
+    "D": "This uses the $y$-coordinate of the second point as the intercept; that point is not on the $y$-axis."
+   },
+   "source": "original",
+   "reject_reason": "[template] A line through two points with the y-intercept given outright is already covered by 0076 (two intercepts) and 0044 (also slope 2 with the intercept visible, but standard-form choices). This is the plainest of the three."
+  },
+  {
+   "id": "b-linear-equations-two-var-0040",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "During a workout, Ty burns 10 calories per minute running and 5 calories per minute walking. The equation $10r + 5w = 300$ represents a 300-calorie workout with $r$ minutes of running and $w$ minutes of walking. To keep the total at 300 calories, how must $w$ change for each additional minute of running?",
+   "choices": {
+    "A": "$w$ must increase by 2.",
+    "B": "$w$ must decrease by 2.",
+    "C": "$w$ must decrease by $\\frac{1}{2}$.",
+    "D": "$w$ must decrease by 5."
+   },
+   "answer": "B",
+   "explanation": "One more minute of running adds 10 calories. Each minute of walking is worth 5 calories, so walking must drop by $\\frac{10}{5} = 2$ minutes to remove 10 calories. Algebraically, $w = 60 - 2r$, whose slope is $-2$.",
+   "rationales": {
+    "A": "More running adds calories, so walking must go down, not up, to keep the total at 300.",
+    "C": "This divides 5 by 10; one minute of running equals two minutes of walking, not half a minute.",
+    "D": "This uses the walking rate itself instead of comparing the two rates, 10 divided by 5."
+   },
+   "source": "original",
+   "reject_reason": "[template] The trade-off per extra unit at a fixed total, found by dividing one coefficient by the other, repeats 0047 (protein and fat calories, same choice pattern) and 0052 (video and music data). Only the story and numbers change."
+  },
+  {
+   "id": "b-linear-equations-two-var-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the points $(0, 1)$, $(2, k)$ and $(k, 11)$ lie on the same line, where $k$ is a positive constant. What is the value of $k$?",
+   "answer": "5",
+   "explanation": "Collinear points give equal slopes. The slope from $(0, 1)$ to $(2, k)$ is $\\frac{k - 1}{2}$, and the slope from $(2, k)$ to $(k, 11)$ is $\\frac{11 - k}{k - 2}$. Setting them equal: $(k - 1)(k - 2) = 2(11 - k)$, so $k^2 - 3k + 2 = 22 - 2k$, or $k^2 - k - 20 = 0$, which factors as $(k - 5)(k + 4) = 0$. Since $k > 0$, $k = 5$. Check: $(0, 1)$, $(2, 5)$, $(5, 11)$ all have slope 2 between them.",
+   "source": "original",
+   "reject_reason": "[published] Follows an official College Board practice-test item, recalled from memory and not looked up: a line through the origin contains (2, k) and (k, 32), find k. This keeps the distinctive (2, k), (k, number) structure and only moves the fixed point to (0, 1) and changes 32 to 11, so no small edit makes it original."
+  },
+  {
+   "id": "b-linear-equations-two-var-0202",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A clinic must schedule exactly 120 staff-hours each day using nurse shifts of 8 hours and aide shifts of 6 hours. A rule requires at least 1 nurse shift for every 3 aide shifts. Every shift is worked in full. What is the greatest number of aide shifts the clinic can schedule in one day?",
+   "choices": {
+    "A": "$16$",
+    "B": "$13$",
+    "C": "$20$",
+    "D": "$12$"
+   },
+   "answer": "D",
+   "explanation": "With $n$ nurse shifts and $a$ aide shifts, $8n + 6a = 120$, or $4n + 3a = 60$. Whole-number solutions need $n$ to be a multiple of 3: $(n, a) = (0, 20), (3, 16), (6, 12), (9, 8), (12, 4), (15, 0)$. The rule $a \\le 3n$ rules out $(0, 20)$ and $(3, 16)$ (16 is more than 9). The largest remaining is $a = 12$, with $n = 6$.",
+   "rationales": {
+    "A": "This is the most aide shifts when at least one nurse is scheduled, but 16 aides with 3 nurses breaks the 1-to-3 rule.",
+    "B": "This rounds down the solution of $8n + 6(3n) = 120$, but $a = 13$ gives $8n = 42$, which is not a whole number of shifts.",
+    "C": "This uses no nurse shifts at all, which ignores the rule requiring at least 1 nurse shift for every 3 aide shifts."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, template] An integer optimisation puzzle: the only route is to list the whole-number solutions of 4n + 3a = 60 and test each against a separate ratio inequality, because the algebraic bound 13.3 is not attainable. The bank already has the fixed-total-plus-ratio-condition counting problem in the shirts-and-hats and T-shirts-and-hoodies items."
+  },
+  {
+   "id": "b-linear-equations-two-var-0043",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Where does the graph of $-4x + 6y = 18$ cross the $y$-axis in the $xy$-plane?",
+   "choices": {
+    "A": "$(0, 3)$",
+    "B": "$(0, -3)$",
+    "C": "$(0, 18)$",
+    "D": "$\\left(-\\frac{9}{2}, 0\\right)$"
+   },
+   "answer": "A",
+   "explanation": "On the $y$-axis $x = 0$. Substitute: $-4(0) + 6y = 18$, so $6y = 18$ and $y = 3$. The graph crosses the $y$-axis at $(0, 3)$.",
+   "rationales": {
+    "B": "This has a sign error: with $x = 0$, $6y = 18$, so $y$ is positive 3.",
+    "C": "This uses the constant 18 without dividing by the coefficient 6 on $y$.",
+    "D": "This is the $x$-intercept, found by setting $y = 0$, not where the graph meets the $y$-axis."
+   },
+   "source": "original",
+   "reject_reason": "[template] Set one variable to 0 in a standard-form equation and read off an intercept: the same one-step item as the x-axis multiple-choice version (0031) and the y-axis typed version (004), with only the numbers changed."
+  },
+  {
+   "id": "b-linear-equations-two-var-0049",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The graph of $3x - 4y = 24$ in the $xy$-plane crosses the $x$-axis at $(p, 0)$. What is the value of $p$?",
+   "answer": "8",
+   "explanation": "Points on the $x$-axis have $y = 0$. Substituting $y = 0$ gives $3x - 4(0) = 24$, so $3x = 24$ and $x = 8$. The graph crosses the $x$-axis at $(8, 0)$, so $p = 8$.",
+   "source": "original",
+   "reject_reason": "[template] Typed-answer copy of the intercept drill: 004 asks for (0, b) in the same words and 0031 asks for the x-intercept, so setting y = 0 in 3x - 4y = 24 adds nothing. The same line is also used in 0165."
+  },
+  {
+   "id": "b-linear-equations-two-var-0082",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "In the equation $7x - cy = 42$, $c$ is a constant. The graph of the equation in the $xy$-plane has a $y$-intercept of $(0, -3)$. What is the value of $c$?",
+   "answer": "14",
+   "explanation": "Substitute $x = 0$ and $y = -3$: $7(0) - c(-3) = 42$, so $3c = 42$ and $c = 14$. Check: $7x - 14y = 42$ at $x = 0$ gives $-14y = 42$, so $y = -3$.",
+   "source": "original",
+   "reject_reason": "[template] Substitute a given point to find an unknown y-coefficient in Ax + By = C, exactly as in 0063 and 0070; 0070 even gives the y-intercept, so the zero x-term and one-step division are repeated."
+  },
+  {
+   "id": "c-linear-equations-two-var-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Which point lies on the graph of $2x + 3y = 12$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(4, 2)$",
+    "B": "$(3, 2)$",
+    "C": "$(2, 3)$",
+    "D": "$(0, 6)$"
+   },
+   "answer": "B",
+   "explanation": "Test each point by substitution. For $(3, 2)$: $2(3) + 3(2) = 6 + 6 = 12$, which matches. So $(3, 2)$ is on the line. The other points give 13, 14, and 18.",
+   "rationales": {
+    "A": "Substituting gives $2(4) + 3(2) = 14$, which is too large.",
+    "C": "This swaps the coordinates; $2(2) + 3(3) = 13$, not 12.",
+    "D": "This divides 12 by 2 to get the intercept on the wrong axis; $(0, 6)$ gives $3(6) = 18$. The $y$-intercept is actually $(0, 4)$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Test which listed ordered pair satisfies a two-variable equation in standard form. This is a standard one-step form that should appear once for this kind of equation. 0001 has the subtraction that produces sign slips, 0009 puts the check in context and 0021 reverses it (one point, four equations). c-001 is 0001 with friendlier numbers."
+  },
+  {
+   "id": "c-linear-equations-two-var-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "What is the slope of the line $4x - 2y = 10$ in the $xy$-plane?",
+   "choices": {
+    "A": "$-5$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$-2$"
+   },
+   "answer": "B",
+   "explanation": "Solve for $y$: $-2y = -4x + 10$, so $y = 2x - 5$. In slope-intercept form $y = mx + b$, the slope is $m = 2$. A quick shortcut for $Ax + By = C$ is slope $= -\\frac{A}{B} = -\\frac{4}{-2} = 2$.",
+   "rationales": {
+    "A": "This is the $y$-intercept, $b = -5$, not the slope.",
+    "C": "This reads the coefficient of $x$ directly from standard form without dividing by the coefficient of $y$.",
+    "D": "This divides $-4x$ by $2$ instead of $-2$. Dividing every term of $-2y = -4x + 10$ by $-2$ gives $y = 2x - 5$, so the slope is positive."
+   },
+   "source": "original",
+   "reject_reason": "[template] Read the slope of a line from standard form Ax + By = C with numerical coefficients. The bare question should appear once. 0033 gives a negative fraction, so inverting the ratio and dropping the sign are live errors. 0099 makes the student respect which variable is on which axis, and 0068 works back from the slope. c-002 only repeats 0033 with whole numbers."
+  },
+  {
+   "id": "c-linear-equations-two-var-014",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "A caterer buys $p$ pounds of pasta at $\\$2.40$ per pound and $r$ pounds of rice at $\\$1.60$ per pound, spending exactly $\\$96$. If she decides to buy 5 more pounds of rice and still spend exactly $\\$96$, by how many pounds must she reduce the amount of pasta she buys?",
+   "type": "free-response",
+   "answer": "10/3",
+   "accept": [
+    "3.333"
+   ],
+   "explanation": "The spending equation is $2.4p + 1.6r = 96$. Five more pounds of rice cost $1.6 \\times 5 = 8$ dollars, so the pasta purchase must drop by $\\$8$. At $\\$2.40$ per pound, that is $\\frac{8}{2.4} = \\frac{10}{3}$ pounds. As a decimal, enter $3.333$, because $3.33$ doesn't fill the answer box.",
+   "source": "original",
+   "reject_reason": "[template] With the total Ax + By held fixed, find how much one quantity changes when the other changes by a given amount, in context. The setup and the ratio of coefficients are the same each time. 0052 covers the one-unit case at the easy level, 0127 a 10-unit change with choices that catch the inverted ratio and wrong direction, and 0168 a balance equation where both quantities rise. 0047 repeats 0052's one-unit question, and c-014 repeats 0127 with food prices."
+  },
+  {
+   "id": "c-linear-equations-two-var-016",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "The equation $ax + by = c$, where $a$, $b$, and $c$ are positive constants, is graphed in the $xy$-plane. Which statement about the graph must be true?",
+   "choices": {
+    "A": "It has a negative slope and a positive $y$-intercept.",
+    "B": "It has a positive slope and a positive $y$-intercept.",
+    "C": "It has a negative slope and a negative $y$-intercept.",
+    "D": "It has a positive slope and a negative $y$-intercept."
+   },
+   "answer": "A",
+   "explanation": "Solving for $y$ gives $y = -\\frac{a}{b}x + \\frac{c}{b}$. Since $a$ and $b$ are positive, the slope $-\\frac{a}{b}$ is negative. Since $c$ and $b$ are positive, the $y$-intercept $\\frac{c}{b}$ is positive. For example, $2x + 3y = 6$ has slope $-\\frac{2}{3}$ and $y$-intercept 2.",
+   "rationales": {
+    "B": "This drops the negative sign that appears when $ax$ is moved to the right side.",
+    "C": "The $y$-intercept $\\frac{c}{b}$ is a quotient of two positive numbers, so it cannot be negative.",
+    "D": "Both parts are wrong: the slope $-\\frac{a}{b}$ is negative and the intercept $\\frac{c}{b}$ is positive."
+   },
+   "source": "original",
+   "reject_reason": "[template] Decide the position of ax + by = c when a, b and c are all positive. 0140 and c-016 have the identical condition and the same reasoning (negative slope, positive y-intercept). 0140 takes it one step further to the missing quadrant, and 0196 runs from the quadrants back to the signs. c-016 stops halfway."
+  },
+  {
+   "id": "b-linear-equations-two-var-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The graph of $y = 8$ intersects the graph of $2x + y = 20$ in the $xy$-plane at the point $(a, 8)$. What is the value of $a$?",
+   "answer": "6",
+   "explanation": "The intersection point lies on both graphs, so its coordinates satisfy $2x + y = 20$. Substitute $x = a$ and $y = 8$: $2a + 8 = 20$. Subtract 8 to get $2a = 12$, then divide by 2 to get $a = 6$.",
+   "source": "original",
+   "reject_reason": "[template] Substitute one given coordinate into a standard-form equation and solve for the other, with no further decision. All five are one substitution followed by one solve. 0003 is the plain version, 0011 adds reading a point on a graph, and 0018 adds the vertical line x = -2. 0006 is 0018 with a horizontal line whose y-value is already printed in the point, and 0010 is 0003 with a coefficient of 1/2."
+  },
+  {
+   "id": "b-linear-equations-two-var-0010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "If $\\frac{1}{2}x + y = 10$ and $x = 8$, what is the value of $y$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$14$",
+    "C": "$-6$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $x = 8$: $\\frac{1}{2}(8) + y = 10$. Half of 8 is 4, so $4 + y = 10$. Subtract 4 from both sides to get $y = 6$. Check: $4 + 6 = 10$.",
+   "rationales": {
+    "A": "This ignores the coefficient $\\frac{1}{2}$ and subtracts the full 8 from 10.",
+    "B": "This adds $\\frac{1}{2}(8) = 4$ to 10 instead of subtracting it from 10.",
+    "C": "This doubles 8 instead of halving it, giving $10 - 16 = -6$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Substitute one given coordinate into a standard-form equation and solve for the other, with no further decision. All five are one substitution followed by one solve. 0003 is the plain version, 0011 adds reading a point on a graph, and 0018 adds the vertical line x = -2. 0006 is 0018 with a horizontal line whose y-value is already printed in the point, and 0010 is 0003 with a coefficient of 1/2."
+  },
+  {
+   "id": "b-linear-equations-two-var-0013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "At what point do the graphs of $x = 4$ and $y = -1$ intersect in the $xy$-plane?",
+   "choices": {
+    "A": "$(4, -1)$",
+    "B": "$(-1, 4)$",
+    "C": "$(4, 0)$",
+    "D": "$(0, -1)$"
+   },
+   "answer": "A",
+   "explanation": "Every point on $x = 4$ has $x$-coordinate 4, and every point on $y = -1$ has $y$-coordinate $-1$. The one point on both lines has both properties, so the vertical and horizontal lines meet at $(4, -1)$.",
+   "rationales": {
+    "B": "This reverses the coordinates; the $x$-coordinate must be 4 because the point is on $x = 4$.",
+    "C": "This is where $x = 4$ crosses the $x$-axis, but it is not on the line $y = -1$.",
+    "D": "This is where $y = -1$ crosses the $y$-axis, but it is not on the line $x = 4$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Recognize x = c as vertical and y = c as horizontal in the simplest one-step form. 0013 only asks the student to put 4 and -1 into a pair. 0005 and 0004 already test vertical and horizontal lines with real wrong turns, 0018 uses a vertical line in a proper intersection, and 0019 and 0023 test slope zero and the equation of the x-axis."
+  },
+  {
+   "id": "b-linear-equations-two-var-0039",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Which equation represents the line in the $xy$-plane that passes through $(-1, 4)$ and $(3, -4)$?",
+   "choices": {
+    "A": "$y = 2x + 6$",
+    "B": "$y = -2x + 6$",
+    "C": "$y = -\\frac{1}{2}x + \\frac{7}{2}$",
+    "D": "$y = -2x + 2$"
+   },
+   "answer": "D",
+   "explanation": "The slope is $\\frac{-4 - 4}{3 - (-1)} = \\frac{-8}{4} = -2$. Use $(-1, 4)$ in $y = -2x + b$: $4 = -2(-1) + b = 2 + b$, so $b = 2$. The line is $y = -2x + 2$. Check: $-2(3) + 2 = -4$.",
+   "rationales": {
+    "A": "This loses the negative sign of the slope; the $y$-values fall as $x$ rises, so the slope is negative.",
+    "B": "The slope is right, but the intercept has a sign slip: $-2(-1)$ is $+2$, so $b = 4 - 2 = 2$.",
+    "C": "This divides the change in $x$ by the change in $y$, giving the reciprocal of the slope."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the equation of a line through two given numerical points. Five questions compute a slope from two points and then match an equation. c-006 (fractional negative slope, y-intercept not given, choices in standard form), 0051 (through the origin) and 0076 (both intercepts given) each ask for something slightly different and span two levels. 0039 is c-006 with easier numbers, and 0044 hands over the y-intercept and an integer slope."
+  },
+  {
+   "id": "b-linear-equations-two-var-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "The points $(0, 5)$, $(2, 9)$ and $(4, 13)$ lie on a line in the $xy$-plane. Which equation represents the line?",
+   "choices": {
+    "A": "$2x + y = 5$",
+    "B": "$2x - y = -5$",
+    "C": "$x - 2y = -10$",
+    "D": "$4x - y = -5$"
+   },
+   "answer": "B",
+   "explanation": "The slope is $\\frac{9 - 5}{2 - 0} = 2$ and the $y$-intercept is 5, so $y = 2x + 5$. Subtract $y$ and 5 from both sides: $2x - y = -5$. Check $(4, 13)$: $8 - 13 = -5$.",
+   "rationales": {
+    "A": "This passes through $(0, 5)$ but has slope $-2$; for $(2, 9)$, $2(2) + 9 = 13$, not 5.",
+    "C": "This passes through $(0, 5)$ but has slope $\\frac{1}{2}$, the reciprocal of the actual slope.",
+    "D": "This uses 4, the change in $y$ from one listed point to the next, as the slope; $x$ changes by 2 each step."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the equation of a line through two given numerical points. Five questions compute a slope from two points and then match an equation. c-006 (fractional negative slope, y-intercept not given, choices in standard form), 0051 (through the origin) and 0076 (both intercepts given) each ask for something slightly different and span two levels. 0039 is c-006 with easier numbers, and 0044 hands over the y-intercept and an integer slope."
+  },
+  {
+   "id": "b-linear-equations-two-var-0047",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Protein provides 4 calories per gram and fat provides 9 calories per gram. A meal plan gets 360 calories from $p$ grams of protein and $f$ grams of fat, so $4p + 9f = 360$. If the total stays at 360 calories, how does $p$ change for each additional gram of fat?",
+   "choices": {
+    "A": "$p$ decreases by $\\frac{4}{9}$.",
+    "B": "$p$ decreases by 9.",
+    "C": "$p$ decreases by $\\frac{9}{4}$.",
+    "D": "$p$ increases by $\\frac{9}{4}$."
+   },
+   "answer": "C",
+   "explanation": "One more gram of fat adds 9 calories. To keep 360 calories, protein must lose 9 calories, which is $\\frac{9}{4}$ grams at 4 calories per gram. Solving, $p = 90 - \\frac{9}{4}f$, so $p$ decreases by $\\frac{9}{4}$.",
+   "rationales": {
+    "A": "This divides 4 by 9; one gram of fat replaces more than one gram of protein, not less.",
+    "B": "This forgets that each gram of protein is worth 4 calories, so 9 calories is $\\frac{9}{4}$ grams.",
+    "D": "Adding fat adds calories, so protein must go down, not up, to keep the total fixed."
+   },
+   "source": "original",
+   "reject_reason": "[template] With the total Ax + By held fixed, find how much one quantity changes when the other changes by a given amount, in context. The setup and the ratio of coefficients are the same each time. 0052 covers the one-unit case at the easy level, 0127 a 10-unit change with choices that catch the inverted ratio and wrong direction, and 0168 a balance equation where both quantities rise. 0047 repeats 0052's one-unit question, and c-014 repeats 0127 with food prices."
+  },
+  {
+   "id": "b-linear-equations-two-var-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A farmer has exactly 4,800 pounds of nitrogen fertilizer. Each acre of corn needs 150 pounds of the fertilizer, and each acre of soybeans needs 20 pounds. The farmer plants 28 acres of corn and uses all of the remaining fertilizer on soybeans. How many acres of soybeans does the farmer plant?",
+   "answer": "30",
+   "explanation": "Let $s$ be the acres of soybeans. The fertilizer equation is $150c + 20s = 4{,}800$. With $c = 28$, the corn uses $150(28) = 4{,}200$ pounds, so $20s = 4{,}800 - 4{,}200 = 600$. Dividing by 20 gives $s = 30$ acres of soybeans.",
+   "source": "original",
+   "reject_reason": "[template] Set up Ax + By = total from a story, with one quantity given, and solve for the other. c-005 and 0067 are the same problem: multiply the known count, subtract from the total, divide. c-005 is shorter and has cleaner numbers. 0014 supplies the equation, 0080 first builds the daily total and 0158 requires a unit conversion."
+  },
+  {
+   "id": "b-linear-equations-two-var-0070",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A line in the $xy$-plane crosses the $x$-axis at $(8, 0)$ and the $y$-axis at $(0, 6)$. An equation of the line can be written as $3x + by = 24$, where $b$ is a constant. What is the value of $b$?",
+   "answer": "4",
+   "explanation": "The point $(0, 6)$ is on the line, so substitute $x = 0$ and $y = 6$: $3(0) + 6b = 24$, so $b = 4$. Check the other intercept: $3(8) + 4(0) = 24$, so $(8, 0)$ is also on $3x + 4y = 24$.",
+   "source": "original",
+   "reject_reason": "[template] Find a missing coefficient by substituting one given point into the equation. 0063 is the plain version, 0129 puts the constant in the point as well, and c-007 and c-009 continue from the constant to the slope. 0070 only substitutes (0, 6) to find b, which 0063 and c-009 already cover; its x-intercept isn't needed."
+  },
+  {
+   "id": "b-linear-equations-two-var-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 1,
+   "prompt": "Which equation is $6x + 3y = 15$ written in slope-intercept form?",
+   "choices": {
+    "A": "$y = 2x + 5$",
+    "B": "$y = -6x + 15$",
+    "C": "$y = -2x + 5$",
+    "D": "$y = -\\frac{1}{2}x + 5$"
+   },
+   "answer": "C",
+   "explanation": "Subtract $6x$ from both sides: $3y = -6x + 15$. Divide every term by 3: $y = -2x + 5$. Check with $x = 1$: $y = 3$, and $6(1) + 3(3) = 15$, so the two forms describe the same line.",
+   "rationales": {
+    "A": "This loses the negative sign when $6x$ is moved to the right side; subtracting $6x$ gives $3y = -6x + 15$.",
+    "B": "This isolates $3y$ but never divides by 3, so the result is $3y$, not $y$.",
+    "D": "This uses the reciprocal of the slope; dividing $-6x$ by 3 gives $-2x$, not $-\\frac{1}{2}x$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Solve a numerical standard-form equation for y to reach slope-intercept form. 0064 already tests the same rearrangement and includes dividing by a negative coefficient, the step students miss. 0092 goes the other way and 0107 clears fractions. 0091 is the same drill with all positive numbers."
+  },
+  {
+   "id": "b-linear-equations-two-var-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "A community theater has rows that hold 12 seats each and rows that hold 18 seats each, for exactly 300 seats in all. The theater has at least one row of each size. Which of the following could be the number of 18-seat rows?",
+   "choices": {
+    "A": "$9$",
+    "B": "$10$",
+    "C": "$11$",
+    "D": "$13$"
+   },
+   "answer": "B",
+   "explanation": "Let $s$ be the number of 12-seat rows and $t$ the number of 18-seat rows, so $12s + 18t = 300$, or $2s + 3t = 50$ after dividing by 6. For $s$ to be a whole number, $50 - 3t$ must be even, so $t$ must be even. Of the choices only 10 works: $300 - 180 = 120$ and $120 \\div 12 = 10$ rows.",
+   "rationales": {
+    "A": "With 9 18-seat rows, $300 - 162 = 138$ seats remain, and $138 \\div 12 = 11.5$ is not a whole number of rows.",
+    "C": "With 11 18-seat rows, $300 - 198 = 102$ seats remain, and $102 \\div 12 = 8.5$ is not a whole number of rows.",
+    "D": "With 13 18-seat rows, $300 - 234 = 66$ seats remain, and $66 \\div 12 = 5.5$ is not a whole number of rows."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find a positive whole-number solution of Ax + By = total by checking divisibility. 0008 is the clearest version at the middle level. 0009 is the easy pair-checking form, 0108 adds an inequality between the counts and 0162 asks how many solutions exist. 0093 and 0101 repeat 0008's check of each choice with seats and practice sessions, and the open pull requests add two more whole-number questions."
+  },
+  {
+   "id": "b-linear-equations-two-var-0101",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "Maya practices piano in 25-minute sessions and violin in 40-minute sessions. Last month she practiced for exactly 400 minutes and had at least one session of each instrument. How many piano sessions did she have?",
+   "choices": {
+    "A": "$5$",
+    "B": "$6$",
+    "C": "$10$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Let $p$ be piano sessions and $v$ violin sessions: $25p + 40v = 400$, or $5p + 8v = 80$. Since $5p$ and 80 are multiples of 5, $8v$ must be too, so $v$ is a multiple of 5. With $v \\ge 1$ and $p \\ge 1$, only $v = 5$ works, giving $5p = 40$ and $p = 8$.",
+   "rationales": {
+    "A": "5 is the number of violin sessions; it answers for the wrong instrument. Five piano sessions leave 275 minutes, not a multiple of 40.",
+    "B": "Six piano sessions use 150 minutes and leave 250, which is not a whole number of 40-minute violin sessions.",
+    "C": "Ten piano sessions use 250 minutes and leave 150, which is not a whole number of 40-minute violin sessions."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find a positive whole-number solution of Ax + By = total by checking divisibility. 0008 is the clearest version at the middle level. 0009 is the easy pair-checking form, 0108 adds an inequality between the counts and 0162 asks how many solutions exist. 0093 and 0101 repeat 0008's check of each choice with seats and practice sessions, and the open pull requests add two more whole-number questions."
+  },
+  {
+   "id": "b-linear-equations-two-var-0109",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Points $(x, y)$ lie on the graph of $9x - 6y = 4$ in the $xy$-plane. When the value of $x$ increases by 4, by how much does the value of $y$ increase?",
+   "answer": "6",
+   "explanation": "Solve for $y$: $-6y = -9x + 4$, so $y = \\frac{3}{2}x - \\frac{2}{3}$. The slope is $\\frac{3}{2}$, so an increase of 4 in $x$ raises $y$ by $4 \\cdot \\frac{3}{2} = 6$. Equivalently, $9(4) - 6\\,\\Delta y = 0$ gives $\\Delta y = 6$.",
+   "source": "original",
+   "reject_reason": "[template] Use the slope of a bare standard-form equation to turn a change in x into a change in y. 0109 and 0113 both multiply the slope by a change of 4 in x. 0113 hides the change in the points (p, q) and (p + 4, r), which is more exam-like. 0034 covers the one-unit case and 0104 runs from y back to x."
+  },
+  {
+   "id": "b-linear-equations-two-var-0154",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, a line passes through the points $(p, q)$ and $(q, p)$, where $p$ and $q$ are different numbers whose sum is 7. Which of the following is an equation of the line?",
+   "choices": {
+    "A": "$x - y = 7$",
+    "B": "$y = x$",
+    "C": "$2x + y = 7$",
+    "D": "$x + y = 7$"
+   },
+   "answer": "D",
+   "explanation": "The slope through $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$, so the line has the form $x + y = c$. Both points give $c = p + q = 7$. So the equation is $x + y = 7$.",
+   "rationales": {
+    "A": "This line has slope 1; switching the coordinates of a point gives a line of slope $-1$, not 1.",
+    "B": "Points $(p, q)$ and $(q, p)$ are mirror images across $y = x$, so the line through them is perpendicular to $y = x$, not equal to it.",
+    "C": "This line has slope $-2$; the slope between $(p, q)$ and $(q, p)$ is $\\frac{p - q}{q - p} = -1$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] A line through (p, q) and (q, p) has slope -1, so x + y is constant. The whole question rests on one distinctive insight, so doing one gives away the other. 0164 makes the student use a third point to find the sum. 0154 states the sum, and x + y = 7 is simply that sentence written as an equation."
+  },
+  {
+   "id": "b-linear-equations-two-var-0157",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "prompt": "In the equation $\\frac{1}{2}x + \\frac{2}{3}y = c$, $c$ is a constant. The graph of the equation in the $xy$-plane passes through the point $(4, 3)$. What is the $x$-coordinate of the graph's $x$-intercept?",
+   "choices": {
+    "A": "$8$",
+    "B": "$6$",
+    "C": "$4$",
+    "D": "$2$"
+   },
+   "answer": "A",
+   "explanation": "Substitute $(4, 3)$: $c = \\frac{1}{2}(4) + \\frac{2}{3}(3) = 2 + 2 = 4$. At the $x$-intercept $y = 0$, so $\\frac{1}{2}x = 4$ and $x = 8$. The $x$-intercept is $(8, 0)$.",
+   "rationales": {
+    "B": "Finds the $y$-intercept instead: setting $x = 0$ gives $\\frac{2}{3}y = 4$, so $y = 6$.",
+    "C": "Stops at the constant $c = 4$; the $x$-intercept is $c$ divided by the coefficient $\\frac{1}{2}$.",
+    "D": "Multiplies $c$ by $\\frac{1}{2}$ instead of dividing by $\\frac{1}{2}$ when solving $\\frac{1}{2}x = 4$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the constant c from one point on the line, then use the completed equation to find another point. 0073 and 0157 have the same steps (substitute the point, find c, set the other variable to 0). 0157 only adds fractional coefficients. 0073 is cleaner, and 0156 extends the idea to two unknown coordinates."
+  },
+  {
+   "id": "b-linear-equations-two-var-0163",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, line $n$ passes through the origin and is perpendicular to the graph of $5x + 2y = 10$. If the point $(k, 4)$ lies on line $n$, what is the value of $k$?",
+   "answer": "10",
+   "explanation": "The slope of $5x + 2y = 10$ is $-\\frac{5}{2}$, so line $n$ has slope $\\frac{2}{5}$ and, through the origin, equation $y = \\frac{2}{5}x$. Substituting $(k, 4)$: $4 = \\frac{2}{5}k$, so $k = 10$.",
+   "source": "original",
+   "reject_reason": "[template] Write the line perpendicular to a given one through a stated point, then evaluate it. 0152 needs the full process with a point that isn't on an axis, and 0171 combines the perpendicular slope with a shared x-intercept. 0163 is the reduced case through the origin, and pull-request question 0247 adds one more of the same kind."
+  },
+  {
+   "id": "b-linear-equations-two-var-0229",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-equations-two-var",
+   "difficulty": 3,
+   "prompt": "In the equation $ax + by = c$, the constants $a$, $b$ and $c$ satisfy $b - a = c - b$, and $a$ and $b$ are not both zero. The graph of every such equation in the $xy$-plane passes through the same point. Which point is it?",
+   "choices": {
+    "A": "$(-1, 2)$",
+    "B": "$(1, 2)$",
+    "C": "$(2, -1)$",
+    "D": "$(1, -2)$"
+   },
+   "answer": "A",
+   "explanation": "The condition $b - a = c - b$ means $c = 2b - a$. So every equation can be written $ax + by = -a + 2b$. Choosing $x = -1$ and $y = 2$ makes the left side $-a + 2b$ for every $a$ and $b$, so $(-1, 2)$ is on every graph. For example, $a = 1$, $b = 3$, $c = 5$ gives $x + 3y = 5$, and $-1 + 6 = 5$.",
+   "rationales": {
+    "B": "This drops the negative sign: with $c = 2b - a$, the term $-a$ requires $x = -1$, and $(1, 2)$ gives $a + 2b$ instead.",
+    "C": "This swaps the coordinates of the common point; substituting gives $2a - b$, which does not equal $2b - a$ in general.",
+    "D": "This flips both signs; substituting gives $a - 2b$, which is the opposite of $2b - a$ rather than equal to it."
+   },
+   "source": "original",
+   "reject_reason": "[template] Every equation in a family of lines passes through one fixed point because of how its constants are related. Three questions use one unusual idea that is close to contest maths. 0230 is the clearest, since the choices can be tested directly, and 0220 reaches it by comparing two equations. 0229 hides the same idea behind an equal-difference condition the exam wouldn't use."
+  }
+ ]
+}

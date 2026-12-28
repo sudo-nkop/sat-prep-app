@@ -1,0 +1,90 @@
+{
+ "questions": [
+  {
+   "id": "b-two-variable-data-0122",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "The value of an investment account, in dollars, is modeled by $V = 4{,}000(1.02)^{4t}$, where $t$ is the number of years since the account was opened. According to the model, the account's value increases by $p\\%$ each year. What is the value of $p$, rounded to the nearest tenth?",
+   "type": "free-response",
+   "answer": "8.2",
+   "explanation": "Rewrite the model with a yearly growth factor: $(1.02)^{4t} = \\left((1.02)^4\\right)^t \\approx (1.08243)^t$. So each year the value is multiplied by about $1.0824$, which is an increase of about $8.24\\%$. Rounded to the nearest tenth, $p = 8.2$. Note that $4 \\times 2\\% = 8\\%$ ignores compounding.",
+   "reject_reason": "[template] The whole task is to raise the growth factor to the number of periods and subtract 1 to get a percent change ($1.02^4 - 1$). b-two-variable-data-0144 ($0.98^{12}$) and b-nonlinear-functions-0135 ($1.1^{10}$) ask exactly this of a one-line value model, and both offer the 'multiply the rate by the number of periods' trap as a choice, which this typed-answer version cannot."
+  },
+  {
+   "id": "b-two-variable-data-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "Researchers modeled the number of nesting pairs of a wading bird in a wetland with $N = 6{,}400(0.81)^{t/2}$, where $t$ is the number of years since the survey began. Which choice best describes how the number of nesting pairs changes each year, according to the model?",
+   "choices": {
+    "A": "It decreases by $9.5\\%$ each year.",
+    "B": "It decreases by $19\\%$ each year.",
+    "C": "It decreases by $90\\%$ each year.",
+    "D": "It decreases by $10\\%$ each year."
+   },
+   "answer": "D",
+   "explanation": "Rewrite the model with a yearly factor: $(0.81)^{t/2} = \\left((0.81)^{1/2}\\right)^t = (0.9)^t$. Each year the number of nesting pairs is multiplied by $0.9$, so $90\\%$ remains and the number decreases by $10\\%$ each year. Check: $0.9 \\times 0.9 = 0.81$, the stated two-year factor.",
+   "rationales": {
+    "A": "This splits the $19\\%$ two-year decrease evenly into two halves, but percent decreases compound, so two yearly decreases of $9.5\\%$ do not produce a $19\\%$ decrease.",
+    "B": "This is the decrease over a two-year period, because the exponent is $\\frac{t}{2}$; it is not the yearly decrease.",
+    "C": "This confuses the yearly factor $0.9$, which is the fraction that remains, with the fraction that is lost each year."
+   },
+   "reject_reason": "[near-duplicate] Same maths and set-up as b-percentages-0157: a quantity modeled by $a(\\text{perfect square})^{t/2}$, asked for the yearly percent decrease, solved by one exact square root ($\\sqrt{0.81}=0.9$ against $\\sqrt{0.64}=0.8$). Both use the same two traps, the full two-year percent and half of it, so a student who has done one has done the other."
+  },
+  {
+   "id": "b-two-variable-data-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The least-squares line of best fit for a data set is $y = 3x + 4$. A new data set is formed by replacing each data point $(x, y)$ with the point $(2x - 1, 0.5y + 3)$. Which equation is the least-squares line of best fit for the new data set, where $X$ and $Y$ are the new coordinates?",
+   "choices": {
+    "A": "$Y = 1.5X + 5$",
+    "B": "$Y = 3X + 3.5$",
+    "C": "$Y = 0.75X + 5$",
+    "D": "$Y = 0.75X + 5.75$"
+   },
+   "answer": "D",
+   "explanation": "Shifting and scaling the coordinates transforms the least-squares line in the same way. Since $Y = 0.5y + 3$ and $y = 3x + 4$, the new line satisfies $Y = 0.5(3x + 4) + 3 = 1.5x + 5$. Now write $x$ in terms of $X$: $X = 2x - 1$ gives $x = \\frac{X + 1}{2}$. So $Y = 1.5 \\cdot \\frac{X + 1}{2} + 5 = 0.75X + 0.75 + 5 = 0.75X + 5.75$.",
+   "rationales": {
+    "A": "This transforms only the $y$-values and leaves the line in terms of the old $x$, ignoring that each $x$ was replaced by $2x - 1$.",
+    "B": "This substitutes $X$ for $x$ in the wrong direction, writing $x = 2X - 1$, when actually $X = 2x - 1$, so $x = \\frac{X + 1}{2}$.",
+    "C": "This accounts for doubling the $x$-values but ignores the $-1$ shift, which adds $0.75$ to the intercept."
+   },
+   "reject_reason": "[not-sat-style] A context-free exercise in applying arbitrary maps (2x - 1, 0.5y + 3) to a least-squares line. It rests on the unstated fact that least-squares lines carry over under such changes, which the SAT never tests; what is left is formal substitution. b-two-variable-data-0221 and 0187 already cover changed data in real contexts."
+  },
+  {
+   "id": "b-two-variable-data-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set has 8 points. For the line $y = 2x + 3$, the sum of the residuals of the 8 points is 12. For the line $y = 2.5x + 3$, the sum of the residuals of the same 8 points is $-8$. What is the mean of the $y$-values of the 8 points?",
+   "choices": {
+    "A": "$14.5$",
+    "B": "$6.5$",
+    "C": "$11.5$",
+    "D": "$5$"
+   },
+   "answer": "A",
+   "explanation": "For a line $y = mx + b$, the sum of the residuals is $\\sum y - m\\sum x - 8b$. Subtracting the two given sums: $(\\sum y - 2\\sum x - 24) - (\\sum y - 2.5\\sum x - 24) = 12 - (-8)$, so $0.5\\sum x = 20$ and $\\sum x = 40$. Then $\\sum y - 2(40) - 24 = 12$ gives $\\sum y = 116$, and the mean $y$-value is $\\frac{116}{8} = 14.5$.",
+   "rationales": {
+    "B": "This adds the two residual sums, $12 + (-8) = 4$, instead of subtracting them, giving $\\sum x = 8$ and $\\sum y = 52$.",
+    "C": "This leaves out the intercept, which contributes $3$ to each of the 8 predictions, so $\\sum y$ comes out 24 too small (92 instead of 116).",
+    "D": "This is the mean of the $x$-values, $\\frac{40}{8}$; the question asks for the mean of the $y$-values, which needs one more step."
+   },
+   "reject_reason": "[not-sat-style] A contest-type puzzle: it subtracts residual sums of two arbitrary lines to recover the sum of x, then the sum of y, with no context or data. The SAT asks what a residual is or finds one; it never sets up a system in summed residuals, so the hard label comes from an unfamiliar set-up."
+  }
+ ]
+}

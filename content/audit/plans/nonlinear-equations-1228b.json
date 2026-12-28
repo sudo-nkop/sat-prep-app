@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-equations",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-equations-1035",
+   "replaces": "b-nonlinear-equations-0032",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the two solutions of a quadratic equation as two times at which a modeled quantity has the same value",
+   "stem": "Which statement is the best interpretation of these solutions in this context?",
+   "setup": "Prompt: On one day, the number of cars in a parking garage $t$ hours after 8:00 a.m. was modeled by $-10t^2 + 100t + 60$, where $0 \\le t \\le 10$. The equation $-10t^2 + 100t + 60 = 300$ has two solutions, $t = 4$ and $t = 6$. Which statement is the best interpretation of these solutions in this context? Choices: 'According to the model, there were 300 cars in the garage at 4:00 a.m. and at 6:00 a.m.'; 'According to the model, there were 300 cars in the garage at noon and at 2:00 p.m.' (KEY); 'According to the model, 300 cars entered the garage between noon and 2:00 p.m.'; 'According to the model, the number of cars in the garage increased by 300 from 8:00 a.m. to noon.' Don't mention the maximum number of cars.",
+   "solution": "The expression gives the number of cars, so setting it equal to $300$ asks when there were $300$ cars. $t$ counts hours after 8:00 a.m., so $t = 4$ is noon and $t = 6$ is 2:00 p.m. Checked: $-10(16) + 100(4) + 60 = 300$ and $-10(36) + 100(6) + 60 = 300$. The number at 8:00 a.m. is $60$, so the increase from 8:00 a.m. to noon is $240$, not $300$. At 1:00 p.m. the model gives $310$, so from noon to 2:00 p.m. the net change is $0$.",
+   "traps": [
+    "Reads $t$ as the time on the clock instead of hours after 8:00 a.m. -> 300 cars at 4:00 a.m. and at 6:00 a.m.",
+    "Reads $300$ as the cars that arrive between the two solutions, not the number present at each one -> 300 cars entered between noon and 2:00 p.m.",
+    "Reads $300$ as a change from the start and forgets the $60$ cars at 8:00 a.m. (the real increase is $240$) -> increased by 300 from 8:00 a.m. to noon"
+   ],
+   "why_this_level": "Level 1: one idea, what a solution of 'model = 300' means. The solutions are given, so nothing is solved; the only step is counting 4 and 6 hours from 8:00 a.m.",
+   "unlike": "-1007 interprets a growth rate, -1013 an intersection of cost and revenue, -1023 one term of an equation. Here both solutions are meaningful, and they are times counted from a clock time. -0079 solves for the second time in a ball problem. Don't change the context to greenhouse temperature: b-two-variable-data-0071 has it.",
+   "review": {
+    "ok": true,
+    "note": "Computed 300 at t = 4 and 6, 60 at t = 0, 310 at t = 5. One defensible answer; the traps are misreadings of t or of 300. Bank has no item that interprets two solutions as times. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1036",
+   "replaces": "b-nonlinear-equations-0046",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which horizontal or vertical line has no point in common with a parabola given by an equation of the form $y = x^2 + c$",
+   "stem": "In the $xy$-plane, which of the following lines does not intersect the graph of $y = x^2 + 5$?",
+   "setup": "Prompt: In the $xy$-plane, which of the following lines does not intersect the graph of $y = x^2 + 5$? Choices in this order: $x = -5$; $x = 4$; $y = 4$ (KEY); $y = 5$.",
+   "solution": "$x^2 \\ge 0$, so every point of the graph has $y \\ge 5$. For $y = 4$: $x^2 + 5 = 4$ gives $x^2 = -1$, which has no real solution, so the line and the graph don't meet. $y = 5$ gives $x^2 = 0$, one point, $(0, 5)$. A vertical line always meets the graph once, because $x^2 + 5$ has a value for every $x$: $x = 4$ gives $(4, 21)$ and $x = -5$ gives $(-5, 30)$.",
+   "traps": [
+    "Confuses $x = 4$ with $y = 4$, or thinks a vertical line to the side of the vertex misses the parabola -> $x = 4$ (it meets the graph at $(4, 21)$)",
+    "Sets $x^2 + 5$ equal to $0$, sees that $x^2 = -5$ has no real solution, and takes this for a statement about the line $x = -5$ -> $x = -5$ (it meets the graph at $(-5, 30)$)",
+    "Thinks that a line that only touches the graph at its lowest point doesn't count as intersecting it -> $y = 5$"
+   ],
+   "why_this_level": "Level 1: one idea, that x^2 + 5 is never less than 5. Each choice takes one short check. The decision is which line, not a computation.",
+   "unlike": "-1011 gives the vertex in words and asks for exactly one solution; -0012 lists one-variable equations; -0164 has an unknown constant. Here the line can be vertical, and the equation is read for its least y-value.",
+   "review": {
+    "ok": true,
+    "note": "One answer: y = 4 gives x^2 = -1. Changed: y = 9 rested on an unlikely mistake (parabola opening downward), so x = -5 replaces it, from misusing x^2 = -5. Now two vertical and two horizontal lines, and the key does not stand out."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1037",
+   "replaces": "b-nonlinear-equations-0019",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Solve a one-step radical model for the quantity under the radical, in context",
+   "stem": "According to this model, how deep is the water there, in meters?",
+   "setup": "Prompt: The speed $v$, in meters per second, of a tsunami moving through water that is $d$ meters deep is modeled by $v = 3.1\\sqrt{d}$. Near a coast, a tsunami is moving at a speed of $12.4$ meters per second. According to this model, how deep is the water there, in meters? Free response. Answer 16, no other accepted form needed.",
+   "solution": "Substitute the speed for $v$: $12.4 = 3.1\\sqrt{d}$. Divide both sides by $3.1$: $\\sqrt{d} = 4$. Square both sides: $d = 16$. Check: $3.1\\sqrt{16} = 3.1(4) = 12.4$. The model is the standard shallow-water wave speed $\\sqrt{gd}$ with $g = 9.8$ ($\\sqrt{9.8} \\approx 3.13$); don't put this in the question.",
+   "traps": [
+    "Stops at $\\sqrt{d} = 4$ -> enters 4",
+    "Doubles $4$ instead of squaring it -> enters 8",
+    "Squares $12.4$ but not $3.1$ before dividing: $153.76 \\div 3.1$ -> enters 49.6"
+   ],
+   "why_this_level": "Level 1: one model, two routine steps, a whole number after the first step. The only decision is that 12.4 is the speed, not the depth.",
+   "unlike": "-0020 and -0021 are bare radical equations. -0216 (PR) asks for a difference of two amounts, -0235 (PR) has a sum around the radical, and -0242 (PR) is about a change. Don't use a pendulum (b-nonlinear-functions-1005) or the falling-object formula $t = \\frac{\\sqrt{d}}{4}$ (a standard textbook exercise).",
+   "review": {
+    "ok": true,
+    "note": "Changed the context: t = sqrt(d)/4 for a falling object is a stock textbook exercise. Now tsunami speed 3.1 sqrt(d), physically right (sqrt(9.8 * 16) = 12.5 m/s), answer 16, traps 4, 8 and 49.6 computed. No such context in the bank."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1038",
+   "replaces": "c-nonlinear-equations-012",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which equation a given negative number satisfies, using the facts that a principal square root and an absolute value are never negative",
+   "stem": "The number $-4$ is a solution to which of the following equations?",
+   "setup": "Prompt: The number $-4$ is a solution to which of the following equations? Choices in this order: $|x| = -4$; $\\sqrt{5 - x} = 3$ (KEY); $\\sqrt{x + 20} = -4$; $x(x - 4) = 0$.",
+   "solution": "Substitute $-4$ in each equation. $\\sqrt{5 - (-4)} = \\sqrt{9} = 3$, true. $|-4| = 4$, not $-4$. $\\sqrt{-4 + 20} = \\sqrt{16} = 4$, not $-4$, because $\\sqrt{\\ }$ means the nonnegative root. $-4(-4 - 4) = 32$, not $0$; that equation has solutions $0$ and $4$.",
+   "traps": [
+    "Thinks that the absolute value of a negative number keeps its sign -> $|x| = -4$",
+    "Squares both sides, gets $x + 20 = 16$ and $x = -4$, and doesn't check; or takes $\\sqrt{16}$ as $\\pm 4$ -> $\\sqrt{x + 20} = -4$",
+    "Reads the solution from the factor $x - 4$ with the wrong sign -> $x(x - 4) = 0$"
+   ],
+   "why_this_level": "Level 1: one idea (a solution makes the equation true) and one substitution per choice. The slips are about signs only.",
+   "unlike": "-0012 asks which equation has no solution; -0072 discusses the candidates of one radical equation. Here the student is given the number and tests four different kinds of equation. No choice repeats an equation in the inventory.",
+   "review": {
+    "ok": true,
+    "note": "Substituted -4 in all four: only sqrt(5 - x) = 3 is true. Each trap is a real sign error. The choices are not those of -0012. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1039",
+   "replaces": "b-nonlinear-equations-0070",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the exponential equation that models a quantity multiplied by the same percent at each step",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: An artist makes a copy of a drawing that is $250$ millimeters wide, then makes a copy of that copy, and so on. The width of each copy is $80\\%$ of the width of the page that was copied. The $n$th copy is $128$ millimeters wide. Which equation represents this situation? Choices in this order: $128(0.8)^n = 250$; $250(0.2)^n = 128$; $250(0.8)^n = 128$ (KEY); $250 - 50n = 128$.",
+   "solution": "The first copy is $250(0.8)$ wide, the second $250(0.8)(0.8)$, and the $n$th $250(0.8)^n$. Set this equal to $128$. Checked: $0.8^3 = 0.512$ and $250(0.512) = 128$, so $n = 3$ (widths $200$, $160$, $128$). The three wrong equations are false for $n = 3$: $128(0.512) = 65.536$, $250(0.008) = 2$, $250 - 150 = 100$.",
+   "traps": [
+    "Swaps the starting width and the final width -> $128(0.8)^n = 250$",
+    "Uses the percent by which the width decreases, $20\\%$, as the multiplier -> $250(0.2)^n = 128$",
+    "Subtracts $20\\%$ of the original width, $50$ millimeters, each time instead of $20\\%$ of the current width -> $250 - 50n = 128$"
+   ],
+   "why_this_level": "Level 1: one translation, repeated multiplication by 0.8. Nothing is solved, and each wrong equation fails after one copy or on the starting width.",
+   "unlike": "-0230 (PR) and -0215 (PR) give the exponential model and ask for a stage or a time; -1007 interprets a growth rate. This is the only item that asks for an exponential equation, not a number. It is an equation in n with a known result, not a function to define, so it stays in this skill.",
+   "review": {
+    "ok": false,
+    "note": "Weak idea: the bank already has this translation with the same three traps (rate as base, linear decrease, wrong start) in b-two-variable-data-0075 and -0067, b-nonlinear-functions-0063, b-percentages-0103 and -0248 (also 0.8, 0.2 and linear in n). No equation is solved, so it is also closer to nonlinear-functions."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1040",
+   "replaces": "c-nonlinear-equations-007",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Match numbers substituted in the quadratic formula with the quadratic equation in standard form that they come from",
+   "stem": "The given equation shows the result of using the quadratic formula to solve which of the following equations?",
+   "setup": "Prompt: $x = \\frac{6 \\pm \\sqrt{6^2 - 4(2)(3)}}{2(2)}$ (displayed first on its own line). The given equation shows the result of using the quadratic formula to solve which of the following equations? Choices in this order: $2x^2 - 6x + 3 = 0$ (KEY); $2x^2 + 6x + 3 = 0$; $3x^2 - 6x + 2 = 0$; $4x^2 - 6x + 3 = 0$.",
+   "solution": "The formula is $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. The denominator $2(2)$ gives $a = 2$. $-b = 6$ gives $b = -6$. In $4(2)(3)$, $a = 2$, so $c = 3$. The equation is $2x^2 - 6x + 3 = 0$. Checked: the two values $\\frac{6 \\pm \\sqrt{12}}{4}$ satisfy only this equation of the four. The $6^2$ under the radical is $(-6)^2$; explain this, because it hides the sign of $b$.",
+   "traps": [
+    "Reads $b = 6$ from the numerator and forgets that the formula has $-b$ -> $2x^2 + 6x + 3 = 0$",
+    "Swaps $a$ and $c$ in the product $4(2)(3)$ and doesn't check the denominator -> $3x^2 - 6x + 2 = 0$",
+    "Takes the whole denominator, $2(2) = 4$, as $a$ -> $4x^2 - 6x + 3 = 0$"
+   ],
+   "why_this_level": "Level 1: one idea, matching the parts of a formula that students know. No arithmetic is needed; the sign of b is the only slip most students can make.",
+   "unlike": "-0038, -0509 (PR) and -1030 go from the equation to its solutions; this goes back from the substituted formula to the equation. -0206 (PR) goes from integer solutions to a factored equation.",
+   "review": {
+    "ok": true,
+    "note": "Only 2x^2 - 6x + 3 = 0 has the roots (6 +/- sqrt 12)/4. Traps are the sign of b, a swapped with c, and 2a taken as a. Nothing similar in the bank. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1041",
+   "replaces": "b-nonlinear-equations-0094",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Solve an absolute value equation that models a distance and give one of its two solutions",
+   "stem": "If the train is $30$ miles from the station, what is one possible value of $t$?",
+   "setup": "Prompt: A train travels at a constant speed along a straight track, passing through a station without stopping. The distance, in miles, between the train and the station $t$ hours after 8:00 a.m. is given by $|180 - 60t|$, where $0 \\le t \\le 6$. If the train is $30$ miles from the station, what is one possible value of $t$? Free response. Answer 2.5; accept 5/2, 3.5, 7/2.",
+   "solution": "Set the distance equal to $30$: $|180 - 60t| = 30$. Then $180 - 60t = 30$, so $60t = 150$ and $t = 2.5$; or $180 - 60t = -30$, so $60t = 210$ and $t = 3.5$. Either is correct: at $t = 2.5$ the train is $30$ miles before the station, and at $t = 3.5$ it is $30$ miles past it. The train is at the station at $t = 3$. The explanation should give both and say what each means.",
+   "traps": [
+    "Substitutes $30$ for $t$ instead of for the distance: $|180 - 1800|$ -> enters 1620",
+    "Finds when the train reaches the station, $180 - 60t = 0$ -> enters 3",
+    "Stops at the travel time for $30$ miles, $30 \\div 60$ -> enters 0.5"
+   ],
+   "why_this_level": "Level 1: one equation with two routine steps, and either solution counts. The only decision is that 30 is the value of the whole expression, not of t.",
+   "unlike": "-0010 and -0100 are bare absolute value equations; -1012 goes from two values to the equation; -0236 (PR) compares distances from two places. No live item uses an absolute value as a distance that shrinks and then grows.",
+   "review": {
+    "ok": true,
+    "note": "t = 2.5 and 3.5, both in the domain; accept both, also as fractions. Traps 1620, 3 and 0.5 confirmed. The explanation must say that either value is correct."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1042",
+   "replaces": "b-nonlinear-equations-0155",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the quadratic equation for a total charge when the price per person falls as the group grows and the variable is the whole group, not the extra people",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: A pottery studio charges a group of $10$ people $\\$30$ per person for a class. For a larger group, the price per person is reduced by $\\$1$ for each person in the group beyond the first $10$. A group of $n$ people, where $n > 10$, paid a total of $\\$396$ for a class. Which equation represents this situation? Choices in this order: $n(20 - n) = 396$; $n(30 - n) = 396$; $n(40 - n) = 396$ (KEY); $(n + 10)(30 - n) = 396$.",
+   "solution": "The number of people beyond the first $10$ is $n - 10$, so the price per person is $30 - (n - 10) = 40 - n$ dollars. The total is people times price: $n(40 - n) = 396$. Checked: $n = 18$ gives $18 \\cdot 22 = 396$, and $n = 22$ gives $22 \\cdot 18 = 396$; both fit the story. At $n = 18$ the other left sides are $36$, $216$ and $336$, and at $n = 22$ they are $-44$, $176$ and $256$, so none of the wrong equations is true for either group size.",
+   "traps": [
+    "Subtracts the $10$ twice, writing $30 - 10 - n$ instead of $30 - (n - 10)$ -> $n(20 - n) = 396$",
+    "Takes off $\\$1$ for every person in the group, not only for those beyond the first $10$ -> $n(30 - n) = 396$",
+    "Lets $n$ stand for the extra people, so the group is $n + 10$ -> $(n + 10)(30 - n) = 396$ (a correct model for a different variable)"
+   ],
+   "why_this_level": "Level 2: two translation steps, the number of extra people and then the price, and a sign to distribute. The slip about what n counts lands on a listed choice that looks right.",
+   "unlike": "-0162 and -0194 ask for a price and have tickets or cases lost as the price rises; -0247 (PR) takes n percent off; b-nonlinear-equations-1004 and -1028 are also 'which equation' items, about travel time and a right triangle. Keep the totals as given: with other numbers the equations for n and for the extra people can share a solution.",
+   "review": {
+    "ok": true,
+    "note": "n = 18 and n = 22 both give 396 in the key and in no wrong choice. n is defined as the whole group, so (n + 10)(30 - n) is not defensible. The explanation can show the quick check: a group of 10 pays 300, which only n(40 - n) gives at n = 10."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1043",
+   "replaces": "b-nonlinear-equations-0167",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use the known solution of an exponential equation with unknown constants to solve a related equation by matching exponents",
+   "stem": "What is the solution to the equation $a(b)^{2x - 3} = cb^2$?",
+   "setup": "Prompt: In the equation $a(b)^x = c$, $a$, $b$, and $c$ are positive constants and $b \\ne 1$. The solution to this equation is $x = 7$. What is the solution to the equation $a(b)^{2x - 3} = cb^2$? Free response. Answer 6, no other accepted form needed.",
+   "solution": "Because $x = 7$ is a solution, $c = a(b)^7$. Substitute this in the second equation: $a(b)^{2x - 3} = a(b)^7 \\cdot b^2 = a(b)^9$. Divide by $a$. The bases are equal, positive and not $1$, so $2x - 3 = 9$ and $x = 6$. Checked with random positive values of $a$ and $b$; for example, $a = 1$, $b = 2$, $c = 128$ gives $2^{2(6) - 3} = 512 = 128 \\cdot 4$. The explanation should say that $b^2$ on the right side adds $2$ to the exponent $7$, because powers of the same base are multiplied.",
+   "traps": [
+    "SHORTCUT THAT FAILS: sets the new exponent equal to the old solution, $2x - 3 = 7$, ignoring $b^2$ -> enters 5",
+    "Multiplies the exponents instead of adding them, $2x - 3 = 14$ -> enters 8.5",
+    "Subtracts $2$ from $7$ instead of adding it, $2x - 3 = 5$ -> enters 4"
+   ],
+   "why_this_level": "Level 3: three unknown constants that can't be found separately. The student must turn 'the solution is 7' into c = ab^7 and see the right side as one power of b. The shortcut 2x - 3 = 7 gives a whole number that looks right.",
+   "unlike": "-0205 replaces x by 2x - 1 in a quadratic with known roots; -0096 to -0099 match numeric bases; -0520 (PR) solves for two exponents. Here the constants stay unknown and the second equation also changes the right side. b-nonlinear-functions-0186 asks for f(0) from two values.",
+   "review": {
+    "ok": true,
+    "note": "2x - 3 = 9, x = 6, confirmed for random a and b. Traps 5, 8.5 and 4 confirmed. Choosing numbers is possible but still needs c = ab^7, so level 3 is fair."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1044",
+   "replaces": "c-nonlinear-equations-024",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the condition on one constant, in terms of another, that makes the solution to a radical equation negative",
+   "stem": "Which of the following describes all values of $c$, in terms of $d$, for which the solution to the equation is negative?",
+   "setup": "Prompt: $\\sqrt{x^2 + c} = x + d$ (displayed first on its own line). In the given equation, $c$ and $d$ are positive constants. Which of the following describes all values of $c$, in terms of $d$, for which the solution to the equation is negative? Choices in this order: $0 < c < d$; $0 < c < d^2$ (KEY); $c > d$; $c > d^2$.",
+   "solution": "Square both sides: $x^2 + c = x^2 + 2dx + d^2$. The $x^2$ terms cancel, so $2dx = c - d^2$ and $x = \\frac{c - d^2}{2d}$. This is a real solution: $x + d = \\frac{c + d^2}{2d}$, which is positive, so it isn't extraneous. Because $2d > 0$, $x$ is negative exactly when $c - d^2 < 0$, that is, $0 < c < d^2$. Checked with 500 random pairs. Example: $d = 3$, $c = 5$ gives $x = -\\frac{2}{3}$, although $c > d$; $d = 3$, $c = 15$ gives $x = 1$.",
+   "traps": [
+    "SHORTCUT THAT FAILS: compares the constants as they stand, $c$ inside the radical with $d$ outside, and forgets to square $d$ -> $0 < c < d$",
+    "Forgets to square $d$ and also moves it to the wrong side, so that $2dx = d - c$ -> $c > d$",
+    "Gets $c - d^2$ but reverses its sign when isolating $x$, $2dx = d^2 - c$ -> $c > d^2$"
+   ],
+   "why_this_level": "Level 3: two unknown constants, a solution in terms of them, and then a condition on its sign. Comparing c with d directly fails, because the constant under the radical has to be compared with the square of the one outside.",
+   "unlike": "-1020 asks when a radical equation has no solution; -0181, -0531 (PR) and -0153 ask about the number or the validity of solutions. Here the equation always has exactly one valid solution, the x^2 terms cancel, and the question is about its sign. Don't turn it into an extraneous-root question.",
+   "review": {
+    "ok": true,
+    "note": "x = (c - d^2)/(2d) and x + d > 0, confirmed on 300 random pairs, so no extraneous root. Testing only d = 1 can't separate c < d from c < d^2, so the shortcut really fails. Each trap gives its choice."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1045",
+   "replaces": "b-nonlinear-equations-0156",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve a system made of a sum and a difference of squares with literal constants, by using the difference of squares",
+   "stem": "Which expression gives the side length, in feet, of the smaller painting?",
+   "setup": "Prompt: Two paintings are squares of different sizes. The sum of the side lengths of the two paintings is $s$ feet, and the area of the larger painting is $d$ square feet greater than the area of the smaller painting. Which expression gives the side length, in feet, of the smaller painting? Choices in this order: $\\frac{d}{s}$; $\\frac{s - d}{2}$; $\\frac{s^2 - d}{2s}$ (KEY); $\\frac{s^2 + d}{2s}$.",
+   "solution": "Let $x$ be the larger side length and $y$ the smaller one. Then $x + y = s$ and $x^2 - y^2 = d$. Factor: $(x + y)(x - y) = d$, so $s(x - y) = d$ and $x - y = \\frac{d}{s}$. Subtract this from $x + y = s$: $2y = s - \\frac{d}{s} = \\frac{s^2 - d}{s}$, so $y = \\frac{s^2 - d}{2s}$. Checked with 500 random pairs. Example for the explanation: sides of $4$ and $3$ feet give $s = 7$ and $d = 16 - 9 = 7$, and $\\frac{49 - 7}{14} = 3$. The other expressions give $1$, $0$ and $4$. The same result comes from substituting $x = s - y$: $s^2 - 2sy = d$.",
+   "traps": [
+    "SHORTCUT THAT FAILS: treats $d$ as the difference of the side lengths, not of the areas, and uses 'half of (sum minus difference)' -> $\\frac{s - d}{2}$",
+    "Stops at $x - y$, the difference of the side lengths -> $\\frac{d}{s}$",
+    "Adds the two linear equations instead of subtracting, which gives the larger painting -> $\\frac{s^2 + d}{2s}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of two constants and needs two linked ideas, a system from words and the difference of squares (or a substitution in which the squares cancel). The familiar sum-and-difference shortcut lands on a choice.",
+   "unlike": "-0202 counts integer solutions of x^2 - y^2 = 24; -1029 and -0530 (PR) are numeric systems with a product term; -1032 is a literal line-parabola system. No item uses a difference of two areas with a sum of sides, and this isn't another 'dimensions from an area' item, because neither area is given.",
+   "review": {
+    "ok": true,
+    "note": "y = (s^2 - d)/(2s), confirmed on 300 random pairs. b-area-volume-0078 also has a difference of square areas, but it is numeric with a known side change; this one is literal with a sum. The trap (s - d)/2 comes from reading d as a difference of lengths."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1046",
+   "replaces": "c-nonlinear-equations-005",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Decide what must be true of two leading coefficients when two parabolas with the same axis of symmetry intersect at two points",
+   "stem": "Which of the following must be true?",
+   "setup": "Prompt: $y = a(x + 2)^2 + 7$ (line 1) $y = b(x + 2)^2 + 1$ (line 2), both displayed first. In the given system of equations, $a$ and $b$ are nonzero constants. If the graphs of the equations in the $xy$-plane intersect at exactly two points, which of the following must be true? Choices in this order: $a < b$ (KEY); $a > b$; $ab < 0$; $ab > 0$.",
+   "solution": "Set the expressions equal: $a(x + 2)^2 + 7 = b(x + 2)^2 + 1$, so $6 = (b - a)(x + 2)^2$. $(x + 2)^2$ is never negative and can't be $0$ here, so there are solutions only if $b - a > 0$. Then $(x + 2)^2 = \\frac{6}{b - a}$ gives two values of $x$. So $a < b$. If $a \\ge b$, there is no intersection. The signs of $a$ and $b$ don't decide: $a = 1$, $b = 2$ (both open upward, $ab > 0$) and $a = -1$, $b = 1$ ($ab < 0$) each give two points. Checked with 500 random pairs.",
+   "traps": [
+    "SHORTCUT THAT FAILS: pictures the upper parabola opening down and the lower one opening up, the clearest case, and thinks that it is the only one -> $ab < 0$",
+    "Subtracts the constants in the wrong order, $(a - b)(x + 2)^2 = 6$ -> $a > b$",
+    "Thinks that two parabolas with one axis meet twice only if they open in the same direction, one inside the other -> $ab > 0$"
+   ],
+   "why_this_level": "Level 3: a condition on two unknown constants that must hold in every case. The picture that comes to mind first is sufficient but not necessary, so testing one example isn't enough. The algebra is one step once (x + 2)^2 is treated as a unit.",
+   "unlike": "-0124 has two parabolas and one tangent point, solved with a discriminant; -0165, -0208 (PR) and -0237 (PR) have numeric parabolas; -1033 is about where solutions lie. Here no discriminant is needed, and the unknowns are the leading coefficients.",
+   "review": {
+    "ok": true,
+    "note": "6 = (b - a)(x + 2)^2, so a < b is necessary and sufficient. ab < 0 fails as a must (a = 1, b = 2 gives two points) and so does ab > 0 (a = -1, b = 1). One answer; the shortcut picture lands on ab < 0. Approved unchanged."
+   }
+  }
+ ]
+}

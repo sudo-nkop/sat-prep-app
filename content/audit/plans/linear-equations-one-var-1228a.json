@@ -1,0 +1,309 @@
+{
+ "topic": "linear-equations-one-var",
+ "blueprints": [
+  {
+   "id": "b-linear-equations-one-var-1011",
+   "replaces": "b-linear-equations-one-var-0039",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equation, with the unknown on both sides, that sets two growing amounts equal.",
+   "stem": "Which equation can be used to find $w$, the number of weeks after which the two courses will have the same number of students?",
+   "setup": "Full text: 'An online school offers a Spanish course and a Korean course. The Spanish course has 240 students and gains 12 students each week. The Korean course has 90 students and gains 27 students each week.' Then the stem. Choices, all in the same unsimplified form: $240 + 12w = 90 + 27w$ (key); $240 + 27w = 90 + 12w$; $240 - 12w = 90 + 27w$; $240w + 12 = 90w + 27$. No other facts.",
+   "solution": "After w weeks the Spanish course has 240 + 12w students and the Korean course has 90 + 27w. Setting the two amounts equal gives 240 + 12w = 90 + 27w. Check: 150 = 15w, so w = 10, and each course then has 360 students. The wrong equations have the solutions -10, 50/13 and 1/10, so none is equivalent to the key.",
+   "traps": [
+    "Pairs each starting number with the other course's weekly gain -> $240 + 27w = 90 + 12w$",
+    "Assumes the larger course must shrink for the smaller one to catch up, and subtracts its gain -> $240 - 12w = 90 + 27w$",
+    "Multiplies the starting number, instead of the weekly gain, by the number of weeks -> $240w + 12 = 90w + 27$"
+   ],
+   "why_this_level": "One idea (start + gain times weeks on each side) with every number labelled in the text; nothing to solve.",
+   "unlike": [
+    "b-linear-equations-one-var-0109: gives the equation for two falling laptop prices and asks what its solution means; here the student builds the equation.",
+    "b-linear-equations-one-var-0131: tanks, solved for a number at level 3.",
+    "b-linear-equations-one-var-0139 and b-linear-equations-one-var-0082: choose an equation in which one amount is a multiple of another; here the two amounts are simply equal.",
+    "b-linear-equations-one-var-1001: one total made of two parts, unknown on one side only."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: w = 10, 360 students each. Wrong equations give -10, 50/13 and 1/10, so one key. Each trap is one slip. No similar build-the-equation item with the unknown on both sides at level 1."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1012",
+   "replaces": "b-linear-equations-one-var-0046",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a quotient (a total divided by a number of equal groups) inside a one-variable equation.",
+   "stem": "What is the best interpretation of $\\frac{w}{12}$ in this context?",
+   "setup": "Full text: 'Volunteers at a beach cleanup collected $w$ kilograms of litter and divided it equally by mass among 12 identical bins. Each bin has a mass of 3 kilograms when it is empty and a total mass of 20 kilograms with the litter in it. The equation $\\frac{w}{12} + 3 = 20$ represents this situation.' Then the stem. Choices, parallel in form: 'The mass, in kilograms, of the litter in each bin' (key); 'The mass, in kilograms, of the litter in all 12 bins'; 'The total mass, in kilograms, of each bin and the litter in it'; 'The total mass, in kilograms, of all 12 bins and the litter in them'.",
+   "solution": "w is the mass of all the litter, and it is divided equally among 12 bins, so w/12 is the mass of the litter in one bin. The 3 that is added is the mass of the empty bin, and 20 is the bin and litter together. Check: w/12 = 17, so w = 204 kg of litter, and 17 + 3 = 20.",
+   "traps": [
+    "Interprets w alone and ignores the division by 12 -> 'The mass, in kilograms, of the litter in all 12 bins'",
+    "Takes one term for the whole left side, w/12 + 3 -> 'The total mass, in kilograms, of each bin and the litter in it'",
+    "Sees the 12 as a sign that the term counts every bin, and includes the bins' own mass -> 'The total mass, in kilograms, of all 12 bins and the litter in them'"
+   ],
+   "why_this_level": "One idea: a total divided by the number of equal groups is the amount in one group. The text says outright what w, 3 and 20 are.",
+   "unlike": [
+    "b-linear-equations-one-var-1003: interprets a product, 5n, as a total over all test tubes; here a quotient gives the amount in one group.",
+    "b-linear-equations-one-var-0016: a cost split four ways plus a drink, solved for the pizza's price; here nothing is solved.",
+    "b-linear-equations-one-var-0112: a rental cost split among n people, a level-2 formula rearrangement."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: w = 204, w/12 = 17 kg per bin. Only one reading fits; the wrong choices are w, w/12 + 3 and the full mass of all bins. Different from 1003 (a product) and 0016 (solved)."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1013",
+   "replaces": "b-linear-equations-one-var-0005",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equation in which a loss happens in every group, so the subtraction belongs inside the parentheses.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Full text: 'A biology class planted $n$ sunflower seeds in each of 8 trays. In every tray, exactly 3 seeds did not sprout. A total of 96 seeds sprouted.' Then the stem. Choices: $8(n - 3) = 96$ (key); $8n - 3 = 96$; $8(n + 3) = 96$; $(8 - 3)n = 96$.",
+   "solution": "In each tray n - 3 seeds sprouted. There are 8 trays, so 8(n - 3) seeds sprouted in all, and 8(n - 3) = 96. Check: n - 3 = 12, so n = 15; 8 trays of 15 is 120 seeds, 24 did not sprout and 96 did. The wrong equations have the solutions 99/8, 9 and 96/5.",
+   "traps": [
+    "Subtracts the 3 seeds once for the whole class instead of once for each tray -> $8n - 3 = 96$",
+    "Adds the seeds that did not sprout to each tray instead of removing them -> $8(n + 3) = 96$",
+    "Takes the 3 away from the number of trays instead of from the seeds in a tray -> $(8 - 3)n = 96$"
+   ],
+   "why_this_level": "One idea (amount in one tray times 8 trays) and one decision, where the subtraction goes; the text says 'in every tray'.",
+   "unlike": [
+    "b-linear-equations-one-var-0023: a fixed fee added once plus a rate; here the 3 applies in every group, so it is multiplied too.",
+    "b-linear-equations-one-var-1001: a total of two parts with different daily rates.",
+    "b-linear-equations-one-var-0218: club members leaving and rising dues, solved at level 2."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: n = 15. Wrong equations give 99/8, 9 and 96/5. 'In every tray' and 'exactly' leave one reading."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1014",
+   "replaces": "b-linear-equations-one-var-0002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise an equation equivalent to a given one after distributing over a bracket and combining like terms.",
+   "stem": "Which equation has the same solution as the given equation?",
+   "setup": "Pure algebra, no context. Show $5(x - 2) + 3x = 30$ on its own line above the stem. Choices, all in the form ax - b = 30: $8x - 10 = 30$ (key); $8x - 2 = 30$; $15x - 10 = 30$; $2x - 10 = 30$.",
+   "solution": "Distribute the 5 to both terms in the parentheses: 5x - 10 + 3x = 30. Combine the x-terms: 8x - 10 = 30. Both equations have the solution x = 5: 5(3) + 15 = 30 and 40 - 10 = 30. The wrong choices have the solutions 4, 8/3 and 20.",
+   "traps": [
+    "Multiplies only the x by 5 and leaves the -2 as it is -> $8x - 2 = 30$ (solution 4)",
+    "Distributes correctly but multiplies 5 by 3 instead of adding 5x and 3x -> $15x - 10 = 30$ (solution 8/3)",
+    "Distributes correctly but 'moves' the 3x by subtracting it from 5x, as if it were on the other side of the equation -> $2x - 10 = 30$ (solution 20)"
+   ],
+   "why_this_level": "Two routine steps, distribute and combine, with small whole numbers and no minus sign in front of the parentheses.",
+   "unlike": [
+    "b-linear-equations-one-var-1002: the equivalent equation comes from dividing both sides by one number; here it comes from distributing and combining, and the choices show different slips.",
+    "b-linear-equations-one-var-0052 and c-linear-equations-one-var-003: ask for the solution of a bracket equation; here the student judges which rewriting is valid.",
+    "b-linear-equations-one-var-0508 (open PR): level 3, asks for an equation whose solution is c + 1."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: x = 5. Repaired: replaced 20x - 10 = 30 (an unlikely slip) with 2x - 10 = 30, from subtracting 3x on the same side; its solution is 20, so there is still one key."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1015",
+   "replaces": "b-linear-equations-one-var-0075",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Set up a total made of a fixed part and equal parts, then report a partial total instead of the unknown.",
+   "stem": "How many steps in all has the visitor climbed on reaching the end of the first flight?",
+   "setup": "Full text: 'To reach the top of a lighthouse, a visitor climbs 14 steps from the ground to the door and then 3 flights of stairs. Each flight has the same number of steps, and the visitor climbs a total of 110 steps.' Then the stem. Answer 46. No choices. Keep 'in all' in the stem, so that the 14 steps to the door are clearly counted.",
+   "solution": "Let f be the number of steps in each flight. Then 14 + 3f = 110, so 3f = 96 and f = 32. By the end of the first flight the visitor has climbed the 14 steps to the door and one flight: 14 + 32 = 46. Check: 46 + 32 + 32 = 110. Answer: 46.",
+   "traps": [
+    "Solves for the number of steps in one flight and stops -> enters 32",
+    "Treats the 14 steps as part of the equal flights and divides 110 by 3 -> enters 36.66 or 36.67 (110/3)",
+    "Subtracts one flight from the total and reports the steps still to climb, 110 - 46 -> enters 64"
+   ],
+   "why_this_level": "One direct translation and two routine steps with whole numbers; the only decision, adding the 14 back, is flagged by the words 'in all'.",
+   "unlike": [
+    "c-linear-equations-one-var-005: a fixed fee plus an hourly rate, where the answer is the variable; here the answer is a partial total.",
+    "b-linear-equations-one-var-0016: works out a shared cost before a fixed amount is added; the unknown itself is asked for.",
+    "b-linear-equations-one-var-1008: level 2, a multiple of a group plus a leftover, asking for the larger group."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: f = 32, answer 46; 46 + 32 + 32 = 110. Keep 'in all' in the stem so that 32 is not defensible."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1016",
+   "replaces": "b-linear-equations-one-var-0078",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the coefficient of the variable as a rate of decrease for each unit of time.",
+   "stem": "What is the best interpretation of $1.5$ in this context?",
+   "setup": "Full text: 'On April 1, the snow at a mountain weather station was 84 inches deep. After that day, the depth decreased at a constant rate. The equation $84 - 1.5d = 30$ can be used to find $d$, the number of days after April 1 when the snow was 30 inches deep.' Then the stem. Choices, each one sentence fragment of similar length: 'The number of inches by which the depth of the snow decreased each day' (key); 'The number of days it took the depth of the snow to decrease by 1 inch'; 'The depth of the snow, in inches, 1 day after April 1'; 'The total number of inches by which the depth of the snow decreased in $d$ days'.",
+   "solution": "In 84 - 1.5d, the number 1.5 is multiplied by the number of days d and the product is taken away from the starting depth, 84. So 1.5 is the decrease in depth for each day, in inches per day. Check: 1.5d = 54 gives d = 36 days. The other readings have other values: 1 inch of melting takes 1/1.5 = 2/3 day, the depth after 1 day is 82.5 inches, and the total decrease in d days is 1.5d = 54 inches.",
+   "traps": [
+    "Turns the rate upside down, reading inches per day as days per inch -> 'The number of days it took the depth of the snow to decrease by 1 inch'",
+    "Confuses the change in one day with the amount left after one day -> 'The depth of the snow, in inches, 1 day after April 1'",
+    "Interprets the whole product 1.5d instead of the coefficient 1.5 -> 'The total number of inches by which the depth of the snow decreased in $d$ days'"
+   ],
+   "why_this_level": "One idea, the coefficient as the amount per day, in a model whose starting value, end value and variable are all named in the text.",
+   "unlike": [
+    "b-linear-equations-one-var-0020: the reading model 360 - 24d = 120 asks about the constant 120, the amount left; this asks about the coefficient, with a fractional rate and an upside-down-rate choice.",
+    "b-linear-equations-one-var-0110: a candle's height; asks for the meaning of the solution when the height is 0.",
+    "b-linear-equations-one-var-1003: interprets a whole product, 5n."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: d = 36. The other choices have the values 2/3 day, 82.5 in and 1.5d in, so only the daily decrease equals 1.5. The melt rate is realistic. Asks about the coefficient, unlike 0020."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1017",
+   "replaces": "c-linear-equations-one-var-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use a given solution to find an unknown constant in a linear equation by substituting.",
+   "stem": "What is the value of $c$?",
+   "setup": "Full text: 'In the equation $5x + c = 8$, $c$ is a constant. The solution to the equation is $x = -3$.' Then the stem. Pure algebra, no context. Choices: $23$ (key); $6$; $-7$; $-23$. List them in numerical order.",
+   "solution": "A solution makes the equation true, so replace x with -3: 5(-3) + c = 8, which is -15 + c = 8. Add 15 to each side: c = 23. Check: 5(-3) + 23 = 8.",
+   "traps": [
+    "Drops the negative sign of the solution: 15 + c = 8 -> $-7$",
+    "Reaches -15 + c = 8 but subtracts 8 from -15 instead of adding 15 to 8 -> $-23$",
+    "Adds 5 and -3 instead of multiplying them: 2 + c = 8 -> $6$"
+   ],
+   "why_this_level": "One idea, substitute the solution, then one routine step; the constant stands alone, with no fraction or condition.",
+   "unlike": [
+    "b-linear-equations-one-var-0125 and b-linear-equations-one-var-0183: level 2, the constant is in a denominator.",
+    "b-linear-equations-one-var-0138 and b-linear-equations-one-var-0211: level 3, the solution is described in terms of the constant.",
+    "b-linear-equations-one-var-0001: a two-step equation solved for x; here x is known and the constant is not."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: c = 23. Slips checked: 15 + c = 8 gives -7, -15 - 8 gives -23, 2 + c = 8 gives 6. Plain, but the level-1 bank has no item where the solution is known and a constant is not."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1018",
+   "replaces": "b-linear-equations-one-var-0064",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which quantity the variable stands for when the equation is written in terms of the less obvious of two related amounts.",
+   "stem": "What is the best interpretation of $x$ in this context?",
+   "setup": "Full text: 'In one month, a recycling center processed a total of 480 metric tons of glass and paper. The mass of the paper was 60 metric tons more than twice the mass of the glass. The equation $x + \\frac{x - 60}{2} = 480$ represents this situation.' Then the stem. Choices, parallel in form: 'The mass, in metric tons, of the paper' (key); 'The mass, in metric tons, of the glass'; 'The combined mass, in metric tons, of the glass and the paper'; 'The difference, in metric tons, between the mass of the paper and the mass of the glass'. The text must not say what x is.",
+   "solution": "The two terms on the left must be the two masses, because they add to 480. If g is the mass of the glass, the paper is 2g + 60. Going back from paper to glass means subtracting 60 and then dividing by 2, and that is the second term, (x - 60)/2. So the second term is the glass and x is the paper. Check: 1.5x - 30 = 480 gives x = 340; the glass is (340 - 60)/2 = 140, twice 140 plus 60 is 340, and 340 + 140 = 480. If x were the glass, the equation would be x + (2x + 60) = 480.",
+   "traps": [
+    "Assumes the variable is the amount that the other one is described from ('twice the mass of the glass') without checking the second term -> 'The mass, in metric tons, of the glass'",
+    "Links x to the total because the equation is set equal to 480 -> 'The combined mass, in metric tons, of the glass and the paper'",
+    "Sees x - 60 and '60 metric tons more' and takes x for a comparison of the two masses -> 'The difference, in metric tons, between the mass of the paper and the mass of the glass'"
+   ],
+   "why_this_level": "The student has to undo '60 more than twice' and match it to a term; the habit of naming the reference amount x lands on a listed choice.",
+   "unlike": [
+    "b-linear-equations-one-var-1003 and b-linear-equations-one-var-1007: the variable is defined and a term is interpreted; here the variable itself must be identified.",
+    "b-linear-equations-one-var-0142: three linked shares of money, solved for a number.",
+    "b-linear-equations-one-var-0022 and b-linear-equations-one-var-0110: ask for the meaning of a solution when the variable is already defined."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: x = 340 paper, 140 glass, total 480. With x as glass, the second term would be 2x + 60, so one key. The default reading (glass) is a listed choice. Do not say in the text what x is."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1019",
+   "replaces": "b-linear-equations-one-var-0091",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the equation when a rate is stated as one event every several seconds and the unknown is in minutes.",
+   "stem": "Which equation can be used to find $m$, the number of minutes from now until the memory is full?",
+   "setup": "Full text: 'The memory of a weather sensor holds exactly 4,000 readings. The memory now contains 640 readings, and the sensor adds 1 new reading every 15 seconds. No readings are deleted.' Then the stem. Choices: $640 + 4m = 4{,}000$ (key); $640 + 15m = 4{,}000$; $640 + \\frac{m}{4} = 4{,}000$; $4m - 640 = 4{,}000$.",
+   "solution": "There are 60 seconds in a minute and one reading every 15 seconds, so the sensor adds 60/15 = 4 readings each minute, or 4m readings in m minutes. The memory already holds 640, so it is full when 640 + 4m = 4,000. Check: 4m = 3,360, so m = 840 minutes (14 hours). The wrong equations have the solutions 224, 13,440 and 1,160.",
+   "traps": [
+    "Uses the 15 seconds between readings as a number of readings per minute -> $640 + 15m = 4{,}000$",
+    "Finds that 15 seconds is 1/4 of a minute and uses that as the rate, readings and minutes the wrong way round -> $640 + \\frac{m}{4} = 4{,}000$",
+    "Finds the rate correctly but subtracts the readings already stored from the new ones instead of adding them -> $4m - 640 = 4{,}000$"
+   ],
+   "why_this_level": "Two steps: turn 'one every 15 seconds' into 4 per minute, then add to the starting amount. Using 15 directly or inverting the rate gives a listed choice.",
+   "unlike": [
+    "b-linear-equations-one-var-0106: water added at a rate already given per minute, solved for hours; here the interval between events must be turned into a rate, and the equation is asked for.",
+    "b-linear-equations-one-var-0023: fixed fee plus an hourly rate that can be copied straight from the text.",
+    "b-linear-equations-one-var-1009: the clock starts late, but the rate is given per minute."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: 4 readings per minute, m = 840. Wrong equations give 224, 13,440 and 1,160. Inventory item 0106 gives the rate per minute already."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1020",
+   "replaces": "b-linear-equations-one-var-0163",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Write the difference between two groups as a fraction of an unknown total, then report the larger group.",
+   "stem": "How many of the trees are pines?",
+   "setup": "Full text: 'Every tree in a forest study plot is either a pine or an oak. Of the trees in the plot, $\\frac{5}{8}$ are pines, and there are 42 more pines than oaks.' Then the stem. Answer 105. No choices.",
+   "solution": "Let t be the number of trees. Then 5t/8 are pines and the remaining 3t/8 are oaks. The difference is 42: 5t/8 - 3t/8 = 42, so t/4 = 42 and t = 168. The question asks for the pines: (5/8)(168) = 105. Check: 168 - 105 = 63 oaks, and 105 - 63 = 42. Answer: 105.",
+   "traps": [
+    "Solves for the total number of trees and stops -> enters 168",
+    "Finds the oaks instead of the pines, (3/8)(168) -> enters 63",
+    "Takes 42 as 5/8 of the trees and divides, 42/(5/8) -> enters 67.2"
+   ],
+   "why_this_level": "Three short steps: the oaks' fraction, the equation for the difference, and the final change from the total to the pines. Stopping at the natural variable gives 168.",
+   "unlike": [
+    "b-linear-equations-one-var-0092: two fractions of a trail and a known remainder, solved for the whole; here the known number is a difference between two groups and the answer is not the variable.",
+    "b-linear-equations-one-var-0214: 'more than 3/4 of the others' with rounding up to buses.",
+    "b-linear-equations-one-var-1008: 4 times as many plus a third group with a known total; here the total is unknown.",
+    "b-linear-equations-one-var-0262: books of two types with a percent of each."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: t = 168, 105 pines, 63 oaks, difference 42. Stopping early gives 168 or 63. Level 2 is right."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1021",
+   "replaces": "c-linear-equations-one-var-013",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Find the constant, in the denominator of two x-terms, that makes a linear equation have no solution.",
+   "stem": "If the equation has no solution, what is the value of $k$?",
+   "setup": "Full text: 'In the equation $\\frac{x}{k} - 7 = \\frac{x}{4} + \\frac{2x}{5k}$, $k$ is a nonzero constant.' Then the stem. Pure algebra. Answer 12/5; accept 2.4.",
+   "solution": "Collect the terms with k: x/k - 2x/(5k) = 5x/(5k) - 2x/(5k) = 3x/(5k). The equation becomes 3x/(5k) - 7 = x/4. A linear equation has no solution when the coefficients of x are equal and the constants are not. The constants are -7 and 0, so the only condition is 3/(5k) = 1/4. Cross-multiply: 12 = 5k, so k = 12/5. Check: with k = 12/5 the coefficients are 5/12 on the left and 1/4 + (2/5)(5/12) = 1/4 + 1/6 = 5/12 on the right, and -7 is not 0. The shortcut that fails: matching x/k with x/4 because they look alike, which gives k = 4 and ignores the third x-term.",
+   "traps": [
+    "Matches x/k with x/4 and ignores 2x/(5k) (the shortcut) -> enters 4",
+    "Finds the coefficient 1/k = 5/12 and enters it instead of k -> enters 5/12",
+    "Drops the k from the last denominator, 1/k = 1/4 + 2/5 = 13/20 -> enters 20/13 (1.538)"
+   ],
+   "why_this_level": "An unknown constant and a condition (no solution) that must become an equation, with the constant in two denominators. The look-alike terms invite the answer 4, and Desmos can't return k without a slider search.",
+   "unlike": [
+    "c-linear-equations-one-var-006 and b-linear-equations-one-var-0181: the constant is a multiplier of x and the answer comes from matching whole-number coefficients; here it is in two denominators, so the matched equation is 3/(5k) = 1/4.",
+    "b-linear-equations-one-var-0125 and b-linear-equations-one-var-0183: the constant is in a denominator, but a solution is given and substituted; here the condition is that there is none.",
+    "b-linear-equations-one-var-0234: no solution used with a second equation.",
+    "c-linear-equations-one-var-015: infinitely many solutions, the constant only in the constant terms."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved: 3/(5k) = 1/4 gives the single value k = 12/5; constants -7 and 0 differ. Matching look-alike terms gives 4, so the shortcut fails. Use stacked fractions so that 2x/(5k) can't be misread."
+   }
+  },
+  {
+   "id": "b-linear-equations-one-var-1022",
+   "replaces": "b-linear-equations-one-var-0124",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn 'no solution' into conditions on the constants of a real-world model in which one amount is measured from a later starting time.",
+   "stem": "If the equation has no solution, which of the following must be true?",
+   "setup": "Full text: 'Two vines each grow at a constant rate. Vine $P$ was $p$ centimeters long when it was first measured, and it grows $r$ centimeters per day. Vine $Q$ was first measured 4 days later, when it was $q$ centimeters long, and it grows $s$ centimeters per day. The lengths of the two vines $t$ days after vine $P$ was first measured are set equal in the equation $p + rt = q + s(t - 4)$, where $p$, $q$, $r$, and $s$ are positive constants.' Then the stem. Choices: '$r = s$ and $q \\ne p + 4r$' (key); '$r = s$ and $q \\ne p$'; '$r = s$ and $q \\ne p - 4r$'; '$r \\ne s$ and $q = p$'. The condition is on the equation, so don't write 'the vines are never the same length', which would bring in negative times.",
+   "solution": "Write the right side as st + (q - 4s). The equation is rt + p = st + (q - 4s). It has no solution exactly when the coefficients of t are equal and the constant terms are not: r = s and p is not equal to q - 4s. Since s = r, the second condition is q is not equal to p + 4r. In context: the vines grow at the same rate, and when vine Q was first measured it did not have the length that vine P had by then, p + 4r. The shortcut that fails: comparing the two letters p and q. With p = q = 10 and r = s = 2, the equation is 10 + 2t = 10 + 2(t - 4), or 10 = 2, so it has no solution although p = q. Checked by computer over all integer constants from -9 to 9.",
+   "traps": [
+    "Takes q as the constant term on the right without distributing s over t - 4 (the shortcut) -> '$r = s$ and $q \\ne p$'",
+    "Distributes s but moves the 4s to the wrong side, or reads p as the later length -> '$r = s$ and $q \\ne p - 4r$'. Not forced: p = 20, q = 12, r = s = 2 gives 20 = 4, no solution, although q = p - 4r",
+    "Swaps the two conditions, thinking that vines with equal first lengths and different growth rates never match again -> '$r \\ne s$ and $q = p$'. If r is not equal to s, the equation always has exactly one solution"
+   ],
+   "why_this_level": "A condition to turn into statements about unknown constants that must hold in every case, with the second one in terms of the other constants. The natural shortcut, p not equal to q, is a listed choice.",
+   "unlike": [
+    "b-linear-equations-one-var-1010: no solution in the bare form ax + b = cx + d, then the constants are rearranged into new equations; here the student derives the condition itself from a model with a shifted time.",
+    "b-linear-equations-one-var-0123: one constant multiplies a bracket in a bare equation with a numeric value for k; here all the constants are letters and the shift 4 creates the constant term.",
+    "b-linear-equations-one-var-1009: a late clock with numbers at level 2, solved for a time.",
+    "b-linear-equations-one-var-0168: two balloons, an equation to interpret with numbers."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked by computer over positive constants: only r = s with q not equal to p + 4r holds in every no-solution case; the other choices each have counterexamples. Repaired: the last choice is now r not equal to s and q = p, because p + 4r in two choices pointed to the key."
+   }
+  }
+ ]
+}

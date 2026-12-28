@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-equations",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-equations-1023",
+   "replaces": "b-nonlinear-equations-0007",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret one term of a rational equation that models a shared cost",
+   "stem": "Which of the following is the best interpretation of $\\frac{360}{n + 3}$ in this context?",
+   "setup": "Prompt: The $n$ students in an astronomy club planned to share the $\\$360$ cost of a telescope equally. Before they paid, $3$ more students joined the club, and all the students then shared the cost equally. The equation $\\frac{360}{n} - \\frac{360}{n + 3} = 6$ represents this situation. Which of the following is the best interpretation of $\\frac{360}{n + 3}$ in this context? Choices: 'The amount, in dollars, that each student paid after the $3$ students joined' (KEY); 'The amount, in dollars, that each student would have paid if the $3$ students had not joined'; 'The amount, in dollars, by which each student's share decreased when the $3$ students joined'; 'The total number of students who shared the cost of the telescope'.",
+   "solution": "$360$ is the total cost and $n + 3$ is the number of students after $3$ joined. Total cost divided by the number of people sharing it is the amount each one paid, so the term is each student's share after the $3$ students joined. Checked: $n = 12$ satisfies the equation, with shares of $360/12 = 30$ and $360/15 = 24$ dollars, and $30 - 24 = 6$. The explanation should name what the other parts mean: $360/n$ is the planned share, $6$ is the decrease.",
+   "traps": [
+    "Takes the term for the first one, $\\frac{360}{n}$ -> the amount each would have paid if the $3$ had not joined",
+    "Takes one term for the whole left side, whose value is $6$ -> the amount by which each share decreased",
+    "Reads only the denominator, $n + 3$, and ignores the division -> the total number of students"
+   ],
+   "why_this_level": "Level 1: one idea (total cost divided by number of people is cost per person), no solving. The only decision is which group of students the denominator counts.",
+   "unlike": "-0219 (PR) and -0231 (PR) also share or split an amount but ask for a number; -1007 and -1013 interpret a solution. Here the student interprets one term of the equation and never solves it.",
+   "review": {
+    "ok": true,
+    "note": "Solved: n = 12, shares 30 and 24, difference 6. One defensible choice; each trap names another real quantity in the equation. The key is not the longest choice."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1024",
+   "replaces": "c-nonlinear-equations-008",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use the points where two graphs intersect to state the solutions to the equation that sets the two expressions equal",
+   "stem": "What are all the solutions to the equation $2^x = 3x - 1$?",
+   "setup": "Prompt: In the $xy$-plane, the graphs of $y = 2^x$ and $y = 3x - 1$ intersect at exactly two points, $(1, 2)$ and $(3, 8)$. What are all the solutions to the equation $2^x = 3x - 1$? Choices: $1$ and $2$; $1$ and $3$ (KEY); $2$ and $8$; $3$ and $8$. Don't write 'shown' or 'in the figure'.",
+   "solution": "At an intersection point both expressions have the same value for the same $x$, so the solutions to $2^x = 3x - 1$ are the $x$-coordinates of the points: $1$ and $3$. Check: $2^1 = 2 = 3(1) - 1$ and $2^3 = 8 = 3(3) - 1$. The $y$-coordinates, $2$ and $8$, are the values the two sides share. Verified numerically that there is no other real solution.",
+   "traps": [
+    "Gives the $y$-coordinates, the common values of the two sides -> $2$ and $8$",
+    "Thinks the coordinates of the first point are the two solutions -> $1$ and $2$",
+    "Thinks the coordinates of the second point are the two solutions -> $3$ and $8$"
+   ],
+   "why_this_level": "Level 1: one idea (solutions are $x$-coordinates of intersection points) and no algebra. The equation can't be solved by hand, so the graph fact is the intended route.",
+   "unlike": "-1015 goes the other way (chooses the line that turns a quadratic equation into an intersection); -1008 reads an ordered pair from a table; -0041 tests points in two equations. This is the only item that links given intersection points to the solutions of a one-variable equation, and it mixes an exponential with a line. It isn't a same-base drill.",
+   "review": {
+    "ok": true,
+    "note": "Checked numerically: the only solutions are 1 and 3. y-coordinates and single-point choices are real misreadings. Nothing in the inventory links given intersection points to a one-variable equation."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1025",
+   "replaces": "c-nonlinear-equations-009",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the quadratic equation in standard form that has the same solutions as a given rational equation",
+   "stem": "Which of the following equations has the same solutions as the given equation?",
+   "setup": "Prompt: $\\frac{30}{x} = x + 7$ (displayed first on its own line). Which of the following equations has the same solutions as the given equation? Choices: $x^2 - 23 = 0$; $x^2 - 7x - 30 = 0$; $x^2 + 7x - 30 = 0$ (KEY); $x^2 + 7x + 30 = 0$.",
+   "solution": "Multiply both sides by $x$: $30 = x(x + 7) = x^2 + 7x$. Subtract $30$ from both sides: $x^2 + 7x - 30 = 0$. Its solutions, $3$ and $-10$, are not $0$, and both satisfy the original: $30/3 = 10 = 3 + 7$ and $30/(-10) = -3 = -10 + 7$. Computed for the others: $x^2 - 23 = 0$ gives $\\pm\\sqrt{23}$; $x^2 - 7x - 30 = 0$ gives $10$ and $-3$; $x^2 + 7x + 30 = 0$ has discriminant $-71$, so no real solutions.",
+   "traps": [
+    "Multiplies only the first term on the right by $x$, getting $30 = x^2 + 7$ -> $x^2 - 23 = 0$",
+    "Changes the sign of $7x$ when collecting terms on one side -> $x^2 - 7x - 30 = 0$",
+    "Moves $30$ to the other side without changing its sign -> $x^2 + 7x + 30 = 0$"
+   ],
+   "why_this_level": "Level 1: one routine step (multiply by $x$), then collect the terms. The decision is keeping the distribution and the sign right; no solving is needed.",
+   "unlike": "-0206 (PR) builds an equation from two given solutions; -0049, -0050 and -0051 solve rational equations for a number; c-nonlinear-equations-031 (PR) has an unknown constant. No item asks for an equivalent equation.",
+   "review": {
+    "ok": true,
+    "note": "Solutions 3 and -10 satisfy the original; none of the other three equations shares them. Each trap gives its choice exactly."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1026",
+   "replaces": "c-nonlinear-equations-006",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Solve a one-variable rational equation given by a part-to-whole model and report the number added, not the new total",
+   "stem": "How many songs that are not instrumental must be added so that $\\frac{1}{4}$ of the songs in the playlist are instrumental?",
+   "setup": "Prompt: Of the $16$ songs in a playlist, $6$ are instrumental. If $x$ songs that are not instrumental are added to the playlist, the fraction of the songs in the playlist that are instrumental is given by $\\frac{6}{16 + x}$. How many songs that are not instrumental must be added so that $\\frac{1}{4}$ of the songs in the playlist are instrumental? Free response. Answer 8, no other accepted form needed.",
+   "solution": "Set the model equal to the target: $\\frac{6}{16 + x} = \\frac{1}{4}$. Cross multiply: $24 = 16 + x$, so $x = 8$. Check: the playlist then has $24$ songs, and $6/24 = 1/4$. The explanation should say that $24$ is the total number of songs, not the number added.",
+   "traps": [
+    "Stops at $16 + x = 24$ and gives the total number of songs -> 24",
+    "Finds the total number of songs that are not instrumental at the end, $24 - 6$, instead of the number added -> 18",
+    "Compares instrumental songs with the other songs instead of with all the songs, solving $\\frac{6}{10 + x} = \\frac{1}{4}$ -> 14"
+   ],
+   "why_this_level": "Level 1: the model is given, and one cross multiplication and one subtraction finish it. The only thing to watch is that $x$ is the number of songs added.",
+   "unlike": "-0049 is a bare equation of this type; -0231 (PR) has flyers per volunteer plus a fixed number; -0233 (PR) has printing time. b-percentages-0072 and -0255 dilute a salt solution with water, so don't use a drink or a solution here. The question asked is not the denominator.",
+   "review": {
+    "ok": true,
+    "note": "Repaired: the drink was the same add-water maths and story as b-percentages-0072 and -0255, so the context is now songs in a playlist. Numbers and answer (8) unchanged; traps 24, 18 and 14 recomputed."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1027",
+   "replaces": "b-nonlinear-equations-0018",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which value of the constant makes an absolute value equation have exactly one solution",
+   "stem": "For which of the following values of $c$ does the equation have exactly one solution?",
+   "setup": "Prompt: $|4x - 20| = c$ (displayed first on its own line). In the given equation, $c$ is a constant. For which of the following values of $c$ does the equation have exactly one solution? Choices: $-20$; $0$ (KEY); $5$; $20$.",
+   "solution": "For a positive $c$, the expression $4x - 20$ can equal $c$ or $-c$, which gives two different solutions. Only $0$ is its own opposite, so there is one solution only when $c = 0$: $4x - 20 = 0$ and $x = 5$. Checked the others: $c = -20$ gives no solution, because an absolute value can't be negative; $c = 5$ gives $3.75$ and $6.25$; $c = 20$ gives $0$ and $10$.",
+   "traps": [
+    "Gives the value of $x$ that solves the equation when $c = 0$, not the value of $c$ -> $5$",
+    "Matches $c$ to the number inside the bars, so that $4x - 20 = 20$ looks like the only case -> $20$",
+    "Thinks a negative $c$ leaves one case instead of none, or copies the $-20$ inside the bars -> $-20$"
+   ],
+   "why_this_level": "Level 1: one idea, that an absolute value equal to a positive number has two cases and equal to $0$ has one. The arithmetic is not needed to choose.",
+   "unlike": "-0012 asks which equation has no solution; -0183 has $|x^2 - 6x| = k$ with three solutions; -1011 uses a parabola's vertex; -1021 finds a constant from a product. No item counts the solutions of a linear absolute value equation for different constants.",
+   "review": {
+    "ok": true,
+    "note": "Repaired: the choice 4 (coefficient) was filler, replaced with -20 (negative c gives no solution, not one). Only c = 0 gives exactly one solution; 5 and 20 each give two."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1028",
+   "replaces": "b-nonlinear-equations-0009",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the quadratic equation that models a right triangle when one leg is described in terms of the other",
+   "stem": "Which equation represents this situation, where $h$ is the height, in feet, of the pole?",
+   "setup": "Prompt: A straight wire $17$ feet long is stretched from the top of a vertical pole to a point on level ground. The height of the pole is $7$ feet greater than the distance from the base of the pole to the point where the wire meets the ground. Which equation represents this situation, where $h$ is the height, in feet, of the pole? Choices: $h^2 + (h - 7)^2 = 17^2$ (KEY); $h^2 + (h + 7)^2 = 17^2$; $h^2 + 7^2 = 17^2$; $h^2 + (h - 7)^2 = 17$.",
+   "solution": "The pole and the ground meet at a right angle, so the wire is the hypotenuse. The height is $7$ more than the ground distance, so the ground distance is $7$ less than the height: $h - 7$. By the Pythagorean theorem, $h^2 + (h - 7)^2 = 17^2$. Checked: $h = 15$ gives a ground distance of $8$, and $225 + 64 = 289 = 17^2$. With $h = 15$ none of the other three equations is true ($225 + 484$; $225 + 49$; $289 \\ne 17$).",
+   "traps": [
+    "Adds $7$ because the text says 'greater', although $h$ is already the greater length -> $h^2 + (h + 7)^2 = 17^2$",
+    "Takes the difference, $7$, for the ground distance itself -> $h^2 + 7^2 = 17^2$",
+    "Doesn't square the length of the wire -> $h^2 + (h - 7)^2 = 17$"
+   ],
+   "why_this_level": "Level 2: two steps, writing the shorter leg from a comparison stated the other way round and then using the Pythagorean theorem. The word 'greater' leads to a listed choice.",
+   "unlike": "-0199 solves for a rectangle's area from its diagonal; -1004 chooses a model for a trip and -1010 for postcards; the wire, pole and ladder items in right-triangles-trig ask for lengths or use angles. No item asks for the equation of a right triangle, and $h$ is the greater leg, so the student must reverse the comparison.",
+   "review": {
+    "ok": true,
+    "note": "h = 15, ground distance 8, wire 17. Only the key is true for h = 15. Reversing the comparison is the real obstacle. No item asks for this equation."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1029",
+   "replaces": "b-nonlinear-equations-0034",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Solve a system of a linear equation in standard form and a quadratic equation by factoring out the expression the first equation gives",
+   "stem": "If $(x, y)$ is the solution to the given system of equations, what is the value of $y$?",
+   "setup": "Prompt: $x + y = 14$ (line 1) $x^2 + xy = 126$ (line 2), both displayed first. If $(x, y)$ is the solution to the given system of equations, what is the value of $y$? Free response. Answer 5, no other accepted form needed.",
+   "solution": "Factor the second equation: $x(x + y) = 126$. The first equation gives $x + y = 14$, so $14x = 126$ and $x = 9$. Then $y = 14 - 9 = 5$. Check: $9^2 + 9(5) = 81 + 45 = 126$. Substituting $y = 14 - x$ also works: $x^2 + 14x - x^2 = 126$, so the squared terms cancel and there is exactly one solution. The explanation should show the factoring first and mention this second route.",
+   "traps": [
+    "Stops at the value of $x$ -> 9",
+    "Adds instead of subtracting in the last step, $14 + 9$ -> 23",
+    "Takes the value of $x + y$ after dividing, $126 \\div 9 = 14$, for $y$ itself -> 14"
+   ],
+   "why_this_level": "Level 2: two or three steps, with a choice of what to substitute and a final step from $x$ to $y$. Stopping early gives 9.",
+   "unlike": "-1005 pairs a line with $xy = 42$ and has two solutions; -0530 (PR) has $x^2 + 2xy$ with a given $y^2$; -0042 and -0074 have both equations solved for $y$. Here a whole expression, $x + y$, is substituted and the squared terms vanish, so the system has one solution.",
+   "review": {
+    "ok": true,
+    "note": "Unique solution (9, 5), confirmed by computer algebra. Desmos can graph it, which is acceptable at level 2. Different structure from -0530."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1030",
+   "replaces": "b-nonlinear-equations-0129",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Set up a quadratic equation with a leading coefficient other than 1 from a triangle's area and give the exact solution with the quadratic formula",
+   "stem": "What is the height, in inches, of the triangle?",
+   "setup": "Prompt: A piece of leather is in the shape of a triangle. The base of the triangle is $3$ inches longer than twice its height, and the area of the triangle is $4$ square inches. What is the height, in inches, of the triangle? Choices: $\\frac{-3 + \\sqrt{41}}{4}$; $\\frac{-3 + \\sqrt{73}}{4}$ (KEY); $\\frac{-3 + \\sqrt{73}}{2}$; $\\frac{3 + \\sqrt{73}}{4}$.",
+   "solution": "Let $h$ be the height, so the base is $2h + 3$. The area is $\\frac{1}{2}h(2h + 3) = 4$, so $h(2h + 3) = 8$ and $2h^2 + 3h - 8 = 0$. The quadratic formula gives $h = \\frac{-3 \\pm \\sqrt{9 + 64}}{4} = \\frac{-3 \\pm \\sqrt{73}}{4}$. A height is positive, so $h = \\frac{-3 + \\sqrt{73}}{4}$, about $1.39$. Check: the base is about $5.77$, and half of $1.386 \\times 5.772$ is $4$. The other choices give areas of about $2$, $11.8$ and $12.7$.",
+   "traps": [
+    "Forgets the $\\frac{1}{2}$ in the area, solving $2h^2 + 3h - 4 = 0$ -> $\\frac{-3 + \\sqrt{41}}{4}$",
+    "Divides by $a = 2$ instead of $2a = 4$ in the quadratic formula -> $\\frac{-3 + \\sqrt{73}}{2}$",
+    "Uses $b$ instead of $-b$ in the quadratic formula -> $\\frac{3 + \\sqrt{73}}{4}$"
+   ],
+   "why_this_level": "Level 2: one translation from words, then a standard method with an irrational answer. Each slip in the set-up or the formula lands on a listed choice.",
+   "unlike": "-0038 gives the form of the solutions and asks for the number under the root; -0509 (PR) asks for $p + q$; -1017 completes the square with a constant. The rectangle items have whole-number answers. This one needs the full quadratic formula with $a = 2$, and the area formula has a factor of $\\frac{1}{2}$. b-area-volume-1002 writes a function for a triangle's area and solves nothing.",
+   "review": {
+    "ok": true,
+    "note": "Area check: the key gives exactly 4; the others give 2, 11.84 and 12.66. All three slips lead to the listed choices. The negative root isn't a choice, so the key is unique."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1031",
+   "replaces": "c-nonlinear-equations-019",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Find an unknown constant that makes a rational equation true for every allowed value of $x$",
+   "stem": "If the equation has infinitely many solutions, what is the value of $a$?",
+   "setup": "Prompt: $\\frac{6x + a}{x - 5} = b$ (displayed first on its own line). In the given equation, $a$ and $b$ are constants. If the equation has infinitely many solutions, what is the value of $a$? Free response. Answer -30, no other accepted form needed.",
+   "solution": "For $x \\ne 5$, multiply both sides by $x - 5$: $6x + a = bx - 5b$. A linear equation has infinitely many solutions only when both sides are the same expression, so the coefficients of $x$ match, $b = 6$, and the constants match, $a = -5b = -30$. Check: $\\frac{6x - 30}{x - 5} = \\frac{6(x - 5)}{x - 5} = 6$ for every $x$ except $5$. For any other pair of constants there is at most one solution. The explanation should also show the quick view: the numerator must be a constant multiple of the denominator.",
+   "traps": [
+    "Finds $b$ and stops -> 6",
+    "Multiplies out $b(x - 5)$ with the wrong sign on the constant -> 30",
+    "Matches $a$ directly with the $-5$ in the denominator, forgetting the factor of $6$ -> -5"
+   ],
+   "why_this_level": "Level 3: two unknown constants and a condition to turn into equations. The shortcut that fails is setting $a$ equal to the $-5$ in the denominator so that the fraction 'cancels'; the factor of $6$ has to be carried through. Desmos can't graph it without choosing values for $a$ and $b$.",
+   "unlike": "-0198 and -0204 ask when a rational equation has no solution; b-equivalent-expressions-0123 compares two quadratics for no solution; the 'infinitely many solutions' items in linear-equations-one-var and linear-systems have no variable in a denominator. No nonlinear item uses the 'true for all allowed $x$' condition.",
+   "review": {
+    "ok": true,
+    "note": "b = 6 and a = -30; the fraction is then 6 for every x except 5. Any other pair gives at most one solution, so the answer is unique. An unknown-constant condition makes level 3 fair."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1032",
+   "replaces": "b-nonlinear-equations-0127",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve a line-parabola system with literal constants in context and give the $y$-coordinate of the intersection point that isn't the origin",
+   "stem": "Which expression gives the height, in feet, above the sprinkler at which the water lands on the slope?",
+   "setup": "Prompt: A sprinkler sits at the bottom of a straight slope and sprays water up the slope. In the $xy$-plane, the sprinkler is at the origin, the slope is modeled by $y = mx$, and the path of the water is modeled by $y = bx - ax^2$, where $a$, $b$, and $m$ are positive constants, $b > m$, $x$ is the horizontal distance, in feet, from the sprinkler, and $y$ is the height, in feet, above the sprinkler. Which expression gives the height, in feet, above the sprinkler at which the water lands on the slope? Choices: $\\frac{b - m}{a}$; $\\frac{bm}{a}$; $\\frac{m(b - m)}{a}$ (KEY); $\\frac{m(b + m)}{a}$.",
+   "solution": "The water lands where the path meets the slope: $bx - ax^2 = mx$. Collect terms and factor: $x(b - m - ax) = 0$, so $x = 0$ (the sprinkler) or $x = \\frac{b - m}{a}$, which is positive because $b > m$. The height is the $y$-coordinate on the slope: $y = mx = \\frac{m(b - m)}{a}$. Checked with $a = 0.1$, $b = 2$, $m = 0.5$: $x = 15$, and both equations give $y = 7.5$; the choices then give $15$, $10$, $7.5$ and $12.5$. The explanation should suggest this kind of number check.",
+   "traps": [
+    "Stops at the horizontal distance -> $\\frac{b - m}{a}$",
+    "Finds where the water would reach level ground, $x = \\frac{b}{a}$ from $bx - ax^2 = 0$, and puts that into $y = mx$ -> $\\frac{bm}{a}$",
+    "Adds $mx$ to $bx$ instead of subtracting it when collecting terms, getting $x = \\frac{b + m}{a}$ -> $\\frac{m(b + m)}{a}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, and two ideas are linked (the landing point solves a system, and the height is its $y$-coordinate). The shortcut that fails is setting the path's height equal to $0$, as in level-ground problems.",
+   "unlike": "-0501 (PR) has a fountain stream with numbers; -0121, -0125 and -0191 use a line and a parabola with a condition on the number of points or the midpoint; -1022 gives the intercept of a line through two points of a parabola; -1001 needs the quadratic formula with literals. Here the known solution $x = 0$ is factored out and the other point's height is wanted.",
+   "review": {
+    "ok": true,
+    "note": "Verified symbolically: x = (b - m)/a and y = m(b - m)/a satisfy both equations. All traps come from named slips. Literal answer plus two linked ideas supports level 3."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1033",
+   "replaces": "b-nonlinear-equations-0122",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Decide where the solutions of $(x - a)(x - b) = c$ lie compared with $a$ and $b$ when $c$ is positive",
+   "stem": "Which of the following statements about the solutions to the equation must be true?",
+   "setup": "Prompt: $(x - a)(x - b) = c$ (displayed first on its own line). In the given equation, $a$, $b$, and $c$ are constants, where $a < b$ and $c > 0$. Which of the following statements about the solutions to the equation must be true? Choices: 'Both solutions are greater than $a$ and less than $b$.'; 'Both solutions are greater than $b$.'; 'One solution is less than $a$, and the other solution is greater than $b$.' (KEY); 'The solutions are $a + c$ and $b + c$.'",
+   "solution": "A product equal to a positive number has two factors with the same sign. If both are positive, $x > a$ and $x > b$, so $x > b$. If both are negative, $x < a$. So no solution is between $a$ and $b$. The graph of $y = (x - a)(x - b)$ opens upward and crosses the $x$-axis at $a$ and $b$, so the horizontal line $y = c$, above the axis, meets it once to the left of $a$ and once to the right of $b$. Checked with $a = 1$, $b = 4$, $c = 10$: solutions $-1$ and $6$. Also checked with $(-3, 2, 0.5)$ and $(0, 8, 100)$. The fourth statement can never be true: $x = a + c$ needs $c = 1 + (b - a)$ and $x = b + c$ needs $c = 1 - (b - a)$, and both can't hold when $a < b$.",
+   "traps": [
+    "Pictures the part of the parabola between its $x$-intercepts, which is below the axis and would fit a negative $c$ -> both solutions between $a$ and $b$",
+    "Considers only the case where both factors are positive -> both solutions greater than $b$",
+    "Sets each factor equal to $c$, as if this were the zero product rule -> $a + c$ and $b + c$"
+   ],
+   "why_this_level": "Level 3: a claim that must hold for all allowed constants, with no numbers given. The shortcut that fails is setting each factor equal to $c$. Two choices survive a first read, because the student has to remember that both factors can be negative. Choosing values for the constants also works and the explanation should show it as a check.",
+   "unlike": "-0246 (PR) has $(x + a)(x - b) = -ab$ and asks for a solution; -0130 has $(x - k)(x - 3) = -1$ with one solution; -0222 (PR) and -0197 find values of $k$ that give positive solutions. No item asks where the solutions lie relative to the constants for every case.",
+   "review": {
+    "ok": true,
+    "note": "Checked with four sets of constants, including c = b + 1 - a, where a + c is a solution but b + c is not. The key always holds, and the others never do. Added to the level note that trying values works as a check."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1034",
+   "replaces": "c-nonlinear-equations-020",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve an equation with two absolute values and literal constants, deciding which of the two cases gives a solution",
+   "stem": "Which of the following expressions gives the solution to the equation?",
+   "setup": "Prompt: $|x - p| = |x + 3q|$ (displayed first on its own line). In the given equation, $p$ and $q$ are positive constants. Which of the following expressions gives the solution to the equation? Choices: $\\frac{p - 3q}{2}$ (KEY); $\\frac{p + 3q}{2}$; $\\frac{-p - 3q}{2}$; $p - 3q$.",
+   "solution": "Two numbers with the same absolute value are equal or opposite. Equal: $x - p = x + 3q$ gives $-p = 3q$, which is impossible for positive $p$ and $q$. Opposite: $x - p = -(x + 3q) = -x - 3q$, so $2x = p - 3q$ and $x = \\frac{p - 3q}{2}$. On a number line, $x$ is the same distance from $p$ as from $-3q$, so it is their midpoint. Checked with $p = 10$, $q = 2$: $x = 2$, and $|2 - 10| = 8 = |2 + 6|$. The choices then give $2$, $8$, $-8$ and $4$, and only $2$ works ($|8 - 10| = 2$ but $|8 + 6| = 14$; $18$ and $2$; $6$ and $10$).",
+   "traps": [
+    "Takes the midpoint of $p$ and $3q$ instead of $p$ and $-3q$, or doesn't distribute the negative sign to $3q$ -> $\\frac{p + 3q}{2}$",
+    "Moves $-p$ across the equation without changing its sign, getting $2x = -p - 3q$ -> $\\frac{-p - 3q}{2}$",
+    "Collects the terms correctly but forgets that there are two $x$'s, and doesn't divide by $2$ -> $p - 3q$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, and the student has to split the equation into cases and reject one. The shortcut that fails is dropping the bars, which makes $x$ disappear and suggests no solution at all.",
+   "unlike": "-0214 (PR) solves $|3x + 2| = |x - 10|$, with two numerical solutions, and asks for their difference; -0236 (PR) has a rest area with distances in the ratio 2 to 1; -1021 finds a constant from a product. Here the coefficients of $x$ are equal, so one case fails, and the answer is a literal midpoint.",
+   "review": {
+    "ok": true,
+    "note": "Verified symbolically; the other case needs p = -3q, impossible for positive constants, so there is one solution. The three wrong expressions each come from the named slip. -0214 differs in having two numerical solutions."
+   }
+  }
+ ]
+}

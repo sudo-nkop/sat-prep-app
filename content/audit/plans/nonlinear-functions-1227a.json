@@ -1,0 +1,216 @@
+{
+ "topic": "nonlinear-functions",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-functions-1001",
+   "replaces": "c-nonlinear-functions-009",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a statement of the form P(3) is approximately 690 for an exponential model in context.",
+   "stem": "Which of the following is the best interpretation of the statement \"$P(3)$ is approximately equal to $690$\" in this context?",
+   "setup": "Prompt: \"The function $P(x)=1{,}013(0.88)^x$ models the air pressure, in hectopascals, at an altitude of $x$ kilometers above sea level.\" Then the stem. Four choices, each one sentence of similar length and each using both 3 and 690. KEY: \"At an altitude of $3$ kilometers above sea level, the air pressure is approximately $690$ hectopascals.\" The other three are given in traps.",
+   "solution": "The input x is an altitude in km and the output P(x) is a pressure in hectopascals, so P(3) = 690 pairs altitude 3 km with pressure 690 hPa. Computed: 1013(0.88)^3 = 690.33. The drop from sea level to 3 km is only 1013 - 690 = 323 hPa, so the two \"decreases by 690\" statements are false.",
+   "traps": [
+    "Swaps input and output -> \"At an altitude of $690$ kilometers above sea level, the air pressure is approximately $3$ hectopascals.\"",
+    "Reads the output as the change since x = 0 -> \"From sea level to an altitude of $3$ kilometers, the air pressure decreases by approximately $690$ hectopascals.\" (The decrease is about 323.)",
+    "Reads the output as a constant rate, as in a linear model -> \"For every increase of $3$ kilometers in altitude, the air pressure decreases by approximately $690$ hectopascals.\""
+   ],
+   "why_this_level": "One idea (what the input and the output of a model stand for), no calculation needed: level 1.",
+   "unlike": "b-0041 interprets a revenue value of a quadratic; b-0004 and b-0005 interpret the initial value and base of an exponential model, not a point on it. No air-pressure model in the skill.",
+   "review": {
+    "ok": true,
+    "note": "Computed P(3) = 690.33 and the drop of 323; each wrong statement is false. Real pressure at 3 km is about 700 hPa, so the model is sound. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1002",
+   "replaces": "c-nonlinear-functions-011",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the vertex of a quadratic model in context, with the vertex given.",
+   "stem": "Which of the following is the best interpretation of this vertex in this context?",
+   "setup": "Prompt: \"The function $G(t)=-0.05(t-78)^2+90$ models the percent of a certain type of tomato seed that germinates when the soil temperature is $t$ degrees Fahrenheit, where $50\\le t\\le 95$. The vertex of the graph of $y=G(t)$ in the $ty$-plane is $(78,90)$.\" Then the stem. KEY: \"The greatest percent of seeds predicted to germinate is $90\\%$, when the soil temperature is $78$ degrees Fahrenheit.\" All four choices use both 78 and 90, name a percent of seeds and a soil temperature with units, and are about equally long.",
+   "solution": "The coefficient -0.05 is negative, so the vertex is the highest point. Its first coordinate is a soil temperature (78 degrees) and its second a percent of seeds (90%). So the greatest predicted percent is 90%, reached at 78 degrees. Computed: G(78) = 90; G(90) = 82.8, so the swapped statement is false; G(50) = 50.8, so the percent rises by 39.2 percentage points, not 90, from 50 to 78 degrees.",
+   "traps": [
+    "Swaps the coordinates -> \"The greatest percent of seeds predicted to germinate is $78\\%$, when the soil temperature is $90$ degrees Fahrenheit.\"",
+    "Takes the vertex for a lowest point -> \"The least percent of seeds predicted to germinate is $90\\%$, when the soil temperature is $78$ degrees Fahrenheit.\"",
+    "Takes the second coordinate for the increase up to the vertex -> \"The percent of seeds predicted to germinate increases by $90$ percentage points as the soil temperature rises from $50$ to $78$ degrees Fahrenheit.\""
+   ],
+   "why_this_level": "One idea: which coordinate is which, and that a negative leading coefficient makes the vertex a maximum. The vertex is supplied, so nothing is computed: level 1.",
+   "unlike": "b-0070, b-0091, c-013 compute a vertex and b-0012 and c-006 read one with no context. Here the coordinates are given and only the meaning is asked. b-0040 and b-0094 use projectile or water paths. PR c-031 asks for a temperature change.",
+   "review": {
+    "ok": true,
+    "note": "Computed G(78) = 90, G(90) = 82.8, G(50) = 50.8; one true statement. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1003",
+   "replaces": "c-nonlinear-functions-010",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use a table of values of f to find the y-intercept of the graph of g(x) = f(x) + 5(2)^x.",
+   "stem": "What is the $y$-coordinate of the $y$-intercept of the graph of $y=g(x)$ in the $xy$-plane?",
+   "setup": "Passage field holds a pipe table, header | $x$ | $f(x)$ |, rows: | $-4$ | 0 |, | 0 | 16 |, | 2 | 18 |, | 6 | 10 |. Prompt: \"The table shows some values of $x$ and the corresponding values of $f(x)$ for the function $f$. The function $g$ is defined by $g(x)=f(x)+5(2)^x$.\" Then the stem. Do not say what kind of function f is and do not give an equation for f; neither is needed.",
+   "solution": "The y-intercept is where x = 0. The table gives f(0) = 16, and 5(2)^0 = 5(1) = 5, so g(0) = 16 + 5 = 21. ANSWER 21 (no other form).",
+   "traps": [
+    "Takes 2^0 to be 0, or stops at the y-intercept of f -> 16",
+    "Multiplies 5 by 2 before applying the exponent, 10^0 = 1 -> 17",
+    "Takes 2^0 to be 2 -> 16 + 10 = 26",
+    "Uses the row with f(x) = 0 in place of the row with x = 0 -> 0 + 5/16 = 5/16"
+   ],
+   "why_this_level": "One idea (y-intercept means x = 0), then one row to choose and one short substitution with 2^0 = 1: level 1.",
+   "unlike": "b-0021 finds the y-intercept of 2^x + 3 from an equation alone; b-0046 gives one point and a vertical shift; b-0156 gives temperatures in words and compares two towns. Here the student must pick the table row that answers the question and combine it with an exponential term.",
+   "review": {
+    "ok": true,
+    "note": "Changed: a table with g(x) = f(x)/(x+2) and a y-intercept question was too close to a published exam item. Now g(x) = f(x) + 5(2)^x with f(0) = 16; answer 21. Traps recomputed; the word 'quadratic' removed as unneeded."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1004",
+   "replaces": "c-nonlinear-functions-004",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find both inputs that give a stated output of an absolute value function in context.",
+   "stem": "Which of the following gives all values of $x$ for which $D(x)=6$?",
+   "setup": "Prompt: \"A machine fills bags of rice. For a bag with a mass of $x$ grams, the function $D(x)=|x-250|$ gives the difference, in grams, between the mass of the bag and the target mass of $250$ grams.\" Then the stem. Choices: \"$244$ only\"; \"$256$ only\"; \"$247$ and $253$\"; \"$244$ and $256$\" (KEY).",
+   "solution": "|x - 250| = 6 means x is 6 units from 250 on either side: x - 250 = 6 gives 256, x - 250 = -6 gives 244. Checked over all integers from -600 to 599: only 244 and 256. For 247 and 253, D = 3.",
+   "traps": [
+    "Solves only x - 250 = 6 -> \"$256$ only\"",
+    "Counts only bags below the target, 250 - x = 6 -> \"$244$ only\"",
+    "Takes 6 as the full distance between the two masses and goes 3 to each side -> \"$247$ and $253$\""
+   ],
+   "why_this_level": "One idea: an absolute value of 6 allows a difference in either direction. Each solution takes one step: level 1.",
+   "unlike": "b-0224, the only absolute value item in the skill, is a level 3 count of integer values of c. b-nonlinear-equations-0010 solves a bare absolute value equation with choices that differ in sign; here the function has a meaning and the choices test one side against both.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 244 and 256 only. The traps are real one-sided or halved readings. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1005",
+   "replaces": "b-nonlinear-functions-0016",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find two inputs of a square root model from its outputs and compare them.",
+   "stem": "According to the model, how much longer, in meters, is a pendulum that takes $4$ seconds to complete one full swing than a pendulum that takes $3$ seconds to complete one full swing?",
+   "setup": "Prompt: \"The function $T(L)=2\\sqrt{L}$ models the time, in seconds, that a pendulum with a length of $L$ meters takes to complete one full swing back and forth.\" Then the stem.",
+   "solution": "2*sqrt(L) = 4 gives sqrt(L) = 2, L = 4. 2*sqrt(L) = 3 gives sqrt(L) = 1.5, L = 2.25. Difference: 4 - 2.25 = 1.75. ANSWER 1.75, accept 7/4. (Real physics: 2*pi/sqrt(9.8) = 2.007, so the coefficient 2 is right for meters and seconds.)",
+   "traps": [
+    "Subtracts the times first and solves 2*sqrt(L) = 1 -> 0.25",
+    "Stops at the length of one pendulum -> 4 or 2.25",
+    "Forgets to square, subtracting 2 - 1.5 -> 0.5"
+   ],
+   "why_this_level": "Three steps: solve for an input twice, then subtract. The slip of using the difference of the times (4 - 3 = 1) in the model is common because it works for proportional relationships: level 2.",
+   "unlike": "b-0020 solves sqrt(2x) = 6 once with no context; b-0166 has an unknown constant. b-equivalent-expressions-0156 rearranges the period formula and has no numbers to find.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 4 - 2.25 = 1.75; the 0.25 slip is natural. Coefficient 2 is physically right for meters. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1006",
+   "replaces": "b-nonlinear-functions-0017",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write an exponential function from a percent increase per unit of x and a value of f that is not at x = 0.",
+   "stem": "Which equation could define $f$?",
+   "setup": "Prompt: \"The graph of $y=f(x)$ in the $xy$-plane passes through the point $(2,90)$. Each time the value of $x$ increases by $1$, the value of $f(x)$ becomes $50\\%$ greater.\" Then the stem, \"Which equation could define $f$?\". Choices: $f(x)=22.5(1.5)^x$; $f(x)=40(1.5)^x$ (KEY); $f(x)=90(1.5)^x$; $f(x)=360(0.5)^x$.",
+   "solution": "An increase of 50% multiplies by 1.5, so f(x) = f(0)(1.5)^x. Then f(0)(1.5)^2 = 90, f(0) = 90/2.25 = 40. So f(x) = 40(1.5)^x. Check: 40, 60, 90.",
+   "traps": [
+    "Uses the given value 90 as the starting value -> $f(x)=90(1.5)^x$, whose value at 2 is 202.5",
+    "Undoes two 50% increases by taking off 50% twice, 90(0.5)^2 = 22.5 -> $f(x)=22.5(1.5)^x$, whose value at 2 is 50.625",
+    "Uses 50% as the base, then fits f(2) = 90 -> $f(x)=360(0.5)^x$, which passes through (2, 90) but decreases"
+   ],
+   "why_this_level": "One translation (50% increase to factor 1.5) and one extra value to find first (f(0)). Matching only f(2) or only the base lands on a listed choice: level 2.",
+   "unlike": "b-0063 and b-0018 give the starting value outright in a population story; b-0072 and b-0073 give two points and no percent. No context here, and the percent must be undone.",
+   "review": {
+    "ok": true,
+    "note": "Maths checked (40, 60, 90; the wrong choices give 50.625, 202.5 and a decreasing function). Reworded: the original sentence followed a published exam stem almost word for word. Builder: keep the new wording."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1007",
+   "replaces": "b-nonlinear-functions-0104",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Turn the coefficient of t in the exponent of a doubling model into a doubling time in a smaller unit.",
+   "stem": "According to the model, the area covered by the duckweed doubles every how many days?",
+   "setup": "Prompt: \"The function $A(w)=12(2)^{1.75w}$ models the area, in square centimeters, of a pond's surface that is covered by duckweed $w$ weeks after the duckweed was introduced, where $0\\le w\\le 4$.\" Then the stem. Choices in increasing order: $\\frac{4}{7}$, $1.75$, $4$, $12.25$. KEY 4. Do not add \"Use 1 week = 7 days\".",
+   "solution": "The area doubles each time the exponent 1.75w goes up by 1, so w goes up by 1/1.75 = 4/7 week. In days: (4/7)(7) = 4. Equivalently, 1.75 doublings in 7 days is one doubling every 7/1.75 = 4 days. Check: A(4/7)/A(0) = 2. At w = 4 the area is 12(2)^7 = 1,536 square centimeters, which is realistic; duckweed commonly doubles in a few days.",
+   "traps": [
+    "Finds the doubling time but leaves it in weeks -> $\\frac{4}{7}$",
+    "Reads the coefficient as the doubling time -> $1.75$",
+    "Multiplies 1.75 by 7 in place of dividing -> $12.25$"
+   ],
+   "why_this_level": "Two honest steps: see that the coefficient counts doublings per week, then change the unit. Each half-done route is a listed choice: level 2.",
+   "unlike": "b-0106 needs a cube base rewritten as 2^3 with an exponent t/6 and stays in hours; b-0131 converts a yearly formula to months; c-017 reads the factor for an exponent t/3. Here the exponent multiplies time and the unit changes.",
+   "review": {
+    "ok": true,
+    "note": "Changed the coefficient from 3.5 to 1.75: the key was 2, the same as the base, so a student who just read off the base got it right. Key is now 4; traps recomputed."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1008",
+   "replaces": "b-nonlinear-functions-0068",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Build a cubic volume function in terms of the length when the other dimensions are described in a chain.",
+   "stem": "Which function gives the volume $V(x)$, in cubic centimeters, of the box in terms of its length, $x$, in centimeters?",
+   "setup": "Prompt: \"The length of a box in the shape of a rectangular prism is $5$ centimeters more than its width. The height of the box is $2$ centimeters less than its width.\" Then the stem, adding \"where $x>7$\". Choices: $V(x)=x(x-5)(x-7)$ (KEY); $V(x)=x(x+5)(x-2)$; $V(x)=x(x-5)(x-2)$; $V(x)=x(x+5)(x+3)$.",
+   "solution": "x is the length, so the width is x - 5. The height is 2 less than the width: (x - 5) - 2 = x - 7. Volume = x(x - 5)(x - 7). Check with length 10: width 5, height 3, volume 150, and V(10) = 10*5*3 = 150. The others give 1200, 400 and 1950 at x = 10.",
+   "traps": [
+    "Lets x be the width, the natural variable in the description -> $V(x)=x(x+5)(x-2)$",
+    "Measures the height from the length in place of the width -> $V(x)=x(x-5)(x-2)$",
+    "Reads \"5 more than\" as the width being 5 more than the length, then takes 2 off -> $V(x)=x(x+5)(x+3)$"
+   ],
+   "why_this_level": "Two translations, with x standing for the longer side and not for the width that the sentences are built on: level 2.",
+   "unlike": "b-0042 evaluates a given area function; no item in the skill builds a function from described dimensions. The numbers are never solved for, so it is not a nonlinear-equations item.",
+   "review": {
+    "ok": true,
+    "note": "Checked at length 10: key 150, others 1200, 400, 1950. The bank has no other item that builds a volume function. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1009",
+   "replaces": "c-nonlinear-functions-003",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose an exponential decay model whose horizontal asymptote is not 0 from a description of cooling.",
+   "stem": "Which function gives the temperature $T(m)$, in degrees Celsius, of the dish $m$ minutes after it is taken out of the oven?",
+   "setup": "Prompt: \"A baking dish with a temperature of $180$ degrees Celsius is taken out of an oven and placed in a room where the temperature stays at $20$ degrees Celsius. Each minute, the difference between the temperature of the dish and the temperature of the room decreases by $5\\%$.\" Then the stem. Choices: $T(m)=180(0.95)^m$; $T(m)=180(0.95)^m+20$; $T(m)=160(0.95)^m+20$ (KEY); $T(m)=160(0.05)^m+20$.",
+   "solution": "The quantity that decays by 5% is the difference, which starts at 180 - 20 = 160. After m minutes the difference is 160(0.95)^m. The temperature of the dish is the room temperature plus the difference: T(m) = 160(0.95)^m + 20. Check: T(0) = 180, and T(m) approaches 20.",
+   "traps": [
+    "Applies the 5% to the temperature itself -> $T(m)=180(0.95)^m$, which would drop below room temperature toward 0",
+    "Adds the room temperature but keeps 180 as the coefficient -> $T(m)=180(0.95)^m+20$, which starts at 200",
+    "Uses the percent lost as the base -> $T(m)=160(0.05)^m+20$, where the difference falls by 95% each minute"
+   ],
+   "why_this_level": "One value to find first (the starting difference) and one translation (5% decrease to 0.95), then the constant added back. Each omission is a listed choice: level 2.",
+   "unlike": "b-two-variable-data-0233 asks about constants in a(b)^x + c for a cold drink; b-0099 shifts a coffee-temperature function in time; b-0181, b-0214 and b-0228 are abstract level 3 items. Here a full model is chosen from words.",
+   "review": {
+    "ok": true,
+    "note": "Checked T(0) = 180 and the ratio 0.95 for the difference. The two 160 choices both start at 180, so testing m = 0 does not settle it. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1010",
+   "replaces": "b-nonlinear-functions-0121",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the domain of a square root function to fix the relation between two unknown constants, then evaluate.",
+   "stem": "What is the value of $f(-3)$?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=\\sqrt{ax+b}$, where $a$ and $b$ are constants. The value of $f(x)$ is a real number when $x\\le 6$ and is not a real number when $x>6$. If $f(2)=8$, what is the value of $f(-3)$?\" (this wording holds the stem). Choices in increasing order: $3$, $3\\sqrt{2}$, $12$ (KEY), $18$.",
+   "solution": "ax + b must be 0 at the edge of the domain, x = 6, so 6a + b = 0 and b = -6a. Then f(x) = sqrt(a(x - 6)), with a negative. f(2) = 8 gives a(2 - 6) = 64, a = -16, b = 96. f(-3) = sqrt(-16(-3) + 96) = sqrt(144) = 12. Structure route: ax + b is proportional to the distance from 6, which goes from 4 to 9, so f is multiplied by sqrt(9/4) = 3/2, and 8(3/2) = 12.",
+   "traps": [
+    "THE SHORTCUT THAT FAILS: takes the domain x <= 6 to mean f(x) = sqrt(6 - x), so a = -1 and b = 6, and never checks f(2) = 8 -> sqrt(9) = $3$",
+    "Finds b = -6a but forgets to square 8, so 2a + b = 8, a = -2, b = 12 -> sqrt(18) = $3\\sqrt{2}$",
+    "Treats f as if it changed at a constant rate: 8 over the 4 units from x = 6 to x = 2 is 2 per unit, so 9 units from 6 gives 2(9) = $18$"
+   ],
+   "why_this_level": "Two unknown constants and a condition (real for x <= 6 and not real for x > 6) that has to be turned into the equation 6a + b = 0. The natural shortcut sqrt(6 - x) gives a listed choice, and nothing can be graphed until the condition has been translated: level 3. The arithmetic is short.",
+   "unlike": "b-0109 goes from a numeric formula to its domain; b-0166 has one constant fixed by one value; b-0195 counts integers in a domain. Here the domain is the condition and both constants are unknown. Not a parabola.",
+   "review": {
+    "ok": true,
+    "note": "Solved: a = -16, b = 96, f(-3) = 12. Fixed the domain wording ('only when' did not say that every x <= 6 works). Replaced the contrived 9 with 3 sqrt 2, from forgetting to square 8, and gave 18 its natural source, constant-rate reasoning."
+   }
+  }
+ ]
+}

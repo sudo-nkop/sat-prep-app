@@ -1,0 +1,215 @@
+{
+ "topic": "evaluating-claims",
+ "blueprints": [
+  {
+   "id": "b-evaluating-claims-1001",
+   "replaces": "b-evaluating-claims-0054",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which claimed value of a population mean is consistent with a random sample's estimate and margin of error, and don't use the spread of individual values instead.",
+   "stem": "Based on the survey, which of the following is a plausible value for the mean number of hours per week that all 3,000 singers practice at home?",
+   "setup": "Use this text: 'A choir federation has 3,000 singers. In a random sample of 150 of them, the number of hours a singer practices at home each week ranged from 1 to 11. Based on the sample, the federation estimated that the mean for all 3,000 singers is 5.4 hours per week, with a margin of error of 0.6 hour.' The four choices are numbers of hours only: 4.2, 5.9, 6.6, 8.0. Give them in that order or the reverse. The range 1 to 11 must stay in the text because it feeds the 8.0 choice.",
+   "solution": "5.4 - 0.6 = 4.8 and 5.4 + 0.6 = 6.0, so plausible values for the population mean run from 4.8 to 6.0. Only 5.9 lies there. KEY: 5.9. The explanation should say that the margin of error describes the mean, while 1 to 11 describes single singers.",
+   "traps": [
+    "Uses the range of individual practice times (1 to 11 hours) as if it were the range of plausible means -> 8.0",
+    "Adds the full width of the interval (2 x 0.6 = 1.2) to the estimate instead of the margin: 5.4 + 1.2 -> 6.6",
+    "Subtracts the margin of error twice, taking 0.6 as only half of the allowed distance: 5.4 - 1.2 -> 4.2"
+   ],
+   "why_this_level": "One routine step (add and subtract the margin). The only distraction, the range of individual times, is plainly labelled as belonging to single singers.",
+   "unlike": "b-sample-statistics-0053 asks for the greatest plausible value with no competing information. b-evaluating-claims-0217 (level 3) compares guarantees for single bulbs and cases. Here the task is to accept one of four claimed means while ignoring the individual range. No existing item uses a choir.",
+   "review": {
+    "ok": false,
+    "note": "Correct (4.8 to 6.0, key 5.9), but it is the same task as b-sample-statistics-0041 (which value lies in the interval) and 0053 (upper end), with a mean instead of a percent. It would be a third copy of that template, and it belongs to sample-statistics. The one new element, the individual range, is already the point of b-sample-statistics-0085 and 0217."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1002",
+   "replaces": "b-evaluating-claims-0045",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Pick the claim that two random samples taken ten years apart actually support, as opposed to a cause, a forecast or a statement about individuals.",
+   "stem": "Which claim is best supported by the surveys?",
+   "setup": "Use this text: 'In 2012, a researcher surveyed a random sample of 1,000 adults in a region, and 44% of them said they usually read a printed newspaper. In 2022, the researcher surveyed a new random sample of 1,000 adults in the region, and 19% of them said they usually read one. The margin of error for each percent is about 3 percentage points.' Keep the words 'new random sample': they show that the same people were not followed. Don't write a choice saying that many or most earlier readers stopped: the two percents would partly support it.",
+   "solution": "Plausible values are 41% to 47% for 2012 and 16% to 22% for 2022. They are far apart, so the percent for all the region's adults was lower in 2022. Nothing in the surveys gives a reason, follows individuals or shows what comes next. KEY: 'A smaller percent of the region's adults usually read a printed newspaper in 2022 than in 2012.' The four choices should be 14 to 21 words each.",
+   "traps": [
+    "Supplies a familiar cause that the surveys never measured -> 'The growth of online news caused the region's adults to give up printed newspapers between 2012 and 2022.'",
+    "Assumes that the drop will go on -> 'The percent of the region's adults who usually read a printed newspaper will be lower in 2032 than it was in 2022.'",
+    "Treats two separate samples as the same people followed over time and reads 44 - 19 = 25 as the percent who stopped -> 'By 2022, exactly 25% of the adults surveyed in 2012 had stopped reading a printed newspaper.' (the 2012 group was not surveyed again)"
+   ],
+   "why_this_level": "The key restates the comparison that the two percents show directly. Each wrong choice adds something that isn't in the text: a cause, a forecast or a fact about individuals.",
+   "unlike": "b-sample-statistics-0141 and 0501 PR ask whether margins of error allow a change to be claimed. Here the gap is obvious and the decision is about the kind of claim. b-evaluating-claims-0085 and 0153 ask for a rival cause after an event. No event is claimed here.",
+   "review": {
+    "ok": true,
+    "note": "Key follows from 41-47 against 16-22. Replaced two implausible traps ('no adults' by 2032 and 'every reader in 2022 also read one in 2012') with a milder forecast and the 44 - 19 = 25 misreading. Both stay unsupported."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1003",
+   "replaces": "c-evaluating-claims-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognize that a claim is about a different outcome from the one the experiment measured.",
+   "stem": "Which statement best explains why the study does NOT support the company's claim?",
+   "setup": "Use this text: 'A delivery company randomly assigned half of its 240 drivers to take a one-hour lesson on safe braking. The other half did not take the lesson. A week later, all 240 drivers took a written quiz about safe braking, and the drivers who had taken the lesson scored higher, on average. The company claims that the lesson reduces the number of accidents its drivers have.' The study covers ALL of the company's drivers and the claim is only about 'its drivers', so generalization is not a flaw. Don't change either phrase.",
+   "solution": "Random assignment lets the company say the lesson raised quiz scores. Accidents were never recorded, and knowing the rules is not the same as having fewer accidents. KEY: 'The study measured quiz scores, not accidents.' It is the shortest choice on purpose. Keep the wrong choices to 8 to 16 words.",
+   "traps": [
+    "Looks for the usual self-selection flaw and misses 'randomly assigned' -> 'The drivers decided for themselves whether to take the lesson.' (false)",
+    "Thinks a sample is being stretched to a larger population, although all 240 drivers took part -> 'The results apply only to the 240 drivers studied, not to the rest of the company's drivers.' (there are no others)",
+    "Mixes up random assignment and observation -> 'The study can show only an association between the lesson and quiz scores.' (false: assignment was random)"
+   ],
+   "why_this_level": "One idea, and the mismatch between 'quiz' and 'accidents' is in plain sight. The wrong choices contradict the text for a student who reads the design.",
+   "unlike": "All existing 'claim not supported' items turn on selection, assignment, confounding or scope (0038, 0048, 0184). None has a sound design with the wrong outcome measured. b-evaluating-claims-0048 stretches a result to other foods. b-evaluating-claims-0103 concerns self-report bias.",
+   "review": {
+    "ok": true,
+    "note": "Each wrong choice is false given random assignment and all 240 drivers taking part, so the key is unique. New flaw for the skill. Level 1 is right."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1004",
+   "replaces": "b-evaluating-claims-0041",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Identify the missing comparison: a success rate means nothing until it is known what happens without the treatment.",
+   "stem": "Which additional piece of information would be most useful for judging the advertisement's claim?",
+   "setup": "Use this text: 'In a study, 200 adults who had just caught a cold used an herbal lozenge every day. Of these adults, 90% had recovered within 10 days. An advertisement for the lozenge states, \"Our lozenge helps people recover from colds.\"' Don't say in the text how long colds usually last or that there was no comparison group: the student should notice it. The explanation may say that most colds clear up on their own in about 7 to 10 days.",
+   "solution": "To say the lozenge helps, the 90% must be compared with the recovery rate of similar people who didn't use it. If about 90% of them also recover in 10 days, the lozenge made no visible difference. KEY: 'The percent of similar adults who recover within 10 days without the lozenge'. All four choices are noun phrases starting 'The percent of' and are 10 to 16 words long.",
+   "traps": [
+    "Asks for the other part of the same group, which is already known to be 10% -> 'The percent of the 200 adults who had not recovered within 10 days'",
+    "Wants more detail about the treated group, which still gives no comparison -> 'The percent of the 200 adults who had recovered within 5 days of using the lozenge'",
+    "Trusts the users' own opinion, although they can't know how soon they would have recovered without the lozenge -> 'The percent of the 200 adults who said that the lozenge had helped them recover'"
+   ],
+   "why_this_level": "One idea (compare with an untreated group), and only one choice mentions people who did not use the lozenge. No calculation.",
+   "unlike": "b-evaluating-claims-0046 asks for the purpose of a comparison group that is already planned. 0212 compares a sham brace with a real one at level 3. 0085 and 0153 are before-and-after claims about a region or museum. No existing item asks which information is missing from a one-group success rate.",
+   "review": {
+    "ok": true,
+    "note": "Only the untreated recovery rate gives a comparison. The fact about 7 to 10 days is right. Replaced the off-topic trap about how common colds are with users' own opinions, a mistake students do make."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1005",
+   "replaces": "b-evaluating-claims-0104",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find the largest population to which a survey result can be generalized when the sampling frame was narrowed in two steps before the random selection.",
+   "stem": "What is the largest population to which the results of the survey can be generalized?",
+   "setup": "Use this text: 'A health network runs 6 hospitals. To study sleep, a researcher chose the network's largest hospital, Harbor Hospital, which employs 900 nurses. From the list of the 340 Harbor nurses who work only night shifts, the researcher randomly selected 120 and asked how many hours they usually sleep each day. All 120 responded.' Keep 'All 120 responded' so that nonresponse is not an issue, and 'chose ... largest' so that the hospital is clearly not randomly chosen.",
+   "solution": "Random selection happened only within the list of 340 night-shift nurses at Harbor, so the sample represents that whole list and nothing wider. Harbor was picked for its size, and day-shift nurses could not be chosen. KEY: 'The 340 nurses at Harbor Hospital who work only night shifts'.",
+   "traps": [
+    "Stops at the people who were asked, forgetting that random selection allows a step up to the list -> 'The 120 nurses who were selected for the survey'",
+    "Goes to the whole hospital, missing that day-shift nurses had no chance of selection -> 'The 900 nurses who work at Harbor Hospital'",
+    "Keeps the night-shift condition but widens the hospital, as if the hospital had been randomly chosen -> 'All nurses in the network's 6 hospitals who work only night shifts'"
+   ],
+   "why_this_level": "The student has to follow two narrowing steps and find the one step that was random. The 120-nurse choice is a true statement about a smaller group, so 'largest' must be read, and the network night-shift choice is tempting.",
+   "unlike": "b-evaluating-claims-0003 (level 1) names the frame in one step. b-sample-statistics-0114 attaches an interval to each population. This item uses nested groups, a frame narrowed twice and no margin of error. Nurses and hospitals are new to the skill.",
+   "review": {
+    "ok": true,
+    "note": "The only random step is within the list of 340, so the key is unique. The nested groups give three natural traps. Level 2 is right."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1006",
+   "replaces": "b-evaluating-claims-0107",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Judge a 'more than half' claim when the sample percent is above 50% but the margin of error reaches below 50%.",
+   "stem": "Which statement about the headline is best supported by the survey?",
+   "setup": "Use this text: 'In a random sample of 1,000 adults in a country, 52% said they can swim at least 100 meters. The margin of error for this estimate is 3 percentage points. A news headline about the survey states, \"More than Half of the Country's Adults Say They Can Swim 100 Meters.\"' The headline must keep the word 'Say' so that honesty of answers is not a second issue.",
+   "solution": "The plausible percents for all adults run from 52 - 3 = 49 to 52 + 3 = 55. Because the interval includes 50% and values just below it, the claim could be true or false: the survey neither establishes nor disproves it. KEY: 'The survey does not establish the headline's claim, because 50% and slightly lower percents are also plausible.'",
+   "traps": [
+    "Compares only the sample percent with 50% and ignores the margin -> 'The survey establishes the headline's claim, because 52% of the adults surveyed is more than half.'",
+    "Counts how much of the interval is above 50%, as if a majority of values settled the matter -> 'The survey establishes the headline's claim, because most of the values from 49% to 55% are greater than 50%.'",
+    "Finds the interval correctly but turns 'not established' into 'false' -> 'The survey disproves the headline's claim, because some plausible percents are less than 50%.'"
+   ],
+   "why_this_level": "Two steps (build the interval, compare it with 50%) and then a choice between 'not established' and 'disproved'. Two wrong choices use the correct interval.",
+   "unlike": "c-evaluating-claims-005 is the opposite case: the whole interval is below 40%, so the claim is supported. b-sample-statistics-0223 (level 3) uses three Roman-numeral statements and counts. b-sample-statistics-0129 chooses among four auditors. This is the only one where the interval contains 50% and 'disproves' is a choice.",
+   "review": {
+    "ok": true,
+    "note": "Interval 49 to 55 checked; a sample of 1,000 does give about 3 points. The key is unique: neither established nor disproved. 'Most plausible values' is a real misreading."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1007",
+   "replaces": "b-evaluating-claims-0061",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "State the conclusion when a random sample shows no association between two recorded variables: it is about the sampled population, and it is neither proof about every person nor worthless for lack of random assignment.",
+   "stem": "Which conclusion is most appropriate?",
+   "setup": "Use this text: 'A psychologist randomly selected 600 adults in a country and asked whether they prefer tea or coffee. Each adult then solved the same puzzle. The mean solving time was 413 seconds for adults who prefer tea and 412 seconds for adults who prefer coffee, a difference far too small to be statistically significant.'",
+   "solution": "The adults were randomly selected, so the finding extends to the country's adults. The two means are nearly equal, so there is no convincing evidence that drink preference and solving time are associated. An association does not need random assignment to be studied; only cause and effect does. KEY: 'For the country's adults, there is no convincing evidence of an association between drink preference and solving time.' Write the four choices at 16 to 26 words so the key is not the longest.",
+   "traps": [
+    "Thinks random assignment is needed before anything can be said -> 'No conclusion about an association can be drawn, because the adults were not randomly assigned to prefer tea or coffee.'",
+    "Mixes up selection and assignment when setting the scope -> 'There is no convincing evidence of an association, but this conclusion applies only to the 600 adults who solved the puzzle.'",
+    "Turns equal means into proof about each person -> 'The study proves that drinking tea instead of coffee would not change the solving time of any adult in the country.'"
+   ],
+   "why_this_level": "The student must combine scope (random selection) with the meaning of a null result. The random-assignment choice sounds like a correct rule, and the '600 adults only' choice is half right.",
+   "unlike": "0015 and 0053 are null results from experiments. 0040 and 0133 are random samples that DO show an association. No existing item has a null result in an observational random sample. Don't use a real health or ability finding: drink preference and puzzle time is neutral.",
+   "review": {
+    "ok": true,
+    "note": "Null result with random selection and no assignment: the key is the only choice with both the right scope and the right strength. Not in the inventory in this form."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1008",
+   "replaces": "b-evaluating-claims-0101",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Judge an 'if we add x, y will rise' claim that uses the slope of a line of best fit correctly but reads an association as an effect.",
+   "stem": "Which statement best evaluates the consultant's claim?",
+   "setup": "Use this text: 'For 36 ski resorts, the scatterplot of the number of chairlifts, $x$, and the number of visits last season, $y$, in thousands, shows a strong linear association. The line of best fit is $y = 14x + 20$. A consultant tells one of the resorts, \"If you add 2 chairlifts, you will have about 28 thousand more visits per season.\"' State nothing about resort size or snowfall in the text; the explanation should name them as reasons why resorts with more lifts may already draw more visitors.",
+   "solution": "The arithmetic is right: 14 x 2 = 28 thousand is the difference in PREDICTED visits between resorts that differ by 2 lifts. But the data were only observed across different resorts. Larger resorts may have both more lifts and more visits, and busy resorts may build more lifts, so the line does not say what adding lifts would do. KEY: 'It is not supported, because the line shows an association among resorts, not the effect of adding chairlifts to one.'",
+   "traps": [
+    "Accepts the slope as an effect because the number checks out (14 x 2 = 28) -> 'It is supported, because the slope of the line shows that each added chairlift brings 14 thousand more visits.'",
+    "Substitutes x = 2 and uses 14(2) + 20 = 48 as the increase, including the intercept -> 'It is not supported, because the line shows that adding 2 chairlifts would bring 48 thousand more visits.'",
+    "Takes a strong fit as proof that nothing else matters -> 'It is supported, because a strong linear association means that chairlifts are the main reason for a resort's visits.'"
+   ],
+   "why_this_level": "The student checks a slope calculation that turns out to be correct, then must still reject the claim for a reason of design. The first wrong choice is very tempting because the claim is believable and the number is right.",
+   "unlike": "0196 asks for the interpretation of a slope after a unit change (cups to milligrams). 0197 and 0198 use residuals. b-two-variable-data-0166 gives an obvious third variable (hot days) without a line. Here the claim is a correct slope calculation used as a promise.",
+   "review": {
+    "ok": true,
+    "note": "14 x 2 = 28 and 14(2) + 20 = 48 checked. Only the key separates association from effect. Keep the key about as long as the other choices, not longer."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1009",
+   "replaces": "b-evaluating-claims-0077",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Read a two-way table to find which claim it supports, keeping 'percent of late trains that were local' apart from 'percent of local trains that were late'.",
+   "stem": "Which claim about the trains in the sample is supported by the table?",
+   "setup": "Text plus table: 'A rail company randomly selected 480 of the trains it ran last year and recorded whether each one was an express or a local train and whether it arrived late. The table shows the results.' Table in pipe format: | Type | Late | On time | Total | / | Express | 36 | 84 | 120 | / | Local | 54 | 306 | 360 | / | Total | 90 | 390 | 480 |. Checked: 36+54=90, 84+306=390, 120+360=480.",
+   "solution": "Of the 90 late trains, 54 were local, and 54/90 = 60%, which is more than half. KEY: 'Most of the late trains were local trains.' The explanation should work out all the rates: 54/360 = 15% of local trains and 36/120 = 30% of express trains were late. There are three times as many local trains, so they make up most of the late ones although each is less likely to be late.",
+   "traps": [
+    "Reverses the condition and uses the 60% for the wrong whole (the true figure is 54/360 = 15%) -> 'Most of the local trains were late.'",
+    "Compares the counts 54 and 36 instead of the rates 15% and 30% -> 'A local train was more likely to be late than an express train.'",
+    "Divides 36 by the 90 late trains instead of the 120 express trains (the true figure is 30%) -> '40% of the express trains were late.'"
+   ],
+   "why_this_level": "One table and two divisions, but the student has to choose the right total for each claim. The reversed claim differs from the key only in word order, and the count comparison is a common slip.",
+   "unlike": "0195 (level 3) gives a blog post's faulty argument and the key is a comparison of rates. 0204 gives counts in a sentence and the key is a ratio of rates. Here the supported claim is about the make-up of the late group, and the rate comparison is a wrong choice. Don't turn the key into a rate comparison.",
+   "review": {
+    "ok": true,
+    "note": "All totals and rates recomputed: 54/90 = 60%, 54/360 = 15%, 36/120 = 30%, 36/90 = 40%. Only the key is true. The reversed claim is a good trap."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1010",
+   "replaces": "b-evaluating-claims-0036",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find a cutoff for which one random sample supports a 'greater than s' claim about the population mean and a second, smaller sample with a higher mean does not.",
+   "stem": "For which of the following values of $s$ does Sample 2 support the claim, but Sample 1 does not?",
+   "setup": "Use this text: 'To estimate the mean breaking strength of all the cable ties made in one production run, engineers tested two random samples from the run. Sample 1, with 36 ties, had a mean of 236 newtons, with a margin of error of 10 newtons. Sample 2, with 900 ties, had a mean of 231 newtons, with a margin of error of 2 newtons. The manufacturer wants to claim that the mean breaking strength of all the ties in the run is greater than $s$ newtons. A sample supports the claim if every plausible value for the mean, based on that sample's margin of error, is greater than $s$.' Keep the last sentence: it makes the answer unique. The choices are 224, 228, 230 and 234, in increasing or decreasing order. (The margins fit the sizes: 900/36 = 25 and 10/2 = 5.)",
+   "solution": "Sample 1 gives 236 - 10 = 226 to 236 + 10 = 246. Sample 2 gives 231 - 2 = 229 to 231 + 2 = 233. A sample supports 'greater than s' only when its LOWEST plausible value is greater than s. Sample 2 supports the claim when s < 229, and Sample 1 fails to support it when s is 226 or more, so 226 <= s < 229. KEY: 228. Check: 229 > 228, but Sample 1 allows 226, which is less than 228. The explanation should say that the larger sample supports a higher cutoff although its mean is lower, because its margin is smaller.",
+   "traps": [
+    "Finds a cutoff that Sample 2 supports and stops, missing that Sample 1 supports it too (226 > 224) -> 224",
+    "Tests Sample 1 with its margin (226 < 230, not supported) but Sample 2 with only its mean (231 > 230); Sample 2 allows 229 -> 230",
+    "Reads the two conditions the wrong way round and compares s only with the sample means (236 > 234 but 231 < 234). In fact neither sample supports 'greater than 234' -> 234"
+   ],
+   "why_this_level": "Two linked ideas: a 'greater than' claim depends on the lower end of each interval, and the wanted s must satisfy two conditions at once, one of them negative. Comparing means suggests that Sample 1 always gives the stronger support, so no choice seems to work; checking only one condition gives 224, and using Sample 2's mean instead of its lower end gives 230.",
+   "unlike": "b-sample-statistics-0108 and 0112 ask which of two surveys is more precise. b-sample-statistics-0129 checks four intervals against a fixed 90%. c-evaluating-claims-004 compares two different batteries. 0217 separates means from single bulbs. Here two samples estimate the SAME mean and the cutoff itself is unknown.",
+   "review": {
+    "ok": true,
+    "note": "Tested all four choices: only 228 works (226 <= s < 229). The margins fit the sample sizes. Rewrote the 234 trap and the level note, because the old mistake did not really lead to 234. Level 3 holds: two conditions, one negative."
+   }
+  }
+ ]
+}

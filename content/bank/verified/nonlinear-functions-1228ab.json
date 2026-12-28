@@ -1,0 +1,141 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-functions-1029",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "mc",
+   "prompt": "A gardener puts edging along all four sides of a square garden bed, except for one opening that is $3$ feet wide. The area of the garden bed is $A$ square feet, where $A>9$. Which function gives the length $L(A)$, in feet, of edging needed for the garden bed?",
+   "choices": {
+    "A": "$L(A)=4A-3$",
+    "B": "$L(A)=\\sqrt{4A}-3$",
+    "C": "$L(A)=4\\sqrt{A}-3$",
+    "D": "$L(A)=4(\\sqrt{A}-3)$"
+   },
+   "answer": "C",
+   "explanation": "The link between the area and the edging is the side length. A square with an area of $A$ square feet has sides of length $\\sqrt{A}$ feet, so the distance around it is $4\\sqrt{A}$ feet. The opening is one gap of $3$ feet, so subtract $3$ once from the whole distance: $L(A)=4\\sqrt{A}-3$. To check, let $A=100$. The side length is $10$ feet, the distance around is $40$ feet, and the edging is $40-3=37$ feet. The function gives $4\\sqrt{100}-3=37$. Subtracting $3$ before multiplying by $4$ would leave an opening on every side.",
+   "rationales": {
+    "A": "This uses the area as if it were the side length. For $A=100$, each side is $10$ feet, not $100$ feet, so this function gives $397$ feet instead of $37$ feet.",
+    "B": "Putting the $4$ inside the square root multiplies the side length by only $2$, because $\\sqrt{4A}=2\\sqrt{A}$. That counts two sides of the bed instead of four.",
+    "D": "This takes $3$ feet off each of the four sides, which removes $12$ feet in total. The garden bed has only one opening, so $3$ feet should be subtracted once."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-1030",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "mc",
+   "prompt": "For a certain species of fish, the function $L(t)=15\\sqrt{t}$ gives the estimated length, in centimeters, of a fish that is $t$ years old, where $1\\le t\\le 9$. The function $W(x)=0.01x^3$ gives the estimated mass, in grams, of a fish that is $x$ centimeters long. Which of the following is the best interpretation of the statement \"$W(L(4))=270$\" in this context?",
+   "choices": {
+    "A": "A fish that is $4$ centimeters long has an estimated mass of $270$ grams.",
+    "B": "A fish that is $4$ years old has an estimated mass of $270$ grams.",
+    "C": "A fish that is $4$ years old has an estimated length of $270$ centimeters.",
+    "D": "The estimated mass of a fish increases by $270$ grams every $4$ years."
+   },
+   "answer": "B",
+   "explanation": "Work from the inside out and keep track of the units. The $4$ is the input of $L$, so it is an age: $4$ years. Its output, $L(4)=15\\sqrt{4}=30$, is a length of $30$ centimeters. That length is then the input of $W$, and $W(30)=0.01(30)^3=270$ is a mass in grams. So the statement starts with an age and ends with a mass: a fish that is $4$ years old has an estimated mass of $270$ grams. The length of $30$ centimeters is only the middle step and doesn't appear in the statement.",
+   "rationales": {
+    "A": "This treats $4$ as the input of $W$, but $4$ is the input of $L$, so it is an age in years. A fish $4$ centimeters long has an estimated mass of $W(4)=0.64$ gram.",
+    "C": "This treats $270$ as the output of $L$, but $270$ is the output of $W$, which is a mass in grams. The estimated length at $4$ years is $L(4)=30$ centimeters.",
+    "D": "This reads one value of the model as a rate of change. The statement describes a fish at the single age of $4$ years, and the mass in this model doesn't grow by a constant amount."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-1031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "mc",
+   "prompt": "The function $N(t)=640(1.12)^t$ gives the estimated number of rooftop solar systems in a county $t$ years after $2010$. Which of the following functions gives the estimated number of rooftop solar systems in the county $s$ four-year periods after $2018$?",
+   "choices": {
+    "A": "$P(s)=640(1.12)^{4s+8}$",
+    "B": "$P(s)=640(1.12)^{4s-8}$",
+    "C": "$P(s)=640(1.12)^{4s+32}$",
+    "D": "$P(s)=640(1.12)^{\\frac{s}{4}+8}$"
+   },
+   "answer": "A",
+   "explanation": "The function $N$ needs the number of years after $2010$, so write that number in terms of $s$. Each period lasts $4$ years, so $s$ periods are $4s$ years. Those years are counted from $2018$, which is already $8$ years after $2010$. The total is $t=4s+8$, and $P(s)=N(4s+8)=640(1.12)^{4s+8}$. Check two dates: $s=0$ means $2018$, and the exponent is $8$; $s=1$ means $2022$, and the exponent is $12$, which matches $2022-2010$. It is tempting to subtract $8$ because $2018$ is later than $2010$, but a later start means that more years have passed since $2010$, so the $8$ is added.",
+   "rationales": {
+    "B": "This subtracts the $8$ years because $2018$ comes after $2010$. At $s=0$ the exponent is $-8$, which stands for $2002$. Starting later than $2010$ adds years to $t$.",
+    "C": "This comes from $4(s+8)$, which counts the $8$ as periods instead of years. At $s=0$ the exponent is $32$, which stands for $2042$ instead of $2018$.",
+    "D": "This divides by $4$ instead of multiplying. It is correct at $s=0$, but at $s=1$ the exponent is $8.25$, only a quarter of a year after $2018$, when it should be $12$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-1032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "passage": "| $x$ | $f(x)$ |\n| $1$ | $k-6$ |\n| $2$ | $k$ |\n| $3$ | $k+9$ |",
+   "prompt": "The table shows three values of $x$ and the corresponding values of $f(x)$ for the exponential function $f$, where $f(x)=a(b)^x$ and $a$, $b$, and $k$ are constants. What is the value of $f(4)$?",
+   "answer": "40.5",
+   "accept": [
+    "81/2"
+   ],
+   "explanation": "In an exponential function $f(x)=a(b)^x$, each increase of $1$ in $x$ multiplies the value by $b$. So the ratios of consecutive values are equal: $\\frac{k}{k-6}=\\frac{k+9}{k}$. Cross-multiplying gives $k^2=(k-6)(k+9)=k^2+3k-54$, so $3k=54$ and $k=18$. The values in the table are $12$, $18$, and $27$, which means $b=\\frac{18}{12}=1.5$ and $f(4)=27(1.5)=40.5$. The tempting shortcut is to say that the increases $6$ and $9$ grow by $3$, so the next increase is $12$ and the answer is $39$. That pattern belongs to a quadratic function. In an exponential function, the increases are also multiplied by $b$, so the next one is $9(1.5)=13.5$, and $27+13.5=40.5$.",
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-1033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "mc",
+   "prompt": "The function $f$ is defined by $f(x)=|x-h|+k$, where $h$ and $k$ are constants. In the $xy$-plane, the graph of $y=f(x)$ passes through the points $(2,11)$ and $(14,7)$. What is the minimum value of $f(x)$?",
+   "choices": {
+    "A": "$1$",
+    "B": "$3$",
+    "C": "$5$",
+    "D": "$7$"
+   },
+   "answer": "B",
+   "explanation": "The graph is a V with its lowest point at $(h,k)$, so the minimum value is $k$. The left side of the V has slope $-1$ and the right side has slope $1$. If both points were on the same side, their $y$-values would differ by $14-2=12$, but they differ by only $11-7=4$. So the points are on opposite sides, and $2<h<14$. That gives $(h-2)+k=11$ and $(14-h)+k=7$. Adding the equations removes $h$: $12+2k=18$, so $k=3$. Then $h=10$, and both points check: $|2-10|+3=11$ and $|14-10|+3=7$. Placing the lowest point halfway between $x=2$ and $x=14$ doesn't work, because the two $y$-values aren't equal.",
+   "rationales": {
+    "A": "This puts the lowest point halfway between the points, at $x=8$, and subtracts $6$ from $7$. The halfway point works only when the two $y$-values are equal, and here they are $11$ and $7$.",
+    "C": "This puts the lowest point halfway between the points, at $x=8$, and subtracts $6$ from $11$. With $h=8$ and $k=5$, the value at $x=14$ would be $11$, not $7$.",
+    "D": "This is the smaller of the two given $y$-values, not the minimum. The point $(14,7)$ is on the right side of the V, so the graph goes lower to the left of it."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-nonlinear-functions-1034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "mc",
+   "prompt": "An engraving machine needs a fixed amount of time to warm up at the start of each run and then the same amount of time to engrave each plaque. The function $A(n)=\\frac{w}{n}+p$, where $w$ and $p$ are constants, gives the average time per plaque, in minutes, for a run of $n$ plaques, including the warm-up. The average time per plaque is $16$ minutes for a run of $k$ plaques and $6$ minutes for a run of $3k$ plaques. According to the function, which expression represents the number of plaques in a run for which the average time per plaque is $2$ minutes?",
+   "choices": {
+    "A": "$\\frac{15}{2}k$",
+    "B": "$8k$",
+    "C": "$9k$",
+    "D": "$15k$"
+   },
+   "answer": "D",
+   "explanation": "Turn the two averages into equations: $\\frac{w}{k}+p=16$ and $\\frac{w}{3k}+p=6$. Subtracting removes $p$: $\\frac{w}{k}-\\frac{w}{3k}=10$, so $\\frac{2}{3}\\left(\\frac{w}{k}\\right)=10$ and $\\frac{w}{k}=15$. That means $w=15k$ and $p=16-15=1$. Now set the average equal to $2$: $\\frac{15k}{n}+1=2$, so $\\frac{15k}{n}=1$ and $n=15k$. As a check, a run of $15k$ plaques has an average of $\\frac{15k}{15k}+1=2$ minutes. It is tempting to cut the average from $6$ to $2$ by tripling the run again. But only the warm-up part, $\\frac{w}{n}$, shrinks as the run gets longer; the $1$ minute of engraving for each plaque stays the same.",
+   "rationales": {
+    "A": "This finds $w=15k$ but then solves $\\frac{15k}{n}=2$, leaving out the $1$ minute of engraving for each plaque. For $\\frac{15}{2}k$ plaques the average is $2+1=3$ minutes.",
+    "B": "This treats the whole average as inversely proportional to the number of plaques, so $16k=2n$. If that were true, the average for $3k$ plaques would be $\\frac{16}{3}$ minutes, not $6$ minutes.",
+    "C": "This triples $3k$ because $2$ is a third of $6$. Tripling the run divides only the warm-up part by $3$, so the average for $9k$ plaques is $\\frac{15}{9}+1$, or about $2.67$ minutes."
+   },
+   "source": "original"
+  }
+ ]
+}

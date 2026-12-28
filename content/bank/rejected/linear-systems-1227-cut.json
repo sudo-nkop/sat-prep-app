@@ -1,0 +1,1205 @@
+{
+ "questions": [
+  {
+   "id": "c-linear-systems-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "What is the solution $(x, y)$ to the system of equations below?\n\n$x + y = 10$\n$x - y = 4$",
+   "choices": {
+    "A": "$(14, -4)$",
+    "B": "$(3, 7)$",
+    "C": "$(6, 4)$",
+    "D": "$(7, 3)$"
+   },
+   "answer": "D",
+   "explanation": "Add the two equations to eliminate $y$: $2x = 14$, so $x = 7$. Substitute into $x + y = 10$: $7 + y = 10$, so $y = 3$. Check in the second equation: $7 - 3 = 4$.",
+   "rationales": {
+    "A": "This uses the sum 14 as $x$ without dividing by 2.",
+    "B": "This swaps $x$ and $y$; $(3, 7)$ gives $3 - 7 = -4$, not 4.",
+    "C": "This satisfies $x + y = 10$ but gives $6 - 4 = 2$ in the second equation."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The system x + y = 10, x - y = 4 is identical, number for number, to the one in 0003; only the form of the answer (the pair instead of x) differs."
+  },
+  {
+   "id": "c-linear-systems-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "If $y = 2x - 1$ and $3x + y = 14$, what is the value of $x$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$4$",
+    "C": "$3$",
+    "D": "$\\frac{13}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $y = 2x - 1$ into the second equation: $3x + (2x - 1) = 14$, so $5x - 1 = 14$, $5x = 15$, and $x = 3$. Then $y = 5$, and $3(3) + 5 = 14$ checks.",
+   "rationales": {
+    "A": "This is the value of $y$, not the value of $x$ that the question asks for.",
+    "B": "This adds 1 after dividing; substituting $x = 4$ gives $y = 7$ and $3(4) + 7 = 19$, not 14.",
+    "D": "This substitutes $y = 2x + 1$, a sign error, which gives $5x + 1 = 14$ and $x = \\frac{13}{5}$."
+   },
+   "source": "original",
+   "reject_reason": "[template, wrong-explanation] Substitute y = (expression in x) into a linear equation: the same one-idea drill as 0014, 0101 and 0103. The rationale for 4 is also false: adding 1 after dividing gives 14/5 + 1 = 3.8, not 4."
+  },
+  {
+   "id": "c-linear-systems-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "A shop sold 40 items, some candles at $\\$5$ each and some cards at $\\$2$ each, for a total of $\\$128$. How many candles did the shop sell?",
+   "choices": {
+    "A": "$16$",
+    "B": "$24$",
+    "C": "$20$",
+    "D": "$25.6$"
+   },
+   "answer": "A",
+   "explanation": "Let $c$ be candles and $k$ cards: $c + k = 40$ and $5c + 2k = 128$. From the first equation $k = 40 - c$. Substitute: $5c + 80 - 2c = 128$, so $3c = 48$ and $c = 16$. Then $k = 24$, and $80 + 48 = 128$ checks.",
+   "rationales": {
+    "B": "This is the number of cards, not candles.",
+    "C": "This splits the 40 items evenly; 20 candles and 20 cards bring in $\\$140$, not $\\$128$.",
+    "D": "This divides the total revenue by the candle price, $128 \\div 5$, as if only candles were sold."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two item types, a total count and a total value, find one count: the same maths as the tickets (0009), wheels (0011) and meals (0070) questions with only the story and numbers changed."
+  },
+  {
+   "id": "c-linear-systems-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "What is the value of $y$ in the solution to the system below?\n\n$3x + 2y = 16$\n$x = 2$",
+   "type": "free-response",
+   "answer": "5",
+   "explanation": "Substitute $x = 2$ into the first equation: $3(2) + 2y = 16$, so $6 + 2y = 16$. Subtract 6 to get $2y = 10$, then divide by 2: $y = 5$. The solution is $(2, 5)$.",
+   "source": "original",
+   "reject_reason": "[template] One variable is given outright and is put into the other equation. 0005 is this question with x and y swapped (y = 5, 2x + 3y = 21), and 0015 is the same step again."
+  },
+  {
+   "id": "c-linear-systems-006",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "What is the solution $(x, y)$ to the system below?\n\n$3x + 2y = 7$\n$5x - 4y = -3$",
+   "choices": {
+    "A": "$(3, -1)$",
+    "B": "$(2, \\frac{1}{2})$",
+    "C": "$(-1, 5)$",
+    "D": "$(1, 2)$"
+   },
+   "answer": "D",
+   "explanation": "Multiply the first equation by 2: $6x + 4y = 14$. Add it to the second equation to eliminate $y$: $11x = 11$, so $x = 1$. Then $3(1) + 2y = 7$ gives $y = 2$. Check: $5(1) - 4(2) = -3$.",
+   "rationales": {
+    "A": "This satisfies the first equation ($9 - 2 = 7$) but gives $15 + 4 = 19$ in the second.",
+    "B": "This satisfies the first equation ($6 + 1 = 7$) but gives $10 - 2 = 8$ in the second.",
+    "C": "This satisfies the first equation ($-3 + 10 = 7$) but gives $-5 - 20 = -25$ in the second."
+   },
+   "source": "original",
+   "reject_reason": "[template] Bare elimination after doubling one equation, with no context or twist; 0168 and 0023 use exactly the same step, and Desmos gives the point at once."
+  },
+  {
+   "id": "c-linear-systems-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "A chemist mixes a 40% saline solution with a 10% saline solution to make 30 liters of a solution containing 8.4 liters of salt. How many liters of the 40% solution are used?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "Let $a$ be liters of 40% solution and $b$ liters of 10% solution. Then $a + b = 30$ and $0.4a + 0.1b = 8.4$. Multiply the second equation by 10: $4a + b = 84$. Subtract the first: $3a = 54$, so $a = 18$. Check: $0.4(18) + 0.1(12) = 7.2 + 1.2 = 8.4$.",
+   "source": "original",
+   "reject_reason": "[template, unrealistic] Third two-solution mixture question after 0065 and 0071, with the same two equations. The set-up is also impossible: salt water saturates near 26% by mass, so there is no 40% saline solution, and salt is not measured in liters."
+  },
+  {
+   "id": "c-linear-systems-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "prompt": "In the system below, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?\n\n$4x + ay = 10$\n$bx + 6y = 15$",
+   "choices": {
+    "A": "$12$",
+    "B": "$10$",
+    "C": "$\\frac{35}{3}$",
+    "D": "$8$"
+   },
+   "answer": "B",
+   "explanation": "Infinitely many solutions means the second equation is a multiple of the first. The constants give the multiplier: $\\frac{15}{10} = \\frac{3}{2}$. So $b = \\frac{3}{2} \\cdot 4 = 6$ and $6 = \\frac{3}{2}a$, giving $a = 4$. Therefore $a + b = 4 + 6 = 10$.",
+   "rationales": {
+    "A": "This sets $a = 6$ to match the 6 in the second equation, but proportional equations need $\\frac{3}{2}a = 6$, so $a = 4$.",
+    "C": "This inverts the multiplier, using $\\frac{2}{3}$ instead of $\\frac{3}{2}$, which gives $b = \\frac{8}{3}$ and $a = 9$; but $10 \\cdot \\frac{2}{3} \\ne 15$.",
+    "D": "This finds $a = 4$ correctly but copies $b = 4$ from the first equation instead of scaling it: $b = \\frac{3}{2} \\cdot 4 = 6$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Constants a and b sit in different equations of a system with infinitely many solutions, exactly as in 0091 and 0092. Asking for a + b also hides an error: adding 5 instead of scaling by 3/2 gives b = 9, a = 1 and still the keyed 10."
+  },
+  {
+   "id": "c-linear-systems-012",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 3,
+   "prompt": "In the system below, $a$ and $b$ are constants. The system has no solution. Which of the following could be the values of $a$ and $b$?\n\n$ax + 3y = 7$\n$4x + 6y = b$",
+   "choices": {
+    "A": "$a = 2$ and $b = 10$",
+    "B": "$a = 8$ and $b = 28$",
+    "C": "$a = 2$ and $b = 14$",
+    "D": "$a = 4$ and $b = 7$"
+   },
+   "answer": "A",
+   "explanation": "No solution means the lines are parallel but distinct. The $y$-coefficient doubles from 3 to 6, so the $x$-coefficient must also double: $4 = 2a$, so $a = 2$. The lines are distinct only if the constant does not double, so $b \\ne 14$. Of the choices, only $a = 2$ and $b = 10$ meets both conditions.",
+   "rationales": {
+    "B": "With $a = 8$ the slopes are $-\\frac{8}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once.",
+    "C": "With $b = 14$ the second equation is exactly twice the first, so the lines coincide and there are infinitely many solutions.",
+    "D": "With $a = 4$ the slopes are $-\\frac{4}{3}$ and $-\\frac{2}{3}$, which differ, so the lines cross once."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] 0079 has the same set-up almost symbol for symbol (ax + 4y = 7 and 3x + 2y = b, no solution, choose a and b); here it is ax + 3y = 7 and 4x + 6y = b with the same two conditions."
+  },
+  {
+   "id": "b-linear-systems-0134",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$3x + 4y = 2a$\n$2x + 3y = a$\n\nIn the given system of equations, $a$ is a constant. If $(x, y)$ is the solution to the system, which expression is equal to $x + y$?",
+   "choices": {
+    "A": "$3a$",
+    "B": "$a$",
+    "C": "$-a$",
+    "D": "$2a$"
+   },
+   "answer": "B",
+   "explanation": "Subtracting the second equation from the first gives $x + y = 2a - a = a$ directly. Solving fully confirms it: multiply the second equation by 4 and the first by 3, then subtract to get $x = 2a$; substituting into $2x + 3y = a$ gives $3y = -3a$, so $y = -a$. Then $x + y = 2a - a = a$.",
+   "rationales": {
+    "A": "This adds the two equations' constants, $2a + a$, but adding the equations gives $5x + 7y$, not $x + y$.",
+    "C": "This is the value of $y$ alone; it still has to be added to $x = 2a$.",
+    "D": "This is the value of $x$ alone; the question asks for the sum $x + y$, and $y = -a$."
+   },
+   "reject_reason": "[near-duplicate] The left sides 3x + 4y and 2x + 3y and the target x + y are identical to 0032; the same single subtraction answers both, and replacing 20 and 13 by 2a and a adds no new step."
+  },
+  {
+   "id": "b-linear-systems-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$5x - 2y = 11$\n$3x + 4y = 4$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $2x - 6y$?",
+   "choices": {
+    "A": "$15$",
+    "B": "$7$",
+    "C": "$-7$",
+    "D": "$2$"
+   },
+   "answer": "B",
+   "explanation": "Subtract the second equation from the first: $(5x - 3x) + (-2y - 4y) = 11 - 4$, which is $2x - 6y = 7$. Solving the system confirms this: doubling the first equation and adding the second gives $13x = 26$, so $x = 2$ and $y = -\\frac{1}{2}$; then $2(2) - 6(-\\frac{1}{2}) = 4 + 3 = 7$.",
+   "rationales": {
+    "A": "This subtracts the left sides but adds the constants ($11 + 4$), so the right side does not match the combined left side.",
+    "C": "This subtracts in the wrong order, giving $-2x + 6y = -7$, which is the negative of the requested expression.",
+    "D": "This is the value of $x$, not of the expression $2x - 6y$."
+   },
+   "reject_reason": "[template] The requested expression is just the first equation minus the second, the same one-step trick as 0104 (2x + 3y) and 0047 (2x + 2y), with new coefficients."
+  },
+  {
+   "id": "b-linear-systems-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$5x - 2y = 6$\n$y = mx + 4$\n\nIn the given system of equations, $m$ is a constant. If the system has no solution, what is the value of $m$?",
+   "answer": "5/2",
+   "explanation": "Rewrite the first equation in slope-intercept form: $-2y = -5x + 6$, so $y = \\frac{5}{2}x - 3$. A system of two lines has no solution when the lines are parallel and distinct, meaning equal slopes and different $y$-intercepts. The intercepts are $-3$ and $4$, which differ, so the slopes must match: $m = \\frac{5}{2}$, or 2.5.",
+   "accept": [
+    "2.5"
+   ],
+   "reject_reason": "[template] Same one-parameter move as three other live items: match slopes so the system has no solution. This is the plainest of them, because m is read straight off the first line as 5/2, and it mirrors the slope-form/standard-form set-up of 0062."
+  },
+  {
+   "id": "b-linear-systems-0072",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A store makes a 20-pound nut mix from cashews, which cost $\\$12$ per pound, and peanuts, which cost $\\$4$ per pound. The ingredients in the mix cost a total of $\\$7.20$ per pound of mix. How many pounds of cashews are in the mix?",
+   "choices": {
+    "A": "$10$",
+    "B": "$12$",
+    "C": "$18$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Let $c$ be the pounds of cashews and $p$ the pounds of peanuts. Then $c + p = 20$, and the total cost is $7.20(20) = 144$ dollars, so $12c + 4p = 144$. Substitute $p = 20 - c$: $12c + 80 - 4c = 144$, so $8c = 64$ and $c = 8$. Check: $12(8) + 4(12) = 96 + 48 = 144$.",
+   "rationales": {
+    "A": "This assumes equal weights of each nut, which would cost $\\$8$ per pound, not $\\$7.20$ per pound.",
+    "B": "This is the number of pounds of peanuts, $20 - 8 = 12$, not the number of pounds of cashews.",
+    "C": "This divides 144 by 8 but leaves out the cost of the peanuts; the peanuts contribute $4p$ dollars that must be subtracted first."
+   },
+   "reject_reason": "[template] Another two-part mixture solved by c + p = total and a weighted total from an average rate. The acid mixture 0065 needs the identical steps (average times total, then substitute), and tickets 0009 and overtime 0112 are the same system in other stories."
+  },
+  {
+   "id": "b-linear-systems-0076",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the points $(0, 3)$ and $(2, 7)$. Line $m$ passes through the points $(0, 9)$ and $(3, 0)$. Lines $\\ell$ and $m$ intersect at the point $(a, b)$. What is the value of $a$?",
+   "answer": "6/5",
+   "explanation": "Line $\\ell$ has slope $\\frac{7 - 3}{2 - 0} = 2$ and $y$-intercept 3, so $y = 2x + 3$. Line $m$ has slope $\\frac{0 - 9}{3 - 0} = -3$ and $y$-intercept 9, so $y = -3x + 9$. Setting them equal: $2x + 3 = -3x + 9$, so $5x = 6$ and $x = \\frac{6}{5}$. Thus $a = \\frac{6}{5}$, or 1.2.",
+   "accept": [
+    "1.2"
+   ],
+   "reject_reason": "[template] Find two lines from points, then intersect them: 0166 is the same task, down to a second line given by its two intercepts, and 0153 and 0154 repeat it too. This version has both y-intercepts handed over, so it is the least demanding of the four."
+  },
+  {
+   "id": "b-linear-systems-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$1.5x - 0.5y = 8$\n$0.25x + y = 3.5$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $x$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$6$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "Multiply the first equation by 2 to get $3x - y = 16$, so $y = 3x - 16$. Substitute into the second equation: $0.25x + 3x - 16 = 3.5$, so $3.25x = 19.5$ and $x = 6$. Then $y = 3(6) - 16 = 2$. Check: $1.5(6) - 0.5(2) = 9 - 1 = 8$ and $0.25(6) + 2 = 3.5$.",
+   "rationales": {
+    "A": "This is the value of $y$ in the solution; the question asks for $x$, which is found by substituting $y = 3x - 16$.",
+    "B": "This is $x - y = 6 - 2$, a combination of the two values rather than $x$ itself.",
+    "D": "This is $x + y = 6 + 2$, or the constant from the first equation; neither is the value of $x$."
+   },
+   "reject_reason": "[template, weak-distractors] A bare solve-for-x drill whose only feature is decimal coefficients, already covered by 0069 (decimals) and 0064 (fractions). Two wrong choices, 4 and 8, are just x - y and x + y, which no student solving for x would report, and their rationales name no real mistake."
+  },
+  {
+   "id": "b-linear-systems-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$\\frac{2}{3}x + \\frac{1}{3}y = 5$\n$\\frac{1}{3}x + \\frac{2}{3}y = 8$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $x + y$?",
+   "answer": "13",
+   "explanation": "Add the two equations: $\\left(\\frac{2}{3} + \\frac{1}{3}\\right)x + \\left(\\frac{1}{3} + \\frac{2}{3}\\right)y = 5 + 8$, which simplifies to $x + y = 13$. (Subtracting instead gives $\\frac{1}{3}x - \\frac{1}{3}y = -3$, so $x - y = -9$; together these give $x = 2$ and $y = 11$, which sum to 13.)",
+   "reject_reason": "[template] Multiplying by 3 gives 2x + y = 15 and x + 2y = 24, exactly the left sides of 0031 and 0034, and the task is the same: add the equations to get x + y. The third copy of this trick adds only cosmetic fractions that sum to 1."
+  },
+  {
+   "id": "b-linear-systems-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Two pumps, pump 1 and pump 2, each move water into a reservoir at its own constant rate. Running pump 1 for 4 hours and pump 2 for 3 hours moves 1,700 gallons. Running pump 1 for 2 hours and pump 2 for 5 hours moves 1,900 gallons. What is the rate, in gallons per hour, of pump 1?",
+   "answer": "200",
+   "explanation": "Let $p$ and $q$ be the rates of pump 1 and pump 2 in gallons per hour. Then $4p + 3q = 1{,}700$ and $2p + 5q = 1{,}900$. Double the second equation: $4p + 10q = 3{,}800$. Subtract the first equation: $7q = 2{,}100$, so $q = 300$. Then $4p + 900 = 1{,}700$, so $4p = 800$ and $p = 200$ gallons per hour.",
+   "reject_reason": "[template] Two weighted totals of the same two quantities, double one equation, subtract, report one unit value: exactly the maths of the sandwich/smoothie and bagel/muffin items (0021, 0049), with pump hours in place of items bought. No extra step."
+  },
+  {
+   "id": "b-linear-systems-0100",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Ana earns $\\$8$ more per hour than Ben. Last week, Ana worked 30 hours and Ben worked 25 hours, and together they earned $\\$1{,}670$. What is Ana's hourly pay, in dollars?",
+   "answer": "34",
+   "explanation": "Let $a$ be Ana's hourly pay and $b$ Ben's. Then $a = b + 8$ and $30a + 25b = 1{,}670$. Substitute: $30(b + 8) + 25b = 1{,}670$, so $55b + 240 = 1{,}670$, $55b = 1{,}430$, and $b = 26$. Ana earns $a = 26 + 8 = 34$ dollars per hour. Check: $30(34) + 25(26) = 1{,}020 + 650 = 1{,}670$.",
+   "reject_reason": "[template] One unit value is a fixed amount more than the other, one weighted total is given, and the larger value is asked: the same substitution and same final add-back as the pretzel/apple and seedling-tray items (0008, 0036), only with bigger numbers."
+  },
+  {
+   "id": "b-linear-systems-0104",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$5x + 7y = 30$\n$3x + 4y = 17$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $2x + 3y$?",
+   "choices": {
+    "A": "$47$",
+    "B": "$5$",
+    "C": "$13$",
+    "D": "$4$"
+   },
+   "answer": "C",
+   "explanation": "Subtract the second equation from the first: $(5x - 3x) + (7y - 4y) = 30 - 17$, which gives $2x + 3y = 13$ directly. Solving fully confirms it: $x = -1$ and $y = 5$, and $2(-1) + 3(5) = -2 + 15 = 13$.",
+   "rationales": {
+    "A": "This adds the equations, giving $8x + 11y = 47$, which is not the expression $2x + 3y$ the question asks about.",
+    "B": "This is the value of $y$ in the solution, not the value of the expression $2x + 3y$.",
+    "D": "This is $x + y = -1 + 5$; the expression asked for weights $x$ by 2 and $y$ by 3."
+   },
+   "reject_reason": "[template] Subtracting the two equations as given gives the requested expression in one move, the same trick with the same layout as 0032 (which subtracts to x + y) and 0033 (which subtracts to x - y). Only the coefficients change."
+  },
+  {
+   "id": "b-linear-systems-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A staffing agency describes a contractor's pay $P$, in dollars, for $h$ hours of work in two ways, given by the equations below, where $c$ is a constant.\n\n$P = 18h + c$\n$2P - 36h = 140$\n\nIf the system has infinitely many solutions, so that both descriptions give the same pay for every number of hours, what is the value of $c$?",
+   "choices": {
+    "A": "$140$",
+    "B": "$-70$",
+    "C": "$18$",
+    "D": "$70$"
+   },
+   "answer": "D",
+   "explanation": "Solve the second equation for $P$: $2P = 36h + 140$, so $P = 18h + 70$. Both equations now have the same slope, 18. For the system to have infinitely many solutions, the equations must be identical, so their constants must match as well: $c = 70$.",
+   "rationales": {
+    "A": "This forgets to divide 140 by 2 when isolating $P$ from $2P = 36h + 140$.",
+    "B": "This makes a sign error when moving $-36h$ and 140 across the equals sign, getting $P = 18h - 70$.",
+    "C": "This is the hourly rate, the slope of both lines; the constant $c$ is the starting amount, which must equal 70."
+   },
+   "reject_reason": "[template, unrealistic] Scaling one equation to match the constant for infinitely many solutions is already the whole task in c-linear-systems-007 and 0152. The story adds nothing and is artificial: no agency would describe a contractor's pay as 2P - 36h = 140."
+  },
+  {
+   "id": "b-linear-systems-0112",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A worker earns $\\$18$ per hour for regular hours and $\\$27$ per hour for overtime hours. Last week the worker worked 46 hours in total and earned $\\$882$. How many overtime hours did the worker work?",
+   "choices": {
+    "A": "$40$",
+    "B": "$6$",
+    "C": "$3$",
+    "D": "$49$"
+   },
+   "answer": "B",
+   "explanation": "Let $r$ be the regular hours and $v$ the overtime hours. Then $r + v = 46$ and $18r + 27v = 882$. Substitute $r = 46 - v$: $828 - 18v + 27v = 882$, so $9v = 54$ and $v = 6$. Check: $18(40) + 27(6) = 720 + 162 = 882$.",
+   "rationales": {
+    "A": "This is the number of regular hours, $46 - 6$, not the number of overtime hours.",
+    "C": "This divides the extra $\\$54$ by the regular rate of 18; each overtime hour adds only $27 - 18 = 9$ dollars beyond regular pay.",
+    "D": "This divides 882 by 18, as if every hour were paid at the regular rate, and gives more than the 46 hours worked."
+   },
+   "reject_reason": "[template, giveaway] Total count plus total value, find the count of one type: the same maths as the concert-ticket and parking-lot items (0009, 0011). It can also be answered without the pay data, since a standard 40-hour week makes 46 hours mean 6 overtime hours, which is the key."
+  },
+  {
+   "id": "b-linear-systems-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "In the $xy$-plane, line $\\ell$ passes through the points $(-2, 7)$ and $(4, -5)$. Line $\\ell$ intersects the graph of $x - y = 6$ at the point $(a, b)$. What is the value of $b$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$3$",
+    "C": "$0$",
+    "D": "$2$"
+   },
+   "answer": "A",
+   "explanation": "The slope of line $\\ell$ is $\\frac{-5 - 7}{4 - (-2)} = \\frac{-12}{6} = -2$. Using the point $(-2, 7)$: $7 = -2(-2) + c$, so $c = 3$ and line $\\ell$ is $y = -2x + 3$. Substitute into $x - y = 6$: $x - (-2x + 3) = 6$, so $3x = 9$ and $x = 3$. Then $y = -2(3) + 3 = -3$, so $b = -3$.",
+   "rationales": {
+    "B": "This is the value of $a$, the $x$-coordinate of the intersection point, rather than the $y$-coordinate.",
+    "C": "This is $a + b$, which equals $3 + (-3)$; the question asks only for the $y$-coordinate.",
+    "D": "This comes from computing the slope as run over rise, $-\\frac{1}{2}$; that line is $y = -\\frac{1}{2}x + 6$, which meets $x - y = 6$ at $(8, 2)$."
+   },
+   "reject_reason": "[template] Write a line from two points, intersect it with another line and report one coordinate: the same task as 0154 and 0166 (and 0076). This version is the least demanding, because the second line is already given as an equation."
+  },
+  {
+   "id": "b-linear-systems-0002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "$x = 3y - 1$\n$2x + y = 12$\n\nWhich ordered pair $(x, y)$ is the solution to the given system of equations?",
+   "choices": {
+    "A": "$(2, 5)$",
+    "B": "$(8, 3)$",
+    "C": "$(4, 4)$",
+    "D": "$(5, 2)$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $x = 3y - 1$ into $2x + y = 12$: $2(3y - 1) + y = 12$, so $6y - 2 + y = 12$, which gives $7y = 14$ and $y = 2$. Then $x = 3(2) - 1 = 5$. The pair $(5, 2)$ satisfies both equations.",
+   "rationales": {
+    "A": "This reverses the coordinates; with $x = 2$ and $y = 5$, the first equation gives $3(5) - 1 = 14$, not 2.",
+    "B": "This pair satisfies $x = 3y - 1$ but not the second equation, since $2(8) + 3 = 19$, not 12.",
+    "C": "This pair satisfies $2x + y = 12$ but not the first equation, since $3(4) - 1 = 11$, not 4."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step substitution of an isolated variable into a standard-form equation. 0101 has the same stem and asks for the ordered pair, and 0014 is the same work asking for one coordinate, so this routine drill adds nothing new."
+  },
+  {
+   "id": "b-linear-systems-0169",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A botanist tracks two seedlings. Seedling 1 is 6 centimeters tall on day 0 and grows 0.5 centimeter per day. The height of seedling 2 increases linearly; it is 2 centimeters tall on day 3 and 6 centimeters tall on day 7. If both continue growing at these rates, what will their common height be, in centimeters, on the day the two seedlings are the same height?",
+   "choices": {
+    "A": "$14$",
+    "B": "$6$",
+    "C": "$13$",
+    "D": "$11$"
+   },
+   "answer": "C",
+   "explanation": "Seedling 1: $h = 6 + 0.5d$. Seedling 2 grows $\\frac{6 - 2}{7 - 3} = 1$ centimeter per day, and $2 = 1(3) + b$ gives $b = -1$, so $h = d - 1$. Setting them equal: $6 + 0.5d = d - 1$, so $0.5d = 7$ and $d = 14$. On day 14, both are $14 - 1 = 13$ centimeters tall.",
+   "rationales": {
+    "A": "This is the day on which the heights are equal, not the common height.",
+    "B": "This is the height of seedling 1 on day 0, its starting height, rather than the height when they match.",
+    "D": "This uses $+1$ instead of $-1$ for seedling 2's starting height; then $6 + 0.5d = d + 1$ gives day 10 and height 11."
+   },
+   "reject_reason": "[template] Same maths as the spring question 0160: one linear model is given, the second comes from two data points, set them equal and report the common value rather than the input. The rental table 0073 also rebuilds linear models from data and equates them, so this is a third copy."
+  },
+  {
+   "id": "b-linear-systems-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$y = 2x - 3z$\n$x + 2y = 5(x - 2z) + 12$\n\nIf $(x, y, z)$ satisfies the given system of equations, what is the value of $z$?",
+   "choices": {
+    "A": "$3$",
+    "B": "$-3$",
+    "C": "$\\frac{12}{7}$",
+    "D": "The value cannot be determined from the information given."
+   },
+   "answer": "A",
+   "explanation": "Substitute $y = 2x - 3z$ into the second equation: $x + 2(2x - 3z) = 5(x - 2z) + 12$. The left side is $5x - 6z$ and the right side is $5x - 10z + 12$. The $5x$ terms cancel, leaving $-6z = -10z + 12$, so $4z = 12$ and $z = 3$. Although $x$ and $y$ cannot be found individually, every solution has $z = 3$.",
+   "rationales": {
+    "B": "This comes from distributing the 5 to only the $x$ term, writing $5x - 2z$ instead of $5x - 10z$, which flips the sign of the result.",
+    "C": "This comes from distributing the 2 to only the $x$ term of $2x - 3z$, writing $4x - 3z$ instead of $4x - 6z$.",
+    "D": "Two equations in three unknowns usually cannot be solved, but here the $x$ terms cancel after substitution, so $z$ is determined."
+   },
+   "reject_reason": "[not-sat-style] The exam's skill is two linear equations in two variables. This has three unknowns and two equations, and z can be found only because the author built 5(x - 2z) so that the x terms happen to cancel. A real module would not set it, and no small edit removes the third variable."
+  },
+  {
+   "id": "b-linear-systems-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "$y = x - 4$\n$3x + y = 20$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $y$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$0$",
+    "C": "$2$",
+    "D": "$4$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $y = x - 4$ into $3x + y = 20$: $3x + (x - 4) = 20$, so $4x - 4 = 20$, giving $4x = 24$ and $x = 6$. Then $y = 6 - 4 = 2$. Check: $3(6) + 2 = 20$. The value of $y$ is 2.",
+   "rationales": {
+    "A": "This is the value of $x$; $y$ is 4 less than $x$.",
+    "B": "This comes from writing $3x + x + 4 = 20$ (a sign error), which gives $x = 4$ and $y = 0$.",
+    "D": "This is the $x$-value from the sign error $4x + 4 = 20$, reported as $y$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Substitute a given y = x + c form into an integer equation and solve; the bank repeats this with y = 3x - 2 and x + y = 10 (also asking for y), y = -x + 4, and y = x + 9."
+  },
+  {
+   "id": "b-linear-systems-0015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "In the $xy$-plane, the graph of $y = -3$ intersects the graph of $y = 2x + 5$ at the point $(a, -3)$. What is the value of $a$?",
+   "answer": "-4",
+   "explanation": "At the intersection, both equations give the same $y$-value, so $-3 = 2a + 5$. Subtract 5 from both sides: $2a = -8$, so $a = -4$. Check: $2(-4) + 5 = -3$, so the point $(-4, -3)$ lies on both graphs.",
+   "source": "original",
+   "reject_reason": "[template] The horizontal line's y-value is already printed in the point (a, -3), so this is one substitution into a line. Two other items plug y = 8 and y = 5 into a linear equation in the same way to find x."
+  },
+  {
+   "id": "b-linear-systems-0021",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "At a café, Lena paid $\\$11$ for 2 sandwiches and 1 smoothie. Raj paid $\\$13$ for 1 sandwich and 3 smoothies. Each sandwich costs the same amount, and each smoothie costs the same amount. What is the price, in dollars, of one smoothie?",
+   "answer": "3",
+   "explanation": "Let $s$ be the price of a sandwich and $m$ the price of a smoothie: $2s + m = 11$ and $s + 3m = 13$. From the first equation, $m = 11 - 2s$. Substitute: $s + 3(11 - 2s) = 13$, so $33 - 5s = 13$, giving $s = 4$. Then $m = 11 - 8 = 3$, so a smoothie costs 3 dollars.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same cafe set-up as the bagel and muffin item, almost word for word: two orders with coefficient 1 on one unknown, asking for the price in dollars of the second item, and both are student-produced responses solved by the same substitution."
+  },
+  {
+   "id": "b-linear-systems-0022",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "Sam has only quarters and nickels. Sam has 15 more nickels than quarters, and the coins are worth $\\$1.95$ in total. How many nickels does Sam have?",
+   "choices": {
+    "A": "$4$",
+    "B": "$19$",
+    "C": "$21$",
+    "D": "$23$"
+   },
+   "answer": "B",
+   "explanation": "Let $q$ be the number of quarters, so there are $q + 15$ nickels. In cents, $25q + 5(q + 15) = 195$, so $30q + 75 = 195$, giving $30q = 120$ and $q = 4$. Sam has $4 + 15 = 19$ nickels. Check: $100 + 95 = 195$ cents.",
+   "rationales": {
+    "A": "This is the number of quarters, not nickels; Sam has 15 more nickels than that.",
+    "C": "This writes $5(q + 15)$ as $5q + 15$, forgetting to distribute, which gives $q = 6$ and 21 nickels.",
+    "D": "This is the total number of coins, $4 + 19$, rather than the number of nickels."
+   },
+   "source": "original",
+   "reject_reason": "[template] Coin jar where one count is given in terms of the other and the total value is known. The quarters-and-dimes item and the nickels-and-dimes item set up the same one-variable equation in cents and also ask for the larger count."
+  },
+  {
+   "id": "b-linear-systems-0032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "$3x + 4y = 20$\n$2x + 3y = 13$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $x + y$?",
+   "choices": {
+    "A": "$7$",
+    "B": "$33$",
+    "C": "$8$",
+    "D": "$-1$"
+   },
+   "answer": "A",
+   "explanation": "Subtract the second equation from the first: $(3x + 4y) - (2x + 3y) = 20 - 13$, so $x + y = 7$ directly. Solving completely gives $x = 8$ and $y = -1$, and indeed $8 + (-1) = 7$.",
+   "rationales": {
+    "B": "This adds the equations, giving $5x + 7y = 33$, which is not a multiple of $x + y$.",
+    "C": "This is the value of $x$ by itself; $y$ is $-1$, so the sum is smaller.",
+    "D": "This is the value of $y$ by itself, not the sum of $x$ and $y$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Subtracting the given equations to reach a multiple of x + y is repeated in the items with 6x + 5y = 41 and 4x + 3y = 25, which asks for the same x + y, and 7x + 3y = 31 and 5x + y = 17."
+  },
+  {
+   "id": "b-linear-systems-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "If $2a + b = 7$ and $a + 2b = 8$, what is the value of $3a + 3b$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$15$",
+    "C": "$1$",
+    "D": "$21$"
+   },
+   "answer": "B",
+   "explanation": "Add the two equations: $(2a + b) + (a + 2b) = 7 + 8$. Combining like terms gives $3a + 3b = 15$. This is exactly the expression asked for, so no further work is needed.",
+   "rationales": {
+    "A": "This is $a + b$, found by dividing the sum by 3; the question asks for $3a + 3b$ itself.",
+    "C": "This subtracts the equations, which gives $b - a = 1$ instead of $3a + 3b$.",
+    "D": "This multiplies only the first equation by 3, giving $6a + 3b$, not $3a + 3b$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same symmetric system (2x + y and x + 2y) and same move of adding the equations as the item asking for x + y. This version drops the division by 3, so the sum 7 + 8 is already the answer and it is the weaker of the two."
+  },
+  {
+   "id": "b-linear-systems-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "A phone company offers two data plans. The Basic plan costs $\\$30$ per month plus $\\$5$ for each gigabyte of data used. The Plus plan costs $\\$45$ per month plus $\\$2$ for each gigabyte used. For how many gigabytes of data in a month do the two plans cost the same?",
+   "choices": {
+    "A": "$5$",
+    "B": "$55$",
+    "C": "$15$",
+    "D": "$\\frac{15}{7}$"
+   },
+   "answer": "A",
+   "explanation": "The Basic plan costs $30 + 5g$ and the Plus plan costs $45 + 2g$ for $g$ gigabytes. Set them equal: $30 + 5g = 45 + 2g$. Subtract $2g$ and 30 from both sides: $3g = 15$, so $g = 5$. At 5 gigabytes both plans cost $\\$55$.",
+   "rationales": {
+    "B": "This is the monthly cost when the plans are equal, not the number of gigabytes.",
+    "C": "This is the difference in base fees, $\\$45 - \\$30$, before dividing by the difference in rates.",
+    "D": "This adds the per-gigabyte rates instead of subtracting them, writing $7g = 15$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Set two fee-plus-rate totals equal and solve for the break-even amount. The bank does this same maths with two gyms, two job offers and two print shops, and the print shop item adds a unit conversion that this one lacks."
+  },
+  {
+   "id": "b-linear-systems-0039",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "A gym charges a one-time sign-up fee plus a fixed fee for each month of membership. The total cost for 3 months is $\\$95$, and the total cost for 7 months is $\\$175$. What is the monthly fee?",
+   "choices": {
+    "A": "$\\$35$",
+    "B": "$\\$20$",
+    "C": "$\\$25$",
+    "D": "$\\$80$"
+   },
+   "answer": "B",
+   "explanation": "Let $f$ be the sign-up fee and $m$ the monthly fee: $f + 3m = 95$ and $f + 7m = 175$. Subtract the first equation from the second: $4m = 80$, so $m = 20$. Then $f = 95 - 60 = 35$. The monthly fee is $\\$20$.",
+   "rationales": {
+    "A": "This is the one-time sign-up fee, found after the monthly fee; it answers for the wrong quantity.",
+    "C": "This divides $\\$175$ by 7 months, ignoring that the total includes the sign-up fee.",
+    "D": "This is the cost of the 4 extra months combined; it still must be divided by 4."
+   },
+   "source": "original",
+   "reject_reason": "[template] Gym sign-up fee plus a monthly fee found from two totals. Two linear-functions items use the same climbing-gym story with totals at 3 and 8 months and at 4 and 10 months, and the league registration item repeats the maths."
+  },
+  {
+   "id": "b-linear-systems-0041",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "$y = 2x + 1$\n$y = -2x + 1$\n\nHow many solutions does the given system of equations have?",
+   "choices": {
+    "A": "Zero",
+    "B": "Exactly one",
+    "C": "Exactly two",
+    "D": "Infinitely many"
+   },
+   "answer": "B",
+   "explanation": "The two lines have slopes 2 and $-2$. Because the slopes are different, the lines are not parallel and must cross at exactly one point. Setting $2x + 1 = -2x + 1$ gives $x = 0$, so the single solution is $(0, 1)$.",
+   "rationales": {
+    "A": "Zero solutions would require parallel lines with equal slopes, but these slopes, 2 and $-2$, differ.",
+    "C": "Two different lines can cross at most once, so a system of two linear equations can never have exactly two solutions.",
+    "D": "The lines share a $y$-intercept, but opposite slopes make them different lines, so they meet only once."
+   },
+   "source": "original",
+   "reject_reason": "[template] Reads two slopes off slope-intercept lines and counts solutions; 0053 asks the same thing with the same answer and a real rearranging step, and c-005 is the bare slope-intercept form."
+  },
+  {
+   "id": "b-linear-systems-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A student heats sample $P$ and cools sample $Q$ in a chemistry lab. The temperature $T$, in degrees Celsius, of each sample $m$ minutes after the experiment begins is modeled by the system below.\n\nSample $P$: $T = 20 + 3m$\nSample $Q$: $T = 80 - 2m$\n\nThe solution to the system is $(m, T) = (12, 56)$. Which statement is the best interpretation of this solution?",
+   "choices": {
+    "A": "After 56 minutes, both samples have a temperature of 12 degrees Celsius.",
+    "B": "After 12 minutes, the two samples differ in temperature by 56 degrees Celsius.",
+    "C": "After 12 minutes, both samples have a temperature of 56 degrees Celsius.",
+    "D": "After 56 minutes, sample $P$ is 12 degrees Celsius warmer than sample $Q$."
+   },
+   "answer": "C",
+   "explanation": "In each equation, $m$ is the time in minutes and $T$ is the temperature. A solution $(m, T) = (12, 56)$ satisfies both equations at once: $20 + 3(12) = 56$ and $80 - 2(12) = 56$. So at the same moment, 12 minutes in, both samples have the same temperature, 56 degrees Celsius.",
+   "rationales": {
+    "A": "This swaps the roles of the variables: 12 is the value of $m$ (minutes) and 56 is the value of $T$ (temperature), not the other way around.",
+    "B": "A solution means both equations give the same $T$, so the difference in temperature at 12 minutes is 0, not 56 degrees.",
+    "D": "This swaps the variables and also treats 12 as a difference; at the solution the two temperatures are equal."
+   },
+   "reject_reason": "[template] Interprets the meeting point of a rising and a falling linear model with the same swap-the-coordinates and difference choices as the ponds in 0142 and the carts in 0158."
+  },
+  {
+   "id": "b-linear-systems-0151",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$\\frac{1}{2}x + \\frac{1}{3}y = 4$\n$3x + ky = 24$\n\nIn the given system of equations, $k$ is a constant. For what value of $k$ does the system have infinitely many solutions?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$2$",
+    "C": "$\\frac{1}{18}$",
+    "D": "$6$"
+   },
+   "answer": "B",
+   "explanation": "For infinitely many solutions, the second equation must be a constant multiple of the first. The $x$-coefficient goes from $\\frac{1}{2}$ to $3$, a factor of 6, and the constant goes from $4$ to $24$, also a factor of 6. So the $y$-coefficient must be $6 \\cdot \\frac{1}{3} = 2$. With $k = 2$, multiplying the first equation by 6 gives exactly $3x + 2y = 24$.",
+   "rationales": {
+    "A": "This copies the first equation's $y$-coefficient without multiplying by 6, so the slopes differ and the lines cross at one point.",
+    "C": "This uses the scale factor upside down, dividing $\\frac{1}{3}$ by 6 instead of multiplying, so the second equation is not a multiple of the first.",
+    "D": "This is the scale factor itself rather than the scaled coefficient; with $k = 6$ the $y$-coefficient is 18 times $\\frac{1}{3}$, not 6 times."
+   },
+   "reject_reason": "[template] The bank's most repeated systems move: read a scale factor (here 6) off two matching coefficients and apply it to the third. Clearing fractions to match a multiple is already the whole of 0152, and solving for k for infinitely many solutions is 0093."
+  },
+  {
+   "id": "b-linear-systems-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$x + 2y + 3z = 20$\n$3x + 2y + z = 16$\n\nIf $(x, y, z)$ satisfies the given system of equations, what is the value of $x + y + z$?",
+   "answer": "9",
+   "explanation": "There are three unknowns and only two equations, so the individual values cannot be found, but the sum can. Adding the equations gives $(x + 3x) + (2y + 2y) + (3z + z) = 20 + 16$, or $4x + 4y + 4z = 36$. Dividing both sides by 4 gives $x + y + z = 9$.",
+   "reject_reason": "[template] Two equations in three unknowns where the only step is to add them and divide by the common factor. The same trick stays in 0164 and, in context, in 0165; the exam's systems have two variables, so the form does not merit more copies."
+  },
+  {
+   "id": "b-linear-systems-0167",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "A hot metal block is placed in a container of cool water. For the first several minutes, the temperature, in degrees Celsius, of the block is modeled by $T = 80 - 3m$ and the temperature of the water is modeled by $T = 20 + 2m$, where $m$ is the number of minutes since the block was placed in the water. The solution to this system is $(12, 44)$. Which statement is the best interpretation of the solution?",
+   "choices": {
+    "A": "After 44 minutes, the block and the water each have a temperature of 12 degrees Celsius.",
+    "B": "After 12 minutes, the block is 44 degrees Celsius warmer than the water.",
+    "C": "After 12 minutes, the block has cooled by 44 degrees Celsius.",
+    "D": "After 12 minutes, the block and the water have the same temperature, 44 degrees Celsius."
+   },
+   "answer": "D",
+   "explanation": "The solution $(m, T) = (12, 44)$ satisfies both equations: $80 - 3(12) = 44$ and $20 + 2(12) = 44$. So 12 minutes after the block is placed in the water, the block's temperature and the water's temperature are both 44 degrees Celsius.",
+   "rationales": {
+    "A": "This swaps the coordinates; the first value of the solution is the time $m$ and the second is the temperature $T$.",
+    "B": "At the solution the two temperatures are equal, so the difference between them is 0 degrees, not 44.",
+    "C": "The block starts at 80 degrees and is at 44 degrees after 12 minutes, so it has cooled by 36 degrees, not 44."
+   },
+   "reject_reason": "[template] Third version of 'which statement interprets the solution' for a rising and a falling model, nearly the same as the sample P and Q item (80 and 20 degrees, rates 3 and 2, 12 minutes); 0142 and 0158 already cover it."
+  },
+  {
+   "id": "b-linear-systems-0172",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$5x + 2y - z = 17$\n$x - 2y + 3z = 4$\n\nIf $(x, y, z)$ satisfies the given system of equations, what is the value of $3x + z$?",
+   "answer": "21/2",
+   "explanation": "Adding the equations eliminates $y$: $(5x + x) + (2y - 2y) + (-z + 3z) = 17 + 4$, so $6x + 2z = 21$. Dividing by 2 gives $3x + z = \\frac{21}{2}$, or 10.5. The individual values of $x$ and $z$ cannot be determined from two equations, but this combination can.",
+   "accept": [
+    "10.5"
+   ],
+   "reject_reason": "[template] Same add-the-equations-and-divide trick with three unknowns as 0164 and 0165: adding gives 6x + 2z = 21, and halving finishes it. Only the coefficients differ, and three-variable systems are not an exam form that needs several copies."
+  },
+  {
+   "id": "b-linear-systems-0010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A jar contains only quarters and dimes. There are twice as many dimes as quarters, and the coins are worth $\\$3.60$ in total. How many dimes are in the jar?",
+   "answer": "16",
+   "explanation": "Let $q$ be the number of quarters and $d$ the number of dimes, working in cents. Then $d = 2q$ and $25q + 10d = 360$. Substitute: $25q + 10(2q) = 360$, so $45q = 360$ and $q = 8$. The number of dimes is $d = 2(8) = 16$. Check: $8(25) + 16(10) = 200 + 160 = 360$ cents.",
+   "source": "original",
+   "reject_reason": "[template] One quantity is a stated multiple of the other and a weighted total is given, so one substitution finishes it. 0051 (prices) and 0080 (weights, asking for the total) are clear and realistic. 0010 is the textbook coin-jar version of the same substitution."
+  },
+  {
+   "id": "b-linear-systems-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "A parking lot contains only cars and motorcycles. There are 40 vehicles in the lot, with a total of 136 wheels. Each car has 4 wheels and each motorcycle has 2 wheels. How many motorcycles are in the lot?",
+   "choices": {
+    "A": "$28$",
+    "B": "$20$",
+    "C": "$34$",
+    "D": "$12$"
+   },
+   "answer": "D",
+   "explanation": "Let $c$ be the number of cars and $m$ the number of motorcycles. Then $c + m = 40$ and $4c + 2m = 136$. Substitute $c = 40 - m$: $4(40 - m) + 2m = 136$, so $160 - 2m = 136$, giving $2m = 24$ and $m = 12$. Check: 28 cars and 12 motorcycles have $112 + 24 = 136$ wheels.",
+   "rationales": {
+    "A": "This is the number of cars, not motorcycles; it answers for the wrong variable.",
+    "B": "This splits the 40 vehicles evenly, which would give only 120 wheels instead of 136.",
+    "C": "This divides 136 by 4 as if every wheel belonged to a car, ignoring the vehicle count."
+   },
+   "source": "original",
+   "reject_reason": "[template] A total count of two types and a weighted total are given; find one count. The kept ones are the exam's plain ticket form, the mixture form, the interest form and the version with two unit conversions. 0011 is the ticket question with wheels, 0127 is the same system with one extra multiplication at the end, and 0140 is a lighter version of the unit conversion in 0138."
+  },
+  {
+   "id": "b-linear-systems-0017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "prompt": "At a bakery, 3 muffins and 2 coffees cost $\\$13$, and 5 muffins and 2 coffees cost $\\$19$. What is the price of one muffin?",
+   "choices": {
+    "A": "$\\$2$",
+    "B": "$\\$3$",
+    "C": "$\\$6$",
+    "D": "$\\$4$"
+   },
+   "answer": "B",
+   "explanation": "Let $m$ be the price of a muffin and $c$ the price of a coffee: $3m + 2c = 13$ and $5m + 2c = 19$. Subtract the first equation from the second: $2m = 6$, so $m = 3$. Then $3(3) + 2c = 13$ gives $c = 2$. One muffin costs $\\$3$.",
+   "rationales": {
+    "A": "This is the price of one coffee, found after the muffin price; it answers for the wrong item.",
+    "C": "This is the difference in total cost, $\\$19 - \\$13$, which pays for 2 muffins, not 1.",
+    "D": "This adds the equations and divides $\\$32$ by 8 muffins, ignoring the 4 coffees in that total."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two purchases share the same quantity of one item, so subtracting removes it and leaves a unit price. 0017 and 0035 are the same matching-quantity subtraction. 0035 also needs the step back to the other price, and 0049 needs one equation multiplied first, so together they cover more than 0017 does."
+  },
+  {
+   "id": "b-linear-systems-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$5x + 2y = 23$\n$4x + 3y = 20$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $x - y$?",
+   "answer": "3",
+   "explanation": "Subtract the second equation from the first: $(5x + 2y) - (4x + 3y) = 23 - 20$. On the left, $5x - 4x = x$ and $2y - 3y = -y$, so $x - y = 3$. There is no need to find $x$ and $y$ separately.",
+   "source": "original",
+   "reject_reason": "[template] Adding or subtracting the two equations once gives the requested expression, or a simple multiple of it, without solving for x and y. The kept four differ: subtract (0050), add for an uneven combination (0094), add then divide (0031), and the version hidden in fractions (016). 0033 is 0050 with larger numbers, 0047 is another one-step subtraction, and 0052 is 0031 with subtraction in place of addition."
+  },
+  {
+   "id": "b-linear-systems-0047",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "$7x + 3y = 31$\n$5x + y = 17$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $2x + 2y$?",
+   "answer": "14",
+   "explanation": "Subtract the second equation from the first: $(7x + 3y) - (5x + y) = 31 - 17$. That leaves $2x + 2y = 14$, which is the expression asked for. (Solving fully gives $x = 2.5$ and $y = 4.5$, and $5 + 9 = 14$.)",
+   "source": "original",
+   "reject_reason": "[template] Adding or subtracting the two equations once gives the requested expression, or a simple multiple of it, without solving for x and y. The kept four differ: subtract (0050), add for an uneven combination (0094), add then divide (0031), and the version hidden in fractions (016). 0033 is 0050 with larger numbers, 0047 is another one-step subtraction, and 0052 is 0031 with subtraction in place of addition."
+  },
+  {
+   "id": "b-linear-systems-0052",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$6x + 5y = 41$\n$4x + 3y = 25$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $x + y$?",
+   "answer": "8",
+   "explanation": "Subtract the second equation from the first: $(6x + 5y) - (4x + 3y) = 41 - 25$, so $2x + 2y = 16$. Divide both sides by 2 to get $x + y = 8$. Solving fully gives $x = 1$ and $y = 7$, which confirms the sum.",
+   "source": "original",
+   "reject_reason": "[template] Adding or subtracting the two equations once gives the requested expression, or a simple multiple of it, without solving for x and y. The kept four differ: subtract (0050), add for an uneven combination (0094), add then divide (0031), and the version hidden in fractions (016). 0033 is 0050 with larger numbers, 0047 is another one-step subtraction, and 0052 is 0031 with subtraction in place of addition."
+  },
+  {
+   "id": "b-linear-systems-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$kx + 2y = 5$\n$8x + ky = 3$\n\nIn the given system of equations, $k$ is a constant. Which of the following is a possible value of $k$ for which the system has no solution?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$8$",
+    "D": "$16$"
+   },
+   "answer": "B",
+   "explanation": "For no solution, the coefficients must be proportional: $\\frac{k}{8} = \\frac{2}{k}$, so $k^2 = 16$ and $k = 4$ or $k = -4$. Check $k = 4$: the equations are $4x + 2y = 5$ and $8x + 4y = 3$. Dividing the second by 2 gives $4x + 2y = 1.5$, which contradicts $4x + 2y = 5$, so the lines are parallel and distinct. Of the choices, only 4 works.",
+   "rationales": {
+    "A": "With $k = 2$ the $y$-coefficients match ($2y$ in both), but the $x$-coefficients are 2 and 8, so the slopes differ and the lines intersect once.",
+    "C": "With $k = 8$ the $x$-coefficients match ($8x$ in both), but the $y$-coefficients are 2 and 8, so the lines are not parallel.",
+    "D": "This is the value of $k^2$ from $k^2 = 16$; the square root was never taken. With $k = 16$ the slopes differ."
+   },
+   "reject_reason": "[template] Constants sit in both variable coefficients, so equal ratios give a quadratic in the constant, and the constant terms settle which root counts. All five cross-multiply the coefficients, get two roots and use the constant terms. 0129 (no solution) and 015 (infinitely many) cover both directions with clean numbers, and in both the rejected root is a listed trap. 0063 is the same step without the check, 0181 repeats 015 with a sign condition, and 0182 repeats 0129 with the other condition."
+  },
+  {
+   "id": "b-linear-systems-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$2x + ay = 8$\n$bx - 9y = 24$\n\nIn the given system of equations, $a$ and $b$ are constants. The graphs of the two equations in the $xy$-plane are the same line. What is the value of $a$?",
+   "answer": "-3",
+   "explanation": "If the graphs are the same line, the second equation is a constant multiple of the first. The constants give the multiplier: $24 = 3 \\cdot 8$, so the second equation is 3 times the first. Then $b = 3 \\cdot 2 = 6$ and $-9 = 3a$, so $a = -3$. Check: $3(2x - 3y) = 3(8)$ gives $6x - 9y = 24$.",
+   "reject_reason": "[template] Two independent constants, one in each equation, are found by scaling so that both equations describe the same line. 0091 is the standard form at medium level, and 0113 needs a change from slope-intercept form. 0092 is the 0091 scaling again, asking for only one of the constants."
+  },
+  {
+   "id": "b-linear-systems-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "At a company, the weekly pay of 3 analysts and 2 engineers totals $\\$9{,}400$, and the weekly pay of 1 analyst and 4 engineers totals $\\$10{,}300$. All analysts earn the same weekly pay, and all engineers earn the same weekly pay. What is the total weekly pay, in dollars, of 2 analysts and 3 engineers?",
+   "answer": "9850",
+   "explanation": "Let $a$ be an analyst's weekly pay and $e$ an engineer's. Then $3a + 2e = 9{,}400$ and $a + 4e = 10{,}300$. Adding the equations gives $4a + 6e = 19{,}700$, and dividing by 2 gives $2a + 3e = 9{,}850$. Solving fully confirms this: from the second equation $a = 10{,}300 - 4e$, so $30{,}900 - 12e + 2e = 9{,}400$, giving $e = 2{,}150$ and $a = 1{,}700$; then $2(1{,}700) + 3(2{,}150) = 3{,}400 + 6{,}450 = 9{,}850$.",
+   "reject_reason": "[template] Two purchases or payrolls are added (then divided) to price a combined set, without finding each price. 0040 is the medium two-item form and 0156 the hard three-item form. 0165 is 0156 with flowers: add the equations, get 6 of each, divide by 6. 0095 is 0040 with salaries: add and divide by 2."
+  },
+  {
+   "id": "b-linear-systems-0099",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "Job offer 1 has a starting salary of $\\$42{,}000$ per year with a raise of $\\$1{,}500$ each year. Job offer 2 has a starting salary of $\\$36{,}000$ per year with a raise of $\\$2{,}250$ each year. After how many years will the two jobs pay the same annual salary?",
+   "choices": {
+    "A": "$4$",
+    "B": "$1.6$",
+    "C": "$8$",
+    "D": "$54{,}000$"
+   },
+   "answer": "C",
+   "explanation": "After $n$ years, job 1 pays $42{,}000 + 1{,}500n$ dollars and job 2 pays $36{,}000 + 2{,}250n$ dollars. Setting these equal gives $6{,}000 = 750n$, so $n = 8$. Check: both salaries are $\\$54{,}000$ after 8 years.",
+   "rationales": {
+    "A": "This divides the $\\$6{,}000$ gap by job 1's raise of $\\$1{,}500$; the gap closes by only the difference in raises, $\\$750$ per year.",
+    "B": "This divides the gap by the sum of the raises, $\\$3{,}750$; but both salaries rise, so the gap shrinks by their difference.",
+    "D": "This is the salary, in dollars, at which the jobs match, not the number of years it takes."
+   },
+   "reject_reason": "[template] Two amounts given as start plus rate times time are set equal to find the time. 0048 is the plain form, 0098 asks for the common amount instead of the time, and 0139 needs rates put in the same unit. 0099 is 0048 with salaries and adds only larger numbers."
+  },
+  {
+   "id": "b-linear-systems-0101",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 1,
+   "prompt": "$3x - 2y = 12$\n$y = -x + 4$\n\nWhich ordered pair $(x, y)$ is the solution to the given system of equations?",
+   "choices": {
+    "A": "$(0, 4)$",
+    "B": "$(4, 0)$",
+    "C": "$\\left(\\frac{4}{5}, \\frac{16}{5}\\right)$",
+    "D": "$\\left(\\frac{16}{5}, \\frac{4}{5}\\right)$"
+   },
+   "answer": "B",
+   "explanation": "Substitute $y = -x + 4$ into the first equation: $3x - 2(-x + 4) = 12$. Distribute: $3x + 2x - 8 = 12$, so $5x = 20$ and $x = 4$. Then $y = -4 + 4 = 0$. Check: $3(4) - 2(0) = 12$.",
+   "rationales": {
+    "A": "This point lies on $y = -x + 4$ but gives $3(0) - 2(4) = -8$, not 12, in the first equation; it reverses the coordinates of the solution.",
+    "C": "This comes from distributing as $3x + 2x + 8 = 12$, getting the sign of $-2 \\cdot 4$ wrong, which gives $x = \\frac{4}{5}$.",
+    "D": "This comes from distributing the $-2$ only to $-x$ and not to 4, writing $3x + 2x - 4 = 12$, which gives $x = \\frac{16}{5}$."
+   },
+   "reject_reason": "[template] One variable is already isolated in an equation, so substitute it into the other and solve. 0016 is the plain form, 0102 has a fractional coefficient, and 0106 isolates x and asks for an expression. 0101 is 0016 asked as an ordered pair, and 0103 is the same substitution followed by x + y."
+  },
+  {
+   "id": "b-linear-systems-0103",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "$5x + 2y = 4$\n$y = x + 9$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $x + y$?",
+   "choices": {
+    "A": "$9$",
+    "B": "$-9$",
+    "C": "$7$",
+    "D": "$5$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $y = x + 9$ into the first equation: $5x + 2(x + 9) = 4$, so $7x + 18 = 4$, $7x = -14$, and $x = -2$. Then $y = -2 + 9 = 7$, and $x + y = -2 + 7 = 5$.",
+   "rationales": {
+    "A": "This is $y - x$, which can be read straight from the second equation; the question asks for the sum $x + y$, not the difference.",
+    "B": "This is $x - y = -2 - 7$, the difference of the values rather than their sum.",
+    "C": "This is the value of $y$ alone; adding $x = -2$ is still needed."
+   },
+   "reject_reason": "[template] One variable is already isolated in an equation, so substitute it into the other and solve. 0016 is the plain form, 0102 has a fractional coefficient, and 0106 isolates x and asks for an expression. 0101 is 0016 asked as an ordered pair, and 0103 is the same substitution followed by x + y."
+  },
+  {
+   "id": "b-linear-systems-0121",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$3x + 2y = 7$\n$(a - 2)x + 6y = 15$\n\nIn the given system of equations, $a$ is a constant. For what value of $a$ does the system have no solution?",
+   "choices": {
+    "A": "$3$",
+    "B": "$5$",
+    "C": "$11$",
+    "D": "$9$"
+   },
+   "answer": "C",
+   "explanation": "Two linear equations have no solution when their $x$- and $y$-coefficients are proportional but their constants are not. The $y$-coefficient of the second equation is $6 = 3 \\cdot 2$, so the second equation's coefficients must be 3 times the first equation's coefficients. That requires $a - 2 = 3 \\cdot 3 = 9$, so $a = 11$. Check the constants: $3 \\cdot 7 = 21$, but the second constant is $15$, so the equations describe distinct parallel lines and the system has no solution.",
+   "rationales": {
+    "A": "This comes from using the ratio upside down: setting $\\frac{a-2}{3} = \\frac{2}{6}$ gives $a - 2 = 1$, but the second equation's coefficients are 3 times the first's, not one-third.",
+    "B": "This makes the $x$-coefficients equal ($a - 2 = 3$) without scaling by 3; then the slopes are $-\\frac{3}{2}$ and $-\\frac{1}{2}$, so the lines intersect once.",
+    "D": "This is the value that $a - 2$ must equal, not the value of $a$; with $a = 9$, $a - 2 = 7$, so the slopes differ and the system has exactly one solution."
+   },
+   "reject_reason": "[template] One unknown coefficient is found by matching the ratio of the coefficients so that the system has no solution. 0061 is the clean standard form and 0062 adds a rearrangement and a sign trap. 0121 is 0061 with (a - 2) in place of k, one extra addition and no new decision."
+  },
+  {
+   "id": "b-linear-systems-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A festival shuttles concertgoers from a parking area using buses that each hold 52 people and vans that each hold 14 people. On one trip, 15 vehicles were used, every vehicle was completely full, and 514 people were transported. How many more people rode in buses than in vans on that trip?",
+   "choices": {
+    "A": "$1$",
+    "B": "$8$",
+    "C": "$318$",
+    "D": "$416$"
+   },
+   "answer": "C",
+   "explanation": "Let $b$ be the number of buses and $v$ the number of vans. Then $b + v = 15$ and $52b + 14v = 514$. Substituting $v = 15 - b$ gives $52b + 210 - 14b = 514$, so $38b = 304$ and $b = 8$, $v = 7$. Buses carried $52 \\times 8 = 416$ people and vans carried $14 \\times 7 = 98$ people, so $416 - 98 = 318$ more people rode in buses.",
+   "rationales": {
+    "A": "This is the difference between the number of buses and the number of vans, $8 - 7$, not the difference in passengers.",
+    "B": "This is the number of buses used; the question asks how many more people rode in buses than in vans.",
+    "D": "This is the total number of bus passengers; the 98 van passengers still need to be subtracted."
+   },
+   "reject_reason": "[template] A total count of two types and a weighted total are given; find one count. The kept ones are the exam's plain ticket form, the mixture form, the interest form and the version with two unit conversions. 0011 is the ticket question with wheels, 0127 is the same system with one extra multiplication at the end, and 0140 is a lighter version of the unit conversion in 0138."
+  },
+  {
+   "id": "b-linear-systems-0137",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$ax - 2y = 0$\n$3x + y = 15$\n\nIn the given system of equations, $a$ is a constant. If the solution $(x, y)$ of the system satisfies $\\frac{x}{y} = \\frac{1}{4}$, what is the value of $a$?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$2$",
+    "C": "$8$",
+    "D": "$4$"
+   },
+   "answer": "C",
+   "explanation": "From $\\frac{x}{y} = \\frac{1}{4}$, $y = 4x$. Then $3x + 4x = 15$ gives $x = \\frac{15}{7} \\neq 0$. The first equation becomes $ax - 2(4x) = 0$, so $(a - 8)x = 0$. Since $x \\neq 0$, $a = 8$.",
+   "rationales": {
+    "A": "This reverses the ratio, using $x = 4y$; then $a = \\frac{2y}{x} = \\frac{1}{2}$, which gives $\\frac{x}{y} = 4$ instead of $\\frac{1}{4}$.",
+    "B": "This moves the 2 to the wrong side, treating the first equation as $2ax = y$; then $2a = 4$, but the actual equation $ax = 2y = 8x$ requires $a = 8$.",
+    "D": "This drops the coefficient 2 on $y$, treating the first equation as $ax = y$."
+   },
+   "reject_reason": "[template] The solution must also satisfy a given relation between x and y, which fixes an unknown constant. 0122 is the medium form and 0219 the hard form with the constant in both equations. 0137 is weaker: the first equation and the ratio alone give the constant, so the second equation is never used and the question isn't really about a system."
+  },
+  {
+   "id": "b-linear-systems-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A sound crew packed 18 speaker cables for a concert. Each cable is either 25 feet long or 40 feet long, and the total length of all the cables is 200 yards. How many 25-foot cables did the crew pack? (1 yard = 3 feet)",
+   "answer": "8",
+   "explanation": "The total length is $200 \\times 3 = 600$ feet. Let $s$ be the number of 25-foot cables and $t$ the number of 40-foot cables. Then $s + t = 18$ and $25s + 40t = 600$. Substituting $t = 18 - s$ gives $25s + 720 - 40s = 600$, so $15s = 120$ and $s = 8$. (Then $t = 10$, and $8 \\times 25 + 10 \\times 40 = 600$.)",
+   "reject_reason": "[template] A total count of two types and a weighted total are given; find one count. The kept ones are the exam's plain ticket form, the mixture form, the interest form and the version with two unit conversions. 0011 is the ticket question with wheels, 0127 is the same system with one extra multiplication at the end, and 0140 is a lighter version of the unit conversion in 0138."
+  },
+  {
+   "id": "b-linear-systems-0160",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "The length $L$, in centimeters, of spring 1 when an object of mass $m$ grams hangs from it is given by $L = 0.04m + 12$. The length of spring 2 is also a linear function of $m$: it is 15 centimeters when $m = 100$ and 27 centimeters when $m = 300$. For the mass at which the two springs have the same length, what is that length, in centimeters?",
+   "choices": {
+    "A": "$150$",
+    "B": "$18$",
+    "C": "$27$",
+    "D": "$12$"
+   },
+   "answer": "B",
+   "explanation": "For spring 2, the slope is $\\frac{27 - 15}{300 - 100} = 0.06$, and $15 = 0.06(100) + b$ gives $b = 9$, so $L = 0.06m + 9$. Setting the lengths equal: $0.04m + 12 = 0.06m + 9$, so $3 = 0.02m$ and $m = 150$ grams. The common length is $0.04(150) + 12 = 18$ centimeters (and $0.06(150) + 9 = 18$ as well).",
+   "rationales": {
+    "A": "This is the mass, in grams, at which the lengths match; the question asks for the length itself.",
+    "C": "This is the length of spring 2 at 300 grams, a given data point, not the length where the springs agree.",
+    "D": "This is the length of spring 1 with no mass attached, the $y$-intercept of its model."
+   },
+   "reject_reason": "[template] A linear model must first be recovered from two data points, then set equal to another model. 0073 reads both models from a table, 0141 compares a recovered cost with revenue, and 0196 compares two scales. 0160 recovers one line from two points and equates it to a given line, as 0141 does, in a less natural spring context. Open-PR question 0517 also uses this move."
+  },
+  {
+   "id": "b-linear-systems-0165",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "At a flower stand, each rose, each tulip, and each lily has its own fixed price. A bouquet of 2 roses, 1 tulip, and 3 lilies costs $\\$27$. A bouquet of 4 roses, 5 tulips, and 3 lilies costs $\\$45$. What is the total cost, in dollars, of 1 rose, 1 tulip, and 1 lily?",
+   "answer": "12",
+   "explanation": "Let $r$, $t$, and $l$ be the prices. Then $2r + t + 3l = 27$ and $4r + 5t + 3l = 45$. Adding the equations gives $6r + 6t + 6l = 72$, so $r + t + l = \\frac{72}{6} = 12$. (For example, prices of $\\$5$, $\\$2$, and $\\$5$ satisfy both bouquets, but the individual prices are not needed.)",
+   "reject_reason": "[template] Two purchases or payrolls are added (then divided) to price a combined set, without finding each price. 0040 is the medium two-item form and 0156 the hard three-item form. 0165 is 0156 with flowers: add the equations, get 6 of each, divide by 6. 0095 is 0040 with salaries: add and divide by 2."
+  },
+  {
+   "id": "b-linear-systems-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$ax + 3y = 6$\n$12x + ay = b$\n\nIn the given system of equations, $a$ and $b$ are constants, and $a < 0$. If the system has infinitely many solutions, what is the value of $b$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$-12$",
+    "C": "$-3$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "For infinitely many solutions the second equation must be a constant multiple $r$ of the first: $12 = ra$, $a = 3r$, and $b = 6r$. From the first two, $12 = (3r)r$, so $r^2 = 4$ and $r = \\pm 2$, giving $a = 3r = \\pm 6$. Since $a < 0$, $r = -2$ and $a = -6$. Then $b = 6r = -12$. Check: multiplying $-6x + 3y = 6$ by $-2$ gives $12x - 6y = -12$, which matches the second equation with $a = -6$.",
+   "rationales": {
+    "A": "This uses $a = 6$, the positive solution of $a^2 = 36$; the problem requires $a < 0$, which changes the sign of the scale factor.",
+    "C": "This divides the constant 6 by the scale factor $-2$ instead of multiplying, so the second equation would not be a multiple of the first.",
+    "D": "This uses $a = 6$ and also divides by the scale factor instead of multiplying, combining a sign trap with an inverted ratio."
+   },
+   "reject_reason": "[template] Constants sit in both variable coefficients, so equal ratios give a quadratic in the constant, and the constant terms settle which root counts. All five cross-multiply the coefficients, get two roots and use the constant terms. 0129 (no solution) and 015 (infinitely many) cover both directions with clean numbers, and in both the rejected root is a listed trap. 0063 is the same step without the check, 0181 repeats 015 with a sign condition, and 0182 repeats 0129 with the other condition."
+  },
+  {
+   "id": "b-linear-systems-0182",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-systems",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$(k - 1)x + 4y = 8$\n$3x + (k + 3)y = 12$\n\nIn the given system of equations, $k$ is a constant. For what value of $k$ does the system have infinitely many solutions?",
+   "answer": "3",
+   "explanation": "Infinitely many solutions requires the lines to be identical, so first the coefficients must be proportional: $(k - 1)(k + 3) = 4 \\cdot 3$, which gives $k^2 + 2k - 15 = 0$, so $k = 3$ or $k = -5$. Now check the constants. If $k = 3$, the equations are $2x + 4y = 8$ and $3x + 6y = 12$, both equivalent to $x + 2y = 4$, so the lines are the same. If $k = -5$, the equations are $-6x + 4y = 8$ and $3x - 2y = 12$, which simplify to $3x - 2y = -4$ and $3x - 2y = 12$: parallel, distinct lines with no solution. So only $k = 3$ works.",
+   "reject_reason": "[template] Constants sit in both variable coefficients, so equal ratios give a quadratic in the constant, and the constant terms settle which root counts. All five cross-multiply the coefficients, get two roots and use the constant terms. 0129 (no solution) and 015 (infinitely many) cover both directions with clean numbers, and in both the rejected root is a listed trap. 0063 is the same step without the check, 0181 repeats 015 with a sign condition, and 0182 repeats 0129 with the other condition."
+  }
+ ]
+}

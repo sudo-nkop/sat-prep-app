@@ -1,0 +1,1596 @@
+{
+ "topic": "probability",
+ "keep": {
+  "1227": [
+   "c-probability-003",
+   "b-probability-0154",
+   "b-probability-0157",
+   "b-probability-0162",
+   "b-probability-0170",
+   "b-probability-0182",
+   "b-probability-0186",
+   "b-probability-0189",
+   "b-probability-0192",
+   "b-probability-0194",
+   "b-probability-0195",
+   "b-probability-0257",
+   "b-probability-0259",
+   "b-probability-0066",
+   "b-probability-0070",
+   "b-probability-0071",
+   "b-probability-0072",
+   "b-probability-0073",
+   "b-probability-0074",
+   "b-probability-0075",
+   "b-probability-0080",
+   "b-probability-0081",
+   "b-probability-0082",
+   "b-probability-0101",
+   "b-probability-0104",
+   "b-probability-0107",
+   "b-probability-0108",
+   "b-probability-0109",
+   "b-probability-0111",
+   "b-probability-0112",
+   "b-probability-0122",
+   "b-probability-0133",
+   "b-probability-0142",
+   "b-probability-0144",
+   "b-probability-0151",
+   "b-probability-0152",
+   "b-probability-0153",
+   "b-probability-0155",
+   "b-probability-0158",
+   "b-probability-0160",
+   "b-probability-0163",
+   "b-probability-0165",
+   "b-probability-0166",
+   "b-probability-0167",
+   "b-probability-0168",
+   "b-probability-0169",
+   "b-probability-0172",
+   "b-probability-0214",
+   "b-probability-0222",
+   "b-probability-0225",
+   "b-probability-0001",
+   "b-probability-0002",
+   "b-probability-0007",
+   "b-probability-0008",
+   "b-probability-0009",
+   "b-probability-0010",
+   "b-probability-0012",
+   "b-probability-0013",
+   "b-probability-0014",
+   "b-probability-0016",
+   "b-probability-0020",
+   "b-probability-0021",
+   "b-probability-0023",
+   "b-probability-0200",
+   "b-probability-0201",
+   "b-probability-0202",
+   "b-probability-0203",
+   "b-probability-0219",
+   "b-probability-0224",
+   "b-probability-0235",
+   "b-probability-0241",
+   "b-probability-0242",
+   "b-probability-0246",
+   "b-probability-0247",
+   "b-probability-0253",
+   "b-probability-0025",
+   "b-probability-0031",
+   "b-probability-0032",
+   "b-probability-0036",
+   "b-probability-0038",
+   "b-probability-0039",
+   "b-probability-0046",
+   "b-probability-0051"
+  ],
+  "1228": [
+   "b-two-variable-data-0131",
+   "b-two-variable-data-0143",
+   "b-two-variable-data-0168"
+  ]
+ },
+ "changed": {
+  "c-probability-001": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same one-step draw of a blue object from a bag of red, blue and green objects as b-probability-0001 (6 red, 4 blue, 10 green). It is also weaker: choices B and C are the same number, since 3/9 = 1/3.",
+   "dup_of": [
+    "b-probability-0001"
+   ],
+   "night": "1227"
+  },
+  "c-probability-002": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same maths and set-up as b-probability-0002 (equal outcomes 1 to 8, greater than 5): count the outcomes above a cutoff. b-probability-0012 uses this exact event, a cube showing more than 4. The line 'Give your answer as a fraction' is also not SAT wording and contradicts the accepted decimals.",
+   "dup_of": [
+    "b-probability-0002"
+   ],
+   "night": "1227"
+  },
+  "c-probability-005": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Needs two draws without replacement and a product of probabilities. The Digital SAT only asks about one random selection, so no small edit saves the idea.",
+   "night": "1227"
+  },
+  "b-probability-0124": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Needs a product over three successive draws without replacement (first faulty chip on the third test). The Digital SAT only asks about one random selection.",
+   "night": "1227"
+  },
+  "b-probability-0127": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Solves a one-variable quadratic inequality and then compares interval lengths for a randomly chosen real number. SAT probability uses counts, tables or areas, and the exam does not ask for solution intervals of quadratic inequalities; this is a contest-style hybrid.",
+   "night": "1227"
+  },
+  "b-probability-0135": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Depends on two independent draws with replacement and squaring the single-draw probability. The Digital SAT only asks about one random selection; with one draw the question loses its idea.",
+   "night": "1227"
+  },
+  "b-probability-0136": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Asks for the probability on the second of two draws without replacement, solved by a case tree or a symmetry trick. The Digital SAT only asks about one random selection.",
+   "night": "1227"
+  },
+  "b-probability-0138": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Total, two group totals and one overlap given in words, then fill the two-way table and condition on a complement: the same maths as b-probability-0122 (400 app users) and b-probability-0133 (1,200 emails), with a new story. Only the 45% step differs, and that is routine.",
+   "dup_of": [
+    "b-probability-0122",
+    "b-probability-0133"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0141": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "An 'at least one success' question over repeated independent trials, solved with 1 - 0.4^n. The Digital SAT does not test repeated trials or the at-least-one complement trick.",
+   "night": "1227"
+  },
+  "b-probability-0159": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two groups with a success rate each, then find one group's share of the successes: the same weighted-parts calculation as b-probability-0164 (home and away wins) and b-probability-0172 (two orchard crews). Giving a 5:3 ratio in place of the counts adds only a routine step.",
+   "dup_of": [
+    "b-probability-0164",
+    "b-probability-0172"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0181": {
+   "verdict": "cut",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The answer 1/4 is the 0.25 printed in the stem, so a student who just copies the given number scores the point. Changing the difference to 0.20 keeps the reasoning and whole-number counts (48 and 48) and makes the answer 4/13.",
+   "night": "1227",
+   "replaced_by": "b-probability-1001"
+  },
+  "b-probability-0191": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Choice 75 satisfies both stated inequalities and fails only because 37.5 students cannot pass, a hidden parity trick that punishes a student who did all the intended maths. Replacing it with 120, which fails the 60% condition, lets the two inequalities decide.",
+   "patch": {
+    "choices.C": "120",
+    "rationales.C": "With 120 students, only 105 of 180 students passed, about $58.3\\%$. Averaging $75\\%$ and $50\\%$ to get $62.5\\%$ ignores the different section sizes.",
+    "explanation": [
+     [
+      "Also $0.5y$ must be a whole number, so $y$ is even. Of the choices, only 72 is even and between 45 and 90.",
+      "Of the choices, only 72 is greater than 45 and at most 90."
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-probability-0061": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Both machines have the same defect rate (12/160 = 18/240 = 7.5%), so a student who ignores the condition and computes 160/400 also gets the keyed 2/5. Changing machine Y's count to 28 separates the two answers and makes 2/5 a real trap.",
+   "patch": {
+    "prompt": [
+     [
+      "18 of which",
+      "28 of which"
+     ]
+    ],
+    "choices.C": "$\\frac{3}{10}$",
+    "choices.D": "$\\frac{2}{5}$",
+    "explanation": "The bracket is selected only from the defective ones. There are $12+28=40$ defective brackets, and 12 of them were made by machine $X$. So the probability is $\\frac{12}{40}=\\frac{3}{10}$. The machine totals of 160 and 240 are not used in the denominator, because the condition is being defective.",
+    "rationales.B": "This is $\\frac{12}{400}$, which divides by all 400 brackets made that day instead of by the 40 defective brackets the selection is restricted to.",
+    "rationales.D": "This is $\\frac{160}{400}$, the probability that a bracket selected from all the brackets made that day came from machine $X$. It ignores the condition that the bracket is defective."
+   },
+   "night": "1227"
+  },
+  "b-probability-0062": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Single lookup in a complete two-way table: one cell over its column total. Two other live questions already ask exactly this with new numbers, one of them also with a three-row, two-column table.",
+   "dup_of": [
+    "b-probability-0044",
+    "c-probability-003"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0063": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two draws without replacement, solved by multiplying 3/12 by 2/11. The exam tests one random selection, so the idea itself doesn't belong.",
+   "night": "1227"
+  },
+  "b-probability-0064": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two drivers selected without replacement, 4/10 times 3/9. This compound-draw drill isn't a Digital SAT probability form, and it repeats the same maths as the fuse question.",
+   "night": "1227"
+  },
+  "b-probability-0065": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two selections without replacement with both orders to be added. Counting the orders of a compound draw goes beyond the exam's single random selection.",
+   "night": "1227"
+  },
+  "b-probability-0067": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition.",
+   "dup_of": [
+    "b-probability-0037",
+    "b-probability-0049",
+    "b-probability-0157"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0069": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0077": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Three draws without replacement, 8/10 times 7/9 times 6/8. A chain of dependent draws is a textbook drill, not a Digital SAT probability question.",
+   "night": "1227"
+  },
+  "b-probability-0078": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as two other live questions: a survey-style total, two group sizes and the overlap in words, then overlap over one group size. Here it is 6 over 20, the plainest of the three.",
+   "dup_of": [
+    "b-probability-0075",
+    "b-probability-0103"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0079": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The stem sets up two draws without replacement, which the exam doesn't use, although the maths is only one selection from the 14 valves left. Removing a known defective valve first keeps the key 2/7 and the main traps.",
+   "patch": {
+    "prompt": "A bin contains 15 valves, and 5 of them are defective. An inspector removes one of the defective valves from the bin. If one of the remaining valves is then selected at random, what is the probability that it is defective?",
+    "choices.D": "$\\frac{5}{14}$",
+    "explanation": "After one defective valve is removed, $15-1=14$ valves remain in the bin, and $5-1=4$ of them are defective. The probability that the selected valve is defective is therefore $\\frac{4}{14}=\\frac{2}{7}$. The removed valve was both a valve and a defective one, so both counts drop by 1.",
+    "rationales.A": "This is $\\frac{5}{15}$, the probability before the inspector removed a valve. Both the defective count and the total should drop by 1.",
+    "rationales.B": "This is $\\frac{4}{15}$, which removes the valve from the defective count but forgets to remove it from the total.",
+    "rationales.D": "This is $\\frac{5}{14}$, which removes the valve from the total but forgets that it was one of the 5 defective valves."
+   },
+   "night": "1227"
+  },
+  "b-probability-0083": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two vans drawn one after the other without replacement, 4/9 times 5/8. It tests the multiplication rule for successive draws, which the exam doesn't.",
+   "night": "1227"
+  },
+  "b-probability-0092": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as two stronger items that stay: complete a partly filled two-way table, then divide by a row or column total. This one is also the thinnest version, since the 15 is printed and only 240 - 180 is needed.",
+   "dup_of": [
+    "b-probability-0091",
+    "b-probability-0112"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0094": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step 'probability times number of trials' item: 6/40 of 200. The bank already has this exact step in the 650-student lunch, 480-visit clinic and 120-roll questions; the shuffle story only adds words.",
+   "dup_of": [
+    "b-probability-0005",
+    "b-probability-0018",
+    "b-probability-0012"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0095": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rolls two number cubes and counts ordered outcomes for a sum of 8. The exam's probability is one random selection from counts, a table or areas, not a two-dice sample space.",
+   "night": "1227"
+  },
+  "b-probability-0096": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Counts ordered pairs from two number cubes that differ by 2. This is a two-roll sample-space exercise, which the Digital SAT does not ask.",
+   "night": "1227"
+  },
+  "b-probability-0097": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "Needs the number of orderings of four performers (4! = 24) or sequential selection without replacement (1/4 times 1/3). Permutations are not on the Digital SAT.",
+   "night": "1227"
+  },
+  "b-probability-0098": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent attempts with exactly one success is a binomial-style, multi-trial question (2 x 0.7 x 0.3). The exam stays with a single random selection.",
+   "night": "1227"
+  },
+  "b-probability-0099": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Needs the multiplication rule for independent events and then an 'at least one' complement, 1 - 0.7(0.8). The rubric names this kind as outside the exam's style.",
+   "night": "1227"
+  },
+  "b-probability-0100": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Three independent picks with no success, (3/4)^3, is a repeated-trial question. The exam does not multiply probabilities across several draws.",
+   "night": "1227"
+  },
+  "b-probability-0105": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Three coin tosses with 'at least 2 heads' is a listed sample-space drill over several trials, not one random selection from counts, a table or an area.",
+   "night": "1227"
+  },
+  "b-probability-0106": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A two-dice sample-space count, made longer by checking which of the sums are prime. It needs five cases over 36 ordered outcomes, unlike the exam's single-selection probability.",
+   "night": "1227"
+  },
+  "b-probability-0110": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Combines a cube roll with a spinner spin and counts 24 ordered pairs case by case. Comparing two random devices is not a form the Digital SAT uses.",
+   "night": "1227"
+  },
+  "b-probability-0113": {
+   "verdict": "fix",
+   "flags": [
+    "ambiguous"
+   ],
+   "why": "The 3/8 describes customers of the store in general, so it can't fix one day's exact counts; only an estimate would follow. Tying the random selection to that day's customers makes 208 forced.",
+   "patch": {
+    "prompt": "One of the customers who entered a bookstore on a certain day is selected at random. The probability that the customer made a purchase that day is $\\frac{3}{8}$. On that day, 52 more customers who entered did not make a purchase than did make a purchase. How many customers entered the store that day?"
+   },
+   "night": "1228",
+   "relabel": [
+    2,
+    3
+   ]
+  },
+  "b-probability-0114": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Asks whether two independent random choices match, which is a two-draw question (3 x 1/9). The exam's probability uses one random selection.",
+   "night": "1227"
+  },
+  "b-probability-0121": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Same maths as two that stay: a story gives a total, both margins and one overlap, and the student subtracts for the numerator and again for the denominator, here (72-18)/(250-90). The item is sound, but it is the third copy.",
+   "dup_of": [
+    "b-probability-0122",
+    "b-probability-0133"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0125": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "An 'at least one' complement with two independent sensors, 1 - 0.1(0.25). The rubric names multi-event 'at least one' questions as outside the exam's style.",
+   "night": "1227"
+  },
+  "b-probability-0126": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The rationale for the 9pi/25 choice is garbled: 'as if the 3 meters were a radius doubled into a diameter' describes what is true of 3 and 6 instead of naming the slip, which is using the diameter, 6, as the radius.",
+   "patch": {
+    "rationales.A": "This uses 6 meters, the diameter of the watered circle, as if it were the radius. That gives an area of $36\\pi$ square meters instead of $9\\pi$."
+   },
+   "night": "1227"
+  },
+  "b-probability-0128": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two groups with known sizes and a rate for each; weight the rates and find the share of one group among the items with the outcome. Same weighted two-branch calculation. 0172 (counts, with the complement of a stated rate) and 0507 (sizes as a ratio, wrongly sorted items) each ask for one more decision; 0128 is the bare version with percents. 0507 is in an open pull request, so make this cut once it merges.",
+   "dup_of": [
+    "b-probability-0172"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0130": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "An 'at least one' trick over four independent trials (1 - 0.6^4). The Digital SAT asks about one random selection from counts, a table or an area, never repeated independent trials.",
+   "night": "1227"
+  },
+  "b-probability-0132": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "A point is chosen on a segment; find where one distance is more than a fixed multiple of another. 0268 (segment AB, in an open pull request) asks for either distance to be the larger, so it contains the one-sided case of 0132. 0242 uses two interior points, which changes the set-up.",
+   "dup_of": [
+    "b-probability-0242"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0134": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two separate draws, one from each pond, with 'exactly one is marked' found by adding two product cases. The exam only uses a single random selection.",
+   "night": "1227"
+  },
+  "b-probability-0137": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Counting multiples of two numbers with inclusion-exclusion through the least common multiple is already done with 4 and 6 in two questions that stay; this one only changes the numbers and takes the complement.",
+   "dup_of": [
+    "b-probability-0073",
+    "b-probability-0213"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0140": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two draws without replacement and 'exactly one is tagged', which needs both orders multiplied and added. The exam only uses a single random selection.",
+   "night": "1227"
+  },
+  "b-probability-0156": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rests on the product rule for independent events plus the addition rule, with no counts or table; the exam doesn't test that rule. It also repeats b-probability-0099 (0.3 and 0.2, independent, 'or both') with the same four choice types.",
+   "night": "1227"
+  },
+  "b-probability-0161": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Find the mean of a frequency table, then the share of units on one side of it: b-probability-0041 does exactly this with books borrowed, and 0162 does it with a condition added. Lists 0035 and 0173 test the same step too.",
+   "dup_of": [
+    "b-probability-0041",
+    "b-probability-0162"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0164": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two group sizes times two rates, then the reverse conditional share (14 out of 14+6). Two questions that stay do the same maths with an extra step, so this is the plainest copy of the pattern.",
+   "dup_of": [
+    "b-probability-0172",
+    "b-probability-0222"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0171": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "'a randomly selected one of these animals' is unidiomatic and slows the reader at the key condition; name the group and use the exam's 'selected at random' wording.",
+   "patch": {
+    "prompt": [
+     [
+      "the probability that a randomly selected one of these animals is a rabbit is",
+      "the probability that an animal selected at random from these rabbits and guinea pigs is a rabbit is"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-probability-0173": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Same story and same maths as the 8-game item: a basketball player's scores, a mean of exactly 15, one game that ties the mean, count the games above it. Even the mean is unchanged, so a student who did one has done the other.",
+   "dup_of": [
+    "b-probability-0035"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0183": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 14 says the card-holder total becomes larger than the attendee total. At k = 14 there are 26 card holders and 30 attendees, so it is the other way round.",
+   "patch": {
+    "rationales.D": "This value reverses the inequality: there would be $30$ attendees but only $26$ card holders, so the first probability, $\\frac{12}{30}$, is less than the second, $\\frac{12}{26}$."
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0185": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0188": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0190": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0193": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0196": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0197": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0199": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0205": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "No random selection or probability appears: it is a number-theory search for the least J with J a multiple of 20 and J + 20 a multiple of 25. That is a contest-style divisibility puzzle, and in a survey 35% would normally be read as rounded.",
+   "night": "1227"
+  },
+  "b-probability-0213": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0216": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The probability is a wrapper: all the work is solving the quadratic inequality x^2-14x+24<0 and counting integers, a task the SAT does not set, least of all in a probability question. Graphing both curves in Desmos shows the crossings at 2 and 12, so the hard label is not earned, and the only probability step is dividing 9 by 25. No small edit gives it a real probability idea.",
+   "night": "1228"
+  },
+  "b-probability-0218": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two-stage experiment: a number cube roll chooses the bag, then a chip is drawn, so the solver needs the total-probability rule with weights 1/3 and 2/3. The exam uses one random selection from counts, a table or areas.",
+   "night": "1227"
+  },
+  "b-probability-0221": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0228": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0230": {
+   "verdict": "fix",
+   "flags": [
+    "format",
+    "language",
+    "not-sat-style"
+   ],
+   "why": "The count of people in both groups rests on formal independence stated in P(A and B) notation, which the exam doesn't use. A plain conditional percent gives the same 9 people and the same answer. / The parallelism fault is real ('is both left-handed and has blue eyes'), and 'people who is' is awkward. The accept change is unnecessary: CONTENT_SPEC says the app already takes the decimal cut or rounded to fill the box, so 0.088 needs no listing. This smaller edit fixes the grammar and keeps 'one of the people', which makes the 102-person sample space clear.",
+   "patch": {
+    "prompt": [
+     [
+      "If one of the people who is left-handed or has blue eyes is selected at random, what is the probability that the person is both left-handed and has blue eyes?",
+      "If one of the people who are left-handed or have blue eyes is selected at random, what is the probability that this person is left-handed and has blue eyes?"
+     ]
+    ],
+    "explanation": "Of the 75 people with blue eyes, $12\\%$ are left-handed, so $0.12(75)=9$ people are both left-handed and blue-eyed. Adding $36+75$ counts those 9 people twice, so the number who are left-handed or have blue eyes is $36+75-9=102$. The probability is $\\frac{9}{102}=\\frac{3}{34}$."
+   },
+   "night": "1228",
+   "relabel": [
+    2,
+    3
+   ]
+  },
+  "b-probability-0232": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0233": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0234": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Requires the probability of two draws without replacement, r(r-1)/380, and then an inequality in r. The exam's probability questions use one random selection, and no small edit keeps this idea without the second draw.",
+   "night": "1227"
+  },
+  "b-probability-0251": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0254": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem says 'For a respondent selected at random, the probability that a car owner also owns a bike', which mixes up who is selected; the two conditional probabilities should each name the group sampled.",
+   "patch": {
+    "prompt": [
+     [
+      "For a respondent selected at random, the probability that a car owner also owns a bike is $\\frac{3}{8}$, and the probability that a bike owner also owns a car is $\\frac{1}{2}$.",
+      "If a respondent who owns a car is selected at random, the probability that the respondent also owns a bike is $\\frac{3}{8}$. If a respondent who owns a bike is selected at random, the probability that the respondent also owns a car is $\\frac{1}{2}$."
+     ]
+    ]
+   },
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0258": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The final question is a two-stage experiment (choose a box at random, then a battery) that needs a weighted average of two conditional probabilities; the exam keeps to one random selection, and the second stage is the whole point of the item.",
+   "night": "1227"
+  },
+  "b-probability-0260": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    3
+   ],
+   "night": "1227"
+  },
+  "b-probability-0003": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Reads one column total over the grand total of a two-way table, exactly the one-step form already used by the board-game and school-transport tables that stay.",
+   "dup_of": [
+    "b-probability-0014",
+    "b-probability-0025"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The same one-step complement from counts, (total minus excluded) over total, as the glasses and not-a-dog questions; those two already fill the template's allowance.",
+   "dup_of": [
+    "b-probability-0017",
+    "b-probability-0021"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0005": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One multiplication, probability times group size, identical in form to the adoption-event and veterinary-visit questions that stay, with no extra step or trap.",
+   "dup_of": [
+    "b-probability-0007",
+    "b-probability-0018"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0006": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Tossing two coins and counting ordered outcomes is a compound experiment and a textbook drill; the exam's probability questions use one random selection from counts or a table.",
+   "night": "1227"
+  },
+  "b-probability-0011": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Both numbers, 5 vowels and 26 letters, are handed over in the stem, so it is the same count-over-total step as the survey and raffle questions that stay.",
+   "dup_of": [
+    "b-probability-0013",
+    "b-probability-0024"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0015": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two separate random choices, sandwich and drink, are combined with the counting principle; the exam tests one random selection, and without the second choice nothing is left of the question.",
+   "night": "1227"
+  },
+  "b-probability-0019": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0022": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style",
+    "out-of-scope"
+   ],
+   "why": "Asks only for the size of the sample space of three coin tosses, a counting-principle worksheet drill that never asks for a probability and has no counterpart on the Digital SAT.",
+   "night": "1227"
+  },
+  "b-probability-0204": {
+   "verdict": "fix",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The two-fraction quadratic with an invented 75-member cap is contrived, but giving one conditional probability of 1/3 makes it linear (n=6), keeps the table, choices and key 12/24, and still needs an unknown plus reversed conditioning.",
+   "patch": {
+    "prompt": "The table shows the 60 members of an art club by whether they take a painting class and whether they take a sculpture class. Then $n$ new members join the club, and each of them takes both classes. Afterward, if a member who takes painting is selected at random, the probability that the member also takes sculpture is $\\frac{1}{3}$. After the new members join, if a member who takes sculpture is selected at random, what is the probability that the member also takes painting?",
+    "explanation": "Before anyone joined, $6+24=30$ members took painting and $6+12=18$ took sculpture. Each new member takes both classes, so $n$ is added to the group taking both, to the painting total, and to the sculpture total. The given probability is $\\frac{6+n}{30+n}=\\frac{1}{3}$, so $3(6+n)=30+n$, which gives $2n=12$ and $n=6$. Now $6+6=12$ members take both classes and $18+6=24$ take sculpture. The probability is $\\frac{12}{24}=\\frac{1}{2}$.",
+    "rationales.B": "This is $\\frac{6}{18}$, the probability before the new members joined. It also equals the given probability, $\\frac{12}{36}$, which starts from members who take painting, not sculpture.",
+    "rationales.C": "This is $\\frac{24}{36}$, the probability that a member who takes painting does not take sculpture after the new members join.",
+    "rationales.D": "This is $\\frac{12}{66}$, the probability that any member of the club takes both classes, which divides by all members instead of those who take sculpture."
+   },
+   "night": "1227"
+  },
+  "b-probability-0212": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Rests on two independent inspections and an 'at least one' probability, with P(X or Y)=3p-2p^2 leading to a quadratic. The SAT tests one random selection from counts, a table or areas, so the idea itself does not belong.",
+   "night": "1227"
+  },
+  "b-probability-0217": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "Asks about random orderings of five speakers and conditions on relative order, so it needs permutation counting or a symmetry trick. Permutations are not on the Digital SAT and this reads as a contest problem.",
+   "night": "1227"
+  },
+  "b-probability-0220": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Uses two spins landing on the same colour to form a quadratic for the spinner, then asks for three independent spins. Repeated independent trials are not tested on the SAT, and nothing remains if they are removed.",
+   "night": "1227"
+  },
+  "b-probability-0223": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent spins, conditioned on different colours, need the products of several colour pairs added and divided. Multi-spin conditional probability is outside the exam's single-selection model and no small edit repairs that.",
+   "night": "1227"
+  },
+  "b-probability-0226": {
+   "verdict": "cut",
+   "flags": [
+    "out-of-scope",
+    "not-sat-style"
+   ],
+   "why": "A two-stage experiment (random integer, then a number cube) with divisor counting over six cases and an expected count over 900 repetitions. This is a contest-style number theory exercise, not a single selection from counts or a table.",
+   "night": "1227"
+  },
+  "b-probability-0231": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "The real obstacle is number theory: that k^2 is divisible by 8 exactly when k is a multiple of 4. The SAT does not test divisibility of perfect squares, and the probability step is only 5 out of 20, so this is a contest puzzle.",
+   "night": "1227"
+  },
+  "b-probability-0248": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The stem says 'For a commuter selected at random, the probability that a transit commuter is satisfied', which names the wrong selection group; the condition should be that a transit commuter is the one selected.",
+   "patch": {
+    "prompt": [
+     [
+      "For a commuter selected at random, the probability that a transit commuter is satisfied is",
+      "If a transit commuter is selected at random, the probability that the commuter is satisfied is"
+     ],
+     [
+      ", and the probability that a bike commuter is satisfied is",
+      ". If a bike commuter is selected at random, the probability that the commuter is satisfied is"
+     ]
+    ]
+   },
+   "night": "1227"
+  },
+  "b-probability-0249": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper.",
+   "dup_of": [
+    "b-probability-0186",
+    "b-probability-0246"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0250": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Compares drawing two cards with replacement and without replacement to find the number of cards. Two-draw probability is not tested on the Digital SAT, and this is a familiar contest-style set-up that cannot be reduced to one draw.",
+   "night": "1227"
+  },
+  "b-probability-0255": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Combines independent events, 'exactly one' and 'at least one' probabilities, then conditions on 'at least one'. These compound-event formulas are not in the exam's single-selection probability, so an edit cannot save the idea.",
+   "night": "1227"
+  },
+  "b-probability-0256": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent machines, an 'exactly one' equation giving a quadratic in p, a root rejected by a condition on 'both', then an 'at least one' request. Compound independent events and case rejection are not SAT probability.",
+   "night": "1227"
+  },
+  "b-probability-0033": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two random trials (a coin flip and a cube roll) whose probabilities are multiplied; this is a textbook compound-event drill. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0034": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two draws with replacement, solved by squaring 4/10; independence over repeated draws is a worksheet topic. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0035": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Compute the mean of a small data set, then count the values on one side of it and divide. 0041 (table, whole group) and 0162 (table, with a condition that shrinks the group) show the idea at two levels. 0035 is the same task from a list; 0160 already covers a list, with the median and a condition.",
+   "dup_of": [
+    "b-probability-0041",
+    "b-probability-0162"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0037": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0040": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two spinners are spun and 1/4 is multiplied by 2/5; the only idea is the product rule for two independent spins. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0041": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0042": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step addition of two disjoint categories. b-probability-0036 (poetry or drama) and b-probability-0051 (carrots or beans) test the same idea from counts and a table; this one only asks for 0.35 + 0.25.",
+   "dup_of": [
+    "b-probability-0036",
+    "b-probability-0051"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0043": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0044": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Conditional probability read straight from one column of a complete two-way table, with the usual three wrong choices (whole total, reversed condition, ignored condition). b-probability-0032 and c-probability-003 ask for the same reading.",
+   "dup_of": [
+    "b-probability-0032",
+    "c-probability-003"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0045": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent free throws, solved by 0.8 times 0.8; the choice 1.6 is also impossible as a probability. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0047": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0048": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent seeds that both fail, solved by squaring 0.1; the product rule over repeated trials is not tested on the exam. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0049": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0052": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two independent daily picks with 0.4 multiplied by 0.6; the choice 1 is also not a believable answer. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0053": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0054": {
+   "verdict": "relabel",
+   "relabel": [
+    1,
+    2
+   ],
+   "night": "1227"
+  },
+  "b-probability-0055": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "Two spins of a spinner with 1/5 multiplied by 2/5; this is the same product-rule drill as the other two-trial items. The exam's probability questions use one random selection, and no small edit turns this into one.",
+   "night": "1227"
+  },
+  "b-probability-0076": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "Row and its total are both printed; read 18/150 directly, one step, no trap.",
+   "night": "1227"
+  },
+  "b-probability-0102": {
+   "verdict": "relabel",
+   "relabel": [
+    2,
+    1
+   ],
+   "why": "One division, 6/0.025, on the calculator; routine expected-count template with no distractor.",
+   "night": "1227"
+  },
+  "b-probability-0244": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two groups of known relative size, one group's rate and the overall rate are given; subtract to get the other group's part, then find its share of the outcome. All three run the same chain: size of group 1 times its rate, subtract from the overall outcome, divide. 0163 does it with counts at medium level and 0170 adds the complement (seeds that did NOT sprout) at hard level; 0244 only changes the story and uses decimals.",
+   "dup_of": [
+    "b-probability-0163",
+    "b-probability-0170"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0068": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition.",
+   "dup_of": [
+    "b-probability-0037",
+    "b-probability-0049",
+    "b-probability-0157"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0103": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A survey gives the sizes of two overlapping sets and the overlap; divide the overlap by the size of the condition set. 0039 is the easy version, 0075 the medium one with a tempting wrong denominator, and 0109 asks for the complement inside the condition. 0103 repeats 0075 with shoppers: overlap over the stated condition total.",
+   "dup_of": [
+    "b-probability-0039",
+    "b-probability-0075",
+    "b-probability-0109"
+   ],
+   "night": "1227"
+  },
+  "c-probability-004": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two overlapping sets and their overlap are given; add, subtract the overlap, and take the complement if asked for neither. 0072 asks for 'or' from counts and 0074 for 'neither' from percents. c-004 is the same 'neither' computation with small counts, with no further step in spite of its hard label.",
+   "dup_of": [
+    "b-probability-0072",
+    "b-probability-0074"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0198": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper.",
+   "dup_of": [
+    "b-probability-0186",
+    "b-probability-0246"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0050": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Read a short frequency table or list and add the counts at or beyond a cutoff, divided by the total. One-step threshold counting three times at easy level. 0009 (table, 'at least') and 0046 (raw list, 'at least') differ in how the data is read; 0050 is 0009 with 'fewer than'.",
+   "dup_of": [
+    "b-probability-0009",
+    "b-probability-0046"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0024": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "A favorable count over a total that is stated or a simple sum, with no condition. 0001 needs the total to be added up and 0013 reads a survey result. 0024 is 0013 with raffle tickets, and raffle tickets are used again in 0157.",
+   "dup_of": [
+    "b-probability-0001",
+    "b-probability-0013"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0017": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "One-step complement: the probability that a randomly selected item is NOT of a kind. 0010 subtracts a probability from 1 and 0021 works from counts whose total must be found. 0017 is the same subtraction with a stated total.",
+   "dup_of": [
+    "b-probability-0010",
+    "b-probability-0021"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0018": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Multiply a given or obvious probability by a number of items to get an expected count. 0007 (decimal probability of a group) and 0012 (the probability must be found first) are enough at easy level; 0018 is 0007 with visits instead of animals.",
+   "dup_of": [
+    "b-probability-0007",
+    "b-probability-0012"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0093": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Turn a sample proportion into an expected count for a larger group. 0023 is the direct easy version; 0108 asks for the complement from a random sample, the more exam-like wording. 0093 is the same complement-and-scale step with seeds.",
+   "dup_of": [
+    "b-probability-0023",
+    "b-probability-0108"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0091": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Fill in a partly completed two-way table by subtraction, then read one probability. 0107 asks for a joint probability, 0112 needs a longer chain in a 3-by-3 table, and 0262 (the museum audio-guide question in an open pull request) fills a cell from a probability. 0091 is the 0112 task in a smaller table.",
+   "dup_of": [
+    "b-probability-0107",
+    "b-probability-0112"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0187": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Two row proportions of a table with an unknown count are equal; cross-multiply to a quadratic, solve and read off another probability. 0182 is the plain form, 0197 states the equality as independence, and 0277 (the apartment and dog question in an open pull request) can be solved by seeing that structure. 0187 combines the equation of 0182 with the 'n new members join' change already used in 0204.",
+   "dup_of": [
+    "b-probability-0182",
+    "b-probability-0197"
+   ],
+   "night": "1227"
+  },
+  "b-two-variable-data-0159": {
+   "verdict": "cut",
+   "flags": [
+    "template"
+   ],
+   "why": "Table entries are written in terms of one variable; one stated total or overall probability gives a linear equation, then read off the answer. 0221 and 0159 both set the overall share of a column equal to a number and solve a linear equation; 0221 goes on to a conditional probability, while 0159 stops at a row total. 0168 keeps the simpler version based on the total.",
+   "dup_of": [
+    "b-probability-0221",
+    "b-two-variable-data-0168"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0184": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two draws without replacement give a stated probability; write a product equation in the unknown number of items and solve the quadratic. Same product equation three times. 0129 is the shortest and 0269 (22 marbles, in an open pull request) compares two events; 0184 is the longest algebra and also needs a rejected root. All three are two-draw questions, which the rubric calls not SAT style, so keep no more than these.",
+   "dup_of": [
+    "b-probability-0129"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0143": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate"
+   ],
+   "why": "Two integers or number cubes are chosen, and the parity of a sum or product is reasoned out by cases. 0229 already needs the both-even count of 0143 and adds a condition; 0283 (open pull request) moves to number cubes and multiples of 6. 0143 adds nothing to them, and multi-draw parity is off the exam.",
+   "dup_of": [
+    "b-probability-0229"
+   ],
+   "night": "1227"
+  },
+  "b-probability-0139": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale C describes comparing lengths on the y-axis as 2 out of 6, but the part of that axis above the line is 4 of 6, giving 2/3, not 1/3. The real slip giving 1/3 is a triangle with legs 4 and 6.",
+   "patch": {
+    "rationales.C": "This is $\\frac{12}{36}$, which uses 6, the whole top side of the square, as a leg of the triangle. The line meets the top side at $(4, 6)$, so that leg is only 4 units long."
+   },
+   "night": "1228"
+  }
+ },
+ "notes": [
+  {
+   "night": "1227",
+   "batch": "probability-01",
+   "text": "The batch over-uses compound events (two or more draws, repeated trials), which the exam does not test, and two-way tables told in words with a new story each time. Its best questions turn a condition into an equation and then ask a separate conditional question: 19, 20 and 25, and 21, 23 and 24 test structure and must-be-true reasoning without heavy arithmetic. Watch 18: b-probability-0197 and b-probability-0199 look like the same k-table, so at most one of those two should stay beside it. The skill needs more single-selection questions with unknown counts, answers in terms of constants, interpretation of a stated conditional probability in context, and simple area models."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-03",
+   "text": "The batch over-uses draws without replacement (six of 26) and plain overlap-over-group conditionals. Its best questions turn a condition into an equation: the arts-program table, where equal numerators force equal denominators, and the fleet question, where added buses change both parts of the fraction. The clipped interval at the station is also good. Three live 2-by-2 tables with blanks (0091, 0092, 0107) share one skeleton; 0091 is the strongest and should stay. The skill needs more single-selection questions with an unknown count, conditionals stated in words from the smaller group, answers in terms of a constant, and comparisons of two conditional probabilities."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-04",
+   "text": "This batch over-uses dice, coins, spinners and independent trials: 11 of 26 need two or more random events. It also repeats one-step expected counts and plain overlap surveys. Its best questions make the student choose the right denominator: relative frequencies with a condition, a table with several gaps, and a story where both numerator and denominator come from subtraction. The purchase question that turns a difference of two groups into an equation is also strong. Replacements should use one selection with an unknown count in a table, a condition linking two groups, relative frequencies, or areas. The two 'not defective' and 'not sprout' sample projections are now a full pair, so add no more."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-05",
+   "text": "This batch leans on the product rule: at least one, exactly one, two draws, independent flaws. None of that is on the exam. It also repeats counts-in-words problems that end in a reversed or complement condition, and means from frequency tables. Its best questions use one selection and a clear idea: the ratio of two conditional probabilities from a forecast table, comparing late rates when raw counts mislead, median then subset, and packets that change both parts of a fraction. Replacements should use single selections with unknown constants in a two-way table, tables of relative frequencies, a probability used to find a missing count, or choosing which statement a table supports."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-06",
+   "text": "The batch leans on two-way tables with an unknown k, on percent-by-group mixtures, and on whole-number divisibility conditions (items 7, 12, 26). Its best questions turn a statement about two conditional probabilities into an equation or a comparison of totals: the library table where equal probabilities force equal totals, the hiking club expression, the lunch options and the electric vans. Their wrong choices come from dividing by the wrong total. Replacements should stay with one selection and avoid two draws, staged experiments and counting multiples. The skill could use more conditional probabilities written in terms of constants, area regions, and tables where the student must choose the right denominator."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-07",
+   "text": "The batch over-uses bare one-step forms: count over total, 'NOT' from counts, probability times group size, and a two-way table total over the grand total, plus coin and menu compound experiments the exam doesn't ask. Its best questions make the student decide what the denominator is or work backwards: people rather than households (0260), and nonfiction count to library total (0019). Easy replacements should still have one decision in them: choosing the right row or column of a table, a table with a missing total, a conditional phrase such as 'of those who', an area or length model, or a total recovered from a probability. Use realistic data sets rather than coins, cards and spinners."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-02",
+   "text": "The batch over-uses compound events: repeated spins, two draws, independent machines, 'exactly one' and 'at least one', often ending in a quadratic with one root rejected. None of that is on the exam. It also leans on one trick, the overlap written from P(A|B) and P(B|A) (1, 19, 22 and one live item elsewhere), so add no more of those. The best items (4, 5, 9, 16, 18, 24) use one selection, an unknown count or a range of possible overlaps, and wrong choices that swap the condition or the denominator. The skill needs more hard single-selection questions: two-way tables with unknown constants, answers in terms of other constants, 'which must be true' claims, and how adding or removing items changes a conditional probability."
+  },
+  {
+   "night": "1227",
+   "batch": "probability-08",
+   "text": "The batch over-uses the product rule for two independent trials (seven of 26), which the exam does not test, and one-step reads from a table or list. Its best questions make the denominator the decision: the e-reader question against its conditional twin, the member count against the mean of a frequency table, and the lemon-and-lime total that grows as fruit is added. Their wrong choices each come from one real slip. Replacements should stay with a single selection and add missing ideas: table entries the student must complete first, an unknown count in a table, conditions stated in words rather than by a row label, percent-based groups, and simple area models."
+  },
+  {
+   "night": "1228",
+   "batch": "probability-100",
+   "text": "This batch leans on two-group tables with one unknown k and on 'find the group share, then reverse the condition'. Items 19 and 23 share the same first step (rates in ratio 3 to 1, half of the buyers in one group, so a share of 1/4), so write no more with that set-up. Item 15 is the upper limit for stacked conditions. The best questions, 16, 18 and 25, need structure or bounds rather than arithmetic, and every wrong choice is a believable belief. Replacements should use more 'must be true' and 'could be' reasoning, probabilities given as expressions, sufficiency of information, and relative frequency tables, and state clearly which finite group the random selection comes from."
+  },
+  {
+   "night": "1228",
+   "batch": "probability-101",
+   "text": "The batch leans on one shape: recover an unknown count from a stated probability, then take a second conditional probability. Tables with x or k in the cells (0221, and by their inventory lines 0182, 0183, 0197, 0199) deserve a side-by-side template check. The best items hide one structural insight: equal numerators force equal totals (0259), the selection is of a person rather than a household (0260), a change to the group moves both parts of a fraction (0204), or a median condition bounds k (0247). Weakest are algebra questions wrapped in 'an integer is selected at random'. The skill needs more short realistic tables where choosing the right denominator is the difficulty, and answers in terms of constants."
+  }
+ ],
+ "batches": [
+  "01",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "02",
+  "08",
+  "90",
+  "91",
+  "100",
+  "101"
+ ],
+ "ratings": {
+  "c-probability-003": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0139": [
+   3,
+   2,
+   3
+  ],
+  "b-probability-0154": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0157": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0162": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0170": [
+   3,
+   2,
+   2
+  ],
+  "b-probability-0093": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0104": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0108": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0122": [
+   2,
+   3,
+   2
+  ],
+  "b-probability-0151": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0152": [
+   2,
+   1,
+   1
+  ],
+  "b-probability-0158": [
+   2,
+   3,
+   2
+  ],
+  "b-probability-0166": [
+   2,
+   1,
+   2
+  ],
+  "b-probability-0008": [
+   1,
+   2,
+   1
+  ],
+  "b-probability-0012": [
+   1,
+   2,
+   1
+  ],
+  "b-probability-0219": [
+   3,
+   2,
+   3
+  ],
+  "b-probability-0244": [
+   3,
+   2,
+   3
+  ],
+  "b-probability-0113": [
+   3,
+   2,
+   2
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-probability-0069",
+   "b-probability-0113",
+   "b-probability-0139",
+   "b-probability-0154",
+   "b-probability-0157",
+   "b-probability-0162",
+   "b-probability-0170",
+   "b-probability-0182",
+   "b-probability-0183",
+   "b-probability-0185",
+   "b-probability-0186",
+   "b-probability-0188",
+   "b-probability-0189",
+   "b-probability-0190",
+   "b-probability-0191",
+   "b-probability-0192",
+   "b-probability-0193",
+   "b-probability-0194",
+   "b-probability-0195",
+   "b-probability-0196",
+   "b-probability-0197",
+   "b-probability-0199",
+   "b-probability-0200",
+   "b-probability-0201",
+   "b-probability-0202",
+   "b-probability-0203",
+   "b-probability-0204",
+   "b-probability-0213",
+   "b-probability-0216",
+   "b-probability-0219",
+   "b-probability-0221",
+   "b-probability-0224",
+   "b-probability-0228",
+   "b-probability-0230",
+   "b-probability-0232",
+   "b-probability-0233",
+   "b-probability-0235",
+   "b-probability-0241",
+   "b-probability-0242",
+   "b-probability-0246",
+   "b-probability-0247",
+   "b-probability-0248",
+   "b-probability-0251",
+   "b-probability-0253",
+   "b-probability-0254",
+   "b-probability-0257",
+   "b-probability-0259",
+   "b-probability-0260",
+   "b-two-variable-data-0131",
+   "b-two-variable-data-0143",
+   "b-two-variable-data-0168"
+  ]
+ }
+}

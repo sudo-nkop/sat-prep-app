@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-functions",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-functions-1011",
+   "replaces": "c-nonlinear-functions-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the horizontal-axis intercept of a quadratic model in context, with the intercept given.",
+   "stem": "Which of the following is the best interpretation of the point $(20,0)$ in this context?",
+   "setup": "Prompt: \"A train slows to a stop at a marker beside a platform. The function $D(t)=0.25(20-t)^2$ models the distance, in meters, between the front of the train and the marker $t$ seconds after the brakes are applied, where $0\\le t\\le 20$. The graph of $y=D(t)$ in the $ty$-plane contains the point $(20,0)$.\" Then the stem. Four one-sentence choices of similar length. KEY: \"The front of the train reaches the marker $20$ seconds after the brakes are applied.\" WRONG 1: \"The front of the train is $20$ meters from the marker when the brakes are applied.\" WRONG 2: \"The distance between the front of the train and the marker decreases by $20$ meters each second.\" WRONG 3: \"The brakes are applied $20$ seconds after the front of the train reaches the marker.\"",
+   "solution": "The first coordinate is t, seconds after the brakes are applied; the second is D(t), meters between the front of the train and the marker. D(20) = 0.25(0)^2 = 0, so 20 seconds after the brakes are applied the distance is 0 meters: the front of the train is at the marker. For the rationales: D(0) = 100, not 20; D(1) = 90.25, so the distance falls by 9.75 meters in the first second, and by less in each later second.",
+   "traps": [
+    "swaps the coordinates, reading 20 as meters and 0 as the starting time -> 'The front of the train is 20 meters from the marker when the brakes are applied.' (D(0) is 100)",
+    "treats the number inside the parentheses as a rate, as in a linear model -> 'The distance between the front of the train and the marker decreases by 20 meters each second.'",
+    "knows 20 is a time between the two events but reverses their order -> 'The brakes are applied 20 seconds after the front of the train reaches the marker.'"
+   ],
+   "why_this_level": "Level 1: one idea, matching each coordinate to its quantity. Nothing has to be computed.",
+   "unlike": "b-linear-functions-0042 interprets the intercept of a linear tank model: don't use a tank or 'is empty'. b-nonlinear-functions-1002 interprets a vertex and b-nonlinear-functions-1001 a value of an exponential; here an output of 0 has to be translated as 'at the marker'. Not a projectile.",
+   "review": {
+    "ok": true,
+    "note": "Context replaced. The drained tank with 'The tank is empty 15 minutes after...' repeated live b-linear-functions-0042 (tank drained, point (40,0), same key and same three traps). Now a braking train; numbers computed and realistic (100 m, start 10 m/s, 0.5 m/s^2). One answer."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1012",
+   "replaces": "b-nonlinear-functions-0049",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Match a square root function to its two intercepts, described in words.",
+   "stem": "Which of the following could define $f$?",
+   "setup": "Prompt: \"The graph of $y=f(x)$ in the $xy$-plane has an $x$-intercept at $(9,0)$ and a $y$-intercept at $(0,-3)$.\" Then the stem. Choices: $f(x)=\\sqrt{x}-3$ (KEY); $f(x)=3-\\sqrt{x}$; $f(x)=\\sqrt{x}-9$; $f(x)=\\sqrt{x-9}$.",
+   "solution": "Test both points. sqrt(9) - 3 = 0 and sqrt(0) - 3 = -3, so sqrt(x) - 3 fits both. 3 - sqrt(x) gives 0 at x = 9 but 3 at x = 0. sqrt(x) - 9 gives -6 at x = 9 and -9 at x = 0. sqrt(x - 9) gives 0 at x = 9 but is not a real number at x = 0, so its graph has no y-intercept.",
+   "traps": [
+    "checks only the x-intercept and overlooks the sign of the y-intercept -> f(x) = 3 - sqrt(x)",
+    "subtracts the x-intercept from the parent function, as if 9 were the vertical shift -> f(x) = sqrt(x) - 9",
+    "puts the x-intercept inside the root because sqrt(9 - 9) = 0 and never checks x = 0 -> f(x) = sqrt(x - 9)"
+   ],
+   "why_this_level": "Level 1: one idea (a point on the graph satisfies the equation) and two quick substitutions with perfect squares. Two wrong choices pass the first check, so the student has to use both facts.",
+   "unlike": "b-nonlinear-functions-0014 evaluates a square root function and b-nonlinear-functions-0109 finds its domain. No existing item goes from a described graph to a radical equation. b-nonlinear-functions-0008 reads intercepts from a factored quadratic, the opposite direction.",
+   "review": {
+    "ok": true,
+    "note": "Tested both points in all four choices; only sqrt(x) - 3 fits both. Traps give the listed choices. Radical from described intercepts is new to the bank."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1013",
+   "replaces": "b-nonlinear-functions-0067",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "State where a quadratic model in vertex form increases and where it decreases.",
+   "stem": "According to the model, which of the following describes how the fuel economy changes as the speed increases from $20$ to $80$ miles per hour?",
+   "setup": "Prompt: \"The function $M(s)=-0.01(s-50)^2+32$ models the fuel economy of a certain car, in miles per gallon, when the car travels at a constant speed of $s$ miles per hour, where $20\\le s\\le 80$.\" Then the stem. Choices, all in the same form: \"It increases until the speed is $50$ miles per hour and then decreases.\" (KEY); \"It decreases until the speed is $50$ miles per hour and then increases.\"; \"It increases until the speed is $32$ miles per hour and then decreases.\"; \"It decreases until the speed is $32$ miles per hour and then increases.\"",
+   "solution": "The coefficient -0.01 is negative, so the parabola opens downward and rises to its vertex, then falls. The vertex is (50, 32): the turn happens at the input s = 50, a speed; 32 is the fuel economy there, in miles per gallon. So M increases from s = 20 to s = 50 and decreases from s = 50 to s = 80. Check: M(20) = 23, M(50) = 32, M(80) = 23.",
+   "traps": [
+    "ignores the negative coefficient and pictures a parabola opening upward -> 'It decreases until the speed is 50 miles per hour and then increases.'",
+    "takes the output coordinate of the vertex as the speed at the turn -> 'It increases until the speed is 32 miles per hour and then decreases.'",
+    "makes both slips -> 'It decreases until the speed is 32 miles per hour and then increases.'"
+   ],
+   "why_this_level": "Level 1: vertex form shows the turning point, and the sign of the leading coefficient gives the direction. No arithmetic is needed.",
+   "unlike": "b-nonlinear-functions-1002 gives the vertex and asks what it means; here the behaviour on both sides is asked and the opening direction decides. No existing item asks where a function increases or decreases. b-nonlinear-functions-0012 asks only for the maximum value.",
+   "review": {
+    "ok": true,
+    "note": "Vertex (50, 32), opens downward; M(20) = M(80) = 23. One answer. A peak near 50 mph and 32 mpg is realistic. No increase/decrease item exists in the inventory."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1014",
+   "replaces": "b-nonlinear-functions-0031",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret one term of a rational model in context.",
+   "stem": "Which of the following is the best interpretation of $\\frac{12}{s}$ in this context?",
+   "setup": "Prompt: \"A hiker walks the entire length of a $12$-mile trail at a constant speed of $s$ miles per hour and stops once for lunch. The function $T(s)=\\frac{12}{s}+0.75$ gives the total time, in hours, from the start of the hike to the end of the hike.\" Then the stem. Choices, four short noun phrases: \"The time, in hours, that the hiker spends walking\" (KEY); \"The distance, in miles, that the hiker walks\"; \"The time, in hours, that the hiker stops for lunch\"; \"The total time, in hours, from the start to the end of the hike\". Use \\dfrac in the display if the fraction looks small.",
+   "solution": "Distance divided by speed is time, so 12 miles divided by s miles per hour is the number of hours spent walking. The 0.75 does not depend on the speed, so it is the length of the lunch stop, and the sum T(s) is the total time. Check with s = 3: 12/3 = 4 hours of walking plus 0.75 hour for lunch makes 4.75 hours in all.",
+   "traps": [
+    "interprets 12 alone and ignores the division by s -> 'The distance, in miles, that the hiker walks'",
+    "matches the term with the other part of the time -> 'The time, in hours, that the hiker stops for lunch' (that is 0.75)",
+    "gives the meaning of the whole expression T(s) rather than the named term -> 'The total time, in hours, from the start to the end of the hike'"
+   ],
+   "why_this_level": "Level 1: a short everyday situation and one decision about which part of the expression is meant.",
+   "unlike": "b-equivalent-expressions-0052 splits a cabin cost among friends and b-nonlinear-functions-0110 has an average cost: don't use a shared cost. b-linear-equations-two-var-0126 interprets a quotient of constants from a linear equation. The other interpretation items in this skill (b-nonlinear-functions-0004, 0005, 0039, 1001) are about exponential or quadratic models.",
+   "review": {
+    "ok": true,
+    "note": "Context replaced. 'A group of n friends rents a cabin' and splits the cost is live b-equivalent-expressions-0052 (key 12 + 30/n). Now distance over speed plus a stop. The four choices differ in quantity or in which part of the time they name, so one answer."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1015",
+   "replaces": "b-nonlinear-functions-0066",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find the input of an exponential model from a described output.",
+   "stem": "According to the function, after how many presses of the button is the image $50$ pixels wide?",
+   "setup": "Prompt: \"An image on a computer screen is $1{,}600$ pixels wide. Each time a certain button is pressed, the width of the image is reduced to half of its previous width. The function $W(n)=1{,}600\\left(\\frac{1}{2}\\right)^n$ gives the width of the image, in pixels, after the button is pressed $n$ times.\" Then the stem.",
+   "solution": "Set W(n) = 50: 1,600(1/2)^n = 50, so 2^n = 1,600/50 = 32 = 2^5 and n = 5. Counting down agrees: 800, 400, 200, 100, 50 is five presses. ANSWER 5 (no other form).",
+   "traps": [
+    "divides 1,600 by 50 and stops, without writing 32 as a power of 2 -> 32",
+    "counts the starting width 1,600 as the result of a press -> 6",
+    "reads 32 = 2n, treating the exponent as a multiplier -> 16"
+   ],
+   "why_this_level": "Level 1: the function is given, the output 50 is stated, and repeated halving reaches it in five whole steps.",
+   "unlike": "b-nonlinear-functions-0079 (level 2) has a half-life of 3 hours, so the number of halvings must be turned into hours, and no function is given. This one asks only for the exponent. b-nonlinear-functions-0002 goes from input to output. Don't use a tournament.",
+   "review": {
+    "ok": true,
+    "note": "Context and numbers replaced. The 128-player tennis tournament that halves each round, down to 1 player, is a widely published textbook and worksheet problem (web search confirmed). Now an image width; 1,600, 800, 400, 200, 100, 50 is five presses."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1016",
+   "replaces": "c-nonlinear-functions-015",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use the symmetry of a quadratic model and a table of values to find an output that is not in the table.",
+   "stem": "According to the model, what is the height, in feet, of the ramp above the floor at a horizontal distance of $13$ feet from its left edge?",
+   "setup": "Passage field: a pipe table with header | $x$ | $h(x)$ | and rows | $4$ | $2.95$ |, | $9$ | $0.7$ |, | $18$ | $2.95$ |. Prompt: \"The height of a curved skateboard ramp above the floor is modeled by a quadratic function $h$, where $h(x)$ is the height, in feet, at a horizontal distance of $x$ feet from the left edge of the ramp. The table shows some values of $x$ and the corresponding values of $h(x)$.\" Then the stem. Do not say anything about symmetry or the lowest point.",
+   "solution": "h(4) = h(18) = 2.95, so the axis of symmetry is halfway between x = 4 and x = 18, at x = 11. The input 13 is 2 to the right of 11, and 9 is 2 to the left, so h(13) = h(9) = 0.7. ANSWER 0.7, accept .7 and 7/10. (Behind the table: h(x) = 0.05(x - 11)^2 + 0.5, so the lowest height is 0.5 foot and h(0) = 6.55 feet, a believable ramp.)",
+   "traps": [
+    "assumes a constant rate between the rows for 9 and 18: 0.7 + (4/9)(2.25) -> 1.7",
+    "finds the axis x = 11 correctly but thinks 13 pairs with an end of the table -> 2.95",
+    "after finding the axis, fits the function and gives the lowest height instead of h(13) -> 0.5"
+   ],
+   "why_this_level": "Level 2: two honest steps, find the axis from the equal outputs, then see that 13 and 9 are the same distance from it. A regression in the calculator also works but takes longer.",
+   "unlike": "b-nonlinear-functions-0190 and c-nonlinear-functions-016 fit a quadratic to three points and compute; the equal outputs make fitting unnecessary here. b-nonlinear-functions-0136 and 0201 are a cable and an arch with the axis given or needed for a width. b-nonlinear-functions-0095 uses equal heights of a ball to find a coefficient. b-nonlinear-functions-0509 (PR) is a greenhouse temperature with a stated maximum.",
+   "review": {
+    "ok": true,
+    "note": "Checked with h(x) = 0.05(x - 11)^2 + 0.5: h(4) = h(18) = 2.95, h(9) = h(13) = 0.7; linear interpolation gives 1.7. Three points fix the quadratic, so the answer is unique. Desmos regression works but is slower than symmetry; level 2 is fair. Keep the word 'quadratic' in the prompt."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1017",
+   "replaces": "b-nonlinear-functions-0105",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Recognise which equivalent form of an exponential function displays its value at a stated input.",
+   "stem": "Which of the following equivalent forms of $f(x)$ displays the value of $f(3)$ as a constant or coefficient?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=320\\left(\\frac{1}{2}\\right)^x$.\" Then the stem. All four choices are equivalent to f: $f(x)=40\\left(\\frac{1}{2}\\right)^{x-3}$ (KEY); $f(x)=2{,}560\\left(\\frac{1}{2}\\right)^{x+3}$; $f(x)=320\\left(\\frac{1}{8}\\right)^{x/3}$; $f(x)=80\\left(\\frac{1}{2}\\right)^{x-2}$.",
+   "solution": "f(3) = 320(1/2)^3 = 320/8 = 40. The coefficient of a power is the value of the function at the input that makes the exponent 0, and x - 3 = 0 when x = 3. So 40(1/2)^(x-3) shows f(3) = 40. The form with x + 3 shows f(-3) = 2,560, the form with x - 2 shows f(2) = 80, and 320(1/8)^(x/3) shows f(0) = 320 and the factor 1/8 for every 3 units of x. All four were checked to be equivalent.",
+   "traps": [
+    "puts +3 in the exponent for the input 3, a sign slip -> 2,560(1/2)^(x+3)",
+    "looks for the form with a 3 in it and confuses the change over 3 units with the value at 3 -> 320(1/8)^(x/3)",
+    "counts 320, 160, 80 as the first three values, so takes 80 for f(3) -> 80(1/2)^(x-2)"
+   ],
+   "why_this_level": "Level 2: the student must know what is being displayed. Because every choice is equivalent, a graph or simplification cannot separate them; the value 40 has to be found and then recognised as a coefficient.",
+   "unlike": "b-nonlinear-functions-0078, 0140 and c-nonlinear-functions-027 (cut) ask which form shows a growth or decay factor; this asks for the value at an input. b-nonlinear-functions-0077, 0125 and 0138 are the quadratic versions (minimum or vertex). c-nonlinear-functions-024 rewrites a shifted exponential but asks for its equation.",
+   "review": {
+    "ok": true,
+    "note": "All four forms verified equivalent numerically; only one shows 40 = f(3). Nearest live item is b-two-variable-data-0243 (level 3, membership 6 months after founding, base also rewritten and three choices not equivalent); this one is abstract, easier, and every choice is equivalent. Close but acceptable: keep it without a story."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1018",
+   "replaces": "b-nonlinear-functions-0155",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the constant of an inverse-square model from one value, then find the input for another output.",
+   "stem": "According to the function, what is the side length, in inches, of the tiles if exactly $100$ tiles are needed to cover the floor?",
+   "setup": "Prompt: \"The function $N(s)=\\frac{c}{s^2}$, where $c$ is a constant, gives the number of square tiles with a side length of $s$ inches that are needed to cover a certain floor. If the side length of the tiles is $4$ inches, $900$ tiles are needed.\" Then the stem. Don't say that c is the area of the floor.",
+   "solution": "N(4) = c/16 = 900, so c = 14,400. Then 14,400/s^2 = 100 gives s^2 = 144, and since s is a length, s = 12. Structure check: the number of tiles is divided by 9, so the side length is multiplied by 3, and 3(4) = 12. ANSWER 12 (no other form).",
+   "traps": [
+    "treats the number of tiles as inversely proportional to s instead of s^2: divided by 9, so 9 times as long -> 36",
+    "stops at s^2 = 144 and does not take the square root -> 144",
+    "does not square the 4 when finding the constant, c = 3,600, and then solves s^2 = 36 -> 6"
+   ],
+   "why_this_level": "Level 2: two steps, find c and then solve a second equation for a different variable, with a square root at the end. Stopping early gives a plausible number.",
+   "unlike": "b-nonlinear-equations-1003 has the lamp, lux and an unknown distance: don't use light. b-area-volume-0073 counts tiles from given floor dimensions; here the floor is unknown and the side length is asked. b-nonlinear-functions-0505 (PR) uses a cubic with an unknown constant and asks for a percent change. b-nonlinear-functions-1005 is a square root model with no constant to find.",
+   "review": {
+    "ok": true,
+    "note": "Context replaced. A lamp with E = k/d^2 in lux is live b-nonlinear-equations-1003. Now tiles covering a floor, where the inverse square comes from area: c = 14,400 square inches, a 10 ft by 10 ft floor. 900 tiles at 4 in, 100 tiles at 12 in. All traps recomputed."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1019",
+   "replaces": "b-nonlinear-functions-0107",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Give the percent change per unit of x of an exponential function whose exponent is -x.",
+   "stem": "Which of the following describes how the value of $f(x)$ changes for each increase of $1$ in the value of $x$?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=5(0.8)^{-x}$.\" Then the stem. Choices, all in the same form: \"It decreases by $20\\%$.\"; \"It decreases by $25\\%$.\"; \"It increases by $20\\%$.\"; \"It increases by $25\\%$.\" (KEY).",
+   "solution": "(0.8)^(-x) = (1/0.8)^x = (1.25)^x, so f(x) = 5(1.25)^x. Each increase of 1 in x multiplies the value by 1.25, an increase of 25%. Check: f(0) = 5 and f(1) = 5/0.8 = 6.25, which is 1.25 times 5.",
+   "traps": [
+    "overlooks the negative sign in the exponent and reads 0.8 as a decay factor -> 'It decreases by 20%.'",
+    "sees that the negative exponent reverses the direction but keeps the 20% from 1 - 0.8 -> 'It increases by 20%.'",
+    "finds the reciprocal 1.25 but still thinks a base less than 1 must mean a decrease -> 'It decreases by 25%.'"
+   ],
+   "why_this_level": "Level 2: one rewriting step before the base can be read. The common half-right thought, that only the direction changes, lands on a listed choice.",
+   "unlike": "b-nonlinear-functions-0061, 0006 (cut) and c-nonlinear-functions-014 read a percent straight from the base with exponent t. b-nonlinear-functions-1006 writes a function from a percent increase. No existing item has a negative exponent. b-nonlinear-functions-0203 is about signs of constants at level 3.",
+   "review": {
+    "ok": true,
+    "note": "0.8^(-1) = 1.25, so +25%; f(0) = 5, f(1) = 6.25. The other three choices are the three honest slips. A calculator shows it in two values, which is fine for level 2."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1020",
+   "replaces": "b-nonlinear-functions-0230",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the function that fits a table whose inputs are not equally spaced (inverse variation, not exponential decay).",
+   "stem": "Which of the following equations could define $T$?",
+   "setup": "Passage field: a pipe table with header | $p$ | $T(p)$ | and rows | $1$ | $24$ |, | $2$ | $12$ |, | $4$ | $6$ |, | $8$ | $3$ |. Prompt: \"The table shows the time $T(p)$, in hours, needed to fully charge the empty battery of a certain electric car with a charger that supplies a constant power of $p$ kilowatts, for some values of $p$.\" Then the stem. Don't mention inverse proportion or the battery's capacity. Choices: $T(p)=\\frac{24}{p}$ (KEY); $T(p)=48\\left(\\frac{1}{2}\\right)^p$; $T(p)=24\\left(\\frac{1}{2}\\right)^p$; $T(p)=36-12p$.",
+   "solution": "The time halves from row to row, but the power doubles from row to row instead of increasing by 1. The product p times T(p) is 24 in every row, so T(p) = 24/p. Check: 24, 12, 6, 3. In 48(1/2)^p the rows would be 24, 12, 3, 0.1875; in 24(1/2)^p they would be 12, 6, 1.5, 0.09375; in 36 - 12p they would be 24, 12, -12, -60.",
+   "traps": [
+    "sees each output halve, assumes exponential decay and checks only the first two rows -> T(p) = 48(1/2)^p",
+    "also assumes exponential decay and takes the first output listed, 24, as the starting value although it goes with p = 1 -> T(p) = 24(1/2)^p",
+    "uses the drop of 12 between the first two rows as a constant rate -> T(p) = 36 - 12p"
+   ],
+   "why_this_level": "Level 2: the pattern in the outputs alone points to the wrong family. The student has to notice the spacing of the inputs, or test a third row.",
+   "unlike": "c-nonlinear-functions-007 and b-nonlinear-functions-0035 have inputs 0, 1, 2, 3, where equal ratios do mean exponential; here the inputs double, and that changes the answer. b-nonlinear-functions-0072 finds an exponential from two points. No existing item identifies a rational function from data. b-ratios-rates-units-0190 and 0222 are percent changes in a gas's volume and pressure: don't use a gas.",
+   "review": {
+    "ok": true,
+    "note": "Context replaced. Gas volume against pressure is already used twice (b-ratios-rates-units-0190 and 0222), and naming Boyle's law from memory would settle it. Now charging time against charging power (a 24 kWh battery). Rows verified: three choices agree with the first two rows or the first output only, and only 24/p fits all four rows."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1021",
+   "replaces": "b-nonlinear-functions-0163",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Build a quadratic surface-area function for an open box with a square base whose height is described in terms of the base.",
+   "stem": "Which function gives the total area $S(x)$, in square inches, of the outer surfaces of the base and the four side faces in terms of the side length $x$, in inches, of the base?",
+   "setup": "Prompt: \"A tall planter in the shape of a right rectangular prism has a square base and four side faces, but no top. The height of the planter is $3$ inches more than twice the side length of its base.\" Then the stem. Choices: $S(x)=9x^2+12x$ (KEY); $S(x)=10x^2+12x$; $S(x)=5x^2+12x$; $S(x)=9x^2+3$.",
+   "solution": "The base is a square with area x^2. Each side face is a rectangle with width x and height 2x + 3, so the four side faces have total area 4x(2x + 3) = 8x^2 + 12x. Together, S(x) = x^2 + 8x^2 + 12x = 9x^2 + 12x. Check with x = 10: the height is 23, and 100 + 4(230) = 1,020, which equals 900 + 120.",
+   "traps": [
+    "counts a top as well as a base, as for a closed box: 2x^2 + 4x(2x + 3) -> S(x) = 10x^2 + 12x",
+    "leaves out 'twice' and uses the height x + 3: x^2 + 4x(x + 3) -> S(x) = 5x^2 + 12x",
+    "multiplies 4x by the first term only: x^2 + 4x(2x) + 3 -> S(x) = 9x^2 + 3"
+   ],
+   "why_this_level": "Level 2: one translation from words, a decision about which faces count, and one expansion.",
+   "unlike": "b-area-volume-1002 is a triangular pane with height 6 less than twice the base: don't use a triangle. b-nonlinear-functions-1008 builds a cubic volume from three dimensions. b-equivalent-expressions-0074 is the volume of a box folded from cardboard with cut corners. b-nonlinear-functions-0042 gives an area function and evaluates it.",
+   "review": {
+    "ok": true,
+    "note": "Rebuilt. A triangle whose height is given as twice the base plus or minus a number, with the 1/2 as the trap, is live b-area-volume-1002 (key b^2 - 3b). Now the outer surface of an open planter. At x = 10 the key gives 100 + 4(10)(23) = 1,020; the others give 1,120, 620 and 903."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1022",
+   "replaces": "c-nonlinear-functions-027",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn 'the output is 80% of the limiting value' into an equation for a rational model with two unknown constants, and solve in terms of one of them.",
+   "stem": "According to the model, at what density of seeds, in terms of $k$, does the bird eat at a rate equal to $80\\%$ of $a$?",
+   "setup": "Prompt: \"The function $R(x)=\\frac{ax}{x+k}$, where $a$ and $k$ are positive constants, models the number of seeds a bird eats per minute when the density of seeds on the ground is $x$ seeds per square meter.\" Then the stem. Choices in increasing order: $\\frac{1}{4}k$; $\\frac{4}{5}k$; $4k$ (KEY); $5k$. Do not explain the model or say that $a$ is a limiting rate; the stem works without it.",
+   "solution": "Set the model equal to 0.8a: ax/(x + k) = 0.8a. Since a is positive, divide by a: x/(x + k) = 0.8, so x = 0.8x + 0.8k, 0.2x = 0.8k and x = 4k. Check: R(4k) = 4ak/(5k) = 0.8a. For the rationales, with a = 10 and k = 5: R(k/4) = 2 = 20% of a, R(4k/5) = 40/9, about 44% of a, R(4k) = 8 = 80% of a, R(5k) = 25/3, about 83% of a.",
+   "traps": [
+    "applies the 80% to k, as if the rate and the density were proportional and k went with a (the shortcut) -> (4/5)k",
+    "solves for the whole denominator: if x is 4 parts and k is 1 part, x + k is 5 parts, and reports that -> 5k",
+    "inverts the ratio at the end, writing 0.8x = 0.2k instead of 0.2x = 0.8k -> (1/4)k"
+   ],
+   "why_this_level": "Level 3: a condition in words becomes an equation with two unknown constants, a has to be seen to cancel, and x appears twice. There are no numbers to graph. The shortcut that fails: 80% of the rate a should happen at 80% of the constant k, which gives only about 44% of a.",
+   "unlike": "b-nonlinear-functions-0194 and 0227 are abstract rational functions with a value that is never taken; b-nonlinear-functions-0506 (PR) finds two constants from values; b-nonlinear-functions-0231 is an average cost with a fixed cost. None asks for an input in terms of a constant, and none uses a model that levels off.",
+   "review": {
+    "ok": true,
+    "note": "Solved: x = 4k; the others give 20%, 44.4% and 83.3% of a. a cancels because it is positive. The shortcut 80% of k fails, and constants stop a direct graph from giving the form. The model is the standard saturating feeding curve, so the context is sound. Nothing similar in the bank."
+   }
+  }
+ ]
+}

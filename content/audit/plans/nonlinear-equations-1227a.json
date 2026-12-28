@@ -1,0 +1,215 @@
+{
+  "topic": "nonlinear-equations",
+  "blueprints": [
+    {
+      "id": "b-nonlinear-equations-1001",
+      "replaces": "b-nonlinear-equations-0128",
+      "difficulty": 3,
+      "type": "mc",
+      "subskill": "Solve a formula that is quadratic in the wanted variable, with literal coefficients, and choose the solution that fits the context",
+      "stem": "Which of the following gives $t$ in terms of $d$ and $v$?",
+      "setup": "Prompt: A toy car rolls down a straight ramp. The distance $d$, in feet, that the car has rolled $t$ seconds after a timer starts is given by $d = vt + 2t^2$, where $v$ is a positive constant equal to the car's speed, in feet per second, when the timer starts. For $t > 0$, which of the following gives $t$ in terms of $d$ and $v$? Choices (all one fraction or same form): KEY $t = \\frac{-v + \\sqrt{v^2 + 8d}}{4}$; $t = \\frac{-v + \\sqrt{v^2 - 8d}}{4}$; $t = \\frac{v + \\sqrt{v^2 + 8d}}{4}$; $t = \\frac{-v + \\sqrt{v^2 + 8d}}{2}$.",
+      "solution": "$t$ appears in two terms, so it can't be isolated by dividing or by one square root. Write $2t^2 + vt - d = 0$: $a = 2$, $b = v$, $c = -d$. Then $t = \\frac{-v \\pm \\sqrt{v^2 - 4(2)(-d)}}{2(2)} = \\frac{-v \\pm \\sqrt{v^2 + 8d}}{4}$. Since $\\sqrt{v^2+8d} > v$, only the plus sign gives $t > 0$. Checked by substitution for nine pairs of $v$ and $d$; for example $v = 1$, $d = 3$ gives $t = 1$, and $1 + 2 = 3$.",
+      "traps": [
+        "Uses $c = d$ without moving $d$ across the equation, so $-4ac = -8d$ -> $\\frac{-v + \\sqrt{v^2 - 8d}}{4}$",
+        "Uses $b$ instead of $-b$ at the start of the quadratic formula -> $\\frac{v + \\sqrt{v^2 + 8d}}{4}$",
+        "Divides by 2 (or by $a$) instead of $2a = 4$ -> $\\frac{-v + \\sqrt{v^2 + 8d}}{2}$"
+      ],
+      "why_this_level": "The answer is in terms of other constants, and the student must see that the formula is a quadratic in $t$. The shortcut that fails: trying to 'undo' the formula step by step, or reading $a$, $b$, $c$ straight off $d = vt + 2t^2$ as if $d$ were already on the other side, which gives $v^2 - 8d$.",
+      "unlike": "b-equivalent-expressions-0156 and -0167 and other rearrangement items isolate a variable that appears once; b-nonlinear-equations-0246 factors a literal product. Here the variable appears twice and the quadratic formula is needed. Do not swap in a projectile; keep the ramp.",
+      "review": {
+        "ok": true,
+        "note": "Solved with sympy; key substitutes back for four (v, d) pairs and the other three choices fail. Changed 'released' to 'a timer starts', because a released car would start from rest. Acceleration of 4 ft/s^2 suits a gentle ramp. No other item needs the quadratic formula with literals."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1002",
+      "replaces": "c-nonlinear-equations-018",
+      "difficulty": 3,
+      "type": "free-response",
+      "subskill": "Turn 'no real solutions for every k in an interval' into an inequality in k and find the greatest endpoint, when k multiplies the whole left side",
+      "stem": "What is the greatest possible value of $n$?",
+      "setup": "Prompt: In the equation $kx(x - 6) = -50$, $k$ is a constant. The equation has no real solutions for every value of $k$ such that $0 < k < n$, where $n$ is a positive constant. What is the greatest possible value of $n$? Free response. Answer 50/9; accept 5.555 and 5.556 (the app already allows cut and rounded decimals).",
+      "solution": "Expand: $kx^2 - 6kx + 50 = 0$. No real solutions means $(-6k)^2 - 4(k)(50) < 0$, so $36k^2 - 200k < 0$, that is $4k(9k - 50) < 0$. With $k > 0$ this holds exactly when $k < \\frac{50}{9}$. At $k = \\frac{50}{9}$ the discriminant is 0 and there is one real solution, so the greatest possible $n$ is $\\frac{50}{9}$. Second route for the explanation: for $k > 0$ the least value of $kx(x-6)$ is at $x = 3$ and equals $-9k$; the equation has no solution while $-9k > -50$.",
+      "traps": [
+        "Distributes $k$ to $x$ only once, using $kx^2 - 6x + 50 = 0$; setting $36 - 200k = 0$ -> enters 9/50 (0.18), which is where that wrong equation starts having no solutions, not where it stops",
+        "Assumes $k$ must be a whole number -> enters 5",
+        "Leaves out the 4 in $4ac$: $36k^2 - 50k = 0$ -> enters 25/18 (1.388)"
+      ],
+      "why_this_level": "Condition to turn into an inequality with the constant in two coefficients, and a boundary to interpret (the interval's endpoint, not a sample value). The shortcut that fails: reading $b = -6$ from the bracket instead of $-6k$. An exact non-integer answer stops a slider guess.",
+      "unlike": "c-nonlinear-equations-025 and b-nonlinear-equations-0127 ask for a range or one possible value of $k$, and -0193 asks for exactly one solution. None asks for the greatest endpoint of an interval, and none has $k$ multiplying a factored left side.",
+      "review": {
+        "ok": true,
+        "note": "Checked: 36k^2 - 200k < 0 exactly for 0 < k < 50/9, one solution at k = 50/9. Traps recomputed (9/50, 5, 25/18). Added 'positive' to n. Explanation should say why n can equal 50/9: k itself stays less than n."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1003",
+      "replaces": "b-nonlinear-equations-0133",
+      "difficulty": 3,
+      "type": "mc",
+      "subskill": "Use an inverse-square model with an unknown constant: form a ratio, cancel the constant, and solve for the original distance",
+      "stem": "What was the original distance, in meters, between the sensor and the lamp?",
+      "setup": "Prompt: The light level $E$, in lux, at a distance of $d$ meters from a small lamp is modeled by $E = \\frac{k}{d^2}$, where $k$ is a constant. When a sensor is moved $5$ meters farther from the lamp, the light level at the sensor becomes $\\frac{4}{9}$ of its original value. According to the model, what was the original distance, in meters, between the sensor and the lamp? Choices: 4, 9, 10 (KEY), 15.",
+      "solution": "$\\frac{k}{(d+5)^2} = \\frac{4}{9} \\cdot \\frac{k}{d^2}$. Divide by $k$ and rearrange: $\\left(\\frac{d}{d+5}\\right)^2 = \\frac{4}{9}$. Both distances are positive, so $\\frac{d}{d+5} = \\frac{2}{3}$, $3d = 2d + 10$, $d = 10$. Check: $\\frac{10^2}{15^2} = \\frac{100}{225} = \\frac{4}{9}$.",
+      "traps": [
+        "Forgets the square and treats the light level as inversely proportional to $d$: $\\frac{d}{d+5} = \\frac{4}{9}$ -> 4",
+        "Decides that a drop of $\\frac{5}{9}$ in light level matches 5 meters being $\\frac{5}{9}$ of the distance, $\\frac{5}{9}d = 5$ -> 9",
+        "Finds $d = 10$ and reports the new distance $d + 5$ -> 15"
+      ],
+      "why_this_level": "Two linked ideas: the unknown constant cancels in a ratio, and the ratio of light levels is the square of the ratio of distances. The shortcut that fails: applying $\\frac{4}{9}$ directly to the distances, which gives a clean but wrong 4.",
+      "unlike": "b-ratios-rates-units-0190 and -0222 use plain inverse proportion with percents; b-nonlinear-equations-0242 (horizon) uses a square-root model with a known coefficient. No live question has an inverse-square relation with an unknown constant.",
+      "review": {
+        "ok": true,
+        "note": "Checked: (10/15)^2 = 4/9; 4 comes from the linear ratio, 9 from (5/9)d = 5, 15 is the new distance. Testing the choices still requires the square, so the shortcut lands on 4. No inverse-square item in the bank."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1004",
+      "replaces": "b-nonlinear-equations-0073",
+      "difficulty": 2,
+      "type": "mc",
+      "subskill": "Choose the rational equation that models a two-part trip from the total time",
+      "stem": "Which equation represents this situation, where $x$ is the driver's average speed, in miles per hour, on the way to the warehouse?",
+      "setup": "Prompt: A delivery driver traveled 180 miles from a store to a warehouse and then returned along the same route. The driver's average speed on the return trip was 15 miles per hour faster than on the way to the warehouse, and the total driving time for the two trips was 7 hours. Which equation represents this situation, where $x$ is the driver's average speed, in miles per hour, on the way to the warehouse? Choices: KEY $\\frac{180}{x} + \\frac{180}{x + 15} = 7$; $\\frac{180}{x} - \\frac{180}{x + 15} = 7$; $\\frac{180}{x} + \\frac{180}{x - 15} = 7$; $\\frac{360}{x + (x + 15)} = 7$.",
+      "solution": "Time is distance divided by speed. Out: $\\frac{180}{x}$ hours. Back: the speed is $x + 15$, so $\\frac{180}{x+15}$ hours. The two times total 7. The numbers are consistent: $x = 45$ gives $4 + 3 = 7$. (The explanation may mention this check; the question doesn't ask for $x$.)",
+      "traps": [
+        "Reads 7 hours as the difference between the two times, because one trip is faster -> $\\frac{180}{x} - \\frac{180}{x + 15} = 7$",
+        "Takes $x$ as the return speed, so the outbound speed becomes 15 less -> $\\frac{180}{x} + \\frac{180}{x - 15} = 7$",
+        "Divides the total distance by the sum of the two speeds -> $\\frac{360}{x + (x + 15)} = 7$"
+      ],
+      "why_this_level": "One translation from words with two decisions (which speed is $x$, total or difference of times). A common slip lands on each wrong choice. Nothing to solve.",
+      "unlike": "b-nonlinear-equations-0161 gives a time difference and asks for the speed itself; b-ratios-rates-units-0157 and c-linear-equations-one-var-016 give both or one speed as numbers. This one asks only for the model and uses a total time.",
+      "review": {
+        "ok": true,
+        "note": "Checked: 180/45 + 180/60 = 7. Only one choice models the total time with x as the outbound speed; each wrong choice follows from its named mistake. No similar model question in the bank."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1005",
+      "replaces": "c-nonlinear-equations-014",
+      "difficulty": 2,
+      "type": "free-response",
+      "subskill": "Solve a system of a line in standard form and a product equation, and report the greatest value of the other variable",
+      "stem": "What is the greatest possible value of $y$?",
+      "setup": "Prompt: $2x + y = 19$ (line 1) $xy = 42$ (line 2). If $(x, y)$ is a solution to the system of equations shown, what is the greatest possible value of $y$? Free response. Answer 12.",
+      "solution": "Solve the first equation for $y$: $y = 19 - 2x$. Substitute: $x(19 - 2x) = 42$, so $2x^2 - 19x + 42 = 0$, $(2x - 7)(x - 6) = 0$, $x = \\frac{7}{2}$ or $x = 6$. Then $y = 19 - 7 = 12$ or $y = 19 - 12 = 7$. The greatest value of $y$ is 12, and it goes with the lesser $x$. Check: $2(3.5) + 12 = 19$ and $3.5 \\cdot 12 = 42$.",
+      "traps": [
+        "Solves for $x$ and reports the greater $x$-value -> enters 6",
+        "Assumes the greater $x$ goes with the greater $y$, or drops the non-integer solution $x = 3.5$ -> enters 7",
+        "Stops at the first $x$-value and doesn't return to $y$ -> enters 3.5"
+      ],
+      "why_this_level": "Three routine steps, but the student must choose what to substitute (neither equation is 'y = ...') and then answer for the variable not solved for. Because $y$ falls as $x$ rises, the greater $x$ gives the lesser $y$.",
+      "unlike": "b-nonlinear-equations-0530 (PR) reads $y$ from $y^2 = 49$ first; -0074 and -0042 give both equations as 'y = ...'. -0077 (patio) uses a perimeter and an area with symmetric roles; here the coefficient 2 breaks the symmetry.",
+      "review": {
+        "ok": true,
+        "note": "Checked: solutions (3.5, 12) and (6, 7), so 12 is the only answer. Desmos can show it, which is acceptable at level 2; the obstacle is which coordinate is asked for."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1006",
+      "replaces": "b-nonlinear-equations-0101",
+      "difficulty": 2,
+      "type": "mc",
+      "subskill": "Collect a repeated absolute-value term before splitting into two cases",
+      "stem": "What are all the solutions to the given equation?",
+      "setup": "Prompt: $5|x - 4| = 2|x - 4| + 21$ (displayed first). What are all the solutions to the given equation? Choices: $-11$ and $3$; $-3$ and $11$ (KEY); $1$ and $7$; $11$ only.",
+      "solution": "Treat $|x - 4|$ as one quantity. Subtract $2|x - 4|$ from both sides: $3|x - 4| = 21$, so $|x - 4| = 7$. Then $x - 4 = 7$ or $x - 4 = -7$, giving $x = 11$ or $x = -3$. Check: $x = -3$ gives $5(7) = 35$ and $2(7) + 21 = 35$.",
+      "traps": [
+        "Adds the two like terms instead of subtracting: $7|x - 4| = 21$, $|x - 4| = 3$ -> 1 and 7",
+        "Subtracts 4 instead of adding it in both cases: $7 - 4$ and $-7 - 4$ -> $-11$ and $3$",
+        "Drops the bars and solves $5(x - 4) = 2(x - 4) + 21$ -> 11 only"
+      ],
+      "why_this_level": "Two honest steps (collect, then split) and each common slip lands on a listed choice. Medium, not hard, because every number is small and there is no constant to find.",
+      "unlike": "b-nonlinear-equations-0100 and -0011 have one absolute-value term; -0214 (PR) equates two different absolute values. None repeats the same term.",
+      "review": {
+        "ok": true,
+        "note": "Checked: solutions -3 and 11. Traps recomputed: 7|x - 4| = 21 gives 1 and 7; the sign slip gives -11 and 3; dropping the bars gives 11 only."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1007",
+      "replaces": "b-nonlinear-equations-0111",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Interpret the positive solution of a two-year growth equation in context",
+      "stem": "Which of the following is the best interpretation of this solution?",
+      "setup": "Prompt: A nature center had $5{,}000$ visitors in 2021. The equation $5{,}000(1 + r)^2 = 6{,}050$ models the growth in the center's yearly number of visitors from 2021 to 2023. The positive solution to this equation is $r = 0.1$. According to the model, which of the following is the best interpretation of this solution? Choices: KEY 'The number of visitors increased by $10\\%$ each year.'; 'The number of visitors increased by a total of $10\\%$ over the two years.'; 'The number of visitors increased by $525$ each year.'; 'The number of visitors in 2023 was $10\\%$ of the number in 2021.' The prompt must NOT say 'same percent each year' or 'annual rate', which would give the key away.",
+      "solution": "Multiplying by $1 + r = 1.1$ raises a quantity by 10%. The exponent 2 means this happens twice, once for each year from 2021 to 2023. So $r = 0.1$ is a 10% increase each year: 5,000, then 5,500, then 6,050.",
+      "traps": [
+        "Ignores the exponent and spreads one 10% increase over both years (that would give 5,500, not 6,050) -> 'a total of $10\\%$ over the two years'",
+        "Averages the total increase, $\\frac{6{,}050 - 5{,}000}{2} = 525$, as if growth were linear; the model gives increases of 500 and then 550 -> 'increased by $525$ each year'",
+        "Reads the factor as $r$ instead of $1 + r$ -> 'was $10\\%$ of the number in 2021'"
+      ],
+      "why_this_level": "One idea: what $r$ means in $(1 + r)^2$. The solution is given, so there is nothing to compute, and each wrong choice clashes with the equation.",
+      "unlike": "No nonlinear-equations item asks what a solution means. Growth items in nonlinear-functions interpret a coefficient or base of a function; this one interprets the solution of an equation.",
+      "review": {
+        "ok": true,
+        "note": "Checked: 5,000(1.1)^2 = 6,050; yearly increases are 500 then 550, so the 525 choice is false. Prompt must leave out 'same percent each year', as the setup says."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1008",
+      "replaces": "b-nonlinear-equations-0044",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Read the solution of a linear-quadratic system from a table of values",
+      "stem": "Which ordered pair $(x, y)$ is a solution to the system?",
+      "setup": "Prompt: A system consists of one linear equation and one quadratic equation. For four values of $x$, the table shows the value of $y$ given by each equation. Table (pipe format, as in the other math tables): | $x$ | $y$ (quadratic equation) | $y$ (linear equation) | / | $0$ | $-1$ | $-5$ | / | $2$ | $-1$ | $1$ | / | $4$ | $7$ | $7$ | / | $6$ | $23$ | $13$ |. Which ordered pair $(x, y)$ is a solution to the system? Choices: $(2, -1)$; $(4, 7)$ (KEY); $(7, 4)$; $(7, 7)$. Do not print the equations. (They are $y = x^2 - 2x - 1$ and $y = 3x - 5$; the other solution, $(1, -2)$, isn't in the table or the choices.)",
+      "solution": "A solution of the system makes both equations true, so both must give the same $y$ for the same $x$. Only the row $x = 4$ has equal $y$-values, 7 and 7, so the solution is $(4, 7)$.",
+      "traps": [
+        "Sees $-1$ twice in the quadratic column and picks a point that is on only one graph; at $x = 2$ the linear equation gives 1 -> $(2, -1)$",
+        "Finds the right row but writes the $y$-value first -> $(7, 4)$",
+        "Writes the two matching $y$-values from the row as the pair -> $(7, 7)$"
+      ],
+      "why_this_level": "One idea (a solution satisfies both equations at the same $x$) and one look at the table; no solving is possible or needed.",
+      "unlike": "b-nonlinear-equations-0040 and -0041 give the equations and need algebra or substitution; -0241 (PR) uses a table of one function and symmetry.",
+      "review": {
+        "ok": true,
+        "note": "Checked the table against y = x^2 - 2x - 1 and y = 3x - 5; the only matching row is x = 4. No table-based system question in the bank."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1009",
+      "replaces": "c-nonlinear-equations-004",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Find the value of an expression inside a radical without solving for the variable",
+      "stem": "What is the value of $2x + 9$?",
+      "setup": "Prompt: If $4\\sqrt{2x + 9} - 7 = 13$, what is the value of $2x + 9$? Choices: $5$, $8$, $10$, $25$ (KEY).",
+      "solution": "Add 7: $4\\sqrt{2x + 9} = 20$. Divide by 4: $\\sqrt{2x + 9} = 5$. Square both sides: $2x + 9 = 25$. The question asks for $2x + 9$, so stop there; solving for $x$ would give 8. Check: $4\\sqrt{25} - 7 = 13$.",
+      "traps": [
+        "Stops at $\\sqrt{2x + 9} = 5$ and reports the root, not the expression under it -> 5",
+        "Goes on to solve $2x + 9 = 25$ and reports $x$ -> 8",
+        "Doubles 5 instead of squaring it to undo the square root -> 10"
+      ],
+      "why_this_level": "Routine steps with small numbers. The one decision is noticing which quantity is asked for.",
+      "unlike": "b-nonlinear-equations-0020 and -0021 ask for $x$ in a one-step radical equation; -0228 (PR) has a squared bracket and asks for $w$. This asks for the expression itself.",
+      "review": {
+        "ok": true,
+        "note": "Checked: 2x + 9 = 25, x = 8. Every wrong choice is a real intermediate value or one slip. Asks for the expression, unlike -0020 and -0021."
+      }
+    },
+    {
+      "id": "b-nonlinear-equations-1010",
+      "replaces": "b-nonlinear-equations-0108",
+      "difficulty": 1,
+      "type": "mc",
+      "subskill": "Choose the quadratic equation that models a short counting situation",
+      "stem": "Which equation represents this situation, where $n$ is the number of members in the club?",
+      "setup": "Prompt: Each member of a pen-pal club mailed one postcard to every other member of the club. The members mailed a total of $210$ postcards. Which equation represents this situation, where $n$ is the number of members in the club? Choices: KEY $n(n - 1) = 210$; $n(n + 1) = 210$; $n^2 = 210$; $n + (n - 1) = 210$. Don't offer $\\frac{n(n-1)}{2} = 210$, which would raise the level.",
+      "solution": "Each of the $n$ members mailed a postcard to the other $n - 1$ members, so the total is $n$ groups of $n - 1$: $n(n - 1) = 210$. The numbers are consistent: $15 \\cdot 14 = 210$.",
+      "traps": [
+        "Counts each member as also mailing a postcard to himself or herself -> $n^2 = 210$",
+        "Adds 1 for the sender instead of taking the sender away -> $n(n + 1) = 210$",
+        "Adds the number of senders and the number of postcards each mailed instead of multiplying -> $n + (n - 1) = 210$"
+      ],
+      "why_this_level": "One translation: 'every other member' is $n - 1$, and equal groups mean multiply. No solving.",
+      "unlike": "b-nonlinear-equations-0016 (consecutive integers) and -0226 (PR, orchard rows) ask for the number itself; every context question in the skill asks for a value, not the equation. b-nonlinear-equations-1004 also asks for a model, but of a rational equation built from times.",
+      "review": {
+        "ok": true,
+        "note": "Changed 132 to 210 (15 members) in the prompt, choices, solution and traps: -0016 already uses consecutive integers with product 132. One choice fits 'every other member'; n is defined, so n(n + 1) is not an equivalent model."
+      }
+    }
+  ]
+}

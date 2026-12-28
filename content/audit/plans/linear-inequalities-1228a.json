@@ -1,0 +1,257 @@
+{
+ "topic": "linear-inequalities",
+ "blueprints": [
+  {
+   "id": "b-linear-inequalities-1023",
+   "replaces": "b-linear-inequalities-0014",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which row of a table of real measurements meets an 'at least 12 times' condition.",
+   "stem": "Which ramp in the table meets the guideline?",
+   "setup": "Passage is a pipe table, in this row order: '| Ramp | Rise (inches) | Horizontal length (inches) |', '| P | 9 | 104 |', '| Q | 18 | 210 |', '| R | 14 | 172 |', '| S | 22 | 250 |'. Prompt: 'A building guideline says that the horizontal length of a wheelchair ramp must be at least 12 times the rise of the ramp. The table shows the rise and the horizontal length of four ramps.' then the stem. Choices: Ramp P; Ramp Q; Ramp R (key); Ramp S. Keep the units the same in both columns.",
+   "solution": "The guideline is: horizontal length >= 12 times rise. Twelve times each rise: P 108, Q 216, R 168, S 264. Compare with the lengths: 104 < 108, 210 < 216, 172 >= 168, 250 < 264. Only Ramp R meets it. (Length divided by rise: P 11.56, Q 11.67, R 12.29, S 11.36.)",
+   "traps": [
+    "picks the ramp with the least rise, without comparing it with the length (12 x 9 = 108, more than 104) → Ramp P",
+    "divides, gets 210/18 = 11.67 and rounds it up to 12, although 210 is 6 inches less than 12 x 18 = 216 → Ramp Q",
+    "picks the ramp with the greatest horizontal length, ignoring that its rise is also the greatest (12 x 22 = 264, more than 250) → Ramp S"
+   ],
+   "why_this_level": "One idea, one multiplication per row, and the inequality is stated in words directly. Nothing has to be rearranged.",
+   "unlike": "b-linear-inequalities-0107 gives a finished inequality with a ratio and one number to substitute. b-linear-inequalities-1016 and b-linear-inequalities-1005 test (x, y) rows against an abstract line. Here the condition is in words and the rows are real objects. The ramps in b-right-triangles-trig-0046 are about the length of the surface.",
+   "review": {
+    "ok": true,
+    "note": "Computed 12 x rise for each row: only R passes (172 >= 168). Each trap lands on its row. The 1:12 ramp guideline is realistic. No similar item in the bank."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1024",
+   "replaces": "b-linear-inequalities-0016",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write an inequality in which a count so far plus additional people must reach a percent of a fixed total.",
+   "stem": "Which inequality represents the condition for the school to start the program?",
+   "setup": "No passage. Prompt: 'A school with $480$ students will start a recycling program if at least $35\\%$ of its students sign up. So far, $110$ of the students have signed up, and $s$ additional students will sign up.' then the stem. Choices: $110 + s \\ge 0.35(480)$ (key); $110 + s \\le 0.35(480)$; $110 + s \\ge 0.35(480 - 110)$; $0.35(110 + s) \\ge 480$. Don't simplify $0.35(480)$ or $0.35(480 - 110)$ in any choice.",
+   "solution": "The school needs at least 35% of 480 students, which is 0.35(480) = 168. After s more students sign up, the total signed up is 110 + s. So 110 + s >= 0.35(480), which gives s >= 58. Check: 110 + 58 = 168, exactly 35% of 480.",
+   "traps": [
+    "reads 'at least' as 'less than or equal to' → $110 + s \\le 0.35(480)$, which is true when nobody else signs up",
+    "takes 35% of the students who haven't signed up yet instead of 35% of the whole school → $110 + s \\ge 0.35(480 - 110)$, which is met with only 20 more students (130 of 480, about 27%)",
+    "takes 35% of the students who sign up instead of 35% of the whole school → $0.35(110 + s) \\ge 480$, which can't be met with 480 students"
+   ],
+   "why_this_level": "A single translation from words with every quantity given. The only decision is what the 35% is a percent of, and the prompt says it outright.",
+   "unlike": "b-linear-inequalities-0041 has a starting amount plus a rate per bag and rounds up. b-linear-inequalities-0232 has a percent of a total that grows with n. Here the total is fixed, there is no per-item rate, and the answer is the inequality.",
+   "review": {
+    "ok": true,
+    "note": "Computed: 168 needed, s >= 58. Replaced the weak choice s - 110 >= 0.35(480), which few students would write, with 110 + s >= 0.35(480 - 110), the wrong-base mistake; updated the trap. One right answer."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1025",
+   "replaces": "c-linear-inequalities-005",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Rewrite a two-variable linear inequality with $y$ alone, reversing the symbol when dividing by a negative number.",
+   "stem": "Which inequality is equivalent to $8x - 4y < 20$?",
+   "setup": "No passage. The prompt is the stem and nothing else. Choices: $y > 2x - 5$ (key); $y < 2x - 5$; $y > -2x - 5$; $y > 2x + 5$.",
+   "solution": "Subtract 8x from both sides: -4y < -8x + 20. Divide both sides by -4 and reverse the symbol: y > 2x - 5. Check with (0, 0): 8(0) - 4(0) = 0 < 20 is true, and 0 > -5 is true. Check with (0, -6): 24 < 20 is false, and -6 > -5 is false.",
+   "traps": [
+    "divides by -4 without reversing the symbol → $y < 2x - 5$",
+    "moves 8x to the other side without changing its sign, so -4y < 8x + 20 → $y > -2x - 5$",
+    "divides the 20 by 4 instead of -4 → $y > 2x + 5$"
+   ],
+   "why_this_level": "Two routine steps and one standard rule (reverse the symbol when dividing by a negative).",
+   "unlike": "c-linear-inequalities-001 and b-linear-inequalities-0002 are one-variable solves. b-linear-inequalities-0102 builds an inequality from intercepts. No item in the skill asks for the form with y alone.",
+   "review": {
+    "ok": true,
+    "note": "Checked the equivalence at 20,000 random points. Each trap is one real slip. Desmos settles it, which is acceptable at level 1. No other item asks for the form with y alone."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1026",
+   "replaces": "c-linear-inequalities-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Translate a strict limit on a total and an inclusive minimum on one part into a system of two inequalities.",
+   "stem": "Which system of inequalities represents this situation?",
+   "setup": "No passage. Prompt: 'A museum is planning a display of $x$ paintings and $y$ sculptures. The display must have fewer than $15$ objects in total and must include at least $4$ sculptures.' then: 'The paintings and sculptures are the only objects in the display.' then the stem. Choices, each written as two inequalities joined by 'and': $x + y < 15$ and $y \\ge 4$ (key); $x + y \\le 15$ and $y \\ge 4$; $x + y < 15$ and $x \\ge 4$; $x + y < 15$ and $y \\le 4$.",
+   "solution": "The total number of objects is x + y, and 'fewer than 15' means x + y < 15. There are y sculptures, and 'at least 4' means y >= 4. Check: 10 paintings and 4 sculptures (14 objects) are allowed; 11 paintings and 4 sculptures (15 objects) are not.",
+   "traps": [
+    "lets the total equal 15 although it must be fewer than 15 → $x + y \\le 15$ and $y \\ge 4$",
+    "puts the minimum on the paintings instead of the sculptures → $x + y < 15$ and $x \\ge 4$",
+    "reads 'at least 4' as 'no more than 4' → $x + y < 15$ and $y \\le 4$"
+   ],
+   "why_this_level": "Two plain phrases, each translated directly, with no rates, no prices and no comparison between the two variables.",
+   "unlike": "b-linear-inequalities-0105 and b-linear-inequalities-0108 need rates as well as a total. b-linear-inequalities-0037 has only the total. b-linear-inequalities-0044 checks listed schedules. Here two short phrases become a system, and the strict and inclusive symbols differ.",
+   "review": {
+    "ok": true,
+    "note": "One right answer; strict and inclusive symbols follow from the words. Each wrong choice changes one thing. Different from 0037 (total only) and 0044 (checks listed schedules)."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1027",
+   "replaces": "b-linear-inequalities-0181",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Add two rates to find the least time for a joint total to reach a goal.",
+   "stem": "What is the least number of hours each volunteer must work for the two volunteers to pack at least $240$ boxes in total?",
+   "setup": "No passage. Prompt: 'Two volunteers at a food bank start packing boxes at the same time and work for the same number of hours. One packs $14$ boxes per hour, and the other packs $18$ boxes per hour.' then the stem. Answer: 7.5; accept 15/2. The answer isn't a whole number, so don't ask for whole hours or say 'whole number'.",
+   "solution": "Together the volunteers pack 14 + 18 = 32 boxes per hour. After t hours they have packed 32t boxes, so 32t >= 240 and t >= 7.5. The least number of hours is 7.5. Check: 14(7.5) + 18(7.5) = 105 + 135 = 240.",
+   "traps": [
+    "uses the average rate, 16 boxes per hour, instead of the sum, or adds the hours of the two volunteers together → 15",
+    "uses only the faster volunteer, 240/18 → 13.33",
+    "rounds 7.5 up out of habit, although hours need not be a whole number → 8"
+   ],
+   "why_this_level": "One inequality with two routine steps. The only decision is to add the rates.",
+   "unlike": "b-ratios-rates-units-0065 and b-linear-equations-one-var-0045 have two travelers and an equation for one meeting time. b-linear-inequalities-1004 and b-linear-inequalities-1021 solve for a rate. No linear-inequalities item adds two rates to reach a minimum.",
+   "review": {
+    "ok": true,
+    "note": "Computed 240/32 = 7.5. Reworded the stem: 'hours the two volunteers must work' could be read as combined hours, which would make 15 defensible. It now asks for the hours each volunteer must work."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1028",
+   "replaces": "b-linear-inequalities-0191",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Express a range of depths below a surface as a range of negative elevations, with the endpoints in the right order.",
+   "stem": "Which inequality represents all possible elevations $e$, in meters, of the camera?",
+   "setup": "No passage. Prompt: 'An underwater camera will be placed at least $10$ meters and at most $25$ meters below the surface of a lake. The elevation of the surface of the lake is $0$ meters, and points below the surface have negative elevations.' then the stem. Choices: $-25 \\le e \\le -10$ (key); $-25 \\le e \\le 10$; $-10 \\le e \\le 25$; $10 \\le e \\le 25$.",
+   "solution": "A point 10 meters below the surface has an elevation of -10 meters, and a point 25 meters below has an elevation of -25 meters. The camera can be at either of these or anywhere between them. Since -25 is less than -10, the range is -25 <= e <= -10. Check: 15 meters below the surface is e = -15, which is in the range; e = 0 (the surface) is not.",
+   "traps": [
+    "makes only the greater depth negative → $-25 \\le e \\le 10$, which includes the surface and points above it",
+    "makes only the smaller depth negative, keeping the numbers in the order of the sentence → $-10 \\le e \\le 25$, which also includes points above the surface",
+    "gives the depths instead of the elevations → $10 \\le e \\le 25$"
+   ],
+   "why_this_level": "One idea: depths become negative numbers, and the prompt says so. The only care needed is that -25 is less than -10.",
+   "unlike": "b-linear-inequalities-1001 writes a positive range straight from the words. b-linear-inequalities-1014 and b-linear-inequalities-0052 convert a range with a scale factor. Here the numbers become negative and the order of the endpoints reverses.",
+   "review": {
+    "ok": true,
+    "note": "One right answer. The negative-elevation convention is stated, so nothing outside is needed. Traps are real sign slips. New set-up for the skill."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1029",
+   "replaces": "b-linear-inequalities-0015",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Find two constant rates and starting values from a table, then find when one total passes the other.",
+   "stem": "Which inequality represents all values of $w$ for which the East crew will have planted more trees in total than the West crew?",
+   "setup": "Passage is a pipe table: '| Weeks since the project began | Total trees planted by West crew | Total trees planted by East crew |', '| 2 | 510 | 210 |', '| 4 | 600 | 360 |', '| 6 | 690 | 510 |'. Prompt: 'Two crews are planting trees for a forest project. The table shows the total number of trees each crew had planted $w$ weeks after the project began. Some trees had already been planted by each crew before the project began, and these are included in the totals. Each total increases at a constant rate, and these rates do not change.' then the stem. Choices: $w > 12$ (key); $w > 9$; $w > 6$; $w < 12$. Label the first column 'Weeks, $w$' if that fits better.",
+   "solution": "West plants (600 - 510)/2 = 45 trees per week, so its total is 420 + 45w. East plants (360 - 210)/2 = 75 trees per week, so its total is 60 + 75w. East is ahead when 60 + 75w > 420 + 45w, so 30w > 360 and w > 12. Check: at w = 12 both totals are 960; at w = 13 they are 1,005 and 1,035. A quicker way: at week 6 West leads by 180, and the lead falls by 30 each week, so it lasts 6 more weeks, until week 12.",
+   "traps": [
+    "sees the lead fall by 60 from row to row, finds 180/60 = 3 and counts 3 weeks instead of 3 rows after week 6 → $w > 9$",
+    "finds that the lead of 180 lasts 180/30 = 6 more weeks and gives 6 without adding it to week 6 → $w > 6$",
+    "finds that the totals are equal at week 12 but gives the weeks when the West crew is ahead → $w < 12$"
+   ],
+   "why_this_level": "Three steps: two rates from rows that are 2 weeks apart, two models, one inequality. The 2-week step catches students who treat one row as one week.",
+   "unlike": "b-linear-inequalities-1009 has one function from a table set against a number. b-linear-inequalities-0039, b-linear-inequalities-0156 and c-linear-inequalities-013 give both models in words or symbols. Here both models come from a table and neither starts at 0.",
+   "review": {
+    "ok": true,
+    "note": "Computed from the table: West 420 + 45w, East 60 + 75w, equal (960) at w = 12, East ahead at 13. Traps 9, 6 and the reversed symbol all follow from the named mistakes. Level 2 is honest."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1030",
+   "replaces": "b-linear-inequalities-0212",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Combine the angle sum of a triangle with the condition that one angle is obtuse to find the range of another angle.",
+   "stem": "Which inequality represents all possible values of $b$?",
+   "setup": "No passage. Prompt: 'In triangle $ABC$, the measure of angle $A$ is $35^\\circ$, the measure of angle $B$ is $b^\\circ$, and angle $C$ is an obtuse angle.' then the stem. Choices: $0 < b < 55$ (key); $0 < b < 145$; $55 < b < 90$; $90 < b < 145$.",
+   "solution": "The angles add up to 180 degrees, so angle C measures 180 - 35 - b = 145 - b degrees. Angle C is obtuse, so 145 - b > 90, which gives b < 55. An angle of a triangle has a positive measure, so 0 < b < 55. Check: b = 50 gives C = 95 degrees, obtuse; b = 60 gives C = 85 degrees, not obtuse. (C = 145 - b is also less than 180 for every b > 0.)",
+   "traps": [
+    "uses only the angle sum and ignores that angle C is obtuse → $0 < b < 145$",
+    "reverses the symbol when solving $145 - b > 90$ and then keeps angle B acute → $55 < b < 90$, which makes angle C acute",
+    "gives the possible measures of angle C instead of angle B → $90 < b < 145$"
+   ],
+   "why_this_level": "Two facts joined in one inequality: the angle sum and the meaning of obtuse. The number asked for is not the angle the condition is about.",
+   "unlike": "b-linear-inequalities-1006 and b-linear-inequalities-0234 use the triangle inequality on side lengths. b-lines-angles-triangles-0138 has an isosceles triangle and three statements. No item in the skill uses angle measures.",
+   "review": {
+    "ok": true,
+    "note": "Checked: C = 145 - b > 90 gives b < 55, and the lower bound 0 is needed. Traps follow from the named mistakes. No similar item in the skill; 0138 in lines-angles-triangles is different maths."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1031",
+   "replaces": "b-linear-inequalities-0069",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Combine a bound on $y$ with a two-variable inequality to find every possible value of $x$, including whether the endpoint is reached.",
+   "stem": "Which inequality represents all possible values of $x$?",
+   "setup": "No passage. Prompt: 'The point $(x, y)$ is a solution to the system of inequalities $5x - 2y \\ge 14$ and $y > 3$.' (set the two inequalities on separate lines if the format allows) then the stem. Choices: $x > 4$ (key); $x \\ge 4$; $x > \\frac{14}{5}$; $x > \\frac{8}{5}$.",
+   "solution": "From the first inequality, 5x >= 14 + 2y. Since y > 3, 2y > 6, so 5x >= 14 + 2y > 20 and x > 4. The value x = 4 is not possible: it would need 20 - 2y >= 14, so y <= 3, but y must be greater than 3. Every x greater than 4 is possible: the first inequality allows y up to (5x - 14)/2, which is greater than 3 whenever x > 4. Check: (4.2, 3.4) works, since 21 - 6.8 = 14.2 >= 14.",
+   "traps": [
+    "finds 4 but takes the 'or equal to' from the first inequality, although y never equals 3 → $x \\ge 4$",
+    "drops the y-term, as if y could be 0 → $x > \\frac{14}{5}$",
+    "subtracts 2(3) = 6 from 14 instead of adding it → $x > \\frac{8}{5}$"
+   ],
+   "why_this_level": "Two or three steps with one honest decision at the end: an inclusive and a strict inequality combine into a strict one. A sign slip and a dropped term both land on choices.",
+   "unlike": "b-linear-inequalities-0103 and b-linear-inequalities-0131 find an extreme coordinate where two slanted lines meet. b-linear-inequalities-0109 and b-linear-inequalities-0128 ask for the greatest value of a sum or a coordinate. Here the answer is a full range and the endpoint is what separates the best two choices.",
+   "review": {
+    "ok": true,
+    "note": "Checked numerically: x just above 4 is possible and x = 4 is not. The endpoint is the real decision. A Desmos graph shows the corner but the student must still read the dashed boundary, so level 2 is right."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1032",
+   "replaces": "b-linear-inequalities-0239",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the least starting amount when a percent is lost and part of the goal is already met.",
+   "stem": "What is the least mass, in kilograms, of fresh tea leaves the grower must dry to reach this goal?",
+   "setup": "No passage. Prompt: 'When fresh tea leaves are dried, they lose $76\\%$ of their mass. A grower already has $6$ kilograms of dried tea leaves and wants to have at least $36$ kilograms of dried tea leaves in total.' then the stem. Answer: 125, no other accepted forms.",
+   "solution": "Leaves that lose 76% of their mass keep 24% of it, so f kilograms of fresh leaves give 0.24f kilograms of dried leaves. The grower needs 6 + 0.24f >= 36, so 0.24f >= 30 and f >= 125. The least mass is 125 kilograms. Check: 125 kilograms lose 95 kilograms and leave 30, and 30 + 6 = 36.",
+   "traps": [
+    "forgets the 6 kilograms already dried, 36/0.24 → 150",
+    "adds 76% to the 30 kilograms needed, taking the percent of the dried mass instead of the fresh mass → 52.8",
+    "divides by the percent lost instead of the percent kept, 30/0.76 → 39.47"
+   ],
+   "why_this_level": "Three short steps: the percent kept, the amount still needed, then a division. The tempting route takes 76% of the wrong mass.",
+   "unlike": "b-linear-inequalities-1007 adds a percent and a fee to a price. b-linear-inequalities-1020 compares two percent charges. b-percentages-0247 compares two water contents. Here a percent is lost, and the goal is partly met at the start.",
+   "review": {
+    "ok": true,
+    "note": "Computed 30/0.24 = 125; traps 150, 52.8 and 39.47 confirmed. A 76% loss of mass is realistic for tea. One right answer."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1033",
+   "replaces": "b-linear-inequalities-0193",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Combine a lower bound on one total with an upper bound on another to bound the single value removed.",
+   "stem": "Which inequality represents all possible values of $m$?",
+   "setup": "No passage. Prompt: 'The mean mass of the $10$ parcels on a cart is at least $12$ kilograms. When one parcel with a mass of $m$ kilograms is removed from the cart, the mean mass of the remaining $9$ parcels is at most $11$ kilograms.' then the stem. Choices: $m \\ge 21$ (key); $m \\le 21$; $m \\ge 13$; $m \\ge 10$.",
+   "solution": "The total mass of the 10 parcels is at least 10(12) = 120 kilograms. The total mass of the other 9 parcels is at most 9(11) = 99 kilograms. The removed parcel is the first total minus the second. This difference is least when the first total is least and the second is greatest: 120 - 99 = 21. So m >= 21. Every such value is possible: with nine 11-kilogram parcels and m >= 21, the mean of all 10 is (99 + m)/10 >= 12.",
+   "traps": [
+    "finds 120 and 99 and subtracts, but takes the 'at most' of the second statement as the direction for m → $m \\le 21$",
+    "works with the means only: they differ by 1, so the removed parcel must be at least 1 more than the mean of 12 → $m \\ge 13$",
+    "multiplies both means by 10, 10(12) - 10(11), forgetting that only 9 parcels remain → $m \\ge 10$"
+   ],
+   "why_this_level": "Two linked ideas (mean times count gives a total, and least minus greatest gives the least difference) and a number of items that changes. The shortcut that fails: comparing the two means directly gives 13. The student must also decide the direction from two opposite inequalities. The arithmetic is one line.",
+   "unlike": "b-linear-inequalities-0236 drops the lowest of six known scores, and b-linear-inequalities-0009 and c-linear-inequalities-006 add a fourth score to three known ones. b-one-variable-data-0190 has two equations about removed values. Here no individual value is known and both facts are inequalities in opposite directions.",
+   "review": {
+    "ok": true,
+    "note": "Computed 120 - 99 = 21, and every m >= 21 can occur (nine 11 kg parcels). Comparing the two means gives 13, a listed choice, so the shortcut fails. Desmos doesn't help. No similar item in the skill or in one-variable-data."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1034",
+   "replaces": "b-linear-inequalities-0199",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Turn a solution set for $f(x) > g(x)$ into the zero of the linear difference $f(x) - g(x)$, then find another value of the difference.",
+   "stem": "What is the value of $g(12) - f(12)$?",
+   "setup": "No passage. Prompt: 'For the linear functions $f$ and $g$, the inequality $f(x) > g(x)$ is true for all values of $x$ less than $5$ and for no other values of $x$. If $f(0) = g(0) + 15$,' then: 'what is the value of $g(12) - f(12)$?' as the end of the same sentence. Answer: 21, no other accepted forms. Don't give rules or slopes for f or g.",
+   "solution": "Let d(x) = f(x) - g(x). The difference of two linear functions is linear. f(x) > g(x) means d(x) > 0, and this holds only for x < 5, so d(5) = 0. Also d(0) = 15. The slope of d is (0 - 15)/(5 - 0) = -3, so d(x) = 15 - 3x. Then d(12) = 15 - 36 = -21, so g(12) - f(12) = 21. Check with one pair: f(x) = 15 and g(x) = 3x give f(x) > g(x) exactly when x < 5, and g(12) - f(12) = 36 - 15 = 21.",
+   "traps": [
+    "finds that the gap changes by 3 for each unit and multiplies by 12, forgetting that the gap starts at 15 on the other side → 36",
+    "assumes the gap between the functions stays the same → 15",
+    "finds d(12) correctly but gives f(12) - g(12), or loses track of which function is greater → -21"
+   ],
+   "why_this_level": "A solution set must be turned into an equation (the functions are equal at x = 5), and the student must see that only the difference matters, since f and g can't be found. The shortcut that fails: scaling the change of 3 per unit to x = 12 gives 36, because the gap closes before it opens again the other way. Desmos can't graph f or g from the prompt.",
+   "unlike": "b-linear-functions-0218 gives rules with a constant a and asks for a. b-linear-inequalities-0231 and b-linear-inequalities-0216 find a coefficient from a solution set. b-linear-inequalities-1012 reads the sign of one function from its intercepts. The East and West crew blueprint in this batch gives full data for both lines; here neither line can be found.",
+   "review": {
+    "ok": true,
+    "note": "Computed d(x) = 15 - 3x, d(12) = -21, answer 21. The value is the same for every such f and g. 'For no other values of x' forces equality at 5. linear-functions-0218 shares only the first idea (equal at the endpoint). Level 3 is honest."
+   }
+  }
+ ]
+}

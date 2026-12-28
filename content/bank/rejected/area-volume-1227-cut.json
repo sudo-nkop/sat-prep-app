@@ -1,0 +1,750 @@
+{
+ "questions": [
+  {
+   "id": "c-area-volume-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A rectangle has a length of 12 centimeters and a width of 5 centimeters. What is its area, in square centimeters?",
+   "choices": {
+    "A": "$60$",
+    "B": "$17$",
+    "C": "$34$",
+    "D": "$120$"
+   },
+   "answer": "A",
+   "explanation": "The area of a rectangle is length times width: $12 \\times 5 = 60$ square centimeters. Area counts the unit squares that fit inside the rectangle, so it is a product, not a sum.",
+   "rationales": {
+    "B": "This adds the length and width instead of multiplying them.",
+    "C": "This is the perimeter, $2(12 + 5)$, not the area.",
+    "D": "This doubles the area, as if two rectangles were being measured."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Bare one-step rectangle area, 12 by 5. b-area-volume-0001 asks the same one-step length-times-width question with 12 by 9 and gives it a context."
+  },
+  {
+   "id": "c-area-volume-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A triangle has a base of 14 meters and a height of 9 meters. What is the area of the triangle, in square meters?",
+   "type": "free-response",
+   "answer": "63",
+   "explanation": "The area of a triangle is $\\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 14 \\times 9 = 63$ square meters. The height must be measured perpendicular to the base.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Bare one-step triangle area with base 14 and height 9. b-area-volume-0046 is the same half-base-times-height step with base 16 and the same height, 9."
+  },
+  {
+   "id": "c-area-volume-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A cube has edges of length 4 feet. What is the total surface area of the cube, in square feet?",
+   "choices": {
+    "A": "$96$",
+    "B": "$48$",
+    "C": "$16$",
+    "D": "$64$"
+   },
+   "answer": "A",
+   "explanation": "A cube has 6 congruent square faces. Each face has area $4^2 = 16$ square feet, so the total surface area is $6 \\times 16 = 96$ square feet.",
+   "rationales": {
+    "B": "This counts only 3 faces, as if half the cube were visible.",
+    "C": "This is the area of just one face.",
+    "D": "This is the volume, $4^3 = 64$ cubic feet, not the surface area."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Surface area of a cube from its edge, 6 times 4 squared. b-area-volume-0008 is the same single step with edge 5 and a wrapping-paper context, and b-area-volume-0019 repeats the step after finding the edge."
+  },
+  {
+   "id": "c-area-volume-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A square has a perimeter of 36 inches. What is the area of the square, in square inches?",
+   "type": "free-response",
+   "answer": "81",
+   "explanation": "A square has four equal sides, so each side is $\\frac{36}{4} = 9$ inches. The area of a square is the side length squared: $9^2 = 81$ square inches.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Square with perimeter 36, find the area, 81. b-area-volume-0011 is the same problem with the same numbers and the same answer: 36 meters of fencing around a square garden."
+  },
+  {
+   "id": "b-area-volume-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "The volume of sphere $P$ is $\\frac{64}{125}$ times the volume of sphere $Q$. The surface area of sphere $Q$ is $100\\pi$ square centimeters. What is the surface area, in square centimeters, of sphere $P$?",
+   "choices": {
+    "A": "$64\\pi$",
+    "B": "$80\\pi$",
+    "C": "$51.2\\pi$",
+    "D": "$156.25\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This multiplies by the radius ratio $\\frac{4}{5}$, but surface area scales by the square of the radius ratio.",
+    "C": "This multiplies by the volume ratio $\\frac{64}{125}$ directly, treating surface area as if it scaled like volume.",
+    "D": "This uses the square of the radius ratio upside down, making sphere $P$ larger even though it has the smaller volume."
+   },
+   "explanation": "All spheres are similar. The radius ratio is $\\sqrt[3]{\\frac{64}{125}} = \\frac{4}{5}$, so the ratio of surface areas is $\\left(\\frac{4}{5}\\right)^2 = \\frac{16}{25}$. The surface area of sphere $P$ is $\\frac{16}{25} \\times 100\\pi = 64\\pi$ square centimeters.",
+   "source": "original",
+   "reject_reason": "[template] Third question with the same steps: cube-root a volume ratio, square it, scale a surface area, with the same three distractors. The similar-cylinders and can-label versions stay; this one is the barest, since it hands over the volume ratio with perfect cubes."
+  },
+  {
+   "id": "b-area-volume-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, the points $(-2, -1)$, $(6, 4)$, $(5, -2)$, and $(1, 5)$ are the four vertices of a convex quadrilateral. What is the area of the quadrilateral?",
+   "choices": {
+    "A": "$76$",
+    "B": "$20$",
+    "C": "$1$",
+    "D": "$38$"
+   },
+   "answer": "D",
+   "explanation": "The points are not listed in order around the shape. Going around, the order is $(-2, -1)$, $(5, -2)$, $(6, 4)$, $(1, 5)$. Enclose them in the rectangle from $x = -2$ to $x = 6$ and $y = -2$ to $y = 5$, with area $8 \\times 7 = 56$. Remove the four right-triangle corners outside the quadrilateral: $\\frac{1}{2}(1)(7) = 3.5$, $\\frac{1}{2}(1)(6) = 3$, $\\frac{1}{2}(1)(5) = 2.5$, and $\\frac{1}{2}(3)(6) = 9$, which total $18$. The area is $56 - 18 = 38$. The shoelace formula on the ordered vertices also gives $38$.",
+   "rationales": {
+    "A": "This applies the shoelace formula in the correct order but leaves off the factor of $\\frac{1}{2}$.",
+    "B": "This subtracts the full rectangles $1 \\times 7$, $1 \\times 6$, $1 \\times 5$, and $3 \\times 6$ from the enclosing rectangle instead of the triangles that are half of them.",
+    "C": "This uses the shoelace formula in the listed order, which traces a path that crosses itself, so positive and negative pieces nearly cancel."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A worksheet drill: four vertices listed in scrambled order as a trap, then a five-part box-and-triangles subtraction. The difficulty is tidy bookkeeping, not an idea, and choices 76 and 1 only arise from misusing the shoelace formula, which the SAT does not expect."
+  },
+  {
+   "id": "b-area-volume-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, what is the area of the region consisting of all points $(x, y)$ that satisfy all three of the inequalities $y \\le 2 - |x|$, $y \\ge 2|x| - 4$, and $y \\ge -2$?",
+   "choices": {
+    "A": "$16$",
+    "B": "$14$",
+    "C": "$12$",
+    "D": "$10$"
+   },
+   "answer": "D",
+   "explanation": "The first two inequalities bound a kite. The graphs $y = 2 - |x|$ and $y = 2|x| - 4$ meet where $2 - |x| = 2|x| - 4$, so $|x| = 2$ and $y = 0$; the kite's other vertices are $(0, 2)$ and $(0, -4)$. Its diagonals are $4$ and $6$, so its area is $\\frac{1}{2}(4)(6) = 12$. The condition $y \\ge -2$ cuts off the bottom tip: $y = 2|x| - 4$ reaches $y = -2$ at $|x| = 1$, so the removed triangle has vertices $(-1, -2)$, $(1, -2)$, and $(0, -4)$ and area $\\frac{1}{2}(2)(2) = 2$. The region's area is $12 - 2 = 10$.",
+   "rationales": {
+    "A": "This ignores $y \\ge 2|x| - 4$, finding the triangle bounded by $y = 2 - |x|$ and $y = -2$, with base $8$ and height $4$.",
+    "B": "This adds the tip below $y = -2$ to the kite instead of removing it.",
+    "C": "This is the area of the whole kite; it ignores that $y \\ge -2$ removes the bottom tip."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Area of a region bounded by three inequalities, two with absolute values, is a contest set-up that the SAT never uses. Desmos draws the region at once, so what remains is cutting a tip off a kite."
+  },
+  {
+   "id": "b-area-volume-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "An isosceles triangle has two sides of length $10$ inches and an area of $48$ square inches. What is the greatest possible perimeter of the triangle, in inches?",
+   "choices": {
+    "A": "$36$",
+    "B": "$32$",
+    "C": "$28$",
+    "D": "$26$"
+   },
+   "answer": "A",
+   "explanation": "Let the third side be $2x$; the height to it splits the triangle into two right triangles with legs $x$ and $h$ and hypotenuse $10$. Then $x^2 + h^2 = 100$ and the area is $\\frac{1}{2}(2x)h = xh = 48$. So $(x + h)^2 = 100 + 96 = 196$ and $(x - h)^2 = 100 - 96 = 4$, giving $\\{x, h\\} = \\{8, 6\\}$. Two triangles work: $x = 6$ (third side $12$, perimeter $32$) or $x = 8$ (third side $16$, perimeter $36$). The greatest possible perimeter is $36$ inches.",
+   "rationales": {
+    "B": "This finds only the triangle with height $8$ and third side $12$, missing that $x = 8$, $h = 6$ also gives an area of $48$.",
+    "C": "This uses the half-base $8$ as the whole third side, forgetting to double it.",
+    "D": "This uses the half-base $6$ as the third side, forgetting to double it, and also misses the larger triangle."
+   },
+   "source": "original",
+   "reject_reason": "[template] The work is the system x^2 + h^2 = 100 and xh = 48, exactly the one in b-area-volume-0159 (hypotenuse 10, area 24), and b-area-volume-0151 repeats it with 13 and 60. The only addition is comparing two cases for a greatest perimeter, which is contest-like."
+  },
+  {
+   "id": "b-area-volume-0211",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "In the $xy$-plane, a rectangle has vertices $(0, 0)$, $(8, 0)$, $(8, 6)$, and $(0, 6)$. The line $y = mx$, where $m$ is a positive constant, divides the rectangle into two regions, and the area of one region is $3$ times the area of the other. What is the sum of all possible values of $m$?",
+   "choices": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{15}{8}$",
+    "C": "$\\frac{13}{8}$",
+    "D": "$\\frac{3}{2}$"
+   },
+   "answer": "B",
+   "explanation": "The rectangle's area is $48$, so the smaller region has area $12$ and the larger has area $36$. The line passes through the corner $(0,0)$, so the smaller region is a triangle, and its shape depends on where the line leaves the rectangle. The line hits the corner $(8,6)$ when $m=\\frac{3}{4}$. If $m\\le\\frac{3}{4}$, the line leaves through the right side at $(8,8m)$, and the triangle with vertices $(0,0)$, $(8,0)$, $(8,8m)$ has area $\\frac{1}{2}(8)(8m)=32m$; setting $32m=12$ gives $m=\\frac{3}{8}$, which is less than $\\frac{3}{4}$. If $m\\ge\\frac{3}{4}$, the line leaves through the top at $\\left(\\frac{6}{m},6\\right)$, and the triangle with vertices $(0,0)$, $(0,6)$, $\\left(\\frac{6}{m},6\\right)$ has area $\\frac{18}{m}$; setting $\\frac{18}{m}=12$ gives $m=\\frac{3}{2}$, which is greater than $\\frac{3}{4}$. Both cases work, so the sum is $\\frac{3}{8}+\\frac{3}{2}=\\frac{15}{8}$.",
+   "rationales": {
+    "A": "This is only the value from the case where the line exits through the right side; the line can also exit through the top.",
+    "C": "This makes the smaller region one-third of the rectangle (area $16$) instead of one-fourth, giving $\\frac{1}{2}$ and $\\frac{9}{8}$.",
+    "D": "This is only the value from the case where the line exits through the top; the right-side case also works."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Contest case-chasing: the line may leave through the right side or the top, each case needs its own area formula and range check, and the stem then asks for the sum of all possible slopes. The two partial answers are choices only to punish a missed case."
+  },
+  {
+   "id": "b-area-volume-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "Each side of a square tile is decreased by $20\\%$ to make a smaller square tile. By what percent does the area of the tile decrease?",
+   "choices": {
+    "A": "$20\\%$",
+    "B": "$36\\%$",
+    "C": "$40\\%$",
+    "D": "$64\\%$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This assumes area changes by the same percent as the side; area depends on the side squared.",
+    "C": "This doubles the $20\\%$ decrease, but the new area is $0.8 \\times 0.8 = 0.64$ of the original, not $0.6$.",
+    "D": "This is the new area as a percent of the original area; the decrease is $100\\% - 64\\%$."
+   },
+   "explanation": "If the original side is $s$, the new side is $0.8s$, so the new area is $(0.8s)^2 = 0.64s^2$. The new area is $64\\%$ of the original, so the area decreases by $100\\% - 64\\% = 36\\%$. For example, a $10$-inch tile ($100$ square inches) becomes $8$ inches ($64$ square inches).",
+   "source": "original",
+   "reject_reason": "[near-duplicate] b-percentages-0159 is the same question almost word for word: a square tile, each side decreased by 30% instead of 20%, percent decrease in area. Squaring 0.7 instead of 0.8 is the only change, so a student who has done one has done the other, and the percent-change idea belongs in percentages."
+  },
+  {
+   "id": "b-area-volume-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A rectangular swimming pool is $25$ meters long and $10$ meters wide, and the water has a uniform depth of $2$ meters. A pump removes water at a constant rate of $2{,}500$ liters per minute. How many minutes will it take the pump to empty the pool? ($1$ cubic meter $= 1{,}000$ liters)",
+   "type": "free-response",
+   "answer": "200",
+   "explanation": "The water's volume is $25 \\times 10 \\times 2 = 500$ cubic meters, which is $500 \\times 1{,}000 = 500{,}000$ liters. At $2{,}500$ liters per minute, the pump needs $500{,}000 \\div 2{,}500 = 200$ minutes to empty the pool.",
+   "source": "original",
+   "reject_reason": "[template] Prism volume, convert to liters, divide by a flow rate: the same three steps as the aquarium that fills (0094) and the aquarium that drains (0095), with only the pool story and numbers new. The trough in b-area-volume-0153 is a further copy, and this item adds no decision that the others lack."
+  },
+  {
+   "id": "b-area-volume-0005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circle has a radius of $6$. What is the area of the circle?",
+   "choices": {
+    "A": "$12\\pi$",
+    "B": "$36\\pi$",
+    "C": "$144\\pi$",
+    "D": "$6\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the circumference, $2\\pi r = 12\\pi$, which is the distance around the circle, not its area.",
+    "C": "This squares the diameter, $12^2 = 144$, instead of squaring the radius in $\\pi r^2$.",
+    "D": "This multiplies the radius by $\\pi$ without squaring it, so it leaves out a factor of $6$."
+   },
+   "explanation": "The area of a circle is $A = \\pi r^2$. With $r = 6$, the area is $\\pi(6)^2 = 36\\pi$. Be careful not to use the circumference formula $2\\pi r$ or the diameter in place of the radius.",
+   "source": "original",
+   "reject_reason": "[template] Bare one-step 'radius given, find the area of the circle'. b-circles-0001 asks exactly this with radius 7 instead of 6, and c-circles-001 and b-circles-0002 ask it again from a diameter, so this copy adds nothing."
+  },
+  {
+   "id": "b-area-volume-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A carpenter is attaching decorative trim around the edge of a circular tabletop. The tabletop has a diameter of $42$ inches. What length of trim, in inches, is needed to go around the edge exactly once?",
+   "choices": {
+    "A": "$21\\pi$",
+    "B": "$42\\pi$",
+    "C": "$441\\pi$",
+    "D": "$84\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This multiplies the radius by $\\pi$; the circumference is $\\pi d$ or $2\\pi r$, which is twice this value.",
+    "C": "This is the area of the tabletop, $\\pi(21)^2$, but trim around the edge measures the circumference.",
+    "D": "This treats $42$ as the radius and computes $2\\pi(42)$, doubling the correct circumference."
+   },
+   "explanation": "The trim follows the edge of the circle, so its length is the circumference. Using $C = \\pi d$ with $d = 42$ inches gives $C = 42\\pi$ inches, which is about $132$ inches.",
+   "source": "original",
+   "reject_reason": "[template] One-step circumference from a diameter (multiply 42 by pi). b-circles-0004 (diameter 26, answer as k pi) and b-circles-0017 (plate of diameter 11) are the same single step with a different object and number."
+  },
+  {
+   "id": "b-area-volume-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circle has a circumference of $14\\pi$. What is the area of the circle?",
+   "choices": {
+    "A": "$196\\pi$",
+    "B": "$14\\pi$",
+    "C": "$49\\pi$",
+    "D": "$98\\pi$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This treats $14$ as the radius; from $2\\pi r = 14\\pi$ the radius is actually $7$.",
+    "B": "This repeats the circumference value, but area and circumference are equal only when the radius is $2$.",
+    "D": "This multiplies the diameter by the radius, $14 \\times 7$, instead of squaring the radius."
+   },
+   "explanation": "Use the circumference to find the radius first: $2\\pi r = 14\\pi$, so dividing both sides by $2\\pi$ gives $r = 7$. Then the area is $\\pi r^2 = \\pi(7)^2 = 49\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Word for word the same question as b-circles-0008, with a circumference of 14 pi in place of 12 pi; the two steps are identical and two of the three wrong choices (radius taken as 14, circumference repeated) come from the same mistakes."
+  },
+  {
+   "id": "b-area-volume-0020",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A circular garden has a radius of $5$ meters. Flexible edging will be placed once around the entire edge of the garden. To the nearest whole meter, how many meters of edging are needed?",
+   "type": "free-response",
+   "answer": "31",
+   "explanation": "The edging follows the circumference, $C = 2\\pi r = 2\\pi(5) = 10\\pi$ meters. Since $\\pi \\approx 3.1416$, $10\\pi \\approx 31.42$ meters, which rounds to $31$ meters.",
+   "source": "original",
+   "reject_reason": "[template] One-step circumference from a radius, with rounding as the only addition. b-circles-0011 (track of radius 50, decimal answer), b-circles-0010 (minute hand of 6 inches) and b-circles-0003 (radius 9) already test exactly this step."
+  },
+  {
+   "id": "b-area-volume-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A rectangular pool is $20$ meters long and $12$ meters wide. A walkway of uniform width $x$ meters surrounds the pool. The pool and walkway together cover a rectangular region with a total area of $384$ square meters. What is the value of $x$?",
+   "type": "free-response",
+   "answer": "2",
+   "explanation": "The outer rectangle measures $(20 + 2x)$ by $(12 + 2x)$, so $(20 + 2x)(12 + 2x) = 384$. Expanding gives $240 + 64x + 4x^2 = 384$, so $4x^2 + 64x - 144 = 0$, or $x^2 + 16x - 36 = 0$. This factors as $(x + 18)(x - 2) = 0$. A width cannot be negative, so $x = 2$. Check: $24 \\times 16 = 384$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same story and same equation as b-nonlinear-equations-0078: a rectangular pool, a walkway of uniform width x, a total area, find x. The pool there is 10 by 6 and here it is 20 by 12, exactly doubled, and the answer is 2 in both."
+  },
+  {
+   "id": "b-area-volume-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "The length of a rectangular tile is $5$ centimeters more than its width. The area of the tile is $84$ square centimeters. What is the perimeter of the tile, in centimeters?",
+   "choices": {
+    "A": "$38$",
+    "B": "$19$",
+    "C": "$12$",
+    "D": "$58$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This is the sum of one length and one width, $12 + 7$; the perimeter includes each side twice.",
+    "C": "This is the length of the tile, not its perimeter; the question asks for the distance around the tile.",
+    "D": "This takes the magnitude of the rejected root, $12$, as the width and $17$ as the length; those dimensions give an area of $204$, not $84$."
+   },
+   "explanation": "Let the width be $w$, so the length is $w + 5$. Then $w(w + 5) = 84$, so $w^2 + 5w - 84 = 0$, which factors as $(w + 12)(w - 7) = 0$. Since $w > 0$, $w = 7$ and the length is $12$. The perimeter is $2(7 + 12) = 38$ centimeters.",
+   "source": "original",
+   "reject_reason": "[template] One dimension exceeds the other by a constant, the area is given, solve the factorable quadratic. b-nonlinear-equations-0014 (rectangle, 3 more, area 40) and b-area-volume-0072 (triangle, 4 more, area 30) already do exactly this; the perimeter at the end adds only a sum."
+  },
+  {
+   "id": "b-area-volume-0064",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A circle has a radius of $9$. A sector of the circle has a central angle of $80^\\circ$. What is the area of the sector?",
+   "choices": {
+    "A": "$4\\pi$",
+    "B": "$18\\pi$",
+    "C": "$72\\pi$",
+    "D": "$36\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is the length of the sector's arc, $\\frac{80}{360}(18\\pi)$, not the area of the sector.",
+    "C": "This uses the diameter, $18$, in place of the radius, so the area is four times too large.",
+    "D": "This uses $\\frac{80}{180}$ as the fraction of the circle, as if a full circle measured $180^\\circ$ instead of $360^\\circ$."
+   },
+   "explanation": "A sector's area is the fraction $\\frac{\\text{central angle}}{360^\\circ}$ of the circle's area. The circle's area is $\\pi(9)^2 = 81\\pi$, and $\\frac{80}{360} = \\frac{2}{9}$. So the sector's area is $\\frac{2}{9}(81\\pi) = 18\\pi$.",
+   "source": "original",
+   "reject_reason": "[template, wrong-skill] Bare sector area from a radius and an angle in degrees, already asked by b-circles-0062 (radius 6, 150 degrees) and b-area-volume-0076 (radius 15, 120 degrees). Sector area is also a Circles skill, not Area and Volume."
+  },
+  {
+   "id": "b-area-volume-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "Right triangle $PQR$ has a right angle at $R$, with $PR = 6$ inches and $QR = 8$ inches. The triangle is rotated completely around the line that passes through $Q$ and is parallel to side $PR$. What is the volume, in cubic inches, of the solid that is formed?",
+   "choices": {
+    "A": "$128\\pi$",
+    "B": "$256\\pi$",
+    "C": "$384\\pi$",
+    "D": "$96\\pi$"
+   },
+   "answer": "B",
+   "explanation": "The axis passes through $Q$ and is parallel to $PR$, so side $QR$ is perpendicular to it and $R$ and $P$ are both $8$ inches from it. Side $PR$ sweeps out the curved side of a cylinder with radius $8$ and height $6$, and the hypotenuse $PQ$, which runs from the axis at $Q$ out to $P$, sweeps out a cone with its tip at $Q$, radius $8$, and height $6$. The solid is the cylinder with that cone removed. The cylinder's volume is $\\pi(8^2)(6)=384\\pi$, and the cone's is $\\frac{1}{3}\\pi(8^2)(6)=128\\pi$, so the solid's volume is $384\\pi-128\\pi=256\\pi$ cubic inches.",
+   "rationales": {
+    "A": "This is the volume of the cone that is hollowed out, which is the region the triangle does not sweep through.",
+    "C": "This is the volume of the whole cylinder; it does not remove the cone-shaped hollow around the axis.",
+    "D": "This rotates the triangle around side $QR$, giving a cone of radius $6$ and height $8$, which uses the wrong axis."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rotating a triangle about an outside line through a vertex is a calculus-style solid of revolution that the SAT does not ask for. All the difficulty is picturing the solid; after that it is only a cylinder minus a cone of the same radius and height, which b-area-volume-0129 already tests in the exam's own form."
+  },
+  {
+   "id": "b-area-volume-0235",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A closed rectangular box is $40$ centimeters long, $30$ centimeters wide, and $20$ centimeters tall, and it rests on its $40$-by-$30$ face. Inside the box, a solid metal cube with edges $10$ centimeters long sits on the bottom, and water fills the box to a depth of $8$ centimeters. The box is then turned so that it rests on a $30$-by-$20$ face, with the cube again flat on the bottom and no water lost. What is the new depth of the water, in centimeters?",
+   "choices": {
+    "A": "$16$",
+    "B": "$\\frac{44}{3}$",
+    "C": "$\\frac{43}{3}$",
+    "D": "$\\frac{49}{3}$"
+   },
+   "answer": "D",
+   "explanation": "At first the water is only $8$ centimeters deep, so it covers just the bottom $8$ centimeters of the cube. The water's volume is $40(30)(8)-10(10)(8)=9{,}600-800=8{,}800$ cubic centimeters. After the box is turned, the base is $30$ by $20$, an area of $600$ square centimeters. If the new depth $d$ is at least $10$, the cube is fully under water and takes up $1{,}000$ cubic centimeters, so $600d-1{,}000=8{,}800$ and $d=\\frac{9{,}800}{600}=\\frac{49}{3}\\approx16.3$. This is at least $10$, as assumed, and is less than the new height of $40$, so the new depth is $\\frac{49}{3}$ centimeters.",
+   "rationales": {
+    "A": "This ignores the cube completely, dividing $9{,}600$ by $600$, but the cube displaces different amounts of water before and after.",
+    "B": "This removes the cube's partial volume at the start but forgets that the fully submerged cube still takes up space after the turn.",
+    "C": "This subtracts the whole cube's volume at the start, though only its bottom $8$ centimeters were under water then."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, wrong-explanation] A story with too many conditions: box dimensions, a partly submerged cube, a turn onto a new face, the cube landing flat again, and a depth case to check, all ending in 9800/600. The difficulty is bookkeeping, not an idea. The rationale for 43/3 is also incomplete, because subtracting the whole cube at the start gives 43/3 only if the cube is then forgotten after the turn."
+  },
+  {
+   "id": "c-area-volume-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A right circular cylinder has a radius of 3 inches and a height of 10 inches. What is its volume, in cubic inches?",
+   "choices": {
+    "A": "$90\\pi$",
+    "B": "$30\\pi$",
+    "C": "$60\\pi$",
+    "D": "$900\\pi$"
+   },
+   "answer": "A",
+   "explanation": "The volume of a cylinder is $V = \\pi r^2 h$. Substituting gives $V = \\pi (3)^2 (10) = \\pi \\cdot 9 \\cdot 10 = 90\\pi$ cubic inches.",
+   "rationales": {
+    "B": "This uses $r$ instead of $r^2$: $\\pi \\cdot 3 \\cdot 10$.",
+    "C": "This is the lateral surface area, $2\\pi r h$, not the volume.",
+    "D": "This squares the product $3 \\times 10$ instead of squaring only the radius."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Substitute into the cylinder volume formula. Same one-step form. 0035 gives a diameter, so it includes everything in c-area-volume-002 plus the usual slip. 0034 and 0051 cover the reverse."
+  },
+  {
+   "id": "b-area-volume-0001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A rectangular vegetable garden is $12$ feet long and $9$ feet wide. What is the area of the garden, in square feet?",
+   "choices": {
+    "A": "$42$",
+    "B": "$21$",
+    "C": "$108$",
+    "D": "$216$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This is the perimeter, $2(12)+2(9)=42$ feet, which measures the distance around the garden rather than the space inside it.",
+    "B": "This adds the length and width, $12+9=21$, instead of multiplying them to find the area of the rectangle.",
+    "D": "This doubles the correct product, as if the area formula for a rectangle were $2\\ell w$ instead of $\\ell w$."
+   },
+   "explanation": "The area of a rectangle is length times width. The garden is $12$ feet by $9$ feet, so its area is $12 \\times 9 = 108$ square feet. Perimeter would add the sides, but the question asks for the space covered.",
+   "source": "original",
+   "reject_reason": "[template] Area of a triangle or rectangle from a base and height that are both stated. 0046 is half of 16 times 9 with nothing to decide, while 0002 reads the base and height from coordinates and 0016 halves a rectangle. 0001 is 12 times 9, which is below exam level; 0017 needs the length worked out first."
+  },
+  {
+   "id": "b-area-volume-0007",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A rectangular fish tank is $30$ inches long, $12$ inches wide, and $16$ inches tall. What is the volume of the tank, in cubic inches?",
+   "type": "free-response",
+   "answer": "5760",
+   "explanation": "The volume of a rectangular prism is length times width times height. For this tank, $V = 30 \\times 12 \\times 16 = 360 \\times 16 = 5{,}760$ cubic inches.",
+   "source": "original",
+   "reject_reason": "[template] Multiply three given edges to get the volume of a rectangular tank or box. 0007 is the bare product. 0012 makes the student choose water depth over tank height, 0024 compares two boxes and 0041 converts to liters, so each already contains 0007 with a decision added."
+  },
+  {
+   "id": "b-area-volume-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A right circular cone has a base radius of $3$ and a height of $8$. What is the volume of the cone?",
+   "choices": {
+    "A": "$72\\pi$",
+    "B": "$24\\pi$",
+    "C": "$96\\pi$",
+    "D": "$8\\pi$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This is $\\pi r^2 h$, the volume of a cylinder; it leaves out the factor of $\\frac{1}{3}$ in the cone formula.",
+    "C": "This uses $6$, the diameter, in place of the radius, giving $\\frac{1}{3}\\pi(6)^2(8)$.",
+    "D": "This forgets to square the radius, computing $\\frac{1}{3}\\pi(3)(8)$ instead of $\\frac{1}{3}\\pi(3)^2(8)$."
+   },
+   "explanation": "The volume of a cone is $V = \\frac{1}{3}\\pi r^2 h$. With $r = 3$ and $h = 8$, $V = \\frac{1}{3}\\pi(9)(8) = \\frac{1}{3}(72\\pi) = 24\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Substitute a given radius and height into the cone volume formula. Same one-step form with no twist in either. 0048 has a natural context, so it stays as the single direct cone question; 0042 covers the reverse."
+  },
+  {
+   "id": "b-area-volume-0046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 1,
+   "prompt": "A flower bed is shaped like a triangle with a base of $16$ feet and a height of $9$ feet. What is the area of the flower bed, in square feet?",
+   "choices": {
+    "A": "$144$",
+    "B": "$72$",
+    "C": "$25$",
+    "D": "$36$"
+   },
+   "answer": "B",
+   "rationales": {
+    "A": "This multiplies base by height but forgets the $\\frac{1}{2}$ in the triangle area formula.",
+    "C": "This adds the base and height, $16 + 9$, instead of using $\\frac{1}{2}bh$.",
+    "D": "This takes half of the product twice, dividing $144$ by $4$ instead of by $2$."
+   },
+   "explanation": "The area of a triangle is $A = \\frac{1}{2}bh$. With $b = 16$ and $h = 9$, $A = \\frac{1}{2}(16)(9) = \\frac{1}{2}(144) = 72$ square feet.",
+   "source": "original",
+   "reject_reason": "[template] Area of a triangle or rectangle from a base and height that are both stated. 0046 is half of 16 times 9 with nothing to decide, while 0002 reads the base and height from coordinates and 0016 halves a rectangle. 0001 is 12 times 9, which is below exam level; 0017 needs the length worked out first."
+  },
+  {
+   "id": "b-area-volume-0075",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "Cylinder $Q$ is similar to cylinder $P$. The lateral surface area of cylinder $Q$ is $\\frac{9}{4}$ times the lateral surface area of cylinder $P$. If the volume of cylinder $P$ is $32\\pi$ cubic inches, what is the volume of cylinder $Q$, in cubic inches?",
+   "choices": {
+    "A": "$108\\pi$",
+    "B": "$72\\pi$",
+    "C": "$48\\pi$",
+    "D": "$364.5\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This multiplies the volume by the area ratio $\\frac{9}{4}$; volumes scale by the cube of the length ratio, not by the area ratio.",
+    "C": "This finds the length ratio $\\frac{3}{2}$ correctly but multiplies the volume by it once instead of cubing it.",
+    "D": "This cubes the area ratio $\\frac{9}{4}$; the area ratio must first be square-rooted to get the length ratio."
+   },
+   "explanation": "For similar solids, the ratio of areas is the square of the length ratio. Since $\\frac{9}{4} = \\left(\\frac{3}{2}\\right)^2$, every length of $Q$ is $\\frac{3}{2}$ times that of $P$. Volumes scale by the cube: $\\left(\\frac{3}{2}\\right)^3 = \\frac{27}{8}$. So the volume of $Q$ is $\\frac{27}{8}(32\\pi) = 108\\pi$ cubic inches.",
+   "source": "original",
+   "reject_reason": "[template] Similar solids: take the square root of an area ratio, then cube it to get the volume. 0075 and PR 0237 use the same linear ratio (3 to 2), the same direction and the same numerical answer (108), so doing one is doing the other. 0122 gives the two areas themselves, and 0166 has an irrational scale factor with no lengths given."
+  },
+  {
+   "id": "b-area-volume-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An empty aquarium shaped like a rectangular prism is $60$ centimeters long, $30$ centimeters wide, and $40$ centimeters tall. It is filled with water at a constant rate of $2$ liters per minute. How many minutes will it take to fill the aquarium completely? ($1$ liter $= 1{,}000$ cubic centimeters)",
+   "choices": {
+    "A": "$36{,}000$",
+    "B": "$144$",
+    "C": "$36$",
+    "D": "$360$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This divides the volume in cubic centimeters by $2$ without first converting cubic centimeters to liters.",
+    "B": "This multiplies the $72$ liters by the rate instead of dividing the volume by the rate.",
+    "D": "This converts with $1$ liter $= 100$ cubic centimeters, which makes the volume ten times too large."
+   },
+   "explanation": "The aquarium's volume is $60 \\times 30 \\times 40 = 72{,}000$ cubic centimeters, which is $72{,}000 \\div 1{,}000 = 72$ liters. At $2$ liters per minute, filling it takes $72 \\div 2 = 36$ minutes.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A waffle cone is shaped like a right circular cone. The radius of its circular opening is $5$ centimeters, and its slant height, the distance from the tip to any point on the edge of the opening, is $13$ centimeters. What is the volume of the cone, in cubic centimeters?",
+   "choices": {
+    "A": "$\\frac{325}{3}\\pi$",
+    "B": "$300\\pi$",
+    "C": "$100\\pi$",
+    "D": "$400\\pi$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This uses the slant height, $13$, as the height; the height is measured straight from the tip to the center of the opening.",
+    "B": "This finds the height correctly but leaves out the factor of $\\frac{1}{3}$ in the cone volume formula.",
+    "D": "This uses the diameter, $10$, in place of the radius when computing the area of the circular base."
+   },
+   "explanation": "The radius, height, and slant height form a right triangle with the slant height as hypotenuse, so $h = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ centimeters. The volume is $\\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi(25)(12) = 100\\pi$ cubic centimeters.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A slant height of 13 (or 26) and a radius or half-base of 5 (or 10) give the height, then the volume of a cone or pyramid. All three rest on the 5-12-13 triangle. 0099 adds the trap of halving the base side, and PR 0244 uses the cone version inside a two-step equal-volume problem, so the plain cone in 0098 adds nothing."
+  },
+  {
+   "id": "b-area-volume-0106",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An empty water tank is shaped like a right circular cylinder standing on its circular base, with a radius of $2$ meters. Water flows into the tank at a constant rate of $0.5\\pi$ cubic meters per minute. How many minutes will it take for the water in the tank to reach a depth of $3$ meters?",
+   "choices": {
+    "A": "$12$",
+    "B": "$96$",
+    "C": "$24$",
+    "D": "$6$"
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This uses $\\pi r$ instead of $\\pi r^2$ for the base area, so the water volume needed is only half as large as it should be.",
+    "B": "This uses the diameter, $4$, as the radius, which makes the base area four times too large.",
+    "D": "This divides the depth by the flow rate, ignoring that each meter of depth needs $4\\pi$ cubic meters of water."
+   },
+   "explanation": "Water $3$ meters deep forms a cylinder with volume $\\pi(2)^2(3) = 12\\pi$ cubic meters. At $0.5\\pi$ cubic meters per minute, it takes $\\frac{12\\pi}{0.5\\pi} = 24$ minutes to reach that depth.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "An ice cream treat consists of a right circular cone with a radius of $3$ centimeters and a height of $10$ centimeters, completely filled with ice cream and topped with a hemisphere of ice cream whose flat face exactly covers the cone's opening. What is the total volume of ice cream, in cubic centimeters?",
+   "choices": {
+    "A": "$48\\pi$",
+    "B": "$66\\pi$",
+    "C": "$108\\pi$",
+    "D": "$36\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This adds a full sphere of volume $36\\pi$ on top; a hemisphere is only half of a sphere.",
+    "C": "This leaves out the factor of $\\frac{1}{3}$ in the cone volume, using $90\\pi$ for the cone.",
+    "D": "This squares the radius instead of cubing it when finding the hemisphere's volume, getting $6\\pi$."
+   },
+   "explanation": "The cone holds $\\frac{1}{3}\\pi(3)^2(10) = 30\\pi$. The hemisphere has radius $3$, so its volume is half of $\\frac{4}{3}\\pi(3)^3 = 36\\pi$, which is $18\\pi$. The total is $30\\pi + 18\\pi = 48\\pi$ cubic centimeters, about $151$ cubic centimeters.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a composite solid found by adding two standard solids that share a radius (cylinder, cone, hemisphere). Four level 2 questions add two formula volumes. In 0101 and 0160 the student must first find a hidden height from the total length. 0110 and 0155 give every dimension, so they are plain substitution, and hemisphere-on-cylinder reappears in 0160 and 0212."
+  },
+  {
+   "id": "b-area-volume-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "A square is drawn so that its four vertices lie on circle $P$, and circle $Q$ is drawn inside the square so that it touches all four sides. The area of circle $P$ is $50\\pi$. What is the area of circle $Q$?",
+   "choices": {
+    "A": "$100\\pi$",
+    "B": "$12.5\\pi$",
+    "C": "$25\\sqrt{2}\\pi$",
+    "D": "$25\\pi$"
+   },
+   "answer": "D",
+   "rationales": {
+    "A": "This uses the side length of the square, $10$, as the radius of circle $Q$ instead of half the side.",
+    "B": "This takes the radius of circle $Q$ to be half the radius of circle $P$; the correct ratio is $\\frac{1}{\\sqrt{2}}$.",
+    "C": "This divides the area $50\\pi$ by $\\sqrt{2}$, but areas scale by the square of the radius ratio, $\\frac{1}{2}$."
+   },
+   "explanation": "Circle $P$ has $r^2 = 50$, so its radius is $5\\sqrt{2}$ and its diameter is $10\\sqrt{2}$. That diameter is the square's diagonal, so the side is $\\frac{10\\sqrt{2}}{\\sqrt{2}} = 10$. Circle $Q$ has a diameter equal to the side, $10$, so its radius is $5$ and its area is $25\\pi$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Nested circles and squares, each inscribed in the next; compare the outer and inner areas. 0132 and PR 0245 have exactly the same figure (circle, square, circle), and 0157 is the same halving argument with square, circle, square. 0157 is the direct question at level 2 and 0245 works backwards from the ring at level 3."
+  },
+  {
+   "id": "b-area-volume-0153",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A full water trough is shaped like a rectangular prism that is $6$ feet long, $4$ feet wide, and $2.5$ feet deep. One cubic foot holds approximately $7.5$ gallons of water. If water drains from the full trough at a constant rate of $15$ gallons per minute, how many minutes will it take for the trough to empty?",
+   "type": "free-response",
+   "answer": "30",
+   "explanation": "The trough's volume is $6 \\times 4 \\times 2.5 = 60$ cubic feet. In gallons, that is $60 \\times 7.5 = 450$ gallons. At $15$ gallons per minute, draining takes $\\frac{450}{15} = 30$ minutes.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a tank or container divided by a constant flow rate gives the time to fill or drain it. Five live questions at level 2 find a prism or cylinder volume and divide by a rate, and PR 0504 does it again with a sphere at level 3. 0095 is the best prism version because only a 10 cm layer drains, not the whole tank. 0111 is the best cylinder version: a diameter, a partial depth and gallons. 0094 and 0153 are the whole-tank version with nothing extra, and 0106 is 0111 without the conversion."
+  },
+  {
+   "id": "b-area-volume-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 2,
+   "prompt": "A silo consists of a right circular cylinder topped by a hemisphere (half of a sphere). The cylinder has a diameter of $20$ feet and a height of $30$ feet, and the hemisphere has the same diameter as the cylinder. What is the total volume, in cubic feet, of the silo?",
+   "choices": {
+    "A": "$\\frac{11{,}000}{3}\\pi$",
+    "B": "$\\frac{13{,}000}{3}\\pi$",
+    "C": "$\\frac{52{,}000}{3}\\pi$",
+    "D": "$3{,}000\\pi$"
+   },
+   "answer": "A",
+   "rationales": {
+    "B": "This adds the volume of a full sphere on top of the cylinder instead of half of a sphere.",
+    "C": "This uses the diameter, $20$ feet, as the radius in both the cylinder and the hemisphere formulas.",
+    "D": "This is the volume of the cylinder alone; it leaves out the hemisphere on top."
+   },
+   "explanation": "The radius is $10$ feet. The cylinder's volume is $\\pi(10)^2(30) = 3{,}000\\pi$. The hemisphere's volume is half of $\\frac{4}{3}\\pi(10)^3$, which is $\\frac{2{,}000}{3}\\pi$. The total is $3{,}000\\pi + \\frac{2{,}000}{3}\\pi = \\frac{11{,}000}{3}\\pi$ cubic feet.",
+   "source": "original",
+   "reject_reason": "[template] Volume of a composite solid found by adding two standard solids that share a radius (cylinder, cone, hemisphere). Four level 2 questions add two formula volumes. In 0101 and 0160 the student must first find a hidden height from the total length. 0110 and 0155 give every dimension, so they are plain substitution, and hemisphere-on-cylinder reappears in 0160 and 0212."
+  },
+  {
+   "id": "b-area-volume-0156",
+   "tier": "bank",
+   "section": "math",
+   "domain": "geometry-trig",
+   "topic": "area-volume",
+   "difficulty": 3,
+   "prompt": "The radius of a right circular cylinder is increased by $20\\%$, and its height is decreased by $25\\%$. How does the volume of the new cylinder compare with the volume of the original cylinder?",
+   "choices": {
+    "A": "It is $5\\%$ less.",
+    "B": "It is $10\\%$ less.",
+    "C": "It is $8\\%$ greater.",
+    "D": "It is $44\\%$ greater."
+   },
+   "answer": "C",
+   "rationales": {
+    "A": "This adds the percent changes, $20\\% - 25\\%$, but the changes multiply, and the radius is squared.",
+    "B": "This multiplies $1.2$ by $0.75$ without squaring the radius factor, even though volume depends on $r^2$.",
+    "D": "This accounts for the squared radius factor $1.44$ but ignores the $25\\%$ decrease in height."
+   },
+   "explanation": "Volume is $\\pi r^2 h$. The new radius is $1.2r$ and the new height is $0.75h$, so the new volume is $\\pi(1.2r)^2(0.75h) = (1.44)(0.75)\\pi r^2 h = 1.08\\pi r^2 h$. The new volume is $108\\%$ of the original, an increase of $8\\%$.",
+   "source": "original",
+   "reject_reason": "[template] Percent change in volume when the radius (or length and width) goes up and the height goes down. All three square one multiplier and multiply by the other. 0161 is the prism version at level 2. c-area-volume-008 has the plainest stem for the cylinder at level 3; 0156 repeats it with 20% and 25% and reuses the wording of 0161."
+  }
+ ]
+}

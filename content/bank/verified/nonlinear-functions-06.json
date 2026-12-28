@@ -30,10 +30,10 @@
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
    "difficulty": 3,
-   "prompt": "The function $p$ is defined by $p(x)=-(x+2)(x-1)^2(x-4)$. For which of the following values of $x$ is $p(x)>0$?",
+   "prompt": "The function $p$ is defined by $p(x)=-(x+2)(x-1)^2(x-4)$. Which of the following describes all values of $x$ for which $p(x)>0$?",
    "choices": {
     "A": "$x<-2$ or $x>4$",
-    "B": "$1<x<4$ only",
+    "B": "$1<x<4$",
     "C": "$-2<x<1$ or $1<x<4$",
     "D": "$-2<x<1$ or $x>4$"
    },
@@ -41,8 +41,8 @@
    "explanation": "The zeros are $-2$, $1$, and $4$. Test the sign of each factor. For $x>4$: $-(+)(+)(+)<0$. For $1<x<4$: $-(+)(+)(-)>0$. For $-2<x<1$: $(x-1)^2$ is still positive, so $p$ is again $-(+)(+)(-)>0$. For $x<-2$: $-(-)(+)(-)<0$. At $x=1$, $p(1)=0$. So $p(x)>0$ for $-2<x<1$ or $1<x<4$.",
    "rationales": {
     "A": "This ignores the leading negative sign; for large $|x|$ the term $-x^4$ dominates, so $p(x)$ is negative there.",
-    "B": "This assumes the sign switches at every zero, but the squared factor $(x-1)^2$ keeps $p$ positive on both sides of $x=1$.",
-    "D": "This treats the signs as alternating at each zero, but $p$ does not change sign at $x=1$ and is negative for $x>4$."
+    "B": "This stops at $x=1$, as if $p(x)$ could not be positive on the other side of that zero. The squared factor $(x-1)^2$ is positive on both sides of $x=1$, so $-2<x<1$ also works; for example, $p(0)=-(2)(1)(-4)=8>0$.",
+    "D": "This ignores the leading negative sign and also assumes that the sign changes at every zero. In fact $p(x)$ is negative for $x>4$, and it does not change sign at $x=1$, because $(x-1)^2$ is never negative."
    },
    "source": "original"
   },
@@ -80,19 +80,6 @@
     "B": "This finds one zero, such as $x=3$, but stops without factoring the remaining quadratic $x^2-x-6$, which gives $x=-2$.",
     "C": "Every cubic has at least one real zero because its outputs go from negative to positive; here $p(3)=0$."
    },
-   "source": "original"
-  },
-  {
-   "id": "b-nonlinear-functions-0155",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 2,
-   "type": "free-response",
-   "prompt": "The function $p$ is defined by $p(x)=(x-k)(x^2-9)$, where $k$ is a positive constant. If $p$ has exactly two distinct zeros, what is the value of $k$?",
-   "answer": "3",
-   "explanation": "Factor completely: $p(x)=(x-k)(x-3)(x+3)$, so the zeros are $k$, $3$, and $-3$. These are only two distinct numbers when $k$ equals $3$ or $-3$. Since $k$ is positive, $k=3$, and then $p(x)=(x-3)^2(x+3)$.",
    "source": "original"
   },
   {
@@ -237,29 +224,6 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0163",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 2,
-   "prompt": "A company sells a water bottle at a price of $p$ dollars and expects to sell $500-20p$ bottles per month. Each bottle costs the company $\\$5$ to make, and the company has fixed monthly costs of $\\$800$. The monthly profit is $P(p)=(p-5)(500-20p)-800$. What price maximizes the company's monthly profit?",
-   "choices": {
-    "A": "$\\$15.00$",
-    "B": "$\\$12.50$",
-    "C": "$\\$25.00$",
-    "D": "$\\$5.00$"
-   },
-   "answer": "A",
-   "explanation": "The fixed cost $\\$800$ shifts the graph down but does not move the vertex horizontally, so maximize $(p-5)(500-20p)$. Its zeros are $p=5$ and $p=25$, so the maximum is at the midpoint, $p=15$. Then $P(15)=(10)(200)-800=1{,}200$ dollars, the greatest monthly profit.",
-   "rationales": {
-    "B": "This maximizes revenue, $p(500-20p)$, and ignores the $\\$5$ cost of each bottle, which shifts the best price higher.",
-    "C": "At this price the company sells $500-20(25)=0$ bottles, so it is a zero of the profit before fixed costs, not the maximum.",
-    "D": "At this price each bottle earns no profit over its cost; it is the other zero of $(p-5)(500-20p)$, not the best price."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-nonlinear-functions-0164",
    "tier": "bank",
    "section": "math",
@@ -370,8 +334,8 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "A museum's yearly attendance is expected to grow by $5\\%$ each year for the next $30$ years. During which of the following periods does the model predict the greatest increase in the number of visitors?",
+   "difficulty": 2,
+   "prompt": "A model predicts that a museum's yearly attendance will grow by $5\\%$ each year for the next $30$ years. During which of the following periods does the model predict the greatest increase in the number of visitors?",
    "choices": {
     "A": "From year $20$ to year $30$",
     "B": "From year $0$ to year $10$",
@@ -393,7 +357,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 3,
+   "difficulty": 2,
    "prompt": "A forester uses two models for the number of trees remaining in a stand $t$ years from now. Model $1$ is $N_1(t)=4{,}000-160t$, and Model $2$ is $N_2(t)=4{,}000(0.96)^t$. According to the models, which of the following is closest to how many more trees Model $2$ predicts than Model $1$ for $20$ years from now?",
    "choices": {
     "A": "$0$",

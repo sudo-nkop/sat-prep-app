@@ -1,0 +1,257 @@
+{
+ "topic": "linear-inequalities",
+ "blueprints": [
+  {
+   "id": "b-linear-inequalities-1011",
+   "replaces": "b-linear-inequalities-0013",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Turn 'makes a profit' into $P(n) > 0$ for a linear function and solve, leaving out the break-even value.",
+   "stem": "Which inequality represents all values of $n$ for which the vendor makes a profit?",
+   "setup": "No passage. Prompt: 'The function $P(n) = 14n - 210$ gives a vendor's profit, in dollars, from selling $n$ hats at a street fair. The vendor makes a profit when $P(n)$ is greater than 0.' then the stem. Choices: $n > 15$ (key); $n \\ge 15$; $n < 15$; $n > 210$. Don't call 210 a cost or a fee in the prompt.",
+   "solution": "A profit means $14n - 210 > 0$. Add 210: $14n > 210$. Divide by 14: $n > 15$. At $n = 15$, $P(15) = 14(15) - 210 = 0$, which is breaking even, not a profit, so 15 is left out. Check: $P(16) = 14$ and $P(14) = -14$.",
+   "traps": [
+    "counts breaking even, where $P(15) = 0$, as a profit → $n \\ge 15$",
+    "finds 15 but thinks fewer hats sold means a profit, or reverses the symbol although 14 is positive → $n < 15$",
+    "adds 210 to both sides and stops, ignoring the coefficient 14 → $n > 210$"
+   ],
+   "why_this_level": "One idea with two routine steps. The meaning of profit is stated, and the only decision is whether the break-even value counts.",
+   "unlike": "b-linear-inequalities-1009 builds $f$ from a table and has a negative slope. b-linear-inequalities-0021 and b-linear-inequalities-0074 give a finished inequality. Here a function rule is given and the student sets it against 0; there is no limit, budget or rounding.",
+   "review": {
+    "ok": true,
+    "note": "Solved: n > 15, P(15) = 0. The three wrong choices each follow from the named slip. 'Profit' is defined in the prompt, so only one choice fits."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1012",
+   "replaces": "b-linear-inequalities-0046",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read from the intercepts of a line for which $x$-values a linear function is negative.",
+   "stem": "Which inequality represents all values of $x$ for which $f(x) < 0$?",
+   "setup": "No passage. Prompt: 'In the $xy$-plane, the graph of the linear function $y = f(x)$ crosses the $x$-axis at $(-4, 0)$ and the $y$-axis at $(0, 6)$.' then the stem. Choices: $x < -4$ (key); $x > -4$; $x < 0$; $x < 6$. Don't give the slope or the equation in the prompt.",
+   "solution": "$f(x) < 0$ where the graph is below the $x$-axis. The line rises from $(-4, 0)$ to $(0, 6)$, so it is below the axis to the left of $-4$ and above it to the right. So $x < -4$. Check with the equation: the slope is $\\frac{6}{4} = \\frac{3}{2}$, so $f(x) = \\frac{3}{2}x + 6$, and $f(-6) = -3$ while $f(0) = 6$.",
+   "traps": [
+    "picks the side of $-4$ where the graph is above the $x$-axis, which gives $f(x) > 0$ → $x > -4$",
+    "confuses $f(x) < 0$ with $x < 0$ → $x < 0$ (but $f(-2) = 3$ is positive)",
+    "uses the $y$-intercept as the boundary value of $x$ → $x < 6$"
+   ],
+   "why_this_level": "One idea: negative output means below the $x$-axis. No calculation is needed, and a quick sketch shows it.",
+   "unlike": "c-linear-inequalities-016 compares three lines given by equations and c-linear-inequalities-012 solves two inequalities. b-linear-inequalities-0154 measures a segment on the $x$-axis. No item reads the sign of a function from its intercepts.",
+   "review": {
+    "ok": true,
+    "note": "Solved: f(x) = 1.5x + 6, negative only for x < -4. Every wrong choice includes a value where f is not negative. No other item reads sign from intercepts."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1013",
+   "replaces": "b-linear-inequalities-0043",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the $y$-intercept of the boundary line of a two-variable inequality in context.",
+   "stem": "The boundary line of the graph of this inequality in the $xy$-plane, where $x = c$ and $y = k$, intersects the $y$-axis at $(0, 20)$. Which of the following is the best interpretation of this point in this context?",
+   "setup": "No passage. Prompt: 'A hiking club will rent canoes that seat 3 people each and kayaks that seat 2 people each. The inequality $3c + 2k \\ge 40$ represents the condition that $c$ canoes and $k$ kayaks have at least 40 seats in all.' then the stem. Choices, similar in length: 'If the club rents no canoes, it must rent at least 20 kayaks.' (key); 'If the club rents no kayaks, it must rent at least 20 canoes.'; 'If the club rents no canoes, it can rent at most 20 kayaks.'; 'No matter how many canoes the club rents, it must rent at least 20 kayaks.'",
+   "solution": "At $(0, 20)$ the number of canoes is 0 and the number of kayaks is 20. The two sides are equal there, because $3(0) + 2(20) = 40$. With $c = 0$ the inequality is $2k \\ge 40$, so $k \\ge 20$: with no canoes, the club must rent at least 20 kayaks. Without kayaks, $3c \\ge 40$, so 14 canoes are enough. Renting 10 canoes and 5 kayaks also gives $30 + 10 = 40$ seats, so 20 kayaks aren't always needed.",
+   "traps": [
+    "reverses the coordinates → 'If the club rents no kayaks, it must rent at least 20 canoes.' (14 canoes have 42 seats, so this is false)",
+    "takes the point on the boundary as an upper limit, as in a budget problem → 'If the club rents no canoes, it can rent at most 20 kayaks.'",
+    "ignores the 0 and reads 20 as a minimum for kayaks in every plan → 'No matter how many canoes the club rents, it must rent at least 20 kayaks.'"
+   ],
+   "why_this_level": "One idea, what the intercept stands for when one quantity is 0. The coordinate order is stated and the check is a single substitution.",
+   "unlike": "b-linear-inequalities-0072 gives a general boundary point, $(20, 12)$, and asks whether the plan uses all the time. Here the point is an intercept, so the meaning is a conditional minimum. b-linear-inequalities-0073 and b-linear-inequalities-0083 ask about a term or the whole model.",
+   "review": {
+    "ok": true,
+    "note": "Repaired. The draft point (10, 5) repeated b-linear-inequalities-0072, which already asks what a boundary point means. Now asks about the intercept (0, 20). Checked: 14 canoes alone and the plan (10, 5) both work, so the two false minimums fail."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1014",
+   "replaces": "b-linear-inequalities-0035",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Convert a range given in one unit to a range in another with a map scale, keeping strict endpoints.",
+   "stem": "Which inequality represents all possible values of $m$?",
+   "setup": "No passage. Prompt: 'On a map, 1 inch represents an actual distance of 20 miles. The actual distance between two towns is greater than 60 miles and less than 100 miles. The distance between the two towns on the map is $m$ inches.' then the stem. Choices: $3 < m < 5$ (key); $3 \\le m \\le 5$; $60 < m < 100$; $1{,}200 < m < 2{,}000$.",
+   "solution": "A map distance of $m$ inches represents $20m$ miles, so $60 < 20m < 100$. Divide all three parts by 20: $3 < m < 5$. The actual distance is greater than 60 and less than 100, never equal to either, so 3 and 5 are left out.",
+   "traps": [
+    "includes the endpoints although the text says 'greater than' and 'less than' → $3 \\le m \\le 5$",
+    "copies the actual distances in miles without converting → $60 < m < 100$",
+    "multiplies by 20 instead of dividing → $1{,}200 < m < 2{,}000$"
+   ],
+   "why_this_level": "One routine division applied to both ends. The decisions are which way to convert and whether the endpoints count, and both are clear from the text.",
+   "unlike": "b-linear-inequalities-0052 puts one end of a temperature range into a given formula and asks for a number. b-linear-inequalities-1001 only translates words. b-linear-inequalities-0143 needs fractions of a tank. No item uses a map scale.",
+   "review": {
+    "ok": true,
+    "note": "Solved: 3 < m < 5. Traps match their slips. Only the strict version agrees with 'greater than' and 'less than'."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1015",
+   "replaces": "b-linear-inequalities-0001",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "See that the expression asked for is a constant multiple of one side of the inequality, and find its least value without solving for $x$.",
+   "stem": "What is the least possible value of $5x - 3$?",
+   "setup": "No passage. Prompt: 'If $20x - 12 \\ge 32$, what is the least possible value of $5x - 3$?' Answer: 8, no other accepted forms.",
+   "solution": "Since $20x - 12 = 4(5x - 3)$, divide both sides of $20x - 12 \\ge 32$ by 4: $5x - 3 \\ge 8$. The least possible value is 8. The long way agrees: $20x \\ge 44$, so $x \\ge \\frac{11}{5}$, and $5\\left(\\frac{11}{5}\\right) - 3 = 8$.",
+   "traps": [
+    "solves for $x$ and reports it → 11/5",
+    "thinks $5x - 3$ has the same bound as $20x - 12$ → 32",
+    "finds the least value of $5x$ and forgets to subtract 3 → 11"
+   ],
+   "why_this_level": "One division if the student sees the common factor, or two routine steps and a substitution if not. The numbers are small and nothing is hidden.",
+   "unlike": "b-linear-inequalities-0078 has a negative fraction coefficient and asks for $2x + 1$, which isn't a multiple of a side, so $x$ has to be found. b-linear-inequalities-0034 checks listed values. Here the structure gives the answer and $x$ isn't a whole number.",
+   "review": {
+    "ok": true,
+    "note": "Changed the numbers: the draft asked for 3x - 2 with answer 5, too close to a released item. Now 20x - 12 >= 32 and 5x - 3, answer 8. Traps 11/5, 32 and 11 computed."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1016",
+   "replaces": "b-linear-inequalities-0092",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide which list of $y$-values makes every $(x, y)$ row a solution to a strict linear inequality.",
+   "stem": "The table shows three values of $x$ and four lists of corresponding values of $y$. For which list are all three values of $x$ and their corresponding values of $y$ solutions to the inequality $y < 3x - 2$?",
+   "setup": "Passage is a pipe table: '| $x$ | List 1 | List 2 | List 3 | List 4 |' then '| 1 | 1 | 0 | 0 | 3 |', '| 3 | 7 | 6 | 5 | 9 |', '| 6 | 16 | 18 | 12 | 20 |'. Prompt is the stem. Choices, in this order: List 1; List 2; List 3 (key); List 4. Choices are shuffled in the app, so the explanation has to name lists by number.",
+   "solution": "Find $3x - 2$ in each row: $3(1) - 2 = 1$, $3(3) - 2 = 7$ and $3(6) - 2 = 16$. Every $y$ must be less than 1, 7 and 16, in that order. List 3 has $0 < 1$, $5 < 7$ and $12 < 16$, so all three rows work. List 1 equals the limits, List 2 fails at $x = 6$ because $18 > 16$, and List 4 is above the limit every time.",
+   "traps": [
+    "accepts points on the line $y = 3x - 2$ as solutions to a strict inequality → List 1",
+    "checks only the first two rows, where $0 < 1$ and $6 < 7$ → List 2",
+    "reverses the inequality and looks for values of $y$ greater than $3x - 2$ → List 4"
+   ],
+   "why_this_level": "Three substitutions and a check that has to hold in every row. One wrong list fails only in the last row and one only because the symbol is strict.",
+   "unlike": "b-linear-inequalities-1005 gives one set of points and asks for the inequality; this reverses it, the common exam form the audit found missing. b-linear-inequalities-0097 and b-linear-inequalities-0100 check a single point.",
+   "review": {
+    "ok": true,
+    "note": "Computed all rows: bounds 1, 7, 16; only List 3 works in every row, List 2 fails only at x = 6, List 1 lies on the line. Builder: the explanation and rationales must name lists by number."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1017",
+   "replaces": "b-linear-inequalities-0091",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the least constant $c$ for which every row of a table satisfies $y \\le 3x + c$.",
+   "stem": "In the inequality $y \\le 3x + c$, $c$ is a constant. If all three ordered pairs $(x, y)$ in the table are solutions to the inequality, what is the least possible value of $c$?",
+   "setup": "Passage is a pipe table: '| $x$ | $y$ |' then '| $-2$ | 1 |', '| 1 | 5 |', '| 4 | 11 |'. Prompt: 'The table shows three values of $x$ and their corresponding values of $y$.' then the stem. Answer: 7, no other accepted forms.",
+   "solution": "Substitute each row. $1 \\le 3(-2) + c$ gives $c \\ge 7$. $5 \\le 3(1) + c$ gives $c \\ge 2$. $11 \\le 3(4) + c$ gives $c \\ge -1$. All three must hold, so $c \\ge 7$ and the least value is 7. Check with $c = 7$: the limits are 1, 10 and 19, and $1 \\le 1$, $5 \\le 10$ and $11 \\le 19$.",
+   "traps": [
+    "uses only the row with the greatest $y$-value, or takes the smallest of the three bounds because the question says 'least' → -1",
+    "uses only the middle row → 2",
+    "uses $6$ instead of $-6$ in the first row, so its bound becomes $-5$, and then takes the largest bound left → 2"
+   ],
+   "why_this_level": "Three short substitutions, then a decision: the word 'least' tempts the student to take the smallest bound, but the condition has to hold in every row. The arithmetic is simple and each bound is one step, so it stays at medium.",
+   "unlike": "b-linear-inequalities-1005 has complete inequalities as choices and b-linear-inequalities-0122 needs an identity in $x$. The 'solution at one value, not at another' items, b-linear-inequalities-0202 and b-linear-inequalities-0197, bound a constant from both sides. Here a table gives three bounds in the same direction.",
+   "review": {
+    "ok": true,
+    "note": "Computed bounds 7, 2, -1, so c = 7. Reworded the third trap, which gives 2."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1018",
+   "replaces": "b-linear-inequalities-0095",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Turn a range of rates into a range of total times, where the faster rate gives the shorter time and a fixed warm-up is added.",
+   "stem": "Which inequality represents all possible values of $t$?",
+   "setup": "No passage. Prompt: 'A printer takes 2 minutes to warm up. It then prints at a constant rate that is at least 18 pages per minute and at most 24 pages per minute. The total time for the printer to warm up and then print 360 pages is $t$ minutes.' then the stem. Choices: $17 \\le t \\le 22$ (key); $15 \\le t \\le 20$; $13 \\le t \\le 18$; $15 \\le t \\le 22$.",
+   "solution": "At the fastest rate, printing takes $\\frac{360}{24} = 15$ minutes. At the slowest rate it takes $\\frac{360}{18} = 20$ minutes. So printing takes from 15 to 20 minutes, and the faster rate gives the lower limit. The 2-minute warm-up is added to every possible time: $15 + 2 \\le t \\le 20 + 2$, or $17 \\le t \\le 22$.",
+   "traps": [
+    "finds the printing time and leaves out the warm-up → $15 \\le t \\le 20$",
+    "subtracts the 2 minutes instead of adding them → $13 \\le t \\le 18$",
+    "adds the warm-up only to the longest time → $15 \\le t \\le 22$"
+   ],
+   "why_this_level": "Two steps: divide by each rate and see that the order reverses, then shift both ends by the warm-up. Stopping early gives a listed choice.",
+   "unlike": "b-linear-inequalities-1004 has one time limit and one rate. b-linear-inequalities-0229 multiplies two ranges of rates by a whole number of hours, at level 3. b-linear-inequalities-0143 multiplies a range by a fixed rate. Here the range is in the divisor, so its ends change places.",
+   "review": {
+    "ok": true,
+    "note": "Computed: 360/24 + 2 = 17 and 360/18 + 2 = 22. Wrong choices follow from the named slips. No item puts the range in the divisor."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1019",
+   "replaces": "b-linear-inequalities-0067",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write one inequality for a total time when the parts and the limit are given in three different units.",
+   "stem": "Which inequality represents this situation?",
+   "setup": "No passage. Prompt: 'A radio program can last no more than 1 hour. It will consist of $s$ songs that are each 4 minutes long and $n$ announcements that are each 45 seconds long.' then the stem. Choices, all in the same form: $4s + 0.75n \\le 60$ (key); $4s + 45n \\le 60$; $4s + 0.75n \\le 1$; $240s + 45n \\le 60$. Don't name a unit in the stem, because choosing one is the task.",
+   "solution": "Work in minutes. The songs take $4s$ minutes. Each announcement takes $\\frac{45}{60} = 0.75$ minute, so the announcements take $0.75n$ minutes. The limit is 1 hour, or 60 minutes. 'No more than' means $\\le$, so $4s + 0.75n \\le 60$. Check: 12 songs and 16 announcements take $48 + 12 = 60$ minutes, exactly the limit.",
+   "traps": [
+    "adds minutes and seconds without converting the 45 seconds → $4s + 45n \\le 60$",
+    "converts the announcements to minutes but leaves the limit as 1 hour → $4s + 0.75n \\le 1$",
+    "changes both lengths to seconds but leaves the limit in minutes, 60 instead of 3,600 → $240s + 45n \\le 60$"
+   ],
+   "why_this_level": "One translation from words plus two unit changes that must agree. Every choice has a believable form, and each wrong one leaves exactly one unit unconverted.",
+   "unlike": "b-linear-inequalities-0051 and b-linear-inequalities-0501 translate a total in one unit. b-linear-inequalities-0108 has minutes throughout and asks for a system. No item in the skill makes the student match units before writing the inequality.",
+   "review": {
+    "ok": true,
+    "note": "Checked: 12 songs and 16 announcements take exactly 60 minutes. None of the wrong inequalities is equivalent to the key; each leaves one unit unconverted."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1020",
+   "replaces": "b-linear-inequalities-0065",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Compare two percent charges, one with a fixed fee, and find the prices for which the lower percent makes up for the fee.",
+   "stem": "Which inequality represents all values of $p$ for which the seller receives more money by selling the item through the auction house than through the website?",
+   "setup": "No passage. Prompt: 'A seller can sell an item for $p$ dollars through either a website or an auction house. The website keeps $15\\%$ of the sale price. The auction house keeps $5\\%$ of the sale price plus a fixed fee of $\\$12$. The seller receives the rest of the sale price.' then the stem. Choices: $p > 120$ (key); $p > 80$; $p > 60$; $p < 120$.",
+   "solution": "The website keeps $0.15p$ dollars and the auction house keeps $0.05p + 12$ dollars. The seller receives more from the auction house when it keeps less: $0.05p + 12 < 0.15p$. Then $12 < 0.10p$, so $p > 120$. Check: at $p = 120$ each keeps $\\$18$; at $p = 200$ the auction house keeps $\\$22$ and the website keeps $\\$30$.",
+   "traps": [
+    "compares the $\\$12$ fee with the website's $15\\%$ and leaves out the auction house's $5\\%$, $0.15p > 12$ → $p > 80$",
+    "adds the percents instead of subtracting them when collecting the terms in $p$, $0.20p > 12$ → $p > 60$",
+    "finds 120 but thinks the fixed fee matters less on a cheaper item, or reverses the inequality when 'keeps less' becomes 'receives more' → $p < 120$"
+   ],
+   "why_this_level": "The student writes two charges, sees that receiving more means being charged less, and solves with the variable on both sides. The fee and both percents have to be used, and leaving one out lands on a listed choice.",
+   "unlike": "b-percentages-0054 finds when a member discount repays its cost, with one percent; here both options have a percent and the difference between them matters. b-linear-inequalities-0039 and c-linear-inequalities-013 compare per-item rates. b-linear-inequalities-0186 limits one charge to a percent of the total.",
+   "review": {
+    "ok": true,
+    "note": "Repaired. The membership-discount story had the same maths and set-up as b-percentages-0054. Now two percent charges, one with a fixed fee. Computed: equal at p = 120, auction house better above it; traps 80 and 60 checked."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1021",
+   "replaces": "b-linear-inequalities-0140",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the least rate of removal needed when a quantity also grows at a constant rate and must end at or below a limit.",
+   "stem": "What is the least number of orders the workers must pack per hour so that no more than 60 orders are waiting to be packed at the end of the shift?",
+   "setup": "No passage. Prompt: 'At the start of an 8-hour shift at a warehouse, 140 orders are waiting to be packed. During the shift, new orders arrive at a constant rate of 25 orders per hour, and workers pack orders at a constant rate.' then the stem. Answer: 35, no other accepted forms.",
+   "solution": "In 8 hours, $25(8) = 200$ new orders arrive, so there are $140 + 200 = 340$ orders to deal with. If the workers pack $r$ orders per hour, then $340 - 8r \\le 60$. So $8r \\ge 280$ and $r \\ge 35$. Check: at 35 per hour the number waiting falls by $35 - 25 = 10$ each hour, and $140 - 10(8) = 60$.",
+   "traps": [
+    "ignores the new orders, or reports how fast the number waiting must fall, $\\frac{140 - 60}{8}$ → 10",
+    "packs every order and ignores the 60 that may be left, $\\frac{340}{8}$ → 42.5",
+    "ignores both the new orders and the 60 that may be left, $\\frac{140}{8}$ → 17.5"
+   ],
+   "why_this_level": "The student has to combine a starting amount, a rate in and a rate out, and compare the result with a limit that isn't 0. Each step is routine, and each skipped step gives a believable rate.",
+   "unlike": "b-linear-inequalities-1004 has one rate and one total. b-linear-inequalities-0235 and b-linear-inequalities-0156 compare two separate containers. b-ratios-rates-units-0249 finds the speed for the rest of a ride. Here one quantity grows and shrinks at the same time.",
+   "review": {
+    "ok": true,
+    "note": "Replaced the set-up. The draft was close to b-ratios-rates-units-0249 (a cyclist, a first part at 15 per hour, the speed needed for the rest). Now a backlog with orders arriving and being packed. Answer 35 checked: 140 + 200 - 280 = 60."
+   }
+  },
+  {
+   "id": "b-linear-inequalities-1022",
+   "replaces": "b-linear-inequalities-0127",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Decide which shift of an unknown solution point is certain to give another solution to $y > mx + b$, by comparing the change in each side.",
+   "stem": "The point $(a, b)$, where $a$ and $b$ are constants, is a solution to the inequality $y > 3x + 2$. Which of the following points must also be a solution to the inequality?",
+   "setup": "No passage. The prompt is the stem and nothing else. Choices: $(a - 1, b - 2)$ (key); $(a + 1, b + 2)$; $(a - 1, b - 4)$; $(a + 3, b + 1)$. Don't replace any wrong choice with $(2a, 2b)$, $(a + 1, b + 3)$ or $(a - 1, b - 3)$: all of these are always solutions.",
+   "solution": "$(a, b)$ is a solution, so $b > 3a + 2$. Test $(a - 1, b - 2)$: it needs $b - 2 > 3(a - 1) + 2$, which is $b - 2 > 3a - 1$, or $b > 3a + 1$. Since $b > 3a + 2$, this is always true. In words: moving left 1 lowers the right side by 3 and lowers $y$ by only 2, so $y$ stays greater. The others need more than is known: $(a + 1, b + 2)$ and $(a - 1, b - 4)$ both need $b > 3a + 3$, and $(a + 3, b + 1)$ needs $b > 3a + 10$. The solution $(0, 3)$ shows that each can fail: $(1, 5)$ and $(-1, -1)$ lie on the boundary line, and $(3, 4)$ is below it.",
+   "traps": [
+    "the shortcut: a larger $y$ must keep the point above the line, forgetting that the right side rises by 3 when $x$ rises by 1 → $(a + 1, b + 2)$",
+    "knows that moving left lowers the line but doesn't compare the drops, 4 in $y$ against 3 in the line → $(a - 1, b - 4)$",
+    "swaps rise and run in the slope 3, so thinks right 3 and up 1 moves parallel to the line → $(a + 3, b + 1)$"
+   ],
+   "why_this_level": "The claim has to hold for every solution, and the point is given only as constants, so graphing the inequality doesn't settle it. The natural shortcut, 'y went up, so it is still above the line', gives a wrong choice, and trying one point well above the line, such as $(0, 20)$, makes all four choices look right.",
+   "unlike": "b-linear-inequalities-0099 puts $(k, 2k)$ into an inequality and solves for $k$. b-linear-inequalities-0194 and b-linear-inequalities-0155 use lines parallel to a boundary. b-linear-inequalities-0218 and b-linear-inequalities-0226 find a constant from numerical points. No item asks which shift preserves a solution, and there is no constant to solve for.",
+   "review": {
+    "ok": true,
+    "note": "Checked over a grid of solutions: only (a - 1, b - 2) always works, and the solution (0, 3) breaks the other three. Level 3 is fair: the claim must hold for every solution and a point far above the line doesn't separate the choices."
+   }
+  }
+ ]
+}

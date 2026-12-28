@@ -1,0 +1,257 @@
+{
+ "topic": "area-volume",
+ "blueprints": [
+  {
+   "id": "b-area-volume-1011",
+   "replaces": "b-area-volume-0187",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Relate the surface area of one slab cut from a cube to the surface area of the whole cube, when only an unknown constant K is given.",
+   "stem": "Which expression gives the total surface area, in square centimeters, of one of the prisms in terms of $K$?",
+   "setup": "Bare solid, no story: \"A solid cube has a total surface area of $K$ square centimeters. The cube is cut into three identical right rectangular prisms by two cuts that are parallel to the same face of the cube.\" Then the stem. Choices: $\\frac{1}{3}K$, $\\frac{4}{9}K$, $\\frac{5}{9}K$ (key), $\\frac{2}{3}K$. Keep the four in the form fraction times K. Do not name the edge length or hint that the cuts make new faces; noticing that is the question.",
+   "solution": "Each face of the cube has area K/6. Each prism has two full square faces, area 2(K/6) = K/3, and four side faces that are each one third of a cube face, area 4(1/3)(K/6) = 2K/9. Total: 3K/9 + 2K/9 = 5K/9. Second route: the 2 cuts expose 2 new faces each, 4 in all, so the three prisms together have K + 4K/6 = 5K/3, and one has 5K/9. Check with edge 3: K = 54, a prism is 3 by 3 by 1 with surface area 2(9 + 3 + 3) = 30, and 30/54 = 5/9.",
+   "traps": [
+    "Shortcut that fails: the prism is a third of the cube, so it has a third of the surface area -> $\\frac{1}{3}K$",
+    "Counts one new face for each cut instead of two: (K + 2K/6)/3 -> $\\frac{4}{9}K$",
+    "Takes a third of K and then adds both full square faces, 2(K/6), although a third of K already includes a share of the cube's two end faces -> $\\frac{2}{3}K$"
+   ],
+   "why_this_level": "An answer in terms of an unspecified constant plus an unstated step: the cuts create new faces, so the pieces have more surface in total than the cube. Dividing by 3 works for volume but not for surface area, and it lands on a choice. No numbers are given.",
+   "unlike": "0511 PR (rod cut into 5 cylinders, numeric, asks for a length); 0224 (painted cube cut up, counts of small cubes); 0213 (pyramid on a cube, numeric). None of them uses an unknown surface area. Don't turn it into cubes or prisms glued together, which is a well-known textbook and exam set-up.",
+   "review": {
+    "ok": true,
+    "note": "Reworked. Three equal cubes joined in a row and compared with one cube is a standard textbook exercise, so the solid is now a cube cut into three slabs. Key 5/9 and every trap recomputed with fractions and checked with edge 3."
+   }
+  },
+  {
+   "id": "b-area-volume-1012",
+   "replaces": "b-area-volume-0199",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the fact that triangles with the same height have areas in the ratio of their bases to write a whole triangle's area in terms of two constants.",
+   "stem": "Which expression gives the area, in square units, of triangle $ABC$ in terms of $k$ and $T$?",
+   "setup": "Abstract figure in words: \"In triangle $ABC$, point $D$ lies on side $\\overline{BC}$. The length of $\\overline{BD}$ is $k$ times the length of $\\overline{DC}$, where $k$ is a positive constant. The area of triangle $ABD$ is $T$ square units.\" Then the stem. Choices: $\\frac{T(k+1)}{k}$ (key), $T(k+1)$, $\\frac{kT}{k+1}$, $\\frac{T(k+1)^2}{k^2}$. Do not mention the shared height in the prompt.",
+   "solution": "Triangles ABD and ADC have bases BD and DC on the same line and the same height from A, so their areas are in the ratio of their bases. Let DC = m; then BD = km and BC = (k + 1)m. Area ABC / area ABD = BC/BD = (k + 1)/k, so area ABC = T(k + 1)/k. Check with k = 2, T = 6: BD is 2 parts and DC is 1 part, so triangle ADC has area 3 and the whole is 9; 6(3)/2 = 9. At k = 2, T = 6 the other three give 18, 4 and 27/2.",
+   "traps": [
+    "Takes triangle ABD as the one part instead of the k parts, so the whole is k + 1 copies of T -> $T(k+1)$",
+    "Finds the fraction of the whole that ABD is, k/(k + 1), and multiplies by it instead of dividing -> $\\frac{kT}{k+1}$",
+    "Shortcut that fails: squares the length ratio as if ABD and ABC were similar triangles -> $\\frac{T(k+1)^2}{k^2}$"
+   ],
+   "why_this_level": "Two linked ideas (equal heights, then part to whole) and an answer in terms of two other constants. The well-known 'square the ratio' rule is the tempting shortcut, and it fails because these triangles share a height and are not similar.",
+   "unlike": "b-area-volume-1006 (a line parallel to the base makes similar triangles, so the ratio is squared there; numeric). b-area-volume-1004 (two separate triangles, numeric factors). lines-angles-triangles items with D on BC ask only for angles.",
+   "review": {
+    "ok": true,
+    "note": "Solved independently and checked at k = 2, T = 6 (9; others 18, 4, 13.5). One answer, all traps reproduce their choices. Different from 1006, where triangles are similar."
+   }
+  },
+  {
+   "id": "b-area-volume-1013",
+   "replaces": "b-area-volume-0211",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the structure of a volume expression and a known height to find the base's side length in terms of x, then write the total surface area.",
+   "stem": "Which expression gives the total surface area, in square centimeters, of the prism in terms of $x$?",
+   "setup": "Bare solid: \"A right rectangular prism has a square base. The height of the prism is $x + 3$ centimeters, and the volume of the prism is $4x^3 + 12x^2$ cubic centimeters, where $x > 0$.\" Then the stem. Choices: $8x^2 + 24x$, $12x^2 + 24x$, $16x^2 + 24x$ (key), $24x^2 + 48x$. Leave the volume expanded; do not state the side of the base.",
+   "solution": "Factor the volume with the given height in mind: 4x^3 + 12x^2 = 4x^2(x + 3). Volume = base area times height, so the base area is 4x^2 and each side of the square base is 2x. Total surface area = 2(4x^2) + 4(2x)(x + 3) = 8x^2 + 8x^2 + 24x = 16x^2 + 24x. Check at x = 1: height 4, volume 16, base area 4, side 2; surface area 2(4) + 4(2)(4) = 40, and 16 + 24 = 40. The other three give 32, 36 and 72 at x = 1.",
+   "traps": [
+    "Adds only the four side faces, 4(2x)(x + 3), and leaves out the two bases -> $8x^2 + 24x$",
+    "Counts only one of the two square bases, 4x^2 + 4(2x)(x + 3) -> $12x^2 + 24x$",
+    "Takes the square root of x^2 but not of 4, so the side is 4x: 2(4x^2) + 4(4x)(x + 3) -> $24x^2 + 48x$"
+   ],
+   "why_this_level": "Links two ideas (dividing a volume by a height, and total surface area) through structure, with the answer as an expression. The base's side is never mentioned, so the unstated steps are to divide the volume by the given height and then take the square root of an expression.",
+   "unlike": "b-area-volume-1003 (term of a given surface area function is interpreted); 0152 and 0173 (square-based boxes with numeric volume, solve for a number); 0133 (difference of two cubes as an expression). No live item moves from a volume expression to a surface area expression. b-equivalent-expressions-0246 PR gives all three edges, and 0225 PR there goes from a rectangle's area to its perimeter.",
+   "review": {
+    "ok": true,
+    "note": "Key confirmed with sympy and at x = 1 (40). Replaced the 18x^2 + 48x trap: it needed a height of 4x + 12, which contradicts the x + 3 in the prompt, so few students would choose it. The new trap leaves out one base."
+   }
+  },
+  {
+   "id": "b-area-volume-1014",
+   "replaces": "b-area-volume-0083",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write a cylinder's volume as a function of its diameter when the height is described as a multiple of the diameter.",
+   "stem": "Which function gives the volume $V(d)$, in cubic inches, of the inside of the vase in terms of $d$?",
+   "setup": "\"The inside of a glass vase is shaped like a right circular cylinder. The height of the inside of the vase is $3$ times its diameter. The diameter of the inside of the vase is $d$ inches.\" Then the stem. Choices: $V(d) = \\frac{3}{8}\\pi d^3$, $V(d) = \\frac{3}{4}\\pi d^3$ (key), $V(d) = \\frac{3}{2}\\pi d^3$, $V(d) = 3\\pi d^3$. No water, no filling.",
+   "solution": "The radius is d/2 and the height is 3d. V = pi r^2 h = pi (d/2)^2 (3d) = pi (d^2/4)(3d) = (3/4) pi d^3. Check at d = 2: radius 1, height 6, volume 6pi, and (3/4)(8)pi = 6pi. The other three give 3pi, 12pi and 24pi at d = 2.",
+   "traps": [
+    "Reads the height as 3 times the radius, 3d/2 -> $V(d) = \\frac{3}{8}\\pi d^3$",
+    "Halves d but does not square the 1/2: pi (d^2/2)(3d) -> $V(d) = \\frac{3}{2}\\pi d^3$",
+    "Uses the diameter as the radius: pi d^2 (3d) -> $V(d) = 3\\pi d^3$"
+   ],
+   "why_this_level": "One translation from words, then a fraction squared inside a formula. Each common slip with diameter and radius lands on a choice, but there is only one idea.",
+   "unlike": "b-area-volume-1002 (area function of a triangle); 0202 and 0191 (numeric cylinders); 0531 PR (cone pile with height tied to radius, numeric). No cylinder item asks for a function.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed: (3/4) pi d^3; at d = 2 the volume is 6 pi and the others give 3, 12 and 24 pi. Traps are the real diameter slips. No other cylinder function in the bank."
+   }
+  },
+  {
+   "id": "b-area-volume-1015",
+   "replaces": "b-area-volume-0062",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the equation that models the surface area of an open-top box with a square bottom when the total area of material is known.",
+   "stem": "Which equation can be used to find the value of $s$?",
+   "setup": "\"A wastebasket made of thin sheet metal has a square bottom, four rectangular sides, and no top. Each edge of the bottom is $s$ inches long, and the wastebasket is $12$ inches tall. The wastebasket is made with exactly $580$ square inches of sheet metal, with no overlap.\" Then the stem. Choices, all in the same form with 580 on the right: $s^2 + 48s = 580$ (key), $2s^2 + 48s = 580$, $s^2 + 12s = 580$, $4s^2 + 12s = 580$. The student does not have to solve it.",
+   "solution": "The bottom is a square with area s^2. Each of the four sides is a rectangle s inches wide and 12 inches tall, with area 12s, so the four together have area 48s. There is no top, so the total is s^2 + 48s = 580. Check: s = 10 gives 100 + 480 = 580, a believable size for a wastebasket.",
+   "traps": [
+    "Counts a top as well as a bottom, the usual total surface area of a box -> $2s^2 + 48s = 580$",
+    "Adds only one of the four side faces to the bottom -> $s^2 + 12s = 580$",
+    "Attaches the 4 to the square bottom instead of to the side faces -> $4s^2 + 12s = 580$"
+   ],
+   "why_this_level": "One translation from a described solid to an equation; the missing top is the detail that about half of students overlook. No solving, and only one idea.",
+   "unlike": "0533 PR (numeric level 3 tank with capacity in liters); 0077 and 0243 PR (open boxes folded from a sheet with cut corners); b-area-volume-1003 (interprets a term of a closed box). Nothing in the skill asks for the equation itself.",
+   "review": {
+    "ok": true,
+    "note": "s = 10 fits (100 + 480). Reworded: 'sides' meant two different things, and naming 'the bottom and the four sides' in the area sentence gave away the missing top, so the main trap would not have worked."
+   }
+  },
+  {
+   "id": "b-area-volume-1016",
+   "replaces": "b-area-volume-0064",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Convert an area from square meters to square kilometers when only the linear conversion is given.",
+   "stem": "What is this area, in square kilometers?",
+   "setup": "\"A seagrass meadow covers $45{,}000$ square meters of the floor of a bay. What is this area, in square kilometers? ($1$ kilometer $= 1{,}000$ meters)\" Answer 0.045; accept .045 and 9/200. Give only the linear conversion, exactly as written; do not add the squared one.",
+   "solution": "One square kilometer is a square 1,000 meters on each side, so 1 square kilometer = 1,000 x 1,000 = 1,000,000 square meters. 45,000/1,000,000 = 0.045. Sense check to teach: a square kilometer is far larger than this meadow (about 212 meters by 212 meters), so the answer must be well below 1.",
+   "traps": [
+    "Divides by the linear conversion once -> 45",
+    "Divides by 1,000 twice but slips a place because 1,000 squared is taken as 100,000 -> 0.45",
+    "Uses the hectare factor, 10,000 square meters, in place of the square kilometer -> 4.5"
+   ],
+   "why_this_level": "One conversion from words, but the unit is squared and only the linear factor is given. The common slip, dividing by 1,000 once, gives the plausible entry 45.",
+   "unlike": "0040, 0052 and b-ratios-rates-units-0062 (feet to yards or meters to centimeters after finding a rectangle's area, small everyday objects). Here no dimensions are given, the direction is to the larger unit and the answer is below 1. b-area-volume-1005 converts hectares, with the squared factor supplied.",
+   "review": {
+    "ok": false,
+    "note": "Correct (0.045), but the same maths as at least four live items: 0040, 0052, b-ratios-rates-units-0061 and 0062 all turn on squaring a given linear conversion. A new pair of units and no dimensions makes it a shorter version of that template, not a better question."
+   }
+  },
+  {
+   "id": "b-area-volume-1017",
+   "replaces": "c-area-volume-005",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the shorter parallel side of a trapezoid from its area, its height and the ratio of the parallel sides.",
+   "stem": "What is the length, in centimeters, of the shorter parallel side?",
+   "setup": "Bare figure: \"The length of the shorter of the two parallel sides of a trapezoid is $\\frac{2}{3}$ of the length of the longer one. The perpendicular distance between the parallel sides is $12$ centimeters, and the area of the trapezoid is $150$ square centimeters.\" Then the stem. Answer 10.",
+   "solution": "Let the longer side be b centimeters; the shorter is (2/3)b. Area = (1/2)(b + (2/3)b)(12) = 6(5b/3) = 10b. 10b = 150, so b = 15. The question asks for the shorter side: (2/3)(15) = 10. Check: (1/2)(15 + 10)(12) = 150.",
+   "traps": [
+    "Leaves out the 1/2: 12(5b/3) = 150 gives b = 7.5, and (2/3)(7.5) -> enters 5",
+    "Divides the area by the height, which gives the average of the parallel sides, and stops -> enters 12.5",
+    "Solves for the longer side and stops -> enters 15"
+   ],
+   "why_this_level": "Two or three honest steps: translate a ratio, solve one linear equation, then answer for the side that isn't the variable. Each early stop is a likely wrong entry.",
+   "unlike": "0168 (sides x and x + 4 with height x, a quadratic, level 3); 0045 and 0036 (all but one length given); 0140 (isosceles, height from a right triangle).",
+   "review": {
+    "ok": true,
+    "note": "Solved: longer side 15, shorter side 10; area checks at 150. The wrong entries 5, 12.5 and 15 all follow from the stated slips. Distinct from 0045 and 0168."
+   }
+  },
+  {
+   "id": "b-area-volume-1018",
+   "replaces": "c-area-volume-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find a cube's volume and use a density to get its mass.",
+   "stem": "What is the mass, in grams, of the crystal?",
+   "setup": "\"Pyrite is a mineral that often forms crystals shaped like cubes. A certain pyrite crystal is a cube with edges $3$ centimeters long. The density of the crystal is $5$ grams per cubic centimeter.\" Then the stem. Choices: 15, 45, 135 (key), 270. (Pyrite's real density is close to 5.0 grams per cubic centimeter, and it does form cubes.)",
+   "solution": "Volume = 3^3 = 27 cubic centimeters. Each cubic centimeter has a mass of 5 grams, so the mass is 27(5) = 135 grams.",
+   "traps": [
+    "Multiplies the density by the edge length only -> 15",
+    "Uses the area of one face, 9, in place of the volume -> 45",
+    "Uses the total surface area, 6(9) = 54, in place of the volume: 54(5) -> 270"
+   ],
+   "why_this_level": "Two routine steps with nothing hidden. The one decision is that 'per cubic centimeter' calls for the volume, not a length or an area.",
+   "unlike": "0535 PR (pyramid, mass given, height asked, level 2); b-ratios-rates-units-0040 (volume given, so no solid); b-ratios-rates-units-0158 (prism with meters to centimeters). The skill has no simple density item.",
+   "review": {
+    "ok": true,
+    "note": "27(5) = 135; the traps give 15, 45 and 270. Pyrite does form cubes and its density is about 5.0 g/cm^3. No edge-to-mass item at this level in the bank."
+   }
+  },
+  {
+   "id": "b-area-volume-1019",
+   "replaces": "b-area-volume-0005",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a constant factor in a factored volume function as a dimension of the solid.",
+   "stem": "Which of the following is the best interpretation of $5$ in this context?",
+   "setup": "\"The drawers in a cabinet are shaped like right rectangular prisms of different widths. The length of each drawer is $8$ inches more than its width. The function $V(w) = 5w(w + 8)$ gives the volume, in cubic inches, of a drawer with a width of $w$ inches.\" Then the stem. Choices, all parallel: \"The height, in inches, of each drawer\" (key); \"The length, in inches, of each drawer\"; \"The difference, in inches, between the length and the width of each drawer\"; \"The area, in square inches, of the bottom of each drawer\". Do NOT use the word height or depth in the prompt, and call the dimensions width, length and height throughout.",
+   "solution": "The volume of a rectangular prism is width times length times height. In V(w) = 5w(w + 8), w is the width and w + 8 is the length, 8 inches more than the width. The remaining factor, 5, must be the height in inches. Check with w = 6: the drawer is 6 by 14 by 5, and 5(6)(14) = 420 cubic inches.",
+   "traps": [
+    "Thinks any plain number next to w is the other side of the bottom, but the length is w + 8 -> \"The length, in inches, of each drawer\"",
+    "Mixes up 5 with the 8 inside the parentheses -> \"The difference, in inches, between the length and the width of each drawer\"",
+    "Knows that volume is base area times height but swaps the two; the area of the bottom is w(w + 8) -> \"The area, in square inches, of the bottom of each drawer\""
+   ],
+   "why_this_level": "One idea: match three factors to three dimensions. Two of the factors are identified in the text, so the third is settled directly.",
+   "unlike": "b-area-volume-1003 (what the term 36x means in an expanded surface area function: a group of faces, level 2). Here it is a factor of a volume, and the answer is a single dimension.",
+   "review": {
+    "ok": true,
+    "note": "The factors w and w + 8 are the width and length, so 5 can only be the height. The other three choices are each false for the given function, and the key is the shortest choice. Keep 'height' out of the prompt."
+   }
+  },
+  {
+   "id": "b-area-volume-1020",
+   "replaces": "b-area-volume-0006",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use a given formula for the lateral surface area of a cone, choosing the radius rather than the diameter and leaving out the base.",
+   "stem": "What is the area, in square inches, of the paper that forms the hat?",
+   "setup": "\"The lateral surface area $A$ of a right circular cone is given by $A = \\pi r \\ell$, where $r$ is the radius of the base and $\\ell$ is the slant height. A paper party hat is shaped like a right circular cone with no base. Its circular opening has a diameter of $8$ inches, and its slant height is $11$ inches.\" Then the stem, with \"Assume that the paper does not overlap.\" before it. Choices: $44\\pi$ (key), $60\\pi$, $88\\pi$, $176\\pi$.",
+   "solution": "The diameter is 8 inches, so r = 4. The hat has no base, so only the lateral surface counts: A = pi(4)(11) = 44pi square inches.",
+   "traps": [
+    "Includes a circular base, 44pi + pi(4^2) = 44pi + 16pi, although the hat has none -> $60\\pi$",
+    "Uses the diameter 8 as the radius: pi(8)(11) -> $88\\pi$",
+    "Squares the radius, as in a volume formula: pi(4^2)(11) -> $176\\pi$"
+   ],
+   "why_this_level": "The formula is given, so there is one substitution after one plain decision (halve the diameter). No height has to be found.",
+   "unlike": "0184 and 0241 PR (a sector rolled into a cone, level 3); 0237 PR (similar cones); 0092 (label on a cylinder). No live item gives a formula to use, and none asks for a cone's lateral area.",
+   "review": {
+    "ok": true,
+    "note": "pi(4)(11) = 44 pi; the traps give 60, 88 and 176 pi. The formula is supplied, 'no base' and 'does not overlap' settle the area, and the size is believable."
+   }
+  },
+  {
+   "id": "b-area-volume-1021",
+   "replaces": "c-area-volume-003",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "See how a cylinder's volume changes when only its height changes.",
+   "stem": "What is the volume, in cubic inches, of cylinder $Q$?",
+   "setup": "Bare: \"Right circular cylinders $P$ and $Q$ have the same radius. The height of cylinder $Q$ is $3$ times the height of cylinder $P$. The volume of cylinder $P$ is $26$ cubic inches.\" Then the stem. Answer 78. Don't give a radius or a height, and don't use pi.",
+   "solution": "V = pi r^2 h. The radius is the same, so pi r^2 is the same for both cylinders, and tripling h triples the volume: 3(26) = 78 cubic inches. A picture to teach: cylinder Q is three copies of cylinder P stacked up.",
+   "traps": [
+    "Squares the factor, as if the radius had been tripled: 9(26) -> 234",
+    "Cubes the factor, as if every length had been tripled: 27(26) -> 702",
+    "Adds 3 instead of multiplying by 3 -> 29"
+   ],
+   "why_this_level": "One idea and one step. The work is deciding that no squaring or cubing is needed, because only one dimension changes.",
+   "unlike": "c-area-volume-006 (every edge of a cube tripled, asks for the factor); 0108 (equal volumes, new height, numeric dimensions); c-area-volume-008 and 0161 (percent changes in two dimensions); b-area-volume-1004 (two triangles, level 2).",
+   "review": {
+    "ok": true,
+    "note": "3(26) = 78 for any radius and height. The wrong entries 234, 702 and 29 are natural. Different from c-006, which scales every edge."
+   }
+  },
+  {
+   "id": "b-area-volume-1022",
+   "replaces": "b-area-volume-0031",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read a rectangle's side lengths from vertices in different quadrants of the xy-plane and find its area.",
+   "stem": "What is the area, in square units, of rectangle $ABCD$?",
+   "setup": "\"In the $xy$-plane, rectangle $ABCD$ has vertices $A(-3, 2)$, $B(5, 2)$, $C(5, -4)$, and $D(-3, -4)$.\" Then the stem. Choices: 12, 16, 28, 48 (key). The vertices are in order around the rectangle; keep them so.",
+   "solution": "A and B have the same y-coordinate, so AB is horizontal with length 5 - (-3) = 8. B and C have the same x-coordinate, so BC is vertical with length 2 - (-4) = 6. Area = 8(6) = 48 square units.",
+   "traps": [
+    "Drops the negative sign in the horizontal length, 5 - 3 = 2, then 2(6) -> 12",
+    "Drops the negative sign in the vertical length, 4 - 2 = 2, then 8(2) -> 16",
+    "Finds the perimeter, 2(8 + 6), instead of the area -> 28"
+   ],
+   "why_this_level": "Two short lengths and one product, with the vertices in order. The only thing to watch is a distance that crosses an axis.",
+   "unlike": "0002 (triangle with a vertex at the origin and no negative coordinates); 0187 (cut: scrambled vertices of a quadrilateral). b-linear-equations-two-var-0214 uses a rectangle but asks about a line.",
+   "review": {
+    "ok": true,
+    "note": "Sides 8 and 6, area 48; the traps give 12, 16 and 28. Plain, but a fair level 1, and the skill has no coordinate item with lengths that cross an axis. Keep the vertices in order."
+   }
+  }
+ ]
+}

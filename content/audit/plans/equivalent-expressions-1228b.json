@@ -1,0 +1,308 @@
+{
+ "topic": "equivalent-expressions",
+ "blueprints": [
+  {
+   "id": "b-equivalent-expressions-1023",
+   "replaces": "b-equivalent-expressions-0102",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Combine a radical with a quotient that has the same radical as its denominator, using the fact that the square of the radical is the expression under it.",
+   "stem": "Which expression is equivalent to $\\sqrt{x^2 + a} - \\dfrac{x^2}{\\sqrt{x^2 + a}}$, where $a$ is a positive constant and $x > 0$?",
+   "setup": "No context; the stem is the whole question. Choices: key $\\dfrac{a}{\\sqrt{x^2 + a}}$; $a$; $1 - \\dfrac{x^2}{\\sqrt{x^2 + a}}$; $\\dfrac{2x^2 + a}{\\sqrt{x^2 + a}}$. Keep $a$ as a letter: with a number, comparing graphs would settle it. Do not mention a common denominator in the prompt.",
+   "solution": "Write the first term over the same denominator: $\\sqrt{x^2 + a} = \\dfrac{(\\sqrt{x^2 + a})^2}{\\sqrt{x^2 + a}} = \\dfrac{x^2 + a}{\\sqrt{x^2 + a}}$. Subtract: $\\dfrac{x^2 + a - x^2}{\\sqrt{x^2 + a}} = \\dfrac{a}{\\sqrt{x^2 + a}}$. Check at $x = 3$, $a = 16$: $5 - \\frac{9}{5} = \\frac{16}{5}$, and $\\frac{16}{\\sqrt{25}} = \\frac{16}{5}$. At the same point the wrong choices give $16$, $-\\frac{4}{5}$ and $\\frac{34}{5}$.",
+   "traps": [
+    "Multiplies both terms by the radical to clear the fraction, as in an equation, and never divides by it again: $x^2 + a - x^2$ -> $a$",
+    "Puts the first term over the denominator without multiplying it by the radical, so $\\sqrt{x^2 + a}$ over $\\sqrt{x^2 + a}$ becomes $1$ -> $1 - \\frac{x^2}{\\sqrt{x^2 + a}}$",
+    "Finds the common denominator correctly but adds the numerators instead of subtracting: $x^2 + a + x^2$ -> $\\frac{2x^2 + a}{\\sqrt{x^2 + a}}$"
+   ],
+   "why_this_level": "Level 3: a letter constant and two linked ideas (a radical is its square over itself; then the $x^2$ terms cancel). The shortcut that fails: multiplying through by $\\sqrt{x^2 + a}$ as if this were an equation, which gives $a$.",
+   "unlike": [
+    "b-equivalent-expressions-1011: factors a common radical from a quotient in two variables; here nothing is factored, a common denominator is built.",
+    "c-equivalent-expressions-024 (open PR): rationalizes a sum of two radicals in a denominator.",
+    "b-equivalent-expressions-0198: numerators that are differences of squares in the root of x.",
+    "b-equivalent-expressions-0134: a complex fraction with linear denominators, no radicals."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Key verified with sympy. Changed one wrong choice from sqrt(a), which needed two unlikely slips, to a (clears the denominator and never divides back). Letter constant keeps Desmos from settling it directly."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1024",
+   "replaces": "c-equivalent-expressions-019",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find how much a rational expression in two variables decreases when one variable is doubled, by splitting the fraction into terms that do and do not depend on that variable.",
+   "stem": "Which expression is equivalent to the ratio for the first tank minus the ratio for the second tank?",
+   "setup": "Put this in the prompt, before the stem: 'For an open-top cylindrical water tank with radius $r$ feet and height $h$ feet, the ratio of the area of the inside surface to the volume is $\\dfrac{\\pi r^2 + 2\\pi rh}{\\pi r^2h}$. A second open-top cylindrical tank has the same height as the first tank and twice the radius.' Then the stem. Choices: key $\\dfrac{1}{r}$; $\\dfrac{1}{r} + \\dfrac{1}{h}$; $\\dfrac{1}{r} + \\dfrac{1}{2h}$; $\\dfrac{3}{2r}$. The formula is given on purpose, so the question tests the algebra and not surface area. Do not say that the answer has one variable.",
+   "solution": "Split the given fraction: $\\dfrac{\\pi r^2}{\\pi r^2h} + \\dfrac{2\\pi rh}{\\pi r^2h} = \\dfrac{1}{h} + \\dfrac{2}{r}$. For the second tank replace $r$ by $2r$: $\\dfrac{1}{h} + \\dfrac{2}{2r} = \\dfrac{1}{h} + \\dfrac{1}{r}$. The difference is $\\dfrac{2}{r} - \\dfrac{1}{r} = \\dfrac{1}{r}$; the term $\\frac{1}{h}$ is the same for both tanks and cancels. Check at $r = 3$, $h = 6$: first ratio $\\frac{45\\pi}{54\\pi} = \\frac{5}{6}$, second $\\frac{108\\pi}{216\\pi} = \\frac{1}{2}$, difference $\\frac{1}{3}$. At the same point the wrong choices give $\\frac{1}{2}$, $\\frac{5}{12}$ and $\\frac{1}{2}$.",
+   "traps": [
+    "Stops early and gives the ratio for the second tank -> $\\frac{1}{r} + \\frac{1}{h}$",
+    "Assumes that doubling the radius halves the whole ratio and subtracts half of $\\frac{1}{h} + \\frac{2}{r}$ -> $\\frac{1}{r} + \\frac{1}{2h}$",
+    "Replaces $r$ by $2r$ in the two $r^2$ terms but leaves $2\\pi rh$ unchanged, so the second ratio becomes $\\frac{1}{h} + \\frac{1}{2r}$ -> $\\frac{3}{2r}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants and two ideas are linked (split the fraction, then see which part changes). The shortcut that fails: twice the radius means half the ratio, which gives $\\frac{1}{r} + \\frac{1}{2h}$. The builder's explanation must say that only the $\\frac{2}{r}$ part is halved.",
+   "unlike": [
+    "b-equivalent-expressions-0501 (open PR): subtracts two cylinder volumes; no ratio and no fraction to split.",
+    "b-equivalent-expressions-1003: a decrease in travel time as a fraction of the original time; one quotient, a speed that rises by a fixed amount.",
+    "b-equivalent-expressions-0136: solves the cylinder surface-area formula for h."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Recomputed the key and all three traps symbolically; each slip gives its choice. The halving shortcut really fails because 1/h does not change. No close match in the inventory."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1025",
+   "replaces": "c-equivalent-expressions-022",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write the change in a mean, when one value is removed, as a single simplified fraction in terms of constants.",
+   "stem": "Which expression represents the increase, in years, in the mean age of the choir's members?",
+   "setup": "Put this in the prompt, before the stem: 'The mean age of the $n$ members of a choir is $a$ years, where $n > 2$. A member whose age is $s$ years, where $s < a$, leaves the choir, and the other members stay. As a result, the mean age of the choir's members increases.' Then the stem. Choices: key $\\dfrac{a - s}{n - 1}$; $\\dfrac{a - s}{n}$; $\\dfrac{an - s}{n - 1}$; $\\dfrac{an - s - a}{n - 1}$. Assume no birthdays; nothing about dates is needed.",
+   "solution": "The ages have a sum of $an$. After the member leaves, the sum is $an - s$ and there are $n - 1$ members, so the new mean is $\\dfrac{an - s}{n - 1}$. The increase is $\\dfrac{an - s}{n - 1} - a = \\dfrac{an - s - a(n - 1)}{n - 1} = \\dfrac{an - s - an + a}{n - 1} = \\dfrac{a - s}{n - 1}$. Check with $n = 10$, $a = 40$, $s = 22$: the new mean is $\\frac{378}{9} = 42$, an increase of $2$, and $\\frac{18}{9} = 2$. The wrong choices give $1.8$, $42$ and $\\frac{338}{9}$.",
+   "traps": [
+    "Shares the difference $a - s$ among the original $n$ members instead of the $n - 1$ who stay -> $\\frac{a - s}{n}$",
+    "Stops at the new mean and does not subtract the old mean -> $\\frac{an - s}{n - 1}$",
+    "Subtracts $a$ from the numerator without first writing it as $\\frac{a(n - 1)}{n - 1}$ -> $\\frac{an - s - a}{n - 1}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants and the base changes from $n$ to $n - 1$. The shortcut that fails: 'the choir loses $a - s$ years below the mean, spread over $n$ people', which gives $\\frac{a - s}{n}$.",
+   "unlike": [
+    "b-equivalent-expressions-0233 (open PR): gives numbers for the scores, adds a value and asks for the new mean only.",
+    "b-equivalent-expressions-0239 (open PR): the increase in a fraction of red beads after beads are added.",
+    "b-one-variable-data-0136: removes the least of 7 consecutive integers; no general n and no algebraic fraction.",
+    "b-linear-inequalities-1033: removes a parcel but asks for an inequality with numbers."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Key verified symbolically and with numbers. One answer; the traps are a wrong base, the old mean not subtracted, and a common-denominator slip. Related to 0239 (open PR), but that adds red beads to a fraction; this is a mean with three constants."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1026",
+   "replaces": "c-equivalent-expressions-013",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Find the constant that turns a product of two expressions that differ by a fixed number into the square of one expression.",
+   "stem": "The expression $(3x + a)(3x + a + 10) + k$, where $a$ and $k$ are constants, is equivalent to $(3x + b)^2$, where $b$ is a constant. What is the value of $k$?",
+   "setup": "No context; the stem is the whole question. Free response. Do not give a value for $a$ and do not hint that $a$ does not matter.",
+   "solution": "The two factors differ by $10$, so the number halfway between them is $3x + a + 5$. With $m = 3x + a + 5$, the product is $(m - 5)(m + 5) = m^2 - 25$. Adding $k$ must give a perfect square for every $x$, so $k = 25$ and $b = a + 5$. By coefficients: the $x$-terms give $6a + 30 = 6b$, so $b = a + 5$; the constant terms give $a(a + 10) + k = (a + 5)^2$, so $k = 25$. Computed for $a = 0$, $4$, $-7$: the identity holds with $k = 25$. A search over integers with $a = 0$ and $a = 3$ finds no other $k$. Answer: 25.",
+   "traps": [
+    "Squares the whole difference between the factors instead of half of it -> $100$",
+    "Gives half of the difference, the number added to $a$ to make $b$, instead of its square -> $5$",
+    "Writes $(m - 5)(m + 5) = m^2 - 25$ and takes $k$ as the number in the product, not the number that cancels it -> $-25$"
+   ],
+   "why_this_level": "Level 3: two unknown constants besides $x$, and the answer does not depend on $a$, so the student must use the structure or carry $a$ through two coefficient equations. The shortcut that fails: matching only the constant terms, $a(a + 10) + k = b^2$, which cannot be solved because $b$ in terms of $a$ comes from the $x$-terms.",
+   "unlike": [
+    "b-equivalent-expressions-1015: writes a product from a mean and a difference stated in words and asks for the coefficient of the squared difference.",
+    "b-equivalent-expressions-0204: the distance between two zeros in terms of k.",
+    "b-equivalent-expressions-0234 (open PR): substitutes a given u; the halfway expression is supplied there.",
+    "b-equivalent-expressions-0159: a perfect-square trinomial with one unknown middle coefficient."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Solved by coefficients: k = 25 and b = a + 5 for every a, the only solution. Same algebra family as 1015 but a different condition and question. The explanation should show the coefficient route as well as the midpoint route."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1027",
+   "replaces": "b-equivalent-expressions-0098",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret the constant in an equivalent form of a quadratic model that shows neither the vertex nor the starting value.",
+   "stem": "What is the best interpretation of $15$ in the rewritten expression?",
+   "setup": "Put this in the prompt, before the stem: 'The expression $2t^2 - 16t + 45$ models the height above the ground, in feet, of a roller coaster car $t$ seconds after it enters a dip in the track, where $0 \\le t \\le 8$. The expression can be rewritten as $2(t - 3)(t - 5) + 15$.' Then the stem. Choices: key 'The height of the car, in feet, $3$ seconds after it enters the dip'; 'The height of the car, in feet, when it enters the dip'; 'The least height of the car, in feet, while it is in the dip'; 'The number of feet the car descends from the start of the dip to its lowest point'.",
+   "solution": "The product $2(t - 3)(t - 5)$ is $0$ when $t = 3$ (and when $t = 5$), so at those times the height is $0 + 15 = 15$ feet. Rewriting check: $2(t^2 - 8t + 15) + 15 = 2t^2 - 16t + 45$. Computed heights for $t = 0$ to $8$: 45, 31, 21, 15, 13, 15, 21, 31, 45. So the starting height is $45$ feet, the least height is $13$ feet (at $t = 4$) and the car descends $45 - 13 = 32$ feet; none of these is $15$.",
+   "traps": [
+    "Reads the constant after the product as the starting value, as in standard form (the true value is $45$) -> the height when it enters the dip",
+    "Reads the form like vertex form, where the added constant is the minimum (the true value is $13$, at $t = 4$) -> the least height",
+    "Takes the added number as a change in height between two times (the car really descends $32$ feet) -> the number of feet the car descends"
+   ],
+   "why_this_level": "Level 2: one honest step, to see that the product is zero at $t = 3$, and two familiar readings of a constant (start and minimum) that this form does not show. Checking $t = 3$ takes one line once the student thinks of it.",
+   "unlike": [
+    "b-equivalent-expressions-1018: the constant term of standard form, which is the starting value; here that reading is a trap.",
+    "b-equivalent-expressions-0131: picks the form that shows a maximum.",
+    "b-equivalent-expressions-1004: rewrites a height model with time measured from the vertex."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Heights recomputed for t = 0 to 8 (start 45, least 13, 15 at t = 3 and 5). Only the key equals 15. The start and minimum readings are both real mistakes. Level 2 is fair."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1028",
+   "replaces": "c-equivalent-expressions-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Substitute two named expressions into a quotient plus a square and simplify.",
+   "stem": "If $p = 6x^2$ and $q = 2x$, where $x > 0$, which expression is equivalent to $\\dfrac{p}{q} + q^2$?",
+   "setup": "No context; the stem is the whole question. Choices: key $4x^2 + 3x$; $2x^2 + 3x$; $4x^2 + 3$; $7x^3$.",
+   "solution": "$\\dfrac{p}{q} = \\dfrac{6x^2}{2x} = 3x$ and $q^2 = (2x)^2 = 4x^2$. The sum is $4x^2 + 3x$; the terms are unlike and stay separate. Check at $x = 2$: $\\frac{24}{4} + 16 = 22$ and $16 + 6 = 22$. The wrong choices give $14$, $19$ and $56$.",
+   "traps": [
+    "Squares $x$ but not the $2$ in $(2x)^2$ -> $2x^2 + 3x$",
+    "Cancels every $x$ in $\\frac{6x^2}{2x}$ -> $4x^2 + 3$",
+    "Adds the unlike terms $3x$ and $4x^2$ by adding both the coefficients and the exponents -> $7x^3$"
+   ],
+   "why_this_level": "Level 1: one idea, substitution, and two routine steps with small numbers. Nothing in the wording can be misread.",
+   "unlike": [
+    "b-equivalent-expressions-1006: a hard item with p and q and an unknown multiplier k.",
+    "b-equivalent-expressions-0039: divides one monomial by another only.",
+    "b-equivalent-expressions-0006: raises one monomial to a power only."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Key and wrong choices recomputed. Easy, but the substitution and the two unlike terms make it different from the monomial items 0006 and 0039."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1029",
+   "replaces": "c-equivalent-expressions-003",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a coefficient that results when a repeated cost is expanded.",
+   "stem": "What is the best interpretation of $12$ in the rewritten expression?",
+   "setup": "Put this in the prompt, before the stem: 'A shopper buys $3$ identical gift boxes. Each gift box contains $4$ candles that cost $x$ dollars each and one ribbon that costs $\\$2$. The expression $3(4x + 2)$ gives the total cost, in dollars, of the gift boxes. This expression can be rewritten as $12x + 6$.' Then the stem. Choices: key 'The total number of candles in the $3$ gift boxes'; 'The number of candles in each gift box'; 'The total cost, in dollars, of the candles in the $3$ gift boxes'; 'The total cost, in dollars, of the ribbons in the $3$ gift boxes'.",
+   "solution": "$12$ comes from $3 \\cdot 4$: $3$ boxes with $4$ candles in each box, so $12$ candles in all. It multiplies $x$, the cost of one candle, so $12x$ is the cost of all the candles. The other quantities are: candles in each box $4$, cost of the candles $12x$ dollars, cost of the ribbons $6$ dollars.",
+   "traps": [
+    "Takes the coefficient from the original expression, $4$, as the meaning of the new one -> the number of candles in each gift box",
+    "Gives the meaning of the whole term $12x$ instead of the number $12$ -> the total cost of the candles",
+    "Mixes up the two terms and describes $6$ -> the total cost of the ribbons"
+   ],
+   "why_this_level": "Level 1: one idea (the coefficient is $3 \\cdot 4$) in a short, familiar situation; the expression is given and nothing has to be solved.",
+   "unlike": [
+    "b-equivalent-expressions-1008: interprets a number in a factored form with a subtraction; there the number comes from dividing.",
+    "b-equivalent-expressions-0227 (open PR): asks for the expression for the bulbs that remain, not for a meaning.",
+    "c-linear-functions-003: interprets an hourly rate in a given function; no rewriting."
+   ],
+   "review": {
+    "ok": true,
+    "note": "12 = 3 x 4 candles; 4, 12x and 6 are the other three quantities, so one answer. Fair level 1 interpretation, different from 1008."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1030",
+   "replaces": "b-equivalent-expressions-0005",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the equivalent form of a linear model that shows its value at x = 0 as a constant.",
+   "stem": "Which equivalent expression shows the weight of the block, in pounds, at noon as a constant or coefficient?",
+   "setup": "Put this in the prompt, before the stem: 'A $40$-pound block of ice is placed in the sun at 10 a.m. and begins to melt. For $0 \\le x \\le 6$, the expression $40 - 2.5(x + 2)$ gives the weight of the block, in pounds, $x$ hours after noon.' Then the stem. Choices: key $35 - 2.5x$; $40 - (2.5x + 5)$; $30 - 2.5(x - 2)$; $2.5(14 - x)$. All four are equivalent to the given expression, so the choice turns on what each form shows; the explanation must say so.",
+   "solution": "Noon is $x = 0$. $40 - 2.5(x + 2) = 40 - 2.5x - 5 = 35 - 2.5x$, and at $x = 0$ this is $35$, so the block weighs $35$ pounds at noon and only $35 - 2.5x$ displays that number. The others expand to the same expression: $40 - 2.5x - 5$, $30 - 2.5x + 5$ and $35 - 2.5x$. They display $40$ (the weight at 10 a.m.), $30$ (the weight at 2 p.m., $x = 2$) and $14$ (the value of $x$ at which the expression is $0$).",
+   "traps": [
+    "Takes the starting weight, at 10 a.m., for the weight at noon -> $40 - (2.5x + 5)$",
+    "Reads the constant in front as the value at $x = 0$ although the parentheses are $0$ at $x = 2$, so $30$ is the weight at 2 p.m. -> $30 - 2.5(x - 2)$",
+    "Picks the factored form, which shows when the expression would be $0$, not the weight at noon -> $2.5(14 - x)$"
+   ],
+   "why_this_level": "Level 1: one idea (noon is x = 0, so the constant term is wanted) and one short expansion.",
+   "unlike": [
+    "b-equivalent-expressions-0229 (open PR): expands a charge with the same kind of step; here all four choices are equivalent and the question is which one shows a stated fact.",
+    "b-equivalent-expressions-1018: gives the rewritten quadratic and asks what its constant means.",
+    "b-equivalent-expressions-0131: picks the quadratic form that shows a maximum."
+   ],
+   "review": {
+    "ok": true,
+    "note": "As planned it was another distribute-and-combine drill (0002, c-001, 0227 and 0229 are the same step). Rebuilt on the same model: four equivalent forms, and the student picks the one that shows the weight at noon. All four checked equivalent with sympy."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1031",
+   "replaces": "b-equivalent-expressions-0020",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Simplify a rational expression by factoring a common factor from the numerator and from the denominator.",
+   "stem": "Which expression is equivalent to $\\dfrac{4x + 12}{x^2 + 3x}$, where $x > 0$?",
+   "setup": "No context; the stem is the whole question. Choices: key $\\dfrac{4}{x}$; $\\dfrac{8}{x}$; $\\dfrac{4}{x + 3}$; $\\dfrac{16}{x + 3}$.",
+   "solution": "$4x + 12 = 4(x + 3)$ and $x^2 + 3x = x(x + 3)$. The factor $x + 3$ is positive, so it cancels: $\\dfrac{4(x + 3)}{x(x + 3)} = \\dfrac{4}{x}$. Check at $x = 2$: $\\frac{20}{10} = 2$ and $\\frac{4}{2} = 2$. The wrong choices give $4$, $\\frac{4}{5}$ and $\\frac{16}{5}$.",
+   "traps": [
+    "Splits the fraction term by term, $\\frac{4x}{x^2} + \\frac{12}{3x} = \\frac{4}{x} + \\frac{4}{x}$ -> $\\frac{8}{x}$",
+    "Factors both parts correctly but cancels the wrong factor in the denominator, leaving $x + 3$ instead of $x$ -> $\\frac{4}{x + 3}$",
+    "Cancels one $x$ from the first terms only, $\\frac{4 + 12}{x + 3}$ -> $\\frac{16}{x + 3}$"
+   ],
+   "why_this_level": "Level 1: two routine common-factor steps and one cancellation; both factors are visible at once.",
+   "unlike": [
+    "b-equivalent-expressions-0035: a difference of squares over a binomial that leaves a linear expression.",
+    "b-equivalent-expressions-0212 (open PR): a trinomial numerator at medium level.",
+    "b-equivalent-expressions-1016: opposite factors and a sign change at medium level."
+   ],
+   "review": {
+    "ok": false,
+    "note": "Rejected: a factor-and-cancel drill of the kind already covered by 0035, 0212 (open PR) and 1016. Comparing graphs in Desmos settles it, and two factorings plus a cancellation is not an honest level 1."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1032",
+   "replaces": "c-equivalent-expressions-007",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Divide a total that is a sum by a number, dividing both terms, and read the constant.",
+   "stem": "The mean time per lap, in seconds, for these $4$ laps can be written as $x + c$, where $c$ is a constant. What is the value of $c$?",
+   "setup": "Put this in the prompt, before the stem: 'A swimmer completed $4$ laps. The fastest lap took $x$ seconds, and the total time for the $4$ laps was $(4x + 26)$ seconds.' Then the stem. Free response. The total is given, so no expression has to be built.",
+   "solution": "The mean is the total divided by the number of laps: $\\dfrac{4x + 26}{4} = \\dfrac{4x}{4} + \\dfrac{26}{4} = x + 6.5$. So $c = 6.5$. Check with $x = 40$: total $186$, mean $46.5 = 40 + 6.5$. Answer 6.5; accept 13/2.",
+   "traps": [
+    "Divides only the $x$-term by $4$ -> $26$",
+    "Subtracts $4$ from $26$ instead of dividing -> $22$",
+    "Divides $26$ by the $3$ other laps -> about $8.67$"
+   ],
+   "why_this_level": "Level 1: one idea (divide every term) and one step. The total and the number of laps are stated.",
+   "unlike": [
+    "b-equivalent-expressions-0052: a cost shared by n friends, with the variable in the denominator.",
+    "b-equivalent-expressions-0233 (open PR): updates a mean after one more score; the denominator is q + 1.",
+    "b-equivalent-expressions-0228 (open PR): divides two monomials by a monomial in a multiple-choice item."
+   ],
+   "review": {
+    "ok": true,
+    "note": "26/4 = 6.5 confirmed; 13/2 is also accepted. Division with a non-whole constant and a clear slip (26). Changed 'swam' to 'completed' in the prompt."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1033",
+   "replaces": "b-equivalent-expressions-0036",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Write a total from two related amounts as one term and read its coefficient.",
+   "stem": "The total number of points the team earned can be written as $kx$, where $k$ is a constant. What is the value of $k$?",
+   "setup": "Put this in the prompt, before the stem: 'In a quiz game, a team earns $2$ points for each easy question and $5$ points for each hard question it answers correctly. A team answered $x$ easy questions correctly and $3$ times as many hard questions correctly. The team earned points in no other way.' Then the stem. Free response.",
+   "solution": "The team answered $3x$ hard questions correctly. The points are $2x + 5(3x) = 2x + 15x = 17x$, so $k = 17$. Check with $x = 4$: $8 + 5 \\cdot 12 = 68 = 17 \\cdot 4$. Answer: 17.",
+   "traps": [
+    "Uses $x$ for both kinds of question, $2x + 5x$ -> $7$",
+    "Puts the $3$ with the easy questions, $2(3x) + 5x$ -> $11$",
+    "Multiplies the whole sum by $3$, $3(2x + 5x)$ -> $21$"
+   ],
+   "why_this_level": "Level 1: one relation to use, $3x$, and two like terms to combine; the relation is stated directly.",
+   "unlike": [
+    "b-equivalent-expressions-0017: ticket sales with a fixed number more, so the result has a constant term and is multiple choice.",
+    "b-equivalent-expressions-0012: adds three side lengths.",
+    "b-equivalent-expressions-1022: fractions of one length in a multiple-choice item."
+   ],
+   "review": {
+    "ok": true,
+    "note": "2x + 5(3x) = 17x confirmed; the slips give 7, 11 and 21. One answer, honest level 1."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1034",
+   "replaces": "b-equivalent-expressions-0045",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Combine two exponential terms that have the same base and exponent as like terms.",
+   "stem": "Which expression represents the total amount, in dollars, in the two accounts after $t$ years?",
+   "setup": "Put this in the prompt, before the stem: 'On the same day, a saver opens two accounts and makes no other deposits or withdrawals. After $t$ years, the amount in the first account is $500(1.03)^t$ dollars and the amount in the second account is $200(1.03)^t$ dollars.' Then the stem. Choices: key $700(1.03)^t$; $700(1.06)^t$; $700(1.03)^{2t}$; $700(2.06)^t$.",
+   "solution": "Both terms contain the same factor $(1.03)^t$, so they are like terms: $500(1.03)^t + 200(1.03)^t = (500 + 200)(1.03)^t = 700(1.03)^t$. Check at $t = 2$: $530.45 + 212.18 = 742.63$ and $700(1.0609) = 742.63$. At $t = 2$ the wrong choices give about $786.52$, $787.86$ and $2{,}970.52$.",
+   "traps": [
+    "Adds the two growth rates, 3% and 3%, as well as the deposits -> $700(1.06)^t$",
+    "Adds the exponents, as if the two powers were multiplied -> $700(1.03)^{2t}$",
+    "Adds the bases, $1.03 + 1.03$, along with the coefficients -> $700(2.06)^t$"
+   ],
+   "why_this_level": "Level 1: one idea, that the common factor $(1.03)^t$ makes these like terms, and one addition. Both expressions are given.",
+   "unlike": [
+    "b-equivalent-expressions-0247 (open PR): the exponents differ, so a power must be split off first; free response at medium level.",
+    "b-equivalent-expressions-0110: rewrites the growth factor for a new time unit.",
+    "b-equivalent-expressions-1009: a common binomial factor, not an exponential one."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Key and wrong choices recomputed at t = 2. Exponential like terms are not covered at level 1; 0247 (open PR) needs a power split first."
+   }
+  }
+ ]
+}

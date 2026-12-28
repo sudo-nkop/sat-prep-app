@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-functions",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-functions-1047",
+   "replaces": "b-nonlinear-functions-0205",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the greatest value of a rational model of the form a/((x-h)^2+k) to relate its two unknown constants, then use a second value and evaluate.",
+   "stem": "According to the model, what is the strength of the signal, in microwatts, at the point $9$ kilometers from the start of the road?",
+   "setup": "Prompt: \"A straight road passes near a radio tower. The function $S(x)=\\frac{a}{(x-7)^2+k}$, where $a$ and $k$ are positive constants, models the strength, in microwatts, of the tower's signal at the point on the road that is $x$ kilometers from the start of the road. The greatest strength of the signal at any point on the road is $10$ microwatts, and the strength at the point $11$ kilometers from the start of the road is $2$ microwatts.\" Then the stem. Choices in increasing order: $4$; $5$ (KEY); $6$; $8$. The model is physically right: strength falls with the square of the distance to a tower that stands to the side of the road. Don't tell the student where the greatest strength occurs.",
+   "solution": "The fraction is greatest when its denominator is least. (x-7)^2 is least, 0, at x = 7, so a/k = 10 and a = 10k. S(11) = a/(16+k) = 2 gives 10k = 32 + 2k, so k = 4 and a = 40. S(9) = 40/(4+4) = 5. Check: S(7) = 40/4 = 10, S(11) = 40/20 = 2.",
+   "traps": [
+    "Finds k = 4 and stops → 4",
+    "Sees that 9 is halfway between 7 and 11 and averages the two strengths, (10+2)/2 → 6",
+    "Treats the graph as a parabola with vertex (7,10): 10 - 0.5(9-7)^2, since the drop is 8 when (x-7)^2 = 16 → 8 (leaving k out, a = 32 and 32/4, gives 8 too)"
+   ],
+   "why_this_level": "A condition ('greatest strength') must be turned into an equation, two unknown constants are linked, and the result is used at a third point. Shortcuts that fail: halfway in x is not halfway in strength (6), and the vertex pattern of a parabola gives 8.",
+   "unlike": "1018 and b-nonlinear-equations-1003 are one-constant inverse-square models with a value given. 1022, 1034, 1045 and 0506 are rational functions with no greatest-value condition. 0127 and 0129 use an extreme value of a parabola. b-two-variable-data-0222 is an exponential signal model. None uses the least denominator to find the greatest value of a fraction.",
+   "review": {
+    "ok": true,
+    "note": "Solved: k = 4, a = 40, answer 5. Moved the whole graph 4 km right (peak at 7, given point 11, asked point 9) because the asked input, 5, was the same number as the key. Traps 4, 6 and 8 recomputed."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1048",
+   "replaces": "b-nonlinear-functions-0195",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use the least value of a square root function to find one constant and a point to find the other, then find the y-intercept.",
+   "stem": "What is the $y$-coordinate of the $y$-intercept of the graph?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=\\sqrt{x+a}+b$, where $a$ and $b$ are constants. The least value of $f(x)$ is $-5$. The graph of $y=f(x)$ in the $xy$-plane passes through the point $(9,0)$.\" Then the stem. Answer: -1. No other accepted form is needed. Don't say where the least value occurs and don't mention the domain.",
+   "solution": "A square root is never negative and equals 0 when x = -a, so the least value of f(x) is b. So b = -5. From f(9) = 0, sqrt(9+a) = 5, so 9 + a = 25 and a = 16. Then f(0) = sqrt(16) - 5 = 4 - 5 = -1. Check: f(-16) = -5, f(9) = 5 - 5 = 0.",
+   "traps": [
+    "Thinks the least value occurs at x = 0, as for y = sqrt(x) → enters -5",
+    "Finds sqrt(16) = 4 and forgets to add b → enters 4",
+    "Uses b = 5 instead of -5; squaring sqrt(9+a) = -5 still gives a = 16, so f(0) = 4 + 5 → enters 9"
+   ],
+   "why_this_level": "Two unknown constants; the phrase 'least value' has to become the equation b = -5, which only works if the student knows that a square root can't be below 0. The shortcut that fails: assuming the graph starts on the y-axis, which gives -5.",
+   "unlike": "1010 uses the domain of a square root with ax + b; 0166 finds one constant from one value; 1012 matches given equations to intercepts; 0127 and c-020 use the minimum of a parabola. No radical item uses the least value of the function.",
+   "review": {
+    "ok": true,
+    "note": "Solved: b = -5, a = 16, f(0) = -1; one answer. Entries -5, 4 and 9 come from real slips. Desmos can't start until 'least value' becomes b = -5. No radical item uses this condition."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1049",
+   "replaces": "b-nonlinear-functions-0199",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express the ratio of the starting values of two exponential functions in terms of the x-coordinate at which their graphs intersect.",
+   "stem": "Which expression is equal to $\\frac{a}{b}$?",
+   "setup": "Prompt: \"The functions $f$ and $g$ are defined by $f(x)=a(3)^x$ and $g(x)=b(12)^x$, where $a$ and $b$ are positive constants. In the $xy$-plane, the graphs of $y=f(x)$ and $y=g(x)$ intersect at a point with an $x$-coordinate of $k$, where $k$ is a constant.\" Then the stem. Choices, all powers with exponent k: $\\left(\\frac{1}{4}\\right)^k$; $4^k$ (KEY); $9^k$; $36^k$.",
+   "solution": "At the intersection the outputs are equal: a(3)^k = b(12)^k. Divide both sides by b(3)^k: a/b = 12^k/3^k = (12/3)^k = 4^k. Check with k = 1, b = 1: g(1) = 12, so 3a = 12 and a = 4 = 4^1. With k = 2, b = 1: 9a = 144, a = 16 = 4^2.",
+   "traps": [
+    "Matches a over b with 3 over 12, because f goes with a and 3, instead of solving the equation → (1/4)^k",
+    "Subtracts the bases, 12 - 3, when dividing the powers → 9^k",
+    "Multiplies the powers instead of dividing when 3^k is moved to the other side, 3 times 12 → 36^k"
+   ],
+   "why_this_level": "The answer is in terms of another constant and no value can be computed: 'intersect' must become an equation, and the powers must be combined by structure. The shortcut that fails: writing the ratio of bases in the same order as the ratio of starting values, which gives (1/4)^k.",
+   "unlike": "0186 finds f(0) from two outputs of one function; 0184 solves for the time when two numeric models are equal; 1043 finds a horizontal shift between two functions with the same base; 0168 and 0507 compare a line with an exponential. None asks for the ratio of two starting values in terms of the intersection.",
+   "review": {
+    "ok": true,
+    "note": "Solved and checked numerically for k = 1, 2, 0.5 and -1: a/b = 4^k. The k-th power of 3/12 is the natural wrong shortcut. No values to put in Desmos. Distinct from 0186 and 1043."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1050",
+   "replaces": "c-nonlinear-functions-030",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write a halving model when the halving time is given in seconds and the input is in minutes.",
+   "stem": "Which function gives the height $H(t)$, in centimeters, of the foam $t$ minutes after the shaking stops?",
+   "setup": "Prompt: \"A closed jar of soapy water is shaken. When the shaking stops, the foam in the jar is $12$ centimeters high. The height of the foam then decreases exponentially and is halved every $90$ seconds.\" Then the stem. Choices: $H(t)=12\\left(\\frac{1}{2}\\right)^{\\frac{t}{90}}$; $H(t)=12\\left(\\frac{1}{2}\\right)^{\\frac{2t}{3}}$ (KEY); $H(t)=12\\left(\\frac{1}{2}\\right)^{\\frac{3t}{2}}$; $H(t)=12\\left(\\frac{1}{2}\\right)^{90t}$.",
+   "solution": "90 seconds is 3/2 minutes. The exponent must count how many halvings happen in t minutes: t divided by 3/2 = 2t/3. So H(t) = 12(1/2)^(2t/3). Check: H(1.5) = 6 and H(3) = 3. The wrong functions at t = 1.5 give 11.86, 2.52 (12 times (1/2)^2.25) and practically 0.",
+   "traps": [
+    "Doesn't change seconds to minutes → exponent t/90",
+    "Changes 90 seconds to 3/2 minutes but multiplies by it instead of dividing → exponent 3t/2",
+    "Doesn't change the unit and multiplies by 90 → exponent 90t"
+   ],
+   "why_this_level": "One unit to change, then one decision (divide, not multiply). A student who converts correctly can still pick 3t/2, so testing t = 1.5 is what settles it.",
+   "unlike": "1007 starts from a given coefficient and asks for the doubling time; 0106 rewrites base 8; c-017 reads a given exponent t/3; 0064 and 0079 find a time; 1015 uses a count of presses with exponent n. None asks the student to write a model with a unit change in the exponent.",
+   "review": {
+    "ok": true,
+    "note": "H(1.5) = 6 only for the key; the others give 11.86, 2.52 and about 0. Unit change in the exponent isn't in the inventory. Level 2 is right."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1051",
+   "replaces": "",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write the total length of three edges of a rectangle with a fixed area as a function of its width.",
+   "stem": "Which function gives the total length $L(w)$, in feet, of the fringe when the width of the banner is $w$ feet?",
+   "setup": "Prompt: \"A rectangular banner with an area of $30$ square feet hangs from a straight rod. The top edge of the banner, which is attached to the rod, is the width of the banner. Fringe is sewn along the bottom edge and the two side edges of the banner, but not along the top edge.\" Then the stem. Choices: $L(w)=w+\\frac{15}{w}$; $L(w)=w+\\frac{30}{w}$; $L(w)=w+\\frac{60}{w}$ (KEY); $L(w)=2w+\\frac{60}{w}$.",
+   "solution": "Area = width times height, so each side edge is 30/w feet long. The fringe covers one width and two side edges: w + 2(30/w) = w + 60/w. Check with w = 5: the banner is 5 by 6 and the fringe is 5 + 6 + 6 = 17 feet; the key gives 5 + 12 = 17, and the others give 8, 11 and 22.",
+   "traps": [
+    "Divides the area by 2w, as if the two side edges shared it, instead of doubling 30/w → w + 15/w",
+    "Counts only one of the two side edges → w + 30/w",
+    "Uses the perimeter, all four edges, and so includes the top edge → 2w + 60/w"
+   ],
+   "why_this_level": "Two steps: write the side length from the area first, then count exactly the edges that have fringe. Each slip in the count is a listed choice.",
+   "unlike": "1029 writes a square root function for the edging of a square bed; 0042 evaluates a given area function; 1008 and 1021 build polynomial volume and surface area; 1024 builds a rational function for a mixture. No item links a fixed area to a length around its edges.",
+   "review": {
+    "ok": true,
+    "note": "The original, the perimeter of a rectangle of fixed area as a function of one side, is a standard textbook exercise. Changed to a hanging banner with fringe on three edges, so the student must decide which edges count. Key w + 60/w checked at w = 5 (17 ft; others 8, 11, 22)."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1052",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret one factor of a quadratic model written as a product.",
+   "stem": "Which is the best interpretation of $r+5$ in this context?",
+   "setup": "Prompt: \"A marching band stands in a rectangular formation. There are $r$ rows, and each row has the same number of band members. The function $M(r)=r(r+5)$ gives the total number of band members in the formation.\" Then the stem. Choices, all noun phrases: \"The number of rows in the formation\"; \"The number of band members in each row\" (KEY); \"The total number of band members in the formation\"; \"The difference between the number of band members in each row and the number of rows\".",
+   "solution": "The total number of members is (number of rows) times (number in each row). The first factor, r, is the number of rows, so the other factor, r + 5, is the number of members in each row. Example: 8 rows of 13 members make 104 members.",
+   "traps": [
+    "Reads the variable r alone and ignores the 5 → the number of rows",
+    "Takes a factor for the whole product → the total number of band members",
+    "Interprets only the number 5 instead of r + 5 → the difference between the two numbers"
+   ],
+   "why_this_level": "One idea, rows times members per row, and no calculation; the structure of the product matches the sentence.",
+   "unlike": "0041 interprets a statement about revenue; 0042 evaluates an area product; 0039 interprets a constant term; 1014 interprets a term of a rational model. None interprets a factor of a product.",
+   "review": {
+    "ok": true,
+    "note": "One answer: r is the number of rows, so r + 5 is the number in each row. The choice about the difference describes 5, not r + 5. Keep the four choices as plain noun phrases."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1053",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose a cubic function in factored form from its three x-intercepts, one of which is the origin.",
+   "stem": "Which equation could define $f$?",
+   "setup": "Prompt: \"The graph of $y=f(x)$ in the $xy$-plane has exactly three $x$-intercepts: $(-5,0)$, $(0,0)$, and $(2,0)$.\" Then the stem. Choices: $f(x)=(x-5)(x+2)$; $f(x)=(x+5)(x-2)$; $f(x)=x(x-5)(x+2)$; $f(x)=x(x+5)(x-2)$ (KEY).",
+   "solution": "An x-intercept (c, 0) comes from a factor x - c. The intercepts -5, 0 and 2 give the factors x + 5, x and x - 2, so f(x) = x(x+5)(x-2). Check: f(-5) = 0, f(0) = 0, f(2) = 0. (x+5)(x-2) is -10 at x = 0; x(x-5)(x+2) is -150 at x = -5 and -24 at x = 2.",
+   "traps": [
+    "Has the right signs but thinks the intercept (0,0) adds no factor → (x+5)(x-2)",
+    "Uses the intercepts' own signs inside the factors → x(x-5)(x+2)",
+    "Makes both mistakes → (x-5)(x+2)"
+   ],
+   "why_this_level": "One routine idea used three times; the only decisions are the sign in each factor and the factor x for the origin.",
+   "unlike": "0008 and 0050 go from factors to zeros of a quadratic; 0048 and 0051 find one linear factor from a value; 0151 to 0153 (level 3) use repeated zeros. None builds an equation from three intercepts.",
+   "review": {
+    "ok": true,
+    "note": "Key checked at -5, 0 and 2; each other choice fails at an intercept or lacks one. The two quadratics must stay, since they test the factor x for the origin. New type for the skill; level 1 is right."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1054",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide where a quadratic model is negative from its opening direction and x-intercepts, and what negative means in context.",
+   "stem": "According to the model, at which of the following prices would the company lose money?",
+   "setup": "Prompt: \"A company sells one type of backpack. The function $P$ models the company's weekly profit, in dollars, when the price of each backpack is $x$ dollars. The company loses money when its profit is negative. In the $xy$-plane, the graph of $y=P(x)$ is a parabola that opens downward and has $x$-intercepts at $(15,0)$ and $(85,0)$.\" Then the stem. Choices: $\\$15$; $\\$50$; $\\$80$; $\\$90$ (KEY). Don't give an equation or the vertex.",
+   "solution": "The parabola opens downward, so it is above the x-axis between its x-intercepts and below it outside them. The profit is negative when x < 15 or x > 85. Only $90 is outside. Check with P(x) = -2(x-15)(x-85): P(15) = 0, P(50) = 2450, P(80) = 650, P(90) = -750.",
+   "traps": [
+    "Takes a profit of 0, an x-intercept, for a loss → $15",
+    "Uses the axis of symmetry, where the graph turns downward, as the start of the losses → $50",
+    "Confuses a falling profit with a negative profit, since the graph goes down there → $80"
+   ],
+   "why_this_level": "One idea: a downward parabola is below the axis only outside its intercepts. A quick sketch settles it, and the text says that a loss is a negative profit.",
+   "unlike": "0070, 0138, 0161 and 0162 find a price for the greatest profit or revenue; 1013 is about increasing and decreasing; 1039 uses the distance between two zeros; 0152 (level 3) solves p(x) > 0 for a degree-4 polynomial. No easy item asks for the sign of a quadratic from a described graph.",
+   "review": {
+    "ok": true,
+    "note": "P(15) = 0, P(50) > 0, P(80) > 0, P(90) < 0 for any parabola with these intercepts opening downward, so one answer. The text defines a loss, so $15 isn't defensible. Level 1."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1055",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Turn two calendar dates into the input of a square root model, then evaluate it.",
+   "stem": "According to the model, how thick, in centimeters, is the ice on January $21$ of the same year?",
+   "setup": "Prompt: \"The function $T(d)=2.5\\sqrt{d}$ models the thickness, in centimeters, of the ice on a pond $d$ days after the ice first forms. The ice on the pond first forms on January $5$.\" Then the stem. Answer: 10.",
+   "solution": "January 21 is 21 - 5 = 16 days after January 5, so d = 16. T(16) = 2.5(4) = 10. The ice is 10 centimeters thick. (Ice growing with the square root of time is a real, simple model, and 10 cm in 16 days is realistic.)",
+   "traps": [
+    "Uses the date, 21, as the input → enters 11.46 (2.5 times sqrt(21) is about 11.456)",
+    "Counts both January 5 and January 21 → d = 17, enters 10.31",
+    "Leaves out the square root, 2.5 times 16 → enters 40"
+   ],
+   "why_this_level": "One decision (what d counts) and one evaluation with a perfect square.",
+   "unlike": "0014 and 0020 are bare square root evaluations; 1005 compares two pendulum lengths; 1036 changes the output unit of a square root model; 1031 (level 3) rewrites an exponential for a new starting year. None asks the student to find the input from two dates.",
+   "review": {
+    "ok": true,
+    "note": "January 5 to 21 is 16 days; T = 10. Growth with the square root of time is the standard simple ice model and 10 cm in 16 days is realistic. Wrong entries 11.46, 10.31 and 40 checked."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1056",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find where the graphs of two functions intersect when one is given by a table and the other by an exponential equation.",
+   "stem": "The graphs of $y=f(x)$ and $y=g(x)$ in the $xy$-plane intersect at the point $(a,b)$, where $a$ is one of the values of $x$ in the table. What is the value of $a$?",
+   "setup": "Passage field: a pipe table with header | $x$ | $f(x)$ | and rows | $1$ | $14$ |, | $2$ | $8$ |, | $3$ | $9$ |, | $4$ | $5$ |. Prompt: \"The table shows four values of $x$ and the corresponding values of $f(x)$ for the function $f$. The function $g$ is defined by $g(x)=2^x+1$.\" Then the stem. Answer: 3.",
+   "solution": "At an intersection the two outputs are equal for the same x. g(1) = 3, g(2) = 5, g(3) = 9, g(4) = 17. The table has f(3) = 9, so f(3) = g(3) and a = 3. No other row matches: 14 and 3, 8 and 5, 5 and 17.",
+   "traps": [
+    "Reads 2^x + 1 as 2^(x+1), which is 8 at x = 2 → enters 2",
+    "Gives the shared output b instead of a → enters 9",
+    "Matches equal outputs from different rows, g(2) = 5 and f(4) = 5 → enters 4 (or 2)"
+   ],
+   "why_this_level": "One idea, equal outputs at the same x, checked with four short evaluations.",
+   "unlike": "1003 and 1027 use a table of f with g built from f. b-linear-systems-0067 has a linear table and a linear g and needs the equation of f. 0038 finds when an exponential passes a line, both given by equations. Here f follows no simple rule, so the table itself must be used.",
+   "review": {
+    "ok": true,
+    "note": "g = 3, 5, 9, 17 at x = 1 to 4; only x = 3 matches the table (14, 8, 9, 5). Misreadings give 2, 4 or 9, none equal to the key. The stem limits a to table values, so the answer is unique."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1057",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a statement that relates two outputs of an exponential model, of the form S(12) = 2S(7).",
+   "stem": "Which is the best interpretation of $S(12)=2\\cdot S(7)$ in this context?",
+   "setup": "Prompt: \"The function $S(t)=90(2)^{\\frac{t}{5}}$ gives the estimated number of signatures on an online petition $t$ days after the petition opened. For this function, $S(12)=2\\cdot S(7)$.\" Then the stem. Choices, all sentences starting \"The estimated number of signatures $12$ days after the petition opened is\" and ending: \"$2$ more than the estimated number $7$ days after it opened.\"; \"$2$ times the estimated number $7$ days after it opened.\" (KEY); \"half the estimated number $7$ days after it opened.\"; \"equal to the estimated number $14$ days after it opened.\"",
+   "solution": "S(12) is the estimated number of signatures 12 days after the petition opened, and S(7) is the number 7 days after it opened. The statement says that the first is 2 times the second. Check: S(7) is about 237.5 and S(12) is about 475.0; the numbers differ by about 237.5, not 2, and S(14) is about 626.8, so the other three statements are false.",
+   "traps": [
+    "Reads 2 times S(7) as S(7) plus 2 → '2 more than'",
+    "Attaches the 2 to the wrong side of the equation, as if 2S(12) = S(7) → 'half'",
+    "Multiplies the input instead of the output, reading 2 times S(7) as S(14) → 'equal to the number 14 days after'"
+   ],
+   "why_this_level": "Function notation read into words; no calculation is needed.",
+   "unlike": "1001 interprets one output, P(3); 1037 picks an expression for a change in output; 0005 and c-017 interpret the base or its period. None interprets an equation between two outputs.",
+   "review": {
+    "ok": true,
+    "note": "The statement is true of the model (237.5 and 475.0), and the other three are false (difference 237.5; S(14) = 626.8). Keep the four sentences parallel."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1058",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Find a point on the graph of g(x) = 4f(x) from a point on the graph of f (vertical stretch).",
+   "stem": "Which point must be on the graph of $y=g(x)$?",
+   "setup": "Prompt: \"The graph of $y=f(x)$ in the $xy$-plane contains the point $(6,-2)$. The function $g$ is defined by $g(x)=4\\cdot f(x)$.\" Then the stem. Choices: $(6,-8)$ (KEY); $(6,2)$; $(24,-2)$; $(24,-8)$. Say nothing about what kind of function $f$ is.",
+   "solution": "The point (6, -2) means f(6) = -2. Then g(6) = 4 times f(6) = 4(-2) = -8, so (6, -8) is on the graph of g. The input stays 6 because only the output is multiplied.",
+   "traps": [
+    "Adds 4 to the output instead of multiplying → (6, 2)",
+    "Multiplies the x-coordinate instead of the output → (24, -2)",
+    "Multiplies both coordinates → (24, -8)"
+   ],
+   "why_this_level": "One idea, one multiplication; the only decision is which coordinate changes.",
+   "unlike": "0043 and 0046 shift the output by a constant; 0047 reflects a graph; 0157 combines a reflection and shifts; 0158 scales the input and asks for zeros. No item in the skill multiplies the output by a constant.",
+   "review": {
+    "ok": true,
+    "note": "g(6) = 4(-2) = -8. Each wrong point comes from one named slip. No other item in the skill multiplies the output by a constant. Level 1."
+   }
+  }
+ ]
+}

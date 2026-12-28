@@ -17,8 +17,8 @@
    "id": "b-nonlinear-functions-0182",
    "tier": "bank",
    "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
+   "domain": "psda",
+   "topic": "percentages",
    "difficulty": 3,
    "type": "free-response",
    "prompt": "The price of a jacket was increased by $p\\%$. Later, the increased price was decreased by $2p\\%$. The final price was $88\\%$ of the original price. What is the value of $p$?",
@@ -114,7 +114,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The amount of a medication in a patient's body decreases exponentially, losing $36\\%$ of its amount every $4$ hours. A patient takes one dose, and $6$ hours later takes a second dose of the same size. Immediately after the second dose, the amount of medication in the patient's body is what percent of one dose?",
    "choices": {
     "A": "$146\\%$",
@@ -215,16 +215,16 @@
    "difficulty": 3,
    "prompt": "The function $f$ is defined by $f(x)=a(x-h)^2+k$, where $a$, $h$, and $k$ are constants and $a<0$. The graph of $y=f(x)$ in the $xy$-plane crosses the $x$-axis at two points, and both $x$-intercepts are positive. Which of the following must be negative?",
    "choices": {
-    "A": "$h$",
-    "B": "$k$",
+    "A": "$ah+k$",
+    "B": "$k-h$",
     "C": "$a+k$",
     "D": "$ah^2+k$"
    },
    "answer": "D",
    "explanation": "Since $a<0$, the parabola opens downward and $(h,k)$ is its highest point. Crossing the $x$-axis twice requires the highest point to be above the axis, so $k>0$. The vertex lies midway between the two positive intercepts, so $h>0$. The value $ah^2+k$ is $f(0)$, the $y$-intercept. Because $x=0$ lies to the left of both zeros and the graph opens downward, $f$ is negative there, so $ah^2+k<0$ must hold.",
    "rationales": {
-    "A": "The axis of symmetry lies between the two positive $x$-intercepts, so $h$ must be positive, not negative.",
-    "B": "A downward-opening parabola with two $x$-intercepts has its vertex above the $x$-axis, so $k$ is positive.",
+    "A": "This drops the square on $h$, so it is not $f(0)$, and its sign is not determined: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $ah+k=1$, which is positive.",
+    "B": "Both $h$ and $k$ are positive, but either can be larger: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $k-h=1$, which is positive.",
     "C": "The sign of $a+k$ is not determined: $a=-1$, $h=3$, $k=4$ gives intercepts $1$ and $5$ with $a+k=3$, while $a=-5$, $h=3$, $k=4$ also fits with $a+k=-1$."
    },
    "source": "original"
@@ -235,7 +235,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-6x$ and $g(x)=x+k$, where $k$ is a constant. The minimum value of $y=f(g(x))$ occurs at $x=1$. What is the value of $f(g(0))$?",
    "choices": {
     "A": "$-9$",
@@ -269,48 +269,12 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0195",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "type": "free-response",
-   "prompt": "The function $g$ is defined by $g(x)=\\sqrt{k-2x}+\\sqrt{x-3}$, where $k$ is a constant. Exactly $5$ integer values of $x$ are in the domain of $g$. What is the greatest possible integer value of $k$?",
-   "answer": "15",
-   "explanation": "Both square roots must be real. From $x-3\\ge0$, $x\\ge3$; from $k-2x\\ge0$, $x\\le\\frac{k}{2}$. The domain is $3\\le x\\le\\frac{k}{2}$, whose integers start at $3$. Exactly $5$ integers means $3,4,5,6,7$ are included but $8$ is not: $7\\le\\frac{k}{2}<8$, so $14\\le k<16$. The greatest integer value of $k$ is $15$ (at $k=16$, $x=8$ would also be allowed, giving $6$ integers).",
-   "source": "original"
-  },
-  {
-   "id": "b-nonlinear-functions-0196",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The function $f$ is defined by $f(x)=-x^2+6x+k$, where $k$ is a constant. If $f(x)>0$ for exactly $7$ integer values of $x$, how many integer values of $k$ are possible?",
-   "choices": {
-    "A": "$6$",
-    "B": "$7$",
-    "C": "$8$",
-    "D": "$1$"
-   },
-   "answer": "B",
-   "explanation": "Complete the square: $f(x)=-(x-3)^2+9+k$, so $f(x)>0$ exactly when $(x-3)^2<9+k$. The integers satisfying this are centered at $x=3$; exactly $7$ of them means $x=0,1,\\ldots,6$, so $|x-3|=3$ works but $|x-3|=4$ does not. That requires $9<9+k$ and $16\\ge 9+k$, so $0<k\\le7$. The integer values are $k=1,2,\\ldots,7$: $7$ values. Check the ends: $k=7$ gives $(x-3)^2<16$, so $x=0$ to $6$; $k=0$ gives $(x-3)^2<9$, only $5$ integers.",
-   "rationales": {
-    "A": "This treats the upper boundary as strict and drops $k=7$, but at $k=7$ the inequality $(x-3)^2<16$ still excludes $x=-1$ and $x=7$, leaving exactly $7$ integers.",
-    "C": "This includes $k=0$, but then $f(0)=0$ and $f(6)=0$ are not greater than $0$, leaving only $5$ integers.",
-    "D": "This sets $9+k=16$ so that $x=-1$ and $x=7$ are exactly the zeros, finding only $k=7$; any $k$ with $0<k\\le7$ also leaves exactly $7$ integers."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-nonlinear-functions-0197",
    "tier": "bank",
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-6x+3$ and $g(x)=3-2f(2x-3)$. If $g(k)=7$, what is the greatest possible value of $k$?",
    "choices": {
     "A": "$4$",
@@ -351,29 +315,6 @@
    "source": "original"
   },
   {
-   "id": "b-nonlinear-functions-0199",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 3,
-   "prompt": "The function $f$ is defined by $f(x)=x^2-2kx+3k+18$, where $k$ is a constant. For how many integer values of $k$ does the graph of $y=f(x)$ in the $xy$-plane lie entirely above the line $y=2x+12$?",
-   "choices": {
-    "A": "$6$",
-    "B": "Infinitely many",
-    "C": "$4$",
-    "D": "$8$"
-   },
-   "answer": "C",
-   "explanation": "The graph lies entirely above the line exactly when $f(x)-(2x+12)>0$ for every $x$. That difference is $x^2-(2k+2)x+3k+6$, an upward-opening parabola, so it is always positive exactly when it has no real zeros: its discriminant must be negative. $(2k+2)^2-4(3k+6)<0$ simplifies to $4(k^2-k-5)<0$, so $k^2-k-5<0$. The roots of $k^2-k-5=0$ are $\\frac{1\\pm\\sqrt{21}}{2}\\approx-1.79$ and $2.79$, so $-1.79<k<2.79$. The integers are $-1$, $0$, $1$, and $2$: there are $4$.",
-   "rationales": {
-    "A": "This adds $2x$ instead of subtracting it when forming $f(x)-(2x+12)$, which leads to $k^2-5k-5<0$ and the six integers $0$ through $5$.",
-    "B": "This reverses the discriminant inequality; values of $k$ outside the interval make the parabola cross the line at two points.",
-    "D": "This finds when the graph lies above the $x$-axis, $k^2-3k-18<0$, ignoring the line $y=2x+12$ entirely."
-   },
-   "source": "original"
-  },
-  {
    "id": "b-nonlinear-functions-0200",
    "tier": "bank",
    "section": "math",
@@ -402,7 +343,7 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
+   "difficulty": 3,
    "type": "free-response",
    "prompt": "A stone arch has the shape of a parabola that opens downward, and its highest point is directly above the midpoint of its base. At ground level the arch is $40$ meters wide, and at a height of $12$ meters above the ground it is $20$ meters wide. What is the width, in meters, of the arch at a height of $7$ meters above the ground?",
    "answer": "30",
@@ -444,14 +385,14 @@
     "A": "$f(3)-f(2)<f(2)-f(1)$",
     "B": "$f(3)-f(2)>f(2)-f(1)$",
     "C": "$b>1$",
-    "D": "$\\dfrac{f(1)}{f(0)}>1$"
+    "D": "$a+b<0$"
    },
    "answer": "A",
    "explanation": "Since $b^x>0$, the graph lies below the $x$-axis only if $a<0$. Next, $f(x+1)-f(x)=ab^x(b-1)$; because $ab^x<0$, this is positive only if $b-1<0$, so $0<b<1$. Now compare consecutive differences: $f(3)-f(2)=ab^2(b-1)$ and $f(2)-f(1)=ab(b-1)$. Their ratio is $b$, which is between $0$ and $1$, and both are positive, so $f(3)-f(2)<f(2)-f(1)$: $f$ rises toward the $x$-axis by smaller and smaller amounts. For example, $f(x)=-8(0.5)^x$ gives $f(1)=-4$, $f(2)=-2$, $f(3)=-1$, with differences $2$ and then $1$.",
    "rationales": {
     "B": "This assumes an increasing exponential function speeds up, which holds for $a>0$, $b>1$; here $0<b<1$, so each rise is $b$ times the previous one and the rises shrink.",
     "C": "This reads the positive difference $f(x+1)-f(x)$ as growth with $b>1$, but with $a<0$ a base greater than $1$ makes $f$ fall further below the axis.",
-    "D": "The ratio $\\frac{f(1)}{f(0)}$ equals $b$, which is less than $1$; the values increase only because they are negative numbers moving toward $0$."
+    "D": "This holds for some functions, such as $f(x)=-8(0.5)^x$, but not all: $f(x)=-0.1(0.5)^x$ also meets both conditions, and there $a+b=-0.1+0.5=0.4$, which is positive."
    },
    "source": "original"
   },
@@ -461,8 +402,8 @@
    "section": "math",
    "domain": "advanced-math",
    "topic": "nonlinear-functions",
-   "difficulty": 2,
-   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2+k$ and $g(x)=2x-1$, where $k$ is a constant. For which of the following values of $k$ does the equation $f(g(x))=g(f(x))$ have no real solution?",
+   "difficulty": 3,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2+k$ and $g(x)=2x-1$, where $k$ is a constant. Which of the following describes all values of $k$ for which the equation $f(g(x))=g(f(x))$ has no real solution?",
    "choices": {
     "A": "$k>0$",
     "B": "$k<2$",
@@ -475,29 +416,6 @@
     "A": "This is the condition for two real solutions; when $k>0$, $2(x-1)^2=k$ has $x=1\\pm\\sqrt{k/2}$.",
     "B": "This comes from squaring $2x-1$ as $4x^2+1$, dropping the middle term $-4x$, which leads to $2x^2=k-2$ instead of $2(x-1)^2=k$.",
     "D": "This includes $k=0$, but then $2(x-1)^2=0$ has the one real solution $x=1$, so the equation does have a solution."
-   },
-   "source": "original"
-  },
-  {
-   "id": "b-nonlinear-functions-0205",
-   "tier": "bank",
-   "section": "math",
-   "domain": "advanced-math",
-   "topic": "nonlinear-functions",
-   "difficulty": 2,
-   "prompt": "The graph of the quadratic function $g$ in the $xy$-plane has its vertex at $(1,4)$ and passes through the point $(3,-4)$. A function $f$ satisfies $g(x)=f(x+2)-3$ for all values of $x$. What is the value of $f(0)$?",
-   "choices": {
-    "A": "$-1$",
-    "B": "$-11$",
-    "C": "$-17$",
-    "D": "$5$"
-   },
-   "answer": "B",
-   "explanation": "First find $g$: $g(x)=a(x-1)^2+4$ and $g(3)=4a+4=-4$, so $a=-2$. Next, solve $g(x)=f(x+2)-3$ for $f$: replacing $x$ by $x-2$ gives $g(x-2)=f(x)-3$, so $f(x)=g(x-2)+3$. Then $f(0)=g(-2)+3=-2(-3)^2+4+3=-18+7=-11$. Equivalently, $f(0)=g(-2)+3$ because $g(-2)=f(0)-3$.",
-   "rationales": {
-    "A": "This applies the transformation to $g$ again instead of undoing it, using $f(x)=g(x+2)-3$, so $f(0)=g(2)-3=-1$.",
-    "C": "This undoes the horizontal shift correctly but subtracts $3$ again instead of adding it back, using $f(x)=g(x-2)-3$.",
-    "D": "This adds $3$ back but shifts the wrong way, using $f(x)=g(x+2)+3$, which gives $g(2)+3=5$."
    },
    "source": "original"
   }

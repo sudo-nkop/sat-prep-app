@@ -1,0 +1,113 @@
+{
+ "questions": [
+  {
+   "id": "b-equivalent-expressions-1011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "Which expression is equivalent to $\\dfrac{x\\sqrt{3y} - y\\sqrt{3x}}{\\sqrt{x} - \\sqrt{y}}$, where $x > y > 0$?",
+   "choices": {
+    "A": "$\\sqrt{3x} + \\sqrt{3y}$",
+    "B": "$3\\sqrt{xy}$",
+    "C": "$\\sqrt{3xy}$",
+    "D": "$xy\\sqrt{3}$"
+   },
+   "answer": "C",
+   "explanation": "Look for a factor of the numerator that matches the denominator. Because $x = \\sqrt{x}\\cdot\\sqrt{x}$ and $y = \\sqrt{y}\\cdot\\sqrt{y}$, the first term is $x\\sqrt{3y} = \\sqrt{x}\\cdot\\sqrt{3xy}$ and the second term is $y\\sqrt{3x} = \\sqrt{y}\\cdot\\sqrt{3xy}$. The numerator is therefore $\\sqrt{3xy}\\left(\\sqrt{x} - \\sqrt{y}\\right)$. Since $x > y$, the denominator $\\sqrt{x} - \\sqrt{y}$ is not $0$, so it cancels and leaves $\\sqrt{3xy}$. The denominator may suggest the pattern $x - y = \\left(\\sqrt{x} - \\sqrt{y}\\right)\\left(\\sqrt{x} + \\sqrt{y}\\right)$, but the numerator is not a multiple of $x - y$. Check with $x = 9$ and $y = 4$: the numerator is $9\\sqrt{12} - 4\\sqrt{27} = 18\\sqrt{3} - 12\\sqrt{3} = 6\\sqrt{3}$, the denominator is $1$, and $\\sqrt{3\\cdot 9\\cdot 4} = 6\\sqrt{3}$.",
+   "rationales": {
+    "A": "This treats the numerator as $\\sqrt{3}(x - y)$ and cancels $\\sqrt{x} - \\sqrt{y}$ from a difference of squares. The numerator also has $\\sqrt{y}$ in its first term and $\\sqrt{x}$ in its second, so it isn't a multiple of $x - y$.",
+    "B": "This finds the right common factor but moves the $3$ outside the radical without taking its square root: $\\sqrt{3xy}$ equals $\\sqrt{3}\\cdot\\sqrt{xy}$, not $3\\sqrt{xy}$.",
+    "D": "This takes $xy$ as the common factor. Each term has only one spare $\\sqrt{x}$ and one spare $\\sqrt{y}$ to factor out, so the common factor contains $\\sqrt{xy}$, not $xy$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1012",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "A rider gives a sled a push and lets go at the top of a snowy hill. For $0 \\le t \\le 0.2$, the distance, in meters, the sled has traveled $t$ minutes after the rider lets go is modeled by $1{,}800t^2 + 120t$. Which expression models the distance, in meters, the sled has traveled $s$ seconds after the rider lets go, where $0 \\le s \\le 12$?",
+   "choices": {
+    "A": "$\\dfrac{1}{2}s^2 + 2s$",
+    "B": "$30s^2 + 2s$",
+    "C": "$\\dfrac{1}{2}s^2 + 120s$",
+    "D": "$6{,}480{,}000s^2 + 7{,}200s$"
+   },
+   "answer": "A",
+   "explanation": "The model takes a time in minutes, so first write $s$ seconds in minutes: $t = \\dfrac{s}{60}$. Substituting gives $1{,}800\\left(\\dfrac{s}{60}\\right)^2 + 120\\left(\\dfrac{s}{60}\\right)$. In the first term the $60$ is squared, so its coefficient is $\\dfrac{1{,}800}{3{,}600} = \\dfrac{1}{2}$. In the second term the $60$ is not squared, so its coefficient is $\\dfrac{120}{60} = 2$. The expression is $\\dfrac{1}{2}s^2 + 2s$. Dividing the whole model by $60$ is tempting, but the two terms change by different factors. Check at $6$ seconds, which is $0.1$ minute: $1{,}800(0.1)^2 + 120(0.1) = 30$ and $\\dfrac{1}{2}(6)^2 + 2(6) = 30$.",
+   "rationales": {
+    "B": "This divides both coefficients by $60$. In the first term, $\\dfrac{s}{60}$ is squared, so $1{,}800$ must be divided by $60^2 = 3{,}600$.",
+    "C": "This converts the squared term correctly but leaves the linear term unchanged. The $t$ in $120t$ must also be replaced with $\\dfrac{s}{60}$, which gives $2s$.",
+    "D": "This substitutes $60s$ for $t$, which converts in the wrong direction. A time of $s$ seconds is $\\dfrac{s}{60}$ minutes, not $60s$ minutes."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "prompt": "The value, in dollars, of a guitar $t$ years after it was purchased is modeled by $ab^t$, where $a$ and $b$ are constants, $a > 0$, and $b > 1$. According to the model, the value of the guitar was $p$ dollars $2$ years after it was purchased and $q$ dollars $5$ years after it was purchased. According to the model, which expression represents the value of the guitar, in dollars, $8$ years after it was purchased, in terms of $p$ and $q$?",
+   "choices": {
+    "A": "$pq$",
+    "B": "$2q - p$",
+    "C": "$\\dfrac{p^2}{q}$",
+    "D": "$\\dfrac{q^2}{p}$"
+   },
+   "answer": "D",
+   "explanation": "From the model, $p = ab^2$ and $q = ab^5$. Dividing removes $a$: $\\dfrac{q}{p} = \\dfrac{ab^5}{ab^2} = b^3$, so the value is multiplied by $\\dfrac{q}{p}$ every $3$ years. Year $8$ is $3$ years after year $5$, so the value is $ab^8 = ab^5\\cdot b^3 = q\\cdot\\dfrac{q}{p} = \\dfrac{q^2}{p}$. There is no need to find $a$ or $b$. Adding the increase $q - p$ a second time is tempting because the years are equally spaced, but an exponential model multiplies by the same factor over equal intervals; it doesn't add the same amount. Check with $a = 3$ and $b = 2$: $p = 12$, $q = 96$, and $3\\cdot 2^8 = 768 = \\dfrac{96^2}{12}$.",
+   "rationales": {
+    "A": "This multiplies the two given values, as if $q$ were the growth factor. The product is $ab^2\\cdot ab^5 = a^2b^7$, which has an extra factor of $a$ and an exponent of $7$ instead of $8$.",
+    "B": "This adds the increase $q - p$ to $q$, which would be right for a linear model. In an exponential model, equal time intervals multiply the value by the same factor.",
+    "C": "This multiplies $p$ by $\\dfrac{p}{q}$, which moves $3$ years backward from year $2$ instead of $3$ years forward from year $5$. It equals $ab^{-1}$, not $ab^8$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The mean of two numbers is $m$. The greater number is $k$ more than the lesser number, where $k > 0$. The product of the two numbers can be written as $m^2 - ck^2$, where $c$ is a constant. What is the value of $c$?",
+   "answer": "1/4",
+   "accept": [
+    "0.25",
+    ".25"
+   ],
+   "explanation": "The mean is halfway between the two numbers, and the numbers are $k$ apart, so each one is $\\dfrac{k}{2}$ from the mean. The numbers are $m - \\dfrac{k}{2}$ and $m + \\dfrac{k}{2}$. Their product is a difference of squares: $\\left(m - \\dfrac{k}{2}\\right)\\left(m + \\dfrac{k}{2}\\right) = m^2 - \\left(\\dfrac{k}{2}\\right)^2 = m^2 - \\dfrac{1}{4}k^2$. Therefore $c = \\dfrac{1}{4}$. An answer of $1$ comes from using $m - k$ and $m + k$, but those numbers are $2k$ apart, not $k$. An answer of $\\dfrac{1}{2}$ comes from squaring $k$ but not the $2$ in $\\dfrac{k}{2}$. Check with $7$ and $13$: $m = 10$, $k = 6$, and $10^2 - \\dfrac{1}{4}(6)^2 = 91 = 7\\cdot 13$.",
+   "source": "original"
+  },
+  {
+   "id": "b-equivalent-expressions-1016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "equivalent-expressions",
+   "difficulty": 2,
+   "prompt": "$\\dfrac{2x^2 - 10x}{25 - x^2}$\n\nWhich expression is equivalent to the given expression, where $x > 5$?",
+   "choices": {
+    "A": "$\\dfrac{2x}{x + 5}$",
+    "B": "$-\\dfrac{2x}{x + 5}$",
+    "C": "$\\dfrac{2x}{x - 5}$",
+    "D": "$-\\dfrac{2x}{x - 5}$"
+   },
+   "answer": "B",
+   "explanation": "Factor both parts. The numerator is $2x^2 - 10x = 2x(x - 5)$. The denominator is a difference of squares: $25 - x^2 = (5 - x)(5 + x)$. The factors $x - 5$ and $5 - x$ are opposites, not equal, because $5 - x = -(x - 5)$. So the denominator is $-(x - 5)(x + 5)$, and canceling $x - 5$ leaves $-\\dfrac{2x}{x + 5}$. The step to watch is the negative sign that remains after canceling. Check with $x = 10$: $\\dfrac{200 - 100}{25 - 100} = -\\dfrac{4}{3}$, and $-\\dfrac{2(10)}{10 + 5} = -\\dfrac{4}{3}$.",
+   "rationales": {
+    "A": "This cancels $x - 5$ with $5 - x$ as if they were equal. They are opposites, so their quotient is $-1$ and the result needs a negative sign.",
+    "C": "This factors $25 - x^2$ as $(x - 5)^2$. A difference of squares has one sum factor and one difference factor, and the order $25 - x^2$ also produces a negative sign.",
+    "D": "This accounts for the negative sign but factors $25 - x^2$ as $-(x - 5)^2$. The correct factoring is $-(x - 5)(x + 5)$, so $x + 5$ is the factor that remains."
+   },
+   "source": "original"
+  }
+ ]
+}

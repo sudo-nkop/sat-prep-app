@@ -1,0 +1,257 @@
+{
+ "topic": "evaluating-claims",
+ "blueprints": [
+  {
+   "id": "b-evaluating-claims-1011",
+   "replaces": "b-evaluating-claims-0006",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognize that when every member of a group is measured, the group's mean is known exactly and no sampling is involved.",
+   "stem": "Which conclusion is best supported by the supervisor's records?",
+   "setup": "Use this text: 'An elevator company has 14 repair technicians. A supervisor recorded the number of repair calls that each of the 14 technicians completed last month. The mean of the 14 numbers was 45 calls.' Then the stem. Choices, in any order: KEY: 'The mean number of calls completed last month by the company's 14 technicians was exactly 45.' / WRONG: 'The mean number of calls completed last month by the company's 14 technicians is likely close to 45 but cannot be known exactly.' / WRONG: 'The mean number of calls completed last month by the repair technicians at all elevator companies was about 45.' / WRONG: 'Each of the company's 14 technicians completed about 45 calls last month.'. Do not write 'sample' or 'all of its technicians' anywhere else in the question; 'each of the 14' must do the work.",
+   "solution": "The records cover all 14 technicians, so this is the whole group and not a sample. The mean of all 14 numbers is the group's mean: 45 (a total of 14 x 45 = 630 calls). Nothing has to be estimated. The records say nothing about other companies, and a mean does not tell how close each value is to it. The explanation should say that 'exactly' is usually too strong for a sample, but is right here because no one was left out. KEY: 'The mean number of calls completed last month by the company's 14 technicians was exactly 45.'",
+   "traps": [
+    "Thinks any mean from data must be a sample estimate, although all 14 were recorded -> 'The mean number of calls completed last month by the company's 14 technicians is likely close to 45 but cannot be known exactly.'",
+    "Treats one company as a sample of all companies -> 'The mean number of calls completed last month by the repair technicians at all elevator companies was about 45.'",
+    "Reads a mean as a value every member is near -> 'Each of the company's 14 technicians completed about 45 calls last month.'"
+   ],
+   "why_this_level": "The text says outright that each of the 14 was recorded. One idea decides it. The only pull is the habit of avoiding the word 'exactly'.",
+   "unlike": "b-evaluating-claims-0016 surveys all of one class and then overreaches to a country; the key there is a flaw. b-evaluating-claims-0009 is a random sample whose key is 'likely close to'. Here the data cover the whole group, so that cautious wording is the trap.",
+   "review": {
+    "ok": true,
+    "note": "Solved: census of 14, so the mean is known exactly; the other three choices fail. No close match in the bank. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1012",
+   "replaces": "b-evaluating-claims-0010",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Match a sample percent to the group it describes (a percent of the owners, not of all adults).",
+   "stem": "Based on the survey, which claim is best supported?",
+   "setup": "Use this text: 'In a random sample of 800 of a city's adults, 160 said they own a sewing machine. Of those 160 adults, 120 said they had used the machine in the past month.' Then the stem. Choices, in any order: KEY: 'About 75% of the city's adults who own a sewing machine used it in the past month.' / WRONG: 'About 75% of the city's adults own a sewing machine and used it in the past month.' / WRONG: 'About 15% of the city's adults who own a sewing machine used it in the past month.' / WRONG: 'About 20% of the city's adults own a sewing machine and used it in the past month.'. Keep the four sentences in exactly this parallel form.",
+   "solution": "120 of the 160 owners used the machine, and 120/160 = 75%, so 75% describes owners. Out of all adults, 120/800 = 15% own one and used it, and 160/800 = 20% own one. The sample was random, so the owners' percent is a fair estimate for the city's adult owners. The two wrong claims about 'the city's adults' would need 15%. KEY: 'About 75% of the city's adults who own a sewing machine used it in the past month.'",
+   "traps": [
+    "Computes 120/160 but applies it to all adults instead of to owners -> 'About 75% of the city's adults own a sewing machine and used it in the past month.'",
+    "Divides 120 by all 800 surveyed (15%) but still describes the owners -> 'About 15% of the city's adults who own a sewing machine used it in the past month.'",
+    "Uses 160/800, the percent who own a machine, as the percent who own and used one -> 'About 20% of the city's adults own a sewing machine and used it in the past month.'"
+   ],
+   "why_this_level": "One division and one decision about which group is the whole. All the numbers are in two short sentences.",
+   "unlike": "b-sample-statistics-0095 and 0193 chain two proportions to get a population count. b-evaluating-claims-0084 compares two groups' rates. Here the only task is to attach a percent to the right group in a claim.",
+   "review": {
+    "ok": true,
+    "note": "Computed 120/160 = 75%, 120/800 = 15%, 160/800 = 20%; only the owners claim is true. Every wrong choice comes from a named slip. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1013",
+   "replaces": "b-evaluating-claims-0011",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide whether an experiment's result points in the direction a claim says, when a smaller measured value is the better one.",
+   "stem": "Which statement about the company's claim is best supported by the results?",
+   "setup": "Use this text: 'A paint company claims that its new formula dries faster than its usual formula. To test the claim, an engineer randomly assigned 80 identical panels to be coated with either the new formula or the usual formula and kept all the panels in the same room. The mean drying time was 52 minutes for the new formula and 46 minutes for the usual formula, a difference too large to be due to chance alone.' Then the stem. Choices, in any order: KEY: 'The results do not support the claim, because the new formula took longer to dry, on average.' / WRONG: 'The results support the claim, because the mean for the new formula was 6 minutes greater.' / WRONG: 'The results support the claim, because the panels were randomly assigned to the two formulas.' / WRONG: 'The results neither support nor contradict the claim, because no panel was coated with both formulas.'.",
+   "solution": "Drying faster means a smaller drying time. The new formula's mean was 52 minutes and the usual formula's was 46, so the new one took 6 minutes longer on average, the opposite of the claim. Random assignment makes the comparison fair; it does not make the claim true. Different but identical panels, assigned at random, can be compared. KEY: 'The results do not support the claim, because the new formula took longer to dry, on average.'",
+   "traps": [
+    "Takes the greater number as the better result without asking what it measures -> 'The results support the claim, because the mean for the new formula was 6 minutes greater.'",
+    "Thinks random assignment confirms whatever was claimed, whatever the outcome -> 'The results support the claim, because the panels were randomly assigned to the two formulas.'",
+    "Thinks two treatments can be compared only on the same unit -> 'The results neither support nor contradict the claim, because no panel was coated with both formulas.'"
+   ],
+   "why_this_level": "The answer is close to something the text states: 52 minutes is longer than 46. The student only has to connect 'faster' with 'less time'.",
+   "unlike": "b-evaluating-claims-0187 pairs halves of one board and b-evaluating-claims-0072 has a confounded design. b-evaluating-claims-1003 has the wrong outcome measured. Here the design and outcome are fine and the result goes against the claim.",
+   "review": {
+    "ok": true,
+    "note": "52 > 46, so the new formula dried more slowly; only the key fits the result. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1014",
+   "replaces": "b-evaluating-claims-0017",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the question that a data set can answer, given which people and variables were recorded and when.",
+   "stem": "Which of the following questions can best be answered using the researcher's data?",
+   "setup": "Use this text: 'A researcher randomly selected 500 of a country's licensed pharmacists. For each of them, the researcher recorded the number of years the person had worked as a pharmacist and the number of hours the person worked during the first week of May this year.' Then the stem. Choices, in any order: KEY: 'Did pharmacists with more years of experience tend to work fewer hours that week than those with less experience?' / WRONG: 'Does gaining more years of experience cause pharmacists to choose to work fewer hours per week?' / WRONG: 'Did pharmacists tend to work fewer hours that week than people in the country's other health professions?' / WRONG: 'Has the mean number of hours that the country's pharmacists work in a week fallen over the past ten years?'. State no result, and keep all four choices as single questions of about this length.",
+   "solution": "Two things were recorded for each pharmacist: years of experience and hours in one week. So the data can show whether the two are associated for that week. No one was assigned a level of experience, so cause cannot be shown. Only pharmacists were selected, so there is no other profession to compare with. Only one week was covered, so there is no change over time to see. KEY: 'Did pharmacists with more years of experience tend to work fewer hours that week than those with less experience?'",
+   "traps": [
+    "Reads two recorded variables as a test of cause and effect -> 'Does gaining more years of experience cause pharmacists to choose to work fewer hours per week?'",
+    "Needs a second profession that was never surveyed -> 'Did pharmacists tend to work fewer hours that week than people in the country's other health professions?'",
+    "Needs data from earlier years, not one week of one year -> 'Has the mean number of hours that the country's pharmacists work in a week fallen over the past ten years?'"
+   ],
+   "why_this_level": "Each wrong question needs something the text plainly does not have (an experiment, another profession, earlier years). No calculation.",
+   "unlike": "b-evaluating-claims-0002 and 0040 give a result and ask for the conclusion. Here there is no result: the student matches a question to a design. No existing item uses this stem.",
+   "review": {
+    "ok": true,
+    "note": "Only the association question fits the two recorded variables; the others need an experiment, another profession or earlier years. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1015",
+   "replaces": "b-evaluating-claims-0019",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Judge the objection that a random sample is too small a part of the population to be used.",
+   "stem": "Which statement best evaluates the supervisor's objection?",
+   "setup": "Use this text: 'A printing company printed 90,000 copies of a cookbook. An inspector randomly selected 600 of the copies and found that 3% of them had a printing flaw. A supervisor objects that this result cannot be used to estimate the percent of all 90,000 copies that have a flaw, because the inspector checked fewer than 1% of the copies.' Then the stem. Choices, in any order: KEY: 'The objection is not valid, because a random sample can represent a population even when it is a small part of it.' / WRONG: 'The objection is valid, because a sample must include at least 10% of a population to represent the population.' / WRONG: 'The objection is valid, because the copies that were not checked could also have flaws, so all 90,000 must be checked.' / WRONG: 'The objection is not valid, because the percent in a random sample is always equal to the percent in the population.'.",
+   "solution": "The copies were chosen at random, so they were not picked in a way that favors flawed or unflawed copies, and 600 copies give a reasonable estimate: about 3% of the run, give or take a margin of error. What matters is that the sample is random and how many copies it has, not what share of 90,000 they are (600 is about 0.67%). The estimate need not equal the true percent. KEY: 'The objection is not valid, because a random sample can represent a population even when it is a small part of it.'",
+   "traps": [
+    "Believes a sample must be a fixed share of the population -> 'The objection is valid, because a sample must include at least 10% of a population to represent the population.'",
+    "Believes an estimate requires checking every unit -> 'The objection is valid, because the copies that were not checked could also have flaws, so all 90,000 must be checked.'",
+    "Rejects the objection for a false reason: treats a random sample as a perfect copy -> 'The objection is not valid, because the percent in a random sample is always equal to the percent in the population.'"
+   ],
+   "why_this_level": "One standard idea about random samples. The wrong reasons contradict it openly; the 'always equal' choice is ruled out by its strength.",
+   "unlike": "b-sample-statistics-1002 (level 2) compares two margins of error for samples from a town and a state. Here one objection is judged, with no margin of error and no second sample.",
+   "review": {
+    "ok": true,
+    "note": "600/90,000 = 0.67%, consistent with 'fewer than 1%'. One valid reason only. Different task from b-sample-statistics-1002. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1016",
+   "replaces": "b-evaluating-claims-0065",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "See that data only on units that lasted cannot show what helps units last, and pick the fact about the missing units that undoes the conclusion.",
+   "stem": "Which of the following, if true, would most weaken the analyst's conclusion?",
+   "setup": "Use this text: 'To learn what helps restaurants last, an analyst randomly selected 100 of the restaurants in a state that have been open for at least 20 years. Of the selected restaurants, 80% had opened on a main street. The analyst concluded that restaurants that open on a main street are more likely than others to stay open for at least 20 years.' Then the stem. Choices, in any order: KEY: 'Of the state's restaurants that opened in the same years but closed before reaching 20 years, 80% had also opened on a main street.' / WRONG: 'Of the state's restaurants that opened in the same years but closed before reaching 20 years, 30% had opened on a main street.' / WRONG: 'Of the 100 restaurants the analyst selected, 20 had opened somewhere other than on a main street.' / WRONG: 'The 100 restaurants the analyst selected were less than 10% of the state's restaurants open for at least 20 years.'. Do not say in the text that closed restaurants were left out.",
+   "solution": "The sample holds only restaurants that lasted, so 80% has nothing to be compared with. If main-street restaurants last better, main streets should be more common among those that lasted than among those that closed. If 80% of the closed ones had also opened on a main street, the two groups look the same and opening there made no visible difference. With 30% among the closed ones, main streets would be linked to lasting, which helps the analyst. The 20 other restaurants are already implied by the 80%. KEY: 'Of the state's restaurants that opened in the same years but closed before reaching 20 years, 80% had also opened on a main street.'",
+   "traps": [
+    "Gets the direction of the comparison backward: a lower percent among closed restaurants would strengthen the conclusion -> 'Of the state's restaurants that opened in the same years but closed before reaching 20 years, 30% had opened on a main street.'",
+    "Restates the other 20% of the same sample, which adds no information -> 'Of the 100 restaurants the analyst selected, 20 had opened somewhere other than on a main street.'",
+    "Attacks the sample size, although a random sample of 100 describes long-lasting restaurants reasonably well -> 'The 100 restaurants the analyst selected were less than 10% of the state's restaurants open for at least 20 years.'"
+   ],
+   "why_this_level": "The student has to notice an absent group and then decide which direction of evidence hurts the conclusion. The 30% choice is tempting because it differs from 80%.",
+   "unlike": "b-evaluating-claims-1004 lacks an untreated group and asks what information is needed. b-evaluating-claims-0085 weakens a before-and-after claim with a rival cause. b-evaluating-claims-0195 has the whole table. Here the sample was chosen by its outcome, and one wrong choice strengthens the conclusion.",
+   "review": {
+    "ok": true,
+    "note": "Changed 'later closed' to 'closed before reaching 20 years': a restaurant that closed after 25 years would have counted as a success, which blurred the key. Now 80% against 80% removes the link and 30% strengthens it."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1017",
+   "replaces": "b-evaluating-claims-0066",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Within one study, separate the comparison made by random assignment (cause can be concluded) from the comparison of a trait people already had (association only).",
+   "stem": "Based on the design of the study, which of the following can be identified as a cause of the differences in the number of errors found by the proofreaders in the study?",
+   "setup": "Use this text: 'In a study, 180 proofreaders were randomly assigned to check the same article either on paper or on a screen. Before starting, each proofreader reported whether they had slept at least 7 hours the night before. On average, those who used paper found more errors than those who used a screen, and those who had slept at least 7 hours found more errors than those who had not. Both differences were too large to be due to chance alone.' Then the stem. Choices, in any order: KEY: 'The use of paper, but not the amount of sleep' / WRONG: 'The amount of sleep, but not the use of paper' / WRONG: 'Both the use of paper and the amount of sleep' / WRONG: 'Neither the use of paper nor the amount of sleep'. The four short choices must stay in this form, so length gives nothing away.",
+   "solution": "Paper or screen was decided at random, so the two groups should be alike in other ways and the difference can be credited to paper. Hours of sleep were not assigned: the proofreaders reported what they had done, and those who slept longer may differ in other ways (less stress, fewer late jobs). So sleep is only associated with finding more errors. Random selection would matter for extending the result to other proofreaders, which the question does not ask. KEY: 'The use of paper, but not the amount of sleep'",
+   "traps": [
+    "Reverses the two: picks the trait that was only reported -> 'The amount of sleep, but not the use of paper'",
+    "Assumes random assignment in the study covers every comparison made in it, or that a significant difference is enough -> 'Both the use of paper and the amount of sleep'",
+    "Thinks cause also needs random selection, or that no study of people shows cause -> 'Neither the use of paper nor the amount of sleep'"
+   ],
+   "why_this_level": "The whole text is needed, and one phrase ('randomly assigned') has to be attached to one of two comparisons. 'Both' is tempting because both differences are said to be too large for chance.",
+   "unlike": "b-sample-statistics-0192 (level 3) contrasts two separate studies. b-evaluating-claims-0064 and 0074 have one comparison each. Here both comparisons come from the same people in the same study.",
+   "review": {
+    "ok": true,
+    "note": "'Using paper, but not sleeping at least 7 hours' could be read as one combined condition. Reworded all four choices as 'the use of paper' and 'the amount of sleep', and fitted the stem to them. One defensible answer."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1018",
+   "replaces": "b-evaluating-claims-0067",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Evaluate a 'better than either of the others' claim when an experiment supports one of the two comparisons and leaves the other open.",
+   "stem": "Which statement best evaluates the manufacturer's claim?",
+   "setup": "Use this text: 'Engineers randomly assigned 90 identical shipping boxes to be sealed with plain tape, fiber tape, or double-layer tape, 30 boxes each. The mean weight a box held before opening was 27 kilograms with plain tape, 34 kilograms with fiber tape, and 36 kilograms with double-layer tape. The difference between plain tape and each of the other tapes was too large to be due to chance alone, but the difference between fiber tape and double-layer tape was not. The manufacturer of the double-layer tape claims, 'On boxes like these, our tape holds more weight, on average, than either of the other tapes.'' Then the stem. Choices, in any order: KEY: 'The results support the part of the claim about plain tape but do not settle the part about fiber tape.' / WRONG: 'The results support the whole claim, because the mean for double-layer tape was the greatest of the three.' / WRONG: 'The results support the part of the claim about plain tape and show that fiber tape and double-layer tape hold equal weight.' / WRONG: 'The results do not support any part of the claim, because they show only an association between tape and weight.'. In the finished JSON put the claim in double quotation marks. Do not use the term 'statistically significant'.",
+   "solution": "The claim makes two comparisons. Double-layer against plain (36 and 27) is a difference too large for chance in a randomized experiment, so that part is supported. Double-layer against fiber (36 and 34) could be due to chance, so the experiment does not show that double-layer is better there. It does not show that they are equal either: the true means may still differ. So the claim is supported for one tape only. KEY: 'The results support the part of the claim about plain tape but do not settle the part about fiber tape.'",
+   "traps": [
+    "Ranks the means and ignores that 34 and 36 could differ by chance -> 'The results support the whole claim, because the mean for double-layer tape was the greatest of the three.'",
+    "Reads 'could be due to chance' as proof of no difference -> 'The results support the part of the claim about plain tape and show that fiber tape and double-layer tape hold equal weight.'",
+    "Denies cause even though the tapes were randomly assigned -> 'The results do not support any part of the claim, because they show only an association between tape and weight.'"
+   ],
+   "why_this_level": "Two comparisons have to be judged separately, and the 'equal weight' choice is half right.",
+   "unlike": "b-evaluating-claims-0212 and 0216 (level 3) subtract group means to isolate part of an effect. b-evaluating-claims-0219 compares two sites. b-evaluating-claims-0053 has a single null result. Here one claim splits into a supported and an unsettled part, with no calculation.",
+   "review": {
+    "ok": true,
+    "note": "'Support the claim for plain tape' could sound like a claim in favor of plain tape. Reworded to 'the part of the claim about plain tape'. The plain comparison is supported, the fiber one is open; equality is not shown."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1019",
+   "replaces": "c-evaluating-claims-003",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Check a 'the more x, the lower the percent' claim against every row of a two-way table, using rates and not counts.",
+   "stem": "Which statement best evaluates the coordinator's claim?",
+   "setup": "Use this text: 'A company gave a first-aid skills check to 300 randomly selected employees who had all completed the same first-aid training. The table shows the results, grouped by the number of full years since each employee completed the training. A safety coordinator claims that, for the employees checked, the percent who passed was lower in each group with more years since training than in the group before it.' Then the stem. Choices, in any order: KEY: 'The claim is false, because the percent who passed was greater for the 2-year group than for the 1-year group.' / WRONG: 'The claim is true, because the number who passed decreased from each group to the next.' / WRONG: 'The claim is true, because the percent who passed was lower for the group with 3 or more years than for the 0-year group.' / WRONG: 'The claim is false, because the 1-year group had the greatest number of employees who did not pass.'. Put this table in `passage` in pipe format and the text before it (or in the prompt, as other table items do):\n| Full years since training | Passed | Did not pass | Total |\n| 0 | 96 | 24 | 120 |\n| 1 | 63 | 27 | 90 |\n| 2 | 45 | 15 | 60 |\n| 3 or more | 18 | 12 | 30 |\nThe claim is about the employees checked only, so cause and generalization play no part. Do not add a random-assignment choice.",
+   "solution": "Percent who passed: 96/120 = 80%, 63/90 = 70%, 45/60 = 75%, 18/30 = 60%. The claim needs a drop at every step, but the percent rises from 70% to 75% between the 1-year and 2-year groups. One exception makes the claim false. The counts 96, 63, 45, 18 do fall, but so do the totals. Comparing only 80% with 60% skips the middle. The 27 who did not pass are the greatest count, but that fact does not show that any later percent went up. KEY: 'The claim is false, because the percent who passed was greater for the 2-year group than for the 1-year group.'",
+   "traps": [
+    "Follows the counts who passed (96, 63, 45, 18), which fall only because the groups get smaller -> 'The claim is true, because the number who passed decreased from each group to the next.'",
+    "Compares only the first and last groups (80% and 60%) -> 'The claim is true, because the percent who passed was lower for the group with 3 or more years than for the 0-year group.'",
+    "Rejects the claim from the counts who did not pass (24, 27, 15, 12), which say nothing without the group totals -> 'The claim is false, because the 1-year group had the greatest number of employees who did not pass.'"
+   ],
+   "why_this_level": "Three or four simple rates and an 'every step' condition. Two natural shortcuts, counts and endpoints, both lead to 'true'.",
+   "unlike": "b-evaluating-claims-1009 has two rows and asks which claim a table supports, by the direction of a conditional percent. b-probability-0076 asks for a probability by shift. Here a trend claim has to hold at each step.",
+   "review": {
+    "ok": true,
+    "note": "Rates are 80%, 70%, 75%, 60%; totals add to 300. Changed the stem to 'best evaluates', because the wrong 'false' choice states a true verdict and a true fact with a reason that does not follow."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1020",
+   "replaces": "b-evaluating-claims-0068",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Recognize that an experiment supports a claim only within the range of the treatment that was tested.",
+   "stem": "Which statement best evaluates the technician's claim?",
+   "setup": "Use this text: 'A laboratory randomly assigned 80 identical wood joints, all made with the same glue, to be clamped for 2, 4, 6, or 8 hours, 20 joints for each time. The table shows the mean strength of the joints in each group. A technician claims that joints of this kind clamped for 24 hours would be, on average, at least twice as strong as joints clamped for 8 hours.' Then the stem. Choices, in any order: KEY: 'The claim is not supported, because the experiment did not test any clamping time greater than 8 hours.' / WRONG: 'The claim is supported, because strength increased by an average of about 0.42 kilonewton for each additional hour from 2 to 8 hours.' / WRONG: 'The claim is supported, because each increase in clamping time in the experiment gave a greater mean strength.' / WRONG: 'The claim is not supported, because the experiment can show only an association between clamping time and strength.'. Put this table in `passage` in pipe format:\n| Clamping time (hours) | Mean strength (kilonewtons) |\n| 2 | 3.1 |\n| 4 | 4.4 |\n| 6 | 5.2 |\n| 8 | 5.6 |\nIn the text, do not mention that gains shrink; the explanation may.",
+   "solution": "The data cover 2 to 8 hours. Nothing in them shows what happens at 24 hours, three times the longest time tested. The table even warns against extending the trend: the gains shrink from 1.3 to 0.8 to 0.4 kilonewton. Keeping the average rate of about 0.42 per hour would give about 12.3 at 24 hours, more than twice 5.6, but that assumes a constant rate the data do not show. Clamping times were randomly assigned, so within 2 to 8 hours the effect of time can be concluded. KEY: 'The claim is not supported, because the experiment did not test any clamping time greater than 8 hours.'",
+   "traps": [
+    "Extends the average rate of increase, (5.6 - 3.1)/6 = about 0.42 kilonewton per hour, to 24 hours: 5.6 + 16(0.42) = about 12.3, more than 11.2 -> 'The claim is supported, because strength increased by an average of about 0.42 kilonewton for each additional hour from 2 to 8 hours.'",
+    "Takes a steady upward trend as proof that it goes on by any amount -> 'The claim is supported, because each increase in clamping time in the experiment gave a greater mean strength.'",
+    "Forgets that random assignment allows cause and effect -> 'The claim is not supported, because the experiment can show only an association between clamping time and strength.'"
+   ],
+   "why_this_level": "The student must reject two 'supported' choices that describe the table correctly and then pick between two 'not supported' reasons.",
+   "unlike": "b-evaluating-claims-0048 stretches a result from cookies to all baked goods. Extrapolation items in two-variable data use a line of best fit and ask for a prediction. Here an experiment's treatment range limits a claim, and the linear prediction is a wrong choice.",
+   "review": {
+    "ok": true,
+    "note": "Checked 2.5/6 = 0.42, 5.6 + 16(0.4167) = 12.3 > 11.2. The two 'supported' choices describe the table correctly but extrapolate; random assignment rules out 'only an association'. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1021",
+   "replaces": "b-evaluating-claims-0128",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the largest population for a causal conclusion when a random sample was narrowed by a trait before random assignment.",
+   "stem": "What is the largest population to which it is appropriate to apply the conclusion that a standing desk reduces back pain, on average?",
+   "setup": "Use this text: 'A company has 5,200 employees. A researcher randomly selected 400 of them and asked how long they work at a computer each day. Of the 400 employees, 130 said more than 6 hours. The researcher randomly assigned 65 of these 130 employees to receive a standing desk, and the other 65 kept their usual desks. All 130 took part until the end. After three months, those with standing desks reported less back pain, on average, and the difference was too large to be due to chance alone.' Then the stem. Choices, in any order: KEY: 'All of the company's employees who work at a computer for more than 6 hours each day' / WRONG: 'All 5,200 of the company's employees, whatever time they spend at a computer each day' / WRONG: 'The 130 employees who were randomly assigned to the two kinds of desk' / WRONG: 'All people, at any company, who work at a computer for more than 6 hours each day'. The finished text must not name the group 'employees who work at a computer for more than 6 hours' as a population, and must not give its size.",
+   "solution": "Trace who could have ended up in the experiment. The first step was a random selection from all 5,200 employees. The second step kept everyone in that sample who works more than 6 hours at a computer. Every such employee of the company had the same chance of being selected, so the 130 are a random sample of the company's employees with that trait. Random assignment then allows cause and effect. So the conclusion covers all of the company's employees over 6 hours. Employees with 6 hours or less were never in the experiment, and nobody from other companies was sampled. KEY: 'All of the company's employees who work at a computer for more than 6 hours each day'",
+   "traps": [
+    "Stops at the words 'randomly selected' from the 5,200 and misses that only those over 6 hours were in the experiment -> 'All 5,200 of the company's employees, whatever time they spend at a computer each day'",
+    "Thinks that keeping only those over 6 hours destroyed the randomness, so the result covers only the participants -> 'The 130 employees who were randomly assigned to the two kinds of desk'",
+    "Extends the result to everyone with the same trait, though only this company was sampled -> 'All people, at any company, who work at a computer for more than 6 hours each day'"
+   ],
+   "why_this_level": "Two linked ideas (random selection and a filter on it) decide the scope. SHORTCUT THAT FAILS: 'randomly selected from the 5,200, so it applies to all 5,200'. The opposite shortcut, 'the 130 were picked for a trait, so it applies only to them', is also a choice.",
+   "unlike": "b-evaluating-claims-1005 narrows the list first and then selects, in a survey. b-evaluating-claims-0166 selects from the exact group it assigns. Here the selection comes before the narrowing, so the population named in the text (5,200) is not the answer and the right one is never named.",
+   "review": {
+    "ok": true,
+    "note": "Traced the selection: random sample of the 5,200, everyone over 6 hours kept, then random assignment, so the scope is the company's employees over 6 hours. Both shortcuts are choices. Reverse order of b-evaluating-claims-1005. Approved unchanged."
+   }
+  },
+  {
+   "id": "b-evaluating-claims-1022",
+   "replaces": "b-evaluating-claims-0213",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn 'every plausible value of one mean is less than every plausible value of the other' into an inequality in the two estimates and a common margin of error.",
+   "stem": "Which inequality represents the condition under which the manager will make the claim?",
+   "setup": "Use this text: 'A factory makes the same lamp on two assembly lines. Based on a random sample of lamps from each line, the mean assembly time is estimated to be $p$ minutes for all lamps from line $P$ and $q$ minutes for all lamps from line $Q$. Each estimate has a margin of error of $m$ minutes, where $m > 0$. The manager will claim that the mean assembly time is less for line $Q$ than for line $P$ if, and only if, every plausible value for line $Q$'s mean, based on its margin of error, is less than every plausible value for line $P$'s mean.' Then the stem. Choices, in any order: KEY: '$p - q > 2m$' / WRONG: '$p - q > m$' / WRONG: '$p - q > 0$' / WRONG: '$p - q > 4m$'. Give the four choices in the order $0$, $m$, $2m$, $4m$ or the reverse, all written with $p - q$ on the left.",
+   "solution": "Plausible values run from q - m to q + m for line Q and from p - m to p + m for line P. Every value for Q is less than every value for P exactly when the greatest value for Q is less than the least value for P: q + m < p - m. Adding m and subtracting q on both sides gives p - q > 2m. The explanation should add a check with numbers: with m = 3, p = 50 and q = 45 the difference is 5, more than m but less than 2m; the intervals 42 to 48 and 47 to 53 overlap, so p - q > m is not enough. KEY: '$p - q > 2m$'",
+   "traps": [
+    "Uses the margin once: checks only that one estimate lies outside the other line's interval -> '$p - q > m$'",
+    "Compares the two upper ends, q + m < p + m, so the margins cancel -> '$p - q > 0$'",
+    "Requires a gap as wide as both full intervals together, 2m + 2m -> '$p - q > 4m$'"
+   ],
+   "why_this_level": "A condition in words becomes an inequality with three constants, and the student must choose the right end of each interval. SHORTCUT THAT FAILS: 'the difference is greater than the margin of error', which gives p - q > m. There are no numbers for a calculator.",
+   "unlike": "b-sample-statistics-1001 is one sample, a 50% cutoff and a count x out of n. c-sample-statistics-006, b-sample-statistics-0072, 0133 and b-evaluating-claims-0233 compare intervals with given numbers. b-evaluating-claims-1010 compares two samples from one population with a cutoff. Here the general condition itself is the answer.",
+   "review": {
+    "ok": true,
+    "note": "q + m < p - m gives p - q > 2m. Changed 'only if' to 'if, and only if,' so the condition is both necessary and sufficient and 4m is clearly wrong. No numeric twin in the bank asks for the general condition."
+   }
+  }
+ ]
+}

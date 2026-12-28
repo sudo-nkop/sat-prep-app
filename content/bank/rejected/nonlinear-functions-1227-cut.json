@@ -1,0 +1,754 @@
+{
+ "questions": [
+  {
+   "id": "c-nonlinear-functions-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x) = x^2 - 3x + 2$. What is the value of $f(-2)$?",
+   "choices": {
+    "A": "$-8$",
+    "B": "$4$",
+    "C": "$12$",
+    "D": "$0$"
+   },
+   "answer": "C",
+   "explanation": "Substitute $-2$ for $x$: $f(-2) = (-2)^2 - 3(-2) + 2 = 4 + 6 + 2 = 12$. Squaring a negative number gives a positive result, and $-3$ times $-2$ is $+6$.",
+   "rationales": {
+    "A": "This treats $(-2)^2$ as $-4$ and $-3(-2)$ as $-6$: $-4 - 6 + 2 = -8$.",
+    "B": "This evaluates $(-2)^2$ as $-4$ and $-3(-2)$ as $+6$: $-4 + 6 + 2 = 4$.",
+    "D": "This evaluates $-3(-2)$ as $-6$, giving $4 - 6 + 2 = 0$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0001 with only the constant term changed: x^2 - 3x + 2 against x^2 - 3x + 5, and both ask for f(-2). A student who meets both does the same substitution twice."
+  },
+  {
+   "id": "c-nonlinear-functions-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $g$ is defined by $g(x) = 5(2)^x$. What is the value of $g(3)$?",
+   "choices": {
+    "A": "$40$",
+    "B": "$80$",
+    "C": "$1000$",
+    "D": "$30$"
+   },
+   "answer": "A",
+   "explanation": "Evaluate the exponent first: $2^3 = 8$. Then multiply by 5: $g(3) = 5 \\cdot 8 = 40$. The order of operations requires the power to be applied to 2 only, not to $5 \\cdot 2$.",
+   "rationales": {
+    "B": "This uses $2^4 = 16$, one too many factors of 2.",
+    "C": "This computes $(5 \\cdot 2)^3 = 10^3$, applying the exponent to the coefficient as well.",
+    "D": "This multiplies $2 \\cdot 3$ instead of raising 2 to the third power, giving $5 \\cdot 6$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0002 with new numbers: g(x) = 5(2)^x at 3 against g(x) = 3*2^x at 4. Same function type, same base, same single step."
+  },
+  {
+   "id": "c-nonlinear-functions-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A population of bacteria doubles every hour. If there are 300 bacteria now, which function gives the number of bacteria $t$ hours from now?",
+   "choices": {
+    "A": "$P(t) = 300(t)^2$",
+    "B": "$P(t) = 300(2)^t$",
+    "C": "$P(t) = 300 + 2t$",
+    "D": "$P(t) = 2(300)^t$"
+   },
+   "answer": "B",
+   "explanation": "Doubling every hour means the population is multiplied by 2 for each hour that passes. Starting from 300, after $t$ hours the population is $300 \\cdot 2 \\cdot 2 \\cdots 2 = 300(2)^t$. This is exponential growth with initial value 300 and growth factor 2.",
+   "rationales": {
+    "A": "This is a quadratic function; it gives 0 bacteria at $t = 0$ and does not double each hour.",
+    "C": "This adds 2 bacteria each hour, which is linear growth, not doubling.",
+    "D": "This swaps the initial value and the growth factor; it would start at 2 and multiply by 300 each hour."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same set-up and maths as b-nonlinear-functions-0018: a culture of 300 cells is multiplied by a whole number each period, and the student picks the function. Only doubling per hour against tripling per day differs."
+  },
+  {
+   "id": "c-nonlinear-functions-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $h$ is defined by $h(x) = \\sqrt{x + 7}$. What is the value of $h(9)$?",
+   "type": "free-response",
+   "answer": "4",
+   "explanation": "Substitute 9 for $x$: $h(9) = \\sqrt{9 + 7} = \\sqrt{16} = 4$. Add inside the square root first, then take the principal (nonnegative) square root.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] b-nonlinear-functions-0014 uses the same radicand and the same input, the square root of x + 7 at x = 9, and adds a + 2 outside the root. This one is the shorter copy and tests nothing extra."
+  },
+  {
+   "id": "c-nonlinear-functions-009",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A car's value $V$, in dollars, $t$ years after purchase is modeled by $V(t) = 24{,}000(0.85)^t$. What does 0.85 represent?",
+   "choices": {
+    "A": "The car's value after 85 years.",
+    "B": "The car loses 85% of its value each year.",
+    "C": "The car loses $\\$0.85$ of value each year.",
+    "D": "The car keeps 85% of its value each year."
+   },
+   "answer": "D",
+   "explanation": "In an exponential model $a(b)^t$, $b$ is the factor the quantity is multiplied by each period. Multiplying by 0.85 each year means the car keeps 85% of its value, which is the same as losing 15% each year.",
+   "rationales": {
+    "A": "The number of years is the input $t$, not the base of the exponent.",
+    "B": "Losing 85% would leave 15%, which corresponds to a factor of 0.15, not 0.85.",
+    "C": "This treats the model as a linear decrease by a fixed dollar amount, but 0.85 is a multiplier."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, weak-distractors] Same model as b-nonlinear-functions-0006: the value of a purchased item, V(t) = P(0.85)^t, where the student has to read the 0.85. b-nonlinear-functions-0061 also asks what a decay base says. Only 'loses 85%' competes with the key; 'after 85 years' and a $24,000 car losing $0.85 a year are throwaway choices."
+  },
+  {
+   "id": "c-nonlinear-functions-010",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "If $f(x) = \\frac{x + 6}{x - 2}$, what is the value of $f(4)$?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$-5$",
+    "C": "$5$",
+    "D": "$\\frac{5}{3}$"
+   },
+   "answer": "C",
+   "explanation": "Substitute 4: $f(4) = \\frac{4 + 6}{4 - 2} = \\frac{10}{2} = 5$. Compute the numerator and denominator separately, then divide. The denominator is not zero at $x = 4$, so $f(4)$ is defined.",
+   "rationales": {
+    "A": "This inverts the fraction, dividing the denominator by the numerator.",
+    "B": "This computes the denominator as $2 - 4 = -2$, reversing the subtraction.",
+    "D": "This adds 2 in the denominator instead of subtracting it: $\\frac{10}{6} = \\frac{5}{3}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0013 with shifted numbers: (x + 6)/(x - 2) at 4 against (x + 5)/(x - 1) at 3. One substitution into the same kind of fraction, with nothing new to learn from the second one."
+  },
+  {
+   "id": "c-nonlinear-functions-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The function $f$ is defined by $f(x) = -2(x + 1)^2 + 8$. What is the maximum value of $f(x)$?",
+   "choices": {
+    "A": "$-1$",
+    "B": "$8$",
+    "C": "$6$",
+    "D": "$-2$"
+   },
+   "answer": "B",
+   "explanation": "The function is in vertex form with $a = -2 < 0$, so the parabola opens downward and its vertex is a maximum. The vertex is $(-1, 8)$, so the maximum value of $f(x)$ is 8, reached when $x = -1$.",
+   "rationales": {
+    "A": "This is the $x$-value where the maximum occurs, not the maximum value itself.",
+    "C": "This adds the leading coefficient to 8; but $(x + 1)^2 = 0$ at the vertex, so the $-2$ contributes nothing there.",
+    "D": "This is the leading coefficient, which tells the direction and width, not the maximum."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] The same question as b-nonlinear-functions-0012: read the maximum of a downward parabola in vertex form, -2(x + 1)^2 + 8 against -(x - 1)^2 + 9, with the same wording in the stem and the same single step."
+  },
+  {
+   "id": "c-nonlinear-functions-023",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A company's profit, in thousands of dollars, from selling an item at a price of $x$ dollars is $P(x) = -2x^2 + 64x - 350$. At what price, in dollars, is the profit greatest?",
+   "type": "free-response",
+   "answer": "16",
+   "explanation": "The profit function is a downward-opening parabola, so its maximum is at the vertex: $x = -\\frac{64}{2(-2)} = 16$. The maximum profit is $P(16) = -512 + 1024 - 350 = 162$ thousand dollars, but the question asks for the price, which is $\\$16$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and story as b-nonlinear-functions-0070: a profit parabola in the price x, and the price that gives the greatest profit from x = -b/(2a). That one has a named business and daily profit in plain dollars, so it is the clearer of the two."
+  },
+  {
+   "id": "c-nonlinear-functions-027",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $P(t) = 800(0.64)^{\\frac{t}{2}}$ gives the mass, in milligrams, of a substance $t$ hours after an experiment begins. Which equivalent function shows, as a constant or coefficient, the percent by which the mass decreases each hour?",
+   "choices": {
+    "A": "$P(t) = 400(0.64)^t$",
+    "B": "$P(t) = 800(0.64)^{2t}$",
+    "C": "$P(t) = 800(0.32)^t$",
+    "D": "$P(t) = 800(0.8)^t$"
+   },
+   "answer": "D",
+   "explanation": "Since $(0.64)^{\\frac{t}{2}} = \\left((0.64)^{\\frac{1}{2}}\\right)^t = (0.8)^t$, $P(t) = 800(0.8)^t$. The base 0.8 shows that each hour the mass is 80% of the previous hour's mass, a 20% decrease per hour.",
+   "rationales": {
+    "A": "This halves the coefficient 800, but the exponent's $\\frac{1}{2}$ applies to the base, not to the initial amount.",
+    "B": "This moves the 2 from the denominator to the numerator of the exponent, which describes a much faster decay.",
+    "C": "This halves 0.64 instead of taking its square root; a power of $\\frac{1}{2}$ means a square root, not division by 2."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, language] The stem asks which form shows 'as a constant or coefficient, the percent by which the mass decreases each hour'. That is 20%, and no choice contains 20 or 0.2: 800(0.8)^t shows the 80% that is kept. Repairing the stem only recreates b-nonlinear-functions-0078, A(b)^(t/2) rewritten for one unit of time, which already asks for 'the factor' correctly; b-nonlinear-functions-0140 also turns 0.64 into 0.8."
+  },
+  {
+   "id": "b-nonlinear-functions-0121",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=ax^2+bx+c$, where $a$, $b$, and $c$ are constants. The graph of $y=f(x)$ in the $xy$-plane passes through the points $(-1,9)$, $(1,3)$, and $(2,6)$. What is the value of $a$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$6$"
+   },
+   "answer": "B",
+   "explanation": "Substitute each point into $y=ax^2+bx+c$: $(-1,9)$ gives $a-b+c=9$, $(1,3)$ gives $a+b+c=3$, and $(2,6)$ gives $4a+2b+c=6$. Subtracting the first equation from the second gives $2b=-6$, so $b=-3$. Then $a+c=6$ and $4a+c=6+6=12$. Subtracting these gives $3a=6$, so $a=2$ (and $c=4$). Check: $f(2)=8-6+4=6$.",
+   "rationales": {
+    "A": "This is the value of $b$, which comes from subtracting the first two equations; the question asks for the coefficient $a$.",
+    "C": "This is the value of $c$, the $y$-intercept of the graph, not the leading coefficient $a$.",
+    "D": "This is the sum $a+c$, found after $b$ is eliminated; it still has to be split using the third point."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fits a quadratic to three given points by elimination, the same maths as 0190 (three points, then the minimum) and c-016 (three points, then another value). Both of those go a step further, so this one is only their first half, and a Desmos regression answers it directly."
+  },
+  {
+   "id": "b-nonlinear-functions-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The number of bacteria in a culture $t$ hours after an experiment begins is modeled by $N(t)=500(27)^{t/6}$. According to the model, the number of bacteria triples every $k$ hours. What is the value of $k$?",
+   "answer": "2",
+   "explanation": "Rewrite the base: $27=3^3$, so $27^{t/6}=(3^3)^{t/6}=3^{t/2}$. Thus $N(t)=500(3)^{t/2}$. The exponent $\\frac{t}{2}$ increases by $1$ each time $t$ increases by $2$, so the number of bacteria is multiplied by $3$ every $2$ hours. Therefore $k=2$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same bacteria story, same exponent t/6 and same answer 2 as 0106, which asks when 400(8)^(t/6) doubles; here 500(27)^(t/6) triples. In both, the base is a cube, so the exponent becomes t/2."
+  },
+  {
+   "id": "b-nonlinear-functions-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The function $g$ is defined by $g(x)=2x^2+12x+7$. What is the minimum value of $g(x)$?",
+   "answer": "-11",
+   "explanation": "The parabola opens upward because $a=2>0$, so its minimum is at the vertex. The vertex has $x=-\\frac{b}{2a}=-\\frac{12}{4}=-3$. Then $g(-3)=2(9)+12(-3)+7=18-36+7=-11$. Equivalently, $g(x)=2(x+3)^2-11$, so the minimum value is $-11$.",
+   "source": "original",
+   "reject_reason": "[template] Same routine as two stronger items that stay: take a standard-form quadratic with numeric coefficients, find x = -b/(2a), and evaluate to get the extreme value. Only the numbers and the direction of opening differ, and Desmos reads it off at once."
+  },
+  {
+   "id": "b-nonlinear-functions-0104",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The population of a species of beetle in a nature reserve is modeled by $P(t)=2{,}000(1.44)^t$, where $t$ is the number of years since the population was first counted. According to the model, by what percent does the population increase every $6$ months?",
+   "choices": {
+    "A": "$22\\%$",
+    "B": "$44\\%$",
+    "C": "$12\\%$",
+    "D": "$20\\%$"
+   },
+   "answer": "D",
+   "explanation": "Six months is $\\frac{1}{2}$ year, so the factor for $6$ months is $(1.44)^{1/2}=1.2$. Indeed $P(t)=2{,}000(1.2)^{2t}$, where $2t$ counts half-years. A factor of $1.2$ is a $20\\%$ increase every $6$ months.",
+   "rationales": {
+    "A": "This splits the yearly $44\\%$ evenly between two half-years; percent growth compounds, so each half-year factor is $\\sqrt{1.44}$, not $1.22$.",
+    "B": "$44\\%$ is the increase over a full year, since $t$ is measured in years; $6$ months is half of that period.",
+    "C": "This takes the square root of $144$ instead of $1.44$; the half-year factor is $\\sqrt{1.44}=1.2$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Rewriting a yearly factor as a half-year factor by taking the square root of a perfect-square decimal (1.44 to 1.2) is already asked three more times: 0.64 every 6 months, and 1.21 per half-year twice in equivalent expressions."
+  },
+  {
+   "id": "b-nonlinear-functions-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The balance, in dollars, of a savings account $t$ years after it was opened is $A(t)=5{,}000(1.02)^t$. Which of the following functions gives the balance $B(m)$, in dollars, $m$ months after the account was opened?",
+   "choices": {
+    "A": "$B(m)=5{,}000(1.02)^{12m}$",
+    "B": "$B(m)=5{,}000(1.02)^{m/12}$",
+    "C": "$B(m)=5{,}000(1.02)^m$",
+    "D": "$B(m)=5{,}000(1.02)^{m-12}$"
+   },
+   "answer": "B",
+   "explanation": "Since $12$ months make a year, $m$ months is $t=\\frac{m}{12}$ years. Substituting into $A(t)$: $B(m)=A\\left(\\frac{m}{12}\\right)=5{,}000(1.02)^{m/12}$. Check: $m=12$ gives $5{,}000(1.02)=5{,}100$, the balance after one year.",
+   "rationales": {
+    "A": "This multiplies months by $12$, but to convert months to years we divide by $12$: $m$ months is $\\frac{m}{12}$ years.",
+    "C": "This uses the yearly factor once per month, so it would give a full year's growth every month.",
+    "D": "Subtracting $12$ shifts the graph instead of rescaling time; at $m=12$ it gives $5{,}000$, but after $12$ months the balance is $5{,}100$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same task as the streaming-subscribers question: convert a yearly model in t to months m, with the same key form (exponent m/12) and the same 12m trap. That one has the stronger monthly-rate distractor, 1.015; this one's m-12 choice is weak."
+  },
+  {
+   "id": "b-nonlinear-functions-0155",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The function $p$ is defined by $p(x)=(x-k)(x^2-9)$, where $k$ is a positive constant. If $p$ has exactly two distinct zeros, what is the value of $k$?",
+   "answer": "3",
+   "explanation": "Factor completely: $p(x)=(x-k)(x-3)(x+3)$, so the zeros are $k$, $3$, and $-3$. These are only two distinct numbers when $k$ equals $3$ or $-3$. Since $k$ is positive, $k=3$, and then $p(x)=(x-3)^2(x+3)$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] The cubic (x-k)(x^2-9) with exactly two distinct zeros is the set-up of the question on (x^2-9)(x+k): same quadratic factor, same idea that k must repeat a zero at 3 or -3, and a sign condition that picks one. The other goes one step further."
+  },
+  {
+   "id": "b-nonlinear-functions-0196",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f$ is defined by $f(x)=-x^2+6x+k$, where $k$ is a constant. If $f(x)>0$ for exactly $7$ integer values of $x$, how many integer values of $k$ are possible?",
+   "choices": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$8$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "Complete the square: $f(x)=-(x-3)^2+9+k$, so $f(x)>0$ exactly when $(x-3)^2<9+k$. The integers satisfying this are centered at $x=3$; exactly $7$ of them means $x=0,1,\\ldots,6$, so $|x-3|=3$ works but $|x-3|=4$ does not. That requires $9<9+k$ and $16\\ge 9+k$, so $0<k\\le7$. The integer values are $k=1,2,\\ldots,7$: $7$ values. Check the ends: $k=7$ gives $(x-3)^2<16$, so $x=0$ to $6$; $k=0$ gives $(x-3)^2<9$, only $5$ integers.",
+   "rationales": {
+    "A": "This treats the upper boundary as strict and drops $k=7$, but at $k=7$ the inequality $(x-3)^2<16$ still excludes $x=-1$ and $x=7$, leaving exactly $7$ integers.",
+    "C": "This includes $k=0$, but then $f(0)=0$ and $f(6)=0$ are not greater than $0$, leaving only $5$ integers.",
+    "D": "This sets $9+k=16$ so that $x=-1$ and $x=7$ are exactly the zeros, finding only $k=7$; any $k$ with $0<k\\le7$ also leaves exactly $7$ integers."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Counts integers inside a count of integers: the student must bound k so that exactly 7 lattice points satisfy the inequality, then count the integer k. All the difficulty is in which endpoint is strict (k=0 fails, k=7 works), which is a contest device and not something the SAT asks of a quadratic function."
+  },
+  {
+   "id": "b-nonlinear-functions-0230",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=x^2-4x+7$ and $g(x)=2x+k$, where $k$ is a constant. If the graphs of $y=f(x)$ and $y=g(x)$ in the $xy$-plane have no points in common, what is the greatest possible integer value of $k$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$-2$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "answer": "A",
+   "explanation": "The graphs meet where $x^2-4x+7=2x+k$, or $x^2-6x+(7-k)=0$. They have no common point when this equation has no real solution, so the discriminant is negative: $36-4(7-k)<0$, which simplifies to $8+4k<0$, or $k<-2$. The greatest integer less than $-2$ is $-3$.",
+   "rationales": {
+    "B": "For $k=-2$ the discriminant is $0$, so the line is tangent to the parabola and they share one point.",
+    "C": "This forgets to move $2x$ to the left side, using $x^2-4x+(7-k)=0$, so $k<3$ and the greatest integer is $2$.",
+    "D": "This is the boundary from the equation that leaves out the $2x$ term, and it also includes the boundary value."
+   },
+   "source": "original",
+   "reject_reason": "[template] Setting a parabola equal to a line and requiring a negative discriminant to bound an unknown constant is already asked twice in nonlinear-equations with new numbers (2x^2-4x+c against 4x-3, and -2x^2+8x+c against y=3); the function names add nothing to it."
+  },
+  {
+   "id": "b-nonlinear-functions-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $q$ is defined by $q(x)=5-x^2$. What is the value of $q(3)$?",
+   "choices": {
+    "A": "$14$",
+    "B": "$4$",
+    "C": "$-1$",
+    "D": "$-4$"
+   },
+   "answer": "D",
+   "explanation": "Substitute $3$ for $x$: $q(3)=5-3^2$. The exponent is evaluated first, so $3^2=9$, and then $5-9=-4$. Because $9$ is larger than $5$, the result is negative; the minus sign in front of $x^2$ is applied after squaring.",
+   "rationales": {
+    "A": "This adds $9$ to $5$, dropping the subtraction sign in front of $x^2$.",
+    "B": "This computes $9-5$ instead of $5-9$, subtracting in the wrong order.",
+    "C": "This treats $3^2$ as $3\\cdot2=6$, multiplying by the exponent instead of squaring."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third bare 'evaluate this quadratic at a number' item: one substitution and one sign to watch, already covered by f(-2) for x^2-3x+5 and by the garden-area evaluation A(12)."
+  },
+  {
+   "id": "b-nonlinear-functions-0017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $k$ is defined by $k(x)=64\\left(\\frac{1}{2}\\right)^x$. What is the value of $k(3)$?",
+   "choices": {
+    "A": "$16$",
+    "B": "$32$",
+    "C": "$8$",
+    "D": "$96$"
+   },
+   "answer": "C",
+   "explanation": "First evaluate the power: $\\left(\\frac{1}{2}\\right)^3=\\frac{1}{2}\\cdot\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{8}$. Then $k(3)=64\\cdot\\frac{1}{8}=8$. Each increase of $1$ in $x$ halves the output: $64$, $32$, $16$, $8$.",
+   "rationales": {
+    "A": "This multiplies by $\\frac{1}{2}$ only twice, which is $k(2)$ rather than $k(3)$.",
+    "B": "This multiplies by $\\frac{1}{2}$ only once, as if the exponent were $1$.",
+    "D": "This replaces $\\left(\\frac{1}{2}\\right)^3$ with $\\frac{1}{2}\\cdot3=\\frac{3}{2}$, multiplying by the exponent instead of repeating the factor."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third one-step evaluation of a(b)^x at a small whole number; g(4) for 3*2^x and the savings balance A(2) use the same step and the same exponent-as-multiplier mistakes."
+  },
+  {
+   "id": "b-nonlinear-functions-0031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=2x+1$ and $g(x)=x^2$. What is the value of $f(g(3))$?",
+   "choices": {
+    "A": "$49$",
+    "B": "$19$",
+    "C": "$63$",
+    "D": "$16$"
+   },
+   "answer": "B",
+   "explanation": "Work from the inside out. First, $g(3)=3^2=9$. Then use that output as the input of $f$: $f(9)=2(9)+1=19$. So $f(g(3))=19$.",
+   "rationales": {
+    "A": "This is $g(f(3))=7^2$; it applies $f$ first, but in $f(g(3))$ the inner function $g$ is applied first.",
+    "C": "This multiplies $f(3)=7$ by $g(3)=9$; composition feeds one output into the other function rather than multiplying.",
+    "D": "This adds $f(3)=7$ and $g(3)=9$; composition is not the sum of the two outputs."
+   },
+   "source": "original",
+   "reject_reason": "[template] One of four composition items in a row that only ask for f(g(number)). The one with a negative input and the one with an exponential outer function stay; this adds nothing to them."
+  },
+  {
+   "id": "b-nonlinear-functions-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The functions $f$ and $g$ are defined by $f(x)=3x-5$ and $g(x)=\\dfrac{x}{2}$. What is the value of $f(g(8))$?",
+   "answer": "7",
+   "explanation": "Start with the inner function: $g(8)=\\frac{8}{2}=4$. Then substitute $4$ into $f$: $f(4)=3(4)-5=12-5=7$. So $f(g(8))=7$.",
+   "source": "original",
+   "reject_reason": "[template] Fourth plain composition evaluation, and both functions are linear, so it is the easiest and least fitting for this skill. Two better versions of the same two-step task stay."
+  },
+  {
+   "id": "b-nonlinear-functions-0037",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "Which of the following lists of points could lie on the graph of an exponential function of the form $y=a(b)^x$?",
+   "choices": {
+    "A": "$(0,3),\\ (1,6),\\ (2,12),\\ (3,24)$",
+    "B": "$(0,3),\\ (1,6),\\ (2,9),\\ (3,12)$",
+    "C": "$(0,3),\\ (1,4),\\ (2,7),\\ (3,12)$",
+    "D": "$(0,3),\\ (1,5),\\ (2,7),\\ (3,9)$"
+   },
+   "answer": "A",
+   "explanation": "For $y=a(b)^x$, each increase of $1$ in $x$ multiplies $y$ by the same factor $b$. In the list $(0,3), (1,6), (2,12), (3,24)$, the ratios are $\\frac{6}{3}=\\frac{12}{6}=\\frac{24}{12}=2$, so it fits $y=3(2)^x$. The other lists have constant differences or unequal ratios.",
+   "rationales": {
+    "B": "The $y$-values increase by $3$ each time, a constant difference, so these points lie on a line.",
+    "C": "The ratios $\\frac{4}{3}$, $\\frac{7}{4}$, and $\\frac{12}{7}$ are not equal, so there is no single growth factor.",
+    "D": "The $y$-values increase by $2$ each time, a constant difference, which describes linear growth."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same task as the item asking which table could represent an exponential function: x runs 0 to 3, one list has a constant ratio, one is linear, and one even has the same +1, +3, +5 differences."
+  },
+  {
+   "id": "b-nonlinear-functions-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The graph of $y=x^2$ has its vertex at $(0,0)$. What are the coordinates of the vertex of the graph of $y=(x-3)^2$?",
+   "choices": {
+    "A": "$(-3,0)$",
+    "B": "$(0,3)$",
+    "C": "$(3,0)$",
+    "D": "$(0,-3)$"
+   },
+   "answer": "C",
+   "explanation": "The smallest value of $(x-3)^2$ is $0$, which happens when $x-3=0$, or $x=3$. So the vertex moves from $(0,0)$ to $(3,0)$: replacing $x$ with $x-3$ shifts the graph of $y=x^2$ right $3$ units.",
+   "rationales": {
+    "A": "Replacing $x$ with $x-3$ moves the graph right, not left; the vertex is where $x-3=0$.",
+    "B": "This treats the change as a vertical shift, but the $3$ is inside the squared expression with $x$.",
+    "D": "This reads the $-3$ as a vertical shift down; a change inside the parentheses shifts the graph horizontally."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Asks for the vertex of y=(x-3)^2 when another live item asks for the vertex of y=(x-3)^2+5: same expression, same x-coordinate, same sign trap, and the other item also tests the constant."
+  },
+  {
+   "id": "b-nonlinear-functions-0049",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x)=(x-2)(x+5)(x-1)$. What are all the zeros of $f$?",
+   "choices": {
+    "A": "$-2$, $5$, and $-1$",
+    "B": "$2$, $5$, and $1$",
+    "C": "$2$, $-5$, and $1$",
+    "D": "$10$ only"
+   },
+   "answer": "C",
+   "explanation": "A product equals zero when any factor equals zero. Setting each factor to zero gives $x-2=0$, $x+5=0$, and $x-1=0$, so $x=2$, $x=-5$, and $x=1$. These three values are the zeros of $f$.",
+   "rationales": {
+    "A": "These are the constants in the factors with their signs kept; each zero has the opposite sign of the constant in its factor.",
+    "B": "This drops the sign for $x+5$; setting $x+5=0$ gives $x=-5$, not $5$.",
+    "D": "This multiplies the constants $(-2)(5)(-1)=10$, which is $f(0)$, the $y$-intercept, not a zero."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third item that only reads zeros off a factored form. Its wrong choices (all signs flipped, one sign dropped, product of constants 'only') copy those of the (x-4)(x+6) item; the third factor adds no new idea."
+  },
+  {
+   "id": "c-nonlinear-functions-013",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A ball is thrown upward, and its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t + 4$. What is the maximum height of the ball?",
+   "choices": {
+    "A": "4 feet",
+    "B": "52 feet",
+    "C": "40 feet",
+    "D": "1.5 seconds"
+   },
+   "answer": "C",
+   "explanation": "The maximum occurs at $t = -\\frac{48}{2(-16)} = 1.5$ seconds. The height then is $h(1.5) = -16(2.25) + 48(1.5) + 4 = -36 + 72 + 4 = 40$ feet.",
+   "rationales": {
+    "A": "This is the starting height at $t = 0$, not the maximum.",
+    "B": "This adds $48 + 4$, ignoring the $-16t^2$ term when evaluating at the vertex.",
+    "D": "This is the time at which the maximum occurs, not the maximum height."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else."
+  },
+  {
+   "id": "c-nonlinear-functions-015",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "Which function has zeros at $x = -3$ and $x = 5$ and passes through the point $(1, -32)$?",
+   "choices": {
+    "A": "$f(x) = 2(x + 3)(x - 5)$",
+    "B": "$f(x) = (x + 3)(x - 5)$",
+    "C": "$f(x) = -2(x + 3)(x - 5)$",
+    "D": "$f(x) = 2(x - 3)(x + 5)$"
+   },
+   "answer": "A",
+   "explanation": "Zeros at $-3$ and 5 mean $f(x) = a(x + 3)(x - 5)$. At $x = 1$: $a(4)(-4) = -16a = -32$, so $a = 2$. The function is $f(x) = 2(x + 3)(x - 5)$.",
+   "rationales": {
+    "B": "This has the right zeros but gives $f(1) = -16$, not $-32$.",
+    "C": "This gives $f(1) = +32$; the sign of $a$ is wrong.",
+    "D": "This has zeros at 3 and $-5$; each factor's sign is reversed."
+   },
+   "source": "original",
+   "reject_reason": "[template] A quadratic's two zeros and one more value are given: write a(x-r)(x-s) and solve for a. c-015 and 0123 have the same numbers in disguise: zeros 8 apart, the vertex value -32, and a = 2. c-015 stops at the equation, and its choices can be tested by substituting (1, -32). 0123 goes on to f(0), and 0129 hides the extra point in a minimum value."
+  },
+  {
+   "id": "c-nonlinear-functions-021",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "The function $f(x) = 80(0.9)^x$ and the function $g(x) = 80 - 8x$ both start at 80 when $x = 0$. Which statement is true for $x = 3$?",
+   "choices": {
+    "A": "$f(3) = 0$",
+    "B": "$f(3) < g(3)$",
+    "C": "$f(3) = g(3)$",
+    "D": "$f(3) > g(3)$"
+   },
+   "answer": "D",
+   "explanation": "Compute each value. $f(3) = 80(0.9)^3 = 80(0.729) = 58.32$. $g(3) = 80 - 24 = 56$. So $f(3) > g(3)$. Both lose 8 in the first step, but the exponential loses 10% of a shrinking amount, so its later drops are smaller.",
+   "rationales": {
+    "A": "An exponential decay function never reaches 0; $f(3) = 58.32$.",
+    "B": "This assumes a 10% decrease always matches or exceeds the linear decrease, but after the first step the exponential loses less than 8 per step.",
+    "C": "The functions are equal at $x = 0$ and $x = 1$ ($72 = 72$), but not at $x = 3$."
+   },
+   "source": "original",
+   "reject_reason": "[template] An exponential and a linear model start equal and change by the same amount in the first step: compare them later. c-021 (80(0.9)^x against 80-8x) is 0170 (4,000(0.96)^t against 4,000-160t) with smaller numbers, and at x = 3 it is only two substitutions. 0168 asks for a claim about all x, and 0170 asks for the size of the gap in a context."
+  },
+  {
+   "id": "c-nonlinear-functions-029",
+   "tier": "core",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 3,
+   "prompt": "For the exponential function $f(x) = a \\cdot b^x$, where $a$ and $b$ are positive constants, $f(1) = 6$ and $f(3) = 54$. What is the value of $f(0)$?",
+   "choices": {
+    "A": "$6$",
+    "B": "$-18$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "answer": "C",
+   "explanation": "Dividing, $\\frac{f(3)}{f(1)} = b^2 = \\frac{54}{6} = 9$, so $b = 3$. Then $3a = 6$ gives $a = 2$, and $f(0) = a \\cdot b^0 = 2$. Check: $2 \\cdot 3^3 = 54$.",
+   "rationales": {
+    "A": "This is $f(1)$, the output at $x = 1$, not the initial value at $x = 0$.",
+    "B": "This treats the function as linear, using a constant change of 24 per unit; exponential functions change by a constant factor.",
+    "D": "This is the growth factor $b$, not the value of the function at $x = 0$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two points of a(b)^x whose inputs are two apart are given: divide to get b squared, take the root, step back to f(0) or a. c-029 (6 and 54) is 0073 (12 and 108) with every output halved: the same inputs 1 and 3, ratio 9, b = 3, and a is f(0). 0074 gives the move a context and 0186 does it with letters, so those three show three levels of the idea."
+  },
+  {
+   "id": "b-nonlinear-functions-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "The value, in dollars, of a printing machine $t$ years after it was purchased is modeled by $V(t)=12{,}000(0.85)^t$. According to the model, the value of the machine decreases by $p\\%$ each year. What is the value of $p$?",
+   "answer": "15",
+   "explanation": "Each year the value is multiplied by $0.85$, which means the machine keeps $85\\%$ of its value from the year before. It therefore loses $100\\%-85\\%=15\\%$ of its value each year, so $p=15$.",
+   "source": "original",
+   "reject_reason": "[template] Read the percent change per period straight from the base of a(b)^t. 0006 (0.85, so 15%) and 0061 (0.82, so 18%) are the same reading of a decay base, and c-014 is the growth version. 0061 is the better decay question: its choices separate 82% from 18% and percent from units, while the stem of 0006 already says the value falls by p% a year."
+  },
+  {
+   "id": "b-nonlinear-functions-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "A beekeeper estimates that a colony of $5{,}000$ bees grows by $8\\%$ each month. If this rate holds, which expression gives the estimated number of bees in the colony $12$ months from now?",
+   "choices": {
+    "A": "$5{,}000(1.08)^{12}$",
+    "B": "$5{,}000(1.96)$",
+    "C": "$5{,}000(0.08)^{12}$",
+    "D": "$5{,}000(1.08)^{1/12}$"
+   },
+   "answer": "A",
+   "explanation": "Growing by $8\\%$ means each month's total is $100\\%+8\\%=108\\%$ of the previous month's, so the colony is multiplied by $1.08$ once per month. After $12$ months it has been multiplied by $1.08$ twelve times: $5{,}000(1.08)^{12}$.",
+   "rationales": {
+    "B": "This adds $8\\%$ twelve times to the original amount ($12\\times 8\\%=96\\%$), which is simple growth; compound growth applies $8\\%$ to each new total.",
+    "C": "Multiplying by $0.08$ keeps only $8\\%$ of the colony each month; growth by $8\\%$ means multiplying by $1+0.08=1.08$.",
+    "D": "The exponent should count the number of months that pass, which is $12$, not the fraction $\\frac{1}{12}$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different."
+  },
+  {
+   "id": "b-nonlinear-functions-0066",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A culture starts with $250$ bacteria, and the number of bacteria increases by $40\\%$ every hour. According to this description, how many bacteria will be in the culture $2$ hours after it starts?",
+   "answer": "490",
+   "explanation": "An increase of $40\\%$ per hour multiplies the count by $1.4$ each hour, so the count after $t$ hours is $250(1.4)^t$. After $2$ hours: $250(1.4)^2=250(1.96)=490$. (Adding $40\\%$ of $250$ twice would give $450$, which ignores that the second increase is applied to $350$.)",
+   "source": "original",
+   "reject_reason": "[template] Turn a starting amount and a percent change per period into a(1+r)^t, to write it or to evaluate it. All four make one decision, r into 1+r or 1-r. 0062 and 0063 have the same growth story and the same wrong choices, and 0066 is 0065 with two periods instead of three. 0063 (choose the growth function) and 0065 (compute after decay) cover both directions and both tasks. 0130 and 0134 (compounding periods) and 0018 (tripling) are different."
+  },
+  {
+   "id": "b-nonlinear-functions-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 1,
+   "prompt": "The function $f$ is defined by $f(x)=x^2-8x+21$. What are the coordinates of the vertex of the graph of $y=f(x)$ in the $xy$-plane?",
+   "choices": {
+    "A": "$(4,5)$",
+    "B": "$(-4,5)$",
+    "C": "$(-4,69)$",
+    "D": "$(8,21)$"
+   },
+   "answer": "A",
+   "explanation": "For $y=ax^2+bx+c$, the vertex has $x=-\\frac{b}{2a}=-\\frac{-8}{2(1)}=4$. Then $f(4)=16-32+21=5$. Completing the square confirms it: $x^2-8x+21=(x-4)^2+5$, so the vertex is $(4,5)$.",
+   "rationales": {
+    "B": "The $x$-coordinate of the vertex is $-\\frac{b}{2a}=-\\frac{-8}{2}=4$; dropping the negative sign in that formula gives $-4$.",
+    "C": "This uses $x=-4$ for the vertex and then evaluates $f(-4)=69$; the sign error in $-\\frac{b}{2a}$ leads to a point that is not the minimum.",
+    "D": "This reads the coefficient $-8$ and the constant $21$ straight from the equation; neither gives the vertex of a standard-form quadratic."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the maximum or minimum point of a quadratic given in standard form: x = -b/(2a), then substitute. c-013 is 0091 again: a ball or rocket, a launch height, 'what is the maximum height'. 0067 is the first half of 0069 with a leading coefficient of 1. 0069 (abstract, negative leading coefficient, x-coordinate offered as a trap) and 0091 (context) cover the template; 0019 (factored form) and 0071 (axis only) ask for something else."
+  },
+  {
+   "id": "b-nonlinear-functions-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "The graph of $y=f(x)$ in the $xy$-plane passes through the point $(2,-3)$. The function $g$ is defined by $g(x)=2f(x-1)+4$. What is the value of $g(3)$?",
+   "answer": "-2",
+   "explanation": "Substitute $x=3$: $g(3)=2f(3-1)+4=2f(2)+4$. The point $(2,-3)$ on the graph of $f$ means $f(2)=-3$. So $g(3)=2(-3)+4=-6+4=-2$.",
+   "source": "original",
+   "reject_reason": "[template] One point of y = f(x) is given; carry it through a shift right combined with a multiplier and a vertical shift. 0098 (2f(x-1)+4) and 0157 (-f(x-1)+4) are the same transformation with another multiplier. 0157 is better because the student must work out which input is known; 0098 hands over that input. 0160 (reflection of the input) and 0156 (table values in a context) test different decisions."
+  },
+  {
+   "id": "b-nonlinear-functions-0107",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "The amount of a medication, in milligrams, in a patient's body $t$ hours after a dose is modeled by $M(t)=80(0.5)^{t/4}$. Which of the following is closest to the percent by which the amount of medication decreases each hour?",
+   "choices": {
+    "A": "$12.5\\%$",
+    "B": "$50\\%$",
+    "C": "$16\\%$",
+    "D": "$84\\%$"
+   },
+   "answer": "C",
+   "explanation": "Rewrite the model with a one-hour exponent: $(0.5)^{t/4}=\\left((0.5)^{1/4}\\right)^t\\approx(0.8409)^t$. Each hour the amount is multiplied by about $0.8409$, so about $1-0.8409=0.1591$, or approximately $16\\%$, is lost each hour.",
+   "rationales": {
+    "A": "This divides the $50\\%$ drop over $4$ hours evenly among the hours, which treats the decrease as linear rather than exponential.",
+    "B": "$50\\%$ is the decrease over $4$ hours, since the exponent is $\\frac{t}{4}$; one hour is a quarter of that period.",
+    "D": "$0.84$ is about the fraction of medication that remains each hour; the hourly decrease is about $1-0.84=0.16$."
+   },
+   "source": "original",
+   "reject_reason": "[template] A decay over several periods is known: take a root of the factor to get the percent lost in one period. 0075 (square root of 0.64), 0132 (cube root of 0.729) and 0107 (fourth root of 0.5) all ask 'by what percent does it decrease each year/hour'. 0075 and 0132 come out exactly and sit at two levels. 0107 gives the model, so it needs one calculator entry and a 'closest to' choice."
+  },
+  {
+   "id": "b-nonlinear-functions-0163",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-functions",
+   "difficulty": 2,
+   "prompt": "A company sells a water bottle at a price of $p$ dollars and expects to sell $500-20p$ bottles per month. Each bottle costs the company $\\$5$ to make, and the company has fixed monthly costs of $\\$800$. The monthly profit is $P(p)=(p-5)(500-20p)-800$. What price maximizes the company's monthly profit?",
+   "choices": {
+    "A": "$\\$15.00$",
+    "B": "$\\$12.50$",
+    "C": "$\\$25.00$",
+    "D": "$\\$5.00$"
+   },
+   "answer": "A",
+   "explanation": "The fixed cost $\\$800$ shifts the graph down but does not move the vertex horizontally, so maximize $(p-5)(500-20p)$. Its zeros are $p=5$ and $p=25$, so the maximum is at the midpoint, $p=15$. Then $P(15)=(10)(200)-800=1{,}200$ dollars, the greatest monthly profit.",
+   "rationales": {
+    "B": "This maximizes revenue, $p(500-20p)$, and ignores the $\\$5$ cost of each bottle, which shifts the best price higher.",
+    "C": "At this price the company sells $500-20(25)=0$ bottles, so it is a zero of the profit before fixed costs, not the maximum.",
+    "D": "At this price each bottle earns no profit over its cost; it is the other zero of $(p-5)(500-20p)$, not the best price."
+   },
+   "source": "original",
+   "reject_reason": "[template] The model for profit or revenue is a quadratic in the price: find the price or the amount at the vertex. 0163 asks the same question as 0070: which price gives the greatest profit, with the profit function supplied. The unit cost and the $800 fixed cost make it longer without adding a decision, since P(p) is already written out. 0162 asks for the revenue itself and 0161 makes the student build both factors."
+  }
+ ]
+}

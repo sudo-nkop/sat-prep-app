@@ -1,0 +1,257 @@
+{
+ "topic": "linear-systems",
+ "blueprints": [
+  {
+   "id": "b-linear-systems-1011",
+   "replaces": "c-linear-systems-012",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use the structure of a system written entirely in constants to find the solution of a second system whose $x$- and $y$-coefficients are multiples of the first system's.",
+   "stem": "What is the solution $(x, y)$ to the second system?",
+   "setup": "Bare, no context. Text: 'In the system of equations below, $a$, $b$, $c$, $d$, $e$, and $f$ are constants. The system has exactly one solution, $(6, -4)$.' Then one equation per line: $ax + by = c$ and $dx + ey = f$. Then: 'A second system uses the same constants.' and one equation per line: $3ax - by = c$ and $3dx - ey = f$. Then the stem. Choices: $(2, 4)$ [key]; $(2, -4)$; $(18, 4)$; $(18, -4)$. Keep 'exactly one solution': it guarantees that the second system has exactly one solution too.",
+   "solution": "Write the second system as $a(3x) + b(-y) = c$ and $d(3x) + e(-y) = f$. This is the first system with $3x$ in place of $x$ and $-y$ in place of $y$. The first system is true only for the pair $(6, -4)$, so $3x = 6$ and $-y = -4$, which gives $x = 2$ and $y = 4$. Check in the first equation: $3a(2) - b(4) = 6a - 4b = c$, which is what the given solution says. (Checked in Python with 500 random sets of coefficients.) The explanation should say that a larger coefficient needs a smaller $x$ to give the same product.",
+   "traps": [
+    "Applies the change to the $x$-coordinate in the same direction as to the coefficient: $6 \\cdot 3 = 18$, with the sign of $y$ handled correctly -> $(18, 4)$; substituting gives $54a - 4b$, not $6a - 4b$",
+    "Divides 6 by 3 but overlooks that the sign in front of $by$ and $ey$ has changed -> $(2, -4)$; substituting gives $6a + 4b$",
+    "Multiplies 6 by 3 and also overlooks the sign change -> $(18, -4)$; substituting gives $54a + 4b$"
+   ],
+   "why_this_level": "Structure with no numbers to solve for (rubric level 3): the constants can't be found and Desmos can't answer it unless the student invents a system. Failing shortcut: 'the coefficient of $x$ was tripled, so triple the $x$-coordinate', which gives $(18, 4)$.",
+   "unlike": "0503 (PR) changes the constants on the right and shifts the solution by adding; 0205 and 0507 also change constant terms; 0128 asks which numeric system is equivalent. Here the coefficients are scaled, so the solution is divided. 0198 and 0133 use swapped constants, a different structure.",
+   "review": {
+    "ok": true,
+    "note": "Solved with 300 random coefficient sets: always (2, 4), and the second determinant is -3 times the first, so the solution is unique. Traps recomputed. Level 3 holds. Changed the stem to 'the second system' because two systems are shown."
+   }
+  },
+  {
+   "id": "b-linear-systems-1012",
+   "replaces": "c-linear-systems-010",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "State the condition on slope that a system must meet to have exactly one solution, and recognise that the $y$-intercepts don't matter.",
+   "stem": "If the system has exactly one solution, which of the following must be true?",
+   "setup": "Bare system, one equation per line: $6x - 2y = 10$ and $y = mx + b$. Then: 'In the given system of equations, $m$ and $b$ are constants.' Choices: $m \\neq 3$ [key]; $m \\neq 6$; $b \\neq -5$; $m \\neq 3$ and $b \\neq -5$. Do not replace any choice with an 'or' statement: '$m \\neq 3$ or $b \\neq -5$' would also be true.",
+   "solution": "Rewrite the first equation: $-2y = -6x + 10$, so $y = 3x - 5$, a line with slope 3. Two lines meet at exactly one point when their slopes differ, whatever their intercepts are. So $m \\neq 3$. The value of $b$ is free: with $m = 4$ and $b = -5$ the lines meet once, at $(0, -5)$, which shows that $b \\neq -5$ isn't required. With $m = 6$ the slopes 6 and 3 differ, so $m = 6$ is allowed.",
+   "traps": [
+    "Reads the slope as the coefficient of $x$ without solving for $y$ -> $m \\neq 6$; but $m = 6$ gives exactly one solution for every $b$",
+    "Uses the condition that separates parallel lines from identical lines (different $y$-intercepts) -> $b \\neq -5$; but $m = 4$, $b = -5$ gives the single solution $(0, -5)$",
+    "Thinks both the slopes and the $y$-intercepts have to differ -> '$m \\neq 3$ and $b \\neq -5$'; the same example $m = 4$, $b = -5$ shows that the second part isn't needed"
+   ],
+   "why_this_level": "One rearrangement, then one idea applied carefully (level 2). The choice that adds a condition on $b$ sounds more complete and is tempting.",
+   "unlike": "0163 and 0230 give 'no solution' and ask what must be true of the constants; 0061, 0062 and 0129 ask for the value of a constant. No question in the skill asks for the condition for exactly one solution. 1006 (exactly one point) asks for a coordinate.",
+   "review": {
+    "ok": true,
+    "note": "m = 4, b = -5 gives the single point (0, -5), so neither statement about b is required; m = 6 is allowed. One answer. Not in the inventory."
+   }
+  },
+  {
+   "id": "b-linear-systems-1013",
+   "replaces": "b-linear-systems-0153",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write the system whose graphs are described by their intersection point and one intercept each.",
+   "stem": "Which system of equations is represented by these graphs?",
+   "setup": "Bare, no figure. Text: 'In the $xy$-plane, lines $\\ell$ and $n$ are the graphs of the equations in a system of two linear equations. The two lines intersect at the point $(2, 1)$. Line $\\ell$ has a $y$-intercept of $(0, 5)$, and line $n$ has an $x$-intercept of $(4, 0)$.' Each choice shows two equations, one per line, line $\\ell$ first: $y = -2x + 5$ and $y = -\\frac{1}{2}x + 2$ [key]; $y = -2x + 5$ and $y = -\\frac{3}{2}x + 4$; $y = -\\frac{1}{3}x + \\frac{5}{3}$ and $y = -\\frac{3}{2}x + 4$; $y = -\\frac{1}{2}x + 5$ and $y = -2x + 8$.",
+   "solution": "Both lines pass through $(2, 1)$. Line $\\ell$ also passes through $(0, 5)$: slope $\\frac{1 - 5}{2 - 0} = -2$, so $y = -2x + 5$. Line $n$ also passes through $(4, 0)$: slope $\\frac{0 - 1}{4 - 2} = -\\frac{1}{2}$. Put in $(4, 0)$: $0 = -\\frac{1}{2}(4) + b$, so $b = 2$ and $y = -\\frac{1}{2}x + 2$. (Checked in Python: both equations hold at $(2, 1)$; the first gives 5 at $x = 0$ and the second gives 0 at $x = 4$.) The explanation should note that the 4 is where line $n$ crosses the $x$-axis, so it can't be the constant term.",
+   "traps": [
+    "Uses the 4 of the $x$-intercept as the constant term in $y = mx + b$, so line $n$ goes through $(0, 4)$ and $(2, 1)$ -> $y = -2x + 5$ and $y = -\\frac{3}{2}x + 4$",
+    "Mixes up the two kinds of intercept for both lines, so $\\ell$ goes through $(5, 0)$ and $n$ through $(0, 4)$ -> $y = -\\frac{1}{3}x + \\frac{5}{3}$ and $y = -\\frac{3}{2}x + 4$",
+    "Finds each slope as change in $x$ over change in $y$, then uses the given intercepts correctly -> $y = -\\frac{1}{2}x + 5$ and $y = -2x + 8$, which meet at $(2, 4)$"
+   ],
+   "why_this_level": "Two short steps for each line and an $x$-intercept that has to be turned into a constant term (level 2). Checking only the intersection point $(2, 1)$ leaves three choices.",
+   "unlike": "0166, 0154 and 0202 give or build lines and ask for the intersection or a coordinate; here the intersection is given and the system is the answer. 1003 reads one line from a table and asks for a parallel line.",
+   "review": {
+    "ok": true,
+    "note": "All four systems recomputed. Three pass through (2, 1); the fourth has both given intercepts but meets at (2, 4), so no single check settles it. One answer."
+   }
+  },
+  {
+   "id": "b-linear-systems-1014",
+   "replaces": "c-linear-systems-008",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the system that models a situation when the total time and the rates are given in different units of time.",
+   "stem": "Which system of equations represents this situation?",
+   "setup": "Context: digitizing film. 'An archive's film scanner digitizes 300 frames per minute in fast mode and 120 frames per minute in detail mode. The scanner ran for a total of 2.5 hours, using only these two modes, and digitized 34,200 frames. The scanner ran for $f$ minutes in fast mode and $d$ minutes in detail mode.' Each choice shows two equations, one per line: $f + d = 150$ and $300f + 120d = 34{,}200$ [key]; $f + d = 2.5$ and $300f + 120d = 34{,}200$; $f + d = 150$ and $5f + 2d = 34{,}200$; $f + d = 2.5$ and $18{,}000f + 7{,}200d = 34{,}200$.",
+   "solution": "$f$ and $d$ are in minutes, so the total time must be in minutes: $2.5 \\times 60 = 150$, which gives $f + d = 150$. The rates are already in frames per minute, so the frames scanned are $300f$ in fast mode and $120d$ in detail mode: $300f + 120d = 34{,}200$. (Checked in Python: the solution is $f = 90$, $d = 60$, and $27{,}000 + 7{,}200 = 34{,}200$.) The question doesn't ask for the solution; the explanation may use it as a check. The explanation should say that a system written wholly in hours is consistent but does not match the definition of $f$ and $d$ as minutes.",
+   "traps": [
+    "Copies 2.5 from the text although $f$ and $d$ are defined in minutes -> $f + d = 2.5$ and $300f + 120d = 34{,}200$",
+    "Converts the total time to minutes and then also divides the rates by 60, although they are already per minute ($300 \\div 60 = 5$, $120 \\div 60 = 2$) -> $f + d = 150$ and $5f + 2d = 34{,}200$",
+    "Converts the rates to frames per hour ($300 \\cdot 60$, $120 \\cdot 60$) to match 2.5 hours. The units agree, but $f$ and $d$ would then be numbers of hours, not minutes as defined (its solution is $f = 1.5$, $d = 1$) -> $f + d = 2.5$ and $18{,}000f + 7{,}200d = 34{,}200$"
+   ],
+   "why_this_level": "One translation from words plus a unit change that has to be made in exactly one place (level 2). The unconverted 2.5 is the common slip, and the all-hours system is tempting because its units agree.",
+   "unlike": "0070 and 1008 ask for a system but have no units to reconcile; 0138 has unit changes but asks for a count. 1007 (canoe and foot) interprets a term of a system that is already given.",
+   "review": {
+    "ok": true,
+    "note": "Solution f = 90, d = 60. Replaced the swapped-totals choice, which nobody would pick, with the all-hours system: units agree but it breaks the definition of f and d."
+   }
+  },
+  {
+   "id": "b-linear-systems-1015",
+   "replaces": "b-linear-systems-0112",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret a system with infinitely many solutions as two measurements that don't determine the unknown quantities.",
+   "stem": "Based on these measurements, which statement about the masses is true?",
+   "setup": "Context: weighing metal cylinders in a lab. 'In a lab, all the copper cylinders have the same mass, and all the steel cylinders have the same mass. A student finds that 3 copper cylinders and 2 steel cylinders have a total mass of 480 grams. The student then finds that 6 copper cylinders and 4 steel cylinders have a total mass of 960 grams. The system below represents these measurements, where $c$ is the mass, in grams, of one copper cylinder and $s$ is the mass, in grams, of one steel cylinder.' System, one equation per line: $3c + 2s = 480$ and $6c + 4s = 960$. Choices, parallel in form and close in length: 'The mass of each type of cylinder cannot be determined, because more than one pair of masses fits both measurements.' [key]; 'The mass of each type of cylinder can be determined, because there are two equations and two unknown masses.'; 'At least one measurement must be wrong, because no pair of masses fits both measurements.'; 'A copper cylinder and a steel cylinder must have the same mass, because the two equations are equivalent.'",
+   "solution": "Multiply the first equation by 2: $6c + 4s = 960$, which is the second equation. The two equations have the same graph, so the system has infinitely many solutions, and the second weighing gives no new information. For example, $c = 100$, $s = 90$ and $c = 120$, $s = 60$ both fit both measurements ($300 + 180 = 480$; $360 + 120 = 480$; doubling gives 960 each time). So the masses can't be determined from these measurements. The explanation should give these two pairs.",
+   "traps": [
+    "Counts equations and unknowns without checking whether the second equation adds anything -> 'can be determined, because there are two equations and two unknown masses'",
+    "Sees matching left-side ratios, thinks 'parallel lines', and doesn't check that $480 \\cdot 2 = 960$ matches as well -> 'At least one measurement must be wrong, because no pair of masses fits both measurements'",
+    "Takes 'the equations are equivalent' to mean that the two unknowns are equal -> 'must have the same mass'; equal masses of 96 grams are one possible pair, not a required one"
+   ],
+   "why_this_level": "The student has to see that one equation is a multiple of the other and then say what that means in the situation (level 2). The 'two equations, two unknowns' rule is the tempting wrong choice.",
+   "unlike": "0077 interprets a system with no solution; 0042 asks only for the number of solutions of a bare system; 0142 and 0158 interpret a single solution point. No question interprets infinitely many solutions in context.",
+   "review": {
+    "ok": true,
+    "note": "Equations are equivalent and (100, 90), (120, 60) both fit. The three wrong statements are clearly false. Changed can't to cannot in the key. New use of infinitely many solutions."
+   }
+  },
+  {
+   "id": "b-linear-systems-1016",
+   "replaces": "b-linear-systems-0182",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn 'the graphs intersect on the $y$-axis' into $x = 0$ and use it to find an unknown constant term.",
+   "stem": "What is the value of $k$?",
+   "setup": "Bare system, one equation per line: $2x + 3y = 12$ and $5x - 2y = k$. Then: 'In the given system of equations, $k$ is a constant. In the $xy$-plane, the graphs of the two equations intersect at a point on the $y$-axis.' Free response, answer $-8$; no extra accepted forms.",
+   "solution": "Every point on the $y$-axis has $x = 0$. The first graph meets the $y$-axis where $3y = 12$, so $y = 4$, and the intersection point is $(0, 4)$. That point is on the second graph too: $5(0) - 2(4) = k$, so $k = -8$. (Checked in Python.) The explanation should say why $x$, not $y$, is 0 on the $y$-axis.",
+   "traps": [
+    "Sets $y = 0$ instead of $x = 0$ (the $x$-axis): $2x = 12$, $x = 6$, $k = 5(6)$ -> entry 30",
+    "Finds $(0, 4)$ but drops the minus sign in $-2y$ -> entry 8",
+    "Sets $x = 0$ but divides 12 by the coefficient of $x$, so $y = 6$ and $k = -2(6)$ -> entry $-12$"
+   ],
+   "why_this_level": "A condition in words becomes a coordinate, then two short substitutions (level 2). Mixing up the axes is the common slip and gives a clean number.",
+   "unlike": "0224 has the intersection on the $x$-axis with $k$ in the slopes and leads to a quadratic (level 3); 0109 finds a constant from an intersection point that must be solved for; 0122 uses the condition $x = 2y$. No question uses the $y$-axis.",
+   "review": {
+    "ok": true,
+    "note": "Intersection (0, 4), k = -8. Trap entries 30, 8 and -12 recomputed. The y-axis condition is not in the inventory."
+   }
+  },
+  {
+   "id": "b-linear-systems-1017",
+   "replaces": "b-linear-systems-0097",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Write and solve a system in which one equation says that two distances are equal and the other gives the total time.",
+   "stem": "What is the depth, in meters, of the coral reef?",
+   "setup": "Context: a research submersible. 'A research submersible descended straight down from the surface of the ocean to a deep-water coral reef at a constant speed of 30 meters per minute. Later, it returned straight up to the surface at a constant speed of 45 meters per minute. The descent and the return took a total of 50 minutes, not including the time spent at the reef.' Free response, answer 900; no extra accepted forms.",
+   "solution": "Let $a$ be the time, in minutes, of the descent and $b$ the time, in minutes, of the return. The times give $a + b = 50$. The two distances are the same depth, so $30a = 45b$. Then $a = 1.5b$, so $2.5b = 50$, $b = 20$ and $a = 30$. The depth is $30(30) = 900$ meters; check: $45(20) = 900$. (Checked in Python.) The explanation should present both equations and warn that equal distances at different speeds don't take equal times.",
+   "traps": [
+    "Splits the 50 minutes into two equal halves and uses one of the speeds, $25 \\cdot 30$ or $25 \\cdot 45$ -> entry 750 or 1125",
+    "Adds the two distances instead of giving the depth, $900 + 900$ -> entry 1800",
+    "Stops at a time instead of the depth: $a = 30$ or $b = 20$ -> entry 30 or 20"
+   ],
+   "why_this_level": "The second equation (equal distances) isn't stated as a number and has to be seen; the quantity asked for isn't either variable (level 2).",
+   "unlike": "0131 and 0107 split one route into two different distances with a total distance; 0096 and c-011 have a wind or current speed as an unknown. None uses 'same distance both ways' with a total time.",
+   "review": {
+    "ok": true,
+    "note": "Times 30 and 20 minutes, depth 900 m; the speeds and depth are plausible for a crewed submersible and a deep-water reef. Round trip with equal distances and a total time is new to the skill."
+   }
+  },
+  {
+   "id": "b-linear-systems-1018",
+   "replaces": "b-linear-systems-0167",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret a coefficient in one equation of a system in context.",
+   "stem": "Which of the following is the best interpretation of 10 in this context?",
+   "setup": "Context: astronomy images. 'An astronomer took $x$ short-exposure images and $y$ long-exposure images of a star cluster. All the short exposures lasted the same number of seconds, and all the long exposures lasted the same number of seconds. The system below represents this situation, where 220 is the total exposure time, in seconds, of all the images.' System, one equation per line: $x + y = 34$ and $4x + 10y = 220$. Choices, parallel in form: 'The exposure time, in seconds, of each long-exposure image' [key]; 'The total exposure time, in seconds, of all the long-exposure images'; 'The number of long-exposure images the astronomer took'; 'The exposure time, in seconds, of each short-exposure image'. Do not state in words that a long exposure lasts 10 seconds.",
+   "solution": "In $4x + 10y = 220$ the right side is a total number of seconds, so each term on the left is a number of seconds. $y$ is the number of long-exposure images, so $10y$ is their total time, and 10 is the number of seconds for each one. (Checked in Python: the solution is $x = 20$, $y = 14$, so there are 14 long exposures, not 10, and their total time is 140 seconds.)",
+   "traps": [
+    "Takes the coefficient for the whole term $10y$, which is $10 \\cdot 14 = 140$ -> 'The total exposure time, in seconds, of all the long-exposure images'",
+    "Takes the coefficient for the variable next to it, $y = 14$ -> 'The number of long-exposure images the astronomer took'",
+    "Attaches 10 to the wrong variable; the coefficient of $x$ is 4 -> 'The exposure time, in seconds, of each short-exposure image'"
+   ],
+   "why_this_level": "One idea, coefficient as an amount per item, with the variables defined in the text (level 1).",
+   "unlike": "0071 asks about a constant total; 1007 asks about a whole term (rate times time); 1004 asks about a whole equation; 0075 asks about a coordinate of the solution. None asks for the meaning of a coefficient alone.",
+   "review": {
+    "ok": true,
+    "note": "x = 20, y = 14. The key is the only reading of 10 and the text doesn't state it. Level 1 is right."
+   }
+  },
+  {
+   "id": "b-linear-systems-1019",
+   "replaces": "b-linear-systems-0017",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the system that matches a table of two combinations and their totals, with the amount per item as the unknowns.",
+   "stem": "Which system of equations represents this situation?",
+   "setup": "Passage: 'The table shows the number of laundry loads and dishwasher cycles a household ran in each of two weeks, and the total amount of water used for them.' then a pipe table with header | Week | Laundry loads | Dishwasher cycles | Total water (liters) | and rows | 1 | 4 | 7 | 284 |, | 2 | 6 | 5 | 360 |. Prompt: 'Each laundry load used $w$ liters of water, and each dishwasher cycle used $d$ liters of water. Which system of equations represents this situation?' Each choice shows two equations, one per line: $4w + 7d = 284$ and $6w + 5d = 360$ [key]; $4w + 6d = 284$ and $7w + 5d = 360$; $7w + 4d = 284$ and $5w + 6d = 360$; $4w + 7d = 360$ and $6w + 5d = 284$.",
+   "solution": "Each row of the table is one week, so each row gives one equation. In week 1, 4 loads used $4w$ liters and 7 cycles used $7d$ liters, for a total of 284: $4w + 7d = 284$. In week 2, $6w + 5d = 360$. (Checked in Python: $w = 50$ and $d = 12$ fit both rows: $200 + 84 = 284$ and $300 + 60 = 360$.) The explanation should not require solving.",
+   "traps": [
+    "Reads down the columns instead of across the rows, so the two laundry numbers end up in one equation -> $4w + 6d = 284$ and $7w + 5d = 360$",
+    "Attaches the numbers of dishwasher cycles to $w$ and the numbers of loads to $d$ -> $7w + 4d = 284$ and $5w + 6d = 360$",
+    "Pairs each week's activities with the other week's total -> $4w + 7d = 360$ and $6w + 5d = 284$"
+   ],
+   "why_this_level": "One direct translation with the data laid out in a table; the only decision is which numbers belong together (level 1).",
+   "unlike": "0070 and 1008 describe a situation in words with counts as unknowns; 1010 and 0067 give tables of points on lines; 0049 and 0035 ask for a price. None matches a system to a data table.",
+   "review": {
+    "ok": true,
+    "note": "w = 50, d = 12 fits both rows and both amounts are realistic. Each wrong system comes from one misreading of the table."
+   }
+  },
+  {
+   "id": "b-linear-systems-1020",
+   "replaces": "b-linear-systems-0010",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the situation that a given system describes, with a 'times as many' comparison the right way round.",
+   "stem": "Which situation could this system represent?",
+   "setup": "Context: farm land area. Text: 'In the system of equations below, $w$ is the area, in hectares, that a farm planted with wheat, and $b$ is the area, in hectares, that the farm planted with barley.' System, one equation per line: $w + b = 60$ and $w = 4b$. Choices, parallel in form: 'The farm planted a total of 60 hectares with wheat and barley, and the area of wheat was 4 times the area of barley.' [key]; 'The farm planted a total of 60 hectares with wheat and barley, and the area of barley was 4 times the area of wheat.'; 'The farm planted a total of 60 hectares with wheat and barley, and the area of wheat was 4 hectares more than the area of barley.'; 'The farm planted 60 more hectares with wheat than with barley, and the area of wheat was 4 times the area of barley.'",
+   "solution": "$w + b = 60$ adds the two areas, so together they are 60 hectares. $w = 4b$ says that multiplying the barley area by 4 gives the wheat area, so the wheat area is 4 times the barley area. (Checked in Python: $w = 48$, $b = 12$.) Test for direction: wheat has to be the larger area, because $4b$ is greater than $b$.",
+   "traps": [
+    "Puts the 4 with the wrong crop because it stands next to $b$; this would be $b = 4w$ -> 'the area of barley was 4 times the area of wheat'",
+    "Reads $4b$ as 4 more than $b$; this would be $w = b + 4$ -> 'the area of wheat was 4 hectares more than the area of barley'",
+    "Reads the sum as a difference; this would be $w - b = 60$ -> 'The farm planted 60 more hectares with wheat than with barley'"
+   ],
+   "why_this_level": "Two short equations to read, one of which has a common reversal error (level 1). Nothing has to be solved.",
+   "unlike": "0020 gives a 'times as many' story and asks for a count; 0070 and 1008 go from words to a system. This goes from a system to words, which no question in the skill does.",
+   "review": {
+    "ok": true,
+    "note": "w = 48, b = 12 fits only the key. Good reverse direction (system to words), new to the skill."
+   }
+  },
+  {
+   "id": "b-linear-systems-1021",
+   "replaces": "c-linear-systems-003",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use the given solution of a system to find the amount the question asks for, which is the value of one term.",
+   "stem": "What was the total length, in minutes, of all the in-person interviews?",
+   "setup": "Context: a survey team. 'A survey team conducted $x$ phone interviews, each of which lasted 12 minutes, and $y$ in-person interviews, each of which lasted 20 minutes. The system below represents this situation. The solution $(x, y)$ to the system is $(30, 15)$.' System, one equation per line: $x + y = 45$ and $12x + 20y = 660$. Choices: 15; 180; 300 [key]; 360 (each in $...$).",
+   "solution": "In the solution $(30, 15)$ the second coordinate is $y$, so the team conducted 15 in-person interviews. Each lasted 20 minutes, so the total is $20(15) = 300$ minutes, the value of the term $20y$. Check: phone interviews took $12(30) = 360$ minutes, and $360 + 300 = 660$. (Checked in Python.)",
+   "traps": [
+    "Reports the number of in-person interviews, the value of $y$ itself, instead of the time they took -> 15",
+    "Multiplies the 15 in-person interviews by the 12 minutes that belong to a phone interview -> 180",
+    "Finds the time spent on phone interviews, $12(30)$, by using the first coordinate and its rate -> 360"
+   ],
+   "why_this_level": "The system is already solved; one decision (which coordinate and which rate) and one multiplication (level 1).",
+   "unlike": "0075 and 0071 ask what a number means in words; 1007 asks for the meaning of a term. 0009 and 0011-type items ask the student to find the counts. Here the solution is given and the asked quantity is neither coordinate.",
+   "review": {
+    "ok": true,
+    "note": "20(15) = 300; 360 + 300 = 660. Reworded the stem, since time 'the team spent' is unclear if members work at the same time, and labelled the solution (x, y)."
+   }
+  },
+  {
+   "id": "b-linear-systems-1022",
+   "replaces": "c-linear-systems-002",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Substitute the value of a whole expression, not of a single variable, into the other equation.",
+   "stem": "What is the value of $y$?",
+   "setup": "Bare system, one equation per line: $x + 4y = 9$ and $3(x + 4y) - 2y = 17$. Then: 'The solution to the given system of equations is $(x, y)$.' Free response, answer 5; no extra accepted forms.",
+   "solution": "The first equation says that the expression $x + 4y$ equals 9, and the same expression is in parentheses in the second equation. Replace it: $3(9) - 2y = 17$, so $27 - 2y = 17$, $2y = 10$, and $y = 5$. (Checked in Python: $x = -11$, $y = 5$; $-11 + 20 = 9$ and $27 - 10 = 17$.) The explanation should point out that there is no need to distribute the 3 or to solve for $x$.",
+   "traps": [
+    "Reports the other coordinate, $x = 9 - 4(5)$ -> entry $-11$",
+    "Replaces $x + 4y$ with 9 but forgets the factor 3: $9 - 2y = 17$ -> entry $-4$",
+    "Loses the sign when solving $27 - 2y = 17$, taking $2y = 17 - 27$ -> entry $-5$"
+   ],
+   "why_this_level": "One idea, replacing a repeated expression with its value, then two routine steps (level 1). Distributing also works, so there is no trap in the method.",
+   "unlike": "0001 and 0016 substitute for a single variable; 0105 asks for an expression that is a multiple of one equation's left side; 0031 and 0050 add or subtract the equations. No question has one equation's left side inside the other.",
+   "review": {
+    "ok": true,
+    "note": "The first equation was the same as in 0050 (x + 2y = 9), so the numbers were changed: x + 4y = 9 and 3(x + 4y) - 2y = 17, still y = 5. Solution and trap entries recomputed."
+   }
+  }
+ ]
+}

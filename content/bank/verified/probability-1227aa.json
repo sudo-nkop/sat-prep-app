@@ -1,0 +1,91 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-1003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Last year a pottery studio fired 350 bowls in its kiln. If one of these bowls is selected at random, the probability that it cracked during firing is $0.06$. Which of the following is the best interpretation of $0.06$ in this context?",
+   "choices": {
+    "A": "Of the pieces that cracked during firing last year, $6\\%$ were bowls.",
+    "B": "Of the 350 bowls the studio fired last year, 6 cracked during firing.",
+    "C": "Of the bowls the studio fired last year, $6\\%$ cracked during firing.",
+    "D": "Of the times the studio used its kiln last year, $6\\%$ cracked at least one bowl."
+   },
+   "answer": "C",
+   "explanation": "The bowl is selected from the 350 bowls fired last year, so those bowls are the group. The probability that the selected bowl has a certain property is the share of the group with that property. Here the property is 'cracked during firing', and $0.06=6\\%$, so $6\\%$ of the bowls fired last year cracked. As a count, that is $0.06\\times350=21$ bowls, not 6.",
+   "rationales": {
+    "A": "This swaps the group and the property. The selection is made from all the bowls fired, not from the pieces that cracked.",
+    "B": "This reads $0.06$ as a count of 6 bowls. It is a share of the group, and $0.06\\times350=21$ bowls cracked.",
+    "D": "This changes what is being selected. The probability is about one bowl chosen at random, not about one use of the kiln."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A parking garage has 45 reserved spaces and $x$ other spaces. If one of the spaces in the garage is selected at random, the probability that it is reserved is $\\frac{3}{20}$. Which equation represents this situation?",
+   "choices": {
+    "A": "$\\frac{45}{45+x}=\\frac{3}{20}$",
+    "B": "$\\frac{45}{x}=\\frac{3}{20}$",
+    "C": "$\\frac{x}{45+x}=\\frac{3}{20}$",
+    "D": "$\\frac{45+x}{45}=\\frac{3}{20}$"
+   },
+   "answer": "A",
+   "explanation": "The probability of selecting a reserved space is the number of reserved spaces divided by the number of all spaces. There are 45 reserved spaces, and the garage has $45+x$ spaces in total because the reserved spaces are part of the garage too. So $\\frac{45}{45+x}=\\frac{3}{20}$. The easy slip is to divide by $x$, which counts only the other spaces.",
+   "rationales": {
+    "B": "This compares the reserved spaces with only the other spaces. The denominator must count every space in the garage, including the 45 reserved ones.",
+    "C": "This puts the $x$ other spaces in the numerator, so it gives the probability that the selected space is not reserved.",
+    "D": "This turns the fraction over, dividing all the spaces by the reserved ones. That quotient is at least 1, so it can't equal $\\frac{3}{20}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "type": "free-response",
+   "passage": "| Type of vehicle | Probability |\n| Car | 0.58 |\n| Pickup truck | 0.21 |\n| Delivery truck | 0.09 |\n| Bus | 0.04 |\n| Motorcycle | |",
+   "prompt": "A traffic counter recorded every vehicle that crossed a bridge one morning. Each vehicle was exactly one of the five types in the table. The table shows, for four of the types, the probability that a vehicle selected at random from those recorded is of that type. What is the probability that the selected vehicle is a motorcycle?",
+   "answer": ".08",
+   "accept": [
+    "0.08",
+    "2/25",
+    "8/100",
+    "4/50"
+   ],
+   "explanation": "Every recorded vehicle is exactly one of the five types, so the five probabilities add to 1. The four given probabilities add to $0.58+0.21+0.09+0.04=0.92$. The probability for a motorcycle is what remains: $1-0.92=0.08$. Stopping at $0.92$ gives the probability that the vehicle is not a motorcycle.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "passage": "| Age (years) | In favor | Opposed | No opinion | Total |\n| 18 to 29 | 33 | 36 | 11 | 80 |\n| 30 to 39 | 47 | 8 | 5 | 60 |\n| 40 to 59 | 48 | 30 | 22 | 100 |\n| 60 or older | 42 | 12 | 6 | 60 |\n| Total | 170 | 86 | 44 | 300 |",
+   "prompt": "A town surveyed 300 residents, all at least 18 years old, about a plan to add a ferry route across its harbor. The table shows the results by age. If one of the surveyed residents who are at least 40 years old is selected at random, what is the probability that the resident is in favor of the plan?",
+   "answer": "9/16",
+   "accept": [
+    ".5625",
+    "18/32",
+    "27/48",
+    "36/64",
+    "45/80"
+   ],
+   "explanation": "Residents who are at least 40 years old fill two rows of the table: '40 to 59' and '60 or older'. Together these rows have $100+60=160$ residents, and $48+42=90$ of them are in favor. The probability is $\\frac{90}{160}=\\frac{9}{16}$. Dividing 90 by all 300 residents ignores the condition on age. Averaging the two row probabilities, $0.48$ and $0.70$, also fails because the rows have different numbers of residents.",
+   "source": "original"
+  }
+ ]
+}

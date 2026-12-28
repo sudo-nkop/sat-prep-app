@@ -1,0 +1,1957 @@
+{
+ "questions": [
+  {
+   "id": "c-probability-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A bag contains 5 red marbles, 3 blue marbles, and 4 green marbles. If one marble is chosen at random, what is the probability that it is blue?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{3}{9}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "A",
+   "explanation": "There are $5 + 3 + 4 = 12$ marbles in all, and 3 are blue. The probability is $\\frac{3}{12} = \\frac{1}{4}$. Each of the 12 marbles is equally likely to be chosen, so count favorable outcomes over total outcomes.",
+   "rationales": {
+    "B": "This treats the three colors as equally likely, but there are different numbers of each color.",
+    "C": "This divides the blue marbles by the non-blue marbles, $\\frac{3}{9}$, instead of by the total.",
+    "D": "This is the probability of not choosing blue, $\\frac{9}{12}$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same one-step draw of a blue object from a bag of red, blue and green objects as b-probability-0001 (6 red, 4 blue, 10 green). It is also weaker: choices B and C are the same number, since 3/9 = 1/3."
+  },
+  {
+   "id": "c-probability-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A fair six-sided number cube has faces numbered 1 through 6. What is the probability of rolling a number greater than 4? Give your answer as a fraction.",
+   "type": "free-response",
+   "answer": "1/3",
+   "accept": [
+    ".3333",
+    "0.333",
+    ".333",
+    "2/6"
+   ],
+   "explanation": "The numbers greater than 4 are 5 and 6, which is 2 outcomes out of 6 equally likely outcomes. The probability is $\\frac{2}{6} = \\frac{1}{3}$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same maths and set-up as b-probability-0002 (equal outcomes 1 to 8, greater than 5): count the outcomes above a cutoff. b-probability-0012 uses this exact event, a cube showing more than 4. The line 'Give your answer as a fraction' is also not SAT wording and contradicts the accepted decimals."
+  },
+  {
+   "id": "c-probability-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A box holds 4 defective and 16 working batteries. Two batteries are chosen at random without replacement. What is the probability that both are defective?",
+   "choices": {
+    "A": "$\\frac{12}{400}$",
+    "B": "$\\frac{1}{5}$",
+    "C": "$\\frac{1}{25}$",
+    "D": "$\\frac{3}{95}$"
+   },
+   "answer": "D",
+   "explanation": "The first battery is defective with probability $\\frac{4}{20}$. Given that, 3 of the remaining 19 are defective, so the second is defective with probability $\\frac{3}{19}$. Multiply: $\\frac{4}{20} \\times \\frac{3}{19} = \\frac{12}{380} = \\frac{3}{95}$.",
+   "rationales": {
+    "A": "This reduces the numerator for the second draw but not the denominator: $\\frac{4}{20} \\times \\frac{3}{20}$.",
+    "B": "This is the probability that only the first battery is defective.",
+    "C": "This treats the draws as if with replacement: $\\frac{4}{20} \\times \\frac{4}{20} = \\frac{1}{25}$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Needs two draws without replacement and a product of probabilities. The Digital SAT only asks about one random selection, so no small edit saves the idea."
+  },
+  {
+   "id": "b-probability-0124",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A tray holds 8 microchips, and 3 of them are faulty. A technician tests the chips one at a time, in a random order, without putting any tested chip back, and stops as soon as a faulty chip is found. What is the probability that the third chip tested is the first faulty chip found?",
+   "choices": {
+    "A": "$\\frac{75}{512}$",
+    "B": "$\\frac{5}{28}$",
+    "C": "$\\frac{15}{56}$",
+    "D": "$\\frac{5}{14}$"
+   },
+   "answer": "B",
+   "explanation": "The first two chips must work and the third must be faulty. The first chip works with probability $\\frac{5}{8}$; then 4 of the remaining 7 work, so $\\frac{4}{7}$; then 3 of the remaining 6 are faulty, so $\\frac{3}{6}$. The product is $\\frac{5}{8}\\cdot\\frac{4}{7}\\cdot\\frac{3}{6}=\\frac{60}{336}=\\frac{5}{28}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{5}{8}\\right)^2\\cdot\\frac{3}{8}$, which treats the tests as if each chip were put back, ignoring that the tray shrinks after each test.",
+    "C": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, the probability that the second chip is the first faulty one, which stops one chip too early.",
+    "D": "This is $\\frac{5}{8}\\cdot\\frac{4}{7}$, the probability that the first two chips work. It leaves out the requirement that the third chip is faulty."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Needs a product over three successive draws without replacement (first faulty chip on the third test). The Digital SAT only asks about one random selection."
+  },
+  {
+   "id": "b-probability-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A real number $x$ is selected at random from the interval $-5\\le x\\le 10$. What is the probability that $x^2<3x+10$?",
+   "choices": {
+    "A": "$\\frac{7}{15}$",
+    "B": "$\\frac{8}{15}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{3}$"
+   },
+   "answer": "A",
+   "explanation": "Rewrite the inequality as $x^2-3x-10<0$, which factors as $(x-5)(x+2)<0$. The product is negative between the roots, so $-2<x<5$, an interval of length 7. The whole interval from $-5$ to $10$ has length 15, so the probability is $\\frac{7}{15}$.",
+   "rationales": {
+    "B": "This is the probability that $x^2\\ge 3x+10$, the length outside the solution interval, which is the complement of what is asked.",
+    "C": "This uses only the nonnegative part of the solution, $0<x<5$, and divides by 10, ignoring the negative values in both.",
+    "D": "This uses only $0<x<5$, a length of 5, out of 15. It drops the solutions between $-2$ and $0$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Solves a one-variable quadratic inequality and then compares interval lengths for a randomly chosen real number. SAT probability uses counts, tables or areas, and the exam does not ask for solution intervals of quadratic inequalities; this is a contest-style hybrid."
+  },
+  {
+   "id": "b-probability-0135",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A podcast app's shuffle feature chooses items from a list that contains 4 podcast episodes and $m$ music tracks. The app chooses one item at random, plays it, and then chooses again at random from the full list, so an item can repeat. If the probability that both chosen items are podcast episodes is $\\frac{1}{9}$, what is the value of $m$?",
+   "choices": {
+    "A": "$12$",
+    "B": "$32$",
+    "C": "$36$",
+    "D": "$8$"
+   },
+   "answer": "D",
+   "explanation": "Because the item can repeat, the two choices are independent, and each is a podcast with probability $\\frac{4}{4+m}$. So $\\left(\\frac{4}{4+m}\\right)^2=\\frac{1}{9}$, which gives $\\frac{4}{4+m}=\\frac{1}{3}$. Then $4+m=12$, so $m=8$.",
+   "rationales": {
+    "A": "This is the total number of items in the list, $4+8$, rather than the number of music tracks $m$.",
+    "B": "This solves $\\frac{4}{4+m}=\\frac{1}{9}$, using one choice instead of squaring the probability for two independent choices.",
+    "C": "This is the list total that would make one choice have probability $\\frac{1}{9}$; it never accounts for the two choices."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Depends on two independent draws with replacement and squaring the single-draw probability. The Digital SAT only asks about one random selection; with one draw the question loses its idea."
+  },
+  {
+   "id": "b-probability-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An office has 12 laptops available to lend, and 3 of them are refurbished. A manager lends one laptop chosen at random and then lends a second laptop chosen at random from those remaining. What is the probability that the second laptop lent is refurbished?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{2}{11}$",
+    "C": "$\\frac{3}{11}$",
+    "D": "$\\frac{1}{22}$"
+   },
+   "answer": "A",
+   "explanation": "Split by the first laptop. Refurbished first, then refurbished: $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}$. Not refurbished first, then refurbished: $\\frac{9}{12}\\cdot\\frac{3}{11}=\\frac{27}{132}$. The total is $\\frac{33}{132}=\\frac{1}{4}$, the same as the chance for the first laptop, since before any laptop is seen each position is equally likely to hold any laptop.",
+   "rationales": {
+    "B": "This is $\\frac{2}{11}$, which assumes the first laptop was refurbished. The first laptop is unknown, so both cases must be counted.",
+    "C": "This is $\\frac{3}{11}$, which assumes the first laptop was not refurbished instead of weighting both possible first laptops.",
+    "D": "This is $\\frac{3}{12}\\cdot\\frac{2}{11}$, the probability that both laptops are refurbished, not just the second one."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Asks for the probability on the second of two draws without replacement, solved by a case tree or a symmetry trick. The Digital SAT only asks about one random selection."
+  },
+  {
+   "id": "b-probability-0138",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a sleep study, 500 adults were asked about their habits. Of these adults, 220 drink coffee every day, and $45\\%$ of all 500 adults reported sleeping fewer than 7 hours per night. Of the daily coffee drinkers, 121 reported sleeping fewer than 7 hours per night. If one of the adults who reported sleeping at least 7 hours per night is selected at random, what is the probability that the adult does NOT drink coffee every day?",
+   "choices": {
+    "A": "$\\frac{22}{35}$",
+    "B": "$\\frac{16}{25}$",
+    "C": "$\\frac{44}{125}$",
+    "D": "$\\frac{9}{25}$"
+   },
+   "answer": "B",
+   "explanation": "Adults sleeping fewer than 7 hours: $0.45(500)=225$, so $500-225=275$ sleep at least 7 hours. Non-coffee drinkers: $500-220=280$. Of the 225 short sleepers, $225-121=104$ are non-coffee drinkers, so $280-104=176$ non-coffee drinkers sleep at least 7 hours. The probability is $\\frac{176}{275}=\\frac{16}{25}$.",
+   "rationales": {
+    "A": "This is $\\frac{176}{280}$, the probability that a non-coffee drinker sleeps at least 7 hours. It reverses the condition.",
+    "C": "This is $\\frac{176}{500}$, which divides by all 500 adults instead of only the 275 adults who sleep at least 7 hours.",
+    "D": "This is $\\frac{99}{275}$, the share of the at-least-7-hours group who are daily coffee drinkers, the opposite group."
+   },
+   "source": "original",
+   "reject_reason": "[template] Total, two group totals and one overlap given in words, then fill the two-way table and condition on a complement: the same maths as b-probability-0122 (400 app users) and b-probability-0133 (1,200 emails), with a new story. Only the 45% step differs, and that is routine."
+  },
+  {
+   "id": "b-probability-0141",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Each time a smart thermostat tries to connect to a home network, the attempt succeeds with probability $0.6$, independently of other attempts. What is the fewest number of attempts for which the probability that at least one attempt succeeds is greater than $0.95$?",
+   "type": "free-response",
+   "answer": "4",
+   "explanation": "The probability that all $n$ attempts fail is $0.4^n$, so the probability of at least one success is $1-0.4^n$. For 3 attempts, $1-0.4^3=1-0.064=0.936$, which is not greater than $0.95$. For 4 attempts, $1-0.4^4=1-0.0256=0.9744$, which is. So the fewest number is 4.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] An 'at least one success' question over repeated independent trials, solved with 1 - 0.4^n. The Digital SAT does not test repeated trials or the at-least-one complement trick."
+  },
+  {
+   "id": "b-probability-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a board-game cafe, every game is either a strategy game or a party game, and the ratio of strategy games to party games is $5:3$. Of the strategy games, $40\\%$ take less than 30 minutes to play, and of the party games, $75\\%$ take less than 30 minutes to play. If one of the games that take less than 30 minutes is selected at random, what is the probability that it is a party game?",
+   "choices": {
+    "A": "$\\frac{3}{4}$",
+    "B": "$\\frac{3}{8}$",
+    "C": "$\\frac{9}{17}$",
+    "D": "$\\frac{9}{32}$"
+   },
+   "answer": "C",
+   "explanation": "Suppose there are 160 games, so $\\frac{5}{8}(160)=100$ are strategy games and 60 are party games. Short strategy games: $0.40(100)=40$. Short party games: $0.75(60)=45$. Of the $40+45=85$ short games, 45 are party games, so the probability is $\\frac{45}{85}=\\frac{9}{17}$. Any total gives the same ratio.",
+   "rationales": {
+    "A": "This is $0.75$, the probability that a party game is short, which reverses the condition stated in the question.",
+    "B": "This is the share of all games that are party games, $\\frac{3}{8}$, which ignores the condition that the game is short.",
+    "D": "This is $\\frac{3}{8}\\cdot\\frac{3}{4}$, the probability that a game is both a party game and short, divided by all games."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two groups with a success rate each, then find one group's share of the successes: the same weighted-parts calculation as b-probability-0164 (home and away wins) and b-probability-0172 (two orchard crews). Giving a 5:3 ratio in place of the counts adds only a routine step."
+  },
+  {
+   "id": "b-probability-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "passage": "| Plot type | Seedlings present | No seedlings | Total |\n| Burned |  |  | 80 |\n| Unburned |  |  | 120 |\n| Total |  |  | 200 |",
+   "prompt": "After a wildfire season, an ecologist surveyed 200 forest plots and recorded whether each plot had burned and whether fireweed seedlings were present. Some entries in the table are missing. The probability that a randomly selected burned plot has seedlings is $0.25$ greater than the probability that a randomly selected unburned plot has seedlings. Also, exactly half of the plots with seedlings are burned plots. If one of the plots with no seedlings is selected at random, what is the probability that it is a burned plot?",
+   "answer": "1/4",
+   "accept": [
+    ".25",
+    "0.25"
+   ],
+   "explanation": "Let $a$ be the number of burned plots with seedlings and $b$ the number of unburned plots with seedlings. The first condition gives $\\frac{a}{80}=\\frac{b}{120}+0.25$. Because half of the plots with seedlings are burned, $a=b$. Substituting, $\\frac{a}{80}-\\frac{a}{120}=\\frac{a}{240}=0.25$, so $a=b=60$. Then $80-60=20$ burned plots and $120-60=60$ unburned plots have no seedlings, so 80 plots have no seedlings. The probability is $\\frac{20}{80}=\\frac{1}{4}$.",
+   "source": "original",
+   "reject_reason": "[giveaway] The answer 1/4 is the 0.25 printed in the stem, so a student who just copies the given number scores the point. Changing the difference to 0.20 keeps the reasoning and whole-number counts (48 and 48) and makes the answer 4/13."
+  },
+  {
+   "id": "b-probability-0062",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Travel mode | On time | Late | Total |\n| Bus | 78 | 42 | 120 |\n| Train | 93 | 12 | 105 |\n| Bicycle | 69 | 6 | 75 |\n| Total | 240 | 60 | 300 |",
+   "prompt": "A city surveyed 300 commuters about how they traveled to work on a certain morning and whether they arrived on time. The results are shown in the table. If one of the commuters who arrived late is selected at random, what is the probability that the commuter traveled by bus?",
+   "choices": {
+    "A": "$\\frac{7}{10}$",
+    "B": "$\\frac{7}{20}$",
+    "C": "$\\frac{7}{50}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "A",
+   "explanation": "The condition \"one of the commuters who arrived late\" limits the selection to the Late column, which has a total of 60 commuters. Of those 60, 42 traveled by bus. Therefore the probability is $\\frac{42}{60}=\\frac{7}{10}$.",
+   "rationales": {
+    "B": "This is $\\frac{42}{120}$, the probability that a bus commuter arrived late. It reverses the condition by dividing by the bus total instead of the late total.",
+    "C": "This is $\\frac{42}{300}$, the probability that a randomly chosen commuter from all 300 was both late and a bus rider, ignoring the condition.",
+    "D": "This is $\\frac{60}{300}$, the probability that a commuter arrived late at all; it never uses the bus row of the table."
+   },
+   "source": "original",
+   "reject_reason": "[template] Single lookup in a complete two-way table: one cell over its column total. Two other live questions already ask exactly this with new numbers, one of them also with a three-row, two-column table."
+  },
+  {
+   "id": "b-probability-0063",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A box contains 12 fuses, and 3 of the fuses are defective. An inspector selects 2 fuses from the box at random, one after the other, without replacement. What is the probability that both selected fuses are defective?",
+   "choices": {
+    "A": "$\\frac{1}{16}$",
+    "B": "$\\frac{3}{44}$",
+    "C": "$\\frac{19}{44}$",
+    "D": "$\\frac{1}{22}$"
+   },
+   "answer": "D",
+   "explanation": "The first fuse is defective with probability $\\frac{3}{12}$. If it is defective, 11 fuses remain and 2 of them are defective, so the second is defective with probability $\\frac{2}{11}$. Multiplying gives $\\frac{3}{12}\\cdot\\frac{2}{11}=\\frac{6}{132}=\\frac{1}{22}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{3}{12}\\right)^2$, which treats the draws as if the first fuse were put back. Without replacement, the second draw has only 2 defective fuses among 11.",
+    "B": "This is $\\frac{3}{12}\\cdot\\frac{3}{11}$, which lowers the total to 11 but forgets that one defective fuse has already been removed.",
+    "C": "This adds $\\frac{3}{12}$ and $\\frac{2}{11}$; for two events that must both happen, the probabilities are multiplied, not added."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two draws without replacement, solved by multiplying 3/12 by 2/11. The exam tests one random selection, so the idea itself doesn't belong."
+  },
+  {
+   "id": "b-probability-0064",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A shuttle company has 10 drivers: 6 work the day shift and 4 work the night shift. Two different drivers will be selected at random to attend a safety training. What is the probability that both selected drivers work the night shift?",
+   "type": "free-response",
+   "answer": "2/15",
+   "accept": [
+    ".1333",
+    "0.133"
+   ],
+   "explanation": "Choosing two different drivers is selecting without replacement. The first driver works nights with probability $\\frac{4}{10}$. Then 9 drivers remain, 3 of whom work nights, so the second works nights with probability $\\frac{3}{9}$. The probability is $\\frac{4}{10}\\cdot\\frac{3}{9}=\\frac{12}{90}=\\frac{2}{15}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two drivers selected without replacement, 4/10 times 3/9. This compound-draw drill isn't a Digital SAT probability form, and it repeats the same maths as the fuse question."
+  },
+  {
+   "id": "b-probability-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a small survey, 8 residents answered a question about a proposed bus route: 5 answered yes and 3 answered no. Two of these 8 residents will be selected at random, without replacement, for a follow-up interview. What is the probability that one selected resident answered yes and the other answered no?",
+   "choices": {
+    "A": "$\\frac{15}{56}$",
+    "B": "$\\frac{15}{28}$",
+    "C": "$\\frac{15}{32}$",
+    "D": "$\\frac{15}{64}$"
+   },
+   "answer": "B",
+   "explanation": "The pair can occur in two orders. Yes then no: $\\frac{5}{8}\\cdot\\frac{3}{7}=\\frac{15}{56}$. No then yes: $\\frac{3}{8}\\cdot\\frac{5}{7}=\\frac{15}{56}$. Adding the two orders gives $\\frac{30}{56}=\\frac{15}{28}$.",
+   "rationales": {
+    "A": "This is $\\frac{5}{8}\\cdot\\frac{3}{7}$, which counts only the order yes-then-no and misses the equally likely order no-then-yes.",
+    "C": "This is $2\\cdot\\frac{5}{8}\\cdot\\frac{3}{8}$, which counts both orders but treats the selection as with replacement, keeping 8 in the second denominator.",
+    "D": "This is $\\frac{5}{8}\\cdot\\frac{3}{8}$, which both ignores the second order and wrongly keeps the total at 8 for the second selection."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two selections without replacement with both orders to be added. Counting the orders of a compound draw goes beyond the exam's single random selection."
+  },
+  {
+   "id": "b-probability-0077",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A lab has 10 batteries, and 2 of them are defective. A technician selects 3 of the batteries at random, without replacement. What is the probability that none of the 3 selected batteries is defective?",
+   "choices": {
+    "A": "$\\frac{64}{125}$",
+    "B": "$\\frac{7}{15}$",
+    "C": "$\\frac{8}{15}$",
+    "D": "$\\frac{42}{125}$"
+   },
+   "answer": "B",
+   "explanation": "There are 8 good batteries. The probability that all three selections are good is $\\frac{8}{10}\\cdot\\frac{7}{9}\\cdot\\frac{6}{8}$, since each selection removes one good battery and one battery overall. The product is $\\frac{336}{720}=\\frac{7}{15}$.",
+   "rationales": {
+    "A": "This is $\\left(\\frac{8}{10}\\right)^3$, which treats each selection as if the battery were replaced, so the numbers never change.",
+    "C": "This is $1-\\frac{7}{15}$, the probability that at least one selected battery is defective, which is the complement of the event asked about.",
+    "D": "This is $\\frac{8}{10}\\cdot\\frac{7}{10}\\cdot\\frac{6}{10}$, which lowers the count of good batteries each time but forgets to lower the total."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Three draws without replacement, 8/10 times 7/9 times 6/8. A chain of dependent draws is a textbook drill, not a Digital SAT probability question."
+  },
+  {
+   "id": "b-probability-0078",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "On Monday, 80 flights departed from a regional airport. Of these flights, 15 had a weather advisory at departure time, and 20 departed late. Exactly 6 of the flights with a weather advisory departed late. If one of the flights that departed late is selected at random, what is the probability that it had a weather advisory?",
+   "type": "free-response",
+   "answer": "3/10",
+   "accept": [
+    ".3",
+    "0.3"
+   ],
+   "explanation": "The selection is made from the 20 flights that departed late. Of those, 6 had a weather advisory. The probability is $\\frac{6}{20}=\\frac{3}{10}$. Dividing by 15 would answer the reverse question, the probability that a flight with an advisory departed late.",
+   "source": "original",
+   "reject_reason": "[template] Same maths as two other live questions: a survey-style total, two group sizes and the overlap in words, then overlap over one group size. Here it is 6 over 20, the plainest of the three."
+  },
+  {
+   "id": "b-probability-0083",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A dispatcher has 9 vans: 5 are white and 4 are gray. The dispatcher will select one van at random for the morning route and then a different van at random for the afternoon route. What is the probability that the morning van is gray and the afternoon van is white?",
+   "type": "free-response",
+   "answer": "5/18",
+   "accept": [
+    ".2777",
+    ".2778",
+    "0.277",
+    "0.278"
+   ],
+   "explanation": "The morning van is gray with probability $\\frac{4}{9}$. After a gray van is taken, 8 vans remain and all 5 white vans are still available, so the afternoon van is white with probability $\\frac{5}{8}$. The probability is $\\frac{4}{9}\\cdot\\frac{5}{8}=\\frac{20}{72}=\\frac{5}{18}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two vans drawn one after the other without replacement, 4/9 times 5/8. It tests the multiplication rule for successive draws, which the exam doesn't."
+  },
+  {
+   "id": "b-probability-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Payment method | Small order | Large order | Total |\n| Card | 105 |  | 180 |\n| Cash |  | 15 |  |\n| Total | 150 |  | 240 |",
+   "prompt": "A store recorded the payment method and order size for 240 customers. Some entries in the table are missing. If one of the customers who paid with cash is selected at random, what is the probability that the customer placed a large order?",
+   "type": "free-response",
+   "answer": "1/4",
+   "accept": [
+    ".25",
+    "0.25"
+   ],
+   "explanation": "The cash total is $240-180=60$ customers. (As a check, cash customers with small orders are $150-105=45$, and $45+15=60$.) Of the 60 cash customers, 15 placed large orders, so the probability is $\\frac{15}{60}=\\frac{1}{4}$.",
+   "source": "original",
+   "reject_reason": "[template] Same maths as two stronger items that stay: complete a partly filled two-way table, then divide by a row or column total. This one is also the thinnest version, since the 15 is printed and only 240 - 180 is needed."
+  },
+  {
+   "id": "b-probability-0094",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A music app's shuffle mode plays songs from a 40-song playlist, and 6 of the songs are jazz. Each time a song ends, the app chooses the next song at random from all 40 songs, so songs can repeat. If the app plays 200 songs this way, how many jazz songs should be expected?",
+   "type": "free-response",
+   "answer": "30",
+   "explanation": "Each song played is jazz with probability $\\frac{6}{40}=0.15$, and this probability stays the same for every play because songs are chosen from all 40 each time. The expected number of jazz songs in 200 plays is $200(0.15)=30$.",
+   "source": "original",
+   "reject_reason": "[template] One-step 'probability times number of trials' item: 6/40 of 200. The bank already has this exact step in the 650-student lunch, 480-visit clinic and 120-roll questions; the shuffle story only adds words."
+  },
+  {
+   "id": "b-probability-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Two fair six-sided number cubes, each with faces numbered 1 through 6, are rolled. What is the probability that the sum of the two numbers rolled is 8?",
+   "choices": {
+    "A": "$\\frac{5}{36}$",
+    "B": "$\\frac{1}{6}$",
+    "C": "$\\frac{1}{11}$",
+    "D": "$\\frac{1}{9}$"
+   },
+   "answer": "A",
+   "explanation": "There are $6\\cdot6=36$ equally likely ordered outcomes. The sum is 8 for (2, 6), (6, 2), (3, 5), (5, 3), and (4, 4), which is 5 outcomes. The probability is $\\frac{5}{36}$.",
+   "rationales": {
+    "B": "This is $\\frac{6}{36}$, which counts the outcome of a 4 on each cube twice, but there is only one way to roll 4 and 4.",
+    "C": "This treats the 11 possible sums from 2 through 12 as equally likely, but sums near 7 can be rolled in more ways.",
+    "D": "This is $\\frac{4}{36}$, which lists 2 and 6 and 3 and 5 in both orders but leaves out rolling 4 and 4."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rolls two number cubes and counts ordered outcomes for a sum of 8. The exam's probability is one random selection from counts, a table or areas, not a two-dice sample space."
+  },
+  {
+   "id": "b-probability-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a dice game, a player rolls two fair six-sided number cubes. Each cube has faces numbered 1 through 6. What is the probability that the two numbers rolled differ by exactly 2?",
+   "type": "free-response",
+   "answer": "2/9",
+   "accept": [
+    ".2222",
+    "0.222"
+   ],
+   "explanation": "The pairs of numbers that differ by 2 are 1 and 3, 2 and 4, 3 and 5, and 4 and 6. Each pair can appear in two orders, giving $4\\cdot2=8$ of the 36 equally likely outcomes. The probability is $\\frac{8}{36}=\\frac{2}{9}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Counts ordered pairs from two number cubes that differ by 2. This is a two-roll sample-space exercise, which the Digital SAT does not ask."
+  },
+  {
+   "id": "b-probability-0097",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Four music students, including Ana and Jun, will perform at a recital. The order in which the four students perform will be chosen at random. What is the probability that Ana performs first and Jun performs last?",
+   "choices": {
+    "A": "$\\frac{1}{16}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{12}$",
+    "D": "$\\frac{1}{24}$"
+   },
+   "answer": "C",
+   "explanation": "There are $4\\cdot3\\cdot2\\cdot1=24$ equally likely orders. With Ana first and Jun last, the other two students fill the middle in $2$ ways. The probability is $\\frac{2}{24}=\\frac{1}{12}$. Equivalently, $\\frac{1}{4}\\cdot\\frac{1}{3}=\\frac{1}{12}$.",
+   "rationales": {
+    "A": "This is $\\frac{1}{4}\\cdot\\frac{1}{4}$, which treats the two positions as independent. Once Ana is first, Jun is one of only 3 students left for the last slot.",
+    "B": "This is the probability that Ana performs first; it ignores the added requirement that Jun perform last.",
+    "D": "This is the probability of one complete performance order, but the two middle students can perform in either order."
+   },
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] Needs the number of orderings of four performers (4! = 24) or sequential selection without replacement (1/4 times 1/3). Permutations are not on the Digital SAT."
+  },
+  {
+   "id": "b-probability-0098",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a chemistry lab, each attempt to grow a crystal succeeds with probability $0.7$, and the results of different attempts are independent. If a student makes two attempts, what is the probability that exactly one of the attempts succeeds?",
+   "choices": {
+    "A": "$0.21$",
+    "B": "$0.49$",
+    "C": "$0.91$",
+    "D": "$0.42$"
+   },
+   "answer": "D",
+   "explanation": "Exactly one success can happen in two ways: success then failure, $0.7(0.3)=0.21$, or failure then success, $0.3(0.7)=0.21$. These cases do not overlap, so the probability is $0.21+0.21=0.42$.",
+   "rationales": {
+    "A": "This is $0.7(0.3)$, which counts only the case where the first attempt succeeds and the second fails, not the reverse order.",
+    "B": "This is $0.7(0.7)$, the probability that both attempts succeed, which is more than exactly one success.",
+    "C": "This is $1-0.3(0.3)$, the probability that at least one attempt succeeds, which includes the case of two successes."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent attempts with exactly one success is a binomial-style, multi-trial question (2 x 0.7 x 0.3). The exam stays with a single random selection."
+  },
+  {
+   "id": "b-probability-0099",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "At a store, each customer has a $0.3$ probability of receiving a coupon at the register and a $0.2$ probability of winning a prize from a scratch card, and these two events are independent. For a randomly selected customer, what is the probability of receiving a coupon, winning a prize, or both?",
+   "choices": {
+    "A": "$0.5$",
+    "B": "$0.44$",
+    "C": "$0.06$",
+    "D": "$0.56$"
+   },
+   "answer": "B",
+   "explanation": "Use the complement. The customer gets no coupon with probability $0.7$ and no prize with probability $0.8$, so by independence gets neither with probability $0.7(0.8)=0.56$. The probability of at least one is $1-0.56=0.44$.",
+   "rationales": {
+    "A": "This is $0.3+0.2$, which counts customers who get both twice; for events that can happen together, the overlap must be removed.",
+    "C": "This is $0.3(0.2)$, the probability of receiving a coupon and winning a prize, not of getting at least one of them.",
+    "D": "This is $0.7(0.8)$, the probability that the customer gets neither a coupon nor a prize, the complement of the event asked."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Needs the multiplication rule for independent events and then an 'at least one' complement, 1 - 0.7(0.8). The rubric names this kind as outside the exam's style."
+  },
+  {
+   "id": "b-probability-0100",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A radio station's automated system picks each song independently, and each pick has a $\\frac{1}{4}$ probability of being a rock song. What is the probability that none of the next 3 songs picked is a rock song?",
+   "type": "free-response",
+   "answer": "27/64",
+   "accept": [
+    ".4218",
+    ".4219",
+    "0.421",
+    "0.422"
+   ],
+   "explanation": "Each pick is not a rock song with probability $1-\\frac{1}{4}=\\frac{3}{4}$. Because the picks are independent, the probability that all 3 are not rock songs is $\\left(\\frac{3}{4}\\right)^3=\\frac{27}{64}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Three independent picks with no success, (3/4)^3, is a repeated-trial question. The exam does not multiply probabilities across several draws."
+  },
+  {
+   "id": "b-probability-0105",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "During a science class demonstration, a teacher tosses 3 fair coins. What is the probability that at least 2 of the coins land heads up?",
+   "choices": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{7}{8}$",
+    "C": "$\\frac{1}{8}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "The 8 equally likely outcomes are HHH, HHT, HTH, THH, HTT, THT, TTH, and TTT. At least 2 heads occurs in HHH, HHT, HTH, and THH, which is 4 outcomes. The probability is $\\frac{4}{8}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $\\frac{3}{8}$, the probability of exactly 2 heads; at least 2 also includes the outcome with 3 heads.",
+    "B": "This is $\\frac{7}{8}$, the probability of at least 1 head, which counts outcomes with only one head.",
+    "C": "This is $\\frac{1}{8}$, the probability that all 3 coins land heads up, only part of the event asked."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Three coin tosses with 'at least 2 heads' is a listed sample-space drill over several trials, not one random selection from counts, a table or an area."
+  },
+  {
+   "id": "b-probability-0106",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A science teacher rolls a pair of fair six-sided number cubes, numbered 1 through 6, to generate data for a class activity. What is the probability that the sum of the numbers on one roll of the pair is a prime number?",
+   "choices": {
+    "A": "$\\frac{5}{12}$",
+    "B": "$\\frac{5}{11}$",
+    "C": "$\\frac{13}{36}$",
+    "D": "$\\frac{7}{12}$"
+   },
+   "answer": "A",
+   "explanation": "The prime sums possible are 2, 3, 5, 7, and 11. They occur in 1, 2, 4, 6, and 2 ways, respectively, out of 36 equally likely outcomes. That is $1+2+4+6+2=15$ outcomes, so the probability is $\\frac{15}{36}=\\frac{5}{12}$.",
+   "rationales": {
+    "B": "This treats the 11 possible sums as equally likely: 5 of them are prime. But the sums do not have equal chances of occurring.",
+    "C": "This is $\\frac{13}{36}$, which counts sums of 2, 3, 5, and 7 but forgets that 11 is also prime.",
+    "D": "This is $1-\\frac{5}{12}$, the probability that the sum is not prime, the complement of the event asked."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A two-dice sample-space count, made longer by checking which of the sums are prime. It needs five cases over 36 ordered outcomes, unlike the exam's single-selection probability."
+  },
+  {
+   "id": "b-probability-0110",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a board game, a player rolls a fair six-sided number cube with faces numbered 1 through 6 and spins a spinner with 4 equal sections numbered 1 through 4. What is the probability that the number on the cube is greater than the number on the spinner?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{5}{12}$",
+    "C": "$\\frac{1}{6}$",
+    "D": "$\\frac{7}{12}$"
+   },
+   "answer": "D",
+   "explanation": "There are $6\\cdot4=24$ equally likely outcomes. If the spinner shows 1, 2, 3, or 4, the cube beats it with 5, 4, 3, or 2 of its numbers, respectively. That is $5+4+3+2=14$ outcomes, so the probability is $\\frac{14}{24}=\\frac{7}{12}$.",
+   "rationales": {
+    "A": "This assumes the two devices are equally likely to show the larger number, but the cube's numbers go up to 6 while the spinner stops at 4.",
+    "B": "This is $\\frac{10}{24}$, the probability that the cube's number is less than or equal to the spinner's number.",
+    "C": "This is $\\frac{4}{24}$, the probability that the two numbers are equal, which is not the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Combines a cube roll with a spinner spin and counts 24 ordered pairs case by case. Comparing two random devices is not a form the Digital SAT uses."
+  },
+  {
+   "id": "b-probability-0114",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Each time a person visits an online store, the website shows one of 3 banners, chosen at random with equal probability, independently of earlier visits. If a person visits the website twice, what is the probability that the same banner is shown on both visits?",
+   "choices": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{1}{9}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{2}{9}$"
+   },
+   "answer": "A",
+   "explanation": "Whatever banner appears on the first visit, the second visit matches it with probability $\\frac{1}{3}$. Equivalently, each of the 3 banners repeats with probability $\\frac{1}{3}\\cdot\\frac{1}{3}=\\frac{1}{9}$, and $3\\cdot\\frac{1}{9}=\\frac{1}{3}$.",
+   "rationales": {
+    "B": "This is $\\frac{1}{3}\\cdot\\frac{1}{3}$, the probability that one particular banner appears both times; any of the 3 banners could repeat.",
+    "C": "This is the probability that the two visits show different banners, the complement of the event asked about.",
+    "D": "This is $2\\cdot\\frac{1}{9}$, which counts only two of the three banners that could be shown twice."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Asks whether two independent random choices match, which is a two-draw question (3 x 1/9). The exam's probability uses one random selection."
+  },
+  {
+   "id": "b-probability-0121",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "At a bird-banding station, researchers captured 250 songbirds in one season. Of these birds, 90 were juveniles and the rest were adults. A total of 72 of the captured birds already wore a band from an earlier season, and 18 of those 72 birds were juveniles. If one of the captured adult birds is selected at random, what is the probability that it already wore a band?",
+   "choices": {
+    "A": "$\\frac{27}{80}$",
+    "B": "$\\frac{27}{125}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "A",
+   "explanation": "The condition is that the bird is an adult, so the denominator is the number of adults: $250-90=160$. The banded adults are the banded birds that are not juveniles: $72-18=54$. So the probability is $\\frac{54}{160}=\\frac{27}{80}$.",
+   "rationales": {
+    "B": "This is $\\frac{54}{250}$, which divides the 54 banded adults by all 250 birds instead of by the 160 adults named in the condition.",
+    "C": "This is $\\frac{54}{72}$, the probability that a banded bird is an adult. It swaps the condition and the event being asked about.",
+    "D": "This is $\\frac{18}{90}$, the probability for juvenile birds, not for adult birds as the question requires."
+   },
+   "source": "original",
+   "reject_reason": "[template] Same maths as two that stay: a story gives a total, both margins and one overlap, and the student subtracts for the numerator and again for the denominator, here (72-18)/(250-90). The item is sound, but it is the third copy."
+  },
+  {
+   "id": "b-probability-0125",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A wildlife reserve uses two motion sensors at a watering hole. When an animal visits, the first sensor detects it with probability $0.9$ and the second sensor detects it with probability $0.75$, and the two sensors work independently. For a randomly selected visit, what is the probability that at least one of the sensors detects the animal?",
+   "choices": {
+    "A": "$0.675$",
+    "B": "$0.3$",
+    "C": "$0.025$",
+    "D": "$0.975$"
+   },
+   "answer": "D",
+   "explanation": "Use the complement. The first sensor misses with probability $1-0.9=0.1$ and the second misses with probability $1-0.75=0.25$. Because they are independent, both miss with probability $0.1(0.25)=0.025$. So at least one detects the animal with probability $1-0.025=0.975$.",
+   "rationales": {
+    "A": "This is $0.9(0.75)$, the probability that both sensors detect the animal, which is only one of the ways at least one sensor can.",
+    "B": "This is the probability that exactly one sensor detects the animal; it leaves out the visits when both sensors detect it.",
+    "C": "This is $0.1(0.25)$, the probability that neither sensor detects the animal, which is the complement of the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] An 'at least one' complement with two independent sensors, 1 - 0.1(0.25). The rubric names multi-event 'at least one' questions as outside the exam's style."
+  },
+  {
+   "id": "b-probability-0130",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An ecologist sets up 4 trail cameras in a forest. On a given night, each camera has a probability of $0.4$ of photographing a fox, and the cameras work independently of one another. What is the probability that at least one of the 4 cameras photographs a fox on a given night?",
+   "choices": {
+    "A": "$0.9744$",
+    "B": "$0.1296$",
+    "C": "$0.8704$",
+    "D": "$0.0256$"
+   },
+   "answer": "C",
+   "explanation": "Each camera misses the fox with probability $1-0.4=0.6$. Since the cameras are independent, all four miss with probability $0.6^4=0.1296$. At least one photographs a fox exactly when not all of them miss, so the probability is $1-0.1296=0.8704$.",
+   "rationales": {
+    "A": "This is $1-0.4^4$, the probability that not all four cameras photograph a fox. It subtracts the wrong event from 1.",
+    "B": "This is $0.6^4$, the probability that none of the cameras photographs a fox, so it is the complement of the answer.",
+    "D": "This is $0.4^4$, the probability that all four cameras photograph a fox, which is much stricter than at least one."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] An 'at least one' trick over four independent trials (1 - 0.6^4). The Digital SAT asks about one random selection from counts, a table or an area, never repeated independent trials."
+  },
+  {
+   "id": "b-probability-0134",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An ecologist has marked 6 of the 20 fish in one pond and 4 of the 16 fish in a second pond. The ecologist catches one fish at random from each pond. What is the probability that exactly one of the two caught fish is marked?",
+   "choices": {
+    "A": "$\\frac{3}{40}$",
+    "B": "$\\frac{19}{40}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{11}{20}$"
+   },
+   "answer": "C",
+   "explanation": "There are two ways. Marked from the first pond and unmarked from the second: $\\frac{6}{20}\\cdot\\frac{12}{16}=\\frac{72}{320}$. Unmarked from the first and marked from the second: $\\frac{14}{20}\\cdot\\frac{4}{16}=\\frac{56}{320}$. These cases cannot both happen, so add: $\\frac{128}{320}=\\frac{2}{5}$.",
+   "rationales": {
+    "A": "This is $\\frac{6}{20}\\cdot\\frac{4}{16}$, the probability that both caught fish are marked, which is a different event.",
+    "B": "This is the probability that at least one fish is marked; it wrongly includes the case where both fish are marked.",
+    "D": "This is $\\frac{6}{20}+\\frac{4}{16}$, which adds the two probabilities without accounting for what happens at the other pond."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two separate draws, one from each pond, with 'exactly one is marked' found by adding two product cases. The exam only uses a single random selection."
+  },
+  {
+   "id": "b-probability-0137",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An integer is selected at random from the integers 1 through 150, inclusive. What is the probability that the integer is neither a multiple of 6 nor a multiple of 10?",
+   "type": "free-response",
+   "answer": "23/30",
+   "accept": [
+    ".7666",
+    ".7667",
+    "0.766",
+    "0.767"
+   ],
+   "explanation": "There are $\\frac{150}{6}=25$ multiples of 6 and $\\frac{150}{10}=15$ multiples of 10. Numbers that are multiples of both are multiples of 30, and there are 5 of them, so $25+15-5=35$ integers are multiples of 6 or 10. That leaves $150-35=115$, so the probability is $\\frac{115}{150}=\\frac{23}{30}$.",
+   "source": "original",
+   "reject_reason": "[template] Counting multiples of two numbers with inclusion-exclusion through the least common multiple is already done with 4 and 6 in two questions that stay; this one only changes the numbers and takes the complement."
+  },
+  {
+   "id": "b-probability-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "An enclosure at a research station holds 12 lizards, and 5 of them have been tagged. A researcher catches 2 different lizards from the enclosure at random. What is the probability that exactly one of the 2 lizards caught is tagged?",
+   "choices": {
+    "A": "$\\frac{35}{132}$",
+    "B": "$\\frac{35}{72}$",
+    "C": "$\\frac{35}{66}$",
+    "D": "$\\frac{28}{33}$"
+   },
+   "answer": "C",
+   "explanation": "There are two orders. Tagged then untagged: $\\frac{5}{12}\\cdot\\frac{7}{11}=\\frac{35}{132}$. Untagged then tagged: $\\frac{7}{12}\\cdot\\frac{5}{11}=\\frac{35}{132}$. Adding gives $\\frac{70}{132}=\\frac{35}{66}$.",
+   "rationales": {
+    "A": "This counts only the order tagged-then-untagged and forgets the equally likely order untagged-then-tagged.",
+    "B": "This uses 12 lizards for both catches, as if the first lizard were returned before the second catch.",
+    "D": "This is 1 minus the probability that both are tagged, which wrongly includes the case where neither lizard is tagged."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two draws without replacement and 'exactly one is tagged', which needs both orders multiplied and added. The exam only uses a single random selection."
+  },
+  {
+   "id": "b-probability-0156",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "At a factory that makes metal cabinets, $6\\%$ of the cabinets have a scratch and $4\\%$ have a dent. Whether a cabinet has a scratch is independent of whether it has a dent. If one cabinet is selected at random, what is the probability that it has a scratch, a dent, or both?",
+   "choices": {
+    "A": "$0.0976$",
+    "B": "$0.1$",
+    "C": "$0.0024$",
+    "D": "$0.0952$"
+   },
+   "answer": "A",
+   "explanation": "Because the flaws are independent, $P(\\text{both})=0.06(0.04)=0.0024$. By the addition rule, $P(\\text{scratch or dent})=0.06+0.04-0.0024=0.0976$.",
+   "rationales": {
+    "B": "This is $0.06+0.04$, which adds the probabilities without subtracting the cabinets that have both, so the overlap is counted twice.",
+    "C": "This is $0.06(0.04)$, the probability that a cabinet has both a scratch and a dent, not either one.",
+    "D": "This subtracts the overlap twice, which gives the probability of exactly one flaw instead of at least one flaw."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rests on the product rule for independent events plus the addition rule, with no counts or table; the exam doesn't test that rule. It also repeats b-probability-0099 (0.3 and 0.2, independent, 'or both') with the same four choice types."
+  },
+  {
+   "id": "b-probability-0161",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Number of pets | Number of households |\n| 0 | 14 |\n| 1 | 18 |\n| 2 | 10 |\n| 3 | 6 |\n| 4 | 2 |",
+   "prompt": "A pet adoption group surveyed 50 households about how many pets they have. The results are shown in the frequency table. If one of the 50 households is selected at random, what is the probability that it has more pets than the mean number of pets for the 50 households?",
+   "choices": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{18}{25}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{9}{25}$"
+   },
+   "answer": "D",
+   "explanation": "The total number of pets is $0(14)+1(18)+2(10)+3(6)+4(2)=64$, so the mean is $\\frac{64}{50}=1.28$. Households with more than $1.28$ pets have 2, 3, or 4 pets: $10+6+2=18$ households. The probability is $\\frac{18}{50}=\\frac{9}{25}$.",
+   "rationales": {
+    "A": "This uses 2, the average of the listed values 0 through 4, as the mean, ignoring how many households have each number of pets.",
+    "B": "This counts the households with exactly 1 pet as above the mean, but 1 is less than the mean of $1.28$.",
+    "C": "This is 3 of the 5 rows in the table, which counts categories instead of counting households."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the mean of a frequency table, then the share of units on one side of it: b-probability-0041 does exactly this with books borrowed, and 0162 does it with a condition added. Lists 0035 and 0173 test the same step too."
+  },
+  {
+   "id": "b-probability-0164",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "Last season, a soccer team played 21 home games and 14 away games, with no ties. The team won $\\frac{2}{3}$ of its home games and $\\frac{3}{7}$ of its away games. If one of the games the team won is selected at random, what is the probability that it was a home game?",
+   "type": "free-response",
+   "answer": "7/10",
+   "accept": [
+    ".7",
+    "0.7"
+   ],
+   "explanation": "Home wins: $\\frac{2}{3}(21)=14$. Away wins: $\\frac{3}{7}(14)=6$. The team won $14+6=20$ games. Given that the game was a win, the probability that it was a home game is $\\frac{14}{20}=\\frac{7}{10}$.",
+   "source": "original",
+   "reject_reason": "[template] Two group sizes times two rates, then the reverse conditional share (14 out of 14+6). Two questions that stay do the same maths with an extra step, so this is the plainest copy of the pattern."
+  },
+  {
+   "id": "b-probability-0173",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A basketball player scored the following numbers of points in 9 games: 14, 8, 36, 12, 15, 10, 16, 11, 13. If one of these games is selected at random, what is the probability that the player's score in that game is greater than the mean of the 9 scores?",
+   "choices": {
+    "A": "$\\frac{2}{9}$",
+    "B": "$\\frac{4}{9}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{2}{3}$"
+   },
+   "answer": "A",
+   "explanation": "The total is $14+8+36+12+15+10+16+11+13=135$, so the mean is $\\frac{135}{9}=15$. Only 16 and 36 are greater than 15, so 2 of the 9 games qualify, and the probability is $\\frac{2}{9}$. The single high score of 36 makes the mean larger than most of the scores.",
+   "rationales": {
+    "B": "This counts the games above the median of 13 instead of above the mean of 15, which the outlier of 36 pulls upward.",
+    "C": "This includes the game with exactly 15 points, but a score equal to the mean is not more than the mean.",
+    "D": "This is the probability of scoring fewer points than the mean, the opposite of the event in the question."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same story and same maths as the 8-game item: a basketball player's scores, a mean of exactly 15, one game that ties the mean, count the games above it. Even the mean is unchanged, so a student who did one has done the other."
+  },
+  {
+   "id": "b-probability-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a survey, $35\\%$ of the juniors and $44\\%$ of the seniors who responded said they plan to attend the school's spring concert. Exactly 20 more seniors than juniors responded. What is the least possible total number of juniors and seniors who responded?",
+   "choices": {
+    "A": "100",
+    "B": "180",
+    "C": "140",
+    "D": "220"
+   },
+   "answer": "B",
+   "explanation": "Let $J$ be the number of juniors, so there are $J+20$ seniors. The count $0.35J=\\frac{7J}{20}$ must be whole, so $J$ is a multiple of 20. The count $0.44(J+20)=\\frac{11(J+20)}{25}$ must be whole, so $J+20$ is a multiple of 25. Testing multiples of 20: $J+20$ is 40, 60, 80, 100 for $J=20,40,60,80$, and the first multiple of 25 is 100. So $J=80$, there are 100 seniors, and the least total is $80+100=180$.",
+   "rationales": {
+    "A": "This total means 40 juniors and 60 seniors, but $44\\%$ of 60 is 26.4, which is not a whole number of students.",
+    "C": "This total means 60 juniors and 80 seniors, but $44\\%$ of 80 is 35.2, which is not a whole number of students.",
+    "D": "This total means 100 juniors and 120 seniors, but $44\\%$ of 120 is 52.8, so it fails, and a smaller total works anyway."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] No random selection or probability appears: it is a number-theory search for the least J with J a multiple of 20 and J + 20 a multiple of 25. That is a contest-style divisibility puzzle, and in a survey 35% would normally be read as rounded."
+  },
+  {
+   "id": "b-probability-0218",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A game uses two bags. Bag 1 contains 3 red chips and 5 white chips. Bag 2 contains $n$ red chips and 7 white chips. A player rolls a fair six-sided number cube: if it shows 1 or 2, the player draws one chip at random from bag 1; otherwise, the player draws one chip at random from bag 2. If the probability that the player draws a red chip is $\\frac{1}{2}$, what is the value of $n$?",
+   "answer": "9",
+   "explanation": "Bag 1 is used with probability $\\frac{2}{6}=\\frac{1}{3}$ and bag 2 with probability $\\frac{2}{3}$. Then $P(\\text{red})=\\frac{1}{3}\\cdot\\frac{3}{8}+\\frac{2}{3}\\cdot\\frac{n}{n+7}=\\frac{1}{2}$. Since $\\frac{1}{3}\\cdot\\frac{3}{8}=\\frac{1}{8}$, this gives $\\frac{2}{3}\\cdot\\frac{n}{n+7}=\\frac{3}{8}$, so $\\frac{n}{n+7}=\\frac{9}{16}$. Cross-multiplying, $16n=9n+63$, so $7n=63$ and $n=9$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two-stage experiment: a number cube roll chooses the bag, then a chip is drawn, so the solver needs the total-probability rule with weights 1/3 and 2/3. The exam uses one random selection from counts, a table or areas."
+  },
+  {
+   "id": "b-probability-0234",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A playlist has 20 songs, $r$ of which are by a certain band. A music app will choose 2 different songs from the playlist at random. The app's designers require that the probability that both chosen songs are by the band be less than $\\frac{1}{5}$. What is the greatest possible value of $r$?",
+   "choices": {
+    "A": "$4$",
+    "B": "$8$",
+    "C": "$9$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "The probability that both songs are by the band is $\\frac{r}{20}\\cdot\\frac{r-1}{19}=\\frac{r(r-1)}{380}$. The requirement $\\frac{r(r-1)}{380}<\\frac{1}{5}$ means $r(r-1)<76$. Since $9\\cdot8=72<76$ and $10\\cdot9=90>76$, the greatest value is $r=9$. Check: $\\frac{72}{380}\\approx0.189<0.2$, while $\\frac{90}{380}\\approx0.237>0.2$.",
+   "rationales": {
+    "A": "This sets $\\frac{r}{20}=\\frac{1}{5}$, treating the probability of two songs like the probability of one song.",
+    "D": "This solves $r^2-r=76$ to get $r\\approx9.2$ and rounds up, but $r=10$ gives a probability of about $0.237$, which is too large.",
+    "B": "This allows the same song to be chosen twice, using $\\left(\\frac{r}{20}\\right)^2<\\frac{1}{5}$, but the app chooses 2 different songs."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Requires the probability of two draws without replacement, r(r-1)/380, and then an inequality in r. The exam's probability questions use one random selection, and no small edit keeps this idea without the second draw."
+  },
+  {
+   "id": "b-probability-0003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Grade | Dog | Cat | Fish | Total |\n| 9th | 14 | 9 | 5 | 28 |\n| 10th | 16 | 11 | 5 | 32 |\n| Total | 30 | 20 | 10 | 60 |",
+   "prompt": "The table shows the type of pet owned by each of 60 students who own exactly one pet. If one of these students is selected at random, what is the probability that the student owns a cat?",
+   "choices": {
+    "A": "$\\frac{11}{32}$",
+    "B": "$\\frac{9}{20}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{2}{3}$"
+   },
+   "answer": "C",
+   "explanation": "The total row shows that 20 of the 60 students own a cat ($9$ in 9th grade plus $11$ in 10th grade). Since all 60 students are equally likely to be chosen, the probability is $\\frac{20}{60}=\\frac{1}{3}$.",
+   "rationales": {
+    "A": "This uses only the 10th-grade row, $\\frac{11}{32}$, which is the probability of owning a cat given that the student is in 10th grade.",
+    "B": "This is $\\frac{9}{20}$, the fraction of cat owners who are in 9th grade, so it swaps the event with a condition.",
+    "D": "This is $\\frac{40}{60}$, the probability that the student does not own a cat, the complement of the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[template] Reads one column total over the grand total of a two-way table, exactly the one-step form already used by the board-game and school-transport tables that stay."
+  },
+  {
+   "id": "b-probability-0004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A deck for a card game has 20 cards. Of these, 3 are skip cards, 5 are reverse cards, and the rest are number cards. If one card is drawn at random, what is the probability that it is NOT a skip card?",
+   "choices": {
+    "A": "$\\frac{3}{20}$",
+    "B": "$\\frac{3}{17}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{17}{20}$"
+   },
+   "answer": "D",
+   "explanation": "There are $20-3=17$ cards that are not skip cards; this includes the reverse cards and the number cards. So the probability is $\\frac{17}{20}$. Equivalently, $1-\\frac{3}{20}=\\frac{17}{20}$.",
+   "rationales": {
+    "A": "This is the probability that the card IS a skip card; the question asks for the complement of that event.",
+    "B": "This is $\\frac{3}{17}$, the ratio of skip cards to other cards, which gives odds rather than a probability.",
+    "C": "This is $\\frac{12}{20}$, which wrongly removes the reverse cards too, even though reverse cards are not skip cards."
+   },
+   "source": "original",
+   "reject_reason": "[template] The same one-step complement from counts, (total minus excluded) over total, as the glasses and not-a-dog questions; those two already fill the template's allowance."
+  },
+  {
+   "id": "b-probability-0005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a high school with 650 students, the probability that a randomly selected student buys lunch from the cafeteria on a given day is $0.4$. Based on this probability, how many students are expected to buy lunch from the cafeteria on that day?",
+   "type": "free-response",
+   "answer": "260",
+   "explanation": "The expected number of students equals the probability times the number of students: $0.4 \\times 650 = 260$. So about 260 students are expected to buy lunch from the cafeteria.",
+   "source": "original",
+   "reject_reason": "[template] One multiplication, probability times group size, identical in form to the adoption-event and veterinary-visit questions that stay, with no extra step or trap."
+  },
+  {
+   "id": "b-probability-0006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Two fair coins are tossed at the same time. What is the probability that exactly one of the coins lands heads up?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "C",
+   "explanation": "List the equally likely outcomes: heads-heads, heads-tails, tails-heads, tails-tails. Exactly one head occurs in heads-tails and tails-heads, which is 2 of the 4 outcomes, so the probability is $\\frac{2}{4}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This counts only one of the two orders (first coin heads, second tails) and misses the other order that also has one head.",
+    "B": "This treats 'two heads,' 'one head,' and 'no heads' as equally likely, but 'one head' can happen in two ways.",
+    "D": "This is the probability of at least one head, which also includes the outcome where both coins land heads up."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Tossing two coins and counting ordered outcomes is a compound experiment and a textbook drill; the exam's probability questions use one random selection from counts or a table."
+  },
+  {
+   "id": "b-probability-0011",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each of the 26 letters of the English alphabet is written on its own card, and the cards are placed in a box. If one card is drawn at random, what is the probability that it shows one of the five vowels (the letters a, e, i, o, and u)?",
+   "choices": {
+    "A": "$\\frac{5}{21}$",
+    "B": "$\\frac{21}{26}$",
+    "C": "$\\frac{5}{26}$",
+    "D": "$\\frac{1}{5}$"
+   },
+   "answer": "C",
+   "explanation": "There are 26 equally likely cards and 5 of them show a vowel. The probability of drawing a vowel is the number of favorable cards over the total number of cards, $\\frac{5}{26}$.",
+   "rationales": {
+    "A": "This compares the 5 vowel cards with the 21 non-vowel cards, which gives the odds rather than the probability.",
+    "B": "This is $\\frac{21}{26}$, the probability of drawing a consonant, which is the complement of drawing a vowel.",
+    "D": "This is the probability of picking one particular vowel from the five vowels, not of drawing a vowel from all 26 cards."
+   },
+   "source": "original",
+   "reject_reason": "[template] Both numbers, 5 vowels and 26 letters, are handed over in the stem, so it is the same count-over-total step as the survey and raffle questions that stay."
+  },
+  {
+   "id": "b-probability-0015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A school lunch special comes with one of 3 sandwiches (turkey, veggie, or ham) and one of 2 drinks (milk or water). If a student's sandwich and drink are each chosen at random, what is the probability that the student gets the turkey sandwich with milk?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{6}$",
+    "C": "$\\frac{1}{3}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Each of the 3 sandwiches can be paired with each of the 2 drinks, giving $3\\times 2=6$ equally likely sandwich-drink combinations. Exactly one of them is turkey with milk, so the probability is $\\frac{1}{6}$.",
+   "rationales": {
+    "A": "This adds the 3 sandwiches and 2 drinks to get 5 outcomes, but each sandwich pairs with each drink, giving 6.",
+    "C": "This is only the probability of getting the turkey sandwich; it ignores that the drink must also be milk.",
+    "D": "This is only the probability that the drink is milk; it ignores that the sandwich must also be turkey."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two separate random choices, sandwich and drink, are combined with the counting principle; the exam tests one random selection, and without the second choice nothing is left of the question."
+  },
+  {
+   "id": "b-probability-0022",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A coin is tossed three times, and the result of each toss (heads or tails) is recorded in order. How many different outcomes are in the sample space?",
+   "choices": {
+    "A": "$6$",
+    "B": "$8$",
+    "C": "$3$",
+    "D": "$9$"
+   },
+   "answer": "B",
+   "explanation": "Each toss has 2 possible results, and the tosses are recorded in order, so the number of outcomes is $2\\times 2\\times 2=8$: $HHH$, $HHT$, $HTH$, $HTT$, $THH$, $THT$, $TTH$, and $TTT$.",
+   "rationales": {
+    "A": "This multiplies 2 results by 3 tosses, but each new toss doubles the number of outcomes, so the count is $2^3$.",
+    "C": "This counts only the number of tosses, not the different ordered lists of heads and tails they can produce.",
+    "D": "This computes $3^2$, swapping the roles of the 2 possible results and the 3 tosses."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, out-of-scope] Asks only for the size of the sample space of three coin tosses, a counting-principle worksheet drill that never asks for a probability and has no counterpart on the Digital SAT."
+  },
+  {
+   "id": "b-probability-0258",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "Box 1 contains 10 batteries, 2 of which are dead. Box 2 contains 3 dead batteries and some number of working batteries. If all the batteries from both boxes are combined and one battery is selected at random, the probability that it is dead is $\\frac{1}{8}$. If instead one of the two boxes is chosen at random, with each box equally likely, and then one battery is selected at random from that box, what is the probability that the battery is dead?",
+   "answer": "3/20",
+   "explanation": "Let $n$ be the number of batteries in box 2. The combined bin has $10+n$ batteries, $2+3=5$ of them dead, so $\\frac{5}{10+n}=\\frac18$, giving $n=30$. Choosing a box first: the probability of a dead battery is $\\frac12\\cdot\\frac{2}{10}+\\frac12\\cdot\\frac{3}{30}=\\frac{1}{10}+\\frac{1}{20}=\\frac{3}{20}$. This is larger than $\\frac18$ because choosing a box first gives each battery in the smaller box 1 a greater chance of being picked.",
+   "accept": [
+    ".15",
+    "0.15"
+   ],
+   "source": "original",
+   "reject_reason": "[not-sat-style] The final question is a two-stage experiment (choose a box at random, then a battery) that needs a weighted average of two conditional probabilities; the exam keeps to one random selection, and the second stage is the whole point of the item."
+  },
+  {
+   "id": "b-probability-0033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a sports camp, a coach flips a fair coin and rolls a fair six-sided number cube, with faces numbered 1 through 6, to choose a drill. What is the probability that the coin lands heads up and the number cube shows a 6?",
+   "choices": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{7}{12}$",
+    "C": "$\\frac{1}{12}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "answer": "C",
+   "explanation": "The coin and the cube do not affect each other, so the events are independent and their probabilities multiply: $\\frac{1}{2}\\times\\frac{1}{6}=\\frac{1}{12}$. Listing the 12 equally likely coin-cube pairs confirms only one is heads with 6.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{2}$ and $\\frac{1}{6}$; adding does not find the chance that both independent events happen.",
+    "B": "This is the probability of heads OR a 6, $\\frac{1}{2}+\\frac{1}{6}-\\frac{1}{12}$, but the question requires both events.",
+    "D": "This is the probability of rolling a 6 alone; it ignores the requirement that the coin also land heads up."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two random trials (a coin flip and a cube roll) whose probabilities are multiplied; this is a textbook compound-event drill. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A fruit basket contains 4 apples and 6 oranges. Mateo selects a fruit at random, puts it back, and then selects a fruit at random again. What is the probability that both selected fruits are apples?",
+   "choices": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{2}{15}$",
+    "C": "$\\frac{2}{5}$",
+    "D": "$\\frac{4}{5}$"
+   },
+   "answer": "A",
+   "explanation": "Because the first fruit is put back, the basket has 4 apples out of 10 fruits for both selections, and the selections are independent. The probability is $\\frac{4}{10}\\times\\frac{4}{10}=\\frac{16}{100}=\\frac{4}{25}$.",
+   "rationales": {
+    "B": "This is $\\frac{4}{10}\\times\\frac{3}{9}$, which treats the first fruit as not being returned, but Mateo puts it back.",
+    "C": "This is the probability for only one selection; the second apple must also be selected.",
+    "D": "This adds $\\frac{4}{10}+\\frac{4}{10}$ instead of multiplying the probabilities of the two independent selections."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two draws with replacement, solved by squaring 4/10; independence over repeated draws is a worksheet topic. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0040",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "In a garden-themed board game, a player spins two spinners. The first spinner has 4 equal sections, and exactly 1 of them is red. The second spinner has 5 equal sections, and exactly 2 of them are red. What is the probability that both spinners land on red?",
+   "type": "free-response",
+   "answer": "1/10",
+   "accept": [
+    ".1",
+    "0.1",
+    "2/20"
+   ],
+   "explanation": "The spinners do not affect each other, so the events are independent. The probability that the first lands on red is $\\frac{1}{4}$ and the second is $\\frac{2}{5}$, so both happen with probability $\\frac{1}{4}\\times\\frac{2}{5}=\\frac{2}{20}=\\frac{1}{10}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two spinners are spun and 1/4 is multiplied by 2/5; the only idea is the product rule for two independent spins. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0042",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a bakery, the probability that a randomly selected muffin is blueberry is $0.35$, and the probability that it is banana is $0.25$. Each muffin has exactly one flavor. What is the probability that a randomly selected muffin is blueberry or banana?",
+   "choices": {
+    "A": "$0.0875$",
+    "B": "$0.40$",
+    "C": "$0.60$",
+    "D": "$0.10$"
+   },
+   "answer": "C",
+   "explanation": "A muffin cannot be both blueberry and banana, so the two events are mutually exclusive and their probabilities add: $0.35+0.25=0.60$.",
+   "rationales": {
+    "A": "This multiplies $0.35$ by $0.25$, which would be the chance that two separate muffins have these flavors, not one muffin.",
+    "B": "This is $1-0.60$, the probability that the muffin is neither blueberry nor banana, which is the complement.",
+    "D": "This subtracts $0.25$ from $0.35$; the difference between the probabilities does not answer an 'or' question."
+   },
+   "source": "original",
+   "reject_reason": "[template] One-step addition of two disjoint categories. b-probability-0036 (poetry or drama) and b-probability-0051 (carrots or beans) test the same idea from counts and a table; this one only asks for 0.35 + 0.25."
+  },
+  {
+   "id": "b-probability-0044",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Main course | Ordered dessert | No dessert | Total |\n| Fish | 12 | 18 | 30 |\n| Pasta | 20 | 15 | 35 |\n| Chicken | 8 | 27 | 35 |\n| Total | 40 | 60 | 100 |",
+   "prompt": "The table summarizes the orders of 100 diners at a restaurant. If a diner is selected at random from those who ordered dessert, what is the probability that the diner ordered pasta?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{4}{7}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{7}{20}$"
+   },
+   "answer": "C",
+   "explanation": "The selection is limited to the dessert column, which has $12+20+8=40$ diners. Of those, 20 ordered pasta, so the probability is $\\frac{20}{40}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $\\frac{20}{100}$, which divides by all 100 diners instead of only the 40 who ordered dessert.",
+    "B": "This is $\\frac{20}{35}$, the probability that a pasta diner ordered dessert, which reverses the condition and the event.",
+    "D": "This is $\\frac{35}{100}$, the fraction of all diners who ordered pasta, which ignores the dessert condition."
+   },
+   "source": "original",
+   "reject_reason": "[template] Conditional probability read straight from one column of a complete two-way table, with the usual three wrong choices (whole total, reversed condition, ignored condition). b-probability-0032 and c-probability-003 ask for the same reading."
+  },
+  {
+   "id": "b-probability-0045",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A basketball player makes each free throw with probability $0.8$, and the results of different free throws are independent. What is the probability that the player makes two free throws in a row?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$1.6$",
+    "C": "$0.8$",
+    "D": "$0.64$"
+   },
+   "answer": "D",
+   "explanation": "Because the free throws are independent, the probability that both are made is the product of the individual probabilities: $0.8\\times 0.8=0.64$.",
+   "rationales": {
+    "A": "This is $0.8\\times 0.2$, the probability of making the first free throw and then missing the second.",
+    "B": "This adds $0.8+0.8$; a probability can never be greater than 1, and both events happening calls for multiplying.",
+    "C": "This is the probability of making a single free throw; it ignores that the second one must also be made."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent free throws, solved by 0.8 times 0.8; the choice 1.6 is also impossible as a probability. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0048",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each seed of a certain lettuce variety germinates with probability $0.9$, independently of other seeds. If two of these seeds are planted, what is the probability that neither seed germinates?",
+   "type": "free-response",
+   "answer": "0.01",
+   "accept": [
+    ".01",
+    "1/100"
+   ],
+   "explanation": "Each seed fails to germinate with probability $1-0.9=0.1$. The seeds are independent, so the probability that both fail is $0.1\\times 0.1=0.01$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent seeds that both fail, solved by squaring 0.1; the product rule over repeated trials is not tested on the exam. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0052",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Each day, a library's website features one book chosen at random from the same list of 10 books, 4 of which are mysteries. The choice on one day does not affect the choice on any other day. What is the probability that a mystery is featured on Monday and a book that is not a mystery is featured on Tuesday?",
+   "choices": {
+    "A": "$0.16$",
+    "B": "$0.24$",
+    "C": "$0.36$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "The probability of a mystery on Monday is $\\frac{4}{10}=0.4$, and the probability of a non-mystery on Tuesday is $\\frac{6}{10}=0.6$. The days are independent, so multiply: $0.4\\times 0.6=0.24$.",
+   "rationales": {
+    "A": "This is $0.4\\times 0.4$, the probability that a mystery is featured on both days, not a mystery and then a non-mystery.",
+    "C": "This is $0.6\\times 0.6$, the probability that a non-mystery is featured on both days.",
+    "D": "This adds $0.4$ and $0.6$; adding gives 1 because the events on a single day are complements, not the chance of both days' events."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent daily picks with 0.4 multiplied by 0.6; the choice 1 is also not a believable answer. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0055",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "A spinner used in a sports trivia game has 5 equal sections numbered 1 through 5. The spinner is spun twice. What is the probability that the first spin lands on 5 and the second spin lands on an even number?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{25}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "B",
+   "explanation": "The first spin lands on 5 with probability $\\frac{1}{5}$. The even numbers are 2 and 4, so the second spin lands on an even number with probability $\\frac{2}{5}$. The spins are independent: $\\frac{1}{5}\\times\\frac{2}{5}=\\frac{2}{25}$.",
+   "rationales": {
+    "A": "This adds $\\frac{1}{5}$ and $\\frac{2}{5}$ instead of multiplying the probabilities of the two independent spins.",
+    "C": "This assumes half the sections are even, but only 2 of the 5 numbers (2 and 4) are even.",
+    "D": "This is only the probability that the second spin is even; it ignores the requirement on the first spin."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two spins of a spinner with 1/5 multiplied by 2/5; this is the same product-rule drill as the other two-trial items. The exam's probability questions use one random selection, and no small edit turns this into one."
+  },
+  {
+   "id": "b-probability-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "At a factory, each finished part is examined by two inspectors who work independently. For any part, the probability that inspector $X$ flags it is twice the probability that inspector $Y$ flags it. The probability that a part is flagged by at least one of the two inspectors is $0.72$. What is the probability that a randomly selected part is flagged by inspector $X$ but not by inspector $Y$?",
+   "choices": {
+    "A": "$0.48$",
+    "B": "$0.42$",
+    "C": "$0.60$",
+    "D": "$0.54$"
+   },
+   "answer": "B",
+   "explanation": "Let $p$ be the probability that $Y$ flags a part, so $X$ flags it with probability $2p$. By independence, $P(\\text{both})=2p\\cdot p=2p^2$, and $P(\\text{at least one})=2p+p-2p^2=3p-2p^2$. Setting $3p-2p^2=0.72$ gives $2p^2-3p+0.72=0$, so $p=\\frac{3\\pm\\sqrt{9-5.76}}{4}=\\frac{3\\pm1.8}{4}$, which is $1.2$ or $0.3$. A probability cannot exceed 1, so $p=0.3$ and $P(X)=0.6$. Then $P(X\\text{ and not }Y)=0.6(1-0.3)=0.42$.",
+   "rationales": {
+    "A": "This treats the two inspections as mutually exclusive, so $3p=0.72$ and $2p=0.48$, ignoring the overlap that independence creates.",
+    "C": "This is the full probability that inspector $X$ flags the part, which still includes the parts that $Y$ also flags.",
+    "D": "This is the probability that exactly one inspector flags the part, $0.72-0.18$, which also counts parts flagged only by $Y$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Rests on two independent inspections and an 'at least one' probability, with P(X or Y)=3p-2p^2 leading to a quadratic. The SAT tests one random selection from counts, a table or areas, so the idea itself does not belong."
+  },
+  {
+   "id": "b-probability-0217",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Five speakers, including Eli and Dana, will give talks at a science fair, and the speaking order will be chosen at random, with all orders equally likely. Given that Eli speaks before Dana, what is the probability that Dana is the last of the five speakers?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "D",
+   "explanation": "By symmetry, Eli speaks before Dana in exactly half of the $5!=120$ orders, so the condition has probability $\\frac{1}{2}$. If Dana is last, Eli automatically speaks before Dana, so $P(\\text{Dana last and Eli before Dana})=P(\\text{Dana last})=\\frac{1}{5}$. Therefore the conditional probability is $\\frac{1/5}{1/2}=\\frac{2}{5}$.",
+   "rationales": {
+    "A": "This is the unconditional probability that Dana speaks last, which ignores the information that Eli speaks before Dana.",
+    "B": "This assumes the condition only removes the first position for Dana, leaving four equally likely positions, but the remaining positions are not equally likely.",
+    "C": "This multiplies $\\frac{1}{5}$ by $\\frac{1}{2}$ instead of dividing by the probability of the given condition."
+   },
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] Asks about random orderings of five speakers and conditions on relative order, so it needs permutation counting or a symmetry trick. Permutations are not on the Digital SAT and this reads as a contest problem."
+  },
+  {
+   "id": "b-probability-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A spinner lands on either red or white, and each spin is independent of the others. The probability that the spinner lands on red is less than the probability that it lands on white. When the spinner is spun twice, the probability that both spins land on the same color is $0.58$. What is the probability that three spins all land on white? (Express your answer as a decimal.)",
+   "answer": ".343",
+   "explanation": "Let $p$ be the probability of red, so white has probability $1-p$. Two spins match with probability $p^2+(1-p)^2=0.58$, so $2p^2-2p+1=0.58$, or $p^2-p+0.21=0$. This factors as $(p-0.3)(p-0.7)=0$. Red is less likely than white, so $p=0.3$ and white has probability $0.7$. Three white spins have probability $0.7^3=0.343$.",
+   "accept": [
+    "0.343"
+   ],
+   "source": "original",
+   "reject_reason": "[not-sat-style] Uses two spins landing on the same colour to form a quadratic for the spinner, then asks for three independent spins. Repeated independent trials are not tested on the SAT, and nothing remains if they are removed."
+  },
+  {
+   "id": "b-probability-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A spinner lands on red, blue, or green. The probability of red is twice the probability of blue, and the probability of green is $0.2$ less than the sum of the probabilities of red and blue. The spinner is spun twice, and the spins are independent. Given that the two spins land on different colors, what is the probability that neither spin lands on blue?",
+   "choices": {
+    "A": "$\\frac{8}{25}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{16}{25}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "answer": "D",
+   "explanation": "Let the probability of blue be $b$. Then red is $2b$ and green is $3b-0.2$, so $2b+b+3b-0.2=1$, giving $b=0.2$, red $=0.4$, and green $=0.4$. The probability that the spins match is $0.4^2+0.2^2+0.4^2=0.36$, so they differ with probability $0.64$. Different colors with no blue means one red and one green, in either order: $2(0.4)(0.4)=0.32$. The conditional probability is $\\frac{0.32}{0.64}=\\frac{1}{2}$.",
+   "rationales": {
+    "A": "This is $0.32$, the unconditional probability of one red and one green spin, which is not divided by the probability of different colors.",
+    "B": "This treats the three possible color pairs as equally likely, but pairs involving blue are less likely because blue has probability $0.2$.",
+    "C": "This is $0.64$, the probability that the two spins land on different colors, which is the given condition, not the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent spins, conditioned on different colours, need the products of several colour pairs added and divided. Multi-spin conditional probability is outside the exam's single-selection model and no small edit repairs that."
+  },
+  {
+   "id": "b-probability-0226",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A computer program selects an integer $N$ at random from the integers 1 through 50, inclusive. Then a fair six-sided number cube with faces numbered 1 through 6 is rolled. If this two-step experiment is repeated 900 times, how many of the 900 repetitions would be expected to have a roll that is a factor of $N$?",
+   "answer": "363",
+   "explanation": "Each roll value $d$ has probability $\\frac{1}{6}$. Given $d$, the probability that $d$ divides $N$ is the number of multiples of $d$ from 1 to 50, divided by 50: for $d=1,2,3,4,5,6$ these counts are $50,25,16,12,10,8$, which total $121$. So the probability for one repetition is $\\frac{1}{6}\\cdot\\frac{121}{50}=\\frac{121}{300}$, and the expected number of repetitions is $900\\cdot\\frac{121}{300}=363$.",
+   "source": "original",
+   "reject_reason": "[out-of-scope, not-sat-style] A two-stage experiment (random integer, then a number cube) with divisor counting over six cases and an expected count over 900 repetitions. This is a contest-style number theory exercise, not a single selection from counts or a table."
+  },
+  {
+   "id": "b-probability-0231",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "An integer is selected at random from the integers 1 through 400, inclusive. Given that the selected integer is a perfect square, what is the probability that it is divisible by 8?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{8}$"
+   },
+   "answer": "A",
+   "explanation": "The perfect squares from 1 to 400 are $k^2$ for $k=1,2,\\ldots,20$, so there are 20. If $k$ is odd, $k^2$ is odd. If $k=2m$, then $k^2=4m^2$, which is divisible by 8 exactly when $m^2$ is even, that is, when $m$ is even. So $k^2$ is divisible by 8 exactly when $k$ is a multiple of 4: $k=4,8,12,16,20$, which gives 5 squares. The probability is $\\frac{5}{20}=\\frac{1}{4}$.",
+   "rationales": {
+    "B": "This assumes $k$ itself must be divisible by 8, missing squares like $16=4^2$ and $144=12^2$ that are divisible by 8.",
+    "C": "This assumes every even square is divisible by 8, but squares like $4$ and $36$ are even and not divisible by 8.",
+    "D": "This is the probability that any integer from 1 to 400 is divisible by 8, which ignores the condition that the integer is a perfect square."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The real obstacle is number theory: that k^2 is divisible by 8 exactly when k is a multiple of 4. The SAT does not test divisibility of perfect squares, and the probability step is only 5 out of 20, so this is a contest puzzle."
+  },
+  {
+   "id": "b-probability-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A box contains some cards, and some of the cards are red. If two cards are selected at random with replacement (the first card is returned to the box before the second is selected), the probability that both cards are red is $\\frac{1}{9}$. If two cards are selected at random without replacement, the probability that both cards are red is $\\frac{1}{12}$. How many cards are in the box?",
+   "answer": "9",
+   "explanation": "Let $n$ be the number of cards and $r$ the number of red cards. With replacement, $\\left(\\frac{r}{n}\\right)^2=\\frac19$, so $r=\\frac{n}{3}$. Without replacement, $\\frac{r(r-1)}{n(n-1)}=\\frac1{12}$. Substituting, $\\frac{\\frac n3\\left(\\frac n3-1\\right)}{n(n-1)}=\\frac{n-3}{9(n-1)}=\\frac1{12}$, so $12(n-3)=9(n-1)$, $3n=27$, and $n=9$. Check: 3 red cards out of 9 give $\\frac19$ and $\\frac{3\\cdot2}{9\\cdot8}=\\frac1{12}$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Compares drawing two cards with replacement and without replacement to find the number of cards. Two-draw probability is not tested on the Digital SAT, and this is a familiar contest-style set-up that cannot be reduced to one draw."
+  },
+  {
+   "id": "b-probability-0255",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "On any morning, the probability that the Route 1 bus is late is $0.3$, and whether the Route 1 bus is late is independent of whether the Route 2 bus is late. The probability that exactly one of the two buses is late on a given morning is $0.46$. On a morning when at least one of the two buses is late, what is the probability that the Route 1 bus is late?",
+   "choices": {
+    "A": "$\\frac{15}{29}$",
+    "B": "$\\frac{3}{10}$",
+    "C": "$\\frac{3}{7}$",
+    "D": "$\\frac{9}{29}$"
+   },
+   "answer": "A",
+   "explanation": "Let $q$ be the probability that the Route 2 bus is late. Exactly one late: $0.3(1-q)+0.7q=0.46$, so $0.3+0.4q=0.46$ and $q=0.4$. Then $P(\\text{both})=0.3(0.4)=0.12$ and $P(\\text{at least one})=0.3+0.4-0.12=0.58$. Since Route 1 being late is contained in at least one being late, $P(\\text{Route 1}\\mid\\text{at least one})=\\frac{0.3}{0.58}=\\frac{15}{29}$.",
+   "rationales": {
+    "B": "This is the unconditional probability that the Route 1 bus is late and ignores the information that at least one bus is late.",
+    "C": "This uses $0.3+0.4=0.7$ for the probability that at least one bus is late, forgetting to subtract the $0.12$ chance that both are late.",
+    "D": "This is the probability that only the Route 1 bus is late, $\\frac{0.18}{0.58}$, which leaves out mornings when both buses are late."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Combines independent events, 'exactly one' and 'at least one' probabilities, then conditions on 'at least one'. These compound-event formulas are not in the exam's single-selection probability, so an edit cannot save the idea."
+  },
+  {
+   "id": "b-probability-0256",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A print shop has two machines that jam independently of each other. On a given day, the probability that the first machine jams is $p$, and the probability that the second machine jams is $p+0.2$. The probability that exactly one of the two machines jams on a given day is $0.5$, and the probability that both machines jam on a given day is less than $0.3$. What is the probability that at least one machine jams on a given day?",
+   "choices": {
+    "A": "$0.65$",
+    "B": "$0.85$",
+    "C": "$0.80$",
+    "D": "$0.15$"
+   },
+   "answer": "A",
+   "explanation": "Exactly one jams with probability $p(1-(p+0.2))+(p+0.2)(1-p)=p(0.8-p)+(p+0.2)(1-p)=-2p^2+1.6p+0.2$. Setting this equal to $0.5$ gives $2p^2-1.6p+0.3=0$, so $p=\\frac{1.6\\pm\\sqrt{2.56-2.4}}{4}=\\frac{1.6\\pm0.4}{4}$, which is $0.5$ or $0.3$. If $p=0.5$, both jam with probability $0.5(0.7)=0.35$, which is not less than $0.3$; if $p=0.3$, both jam with probability $0.3(0.5)=0.15$. So $p=0.3$, and $P(\\text{at least one})=1-(0.7)(0.5)=0.65$.",
+   "rationales": {
+    "B": "This uses $p=0.5$, the other root of the equation, for which the probability that both machines jam is $0.35$, not less than $0.3$.",
+    "C": "This adds $p$ and $p+0.2$ with $p=0.3$ but does not subtract the probability that both machines jam.",
+    "D": "This is the probability that both machines jam with $p=0.3$, not the probability that at least one does."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Two independent machines, an 'exactly one' equation giving a quadratic in p, a root rejected by a condition on 'both', then an 'at least one' request. Compound independent events and case rejection are not SAT probability."
+  },
+  {
+   "id": "c-probability-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a group of 50 people, 28 like tea, 22 like coffee, and 9 like both. If a person is chosen at random from the group, what is the probability that the person likes neither tea nor coffee? Give your answer as a fraction.",
+   "type": "free-response",
+   "answer": "9/50",
+   "accept": [
+    "0.18",
+    ".18"
+   ],
+   "explanation": "People who like at least one drink: $28 + 22 - 9 = 41$ (subtract the 9 counted twice). So $50 - 41 = 9$ people like neither. The probability is $\\frac{9}{50}$.",
+   "source": "original",
+   "reject_reason": "[template] Two overlapping sets and their overlap are given; add, subtract the overlap, and take the complement if asked for neither. 0072 asks for 'or' from counts and 0074 for 'neither' from percents. c-004 is the same 'neither' computation with small counts, with no further step in spite of its hard label."
+  },
+  {
+   "id": "b-probability-0017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "In a class of 32 students, 12 students wear glasses. If one student from the class is selected at random, what is the probability that the student does NOT wear glasses?",
+   "type": "free-response",
+   "answer": "5/8",
+   "accept": [
+    ".625",
+    "0.625",
+    "20/32",
+    "10/16"
+   ],
+   "explanation": "There are $32-12=20$ students who do not wear glasses. The probability of choosing one of them is $\\frac{20}{32}=\\frac{5}{8}$, or $0.625$. This also equals $1-\\frac{12}{32}$.",
+   "source": "original",
+   "reject_reason": "[template] One-step complement: the probability that a randomly selected item is NOT of a kind. 0010 subtracts a probability from 1 and 0021 works from counts whose total must be found. 0017 is the same subtraction with a stated total."
+  },
+  {
+   "id": "b-probability-0018",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "At a veterinary clinic, the probability that a randomly selected visit is for a vaccination is $0.15$. The clinic expects 480 visits next month. Based on this probability, how many of next month's visits are expected to be for a vaccination?",
+   "choices": {
+    "A": "$72$",
+    "B": "$408$",
+    "C": "$32$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "The expected count is the probability multiplied by the number of visits: $0.15\\times 480=72$. So about 72 of the 480 visits are expected to be for a vaccination.",
+   "rationales": {
+    "B": "This is $0.85\\times 480$, the expected number of visits that are NOT for a vaccination.",
+    "C": "This divides 480 by 15 instead of multiplying 480 by the probability $0.15$.",
+    "D": "This reads the probability $0.15$ as a count of 15 visits rather than as a fraction of all visits."
+   },
+   "source": "original",
+   "reject_reason": "[template] Multiply a given or obvious probability by a number of items to get an expected count. 0007 (decimal probability of a group) and 0012 (the probability must be found first) are enough at easy level; 0018 is 0007 with visits instead of animals."
+  },
+  {
+   "id": "b-probability-0024",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "For a class raffle, 150 tickets were sold, and one winning ticket will be drawn at random. Omar bought 6 of the tickets. What is the probability that Omar wins the raffle?",
+   "choices": {
+    "A": "$\\frac{1}{25}$",
+    "B": "$\\frac{1}{24}$",
+    "C": "$\\frac{1}{150}$",
+    "D": "$\\frac{24}{25}$"
+   },
+   "answer": "A",
+   "explanation": "Every ticket is equally likely to be drawn, and Omar holds 6 of the 150 tickets. So the probability that the winning ticket is one of his is $\\frac{6}{150}=\\frac{1}{25}$.",
+   "rationales": {
+    "B": "This is $\\frac{6}{144}$, which compares Omar's tickets with everyone else's tickets and gives odds instead of a probability.",
+    "C": "This is the chance that one particular ticket wins; Omar holds 6 tickets, so his chance is 6 times greater.",
+    "D": "This is $\\frac{144}{150}$, the probability that Omar does NOT win, the complement of the event asked about."
+   },
+   "source": "original",
+   "reject_reason": "[template] A favorable count over a total that is stated or a simple sum, with no condition. 0001 needs the total to be added up and 0013 reads a survey result. 0024 is 0013 with raffle tickets, and raffle tickets are used again in 0157."
+  },
+  {
+   "id": "b-probability-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A basketball player scored the following numbers of points in 8 games: 12, 18, 9, 21, 15, 10, 24, 11. If one of these games is selected at random, what is the probability that the player scored more points in that game than the mean number of points for the 8 games?",
+   "type": "free-response",
+   "answer": "3/8",
+   "accept": [
+    ".375",
+    "0.375"
+   ],
+   "explanation": "The total is $12+18+9+21+15+10+24+11=120$, so the mean is $\\frac{120}{8}=15$ points. The games with more than 15 points are 18, 21, and 24, which is 3 of the 8 games, so the probability is $\\frac{3}{8}=0.375$.",
+   "source": "original",
+   "reject_reason": "[template] Compute the mean of a small data set, then count the values on one side of it and divide. 0041 (table, whole group) and 0162 (table, with a condition that shrinks the group) show the idea at two levels. 0035 is the same task from a list; 0160 already covers a list, with the median and a condition."
+  },
+  {
+   "id": "b-probability-0050",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Goals scored | Number of games |\n| 0 | 3 |\n| 1 | 6 |\n| 2 | 5 |\n| 3 | 4 |\n| 4 | 2 |",
+   "prompt": "The table shows the number of goals a soccer team scored in each of its 20 games last season. If one of these games is selected at random, what is the probability that the team scored fewer than 2 goals in that game?",
+   "type": "free-response",
+   "answer": "9/20",
+   "accept": [
+    ".45",
+    "0.45"
+   ],
+   "explanation": "Fewer than 2 goals means 0 or 1 goal. The team scored 0 goals in 3 games and 1 goal in 6 games, which is 9 games. The table accounts for 20 games, so the probability is $\\frac{9}{20}=0.45$.",
+   "source": "original",
+   "reject_reason": "[template] Read a short frequency table or list and add the counts at or beyond a cutoff, divided by the total. One-step threshold counting three times at easy level. 0009 (table, 'at least') and 0046 (raw list, 'at least') differ in how the data is read; 0050 is 0009 with 'fewer than'."
+  },
+  {
+   "id": "b-probability-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A transit agency has 60 buses, and the probability that a randomly selected bus in its fleet is electric is $0.15$. The agency then adds new electric buses to the fleet and keeps all of its current buses. After the additions, the probability that a randomly selected bus is electric is $0.25$. How many electric buses did the agency add?",
+   "type": "free-response",
+   "answer": "8",
+   "explanation": "At first the fleet has $0.15(60)=9$ electric buses. If $x$ electric buses are added, there are $9+x$ electric buses out of $60+x$ buses, so $\\frac{9+x}{60+x}=\\frac{1}{4}$. Then $36+4x=60+x$, so $3x=24$ and $x=8$.",
+   "source": "original",
+   "reject_reason": "[template] A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition."
+  },
+  {
+   "id": "b-probability-0068",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A car rental lot has 21 sedans and 6 vans. Some of the sedans are rented out, and no vans leave the lot. After that, the probability that a randomly selected vehicle on the lot is a van is $\\frac{2}{5}$. How many sedans were rented out?",
+   "choices": {
+    "A": "$12$",
+    "B": "$6$",
+    "C": "$9$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Let $x$ sedans be rented out. Then $27-x$ vehicles remain, 6 of which are vans, so $\\frac{6}{27-x}=\\frac{2}{5}$. Cross-multiplying gives $30=54-2x$, so $x=12$. Check: 9 sedans and 6 vans remain, and $\\frac{6}{15}=\\frac{2}{5}$.",
+   "rationales": {
+    "B": "This comes from $\\frac{6}{21-x}=\\frac{2}{5}$, which uses only the sedans as the total, as if the ratio of vans to sedans had to be $2:5$.",
+    "C": "This is the number of sedans that remain on the lot, $21-12$, not the number that were rented out.",
+    "D": "This is the number of vehicles left on the lot, from $6\\div\\frac{2}{5}=15$; the sedans rented out are $27-15$."
+   },
+   "source": "original",
+   "reject_reason": "[template] A known collection changes by an unknown number of items of one kind, and the new probability is given; write one fraction equation and solve. 0037 (the added items count in both the numerator and the total), 0049 (only the total changes) and 0157 (a strict inequality with a whole-number answer) cover the three different decisions. 0067 is 0037 with percents, 0068 is 0049 with removal instead of addition."
+  },
+  {
+   "id": "b-probability-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "passage": "| Light source | Flowered | Did not flower | Total |\n| LED lamp | 36 |  | 60 |\n| Sunlight |  | 18 |  |\n| Total | 78 |  | 120 |",
+   "prompt": "In a lab experiment, 120 plants were grown under either an LED lamp or sunlight. The partially completed table shows whether each plant flowered. If one of the plants that did not flower is selected at random, what is the probability that it was grown under the LED lamp?",
+   "choices": {
+    "A": "$\\frac{2}{5}$",
+    "B": "$\\frac{4}{7}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{3}{7}$"
+   },
+   "answer": "B",
+   "explanation": "First complete the table. LED plants that did not flower: $60-36=24$. Sunlight plants: $120-60=60$, so sunlight plants that flowered are $60-18=42$ (which matches $78-36$). Plants that did not flower total $24+18=42$. The probability is $\\frac{24}{42}=\\frac{4}{7}$.",
+   "rationales": {
+    "A": "This is $\\frac{24}{60}$, the probability that an LED plant did not flower. It swaps the condition by dividing by the LED total instead of the did-not-flower total.",
+    "C": "This is $\\frac{24}{120}$, which divides by all 120 plants instead of only the 42 plants that did not flower.",
+    "D": "This is $\\frac{18}{42}$, the probability that a plant that did not flower was grown in sunlight, which is the other row."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fill in a partly completed two-way table by subtraction, then read one probability. 0107 asks for a joint probability, 0112 needs a longer chain in a 3-by-3 table, and 0262 (the museum audio-guide question in an open pull request) fills a cell from a probability. 0091 is the 0112 task in a smaller table."
+  },
+  {
+   "id": "b-probability-0093",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "In a germination trial, 48 of 64 bean seeds sprouted. Based on these results, how many seeds in a batch of 480 bean seeds would be expected NOT to sprout?",
+   "choices": {
+    "A": "$360$",
+    "B": "$160$",
+    "C": "$416$",
+    "D": "$120$"
+   },
+   "answer": "D",
+   "explanation": "In the trial, $64-48=16$ seeds did not sprout, so the estimated probability of not sprouting is $\\frac{16}{64}=\\frac{1}{4}$. For 480 seeds, the expected number that do not sprout is $480\\cdot\\frac{1}{4}=120$.",
+   "rationales": {
+    "A": "This is $480\\cdot\\frac{48}{64}$, the expected number of seeds that sprout; the question asks how many would not sprout.",
+    "B": "This is $480\\cdot\\frac{16}{48}$, which compares seeds that did not sprout with seeds that did. That ratio is odds, not a probability.",
+    "C": "This is $480-64$, which subtracts the size of the trial instead of using the trial's rate of seeds that did not sprout."
+   },
+   "source": "original",
+   "reject_reason": "[template] Turn a sample proportion into an expected count for a larger group. 0023 is the direct easy version; 0108 asks for the complement from a random sample, the more exam-like wording. 0093 is the same complement-and-scale step with seeds."
+  },
+  {
+   "id": "b-probability-0103",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A clothing store surveyed 200 shoppers. Of these shoppers, 120 had shopped on the store's website in the past month, 95 had shopped in the store in the past month, and 45 had done both. If one of the shoppers who had shopped in the store is selected at random, what is the probability that the shopper had also shopped on the website?",
+   "choices": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{9}{40}$",
+    "C": "$\\frac{9}{19}$",
+    "D": "$\\frac{10}{19}$"
+   },
+   "answer": "C",
+   "explanation": "The selection is restricted to the 95 shoppers who had shopped in the store. Of them, 45 had also shopped on the website. The probability is $\\frac{45}{95}=\\frac{9}{19}$.",
+   "rationales": {
+    "A": "This is $\\frac{45}{120}$, the probability that a website shopper had also shopped in the store. It uses the website group as the condition.",
+    "B": "This is $\\frac{45}{200}$, which divides by all 200 shoppers instead of the 95 who had shopped in the store.",
+    "D": "This is $\\frac{95-45}{95}$, the probability that an in-store shopper had not shopped on the website."
+   },
+   "source": "original",
+   "reject_reason": "[template] A survey gives the sizes of two overlapping sets and the overlap; divide the overlap by the size of the condition set. 0039 is the easy version, 0075 the medium one with a tempting wrong denominator, and 0109 asks for the complement inside the condition. 0103 repeats 0075 with shoppers: overlap over the stated condition total."
+  },
+  {
+   "id": "b-probability-0128",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a wetland survey, $60\\%$ of the frogs tagged by researchers belonged to species $G$ and the rest belonged to other species. Of the species $G$ frogs, $25\\%$ had spotted backs, and of the other frogs, $55\\%$ had spotted backs. If one of the tagged frogs with a spotted back is selected at random, what is the probability that it belongs to species $G$?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{37}{100}$",
+    "C": "$\\frac{3}{20}$",
+    "D": "$\\frac{15}{37}$"
+   },
+   "answer": "D",
+   "explanation": "Think of 100 tagged frogs: 60 are species $G$ and 40 are not. Spotted species $G$ frogs: $0.25(60)=15$. Spotted other frogs: $0.55(40)=22$. So 37 frogs are spotted, and 15 of them are species $G$. The probability is $\\frac{15}{37}$.",
+   "rationales": {
+    "A": "This is $0.25$, the probability that a species $G$ frog has a spotted back, which reverses the condition in the question.",
+    "B": "This is $0.37$, the probability that a randomly selected tagged frog has a spotted back, not the probability of species $G$ among spotted frogs.",
+    "C": "This is $0.15$, the probability that a tagged frog is both species $G$ and spotted, divided by all frogs instead of by spotted frogs."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two groups with known sizes and a rate for each; weight the rates and find the share of one group among the items with the outcome. Same weighted two-branch calculation. 0172 (counts, with the complement of a stated rate) and 0507 (sizes as a ratio, wrongly sorted items) each ask for one more decision; 0128 is the bare version with percents. 0507 is in an open pull request, so make this cut once it merges."
+  },
+  {
+   "id": "b-probability-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A straight 30-meter transect line runs from post $J$ to post $K$. A researcher places a sampling frame at a point selected at random along the line. What is the probability that the point's distance from post $J$ is more than twice its distance from post $K$?",
+   "type": "free-response",
+   "answer": "1/3",
+   "accept": [
+    ".3333",
+    "0.333"
+   ],
+   "explanation": "Let $x$ be the distance from post $J$, so the distance from post $K$ is $30-x$. The condition is $x>2(30-x)$, so $x>60-2x$, $3x>60$, and $x>20$. The favorable points lie between 20 and 30 meters from $J$, a length of 10 out of 30, so the probability is $\\frac{10}{30}=\\frac{1}{3}$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] A point is chosen on a segment; find where one distance is more than a fixed multiple of another. 0268 (segment AB, in an open pull request) asks for either distance to be the larger, so it contains the one-sided case of 0132. 0242 uses two interior points, which changes the set-up."
+  },
+  {
+   "id": "b-probability-0143",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A computer program selects two different digits at random from the digits 1 through 9. What is the probability that the sum of the two selected digits is even?",
+   "choices": {
+    "A": "$\\frac{4}{9}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{41}{81}$",
+    "D": "$\\frac{5}{18}$"
+   },
+   "answer": "A",
+   "explanation": "The sum is even when both digits are odd or both are even. There are 5 odd digits and 4 even digits. Both odd: $\\frac{5}{9}\\cdot\\frac{4}{8}=\\frac{20}{72}$. Both even: $\\frac{4}{9}\\cdot\\frac{3}{8}=\\frac{12}{72}$. Total: $\\frac{32}{72}=\\frac{4}{9}$.",
+   "rationales": {
+    "B": "This assumes even and odd sums are equally likely, but there are more odd digits than even digits and the digits must be different.",
+    "C": "This is $\\frac{25+16}{81}$, which allows the same digit to be selected twice instead of requiring two different digits.",
+    "D": "This counts only the case where both digits are odd and leaves out the case where both digits are even."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two integers or number cubes are chosen, and the parity of a sum or product is reasoned out by cases. 0229 already needs the both-even count of 0143 and adds a condition; 0283 (open pull request) moves to number cubes and multiples of 6. 0143 adds nothing to them, and multi-draw parity is off the exam."
+  },
+  {
+   "id": "b-probability-0184",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A box contains $n$ green tea bags and 6 black tea bags, and there are more green tea bags than black tea bags. Two tea bags are selected from the box at random, one after the other, without replacement. If the probability that the two tea bags are the same type of tea is $\\frac{1}{2}$, what is the value of $n$?",
+   "answer": "10",
+   "explanation": "The box holds $n+6$ bags. The probability that both are green is $\\frac{n(n-1)}{(n+6)(n+5)}$ and the probability that both are black is $\\frac{6\\cdot5}{(n+6)(n+5)}$. So $\\frac{n^2-n+30}{(n+6)(n+5)}=\\frac{1}{2}$, giving $2n^2-2n+60=n^2+11n+30$, or $n^2-13n+30=0$. This factors as $(n-3)(n-10)=0$, so $n=3$ or $n=10$. Both work in the equation, but there are more green bags than black bags, so $n>6$ and $n=10$.",
+   "source": "original",
+   "reject_reason": "[near-duplicate] Two draws without replacement give a stated probability; write a product equation in the unknown number of items and solve the quadratic. Same product equation three times. 0129 is the shortest and 0269 (22 marbles, in an open pull request) compares two events; 0184 is the longest algebra and also needs a rejected root. All three are two-draw questions, which the rubric calls not SAT style, so keep no more than these."
+  },
+  {
+   "id": "b-probability-0187",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| Grade | Plays brass | Does not play brass |\n| Tenth | 6 | 14 |\n| Eleventh | 19 | 11 |",
+   "prompt": "The table shows the members of a school band by grade and by whether they play a brass instrument. Then $n$ new members join the band: $n$ tenth graders who play brass and $n$ eleventh graders who do not play brass. Afterward, the proportion of tenth graders who play brass is equal to the proportion of eleventh graders who play brass. After the new members join, if a band member who plays brass is selected at random, what is the probability that the member is a tenth grader?",
+   "choices": {
+    "A": "$\\frac{6}{25}$",
+    "B": "$\\frac{14}{33}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{19}{33}$"
+   },
+   "answer": "B",
+   "explanation": "After the change there are $20+n$ tenth graders, $6+n$ of whom play brass, and $30+n$ eleventh graders, 19 of whom play brass. Setting $\\frac{6+n}{20+n}=\\frac{19}{30+n}$ gives $(6+n)(30+n)=19(20+n)$, so $n^2+36n+180=380+19n$, or $n^2+17n-200=0$. This factors as $(n+25)(n-8)=0$, and since $n$ is positive, $n=8$. Brass players are then $14$ tenth graders and $19$ eleventh graders, so the probability is $\\frac{14}{33}$.",
+   "rationales": {
+    "A": "This is $\\frac{6}{25}$, the share of brass players who were tenth graders before any new members joined.",
+    "C": "This is the proportion of tenth graders who play brass after the change, which conditions on grade instead of on brass.",
+    "D": "This is the probability that a brass player is an eleventh grader, which is the other grade."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two row proportions of a table with an unknown count are equal; cross-multiply to a quadratic, solve and read off another probability. 0182 is the plain form, 0197 states the equality as independence, and 0277 (the apartment and dog question in an open pull request) can be solved by seeing that structure. 0187 combines the equation of 0182 with the 'n new members join' change already used in 0204."
+  },
+  {
+   "id": "b-probability-0198",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A school has fewer than 100 students in its senior class. Of these seniors, $30\\%$ are in the robotics club. If a senior in the robotics club is selected at random, the probability that the senior is also in the chess club is $\\frac{5}{9}$. If a senior in the chess club is selected at random, the probability that the senior is also in the robotics club is $\\frac{2}{7}$. How many seniors are in neither club?",
+   "answer": "17",
+   "explanation": "Let $N$ be the number of seniors. Robotics: $0.3N=\\frac{3N}{10}$. Both clubs: $\\frac{5}{9}\\cdot\\frac{3N}{10}=\\frac{N}{6}$. Chess: $\\frac{N/6}{2/7}=\\frac{7N}{12}$. Each count must be a whole number, so $N$ is a multiple of 10, 6, and 12, that is, of 60. Since $N<100$, $N=60$: robotics 18, both 10, chess 35. At least one club: $18+35-10=43$, so $60-43=17$ seniors are in neither club.",
+   "source": "original",
+   "reject_reason": "[template] The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper."
+  },
+  {
+   "id": "b-probability-0244",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A café buys all of its muffins from two bakeries. South Bakery supplies 1.5 times as many of the café's muffins as North Bakery does. Of the muffins from North Bakery, $2\\%$ are underbaked, and of all the café's muffins, $3.2\\%$ are underbaked. If one of the café's underbaked muffins is selected at random, what is the probability that it came from South Bakery?",
+   "choices": {
+    "A": "$\\frac{3}{5}$",
+    "B": "$\\frac{2}{3}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{1}{25}$"
+   },
+   "answer": "C",
+   "explanation": "If North supplies $2k$ muffins, South supplies $3k$, so North's share is $\\frac25$ and South's is $\\frac35$. Let $r$ be South's underbaked rate. Then $\\frac25(0.02)+\\frac35 r=0.032$, so $0.008+0.6r=0.032$ and $r=0.04$. The underbaked muffins from South make up $\\frac35(0.04)=0.024$ of all muffins, out of $0.032$ underbaked in all. So $P(\\text{South}\\mid\\text{underbaked})=\\frac{0.024}{0.032}=\\frac34$.",
+   "rationales": {
+    "A": "This is South Bakery's share of all muffins; it ignores that South's muffins are underbaked at a higher rate.",
+    "B": "This compares the two underbaking rates, $\\frac{4}{4+2}$, as if both bakeries supplied the same number of muffins.",
+    "D": "This is the probability that a South Bakery muffin is underbaked, the reverse conditional of the one asked for."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two groups of known relative size, one group's rate and the overall rate are given; subtract to get the other group's part, then find its share of the outcome. All three run the same chain: size of group 1 times its rate, subtract from the overall outcome, divide. 0163 does it with counts at medium level and 0170 adds the complement (seeds that did NOT sprout) at hard level; 0244 only changes the story and uses decimals."
+  },
+  {
+   "id": "b-probability-0249",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "passage": "| | High yield | Not high yield | Total |\n| Fertilized |  |  |  |\n| Not fertilized |  |  |  |\n| Total |  |  | 200 |",
+   "prompt": "An agronomist recorded whether each of 200 test plots was fertilized and whether it produced a high yield. Some entries in the table are missing. If a fertilized plot is selected at random, the probability that it has a high yield is $\\frac{3}{4}$. If a high-yield plot is selected at random, the probability that it was fertilized is $\\frac{3}{5}$. If an unfertilized plot is selected at random, the probability that it has a high yield is $\\frac{1}{3}$. If a plot that did not have a high yield is selected at random, what is the probability that it was fertilized?",
+   "choices": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac{1}{5}$",
+    "D": "$\\frac{2}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Let $f$ be the number of fertilized plots. Fertilized high-yield plots number $\\frac34f$, and since they are $\\frac35$ of all high-yield plots, there are $\\frac34f\\div\\frac35=\\frac54f$ high-yield plots. So unfertilized high-yield plots number $\\frac54f-\\frac34f=\\frac12f$, which must equal $\\frac13(200-f)$. Then $\\frac32f=200-f$, so $f=80$. There are 100 high-yield plots and 100 others; fertilized plots without a high yield number $80-60=20$. The probability is $\\frac{20}{100}=\\frac15$.",
+   "rationales": {
+    "A": "This is the probability that a fertilized plot did not have a high yield, which reverses the event and the condition.",
+    "B": "This divides the 20 fertilized plots without a high yield by all 200 plots instead of by the 100 plots without a high yield.",
+    "D": "This is the proportion of all plots that were fertilized, 80 of 200, which ignores the given condition about yield."
+   },
+   "source": "original",
+   "reject_reason": "[template] The overlap of two sets is expressed through both reversed conditional probabilities, which fixes the size of each set and then the remaining cells. 0246 is the cleanest version with an equation, 0280 (the 200-student sport and chess question in an open pull request) the direct one, and 0186 uses the idea to rebuild a full table. 0198 follows the chain of 0280 and adds only the divisibility trick already used in 0190; 0249 repeats 0186 with a third given conditional statement, which makes it long rather than deeper."
+  },
+  {
+   "id": "b-two-variable-data-0159",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "source": "original",
+   "difficulty": 3,
+   "passage": "| Grade | Yes | No |\n| 9th | $k$ | 40 |\n| 10th | $2k$ | 50 |",
+   "prompt": "A school surveyed 9th- and 10th-grade students about whether they would join a new astronomy club. The table shows the results in terms of $k$. If one of the surveyed students is selected at random, the probability that the student answered yes is $0.4$. How many 10th-grade students were surveyed?",
+   "choices": {
+    "A": "40",
+    "B": "90",
+    "C": "20",
+    "D": "60"
+   },
+   "answer": "B",
+   "explanation": "The number who answered yes is $k + 2k = 3k$, and the total surveyed is $3k + 40 + 50 = 3k + 90$. Setting $\\frac{3k}{3k + 90} = 0.4$ gives $3k = 1.2k + 36$, so $1.8k = 36$ and $k = 20$. The number of 10th graders is $2k + 50 = 40 + 50 = 90$.",
+   "rationales": {
+    "A": "This is $2k$, the number of 10th graders who answered yes; the 50 who answered no must be added.",
+    "C": "This is the value of $k$, which is the number of 9th graders who answered yes, not a count of 10th graders.",
+    "D": "This is $3k$, the total number of students who answered yes in both grades."
+   },
+   "reject_reason": "[template] Table entries are written in terms of one variable; one stated total or overall probability gives a linear equation, then read off the answer. 0221 and 0159 both set the overall share of a column equal to a number and solve a linear equation; 0221 goes on to a conditional probability, while 0159 stops at a row total. 0168 keeps the simpler version based on the total."
+  }
+ ]
+}

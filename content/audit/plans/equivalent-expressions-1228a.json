@@ -1,0 +1,308 @@
+{
+ "topic": "equivalent-expressions",
+ "blueprints": [
+  {
+   "id": "b-equivalent-expressions-1011",
+   "replaces": "b-equivalent-expressions-0095",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Simplify a quotient of radical expressions in two variables by factoring out a common factor that is hidden inside the radicals.",
+   "stem": "Which expression is equivalent to $\\dfrac{x\\sqrt{3y} - y\\sqrt{3x}}{\\sqrt{x} - \\sqrt{y}}$, where $x > y > 0$?",
+   "setup": "No context. The stem is the whole question. Choices: key $\\sqrt{3xy}$; $\\sqrt{3x} + \\sqrt{3y}$; $3\\sqrt{xy}$; $xy\\sqrt{3}$. The condition $x > y > 0$ keeps the denominator positive, so nothing else needs to be excluded. Do not hint at factoring in the prompt.",
+   "solution": "Since $x = \\sqrt{x}\\cdot\\sqrt{x}$ and $y = \\sqrt{y}\\cdot\\sqrt{y}$, the numerator is $\\sqrt3\\,\\sqrt{x}\\sqrt{x}\\sqrt{y} - \\sqrt3\\,\\sqrt{y}\\sqrt{y}\\sqrt{x} = \\sqrt{3xy}\\,(\\sqrt{x} - \\sqrt{y})$. Dividing by $\\sqrt{x} - \\sqrt{y}$ leaves $\\sqrt{3xy}$. Check at $x = 9$, $y = 4$: the numerator is $9\\sqrt{12} - 4\\sqrt{27} = 18\\sqrt3 - 12\\sqrt3 = 6\\sqrt3$, the denominator is $1$, and $\\sqrt{3\\cdot 36} = 6\\sqrt3$. At the same point the wrong choices give $5\\sqrt3$, $18$ and $36\\sqrt3$.",
+   "traps": [
+    "Treats the numerator as $\\sqrt3(x - y)$, a difference of squares in $\\sqrt{x}$ and $\\sqrt{y}$, and cancels $\\sqrt{x} - \\sqrt{y}$ -> $\\sqrt{3x} + \\sqrt{3y}$",
+    "Takes the 3 out of the radical without taking its square root -> $3\\sqrt{xy}$",
+    "Factors out $xy$ instead of $\\sqrt{x}\\cdot\\sqrt{y}$ (forgets that $x = \\sqrt{x}\\cdot\\sqrt{x}$ leaves only one $\\sqrt{x}$ in the common factor) -> $xy\\sqrt3$"
+   ],
+   "why_this_level": "Level 3: two linked ideas (write $x$ as $\\sqrt{x}\\cdot\\sqrt{x}$, then see a common factor equal to the denominator), and there is no constant to match. The shortcut that fails: the denominator suggests the difference-of-squares pattern $x - y = (\\sqrt{x} - \\sqrt{y})(\\sqrt{x} + \\sqrt{y})$, but the numerator is not a multiple of $x - y$; it gives $\\sqrt{3x} + \\sqrt{3y}$.",
+   "unlike": [
+    "b-equivalent-expressions-0198: one variable; there each numerator really is a difference of squares in $\\sqrt{x}$. Here that pattern is the trap.",
+    "b-equivalent-expressions-0094: adds two like radicals; no quotient.",
+    "c-equivalent-expressions-024 (open PR): rationalizes a sum of two radicals in one variable; here nothing is rationalized.",
+    "b-equivalent-expressions-1001: cancels a trinomial after two differences of squares; no radicals."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and at (9, 4) and (4, 1): one match, traps reproduce their choices. The difference-of-squares shortcut really gives a wrong choice. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1012",
+   "replaces": "b-equivalent-expressions-0070",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Rewrite a quadratic model when the unit of its variable changes, so that the squared term and the linear term are divided by different numbers.",
+   "stem": "Which expression models the distance, in meters, the sled has traveled $s$ seconds after the rider lets go?",
+   "setup": "A rider gives a sled a push and lets go at the top of a snowy hill. For $0 \\le t \\le 0.2$, the distance, in meters, the sled has traveled $t$ minutes after the rider lets go is modeled by $1{,}800t^2 + 120t$. Then the stem, with 'where $0 \\le s \\le 12$' at the end. Choices: key $\\dfrac12 s^2 + 2s$; $30s^2 + 2s$; $\\dfrac12 s^2 + 120s$; $6{,}480{,}000s^2 + 7{,}200s$. Keep the words 'minutes' and 'seconds' in plain sight, but do not remind the student that $1$ minute is $60$ seconds.",
+   "solution": "$s$ seconds is $\\dfrac{s}{60}$ minutes, so $t = \\dfrac{s}{60}$. Then $1{,}800\\left(\\dfrac{s}{60}\\right)^2 + 120\\left(\\dfrac{s}{60}\\right) = \\dfrac{1{,}800}{3{,}600}s^2 + 2s = \\dfrac12 s^2 + 2s$. Check at 6 seconds, which is $t = 0.1$: $1{,}800(0.01) + 120(0.1) = 30$ meters, and $\\dfrac12(36) + 2(6) = 30$. At $s = 6$ the wrong choices give 1,092, 738 and 233,323,200.",
+   "traps": [
+    "Divides both coefficients by 60, forgetting that $\\dfrac{s}{60}$ is squared in the first term -> $30s^2 + 2s$",
+    "Converts only the squared term and leaves the linear term as it was -> $\\dfrac12 s^2 + 120s$",
+    "Substitutes $t = 60s$ instead of $t = \\dfrac{s}{60}$ -> $6{,}480{,}000s^2 + 7{,}200s$"
+   ],
+   "why_this_level": "Level 3: a unit that changes along the way, inside a square. The student must write $t$ in terms of $s$ in the right direction and then see that the two terms change by different factors. The shortcut that fails: dividing the whole expression by 60 gives $30s^2 + 2s$.",
+   "unlike": [
+    "b-equivalent-expressions-1004: shifts the variable of a height model to the time after the maximum; here the variable is rescaled by a unit change.",
+    "b-equivalent-expressions-0188, b-equivalent-expressions-0110 and b-equivalent-expressions-0218 (open PR): change the time unit in an exponential model; here the model is quadratic with a linear term.",
+    "b-equivalent-expressions-0234 (open PR): substitutes $u = x + 3$ in a bare product."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and at s = 6 and 12 (96 m, plausible). The model has a starting speed of 2 m/s, so 'released' was wrong; changed to a rider who gives a push and lets go. Dividing everything by 60 gives a listed wrong choice."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1013",
+   "replaces": "b-equivalent-expressions-0130",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write the result of a percent increase in one factor and an equal percent decrease in the other factor of a product as one simplified expression in constants.",
+   "stem": "Which expression represents the stand's new daily revenue, in dollars, from melons?",
+   "setup": "A farm stand's daily revenue from melons is the price of one melon multiplied by the number of melons sold that day, and it is currently $R$ dollars. The stand then increases the price of a melon by $r\\%$, and the number of melons sold per day decreases by $r\\%$, where $0 < r < 100$. Then the stem. Choices: key $R\\left(1 - \\dfrac{r^2}{10{,}000}\\right)$; $R$; $R\\left(1 - \\dfrac{r^2}{100}\\right)$; $R\\left(1 + \\dfrac{r^2}{10{,}000}\\right)$. State the revenue rule in the prompt as above; do not show any factors.",
+   "solution": "If the old price is $p$ and the old number sold is $n$, then $R = pn$. The new revenue is $p\\left(1 + \\dfrac{r}{100}\\right)\\cdot n\\left(1 - \\dfrac{r}{100}\\right) = R\\left(1 - \\left(\\dfrac{r}{100}\\right)^2\\right) = R\\left(1 - \\dfrac{r^2}{10{,}000}\\right)$. Check with $R = 500$ and $r = 20$: price times 1.2 and number times 0.8 gives $500(0.96) = 480$; the key gives $500(1 - 0.04) = 480$. The wrong choices give 500, $-1{,}500$ and 520.",
+   "traps": [
+    "Assumes that an increase and a decrease of the same percent cancel -> $R$",
+    "Squares $r$ but not 100 in $\\left(\\dfrac{r}{100}\\right)^2$ -> $R\\left(1 - \\dfrac{r^2}{100}\\right)$",
+    "Makes a sign error in the product of $1 + \\dfrac{r}{100}$ and $1 - \\dfrac{r}{100}$, so that the square is added -> $R\\left(1 + \\dfrac{r^2}{10{,}000}\\right)$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of constants, and the two percents act on factors of a product, so a difference of squares appears. The shortcut that fails: the equal percents seem to cancel, which gives $R$.",
+   "unlike": [
+    "b-equivalent-expressions-0131 and b-equivalent-expressions-0075: ticket revenue with a dollar change in price; here both changes are percents and the original price and number are never given.",
+    "b-percentages-0228: compares two coupons, one of them two successive decreases; here one factor rises and the other falls.",
+    "b-equivalent-expressions-0110: a growth factor over a new time unit."
+   ],
+   "review": {
+    "ok": false,
+    "note": "Near-duplicate of the live question b-percentages-0153: up p% then down p%, in terms of p, with the same key and two of the same wrong choices (no change, p^2/100). b-area-volume-0201 and c-percentages-007 use the same product as well."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1014",
+   "replaces": "b-equivalent-expressions-0109",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express a later value of an exponential model in terms of two earlier values, using exponent rules and without finding the model's constants.",
+   "stem": "Which expression represents the value of the guitar, in dollars, $8$ years after it was purchased, in terms of $p$ and $q$?",
+   "setup": "The value, in dollars, of a guitar $t$ years after it was purchased is modeled by $ab^t$, where $a$ and $b$ are constants, $a > 0$, and $b > 1$. According to the model, the value of the guitar was $p$ dollars $2$ years after it was purchased and $q$ dollars $5$ years after it was purchased. Then the stem, beginning 'According to the model, which expression represents ...'. Choices: key $\\dfrac{q^2}{p}$; $2q - p$; $\\dfrac{p^2}{q}$; $pq$. Do not point out that 2, 5 and 8 are equally spaced.",
+   "solution": "$p = ab^2$ and $q = ab^5$, so $\\dfrac{q}{p} = b^3$. The value at $t = 8$ is $ab^8 = ab^5\\cdot b^3 = q\\cdot\\dfrac{q}{p} = \\dfrac{q^2}{p}$. Check with $a = 3$, $b = 2$: $p = 12$, $q = 96$, $ab^8 = 768$ and $\\dfrac{96^2}{12} = 768$. The wrong choices give 180, 1.5 and 1,152.",
+   "traps": [
+    "Adds the increase $q - p$ again, as in a linear model -> $2q - p$",
+    "Uses the factor $\\dfrac{p}{q}$ instead of $\\dfrac{q}{p}$ and applies it to $p$ (moves backward 3 years, which is the value at $t = -1$) -> $\\dfrac{p^2}{q}$",
+    "Sees that $b^2\\cdot b^5$ has a sum of exponents near 8 and multiplies the two values, or treats $q$ itself as the growth factor -> $pq$"
+   ],
+   "why_this_level": "Level 3: an answer in terms of other constants, read from structure ($ab^8 = (ab^5)^2 \\div ab^2$). The shortcut that fails: 2, 5 and 8 are equally spaced, so students add the same increase again and get $2q - p$.",
+   "unlike": [
+    "b-equivalent-expressions-0188, b-equivalent-expressions-0110 and b-equivalent-expressions-0218 (open PR): rewrite one given numerical model over a new time unit; here no growth factor is given and none is found.",
+    "b-two-variable-data-0243: picks the form that displays a value at 6 months.",
+    "b-equivalent-expressions-0226 (open PR): evaluates a power of 2 from given powers; here the initial value $a$ must also cancel.",
+    "b-nonlinear-functions-0186: gives f(1) = m and f(3) = n and asks for f(0), a step back of half the interval that needs a square root; here the step is one full interval forward, no root is needed, and adding the same increase is the trap."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and with a = 3, b = 2: only q^2/p works for all a and b. The linear shortcut gives 2q - p. Closest live item is b-nonlinear-functions-0186 (added to unlike); different step, key and traps, so the pair is allowed."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1015",
+   "replaces": "b-equivalent-expressions-0163",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Turn a mean and a difference of two unknown numbers into expressions for each number, then multiply them as a difference of squares.",
+   "stem": "The product of the two numbers can be written as $m^2 - ck^2$, where $c$ is a constant. What is the value of $c$?",
+   "setup": "The mean of two numbers is $m$. The greater number is $k$ more than the lesser number, where $k > 0$. Then the stem. Free response: answer 1/4, accept 0.25 and .25. Write 'more than the lesser number' in full; do not say how far either number is from the mean.",
+   "solution": "Each number is half of the difference away from the mean, so the numbers are $m - \\dfrac{k}{2}$ and $m + \\dfrac{k}{2}$. Their product is $m^2 - \\left(\\dfrac{k}{2}\\right)^2 = m^2 - \\dfrac14 k^2$, so $c = \\dfrac14$. Check with 7 and 13: $m = 10$, $k = 6$, the product is 91, and $100 - \\dfrac14(36) = 91$.",
+   "traps": [
+    "Takes $k$ as the distance from the mean to each number: $(m - k)(m + k)$ -> 1",
+    "Uses $\\dfrac{k}{2}$ correctly but does not square the 2 -> 1/2",
+    "Doubles the difference instead of halving it: $(m - 2k)(m + 2k)$ -> 4"
+   ],
+   "why_this_level": "Level 3: a condition in words must become two expressions before any algebra starts, and the answer depends on where $k$ is measured from. The shortcut that fails: the form $m^2 - ck^2$ suggests $(m + k)(m - k)$ and an entry of 1, but $k$ is the distance between the two numbers.",
+   "unlike": [
+    "c-equivalent-expressions-016 and b-equivalent-expressions-0168: get a symmetric quantity from two given numerical values; here both quantities stay as letters and the mean is used.",
+    "b-equivalent-expressions-0204: gives $n - m$ from the vertex form of a quadratic; no mean and no words.",
+    "b-equivalent-expressions-0139: sum of squares of consecutive integers."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and with 7 and 13: c = 1/4 only. The tempting entry is 1. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1016",
+   "replaces": "c-equivalent-expressions-012",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Simplify a rational expression in which the numerator and denominator contain opposite factors, whose quotient is $-1$.",
+   "stem": "Which expression is equivalent to $\\dfrac{2x^2 - 10x}{25 - x^2}$, where $x > 5$?",
+   "setup": "No context. The stem is the whole question. Choices: key $-\\dfrac{2x}{x + 5}$; $\\dfrac{2x}{x + 5}$; $-\\dfrac{2x}{x - 5}$; $\\dfrac{2x}{x - 5}$. Keep the denominator in the order $25 - x^2$.",
+   "solution": "$2x^2 - 10x = 2x(x - 5)$ and $25 - x^2 = (5 - x)(5 + x) = -(x - 5)(x + 5)$. Canceling $x - 5$ leaves $-\\dfrac{2x}{x + 5}$. Check at $x = 10$: $\\dfrac{200 - 100}{25 - 100} = -\\dfrac43$ and $-\\dfrac{20}{15} = -\\dfrac43$. The wrong choices give $\\dfrac43$, $-4$ and 4.",
+   "traps": [
+    "Cancels $x - 5$ with $5 - x$ as if they were equal -> $\\dfrac{2x}{x + 5}$",
+    "Handles the sign correctly but factors $25 - x^2$ as $-(x - 5)^2$ -> $-\\dfrac{2x}{x - 5}$",
+    "Factors $25 - x^2$ as $(x - 5)^2$, missing both the sign and the sum factor -> $\\dfrac{2x}{x - 5}$"
+   ],
+   "why_this_level": "Level 2: two factorings and one cancellation, and the common slip (treating $5 - x$ and $x - 5$ as equal) lands on a listed choice.",
+   "unlike": [
+    "b-equivalent-expressions-0212 (open PR): $\\frac{x^2 - 4x - 21}{2x^2 - 14x}$ has identical factors, so no sign change.",
+    "b-equivalent-expressions-0035 and b-equivalent-expressions-0080: identical factors cancel to 1.",
+    "b-equivalent-expressions-0166: asks where a canceled form differs."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and at x = 10. One match; the sign slip gives a listed choice. Opposite factors are not tested elsewhere in this skill. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1017",
+   "replaces": "b-equivalent-expressions-0071",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Add two fractions with monomial denominators in two variables over a least common denominator that is not their product.",
+   "stem": "For $a > 0$ and $b > 0$, the expression $\\dfrac{5}{6a^2b} + \\dfrac{3}{4ab^2}$ is equivalent to $\\dfrac{ma + nb}{12a^2b^2}$, where $m$ and $n$ are constants. What is the value of $m$?",
+   "setup": "No context. The stem is the whole question; free response, answer 9, no other accepted form. Keep the numerator in the order $ma + nb$, which is the reverse of the order of the two fractions.",
+   "solution": "$\\dfrac{5}{6a^2b} = \\dfrac{5\\cdot 2b}{12a^2b^2} = \\dfrac{10b}{12a^2b^2}$ and $\\dfrac{3}{4ab^2} = \\dfrac{3\\cdot 3a}{12a^2b^2} = \\dfrac{9a}{12a^2b^2}$. The sum is $\\dfrac{9a + 10b}{12a^2b^2}$, so $m = 9$ (and $n = 10$). Check at $a = 2$, $b = 3$: $\\dfrac{5}{72} + \\dfrac{3}{72} = \\dfrac19$ and $\\dfrac{18 + 30}{432} = \\dfrac19$.",
+   "traps": [
+    "Gives the coefficient that comes from the first fraction, which belongs to $b$ -> 10",
+    "Multiplies the second fraction only by the missing variable $a$, not by the factor $\\dfrac{12}{4} = 3$ -> 3",
+    "Adds the numerators as they stand -> 8"
+   ],
+   "why_this_level": "Level 2: for each fraction the student must find both the number and the variable that are missing from its denominator, then match the $a$-term. Giving $n$ instead is a common slip.",
+   "unlike": [
+    "b-equivalent-expressions-0069: denominators $x$ and $x + 1$, multiplied together; here the least common denominator is smaller than the product and has two variables.",
+    "b-equivalent-expressions-0048: the denominators are already equal.",
+    "b-equivalent-expressions-0213 (open PR): numerical denominators and a subtraction."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically: m = 9, n = 10. The reversed order of a and b makes 10 a real slip. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1018",
+   "replaces": "c-equivalent-expressions-009",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the constant term that appears when a factored quadratic model is rewritten in standard form.",
+   "stem": "What is the best interpretation of the constant term, $6$, in the rewritten expression?",
+   "setup": "The expression $\\dfrac14(x - 2)(x - 12)$ models the air temperature, in degrees Celsius, at a weather station $x$ hours after midnight, where $0 \\le x \\le 12$. The expression can be rewritten as $\\dfrac14 x^2 - \\dfrac72 x + 6$. Then the stem. Choices, all noun phrases: key 'The temperature, in degrees Celsius, at midnight'; 'The lowest temperature, in degrees Celsius, from midnight to noon'; 'The number of hours after midnight when the temperature first reached $0$ degrees Celsius'; 'The number of degrees Celsius by which the temperature fell in the first hour after midnight'. Do not use 'highest temperature' as a choice: $6$ is also the highest value for $0 \\le x \\le 12$, so it would be a second right answer.",
+   "solution": "$x$ is the number of hours after midnight, so midnight is $x = 0$. Then $\\dfrac14(0)^2 - \\dfrac72(0) + 6 = 6$, so 6 is the temperature at midnight. The factored form agrees: $\\dfrac14(-2)(-12) = 6$. The other quantities are $-6.25$ (the lowest temperature, at $x = 7$), 2 hours (when the temperature first reached 0), and 3.25 degrees (the fall from 6 to 2.75 in the first hour).",
+   "traps": [
+    "Takes the constant in standard form for the minimum, which is the constant in vertex form -> 'The lowest temperature, in degrees Celsius, from midnight to noon'",
+    "Mixes up the constant term with the constants 2 and 12 in the factored form -> 'The number of hours after midnight when the temperature first reached 0 degrees Celsius'",
+    "Reads the constant term as a rate, or as the change in the first hour -> 'The number of degrees Celsius by which the temperature fell in the first hour after midnight'"
+   ],
+   "why_this_level": "Level 1: one idea, that the constant term is the value at $x = 0$, and the context says what $x = 0$ means.",
+   "unlike": [
+    "b-equivalent-expressions-1008: interprets a number in the factored form of a linear expression about a spool of wire; here it is the constant term of a quadratic.",
+    "b-nonlinear-functions-0076 and b-nonlinear-functions-0077: choose which equivalent form displays a zero or a minimum; here the form is given and its constant is interpreted.",
+    "b-equivalent-expressions-0131: chooses the form that shows a maximum.",
+    "b-nonlinear-functions-0039: the initial height of a ball, read from a model given only in standard form; here the constant does not appear in the original factored model, and the zeros and the minimum compete with it."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Changed the numbers: the old model fell 12.5 degrees in 5 hours and rose again as fast. The new one falls from 6 at midnight to -6.25 at 7 a.m. Computed every other quantity; none equals 6. Made the zero choice singular ('first reached') because there are two zeros."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1019",
+   "replaces": "b-equivalent-expressions-0038",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find an unknown multiplier in a linear expression from an equivalent expanded form.",
+   "stem": "The expression $x - k(8x - 20)$, where $k$ is a constant, is equivalent to $-5x + 15$. What is the value of $k$?",
+   "setup": "No context. The stem is the whole question; free response, answer 3/4, accept 0.75 and .75.",
+   "solution": "Distribute: $x - 8kx + 20k = (1 - 8k)x + 20k$. The constant terms must be equal, so $20k = 15$ and $k = \\dfrac34$. The $x$-terms agree: $1 - 8\\left(\\dfrac34\\right) = -5$. Check at $x = 4$: $4 - \\dfrac34(12) = -5$ and $-5(4) + 15 = -5$.",
+   "traps": [
+    "Matches only the products with $x$ and forgets the $x$ in front, $-8k = -5$ -> 5/8",
+    "Does not carry the minus sign to the second term, $-20k = 15$ -> -3/4",
+    "Divides the wrong way in $20k = 15$ -> 4/3"
+   ],
+   "why_this_level": "Level 2: one distribution with a letter as the multiplier, then the student decides which terms to match. Forgetting the leading $x$ or losing the sign of $-k\\cdot(-20)$ gives a likely wrong entry.",
+   "unlike": [
+    "b-equivalent-expressions-0002 and c-equivalent-expressions-001: expand two known products; here the multiplier is unknown and is found by matching.",
+    "b-equivalent-expressions-0061, b-equivalent-expressions-0236 (open PR) and c-equivalent-expressions-015: match a coefficient in a product of polynomials; here the expression is linear and a term stands outside the product.",
+    "b-equivalent-expressions-1010: $\\frac34$ of a cost in context."
+   ],
+   "review": {
+    "ok": true,
+    "note": "The old version was a bare expansion drill, close to b-equivalent-expressions-0002 and c-equivalent-expressions-001. Same expression, but the multiplier is now the unknown. Both coefficients give k = 3/4. Difficulty raised from 1 to 2."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1020",
+   "replaces": "b-equivalent-expressions-0040",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write a total time as a sum of two quotients with the same variable denominator plus a constant, and combine the like terms.",
+   "stem": "Which expression represents the total time, in minutes, from the start of the first document to the end of the second document?",
+   "setup": "A printer prints at a constant rate of $r$ pages per minute. It prints a $90$-page document, pauses for $2$ minutes, and then prints a $60$-page document. Then the stem. Choices: key $\\dfrac{150}{r} + 2$; $\\dfrac{75}{r} + 2$; $\\dfrac{152}{r}$; $150r + 2$.",
+   "solution": "The printing times are $\\dfrac{90}{r}$ and $\\dfrac{60}{r}$ minutes. They have the same denominator, so their sum is $\\dfrac{150}{r}$, and the pause adds 2 minutes: $\\dfrac{150}{r} + 2$. Check at $r = 10$: $9 + 2 + 6 = 17$ and $\\dfrac{150}{10} + 2 = 17$. The wrong choices give 9.5, 15.2 and 1,502.",
+   "traps": [
+    "Adds the denominators as well as the numerators, $\\dfrac{90}{r} + \\dfrac{60}{r} = \\dfrac{150}{2r}$ -> $\\dfrac{75}{r} + 2$",
+    "Adds the 2 minutes to the number of pages -> $\\dfrac{152}{r}$",
+    "Multiplies pages by the rate instead of dividing -> $150r + 2$"
+   ],
+   "why_this_level": "Level 1: one familiar idea (time is amount divided by rate) and one addition with equal denominators; the units show that 2 stands alone.",
+   "unlike": [
+    "b-equivalent-expressions-0048: the bare sum of two fractions over $x$; here the student builds the fractions and must keep a constant apart.",
+    "b-equivalent-expressions-0222 (open PR): solves a printing-time formula for $n$.",
+    "b-linear-inequalities-1018: a range of numerical printing rates; no variable in a denominator."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked at r = 10. One match; each wrong choice comes from a real slip and the context decides that 2 stands alone. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1021",
+   "replaces": "c-equivalent-expressions-006",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Subtract one linear model from another to express how much greater one quantity is.",
+   "stem": "Which expression represents how many more gallons of water are in barrel A than in barrel B $h$ hours after noon?",
+   "setup": "Two rain barrels are leaking. For $0 \\le h \\le 10$, the number of gallons of water in barrel A $h$ hours after noon is $50 - 4h$, and the number of gallons in barrel B $h$ hours after noon is $38 - 3h$. Then the stem. Choices: key $12 - h$; $h - 12$; $12 - 7h$; $88 - 7h$. Keep the limit $h \\le 10$, so that A always holds more than B and both amounts are positive.",
+   "solution": "$(50 - 4h) - (38 - 3h) = 50 - 4h - 38 + 3h = 12 - h$. Check at $h = 2$: A holds 42 gallons, B holds 32 gallons, and the difference is $10 = 12 - 2$. The wrong choices give $-10$, $-2$ and 74.",
+   "traps": [
+    "Subtracts in the wrong order, B minus A -> $h - 12$",
+    "Does not distribute the minus sign to $-3h$ -> $12 - 7h$",
+    "Adds the two amounts instead of subtracting -> $88 - 7h$"
+   ],
+   "why_this_level": "Level 1: the phrase 'how many more in A than in B' gives the order, and one subtraction of binomials follows.",
+   "unlike": [
+    "b-equivalent-expressions-0001: subtracts two bare trinomials; here the student decides what to subtract and in which order.",
+    "b-equivalent-expressions-0244 (open PR): difference of two products about marching bands.",
+    "b-equivalent-expressions-0227 (open PR): a product minus a number."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically; at h = 10 the barrels hold 10 and 8 gallons, so A always holds more. One match. No change."
+   }
+  },
+  {
+   "id": "b-equivalent-expressions-1022",
+   "replaces": "b-equivalent-expressions-0032",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Subtract two fractional parts of a quantity from the whole and write the result as one term.",
+   "stem": "Which expression represents the length, in feet, of the rope that is left?",
+   "setup": "A rope is $x$ feet long. A sailor cuts off one piece that is $\\dfrac{x}{3}$ feet long and another piece that is $\\dfrac{x}{4}$ feet long. Then the stem. Choices: key $\\dfrac{5x}{12}$; $\\dfrac{7x}{12}$; $\\dfrac{5x}{7}$; $\\dfrac{11x}{12}$. Give both lengths as expressions in $x$, not as 'one fourth of what remains'.",
+   "solution": "$x - \\dfrac{x}{3} - \\dfrac{x}{4} = \\dfrac{12x}{12} - \\dfrac{4x}{12} - \\dfrac{3x}{12} = \\dfrac{5x}{12}$. Check at $x = 12$: the pieces are 4 and 3 feet long, so 5 feet are left. At $x = 84$ the choices give 35, 49, 60 and 77.",
+   "traps": [
+    "Finds the total length cut off and stops -> $\\dfrac{7x}{12}$",
+    "Adds numerators and denominators, $\\dfrac{x}{3} + \\dfrac{x}{4} = \\dfrac{2x}{7}$, and subtracts from $x$ -> $\\dfrac{5x}{7}$",
+    "Subtracts $\\dfrac{x}{3}$ but adds $\\dfrac{x}{4}$ (loses the second minus sign in $x - \\left(\\dfrac{x}{3} + \\dfrac{x}{4}\\right)$ by not distributing it correctly) -> $\\dfrac{11x}{12}$"
+   ],
+   "why_this_level": "Level 1: a short, clear situation and one common denominator; the decision is to answer for the part that is left.",
+   "unlike": [
+    "b-equivalent-expressions-0213 (open PR): $\\frac{x}{4} - \\frac{x - 6}{10}$ is bare and tests a minus sign over a two-term numerator.",
+    "b-equivalent-expressions-1010: one fraction of a two-term cost.",
+    "b-equivalent-expressions-0229 (open PR): a decimal rate with a fixed charge."
+   ],
+   "review": {
+    "ok": true,
+    "note": "Checked symbolically and at x = 12. One match; stopping at the length cut off gives 7x/12. No change."
+   }
+  }
+ ]
+}

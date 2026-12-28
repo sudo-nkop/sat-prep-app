@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-functions",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-functions-1023",
+   "replaces": "c-nonlinear-functions-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Match an exponential function of the form a(b)^x + c to its y-intercept and horizontal asymptote, described in words.",
+   "stem": "Which equation could define $f$?",
+   "setup": "Prompt: \"In the $xy$-plane, the graph of $y=f(x)$ has a $y$-intercept at $(0,5)$ and a horizontal asymptote with equation $y=4$.\" Then the stem. Choices: $f(x)=3^x+4$ (KEY); $f(x)=3^x+5$; $f(x)=5(3)^x$; $f(x)=4(3)^x+1$. Do not add any other fact about the graph.",
+   "solution": "$3^x$ is never 0 but gets close to 0 as x decreases, so $3^x+4$ gets close to 4: the asymptote is y = 4. At x = 0, $3^0+4=1+4=5$. Computed (y-intercept, asymptote) for the four choices: (5, 4); (6, 5); (5, 0); (5, 1). Only the key has both features.",
+   "traps": [
+    "takes the y-intercept 5 as the added constant, forgetting that $3^0=1$ -> $f(x)=3^x+5$ (y-intercept 6, asymptote y = 5)",
+    "checks only the y-intercept -> $f(x)=5(3)^x$ (asymptote y = 0)",
+    "swaps the jobs of the two constants, using 4 as the coefficient and 1 as the added constant -> $f(x)=4(3)^x+1$ (asymptote y = 1)"
+   ],
+   "why_this_level": "Level 1: both facts are given outright, and each is read from the equation in one step; the only slip is to forget that $3^0$ is 1.",
+   "unlike": "b-0021 gives $2^x+3$ and asks for its y-intercept; b-0214 and b-0228 are level 3 with unknown constants; b-1009 builds a cooling model from a story; b-1012 matches a square root function to two intercepts. None asks for an equation from an asymptote and an intercept.",
+   "review": {
+    "ok": true,
+    "note": "Computed intercept and asymptote for all four choices: only the key has both (5 and 4). Each trap gives its choice. Not in the inventory."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1024",
+   "replaces": "b-nonlinear-functions-0062",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Build a rational function for the part of a mixture that is one ingredient when the total changes.",
+   "stem": "Which function gives $S(x)$, the fraction of the liquid in the pitcher that is syrup, after $x$ milliliters of water are added?",
+   "setup": "Prompt: \"A pitcher contains $40$ milliliters of syrup and no other liquid. Water is then added to the pitcher to make a drink.\" Then the stem. Choices: $S(x)=\\frac{40}{x+40}$ (KEY); $S(x)=\\frac{40}{x}$; $S(x)=\\frac{x}{x+40}$; $S(x)=\\frac{x+40}{40}$. No percent signs; the word is \"fraction\".",
+   "solution": "The amount of syrup stays 40 mL. The total amount of liquid is x + 40 mL. Fraction that is syrup = part over whole = 40/(x + 40). Check with x = 160: total 200, and 40/200 = 1/5. The other choices give 40/160 = 1/4 (syrup to water), 160/200 = 4/5 (water) and 200/40 = 5 (whole over part) at x = 160.",
+   "traps": [
+    "compares the syrup with the water, not with the whole drink -> $S(x)=\\frac{40}{x}$",
+    "finds the fraction that is water -> $S(x)=\\frac{x}{x+40}$",
+    "puts the whole over the part -> $S(x)=\\frac{x+40}{40}$"
+   ],
+   "why_this_level": "Level 1: one decision, which quantity is the part and which is the whole. No solving.",
+   "unlike": "b-0110 and b-0231 are average cost; b-1014 interprets a term of time = distance/speed; b-percentages-0255 (level 3) solves for the water added in terms of constants. The skill has no question that builds a rational function.",
+   "review": {
+    "ok": true,
+    "note": "Checked at x = 160: 1/5, 1/4, 4/5, 5; only the key is the syrup part of the whole. No question in the skill builds a rational function; b-percentages-0255 is a harder solve."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1025",
+   "replaces": "b-nonlinear-functions-0006",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide which output of an absolute value model answers the question asked, then find the input.",
+   "stem": "How many hours after it begins its trip does the boat pass under the bridge?",
+   "setup": "Prompt: \"A canal boat travels at a constant speed along a straight canal and passes under a bridge. The function $D(t)=|10-2.5t|$ gives the distance, in miles, between the boat and the bridge $t$ hours after the boat begins its trip.\" Then the stem. Choices in increasing order: $2.5$; $4$ (KEY); $7.5$; $10$. Do not tell the student that the distance is 0 at the bridge; that is the step tested.",
+   "solution": "The boat is at the bridge when its distance from the bridge is 0. |10 - 2.5t| = 0 only when 10 - 2.5t = 0, so t = 4. Check: D(0) = 10, D(1) = 7.5, D(4) = 0, and after that the distance grows again (D(8) = 10). 2.5 miles per hour is a real canal-boat speed.",
+   "traps": [
+    "gives the boat's speed, the coefficient of t -> 2.5",
+    "subtracts, 10 - 2.5; this is D(1), the distance after 1 hour -> 7.5",
+    "gives the distance at the start of the trip, D(0) -> 10"
+   ],
+   "why_this_level": "Level 1: one idea (at the bridge the distance is 0) and a one-step equation.",
+   "unlike": "b-1004 (rice bags) asks for the two masses that give an output of 6; here there is one input and the output has to be inferred. b-1011 interprets a given point (20, 0) for a train and is quadratic; here no point is given and the time must be found. Keep the canal boat: the bank has many hikers and trains.",
+   "review": {
+    "ok": true,
+    "note": "Solved: the only zero is t = 4; 2.5, 7.5 and 10 are the speed, D(1) and D(0). Speed is realistic. Different task from b-1004 and b-1011."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1026",
+   "replaces": "b-nonlinear-functions-0044",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise from the range of its basic function that a graph never meets the x-axis.",
+   "stem": "The graph of which of the following functions has no $x$-intercept in the $xy$-plane?",
+   "setup": "The stem is the whole prompt. Choices, one from each of four function types: $f(x)=2^x+4$ (KEY); $f(x)=x^3+4$; $f(x)=|x|-4$; $f(x)=\\sqrt{x}-4$.",
+   "solution": "An x-intercept needs f(x) = 0. $2^x$ is positive for every x, so $2^x+4$ is always greater than 4 and is never 0. The others are 0 somewhere: $x^3=-4$ at $x=-\\sqrt[3]{4}\\approx-1.59$; $|x|=4$ at x = 4 and x = -4; $\\sqrt{x}=4$ at x = 16.",
+   "traps": [
+    "thinks that adding 4 always lifts a graph clear of the x-axis, but $x^3$ takes negative values -> $f(x)=x^3+4$",
+    "thinks an absolute value graph never meets the x-axis because $|x|$ is never negative, forgetting the $-4$ -> $f(x)=|x|-4$",
+    "thinks the graph of $\\sqrt{x}-4$ only starts below the axis and stays there; it starts at (0, -4) and rises to cross at (16, 0), outside a small graphing window -> $f(x)=\\sqrt{x}-4$"
+   ],
+   "why_this_level": "Level 1: one idea (can the output be 0?) applied to familiar functions; a graph or a quick solve settles each choice.",
+   "unlike": "b-0008, b-0159 and c-019 find x-intercepts of quadratics; b-0021 finds a y-intercept. No existing question asks which type of function cannot have an x-intercept, and none compares four function types.",
+   "review": {
+    "ok": true,
+    "note": "Checked all four: only 2^x + 4 has no zero; the others cross at -1.59, at 4 and -4, and at 16. A graph settles it, which is fair at level 1. b-nonlinear-equations-0012 asks about an equation, not function types."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1027",
+   "replaces": "b-nonlinear-functions-0033",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use a table of values of f to find an x-intercept of the graph of g(x) = f(x) - 7.",
+   "stem": "What is the value of $c$?",
+   "setup": "Passage field: a pipe table with header | $x$ | $f(x)$ | and rows | $-2$ | $12$ |, | $3$ | $7$ |, | $5$ | $0$ |, | $9$ | $-7$ |. Prompt: \"The table shows some values of $x$ and the corresponding values of $f(x)$ for the function $f$. The function $g$ is defined by $g(x)=f(x)-7$. The graph of $y=g(x)$ in the $xy$-plane has an $x$-intercept at $(c,0)$, where $c$ is one of the values of $x$ in the table.\" Then the stem. Give no equation for f.",
+   "solution": "At an x-intercept of g, g(x) = 0, so f(x) - 7 = 0 and f(x) = 7. The table shows f(3) = 7, so c = 3. Values of g in the four rows: 5, 0, -7, -14, so only x = 3 works. Answer: 3.",
+   "traps": [
+    "uses the x-intercept of f, where f(x) = 0 -> 5",
+    "solves f(x) + 7 = 0 and uses the row with f(x) = -7 -> 9",
+    "gives the output that f must have, not the input -> 7"
+   ],
+   "why_this_level": "Level 1: one idea (g is 0 where f is 7), then one row of the table to read; no calculation beyond that.",
+   "unlike": "b-1003 asks for a y-intercept after adding an exponential and reads the row x = 0; b-0156 shifts input and output in a weather story; b-0046 moves one given point. Here the table is read from output to input.",
+   "review": {
+    "ok": true,
+    "note": "Only the row x = 3 has f(x) = 7. The traps 5, 9 and 7 follow from the stated slips. Reads the table from output to input, unlike b-1003."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1028",
+   "replaces": "b-nonlinear-functions-0098",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find the y-intercept of an exponential graph after a horizontal and a vertical translation described in words.",
+   "stem": "What is the value of $b$?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=12(4)^x$. In the $xy$-plane, the graph of $y=g(x)$ is the result of shifting the graph of $y=f(x)$ to the right $1$ unit and up $5$ units. The graph of $y=g(x)$ crosses the $y$-axis at the point $(0,b)$.\" Then the stem.",
+   "solution": "Right 1 and up 5 means g(x) = f(x - 1) + 5 = $12(4)^{x-1}+5$. At x = 0: $12(4)^{-1}+5=3+5=8$. Another way to see it: the point of the shifted graph on the y-axis came from the point of f at x = -1, where f(-1) = 3, and it moved up 5. Answer: 8.",
+   "traps": [
+    "shifts left, using f(x + 1): 12(4) + 5 -> 53",
+    "moves the old y-intercept (0, 12) up 5 and ignores the horizontal shift -> 17",
+    "stops at f(-1) and leaves out the vertical shift -> 3"
+   ],
+   "why_this_level": "Level 2: two honest steps, turning the words into f(x - 1) + 5 and then evaluating with a negative exponent; the sign slip and the 'move the intercept' shortcut both give clean wrong numbers.",
+   "unlike": "c-024 (choose the equation of 3(2)^(x+2)) has one shift and no intercept; b-0021 has no shift; b-0157 carries one given point of an unknown function; b-0099 is about the meaning of a time shift. No question finds a y-intercept of a shifted exponential.",
+   "review": {
+    "ok": true,
+    "note": "Computed 12(4)^(-1) + 5 = 8; the traps 53, 17 and 3 are right. Units and directions are explicit, so there is one answer."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1029",
+   "replaces": "c-nonlinear-functions-023",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write a square root function by linking two measurements of a square through its side length.",
+   "stem": "Which function gives the length $L(A)$, in feet, of edging needed for the garden bed?",
+   "setup": "Prompt: \"A gardener puts edging along all four sides of a square garden bed, except for one opening that is $3$ feet wide. The area of the garden bed is $A$ square feet, where $A>9$.\" Then the stem. Choices: $L(A)=4\\sqrt{A}-3$ (KEY); $L(A)=4(\\sqrt{A}-3)$; $L(A)=\\sqrt{4A}-3$; $L(A)=4A-3$.",
+   "solution": "A square with area A has sides of length $\\sqrt{A}$, so its perimeter is $4\\sqrt{A}$. One 3-foot opening is left out once: $4\\sqrt{A}-3$. Check with A = 100: side 10, perimeter 40, edging 37. The other choices give 28, 17 and 397 at A = 100.",
+   "traps": [
+    "takes 3 feet off each of the four sides -> $L(A)=4(\\sqrt{A}-3)$ (28 when A = 100)",
+    "puts the 4 inside the square root, which multiplies the root by 2 instead of 4 -> $L(A)=\\sqrt{4A}-3$ (17 when A = 100)",
+    "uses the area as the side length -> $L(A)=4A-3$ (397 when A = 100)"
+   ],
+   "why_this_level": "Level 2: the side length is a hidden middle step that the student must supply, and then the opening must be taken off once; each slip is a listed choice.",
+   "unlike": "b-1008 (box volume) and b-1021 (planter surface area) build polynomials from a chain of side lengths; b-1005 evaluates a given square root model. The skill has no question that builds a square root function.",
+   "review": {
+    "ok": true,
+    "note": "Checked at A = 100: 37, 28, 17, 397. The opening is counted once by the wording. No existing question builds a square root function; the edging and fencing items in geometry use other maths."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1030",
+   "replaces": "c-nonlinear-functions-013",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Interpret a value of a composition of two nonlinear models in context.",
+   "stem": "Which of the following is the best interpretation of the statement \"$W(L(4))=270$\" in this context?",
+   "setup": "Prompt: \"For a certain species of fish, the function $L(t)=15\\sqrt{t}$ gives the estimated length, in centimeters, of a fish that is $t$ years old, where $1\\le t\\le 9$. The function $W(x)=0.01x^3$ gives the estimated mass, in grams, of a fish that is $x$ centimeters long.\" Then the stem. Choices, each one sentence: \"A fish that is $4$ years old has an estimated mass of $270$ grams.\" (KEY); \"A fish that is $4$ centimeters long has an estimated mass of $270$ grams.\"; \"A fish that is $4$ years old has an estimated length of $270$ centimeters.\"; \"The estimated mass of a fish increases by $270$ grams every $4$ years.\" Do not name the species.",
+   "solution": "The inside function acts first: L(4) = 15(2) = 30, so a 4-year-old fish is about 30 cm long. That length is the input of W: W(30) = 0.01(27,000) = 270 grams. So the input 4 is an age in years and the output 270 is a mass in grams. For the rationales: W(4) = 0.64 gram; L(4) = 30 cm, not 270; from age 4 to age 8 the estimate rises from 270 to about 764 grams, an increase of about 494, not 270. A 30 cm fish of about 270 g is realistic.",
+   "traps": [
+    "takes 4 as the input of the outside function W -> 'A fish that is 4 centimeters long has an estimated mass of 270 grams.'",
+    "takes 270 as the output of the inside function L -> 'A fish that is 4 years old has an estimated length of 270 centimeters.'",
+    "reads one value of the model as a constant rate of change -> 'The estimated mass of a fish increases by 270 grams every 4 years.'"
+   ],
+   "why_this_level": "Level 2: the student must follow two functions and keep the input unit of the first and the output unit of the second; two wrong choices each get one of the two units right.",
+   "unlike": "b-0032, b-0034 and b-0164 compute compositions with no context; b-1001 and b-0041 interpret a value of a single function. No question interprets a composition.",
+   "review": {
+    "ok": true,
+    "note": "Computed L(4) = 30 and W(30) = 270; W(4) = 0.64; age 8 gives about 764, so the constant-rate choice is false. Units rule out each wrong choice. First composition in context in the skill."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1031",
+   "replaces": "b-nonlinear-functions-0133",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Rewrite an exponential model when both the starting time and the length of the time unit change.",
+   "stem": "Which of the following functions gives the estimated number of rooftop solar systems in the county $s$ four-year periods after $2018$?",
+   "setup": "Prompt: \"The function $N(t)=640(1.12)^t$ gives the estimated number of rooftop solar systems in a county $t$ years after $2010$.\" Then the stem. Choices, all with the same form: $P(s)=640(1.12)^{4s+8}$ (KEY); $P(s)=640(1.12)^{4s-8}$; $P(s)=640(1.12)^{4s+32}$; $P(s)=640(1.12)^{\\frac{s}{4}+8}$. Write \"four-year periods\" in words. Do not give an example value of s in the prompt; keep that for the explanation.",
+   "solution": "s four-year periods are 4s years, and 2018 is 8 years after 2010. So s periods after 2018 is t = 4s + 8 years after 2010, and the function is 640(1.12)^(4s+8). Check: s = 0 is 2018, t = 8, about 1,585 systems; s = 1 is 2022, t = 12, about 2,493 systems. For the four choices, s = 1 gives exponents 12, -4, 36 and 8.25, and only 12 matches 2022.",
+   "traps": [
+    "subtracts because 2018 is later than 2010 (the start moves to the right, so the student writes minus) -> $P(s)=640(1.12)^{4s-8}$; s = 0 would mean 2002",
+    "adds the 8 to s before changing periods to years, 4(s + 8) -> $P(s)=640(1.12)^{4s+32}$",
+    "divides by 4 as in a change from years to four-year periods, instead of multiplying -> $P(s)=640(1.12)^{\\frac{s}{4}+8}$; this one is right at s = 0, so testing only 2018 does not reject it"
+   ],
+   "why_this_level": "Level 3: two linked changes to the input, a new unit and a new start, and the answer is a relationship, not a number. The shortcut that fails is to treat 'after 2018' as a shift to the right and write minus 8. Typing the choices into a calculator does not help until the student knows which t belongs to a value of s.",
+   "unlike": "b-0131 and b-0140 change only the unit; b-0106 and b-1007 ask for a doubling time; b-two-variable-data-0243 keeps the variable and asks for a form that displays a value. No question changes both the start and the unit.",
+   "review": {
+    "ok": true,
+    "note": "Checked s = 0 and s = 1: t = 8 and 12, so 4s + 8 is the only match; the third wrong choice fails only at s = 1. Level 3 is fair because both start and unit change."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1032",
+   "replaces": "c-nonlinear-functions-029",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use the constant ratio of an exponential function to find an unknown constant in a table, then extend the table.",
+   "stem": "What is the value of $f(4)$?",
+   "setup": "Passage field: a pipe table with header | $x$ | $f(x)$ | and rows | $1$ | $k-6$ |, | $2$ | $k$ |, | $3$ | $k+9$ |. Prompt: \"The table shows three values of $x$ and the corresponding values of $f(x)$ for the exponential function $f$, where $f(x)=a(b)^x$ and $a$, $b$, and $k$ are constants.\" Then the stem. Accept 40.5 and 81/2.",
+   "solution": "Each increase of 1 in x multiplies f(x) by b, so k/(k - 6) = (k + 9)/k. Then k^2 = (k - 6)(k + 9) = k^2 + 3k - 54, so 3k = 54 and k = 18. The values are 12, 18 and 27, b = 1.5, and f(4) = 27(1.5) = 40.5. Quicker route for the explanation: the increases, 6 and 9, also have the ratio b = 1.5, so the next increase is 13.5. Answer: 40.5 (81/2).",
+   "traps": [
+    "treats the increases 6, 9 as growing by 3 each time, so the next one is 12: 27 + 12 -> 39",
+    "repeats the last increase as if f were linear: 27 + 9 -> 36",
+    "stops at the constant -> 18"
+   ],
+   "why_this_level": "Level 3: an unknown constant and a condition to turn into an equation (equal ratios). The shortcut that fails is to extend the pattern of differences 6, 9, 12, which describes a quadratic and gives 39.",
+   "unlike": "b-0072, b-0073 and b-0186 give two numerical or lettered values whose inputs are 2 apart; b-0181 gives three known numbers for a(b)^x + c. Here all three entries contain the unknown k, and no value of f is given. b-linear-functions-0192 uses a table with k for a linear function.",
+   "review": {
+    "ok": true,
+    "note": "Solved k^2 = (k - 6)(k + 9): k = 18 only, b = 1.5, f(4) = 40.5. The second-difference shortcut gives 39. Accept 40.5 and 81/2."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1033",
+   "replaces": "b-nonlinear-functions-0196",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the minimum value of f(x) = |x - h| + k from two points by deciding on which arm of the graph each point lies.",
+   "stem": "What is the minimum value of $f(x)$?",
+   "setup": "Prompt: \"The function $f$ is defined by $f(x)=|x-h|+k$, where $h$ and $k$ are constants. In the $xy$-plane, the graph of $y=f(x)$ passes through the points $(2,11)$ and $(14,7)$.\" Then the stem. Choices in increasing order: $1$; $3$ (KEY); $5$; $7$.",
+   "solution": "The graph is a V whose left arm has slope -1 and whose right arm has slope 1, and its minimum value is k. If both points were on one arm, their y-values would differ by 14 - 2 = 12, but they differ by 4, so the points are on different arms and 2 < h < 14. Then (h - 2) + k = 11 and (14 - h) + k = 7. Adding: 12 + 2k = 18, so k = 3 (and h = 10). Check: |2 - 10| + 3 = 11 and |14 - 10| + 3 = 7. A search over h and k in steps of 0.25 finds only h = 10, k = 3.",
+   "traps": [
+    "puts the vertex halfway between the points, h = 8, and uses the point (14, 7): 7 - 6 -> 1",
+    "puts the vertex halfway between the points, h = 8, and uses the point (2, 11): 11 - 6 -> 5",
+    "takes the smaller of the two given outputs as the minimum -> 7"
+   ],
+   "why_this_level": "Level 3: two unknown constants, and the student must first reason that the points are on opposite sides of the vertex. The shortcut that fails is the midpoint of the two x-values, which works only when the outputs are equal.",
+   "unlike": "b-0224 counts values of c for a given absolute value function; b-1004 is a level 1 model. The parabola items (b-0127, b-0137, c-026) use a vertex and a point. No question has an absolute value function with unknown constants.",
+   "review": {
+    "ok": true,
+    "note": "Solved for all h by search: only h = 10, k = 3. The midpoint shortcut gives 1 or 5, depending on the point used, and 7 is the smaller output."
+   }
+  },
+  {
+   "id": "b-nonlinear-functions-1034",
+   "replaces": "c-nonlinear-functions-021",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Use two conditions on A(n) = w/n + p to find, in terms of k, the input that gives a stated average.",
+   "stem": "According to the function, which expression represents the number of plaques in a run for which the average time per plaque is $2$ minutes?",
+   "setup": "Prompt: \"An engraving machine needs a fixed amount of time to warm up at the start of each run and then the same amount of time to engrave each plaque. The function $A(n)=\\frac{w}{n}+p$, where $w$ and $p$ are constants, gives the average time per plaque, in minutes, for a run of $n$ plaques, including the warm-up. The average time per plaque is $16$ minutes for a run of $k$ plaques and $6$ minutes for a run of $3k$ plaques.\" Then the stem. Choices in increasing order: $\\frac{15}{2}k$; $8k$; $9k$; $15k$ (KEY). Do not say which constant is the warm-up time.",
+   "solution": "For k plaques, w/k + p = 16. For 3k plaques, w/(3k) + p = 6. Subtract: (2/3)(w/k) = 10, so w/k = 15, that is w = 15k, and p = 16 - 15 = 1. Set the average equal to 2: 15k/n + 1 = 2, so 15k/n = 1 and n = 15k. Check: A(k) = 15 + 1 = 16, A(3k) = 5 + 1 = 6, A(15k) = 1 + 1 = 2. At the other choices the average is 3 minutes (15k/2), 2.875 (8k) and about 2.67 (9k). Realistic values: k = 2 gives a 30-minute warm-up and 1 minute per plaque.",
+   "traps": [
+    "finds w = 15k but leaves out the 1 minute of engraving: 15k/n = 2 -> $\\frac{15}{2}k$",
+    "treats the whole average as inversely proportional to n, starting from the first run: 16k = 2n -> $8k$",
+    "says that a third of the 6-minute average needs three times as many plaques: 3(3k) -> $9k$"
+   ],
+   "why_this_level": "Level 3: two conditions with unknown constants and an answer in terms of k. The shortcut that fails is to cut the average to a third by tripling the run; only the warm-up share shrinks, and the 1 minute per plaque stays.",
+   "unlike": "b-0231 (lamps, level 3) gives run sizes 50 and 200 and the cost per lamp, and asks for the average at a third numerical size. b-two-variable-data-0219 (food bank) fits k/n + c to 4 and 6 volunteers (14 hours for 4) and asks for a least whole number. Here no run size is a number, both constants are unknown, and the answer is an expression for the input. b-0110 only solves for n. Keep it about time, not cost.",
+   "review": {
+    "ok": true,
+    "note": "Repaired: b-two-variable-data-0219 also has setup time, a value of 14 and a constant of 2, so the numbers changed (16 minutes for k, 6 for 3k, target 2). Recomputed: w = 15k, p = 1, n = 15k; the traps give 15k/2, 8k and 9k (averages 3, 2.875, 2.67). The answer in terms of k keeps it apart from b-0231 and 0219."
+   }
+  }
+ ]
+}

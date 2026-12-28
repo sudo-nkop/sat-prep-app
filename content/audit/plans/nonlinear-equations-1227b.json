@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-equations",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-equations-1011",
+   "replaces": "c-nonlinear-equations-021",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Use the vertex of a parabola described in words to decide which equation $f(x) = c$ has exactly one real solution",
+   "stem": "Which of the following equations has exactly one real solution?",
+   "setup": "Prompt: In the $xy$-plane, the graph of the quadratic function $f$ is a parabola that opens upward and has its vertex at $(3, -4)$. Which of the following equations has exactly one real solution? Choices: $f(x) = -4$ (KEY); $f(x) = 0$; $f(x) = 3$; $f(x) = 4$. Give no formula for $f$ and never write \"shown\" or \"in the figure\".",
+   "solution": "The solutions to $f(x) = c$ are the $x$-coordinates where the parabola meets the horizontal line $y = c$. The parabola opens upward, so its lowest point is $(3, -4)$. The line $y = -4$ touches it only at the vertex, so $f(x) = -4$ has one solution, $x = 3$. Every line above $y = -4$ meets the parabola twice, and $0$, $3$ and $4$ are all greater than $-4$. Checked with $f(x) = (x - 3)^2 - 4$: the choices have 1, 2, 2 and 2 solutions; the same holds for any positive leading coefficient.",
+   "traps": [
+    "Links \"one solution\" with the $x$-axis touching the parabola, without checking where the vertex is -> $f(x) = 0$, which has two solutions here",
+    "Uses the $x$-coordinate of the vertex as the output value -> $f(x) = 3$",
+    "Drops the negative sign on the $y$-coordinate of the vertex -> $f(x) = 4$"
+   ],
+   "why_this_level": "Level 1: one idea (a horizontal line through the vertex meets the parabola once) and no computation. The decision is which coordinate of the vertex matters.",
+   "unlike": "b-nonlinear-functions-0200 counts integer values of $c$ with two positive solutions (level 3 case work); b-nonlinear-equations-0163 finds $k$ from the distance between two intersection points; b-nonlinear-equations-0035 and -0043 count solutions by algebra. Here no equation is given, and the student chooses the output value from a graph described in words.",
+   "review": {
+    "ok": true,
+    "note": "Solved: one solution only at c = -4; 0, 3 and 4 all lie above the vertex. Traps are real and distinct. Not in the inventory."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1012",
+   "replaces": "b-nonlinear-equations-0013",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the absolute value equation whose two solutions are a given least and greatest value",
+   "stem": "Which equation has the least and greatest allowed values of $x$ as its solutions?",
+   "setup": "Prompt: A museum keeps the relative humidity in a storage room at $x$ percent. The least allowed value of $x$ is $42$, and the greatest allowed value of $x$ is $54$. Which equation has the least and greatest allowed values of $x$ as its two solutions? Choices: $|x - 48| = 6$ (KEY); $|x - 48| = 12$; $|x - 6| = 48$; $|x + 48| = 6$.",
+   "solution": "The two values are the same distance from the number halfway between them. Halfway is $\\frac{42 + 54}{2} = 48$, and each value is $54 - 48 = 6$ from it. The distance between $x$ and $48$ is $|x - 48|$, so the equation is $|x - 48| = 6$. Check: $|42 - 48| = 6$ and $|54 - 48| = 6$. Computed solutions of the wrong choices: $36$ and $60$; $-42$ and $54$; $-54$ and $-42$.",
+   "traps": [
+    "Uses the whole distance from $42$ to $54$ instead of the distance from the middle -> $|x - 48| = 12$ (solutions $36$ and $60$)",
+    "Swaps the middle value and the distance; checking only $54$ makes it look right -> $|x - 6| = 48$ (solutions $-42$ and $54$)",
+    "Writes a plus sign for a center of $48$ -> $|x + 48| = 6$ (solutions $-54$ and $-42$)"
+   ],
+   "why_this_level": "Level 1: one translation with friendly numbers, and testing 42 and 54 in the choices also settles it. The obstacle is seeing what the two numbers in the equation mean.",
+   "unlike": "b-nonlinear-equations-0010 solves $|x - 3| = 5$ and -1006 collects a repeated absolute value term. This one goes the other way, from the two solutions to the equation. b-nonlinear-equations-0206 (open pull request) goes from solutions to a quadratic. Keep it an equation, not an inequality.",
+   "review": {
+    "ok": true,
+    "note": "Computed all four solution pairs; only |x - 48| = 6 gives 42 and 54. Traps match their mistakes. Reverse direction of -0010 and -1006."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1013",
+   "replaces": "c-nonlinear-equations-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret one solution to a linear-quadratic system in context",
+   "stem": "Which statement is the best interpretation of the solution $(10, 450)$ in this context?",
+   "setup": "Prompt: A workshop makes and sells $x$ lamps each week. The system of equations below models the workshop's weekly revenue and weekly cost, where $y$ is an amount in dollars. [Display on two lines] Revenue: $y = 45x$ / Cost: $y = x^2 + 20x + 150$. One solution to the system is $(10, 450)$. Which statement is the best interpretation of this solution? Choices, all one sentence of similar length: KEY \"In a week when the workshop makes and sells $10$ lamps, its revenue and its cost are both $\\$450$.\"; \"In a week when the workshop makes and sells $10$ lamps, its revenue is $\\$450$ greater than its cost.\"; \"In a week when the workshop makes and sells $450$ lamps, its revenue and its cost are both $\\$10$.\"; \"In a week when the workshop makes and sells $10$ lamps, its revenue and its cost add up to $\\$450$.\"",
+   "solution": "A solution to the system satisfies both equations, so for $x = 10$ the two equations give the same $y$. Revenue: $45(10) = 450$. Cost: $10^2 + 20(10) + 150 = 450$. Since $x$ is the number of lamps and $y$ is an amount in dollars, selling $10$ lamps brings in $\\$450$ and also costs $\\$450$. (The other solution is $(15, 675)$; it need not be mentioned.) The profit is $\\$0$, and the total of the two amounts is $\\$900$.",
+   "traps": [
+    "Reads $y$ as the profit, the gap between revenue and cost -> \"its revenue is $\\$450$ greater than its cost\" (the gap is really $\\$0$)",
+    "Swaps the coordinates -> \"makes and sells $450$ lamps ... both $\\$10$\"",
+    "Thinks $y$ is the two amounts combined, because both equations belong to one system -> \"its revenue and its cost add up to $\\$450$\" (they add up to $\\$900$)"
+   ],
+   "why_this_level": "Level 1: one idea, that a solution to a system makes both equations true, and no solving. The wrong statements are checked with one substitution.",
+   "unlike": "b-linear-systems-0158 interprets a solution to a linear system about carts. b-nonlinear-equations-1007 interprets a growth rate, and -0076 solves for a break-even number. This skill has no item that interprets a point shared by a line and a parabola. Do not ask for the break-even number.",
+   "review": {
+    "ok": true,
+    "note": "450 = 45(10) = 10^2 + 20(10) + 150 confirmed. The other three statements are false. No line-parabola interpretation item in this skill."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1014",
+   "replaces": "c-nonlinear-equations-011",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Use a known solution of a quadratic equation to find an unknown coefficient",
+   "stem": "What is the value of $k$?",
+   "setup": "Prompt: In the equation $2x^2 + kx - 15 = 0$, $k$ is a constant. If $x = -5$ is a solution to the equation, what is the value of $k$? Free response. Answer 7, no other accepted form needed.",
+   "solution": "A solution makes the equation true, so put $-5$ in for $x$: $2(-5)^2 + k(-5) - 15 = 0$. Then $50 - 5k - 15 = 0$, so $35 = 5k$ and $k = 7$. Check: $2x^2 + 7x - 15 = (2x - 3)(x + 5)$, which is $0$ at $x = -5$.",
+   "traps": [
+    "Loses the sign of $k(-5)$ and solves $50 + 5k - 15 = 0$ -> $-7$",
+    "Squares without the parentheses, taking $(-5)^2$ as $-25$, and solves $-50 - 5k - 15 = 0$ -> $-13$",
+    "Finds the other solution instead of $k$ -> $3/2$"
+   ],
+   "why_this_level": "Level 1: one substitution and one linear equation. The only care needed is with the two negative signs.",
+   "unlike": "b-nonlinear-equations-0067 gives a solution of $x^2 + bx - 24 = 0$ and asks for the other solution; -0515 (open pull request) does the same with a cubic. No item stops at the basic idea, that a solution makes the equation true, and asks for the constant itself.",
+   "review": {
+    "ok": true,
+    "note": "k = 7 confirmed; the other solution is 3/2 and the sign slips give -7 and -13. Differs from -0067, which asks for the other solution."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1015",
+   "replaces": "c-nonlinear-equations-026",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Rewrite a quadratic equation as the intersection of $y = x^2$ and a line",
+   "stem": "The solutions to the equation are the $x$-coordinates of the points where the graph of $y = x^2$ intersects which of the following lines?",
+   "setup": "Prompt: The equation $x^2 - 2x = 8$ has two solutions. In the $xy$-plane, these solutions are the $x$-coordinates of the points where the graph of $y = x^2$ intersects which of the following lines? Choices: $y = 2x + 8$ (KEY); $y = 8$; $y = -2x + 8$; $y = 2x - 8$.",
+   "solution": "The graph of $y = x^2$ meets a line where $x^2$ equals the line's expression, so get $x^2$ alone: add $2x$ to both sides of $x^2 - 2x = 8$ to get $x^2 = 2x + 8$. The line is $y = 2x + 8$. Check: the solutions are $-2$ and $4$; the points $(-2, 4)$ and $(4, 16)$ are on both graphs. The line $y = 8$ would go with $y = x^2 - 2x$, not with $y = x^2$. Computed: $y = -2x + 8$ meets $y = x^2$ at $x = -4$ and $x = 2$, and $y = 2x - 8$ never meets it (discriminant $4 - 32 < 0$).",
+   "traps": [
+    "Reads the right side of the given equation as the line and forgets that the left side is $x^2 - 2x$, not $x^2$ -> $y = 8$",
+    "Moves $-2x$ across without changing its sign -> $y = -2x + 8$",
+    "Moves every term to one side as $x^2 - 2x - 8 = 0$, then changes the sign of only the $x$-term -> $y = 2x - 8$"
+   ],
+   "why_this_level": "Level 1: one step of algebra (isolate $x^2$) and one idea (an intersection is where the two $y$-values are equal). The equation does not have to be solved.",
+   "unlike": "b-nonlinear-equations-0041 and -0043 give two graphs and ask for a point or a count; b-nonlinear-equations-0074 solves such a system. This one goes from a single equation back to a pair of graphs and asks for the line.",
+   "review": {
+    "ok": true,
+    "note": "Key line meets y = x^2 at x = -2 and 4, the solutions of the equation; y = -2x + 8 gives -4 and 2, y = 2x - 8 gives none, y = 8 gives irrational values. One answer."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1016",
+   "replaces": "c-nonlinear-equations-003",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Solve a formula for a squared variable",
+   "stem": "Which equation gives $d$ in terms of $Q$ and $v$?",
+   "setup": "Prompt: Water moves through a pipe with a circular cross section at a constant speed of $v$ feet per second. The volume of water $Q$, in cubic feet, that flows through the pipe each second is given by $Q = \\frac{\\pi d^2 v}{4}$, where $d$ is the inside diameter of the pipe, in feet. Which equation gives $d$ in terms of $Q$ and $v$? Choices: $d = \\sqrt{\\frac{4Q}{\\pi v}}$ (KEY); $d = \\sqrt{\\frac{Q}{4\\pi v}}$; $d = \\frac{2Q}{\\pi v}$; $d = \\frac{2\\sqrt{Q}}{\\pi v}$.",
+   "solution": "Undo the operations on $d^2$. Multiply both sides by $4$: $4Q = \\pi d^2 v$. Divide both sides by $\\pi v$: $d^2 = \\frac{4Q}{\\pi v}$. A diameter is positive, so take the positive square root of the whole right side: $d = \\sqrt{\\frac{4Q}{\\pi v}}$. Check with $d = 4$, $v = 3$: $Q = 12\\pi$ and $\\sqrt{\\frac{48\\pi}{3\\pi}} = \\sqrt{16} = 4$. The other three do not return $d$ for any of three test pairs.",
+   "traps": [
+    "Divides by $4$ instead of multiplying by $4$ -> $\\sqrt{\\frac{Q}{4\\pi v}}$",
+    "Halves $\\frac{4Q}{\\pi v}$ instead of taking its square root -> $\\frac{2Q}{\\pi v}$",
+    "Takes the square root of the numerator only -> $\\frac{2\\sqrt{Q}}{\\pi v}$"
+   ],
+   "why_this_level": "Level 2: three steps with letters, and each wrong choice comes from one common slip in clearing the fraction or taking the root.",
+   "unlike": "b-equivalent-expressions-0156 solves the pendulum formula for a variable under a radical (the student squares); here the variable is squared and the student takes a root. b-equivalent-expressions-0136 isolates a height, which is not squared. b-ratios-rates-units-0194 uses a pipe but asks for a time. b-nonlinear-equations-1001 needs the quadratic formula.",
+   "review": {
+    "ok": true,
+    "note": "Rearranged and checked; flow = area x speed is correct and the units agree. Each wrong choice comes from one slip."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1017",
+   "replaces": "c-nonlinear-equations-010",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Complete the square to give the positive solution of a quadratic equation in terms of a constant",
+   "stem": "Which of the following expressions gives the positive solution to the equation?",
+   "setup": "Prompt: $x^2 + 8x = c$ (displayed on its own line first). In the given equation, $c$ is a positive constant. Which of the following expressions gives the positive solution to the equation? Choices: $-4 + \\sqrt{16 + c}$ (KEY); $-4 + \\sqrt{c}$; $-8 + \\sqrt{64 + c}$; $4 + \\sqrt{16 + c}$.",
+   "solution": "Half of $8$ is $4$, and $4^2 = 16$. Add $16$ to both sides: $x^2 + 8x + 16 = 16 + c$, so $(x + 4)^2 = 16 + c$ and $x = -4 \\pm \\sqrt{16 + c}$. Because $c > 0$, $\\sqrt{16 + c} > 4$, so $-4 + \\sqrt{16 + c}$ is positive and the other solution is negative. The quadratic formula agrees: $\\frac{-8 + \\sqrt{64 + 4c}}{2} = -4 + \\sqrt{16 + c}$. Check with $c = 9$: the equation $x^2 + 8x = 9$ has solutions $1$ and $-9$, and $-4 + \\sqrt{25} = 1$; the wrong choices give $-1$, about $0.544$, and $9$.",
+   "traps": [
+    "Adds $16$ to the left side only, so $(x + 4)^2 = c$ -> $-4 + \\sqrt{c}$",
+    "Uses the whole coefficient $8$ instead of half of it, so $(x + 8)^2 = 64 + c$ -> $-8 + \\sqrt{64 + c}$",
+    "Reaches $(x + 4)^2 = 16 + c$ but moves the $4$ across without changing its sign, perhaps because the solution must be positive -> $4 + \\sqrt{16 + c}$"
+   ],
+   "why_this_level": "Level 2: complete the square (or use the quadratic formula and simplify), then choose the positive solution. The unknown constant means a graph does not give the answer directly, and each stage has a slip that lands on a choice.",
+   "unlike": "b-nonlinear-equations-0213 (open pull request) finds a number $c$ from a completed square; -0038 and -0509 hand over the form of the solutions and ask for a constant in it. b-nonlinear-equations-1001 solves a motion formula whose $t$-coefficient is a letter. c-nonlinear-equations-015 has numbers only. Do not add a story or a second constant.",
+   "review": {
+    "ok": true,
+    "note": "REPAIRED. The numerical version was a drill close to -0038 and -0509, and typing the choices into Desmos settled it. Now x^2 + 8x = c with c a constant. Checked at c = 2, 9, 20, 33: only the key matches the positive solution, and every wrong choice differs. Differs from -1001, where the letter is the x-coefficient and the quadratic formula is the route."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1018",
+   "replaces": "b-nonlinear-equations-0080",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn a comparison of two parts of a model into a quadratic equation and keep the positive solution",
+   "stem": "According to the model, what is the speed of the car, in miles per hour?",
+   "setup": "Prompt: When a car is traveling at $v$ miles per hour, a model gives the distance the car travels before the driver starts to brake as $v$ feet and the distance the car travels while braking as $\\frac{v^2}{20}$ feet. At a certain speed, the braking distance is $75$ feet greater than the distance traveled before the driver starts to brake. According to the model, what is this speed, in miles per hour? Free response. Answer 50. (The model is a common rule of thumb for a dry road; do not name a source.)",
+   "solution": "\"$75$ feet greater than\" compares the two distances, so $\\frac{v^2}{20} = v + 75$. Multiply by $20$: $v^2 = 20v + 1500$, or $v^2 - 20v - 1500 = 0$. Factor: $(v - 50)(v + 30) = 0$. A speed is positive, so $v = 50$. Check: the braking distance is $\\frac{2500}{20} = 125$ feet, the distance before braking is $50$ feet, and $125 - 50 = 75$.",
+   "traps": [
+    "Adds the two distances and sets the total equal to $75$: $v + \\frac{v^2}{20} = 75$ -> $30$",
+    "Sets the braking distance alone equal to $75$, so $v^2 = 1500$ -> about $38.7$",
+    "Gives the braking distance at that speed instead of the speed -> $125$"
+   ],
+   "why_this_level": "Level 2: one translation from words (a difference, not a total), then a quadratic that factors, then rejecting the negative solution. The usual \"total stopping distance\" reading gives the believable speed 30.",
+   "unlike": "b-two-variable-data-0197 and -0216 fit the constants of a stopping-distance model to data. b-nonlinear-equations-0519 (open pull request) puts a value into $0.1n^2 + 2n$ and asks for a difference in $n$. Here two parts of the model are compared, and the student writes the equation.",
+   "review": {
+    "ok": true,
+    "note": "v = 50 confirmed (125 - 50 = 75); reading it as a total gives 30. The rule of thumb is a standard one in mph and feet. One positive answer."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1019",
+   "replaces": "b-nonlinear-equations-0169",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve an equation with literal constants by seeing that $x - a$ and $a - x$ are opposites, without losing a solution",
+   "stem": "Which of the following gives the sum of the solutions to the equation, in terms of $a$ and $b$?",
+   "setup": "Prompt: $2x(x - a) = 5b(a - x)$ (displayed first). In the given equation, $a$ and $b$ are positive constants. Which of the following expressions gives the sum of the solutions to the equation? Choices: $a - \\frac{5b}{2}$ (KEY); $a + \\frac{5b}{2}$; $-\\frac{5b}{2}$; $2a - 5b$.",
+   "solution": "Since $a - x = -(x - a)$, the equation is $2x(x - a) = -5b(x - a)$. Move everything to one side and factor: $(x - a)(2x + 5b) = 0$. So $x = a$ or $x = -\\frac{5b}{2}$. Because $a > 0$ and $b > 0$, these are two different solutions, and their sum is $a - \\frac{5b}{2}$. Expanding gives the same result: $2x^2 + (5b - 2a)x - 5ab = 0$, with sum $-\\frac{5b - 2a}{2}$. Checked with $(a, b) = (1, 2), (3, 4), (7, 2), (5, 1)$.",
+   "traps": [
+    "Treats $a - x$ as the same factor as $x - a$, so the second solution comes out as $\\frac{5b}{2}$ -> $a + \\frac{5b}{2}$",
+    "Divides both sides by $x - a$ and loses the solution $x = a$ -> $-\\frac{5b}{2}$",
+    "Expands, then takes the opposite of the $x$-coefficient without dividing by the leading coefficient $2$ -> $2a - 5b$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, and the structure is hidden by the reversed subtraction. The shortcut that fails: canceling the matching brackets, which either loses $x = a$ or misses the sign change.",
+   "unlike": "b-nonlinear-equations-0246 (open pull request) expands $(x + a)(x - b) = -ab$ and factors out $x$. b-nonlinear-equations-0507 has a numerical common factor in the same order on both sides. b-nonlinear-equations-0068 is a sum with numbers only. Here the factor is reversed and the solutions are literal.",
+   "review": {
+    "ok": true,
+    "note": "Solutions a and -5b/2 confirmed symbolically. Both ways of canceling the brackets land on a choice. Level 3 is fair: literal constants and a hidden sign change."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1020",
+   "replaces": "c-nonlinear-equations-022",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Decide what condition on the constants leaves a radical equation with no real solution",
+   "stem": "If the equation has no real solution, which of the following must be true?",
+   "setup": "Prompt: $\\sqrt{2x + a} + b = 4$ (displayed first). In the given equation, $a$ and $b$ are constants. If the equation has no real solution, which of the following must be true? Choices: $a < 0$; $b < 4$; $b = 4$; $b > 4$ (KEY).",
+   "solution": "Isolate the radical: $\\sqrt{2x + a} = 4 - b$. A square root is never negative, and as $x$ varies, $2x + a$ takes every real value, so $\\sqrt{2x + a}$ takes every value that is $0$ or greater. The equation therefore has a solution whenever $4 - b \\ge 0$, namely $x = \\frac{(4 - b)^2 - a}{2}$, and has none exactly when $4 - b < 0$, that is, $b > 4$. The value of $a$ only changes where the solution is. For example, $a = -3$, $b = 1$ gives the solution $x = 6$, so $a < 0$ does not rule out a solution, and $a = 5$, $b = 6$ gives no solution although $a > 0$.",
+   "traps": [
+    "Thinks \"no real solution\" means a negative number under the radical, and blames the constant there -> $a < 0$",
+    "Knows the isolated radical must equal a negative number but writes that number as $b - 4$ -> $b < 4$",
+    "Thinks a square root cannot equal $0$, so a right side of $0$ gives no solution -> $b = 4$ (it gives $x = -\\frac{a}{2}$)"
+   ],
+   "why_this_level": "Level 3: two unknown constants and a condition to turn into an inequality. The shortcut that fails: looking only under the radical and choosing $a < 0$; $x$ can always make $2x + a$ positive, so $a$ does not matter.",
+   "unlike": "b-nonlinear-equations-0012 picks a numerical equation with no solution at a glance; b-nonlinear-equations-0153, -0181, -0225 and -0531 square a radical set equal to an expression in $x$ and study extraneous roots or the discriminant. Here nothing is squared, and the point is which constant matters. Do not add $b > 0$ or any other choice that $b > 4$ implies.",
+   "review": {
+    "ok": true,
+    "note": "No solution exactly when 4 - b < 0. b > 4 is the only condition that must hold; a < 0 fails with a = 5, b = 6. No other choice is implied by b > 4."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1021",
+   "replaces": "b-nonlinear-equations-0011",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Find an unknown constant in an absolute value equation from a condition on its two solutions",
+   "stem": "What is the value of $a$?",
+   "setup": "Prompt: In the equation $|2x - a| = 5a$, $a$ is a positive constant. If the product of the two solutions to the equation is $-54$, what is the value of $a$? Free response. Answer 3, no other accepted form needed.",
+   "solution": "Since $a > 0$, $5a$ is positive and there are two cases. $2x - a = 5a$ gives $2x = 6a$, so $x = 3a$. $2x - a = -5a$ gives $2x = -4a$, so $x = -2a$. The product is $(3a)(-2a) = -6a^2$. Then $-6a^2 = -54$, so $a^2 = 9$, and because $a$ is positive, $a = 3$. Check: $|2x - 3| = 15$ has solutions $9$ and $-6$, and $9(-6) = -54$.",
+   "traps": [
+    "Assumes the two solutions are opposites, $3a$ and $-3a$, so $-9a^2 = -54$ -> $\\sqrt{6}$, about $2.449$",
+    "Stops at $2x = 6a$ and $2x = -4a$ and multiplies those, so $-24a^2 = -54$ -> $1.5$",
+    "Gives the positive solution $x = 9$ instead of $a$ -> $9$"
+   ],
+   "why_this_level": "Level 3: an unknown constant on both sides, solutions written in terms of it, and then a condition turned into an equation. The shortcut that fails: taking the second solution as the opposite of the first, which is true only when the center is $0$.",
+   "unlike": "b-nonlinear-equations-0100 multiplies the solutions of an absolute value equation with numbers only; c-nonlinear-equations-034 (open pull request) finds a constant from a known solution and asks for the sum. Here no solution is given and both solutions depend on $a$.",
+   "review": {
+    "ok": true,
+    "note": "Solutions 3a and -2a, product -6a^2 = -54, so a = 3; |2x - 3| = 15 has solutions 9 and -6. The opposite-solutions shortcut fails."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1022",
+   "replaces": "b-nonlinear-equations-0123",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express the $y$-intercept of a line through two points of a parabola in terms of their $x$-coordinates",
+   "stem": "Which of the following gives the $y$-coordinate of the $y$-intercept of the line, in terms of $p$ and $q$?",
+   "setup": "Prompt: In the $xy$-plane, a line intersects the graph of $y = 2x^2$ at two points. The $x$-coordinates of these points are $p$ and $q$, where $p$ and $q$ are constants and $p \\ne q$. Which of the following gives the $y$-coordinate of the $y$-intercept of the line, in terms of $p$ and $q$? Choices: $-2pq$ (KEY); $-pq$; $2pq$; $2(p + q)$.",
+   "solution": "Let the line be $y = mx + c$. At the intersection points $2x^2 = mx + c$, so $2x^2 - mx - c = 0$, and its solutions are $p$ and $q$. A quadratic with leading coefficient $2$ and solutions $p$ and $q$ is $2(x - p)(x - q) = 2x^2 - 2(p + q)x + 2pq$. Match the constant terms: $-c = 2pq$, so $c = -2pq$. Slope route: $m = \\frac{2q^2 - 2p^2}{q - p} = 2(p + q)$, then $c = 2p^2 - 2(p + q)p = -2pq$. Check with $p = -1$, $q = 4$: the points $(-1, 2)$ and $(4, 32)$ give the line $y = 6x + 8$, and $-2(-1)(4) = 8$. Checked for four pairs. The explanation should show both routes briefly.",
+   "traps": [
+    "Uses $(x - p)(x - q)$ and forgets the leading coefficient $2$ -> $-pq$",
+    "Takes the constant term $2pq$ of the quadratic as the intercept, without the sign change from moving $c$ -> $2pq$",
+    "Finds the slope of the line and stops -> $2(p + q)$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, and two ideas are linked (an intersection as the solutions of a quadratic, and factored form). The shortcut that fails: reading the intercept as the plain product of the two $x$-coordinates, which misses the leading coefficient or the sign.",
+   "unlike": "b-nonlinear-equations-0208 (open pull request) finds a numerical slope through the intersections of two parabolas; b-nonlinear-equations-0191 uses the midpoint of the intersections with $y = x^2$; b-nonlinear-equations-0220 is given one intersection and numbers. No item asks for the intercept from two literal $x$-coordinates.",
+   "review": {
+    "ok": true,
+    "note": "Intercept -2pq confirmed symbolically by the slope route. The three wrong choices are distinct from it for general p and q. Level 3 is fair: literal constants, two linked ideas."
+   }
+  }
+ ]
+}

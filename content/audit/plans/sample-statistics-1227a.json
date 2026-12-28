@@ -1,0 +1,215 @@
+{
+ "topic": "sample-statistics",
+ "blueprints": [
+  {
+   "id": "b-sample-statistics-1001",
+   "replaces": "b-sample-statistics-0121",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Turn 'every plausible value of the population percent is above 50%' into an inequality in the sample count x and the sample size n, for a given margin of error.",
+   "stem": "Which inequality represents the condition that every plausible value for the percent of all the agency's riders who favor the new schedule is greater than $50\\%$?",
+   "setup": "A transit agency asked a random sample of $n$ of its riders, where $n > 300$, whether they favor a new weekend schedule, and $x$ of the riders in the sample said yes. The margin of error for the estimated percent of all the agency's riders who favor the schedule is $5$ percentage points. State that the plausible values run from the sample percent minus the margin of error to the sample percent plus the margin of error. Choices, in this form and in increasing order: $x > 0.45n$; $x > 0.50n$; $x > 0.50n + 5$; $x > 0.55n$. Key: $x > 0.55n$. Keep 'n > 300' (at n = 100 the choices 0.50n + 5 and 0.55n agree, and a 5-point margin needs a few hundred people) and keep 'represents the condition' (a weaker inequality is also true whenever the key is, so never write 'must be true').",
+   "solution": "As a decimal the sample percent is x/n and the margin is 0.05. The least plausible value is x/n - 0.05. Every plausible value is above 50% exactly when the least one is: x/n - 0.05 > 0.50, so x/n > 0.55 and x > 0.55n. Check with n = 400: the condition needs more than 220 yes answers; 0.50n + 5 would allow 212, and 212/400 = 53%, whose lowest plausible value is 48%.",
+   "traps": [
+    "Treats a majority of the sample as a majority of all riders and ignores the margin of error -> $x > 0.50n$",
+    "Adds the 5 percentage points as if it were 5 riders instead of 5% of n -> $x > 0.50n + 5$",
+    "Uses the greatest plausible value, x/n + 0.05 > 0.50, which only makes a majority possible -> $x > 0.45n$"
+   ],
+   "why_this_level": "Level 3: a condition to turn into an inequality, with the answer in terms of another constant, so there is no number to test directly. The shortcut that fails: 'more than half of the sample, plus 5', which mixes percentage points with people.",
+   "unlike": "0228 asks for a least whole number of remaining yes answers after a partial survey; 0129 picks an auditor from four numerical results; 0223 judges I/II/III statements. This one has no sample result at all, only n and x, and the percentage-point/person mix-up decides it.",
+   "review": {
+    "ok": true,
+    "note": "Checked the key by brute force for several n; the three wrong inequalities are not equivalent. Level 3 holds: a condition in n and x, and 'half plus 5' fails. Changed n > 100 to n > 300 so a 5-point margin is realistic and 0.50n + 5 stays clearly apart from 0.55n."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1002",
+   "replaces": "b-sample-statistics-0143",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Know that the size of the random sample, not the size of the population or the fraction of it sampled, is what mainly determines the margin of error.",
+   "stem": "Which of the following is most likely true about the margins of error for the two estimates?",
+   "setup": "A health researcher estimated the percent of adults who usually sleep at least $7$ hours a night in a town and in a state. She surveyed a random sample of $300$ of the town's $3{,}000$ adults and, separately, a random sample of $1{,}200$ of the state's $6{,}000{,}000$ adults. The two sample percents were about equal, and she used the same method to calculate both margins of error. Choices, all as 'The margin of error for ... , because ...': (1) 'The margin of error for the state is smaller, because more adults were surveyed in the state.' KEY; (2) 'The margin of error for the town is smaller, because a greater fraction of the town's adults were surveyed.'; (3) 'The margin of error for the town is smaller, because the town has fewer adults.'; (4) 'The two margins of error are about equal, because both samples were selected at random.'",
+   "solution": "With the same method and about the same sample percent, a larger random sample gives a smaller margin of error. 1,200 is greater than 300, so the state's margin is smaller. It does not matter that the 300 are 10% of the town and the 1,200 are only 0.02% of the state: as long as a sample is not most of its population, the population size has very little effect. (Computed for the planner only, at 35%: about 5.1 points for the town, even after allowing for the small population, and 2.7 for the state. Don't put a formula in the explanation.)",
+   "traps": [
+    "Judges the sample by the fraction of the population it covers, 10% against 0.02% -> 'town is smaller, because a greater fraction ... were surveyed'",
+    "Thinks a small population is in itself easier to estimate precisely -> 'town is smaller, because the town has fewer adults'",
+    "Thinks random selection fixes the margin of error whatever the sample size -> 'about equal, because both samples were selected at random'"
+   ],
+   "why_this_level": "Level 2: one concept, but two population sizes and two sampling fractions pull towards the wrong place, and three choices sound like good statistics.",
+   "unlike": "PR 0244 keeps the sample size equal and asks about one new survey; its key is 'the same'. 0037, 0054 and 0097 (cut) had one population, so the larger sample was the only thing to notice. Here the larger sample is the far smaller fraction, and the student has to choose which one counts.",
+   "review": {
+    "ok": true,
+    "note": "Margins about 5.1 points (town, with the small-population correction) and 2.7 (state), so the key is safe. Differs from 0244 because the larger sample is the smaller fraction. No change."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1003",
+   "replaces": "b-sample-statistics-0094",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Work out the direction in which a sampling plan pushes an estimate when the people it misses differ on the very quantity measured.",
+   "stem": "Which of the following best describes how the mean from this survey most likely compares with the actual mean for all adults in the city?",
+   "setup": "To estimate the mean number of hours that adults in a city work at a job each week, a researcher called randomly selected home phone numbers in the city at noon on weekdays. The researcher asked each adult who answered how many hours he or she works at a job in a typical week, recorded $0$ for each adult without a job, and used the mean of the answers as the estimate. State nothing about how many answered. Choices, parallel: (1) 'It is likely less than the actual mean, because adults who work long hours are less likely to be home to answer.' KEY; (2) 'It is likely greater than the actual mean, because adults who work long hours are less likely to be home to answer.'; (3) 'It is likely less than the actual mean, because only some of the adults in the city were called.'; (4) 'It is likely close to the actual mean, because the phone numbers were selected at random.'",
+   "solution": "Adults who are at work at noon on a weekday can't answer a home phone, and they tend to be the ones who work the most hours. The people who answer therefore include too many who work few hours or none, which pulls the sample mean below the city's mean. Choosing the numbers at random does not repair this, since who answers still depends on hours worked. Calling only some adults makes an estimate vary, but it does not push it in one direction.",
+   "traps": [
+    "Sees who is missing but reverses the effect, as if missing long hours raised the mean -> 'likely greater ..., because adults who work long hours are less likely to be home'",
+    "Thinks a sample mean falls short of the population mean just because a sample is only part of the population -> 'likely less ..., because only some of the adults in the city were called'",
+    "Stops at the words 'randomly selected' -> 'likely close ..., because the phone numbers were selected at random'"
+   ],
+   "why_this_level": "Level 2: two linked steps (who is missed, then which way that moves the mean). One wrong choice has the right reason with the wrong direction and another has the right direction with the wrong reason.",
+   "unlike": "0109 is about members who attend an observing night (keen volunteers, estimate too high); 0111 is about net mesh and fish length (too high, stated in the stem). This one goes too low, the cause is the time of the call and is not stated, and the selection of numbers was random.",
+   "review": {
+    "ok": true,
+    "note": "One defensible direction; the random numbers don't repair who answers. Added that adults without a job are recorded as 0 hours, so the mean plainly covers all adults."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1004",
+   "replaces": "b-sample-statistics-0096",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Read a frequency table of a random sample, combine the rows that meet an 'at least' condition, and scale to the population.",
+   "stem": "Based on the sample, what is the best estimate of the number of the school's students who ate breakfast on at least $3$ of the $5$ days?",
+   "setup": "Put this table in `passage` in pipe format:\n| Number of days | Number of students |\n| 0 | 6 |\n| 1 | 10 |\n| 2 | 12 |\n| 3 | 14 |\n| 4 | 16 |\n| 5 | 22 |\nPrompt: A high school has $1{,}360$ students. A random sample of $80$ of these students was asked on how many of the last $5$ school days they ate breakfast. The table summarizes the results. Then the stem.",
+   "solution": "'At least 3' means 3, 4 or 5 days: 14 + 16 + 22 = 52 students in the sample. 52/80 = 0.65, and 0.65 x 1,360 = 884. The sample counts add to 80, as stated. Answer: 884, no other accepted form.",
+   "traps": [
+    "Reads 'at least 3' as 'more than 3': (16 + 22)/80 x 1,360 -> 646",
+    "Uses only the row for 3 days: 14/80 x 1,360 -> 238",
+    "Counts the students in the sample and never scales up -> 52 (reading it as 'at most 3' gives 714)"
+   ],
+   "why_this_level": "Level 2: two steps, choosing the rows and then scaling, and the common slip on 'at least' gives a believable number.",
+   "unlike": "0231 uses a frequency list to recover a mean and split a group; the cut 0213 found a mean from a list. b-probability-0009 and 0162 stop at a probability inside the table. No live question here scales up a cumulative group from a frequency table.",
+   "review": {
+    "ok": true,
+    "note": "Counts add to 80; 52/80 x 1,360 = 884; wrong entries 646, 238, 714 and 52 confirmed. Fixed 'sample ... was asked'."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1005",
+   "replaces": "b-sample-statistics-0092",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Correct an estimate after finding that some of the sample is not in the population of interest: both the count and the sample size change.",
+   "stem": "Based on the sample, what is the best estimate of the percent of the clinic's adult patients who exercise at least $3$ days a week?",
+   "setup": "A clinic wants to estimate the percent of its adult patients who exercise at least $3$ days a week. It asked $250$ patients selected at random from its list of all patients, and $90$ of them said they do. The clinic then noticed that $50$ of the $250$ patients are not adults and that $10$ of those $50$ were among the patients who said they do. Choices in increasing order: $32\\%$; $36\\%$; $40\\%$ KEY; $45\\%$.",
+   "solution": "The question is about adult patients, so all 50 patients who are not adults have to leave the sample. That leaves 250 - 50 = 200 adults, and 90 - 10 = 80 of them said yes. 80/200 = 40%. Adults picked at random from the full list are still a random sample of the adult patients, so 40% is a fair estimate.",
+   "traps": [
+    "Leaves everyone in: 90/250 -> 36%",
+    "Takes the 10 out of the yes answers but keeps 250 as the sample size: 80/250 -> 32%",
+    "Takes the 50 out of the sample size but keeps all 90 yes answers: 90/200 -> 45%"
+   ],
+   "why_this_level": "Level 2: two adjustments to make before dividing, and each single slip gives one of the choices. No arithmetic is hard.",
+   "unlike": "0200 works backwards to the number of surveys not returned; 0204 is handed a sample of the right group and a wrong population; 0226 divides by a stated subgroup. Here the student has to remove a group from the numerator and the denominator.",
+   "review": {
+    "ok": true,
+    "note": "80/200 = 40%; 32, 36 and 45 each come from one slip. Removed 'the patients in the sample who are adults' from the stem, because it told the student what to do; the answer is still unique. Builder: keep the new stem."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1006",
+   "replaces": "b-sample-statistics-0110",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "See that each member of a random sample of n stands for N/n members of the population, so a change in the sample count changes the population estimate by a fixed amount.",
+   "stem": "By how much does this correction increase the estimated number of the hospital's employees who have completed the course?",
+   "setup": "A hospital has $4{,}800$ employees. To estimate how many of them have completed an online safety course, a manager asked a random sample of $160$ employees and used the results to calculate an estimate. The manager later found that $3$ of the employees in the sample had answered 'yes' but were recorded as 'no', and corrected the results. Then the stem. Never give the original number of yes answers.",
+   "solution": "The estimate is (yes answers / 160) x 4,800, which is 30 x (yes answers): each person in the sample stands for 4,800/160 = 30 employees. The correction adds 3 to the yes answers and leaves the sample size at 160, so the estimate rises by 3 x 30 = 90, whatever the first count was. Check with an invented first count: 40 yes gives 1,200 and 43 yes gives 1,290. Answer: 90.",
+   "traps": [
+    "Gives the change in the sample, not in the estimate for all employees -> 3",
+    "Finds how many employees one person stands for and stops -> 30",
+    "Gives the change in the estimated percent, 3/160 = 1.875% -> 1.875"
+   ],
+   "why_this_level": "Level 2: the arithmetic is two steps, but the first count is missing, and the student has to notice that it isn't needed.",
+   "unlike": "0002, 0010 and 0052 scale a known sample count or work backwards from an estimate. 0232 and PRs 0249, 0258 and 0261 change the population after the survey; here the population is fixed and only the recorded sample changes, with no margin of error.",
+   "review": {
+    "ok": true,
+    "note": "3 x 4,800/160 = 90 for any first count. The missing first count makes it more than a scale-up. No change."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1007",
+   "replaces": "b-sample-statistics-0054",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Explain why two properly drawn random samples from one population give different estimates.",
+   "stem": "Which of the following is the most likely reason that the two results are different?",
+   "setup": "In the same week, two researchers each surveyed a random sample of $400$ adults from the same city. Each asked whether the adult had visited a dentist in the past year. In the first sample, $61\\%$ said yes. In the second sample, $63\\%$ said yes. Choices, similar in length: (1) 'Two random samples from the same population usually include different people.' KEY; (2) 'At least one of the two samples must not have been selected at random.'; (3) 'The percent of the city's adults who had visited a dentist rose by $2$ percentage points.'; (4) 'The two samples were drawn from two different populations of adults.' Don't mention margin of error anywhere in the stem.",
+   "solution": "Each researcher surveyed a different random group of 400 adults, so the sample percents are expected to differ a little even when nobody makes a mistake and nothing in the city changes. The stem says that both samples were random, that both came from the same city and that both were taken in the same week, which rules out the other three reasons.",
+   "traps": [
+    "Expects correct random samples to agree exactly, so sees a mistake -> 'At least one of the two samples must not have been selected at random'",
+    "Treats each sample percent as the exact city percent, so a different result means the city changed -> 'The percent of the city's adults ... rose by 2 percentage points'",
+    "Thinks one population can give only one result, and misses 'the same city' -> 'The two samples were drawn from two different populations of adults'"
+   ],
+   "why_this_level": "Level 1: one idea, no calculation, and the stem's own words rule out each wrong choice.",
+   "unlike": "0108 compares two samples of different sizes and asks which is more precise ('one must contain an error' is only a wrong choice there). 0046 and 0122 ask what a margin of error accounts for. 0172 (level 3) has ranges that don't meet. This asks for the reason itself, with equal sample sizes and no margin.",
+   "review": {
+    "ok": true,
+    "note": "One defensible reason; same week, same city and random selection rule out the others. Easy and conceptual, and distinct from 0108. Keep all four choices about the same length."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1008",
+   "replaces": "b-sample-statistics-0031",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Read a sample result from a table, find the sample size by adding the column, and scale to the population.",
+   "stem": "Based on the sample, what is the best estimate of the number of last month's visits that were about a parking permit?",
+   "setup": "Put this table in `passage` in pipe format, with no total row:\n| Main reason for visit | Number of visits |\n| Building permit | 42 |\n| Parking permit | 54 |\n| Property tax | 30 |\n| Other | 24 |\nPrompt: There were $3{,}600$ visits to a city hall service counter last month. The table shows the main reason for each visit in a random sample of these visits. Then the stem. Don't state the sample size.",
+   "solution": "The sample has 42 + 54 + 30 + 24 = 150 visits. The parking permit share is 54/150 = 0.36, and 0.36 x 3,600 = 1,296. Answer: 1296, no other accepted form.",
+   "traps": [
+    "Reads the count 54 as 54%: 0.54 x 3,600 -> 1944",
+    "Splits the visits evenly among the four reasons: 3,600/4 -> 900",
+    "Stops at the count in the table and never scales up -> 54"
+   ],
+   "why_this_level": "Level 1: a routine scale-up with one clear decision, noticing that the sample size is the sum of the column.",
+   "unlike": "0002, 0010 and 0021 state the sample count and the sample size in a sentence. b-two-variable-data-0098 has a two-way table with totals shown. Here the data are in a one-way table and the student builds the denominator.",
+   "review": {
+    "ok": true,
+    "note": "Column sums to 150; 54/150 x 3,600 = 1,296; trap values confirmed. Distinct from 1004: one row with an unstated total, not a cumulative group. No change."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1009",
+   "replaces": "b-sample-statistics-0082",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Judge a claimed population mean that lies within the margin of error: plausible, but neither proved nor ruled out.",
+   "stem": "Which of the following best describes the chief's claim, based on the sample?",
+   "setup": "A fire department recorded the response time for each call in a random sample of last year's emergency calls. Based on the sample, the mean response time for all of last year's calls was estimated to be $7.4$ minutes, with a margin of error of $0.6$ minute. The fire chief claims that the mean response time for all of last year's calls was $7.0$ minutes. Choices: (1) 'It is plausible, because $7.0$ is within $0.6$ minute of $7.4$.' KEY; (2) 'It is proved true, because $7.0$ is within $0.6$ minute of $7.4$.'; (3) 'It is not plausible, because the estimate was $7.4$, not $7.0$.'; (4) 'It cannot be judged, because only some of the calls were in the sample.' Keep all four in the form 'It is ..., because ...' and about the same length.",
+   "solution": "The plausible values for the mean of all calls run from 7.4 - 0.6 = 6.8 to 7.4 + 0.6 = 8.0 minutes. 7.0 is in that range, so the claim agrees with the sample. The sample does not prove it, since 7.3 or 7.8 would agree just as well. The mean of all calls need not equal the sample mean, and judging a whole group from a random part of it is what the margin of error is for.",
+   "traps": [
+    "Goes from 'fits the sample' to 'shown to be so' -> 'It is proved true, because 7.0 is within 0.6 minute of 7.4'",
+    "Treats the sample mean as the exact mean of all calls and ignores the margin of error -> 'It is not plausible, because the estimate was 7.4, not 7.0'",
+    "Thinks a sample says nothing about the calls left out -> 'It cannot be judged, because only some of the calls were in the sample'"
+   ],
+   "why_this_level": "Level 1: one comparison (0.4 is less than 0.6) and one idea, what 'plausible' means. Two choices share the same true reason, so the strength of the wording decides.",
+   "unlike": "0041 asks which of four numbers is plausible. 0160, 0223, 0257 and PR 0260 set a goal or threshold ('less than', 'more than') against a range at level 3. Here the claim is a single value and the choices test how strong a conclusion can be, with the interval arithmetic kept trivial.",
+   "review": {
+    "ok": true,
+    "note": "Range 6.8 to 8.0 contains 7.0, so only 'plausible' stands. Reworded so the margin of error belongs to the estimate, and matched the choices and traps to it."
+   }
+  },
+  {
+   "id": "b-sample-statistics-1010",
+   "replaces": "b-sample-statistics-0011",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Say what the product (sample proportion)(population size) means in context: an estimate, for the whole population, of the number with the property.",
+   "stem": "Which of the following is the best interpretation of $960$ in this context?",
+   "setup": "A city has $4{,}000$ employees. In a random sample of $150$ of these employees, $36$ said they carpool to work. An analyst used the sample to calculate $\\frac{36}{150}(4{,}000) = 960$. Choices, parallel noun phrases: (1) 'The estimated number of the city's $4{,}000$ employees who carpool to work' KEY; (2) 'The exact number of the city's $4{,}000$ employees who carpool to work'; (3) 'The estimated number of the city's $4{,}000$ employees who do not carpool to work'; (4) 'The estimated number of the $3{,}850$ employees not in the sample who carpool to work'.",
+   "solution": "36/150 = 0.24 is the fraction of the sample that carpools. Multiplying it by 4,000 applies that fraction to all of the city's employees, so 960 is an estimate of how many of the 4,000 carpool. It is not exact, because only 150 people were asked. The estimate of those who do not carpool would be (114/150)(4,000) = 3,040, and the estimate for only the 3,850 people outside the sample would be (36/150)(3,850) = 924.",
+   "traps": [
+    "Forgets that a result from a sample is only an estimate -> 'The exact number of the city's 4,000 employees who carpool to work'",
+    "Loses track of which group the 36 counts -> 'The estimated number of the city's 4,000 employees who do not carpool to work'",
+    "Thinks the scaled-up number covers only the people who were not asked -> 'The estimated number of the 3,850 employees not in the sample who carpool to work'"
+   ],
+   "why_this_level": "Level 1: the calculation is done for the student; the one decision is what the result counts and whether it is exact.",
+   "unlike": "0021 gives four expressions and asks which one finds the estimate; 0002 asks for the number; 0061 separates sample from population for a percent with a margin of error. No question here gives the finished calculation and asks what it means.",
+   "review": {
+    "ok": true,
+    "note": "960, 3,040 and 924 confirmed; only the key names the right group and calls it an estimate. Smoothed 'number of all 4,000 employees who' in the choices and traps."
+   }
+  }
+ ]
+}

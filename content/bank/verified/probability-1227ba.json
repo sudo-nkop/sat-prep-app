@@ -1,0 +1,131 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-1012",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "prompt": "Last week, a radio station played $n$ songs, and $85$ of these songs were requested by listeners, where $n > 85$. One of the $n$ songs is selected at random. Which expression represents the probability that the selected song was NOT requested by a listener?",
+   "choices": {
+    "A": "$\\frac{85}{n}$",
+    "B": "$\\frac{85}{n-85}$",
+    "C": "$\\frac{n-85}{n}$",
+    "D": "$\\frac{n-85}{85}$"
+   },
+   "answer": "C",
+   "explanation": "The song is selected from all $n$ songs, so the denominator is $n$. The numerator is the number of songs that were not requested. Since $85$ of the $n$ songs were requested, the other $n - 85$ were not. The probability is $\\frac{n-85}{n}$. To check with a number, let $n = 340$: then $255$ songs were not requested, and $\\frac{255}{340} = \\frac{3}{4}$, which fits with $\\frac{85}{340} = \\frac{1}{4}$ of the songs being requested.",
+   "rationales": {
+    "A": "This is the probability that the selected song was requested by a listener. The question asks about a song that was not requested.",
+    "B": "This divides the requested songs by the songs that were not requested. The numerator counts the wrong songs, and the denominator leaves out the requested songs instead of counting all $n$.",
+    "D": "This has the right numerator but divides by the $85$ requested songs instead of all $n$ songs. It compares one part with the other part, so it can even be greater than $1$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "passage": "| Type of repair | Number of repairs |\n| Tires | 25 |\n| Brakes | 20 |\n| Chain | 16 |\n| Gears | 15 |\n| Lights | 4 |",
+   "prompt": "A bicycle shop made the repairs shown in the table last week. Each repair was exactly one of the five types. One of these repairs will be selected at random. For which type of repair is the probability that the selected repair is of that type equal to $\\frac{1}{4}$?",
+   "choices": {
+    "A": "Tires",
+    "B": "Brakes",
+    "C": "Chain",
+    "D": "Lights"
+   },
+   "answer": "B",
+   "explanation": "A probability of $\\frac{1}{4}$ means that the type makes up one-fourth of all the repairs, so find the total first: $25 + 20 + 16 + 15 + 4 = 80$. One-fourth of $80$ is $20$, and the table shows $20$ brake repairs, so the probability for brakes is $\\frac{20}{80} = \\frac{1}{4}$. The count to look for is not $25$, because the total is $80$, not $100$.",
+   "rationales": {
+    "A": "The count $25$ would give $\\frac{1}{4}$ only if there were $100$ repairs. There were $80$, so the probability for tires is $\\frac{25}{80} = \\frac{5}{16}$.",
+    "C": "Comparing the $16$ chain repairs with the $64$ other repairs gives $\\frac{16}{64} = \\frac{1}{4}$, but a probability uses all $80$ repairs: $\\frac{16}{80} = \\frac{1}{5}$.",
+    "D": "The $4$ in the denominator of $\\frac{1}{4}$ is not the number of repairs to look for. The probability for lights is $\\frac{4}{80} = \\frac{1}{20}$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A circle graph shows the topics of all the calls a city help line received in one month. Each call was about exactly one topic, and the area of each sector is proportional to the number of calls about that topic. The sector for calls about noise has a central angle of $72^\\circ$. If one of these calls is selected at random, what is the probability that the call was about noise?",
+   "answer": "1/5",
+   "accept": [
+    "0.2",
+    ".2"
+   ],
+   "explanation": "The whole circle measures $360^\\circ$ and represents all the calls. The sector for noise is $\\frac{72}{360} = \\frac{1}{5}$ of the circle, so $\\frac{1}{5}$ of the calls were about noise. The probability is $\\frac{1}{5}$, or $0.2$. The number of calls isn't needed. Note that $72$ is a number of degrees out of $360$, not a percent, so $0.72$ is not the probability.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 2,
+   "prompt": "A theater sold three types of tickets for a play: adult, student, and senior. A bar graph shows the number of tickets of each type that were sold, and its vertical axis starts at $0$. The bar for student tickets and the bar for senior tickets have the same height. The bar for adult tickets is $3$ times as tall as each of the other two bars. If one of the tickets sold for the play is selected at random, what is the probability that it is an adult ticket?",
+   "choices": {
+    "A": "$\\frac{1}{5}$",
+    "B": "$\\frac{1}{3}$",
+    "C": "$\\frac{3}{5}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "C",
+   "explanation": "Because the vertical axis starts at $0$, the heights of the bars are proportional to the numbers of tickets. Let each shorter bar represent $1$ part. Then the adult bar represents $3$ parts, and all the tickets together make $3 + 1 + 1 = 5$ parts. The probability of selecting an adult ticket is $\\frac{3}{5}$. For example, $90$ adult, $30$ student, and $30$ senior tickets give $\\frac{90}{150} = \\frac{3}{5}$. Both shorter bars must be counted in the total.",
+   "rationales": {
+    "A": "This is the probability of selecting a student ticket, or of selecting a senior ticket. Each of those bars is $1$ of the $5$ parts, while the adult bar is $3$ parts.",
+    "B": "This treats the three ticket types as equally likely because there are three bars. The adult bar is taller, so an adult ticket is more likely than either other type.",
+    "D": "This counts only one of the shorter bars in the total: $\\frac{3}{3+1}$. The student tickets and the senior tickets both belong in the total, which is $5$ parts."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A small hotel has rooms on exactly two floors. The first floor has $15$ rooms, and $6$ of them have a balcony. The second floor has $25$ rooms, and $4$ of them have a balcony. If one of the hotel's rooms is selected at random, what is the probability that the room has a balcony?",
+   "answer": "1/4",
+   "accept": [
+    "0.25",
+    ".25"
+   ],
+   "explanation": "The room is selected from the whole hotel, so combine the two floors before dividing. There are $15 + 25 = 40$ rooms in all, and $6 + 4 = 10$ of them have a balcony. The probability is $\\frac{10}{40} = \\frac{1}{4}$. Adding $\\frac{6}{15}$ and $\\frac{4}{25}$, or averaging them, doesn't work: each of those fractions describes only one floor, and the floors have different numbers of rooms.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-1017",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "In a certain valley, $64$ farms grow barley. Of these $64$ farms, $24$ also grow oats. Which of the following additional pieces of information is sufficient to determine the probability that a farm selected at random from the valley's farms that grow oats also grows barley?",
+   "choices": {
+    "A": "The number of farms in the valley that grow oats but do not grow barley",
+    "B": "The number of farms in the valley that grow barley but do not grow oats",
+    "C": "The number of farms in the valley, including farms that grow neither crop",
+    "D": "The number of farms in the valley that grow neither barley nor oats"
+   },
+   "answer": "A",
+   "explanation": "The farm is selected from the farms that grow oats, so the probability is the number of farms that grow both crops divided by the number of farms that grow oats. The farms that grow oats are the $24$ that also grow barley and the ones that grow oats but not barley. Only this second number is missing. If it were $30$, for example, the probability would be $\\frac{24}{24+30} = \\frac{4}{9}$. The $64$ barley farms are not the denominator here, because the selection is not made from the barley farms.",
+   "rationales": {
+    "B": "This number is already known: $64 - 24 = 40$. It completes the group of barley farms, but the selection is made from the farms that grow oats.",
+    "C": "The total would be the denominator only if the farm were selected from all the farms. Subtracting $64$ from it leaves the farms that grow only oats and the farms that grow neither crop mixed together.",
+    "D": "Farms that grow neither crop are not among the farms that grow oats. Without the total number of farms, this number says nothing about how many farms grow oats."
+   },
+   "source": "original"
+  }
+ ]
+}

@@ -53,20 +53,20 @@
    "domain": "algebra",
    "topic": "linear-systems",
    "difficulty": 3,
-   "prompt": "$ax + 2y = 14$\n$3x + by = 27$\n\nSam and Mia were each given the system above with the same specific values of the constants $a$ and $b$. Sam copied the value of $a$ incorrectly but copied everything else correctly, and he correctly solved his system to get $(-6, 9)$. Mia copied the value of $b$ incorrectly but copied everything else correctly, and she correctly solved her system to get $(5, 2)$. If $(x, y)$ is the solution to the original system, what is the value of $x - y$?",
-   "explanation": "Sam's error was in the first equation, so his point satisfies the correct second equation: $3(-6) + 9b = 27$, giving $b = 5$. Mia's error was in the second equation, so her point satisfies the correct first equation: $5a + 2(2) = 14$, giving $a = 2$. The original system is $2x + 2y = 14$ and $3x + 5y = 27$. From the first, $x = 7 - y$; then $21 - 3y + 5y = 27$, so $y = 3$ and $x = 4$. Thus $x - y = 1$.",
+   "prompt": "$ax + 2y = 14$\n$3x + by = 27$\n\nIn the given system of equations, $a$ and $b$ are constants. In the $xy$-plane, the graph of the first equation passes through the point $(5, 2)$, and the graph of the second equation passes through the point $(-6, 9)$. If $(x, y)$ is the solution to the system, what is the value of $x - y$?",
+   "explanation": "A point on a graph satisfies its equation. Substituting $(5, 2)$ into the first equation gives $5a + 2(2) = 14$, so $a = 2$. Substituting $(-6, 9)$ into the second equation gives $3(-6) + 9b = 27$, so $b = 5$. The system is $2x + 2y = 14$ and $3x + 5y = 27$. From the first equation, $x = 7 - y$; then $21 - 3y + 5y = 27$, so $y = 3$ and $x = 4$. Thus $x - y = 1$.",
    "source": "original",
    "choices": {
     "A": "$7$",
     "B": "$1$",
     "C": "$3$",
-    "D": "$-15$"
+    "D": "$13$"
    },
    "answer": "B",
    "rationales": {
-    "A": "This is the value of $x + y$ for the original solution $(4, 3)$; the question asks for the difference $x - y$.",
-    "C": "This is $x - y$ for Mia's point $(5, 2)$, which solves her miscopied system, not the original one.",
-    "D": "This is $x - y$ for Sam's point $(-6, 9)$, which satisfies only the equation he copied correctly."
+    "A": "This is the value of $x + y$ for the solution $(4, 3)$; the question asks for the difference $x - y$.",
+    "C": "This is $x - y$ for the point $(5, 2)$, which lies on the graph of the first equation only, so it is not the solution to the system.",
+    "D": "This drops the negative sign when substituting $(-6, 9)$, writing $18 + 9b = 27$ and getting $b = 1$ instead of $b = 5$. The system $2x + 2y = 14$ and $3x + y = 27$ then gives $(10, -3)$ and a difference of $13$."
    }
   },
   {
@@ -141,7 +141,7 @@
    "answer": "B",
    "rationales": {
     "A": "This is the share each friend pays in the original plan, not the total amount of the bill.",
-    "C": "This is the share each person would pay if 1 friend left, a neighbouring quantity, not the total bill.",
+    "C": "This is the share each person would pay if 1 friend left, a neighboring quantity, not the total bill.",
     "D": "This is the share each person would pay if 2 more friends joined, not the total amount of the bill."
    }
   },
@@ -151,7 +151,7 @@
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "In the $xy$-plane, the graphs of $y = ax + 5$ and $y = 3ax - 7$, where $a$ is a nonzero constant, intersect at the point $(p, q)$. What is the value of $q$?",
    "explanation": "At the intersection, $ap + 5 = 3ap - 7$, so $2ap = 12$ and $ap = 6$. Neither $a$ nor $p$ can be found separately, but they are not needed: $q = ap + 5 = 6 + 5 = 11$. (Check with the second equation: $3(6) - 7 = 11$.) This holds for every nonzero value of $a$.",
    "source": "original",
@@ -214,7 +214,7 @@
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "A ferry charges $\\$12$ for each car and $\\$30$ for each truck. On one crossing, the ferry carried only cars and trucks and collected $\\$1{,}020$ in fares. If 10 of the cars on that crossing had been trucks instead, the total fare collected from trucks would have equaled the total fare collected from cars. How many trucks did the ferry carry on that crossing?",
    "explanation": "Let $c$ and $t$ be the numbers of cars and trucks. The fares give $12c + 30t = 1{,}020$. If 10 cars had been trucks, there would be $c - 10$ cars and $t + 10$ trucks, and the two fare totals would be equal: $30(t + 10) = 12(c - 10)$, which simplifies to $12c - 30t = 420$. Adding this to the first equation gives $24c = 1{,}440$, so $c = 60$. Then $30t = 1{,}020 - 720 = 300$, so $t = 10$. Check: in the hypothetical, $30(20) = 600 = 12(50)$.",
    "source": "original",
@@ -404,7 +404,7 @@
    "section": "math",
    "domain": "algebra",
    "topic": "linear-systems",
-   "difficulty": 2,
+   "difficulty": 3,
    "prompt": "An orchard has 280 trees, each of which is an apple tree or a pear tree. Of the apple trees, $30\\%$ are certified organic, and of the pear trees, $60\\%$ are certified organic. Pear trees make up $25\\%$ of the certified organic trees. How many of the orchard's trees are certified organic?",
    "explanation": "Let $a$ and $p$ be the numbers of apple and pear trees, so $a + p = 280$. The organic trees number $0.3a + 0.6p$, and the organic pear trees, $0.6p$, are $25\\%$ of them: $0.6p = 0.25(0.3a + 0.6p)$. This gives $0.6p = 0.075a + 0.15p$, so $0.45p = 0.075a$, or $a = 6p$. Then $7p = 280$, so $p = 40$ and $a = 240$. The number of organic trees is $0.3(240) + 0.6(40) = 72 + 24 = 96$ (check: $\\frac{24}{96} = 25\\%$).",
    "source": "original",

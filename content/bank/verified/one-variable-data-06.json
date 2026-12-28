@@ -1,19 +1,6 @@
 {
  "questions": [
   {
-   "id": "b-one-variable-data-0151",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A new phone app received ratings from 1 to 5 stars. The table shows how many users gave each rating, where $k$ is a positive integer.\n\n| Rating (stars) | Number of users |\n| 1 | 2 |\n| 2 | 3 |\n| 3 | $k$ |\n| 4 | 10 |\n| 5 | 5 |\n\nIf the mean rating is 3.5 stars, what is the value of $k$?",
-   "answer": "6",
-   "explanation": "There are $20 + k$ ratings. Their sum is $1(2) + 2(3) + 3k + 4(10) + 5(5) = 73 + 3k$. Setting the mean equal to 3.5 gives $\\frac{73 + 3k}{20 + k} = 3.5$, so $73 + 3k = 70 + 3.5k$, which gives $0.5k = 3$ and $k = 6$. Check: $\\frac{91}{26} = 3.5$."
-  },
-  {
    "id": "b-one-variable-data-0152",
    "tier": "bank",
    "section": "math",
@@ -56,7 +43,7 @@
    "rationales": {
     "A": "This is the range, $98 - 52 = 46$; the interquartile range is the difference between the quartiles, $83 - 64 = 19$.",
     "C": "The five-number summary gives the median, not the mean; the mean depends on the exact scores and could be above or below 75.",
-    "D": "A wider span of scores does not mean more students; the median splits the students into two equal-sized halves regardless of the spans."
+    "D": "The median is the 11th of the 21 scores in order, with 10 scores before it and 10 after it, so the summary does not show that more students are in the upper part than in the lower part."
    }
   },
   {
@@ -71,29 +58,6 @@
    "prompt": "A data set consists of 5 different positive integers. The median of the data set is 12, and the mean is 10. What is the greatest possible value of the largest integer in the data set?",
    "answer": "22",
    "explanation": "The sum of the 5 integers is $5 \\times 10 = 50$. In order, they are $a < b < 12 < d < e$. To make $e$ as large as possible, make the others as small as possible: $a = 1$, $b = 2$, and $d = 13$. Then $e = 50 - (1 + 2 + 12 + 13) = 22$. These values are different positive integers with median 12 and mean 10, so 22 is the greatest possible value."
-  },
-  {
-   "id": "b-one-variable-data-0155",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "prompt": "The five-number summary of the delivery times, in minutes, for 100 orders from a restaurant is: minimum 10, first quartile 25, median 40, third quartile 55, and maximum 120. The restaurant calls a delivery time unusually long if it is greater than the third quartile plus 1.5 times the interquartile range. Delivery times greater than which value are unusually long?",
-   "choices": {
-    "A": "45",
-    "B": "85",
-    "C": "100",
-    "D": "220"
-   },
-   "answer": "C",
-   "explanation": "The interquartile range is $55 - 25 = 30$. One and a half times that is $1.5 \\times 30 = 45$. Adding this to the third quartile gives $55 + 45 = 100$. So delivery times greater than 100 minutes are unusually long; the maximum of 120 minutes is one of them.",
-   "rationales": {
-    "A": "This is only 1.5 times the interquartile range, $1.5 \\times 30$; it still needs to be added to the third quartile.",
-    "B": "This adds 1.5 times the interquartile range to the median, 40, instead of to the third quartile, 55.",
-    "D": "This uses 1.5 times the range, $1.5 \\times 110$, instead of 1.5 times the interquartile range."
-   }
   },
   {
    "id": "b-one-variable-data-0156",
@@ -150,9 +114,9 @@
     "D": "Replacing 50 with 30"
    },
    "answer": "D",
-   "explanation": "Compare the population standard deviations. The original is $\\sqrt{200} \\approx 14.1$. Removing 10 gives 20, 30, 40, 50 with standard deviation $\\sqrt{125} \\approx 11.2$. Adding 30 gives a standard deviation of $\\sqrt{1{,}000/6} \\approx 12.9$. Replacing 50 with 30 gives 10, 20, 30, 40, 30, with mean 26 and standard deviation $\\sqrt{104} \\approx 10.2$, the smallest. Adding 5 to each value leaves it at 14.1. (Sample standard deviations give the same order.)",
+   "explanation": "Adding 5 to every value shifts the data without changing the spread, and adding a 30 leaves both extremes, 10 and 50, in place. The other two changes each take out an extreme value. Removing 10 leaves 20, 30, 40, 50. Replacing 50 with 30 leaves 10, 20, 30, 30, 40: four values spaced exactly like 20, 30, 40, 50, plus a second 30 close to their middle. That extra value near the middle lowers the typical distance from the mean, so replacing 50 with 30 gives the smallest standard deviation. A calculator confirms it: the population standard deviations are about 14.1 for adding 5, 12.9 for adding 30, 11.2 for removing 10, and 10.2 for replacing 50 with 30. (Sample standard deviations give the same order.)",
    "rationales": {
-    "A": "Removing one extreme value does reduce the spread, but the remaining values 20 through 50 are still evenly spread over a range of 30.",
+    "A": "This gives the second-smallest standard deviation. The values 20, 30, 40, 50 are spaced just like 10, 20, 30, 40, but replacing 50 with 30 also puts a second 30 near the middle, which lowers the standard deviation further.",
     "B": "Adding a value at the mean reduces the standard deviation somewhat, but the extreme values 10 and 50 both remain in the data.",
     "C": "Adding the same amount to every value shifts the data without changing the distances between values, so the standard deviation does not change at all."
    }
@@ -167,7 +131,7 @@
    "source": "original",
    "prompt": "Two groups of 8 students each recorded how many hours they volunteered last month.\n\nGroup 1: 2, 2, 2, 2, 8, 8, 8, 8\nGroup 2: 2, 3, 4, 5, 5, 6, 7, 8\n\nWhich of the following statements about the standard deviations of the two data sets is true?",
    "choices": {
-    "A": "The standard deviation of group 1 is greater, because all of its values are as far from the mean as possible.",
+    "A": "The standard deviation of group 1 is greater, because its values are typically farther from the mean.",
     "B": "The standard deviations are equal, because the two data sets have the same range.",
     "C": "The standard deviations are equal, because the two data sets have the same mean.",
     "D": "The standard deviation of group 2 is greater, because it has more different values."
@@ -225,19 +189,6 @@
     "B": "Two random samples from the same population usually give somewhat different results by chance, and these intervals overlap.",
     "C": "The difference between 38% and 41% has little effect; the margin of error shrinks mainly because the sample size is four times as large."
    }
-  },
-  {
-   "id": "b-one-variable-data-0162",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "type": "free-response",
-   "prompt": "A forest contains 18,000 pine trees. Foresters examined a random sample of 250 of these trees and found that 15% of them had a fungal infection. The margin of error for this estimate is 4 percentage points. Based on these results, what is the greatest plausible number of infected pine trees in the forest?",
-   "answer": "3420",
-   "explanation": "The plausible values for the percentage of infected trees are $15\\% \\pm 4\\%$, or 11% to 19%. The greatest plausible percentage is 19%, which corresponds to $0.19 \\times 18{,}000 = 3{,}420$ trees."
   },
   {
    "id": "b-one-variable-data-0163",
@@ -322,29 +273,6 @@
    }
   },
   {
-   "id": "b-one-variable-data-0167",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "prompt": "A data set of 12 values has a minimum of 2, a first quartile of 5, a median of 8, a third quartile of 11, and a maximum of 20. Each value in the data set is multiplied by 3, and then 4 is subtracted from each result. What is the interquartile range of the new data set?",
-   "choices": {
-    "A": "6",
-    "B": "14",
-    "C": "18",
-    "D": "54"
-   },
-   "answer": "C",
-   "explanation": "The new quartiles are $3(5) - 4 = 11$ and $3(11) - 4 = 29$, so the new interquartile range is $29 - 11 = 18$. Equivalently, multiplying by 3 triples the original interquartile range of $11 - 5 = 6$, and subtracting 4 shifts both quartiles equally, leaving the difference at 18.",
-   "rationales": {
-    "A": "This is the interquartile range of the original data, ignoring that tripling every value triples the distance between the quartiles.",
-    "B": "This triples the interquartile range but then also subtracts 4, though subtracting from every value does not change any distance between values.",
-    "D": "This triples the range, $20 - 2 = 18$, instead of the interquartile range, which uses the quartiles rather than the extremes."
-   }
-  },
-  {
    "id": "b-one-variable-data-0168",
    "tier": "bank",
    "section": "math",
@@ -378,29 +306,6 @@
     "A": "This treats adding 10 as increasing the spread, but shifting every value by the same amount leaves the standard deviation unchanged.",
     "C": "Removing a value usually seems to shrink the spread, but 5 is the mean, so removing it leaves only values farther from the center.",
     "D": "This assumes removing the middle value has no effect, but it raises the typical distance from the mean, so it increases the standard deviation."
-   }
-  },
-  {
-   "id": "b-one-variable-data-0170",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 2,
-   "source": "original",
-   "prompt": "A university has 9,000 students. In a random sample of 120 of these students, 45 said they own a bicycle, and 18 of those 45 students said they ride their bicycle to campus every day. Based on the sample, about how many students at the university ride a bicycle to campus every day?",
-   "choices": {
-    "A": "1,350",
-    "B": "2,160",
-    "C": "3,375",
-    "D": "3,600"
-   },
-   "answer": "A",
-   "explanation": "In the sample, 18 of the 120 students ride a bicycle to campus every day, a proportion of $\\frac{18}{120} = 0.15$. Applying this to the university gives $0.15 \\times 9{,}000 = 1{,}350$ students. Equivalently, about $\\frac{45}{120} \\times 9{,}000 = 3{,}375$ students own a bicycle, and $\\frac{18}{45} = 40\\%$ of them ride daily: $0.4 \\times 3{,}375 = 1{,}350$.",
-   "rationales": {
-    "B": "This divides 18 by 75, the number of students in the sample without a bicycle, instead of by the full sample of 120.",
-    "C": "This estimates the number of students who own a bicycle, $\\frac{45}{120} \\times 9{,}000$, not the number who ride it to campus daily.",
-    "D": "This applies the rate among bicycle owners, $\\frac{18}{45}$, to all 9,000 students, including those who do not own a bicycle."
    }
   },
   {

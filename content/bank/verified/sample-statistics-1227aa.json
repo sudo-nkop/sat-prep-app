@@ -1,0 +1,111 @@
+{
+ "questions": [
+  {
+   "id": "b-sample-statistics-1001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A transit agency asked a random sample of $n$ of its riders, where $n > 300$, whether they favor a new weekend schedule, and $x$ of the riders in the sample said yes. The margin of error for the estimated percent of all the agency's riders who favor the new schedule is $5$ percentage points, so the plausible values for this percent run from the sample percent minus the margin of error to the sample percent plus the margin of error. Which inequality represents the condition that every plausible value for the percent of all the agency's riders who favor the new schedule is greater than $50\\%$?",
+   "choices": {
+    "A": "$x > 0.45n$",
+    "B": "$x > 0.50n$",
+    "C": "$x > 0.50n + 5$",
+    "D": "$x > 0.55n$"
+   },
+   "answer": "D",
+   "explanation": "Written as a decimal, the sample percent is $\\frac{x}{n}$ and the margin of error is $0.05$. The plausible values run from $\\frac{x}{n} - 0.05$ to $\\frac{x}{n} + 0.05$. Every one of them is greater than $0.50$ exactly when the least one is, so the condition is $\\frac{x}{n} - 0.05 > 0.50$. Then $\\frac{x}{n} > 0.55$, and multiplying both sides by the positive number $n$ gives $x > 0.55n$. The tempting slip is to add $5$ to half of the sample: the margin of error is $5$ percentage points, which is $5\\%$ of $n$, not $5$ riders. For example, if $n = 400$, then $x$ must be greater than $220$, not just greater than $205$.",
+   "rationales": {
+    "A": "This uses the greatest plausible value, $\\frac{x}{n} + 0.05 > 0.50$. That only makes it possible for the percent to be above $50\\%$; the lower plausible values could still be below it.",
+    "B": "This says that more than half of the sample favors the schedule but ignores the margin of error. If the sample percent were $52\\%$, plausible values would go down to $47\\%$.",
+    "C": "This adds the margin of error as if it were $5$ riders. It is $5$ percentage points, or $0.05n$ riders, which is more than $15$ riders when $n > 300$."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-1002",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A health researcher estimated the percent of adults who usually sleep at least $7$ hours a night in a town and in a state. She surveyed a random sample of $300$ of the town's $3{,}000$ adults and, separately, a random sample of $1{,}200$ of the state's $6{,}000{,}000$ adults. The two sample percents were about equal, and she used the same method to calculate the margin of error for each estimate. Which of the following is most likely true about the margins of error for the two estimates?",
+   "choices": {
+    "A": "The margin of error for the town is smaller, because a greater fraction of the town's adults were surveyed.",
+    "B": "The margin of error for the state is smaller, because more adults were surveyed in the state.",
+    "C": "The margin of error for the town is smaller, because the town has fewer adults.",
+    "D": "The two margins of error are about equal, because both samples were selected at random."
+   },
+   "answer": "B",
+   "explanation": "When the method is the same and the sample percents are about equal, the margin of error depends mainly on the number of people in the random sample: a larger sample gives a smaller margin of error. The state sample has $1{,}200$ adults and the town sample has $300$, so the margin of error for the state is most likely smaller. The tempting route is to compare fractions, since the researcher surveyed $10\\%$ of the town's adults but only $0.02\\%$ of the state's. As long as a sample is only a small part of its population, though, the size of the population has very little effect on the margin of error.",
+   "rationales": {
+    "A": "The town's fraction is greater ($10\\%$ compared with $0.02\\%$), but the margin of error depends mainly on how many people are sampled, and only $300$ were sampled in the town.",
+    "C": "The town does have fewer adults, but a small population does not in itself make an estimate more precise. The number of adults in the sample matters far more.",
+    "D": "Random selection is what makes a margin of error meaningful, but it does not make all margins equal. Random samples of $300$ and $1{,}200$ give noticeably different margins of error."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-1003",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "To estimate the mean number of hours that adults in a city work at a job each week, a researcher called randomly selected home phone numbers in the city at noon on weekdays. The researcher asked each adult who answered how many hours he or she works at a job in a typical week, recorded $0$ for each adult without a job, and used the mean of the recorded numbers as the estimate. Which of the following best describes how the mean from this survey most likely compares with the actual mean for all adults in the city?",
+   "choices": {
+    "A": "It is likely less than the actual mean, because only some of the adults in the city were called.",
+    "B": "It is likely close to the actual mean, because the phone numbers were selected at random.",
+    "C": "It is likely less than the actual mean, because adults who work long hours are less likely to be home to answer.",
+    "D": "It is likely greater than the actual mean, because adults who work long hours are less likely to be home to answer."
+   },
+   "answer": "C",
+   "explanation": "First decide who is missed, and then decide which way that moves the mean. Many adults who work long hours are at their jobs at noon on a weekday, so they are less likely to answer a home phone. Adults who work few hours or have no job are more likely to be home, so they make up too large a share of the answers. With too many low values and too few high values, the survey mean is likely less than the actual mean. Selecting the phone numbers at random does not fix this, because whether someone answers still depends on the hours that person works.",
+   "rationales": {
+    "A": "The direction is right, but the reason is not. Every sample includes only part of the population, and that alone does not push a mean lower; the push comes from who was home to answer.",
+    "B": "The numbers were chosen at random, but the people who answered were not a random group of adults. Those at work at noon were mostly missed, so the estimate is pulled in one direction.",
+    "D": "The reason correctly names who is missed, but the effect is reversed. Leaving out adults with high numbers of work hours makes the mean of the remaining answers lower, not higher."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-1004",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "type": "free-response",
+   "passage": "| Number of days | Number of students |\n| 0 | 6 |\n| 1 | 10 |\n| 2 | 12 |\n| 3 | 14 |\n| 4 | 16 |\n| 5 | 22 |",
+   "prompt": "A high school has $1{,}360$ students. A random sample of $80$ of these students was asked on how many of the last $5$ school days they ate breakfast. The table summarizes the results. Based on the sample, what is the best estimate of the number of the school's students who ate breakfast on at least $3$ of the $5$ days?",
+   "answer": "884",
+   "accept": [],
+   "explanation": "'At least $3$' means $3$, $4$ or $5$ days, so add those three rows: $14 + 16 + 22 = 52$ students in the sample. The sample proportion is $\\frac{52}{80} = 0.65$. Because the sample is random, about the same proportion of the whole school is expected to meet the condition: $0.65 \\times 1{,}360 = 884$ students. Leaving out the row for $3$ days gives $\\frac{38}{80} \\times 1{,}360 = 646$, which answers 'more than $3$ days' instead. Stopping at $52$ counts only students in the sample, not students in the school.",
+   "source": "original"
+  },
+  {
+   "id": "b-sample-statistics-1005",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "sample-statistics",
+   "difficulty": 2,
+   "prompt": "A clinic wants to estimate the percent of its adult patients who exercise at least $3$ days a week. It asked $250$ patients selected at random from its list of all patients, and $90$ of them said they exercise at least $3$ days a week. The clinic then noticed that $50$ of the $250$ patients are not adults and that $10$ of those $50$ were among the $90$ patients who said they exercise at least $3$ days a week. Based on the sample, what is the best estimate of the percent of the clinic's adult patients who exercise at least $3$ days a week?",
+   "choices": {
+    "A": "$32\\%$",
+    "B": "$36\\%$",
+    "C": "$40\\%$",
+    "D": "$45\\%$"
+   },
+   "answer": "C",
+   "explanation": "The estimate is for adult patients only, so the $50$ patients who are not adults must be removed from both counts. That leaves $250 - 50 = 200$ adults in the sample. Of the $90$ patients who said they exercise at least $3$ days a week, $10$ are not adults, so $90 - 10 = 80$ are adults. The sample percent for adults is $\\frac{80}{200} = 0.40$, or $40\\%$. The adults in a random sample of all patients are still a random sample of the adult patients, so $40\\%$ is the best estimate. Changing only one of the two numbers mixes two different groups in one fraction.",
+   "rationales": {
+    "A": "This is $\\frac{80}{250}$. It removes the $10$ patients who are not adults from the yes answers but leaves all $50$ of them in the sample size.",
+    "B": "This is $\\frac{90}{250}$, the percent for all patients in the sample. It still includes the $50$ patients who are not adults.",
+    "D": "This is $\\frac{90}{200}$. It removes the $50$ patients who are not adults from the sample size but keeps the $10$ of them who said yes."
+   },
+   "source": "original"
+  }
+ ]
+}

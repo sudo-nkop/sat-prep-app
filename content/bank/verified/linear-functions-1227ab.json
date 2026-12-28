@@ -1,0 +1,83 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-functions-1006",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "passage": "| Temperature, $t$ (°C) | Solubility of $P$, $p(t)$ (grams) |\n| 10 | 22 |\n| 30 | 34 |\n| 50 | 46 |",
+   "prompt": "The solubility of a compound is the greatest number of grams of it that dissolve in $100$ grams of water. For temperatures from $0$ to $60$ degrees Celsius, the solubilities of compounds $P$ and $Q$ are modeled by linear functions of the temperature $t$, in degrees Celsius. The table shows three values of $t$ and their corresponding values of $p(t)$ for compound $P$. The solubility of compound $Q$, in grams, is given by $q(t) = 0.8t + 18$. Based on the models, which statement correctly compares compound $P$ with compound $Q$?",
+   "choices": {
+    "A": "For each increase of $1$ degree Celsius, the solubility of $P$ increases by more than the solubility of $Q$ does, and at $0$ degrees Celsius the solubility of $P$ is greater than that of $Q$.",
+    "B": "For each increase of $1$ degree Celsius, the solubility of $P$ increases by less than the solubility of $Q$ does, and at $0$ degrees Celsius the solubility of $P$ is less than that of $Q$.",
+    "C": "For each increase of $1$ degree Celsius, the solubility of $P$ increases by less than the solubility of $Q$ does, and at $0$ degrees Celsius the solubility of $P$ is greater than that of $Q$.",
+    "D": "For each increase of $1$ degree Celsius, the solubility of $P$ increases by more than the solubility of $Q$ does, and at $0$ degrees Celsius the solubility of $P$ is less than that of $Q$."
+   },
+   "answer": "B",
+   "explanation": "Compare the slopes and the values at $t = 0$. For $P$, the solubility rises $34 - 22 = 12$ grams while the temperature rises $30 - 10 = 20$ degrees, so the rate is $\\frac{12}{20} = 0.6$ gram per degree. For $Q$, the rate is the coefficient of $t$, $0.8$ gram per degree, so $P$ increases by less. The table starts at $t = 10$, not $t = 0$, so go back $10$ degrees from the first row: $p(0) = 22 - 10(0.6) = 16$. Since $q(0) = 18$, the solubility of $P$ at $0$ degrees is also less. Dividing by the $20$-degree step and working back to $t = 0$ are the two steps that are easy to skip.",
+   "rationales": {
+    "A": "This makes two slips: it treats the $12$-gram change between rows, which covers $20$ degrees, as the change per degree, and it uses $22$, the solubility at $10$ degrees, as the value at $0$ degrees.",
+    "C": "The comparison of rates is right, since $0.6 < 0.8$, but $22$ grams is the solubility of $P$ at $10$ degrees. At $0$ degrees it is $16$ grams, which is less than $18$.",
+    "D": "The comparison at $0$ degrees is right, since $16 < 18$, but the $12$-gram change between rows covers $20$ degrees. Per degree, $P$ gains only $0.6$ gram, which is less than $0.8$."
+   }
+  },
+  {
+   "id": "b-linear-functions-1008",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "For a certain species of oak, the function $D(a) = 0.4a + 2$ gives the estimated trunk diameter $D(a)$, in centimeters, of a tree that is $a$ years old, where $10 \\le a \\le 90$. The function gives diameters that differ by $6$ centimeters for two of these trees. According to the function, how many years older is the tree with the wider trunk than the other tree?",
+   "answer": "15",
+   "accept": [
+    "15.0"
+   ],
+   "explanation": "The $6$ centimeters is a difference between two diameters, not a diameter. If the trees are $a_1$ and $a_2$ years old, with $a_2$ the greater age, then $(0.4a_2 + 2) - (0.4a_1 + 2) = 6$. The $2$ is part of both diameters, so it cancels, leaving $0.4(a_2 - a_1) = 6$. Dividing by $0.4$ gives $a_2 - a_1 = 15$ years. For example, trees aged $20$ and $35$ years have estimated diameters of $10$ and $16$ centimeters. Solving $0.4a + 2 = 6$ gives $10$, but that is the age at which a trunk is $6$ centimeters wide, which is a different question."
+  },
+  {
+   "id": "b-linear-functions-1009",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "Scientists are drilling through a glacier to collect ice. The hole is already $120$ meters deep when a new drill is started, and the new drill deepens it at a constant rate of $5$ meters per hour. The drilling stops when the hole reaches the rock under the glacier, at a depth of $480$ meters. The function $d(t) = 120 + 5t$ models the depth of the hole, in meters, $t$ hours after the new drill is started. Which inequality gives all the values of $t$ for which this function models the depth of the hole while the new drill is running?",
+   "choices": {
+    "A": "$0 \\le t \\le 72$",
+    "B": "$0 \\le t \\le 96$",
+    "C": "$24 \\le t \\le 96$",
+    "D": "$120 \\le t \\le 480$"
+   },
+   "answer": "A",
+   "explanation": "The variable $t$ is the number of hours since the new drill was started, so its least value is $0$, when the depth is $d(0) = 120$ meters. The drilling stops when the depth is $480$ meters: $120 + 5t = 480$, so $5t = 360$ and $t = 72$. The function therefore models the depth for $0 \\le t \\le 72$. The numbers $120$ and $480$ are depths, which are outputs of the function, so they can't be used directly as limits on $t$. The new drill also cuts only $480 - 120 = 360$ meters, not the full $480$.",
+   "rationales": {
+    "B": "The $96$ comes from $480 \\div 5$, the time to drill all $480$ meters from the surface. The first $120$ meters were already drilled, and $d(96) = 600$, which is deeper than the rock.",
+    "C": "This counts time as if the new drill had started at the surface, reaching $120$ meters after $24$ hours and $480$ meters after $96$. But $t = 0$ is when the hole is already $120$ meters deep.",
+    "D": "These are the least and greatest depths of the hole, in meters, while the new drill runs. They are values of $d(t)$, not values of the time $t$."
+   }
+  },
+  {
+   "id": "b-linear-functions-1010",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-functions",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The time that a computer program takes to run is a linear function of the number of records it processes. When the number of records increases from $2{,}000$ to $4{,}000$, the run time increases by $25\\%$. By what percent does the run time increase when the number of records increases from $4{,}000$ to $8{,}000$? (Disregard the percent sign when entering your answer. For example, if your answer is $12\\%$, enter 12.)",
+   "answer": "40",
+   "accept": [
+    "40.0"
+   ],
+   "explanation": "Let $r$ be the run time for $2{,}000$ records. The next $2{,}000$ records add $0.25r$, so the run time for $4{,}000$ records is $1.25r$. Because the function is linear, every $2{,}000$ additional records add the same amount of time, $0.25r$. Going from $4{,}000$ to $8{,}000$ records is $4{,}000$ more, which adds $2(0.25r) = 0.5r$. The percent increase is measured from the run time at $4{,}000$ records: $\\frac{0.5r}{1.25r} = 0.4$, or $40\\%$. The $r$ cancels, so any starting run time gives the same result. A linear function adds equal amounts, not equal percents, so doubling the records again does not give another $25\\%$. An answer of $50$ uses the right added time but compares it with $r$ instead of $1.25r$."
+  }
+ ]
+}

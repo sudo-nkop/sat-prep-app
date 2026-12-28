@@ -1,0 +1,1040 @@
+{
+ "questions": [
+  {
+   "id": "b-linear-inequalities-0181",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "How many ordered pairs $(x, y)$ of positive integers satisfy both $3x + 5y \\le 40$ and $y \\ge x$?",
+   "answer": "19",
+   "explanation": "Count by values of $x$. Because $y \\ge x$ and $3x + 5y \\le 40$, we need $x \\le y \\le \\frac{40 - 3x}{5}$. For $x = 1$: $1 \\le y \\le 7.4$, so 7 pairs. For $x = 2$: $2 \\le y \\le 6.8$, so 5 pairs. For $x = 3$: $3 \\le y \\le 6.2$, so 4 pairs. For $x = 4$: $4 \\le y \\le 5.6$, so 2 pairs. For $x = 5$: $5 \\le y \\le 5$, so 1 pair. For $x = 6$: $6 \\le y \\le 4.4$, which is impossible. The total is $7 + 5 + 4 + 2 + 1 = 19$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest counting drill. After one line of set-up the whole task is running through $x = 1$ to $6$, counting the whole-number $y$ values for each and adding $7 + 5 + 4 + 2 + 1$. The exam doesn't ask for a count of ordered pairs in a region, and the only difficulty is chasing cases, so no small edit saves the idea."
+  },
+  {
+   "id": "b-linear-inequalities-0191",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A coach spent exactly $\\$120$ on soccer balls that cost $\\$9$ each and cones that cost $\\$4$ each. The coach bought at least 1 soccer ball for every 3 cones. What is the greatest number of cones the coach could have bought?",
+   "answer": "12",
+   "explanation": "Let $s$ be the number of balls and $c$ the number of cones, so $9s + 4c = 120$ and $3s \\ge c$. Since $4c$ and 120 are multiples of 4, $9s$ must be a multiple of 4, so $s$ is a multiple of 4: $s = 0, 4, 8,$ or $12$, giving $c = 30, 21, 12,$ or $3$. The condition $3s \\ge c$ fails for $(0, 30)$ and $(4, 21)$ but holds for $(8, 12)$ and $(12, 3)$. The greatest number of cones is 12. (Solving without the whole-number requirement, $3s = c$ gives $c = \\frac{120}{7} \\approx 17.1$, but no whole-number purchase near that value costs exactly $\\$120$.)",
+   "source": "original",
+   "reject_reason": "[not-sat-style] The answer depends on number theory, not on the inequality: $9s + 4c = 120$ must be solved in whole numbers by seeing that $s$ is a multiple of 4 and testing (0, 30), (4, 21), (8, 12) and (12, 3). The normal inequality method gives $c \\le \\frac{120}{7}$, so 17, and fails only because of divisibility. That is a search puzzle the exam doesn't use; changing \"exactly\" to \"at most\" would change the answer to 16."
+  },
+  {
+   "id": "b-linear-inequalities-0193",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the system of inequalities $4x - k > 3$ and $3x + k < 20$, $k$ is a positive integer. For how many values of $k$ does the system have at least one solution $x$ that is an integer?",
+   "answer": "8",
+   "explanation": "The system says $x > \\frac{3 + k}{4}$ and $x < \\frac{20 - k}{3}$. If $k \\le 8$, then $x = 3$ works: $12 - k > 3$ because $k < 9$, and $9 + k < 20$ because $k < 11$. If $k \\ge 9$, then $x > \\frac{3 + k}{4} \\ge 3$, so an integer solution would need $x \\ge 4$, but then $3x + k \\ge 12 + 9 = 21$, which is not less than 20. So exactly $k = 1, 2, \\ldots, 8$ work: 8 values. (For $k = 9$ and $k = 10$ the system still has non-integer solutions, for example $x = 3.3$ when $k = 10$, which is why counting real solutions gives the wrong total of 10.)",
+   "source": "original",
+   "reject_reason": "[not-sat-style] It asks for how many whole numbers $k$ there exists a whole number $x$. The algebra gives $k \\le 10$, and then each $k$ has to be tested for an integer between $\\frac{k + 3}{4}$ and $\\frac{20 - k}{3}$ to throw out 9 and 10. That double integer condition is a contest twist, and it is all that makes the item hard. Without it the question would be sound, but the answer would become 10, so it needs a new question."
+  },
+  {
+   "id": "b-linear-inequalities-0195",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A teacher buys pens in packs of 6 and pencils in packs of 10. The teacher wants at least 100 items in total, and the number of pencils must be at least the number of pens but no more than 10 greater than the number of pens. What is the least total number of packs the teacher can buy?",
+   "answer": "15",
+   "explanation": "Let $p$ be packs of pens and $q$ packs of pencils, so there are $6p$ pens and $10q$ pencils. The conditions are $6p + 10q \\ge 100$ and $6p \\le 10q \\le 6p + 10$. Because the pencils are at least half of at least 100 items, $10q \\ge 50$, so $q \\ge 5$. If $q = 5$: the pens must number from 40 to 50, and the total needs at least 50 pens, so there would be exactly 50 pens, which is not a multiple of 6; impossible. If $q = 6$: the pens must number from 50 to 60, so $6p = 54$ or 60, and the total is at least 114 items; the smaller choice gives $9 + 6 = 15$ packs. If $q = 7$: there are at least 60 pens, so $p \\ge 10$ and the total is at least 17 packs. If $q \\ge 8$: there are at least $10q - 10 \\ge 70$ pens, so $p \\ge 12$ and the total is at least 20 packs. So the least total is 15.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] An integer optimisation puzzle: packs of 6 and 10, at least 100 items, pencils no fewer than pens and at most 10 more, fewest packs. The explanation itself has to search 5, 6, 7 and 8 or more pencil packs one case at a time. The exam never asks for this, and removing a condition would make a different question."
+  },
+  {
+   "id": "b-linear-inequalities-0199",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "At a banquet, if 6 guests sit at each table, at least 4 guests are left without a seat. If 8 guests sit at each table instead, at least 9 seats are left empty. There are no more than 60 guests. How many different numbers of guests are possible?",
+   "choices": {
+    "A": "2",
+    "B": "15",
+    "C": "6",
+    "D": "9"
+   },
+   "answer": "D",
+   "explanation": "Let $t$ be the number of tables and $g$ the number of guests. The conditions are $g \\ge 6t + 4$ and $8t \\ge g + 9$, so $6t + 4 \\le g \\le 8t - 9$. This requires $2t \\ge 13$, so $t \\ge 7$ since $t$ is a whole number. For $t = 7$: $46 \\le g \\le 47$ (2 values). For $t = 8$: $52 \\le g \\le 55$ (4 values). For $t = 9$: $58 \\le g \\le 63$, and with $g \\le 60$ this gives 58, 59, 60 (3 values). For $t \\ge 10$, $g \\ge 64$, too many. The values do not overlap, so there are $2 + 4 + 3 = 9$ possible numbers of guests.",
+   "rationales": {
+    "A": "This counts only the 7-table case; 8 or 9 tables also work and give more possible numbers of guests.",
+    "B": "This counts every whole number from 46 to 60, but values such as 48 to 51 and 56 to 57 fit no whole number of tables.",
+    "C": "This counts the 7- and 8-table cases but leaves out 9 tables, which allow 58, 59, and 60 guests."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style, language] A contest seating puzzle: the number of tables is an unstated second unknown, and the answer $2 + 4 + 3$ comes from treating 7, 8 and 9 tables as separate cases and counting whole numbers in each. The wording also contradicts itself, because if 8 guests sit at each table there are no empty seats, let alone 9."
+  },
+  {
+   "id": "b-linear-inequalities-0200",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "A caterer prepares $x$ trays of sandwiches and $y$ trays of salads, where $x$ and $y$ are whole numbers. Each sandwich tray takes 6 half-hour units of kitchen time and each salad tray takes 4, with at most 49 units available, and at most 10 trays fit in the refrigerator. Each sandwich tray earns a profit of $\\$30$ and each salad tray earns $\\$20$. What is the greatest possible total profit, in dollars?",
+   "answer": "240",
+   "explanation": "The constraints are $6x + 4y \\le 49$ and $x + y \\le 10$, and the profit is $30x + 20y = 5(6x + 4y)$. So the profit is at most $5 \\cdot 49 = 245$, and this bound is reached along the whole edge $6x + 4y = 49$ (between its corners), so the two corners tie. But $6x + 4y$ is even for whole numbers, so $6x + 4y \\le 48$ and the profit is at most $5 \\cdot 48 = 240$. This is reachable, for example with $x = 4$, $y = 6$ ($24 + 24 = 48$ units, 10 trays) or $x = 8$, $y = 0$. Rounding the corner $(4.5, 5.5)$ to $(5, 5)$ would need 50 units, which is too many. The greatest profit is $\\$240$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] A linear-programming puzzle whose only trap is parity: profit is $5(6x + 4y)$ and $6x + 4y$ can't equal 49. The exam doesn't ask students to maximise a quantity over a region of whole-number points. It is also not hard as intended, since filling the time with sandwich trays gives 8 trays and $240 at once, and \"6 half-hour units of kitchen time\" is unnatural."
+  },
+  {
+   "id": "c-linear-inequalities-001",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which inequality is equivalent to $3x - 4 > 11$?",
+   "choices": {
+    "A": "$x > 15$",
+    "B": "$x > 5$",
+    "C": "$x < 5$",
+    "D": "$x > \\frac{7}{3}$"
+   },
+   "answer": "B",
+   "explanation": "Add 4 to both sides: $3x > 15$. Divide both sides by 3, a positive number, so the inequality sign stays the same: $x > 5$. Check with $x = 6$: $18 - 4 = 14 > 11$.",
+   "rationales": {
+    "A": "This stops at $3x > 15$ and forgets to divide by 3.",
+    "C": "This flips the inequality sign, which is only necessary when multiplying or dividing by a negative number.",
+    "D": "This subtracts 4 from 11 instead of adding 4 to both sides, giving $3x > 7$."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same bare two-step solve as $3x + 7 > 22$: same coefficient, both reach $3x > 15$, and the answer $x > 5$ is identical."
+  },
+  {
+   "id": "c-linear-inequalities-003",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "A van can carry at most 1,200 pounds. The driver weighs 180 pounds, and each package weighs 30 pounds. Which inequality represents the number of packages $p$ the van can carry along with the driver?",
+   "choices": {
+    "A": "$30 + 180p \\le 1200$",
+    "B": "$180 + 30p \\ge 1200$",
+    "C": "$180 + 30p \\le 1200$",
+    "D": "$180p + 30 \\ge 1200$"
+   },
+   "answer": "C",
+   "explanation": "The total weight is the driver's 180 pounds plus 30 pounds for each of $p$ packages, $180 + 30p$. \"At most 1,200\" means the total must be less than or equal to 1,200, so $180 + 30p \\le 1200$.",
+   "rationales": {
+    "A": "This swaps the weights, treating each package as 180 pounds and the driver as 30 pounds.",
+    "B": "This uses \"at least\" instead of \"at most,\" which would require the van to be overloaded.",
+    "D": "This both swaps the weights and reverses the direction of the inequality."
+   },
+   "source": "original",
+   "reject_reason": "[template] Fixed amount plus a rate times the unknown, compared with a limit, choose the inequality: the calorie and phone-data questions already do exactly this, and other modelling items repeat it."
+  },
+  {
+   "id": "c-linear-inequalities-004",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "What is the greatest integer $n$ that satisfies $5n + 2 < 40$?",
+   "type": "free-response",
+   "answer": "7",
+   "explanation": "Subtract 2: $5n < 38$. Divide by 5: $n < 7.6$. The greatest integer less than 7.6 is 7. Check: $5(7) + 2 = 37 < 40$, but $5(8) + 2 = 42$, which is not less than 40.",
+   "source": "original",
+   "reject_reason": "[template] Bare drill for the greatest integer satisfying a two-step inequality; 0012 asks the same with $4n + 6 < 50$ plus a translation, and 0005 asks it with a sign reversal."
+  },
+  {
+   "id": "c-linear-inequalities-005",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which point $(x, y)$ is a solution to $y > 2x + 1$?",
+   "choices": {
+    "A": "$(2, 5)$",
+    "B": "$(1, 4)$",
+    "C": "$(3, 6)$",
+    "D": "$(0, 0)$"
+   },
+   "answer": "B",
+   "explanation": "Test each point. For $(1, 4)$: $2(1) + 1 = 3$, and $4 > 3$ is true. For the others, $5 > 5$, $0 > 1$, and $6 > 7$ are all false.",
+   "rationales": {
+    "A": "This point lies on the boundary line $y = 2x + 1$; since the inequality is strict, boundary points are not solutions.",
+    "C": "Substituting gives $6 > 7$, which is false; this point lies below the line.",
+    "D": "Substituting gives $0 > 1$, which is false; the origin lies below the line."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same one-step point check on a strict inequality of the form $y > 2x + b$; only the constant differs from $y > 2x - 3$, and this standard form should appear once."
+  },
+  {
+   "id": "c-linear-inequalities-007",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "Each month, Rosa pays a $\\$15$ membership fee plus $\\$4.50$ per class at a gym. She wants to spend no more than $\\$100$ per month. What is the maximum number of classes she can take in a month?",
+   "type": "free-response",
+   "answer": "18",
+   "explanation": "Let $c$ be the number of classes: $15 + 4.5c \\le 100$. Subtract 15: $4.5c \\le 85$. Divide: $c \\le 18.\\overline{8}$. Since she can only take a whole number of classes, the maximum is 18. Check: $15 + 4.5(18) = 96 \\le 100$, but 19 classes cost $\\$100.50$.",
+   "source": "original",
+   "reject_reason": "[template] Flat fee plus a price per item within a budget, round down: the warehouse store and T-shirt questions are the same maths with new numbers, and the suitcase item repeats it again."
+  },
+  {
+   "id": "c-linear-inequalities-008",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "The solutions to $-3 < 2x + 5 \\le 11$ are all values of $x$ that satisfy which inequality?",
+   "choices": {
+    "A": "$-8 < x \\le 6$",
+    "B": "$-4 \\le x < 3$",
+    "C": "$-4 < x \\le 3$",
+    "D": "$-1 < x \\le 8$"
+   },
+   "answer": "C",
+   "explanation": "Subtract 5 from all three parts: $-8 < 2x \\le 6$. Divide all three parts by 2: $-4 < x \\le 3$. The endpoint $-4$ is excluded and 3 is included, matching the original strict and non-strict signs.",
+   "rationales": {
+    "A": "This stops after subtracting 5 and forgets to divide each part by 2.",
+    "B": "This swaps which endpoint is included; the original $<$ and $\\le$ must stay with the same sides.",
+    "D": "This divides by 2 before subtracting 5 from each part, mishandling the order of operations."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate, wrong-explanation] Same solve as $-1 < 2x + 3 \\le 9$: same coefficient, same sign pattern, same upper bound 3. Also, the mistake described for $-1 < x \\le 8$ (dividing by 2 before subtracting 5) gives $-6.5 < x \\le 0.5$, not that choice."
+  },
+  {
+   "id": "b-linear-inequalities-0127",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The point $(x, y)$ satisfies all three inequalities $x + y \\le 10$, $x - y \\ge 2$, and $y \\ge 1$. What is the greatest possible value of $2x + y$?",
+   "choices": {
+    "A": "$19$",
+    "B": "$16$",
+    "C": "$20$",
+    "D": "$7$"
+   },
+   "answer": "A",
+   "explanation": "The region is a triangle. Its corners come from pairs of boundary lines: $x + y = 10$ and $y = 1$ give $(9, 1)$; $x + y = 10$ and $x - y = 2$ give $(6, 4)$; $x - y = 2$ and $y = 1$ give $(3, 1)$. A linear expression is greatest at a corner. The values of $2x + y$ are $19$, $16$, and $7$, so the greatest possible value is 19. Another way: $2x + y = (x + y) + x \\le 10 + 9 = 19$, using $x \\le 10 - y \\le 9$.",
+   "rationales": {
+    "B": "This evaluates $2x + y$ at $(6, 4)$, where the two slanted boundary lines meet, but that corner is not where $2x + y$ is greatest.",
+    "C": "This takes $x = 10$ from the first inequality, but $y \\ge 1$ forces $x \\le 9$, so $x$ can never be 10.",
+    "D": "This is the value at the corner $(3, 1)$, which gives the least value of $2x + y$ in the region, not the greatest."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Maximising the objective $2x + y$ over a triangle by comparing its corners is linear programming, an optimisation puzzle the SAT doesn't set; it asks for the extreme of one variable in a system, which the bank already covers."
+  },
+  {
+   "id": "b-linear-inequalities-0130",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "The integers $x$ and $y$ are both nonnegative and satisfy $x \\ge 2y$ and $x + y \\ge 7$. What is the least possible value of $3x + 2y$?",
+   "answer": "19",
+   "explanation": "Because $y$ has the smaller coefficient, use as much $y$ as possible. With $x + y \\ge 7$ and $x \\ge 2y$, the smallest $x$ for a given $y$ is the larger of $2y$ and $7 - y$. Check: $y = 0$ needs $x = 7$, giving 21; $y = 1$ needs $x = 6$, giving 20; $y = 2$ needs $x = 5$, giving 19; $y = 3$ needs $x = 6$, giving 24, and larger $y$ only gives more. The least value is 19, at $x = 5$ and $y = 2$.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] Abstract integer optimisation with no context: minimise $3x + 2y$ over lattice points by testing $y = 0, 1, 2, 3$ in turn. The difficulty is only chasing cases, as the explanation's own list shows, which the exam doesn't ask for."
+  },
+  {
+   "id": "b-linear-inequalities-0132",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A school needs seats for 220 people on a field trip. It can rent vans that seat 12 people for $\\$150$ each and buses that seat 40 people for $\\$460$ each, but only 4 buses are available. What is the least possible total rental cost for enough vehicles to seat everyone?",
+   "choices": {
+    "A": "$\\$2{,}440$",
+    "B": "$\\$2{,}730$",
+    "C": "$\\$2{,}590$",
+    "D": "$\\$2{,}760$"
+   },
+   "answer": "C",
+   "explanation": "A bus costs $\\$460 \\div 40 = \\$11.50$ per seat and a van costs $\\$150 \\div 12 = \\$12.50$ per seat, so use as many buses as allowed. Four buses seat 160 people, leaving 60. Vans must satisfy $12v \\ge 60$, so $v \\ge 5$. The cost is $4(460) + 5(150) = 1{,}840 + 750 = \\$2{,}590$. With 3 buses, 9 vans are needed and the cost is $\\$2{,}730$, which is more.",
+   "rationales": {
+    "A": "This pairs the 4 buses with only 4 vans, which seat $160 + 48 = 208$ people, fewer than the 220 who need seats.",
+    "B": "This uses only 3 buses and 9 vans; a bus seats 40 for less per seat than vans do, so using all 4 buses is cheaper.",
+    "D": "This rents 6 buses, ignoring the condition that only 4 buses are available."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A cost-minimising puzzle: compare cost per seat, use up the bus limit, round up the vans, then rule out other vehicle combinations case by case. That is optimisation with a story of many numbers, not a linear inequality to set up or solve."
+  },
+  {
+   "id": "b-linear-inequalities-0133",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A snack mix is made from $a$ ounces of almonds and $c$ ounces of dried cherries. Each ounce of almonds has 6 grams of protein and 1 gram of sugar, and each ounce of dried cherries has 1 gram of protein and 9 grams of sugar. The mix must weigh at most 10 ounces, contain at least 30 grams of protein, and contain at most 40 grams of sugar. Which of the following mixes meets all three requirements?",
+   "choices": {
+    "A": "5 ounces of almonds and 3 ounces of cherries",
+    "B": "4 ounces of almonds and 4 ounces of cherries",
+    "C": "6 ounces of almonds and 4 ounces of cherries",
+    "D": "7 ounces of almonds and 3.5 ounces of cherries"
+   },
+   "answer": "A",
+   "explanation": "The requirements are $a + c \\le 10$, $6a + c \\ge 30$, and $a + 9c \\le 40$. For 5 ounces of almonds and 3 ounces of cherries: the weight is $5 + 3 = 8 \\le 10$, the protein is $6(5) + 3 = 33 \\ge 30$, and the sugar is $5 + 9(3) = 32 \\le 40$. All three hold. Each other mix fails exactly one requirement.",
+   "rationales": {
+    "B": "This mix has only $6(4) + 4 = 28$ grams of protein, which is less than the required 30 grams.",
+    "C": "This mix meets the weight and protein limits but has $6 + 9(4) = 42$ grams of sugar, more than 40 grams.",
+    "D": "This mix has enough protein and little enough sugar, but it weighs 10.5 ounces, more than the 10-ounce limit."
+   },
+   "source": "original",
+   "reject_reason": "[template, unrealistic] Checks four listed pairs against several constraints, as the bakery and greenhouse questions and others do; a third condition only adds arithmetic. Dried cherries also have roughly twice the 9 grams of sugar per ounce stated here."
+  },
+  {
+   "id": "b-linear-inequalities-0204",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The integers $x$ and $y$ are nonnegative and satisfy both $x + 2y \\le 11$ and $3x + y \\le 15$. What is the greatest possible value of $3x + 2y$?",
+   "choices": {
+    "A": "15",
+    "B": "18",
+    "C": "19",
+    "D": "20"
+   },
+   "answer": "B",
+   "explanation": "Without the integer condition, the maximum of $3x + 2y$ is at the corner where $x + 2y = 11$ and $3x + y = 15$ meet: $x = 3.8$, $y = 3.6$, value $18.6$. So an integer point gives at most 18. Check whether 18 is reached: $(4, 3)$ satisfies $4 + 6 = 10 \\le 11$ and $12 + 3 = 15 \\le 15$, and $3(4) + 2(3) = 18$. Since 18 is achievable and 19 exceeds $18.6$, the greatest value is 18.",
+   "rationales": {
+    "A": "This rounds the corner $(3.8, 3.6)$ down to $(3, 3)$; the point $(4, 3)$ is also allowed and gives a larger value.",
+    "C": "This rounds the corner value $18.6$ up to 19, but no point of the region, integer or not, gives more than $18.6$.",
+    "D": "This rounds the corner to $(4, 4)$, which violates $x + 2y \\le 11$ because $4 + 8 = 12$."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] Abstract integer programming with no context: the real maximum 18.6 is at a non-integer corner, and the student must hunt lattice points to see that 18 is reached. That is a contest optimisation puzzle, not a Digital SAT linear-inequalities task, and no small edit removes the lattice search."
+  },
+  {
+   "id": "b-linear-inequalities-0215",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A newsletter has $p$ pages. At least 25% of the pages must be printed in color, and the rest are printed in black and white. Printing costs $\\$0.30$ per color page and $\\$0.05$ per black-and-white page, and the cost of printing one copy can be at most $\\$3.00$. What is the greatest possible value of $p$?",
+   "choices": {
+    "A": "24",
+    "B": "25",
+    "C": "26",
+    "D": "27"
+   },
+   "answer": "B",
+   "explanation": "With $c$ color pages, the cost is $0.30c + 0.05(p - c) = 0.05p + 0.25c$, so it is cheapest to use the fewest color pages allowed: $c$ is the least whole number with $c \\ge 0.25p$. For $p = 25$: $c \\ge 6.25$, so $c = 7$, and the cost is $1.25 + 1.75 = \\$3.00$, which works. For $p = 26$: $c = 7$, cost $1.30 + 1.75 = \\$3.05$. For $p = 27$: $c = 7$, cost $\\$3.10$. For $p \\ge 28$, $c \\ge 7$ and $0.05p \\ge 1.40$, so the cost is above $\\$3.00$. The greatest value is 25.",
+   "rationales": {
+    "A": "This assumes $p$ must be a multiple of 4 so that exactly 25% of the pages can be color; 25 pages with 7 in color also meets the budget.",
+    "C": "This solves $0.05p + 0.25(0.25p) \\le 3$ to get $p \\le 26.7$ and rounds down, ignoring that the number of color pages must be a whole number.",
+    "D": "This rounds $p \\le 26.7$ up to 27; at 27 pages with 7 color pages, one copy costs $\\$3.10$, which exceeds the budget."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The whole difficulty is a hidden ceiling: 25% of p must be rounded up to a whole page, so 26 fails although the inequality gives p <= 26.7. The explanation itself has to chase cases p = 25, 26, 27 and p >= 28. This is a rounding and optimisation puzzle, not SAT algebra; removing the rounding trap changes the key."
+  },
+  {
+   "id": "b-linear-inequalities-0220",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The integers $x$ and $y$ satisfy $10 \\le x + y \\le 14$ and $1 \\le x - y \\le 3$. What is the greatest possible value of $3x - y$?",
+   "choices": {
+    "A": "18",
+    "B": "19",
+    "C": "20",
+    "D": "22"
+   },
+   "answer": "B",
+   "explanation": "Let $s = x + y$ and $d = x - y$. Then $3x - y = s + 2d$. Over real numbers the greatest value would be $14 + 2(3) = 20$, but then $x = \\frac{17}{2}$ is not an integer: since $x = \\frac{s + d}{2}$, $s$ and $d$ must be both even or both odd. The best such pairs are $s = 13, d = 3$, giving 19, and $s = 14, d = 2$, giving 18. So the greatest value is 19, at $x = 8$, $y = 5$.",
+   "rationales": {
+    "A": "This keeps $x + y = 14$ at its maximum and uses the largest even difference, 2, but trading 1 from the sum for 1 more of the difference gives more.",
+    "C": "This is the greatest value for real numbers, at $x = 8.5$ and $y = 5.5$, which are not integers.",
+    "D": "This maximizes $x$ (8.5) and minimizes $y$ (3.5) separately, but these extremes do not happen at the same point."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] The answer turns on a parity trick: x + y and x - y must be both even or both odd, so the corner value 20 drops to 19. Parity of integer sums is contest number theory the SAT never tests, and without the integer condition the key becomes 20, so a small edit cannot save it."
+  },
+  {
+   "id": "b-linear-inequalities-0065",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A caterer has a budget of $\\$600$ for food for an event. The caterer has already bought $18$ trays of pasta at $\\$22$ per tray and will spend the rest on sandwich platters that cost $\\$35$ each. What is the greatest number of sandwich platters the caterer can buy without going over budget?",
+   "choices": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$9$",
+    "D": "$17$"
+   },
+   "answer": "B",
+   "explanation": "The pasta costs $18 \\times 22 = \\$396$, so the platters $p$ must satisfy $396 + 35p \\le 600$, which gives $35p \\le 204$ and $p \\le 5.83$. The number of platters must be a whole number, so round down: the caterer can buy at most $5$ platters, costing $\\$175$.",
+   "rationales": {
+    "A": "This rounds $204 \\div 35 \\approx 5.83$ up, but $6$ platters cost $\\$210$, which is more than the $\\$204$ left in the budget.",
+    "C": "This divides the remaining $\\$204$ by the pasta price of $\\$22$ instead of the platter price of $\\$35$, mixing up the two items.",
+    "D": "This divides the full $\\$600$ by $\\$35$ and ignores the $\\$396$ already spent on pasta trays."
+   },
+   "source": "original",
+   "reject_reason": "[template] Subtract a fixed amount already spent, divide by a unit price, round down: identical maths to the T-shirt setup-fee, entry-fee and rose-bush questions; only the story and one extra multiplication differ."
+  },
+  {
+   "id": "b-linear-inequalities-0067",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A student club has a goal of raising at least $\\$1{,}000$. It has already sold $30$ shirts for $\\$12$ each and will sell mugs for $\\$9$ each. What is the least number of mugs the club must sell to meet its goal?",
+   "choices": {
+    "A": "$53$",
+    "B": "$71$",
+    "C": "$72$",
+    "D": "$112$"
+   },
+   "answer": "C",
+   "explanation": "The shirts raised $30 \\times 12 = \\$360$, so the number of mugs $m$ must satisfy $360 + 9m \\ge 1{,}000$, which gives $9m \\ge 640$ and $m \\ge 71.1$. A partial mug cannot be sold, and $71$ is too few, so round up: the least number is $72$, which brings the total to $\\$1{,}008$.",
+   "rationales": {
+    "A": "This divides the remaining $\\$640$ by the shirt price of $\\$12$ rather than the mug price of $\\$9$.",
+    "B": "This rounds $640 \\div 9 \\approx 71.1$ down, but $71$ mugs raise only $\\$639$, which leaves the club $\\$1$ short of the goal.",
+    "D": "This ignores the $\\$360$ already raised from shirts and finds how many mugs alone would reach $\\$1{,}000$."
+   },
+   "source": "original",
+   "reject_reason": "[template, wrong-explanation] Same as the uniforms fundraiser (raised some, need at least a goal, sell items, round up) and the feed-bag question, with the same wrong choices: rounded down, ignored the amount already raised. Also, dividing by the shirt price gives 53.3, which rounds up to 54, not the listed 53."
+  },
+  {
+   "id": "b-linear-inequalities-0071",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A greenhouse manager plants $x$ tomato plants and $y$ pepper plants. Space limits require $3x + 2y \\le 120$, and the daily water supply requires $2x + 3y \\le 110$. Which of the following pairs $(x, y)$ satisfies both inequalities?",
+   "choices": {
+    "A": "$(25, 20)$",
+    "B": "$(36, 8)$",
+    "C": "$(10, 32)$",
+    "D": "$(34, 20)$"
+   },
+   "answer": "A",
+   "explanation": "Substitute $(25, 20)$: space is $3(25) + 2(20) = 75 + 40 = 115 \\le 120$, and water is $2(25) + 3(20) = 50 + 60 = 110 \\le 110$. The water value equals the limit, which is allowed because the symbol is $\\le$. So $(25, 20)$ satisfies both inequalities.",
+   "rationales": {
+    "B": "The water use is $96$, which is allowed, but the space needed is $108 + 16 = 124$, which exceeds $120$.",
+    "C": "The space needed is $94$, which is allowed, but the water use is $20 + 96 = 116$, which exceeds $110$.",
+    "D": "This pair fails both limits: it needs $142$ units of space and $128$ units of water."
+   },
+   "source": "original",
+   "reject_reason": "[template] Two inequalities are handed over with a planting or production story and the student only plugs four pairs in; the wheat-and-barley and bakery questions already do exactly this, and nothing here adds a further idea."
+  },
+  {
+   "id": "b-linear-inequalities-0081",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the greatest value of $x$ that satisfies $-2(3x + 1) \\ge 4x - 37$?",
+   "answer": "7/2",
+   "accept": [
+    "3.5"
+   ],
+   "explanation": "Distribute: $-6x - 2 \\ge 4x - 37$. Add $6x$ and add $37$ to both sides: $35 \\ge 10x$. Divide by $10$: $x \\le 3.5$. The symbol includes equality, so the greatest value is $\\frac{7}{2}$, or $3.5$. Check: both sides equal $-23$ when $x = 3.5$.",
+   "source": "original",
+   "reject_reason": "[template] A bare 'greatest/least value of x that satisfies' drill with variables on both sides; two others with the same stem and the same steps stay, and the negative factor never even forces a sign reversal in the given solution."
+  },
+  {
+   "id": "b-linear-inequalities-0091",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "How many integers $x$ satisfy $-7 < 3x + 2 \\le 20$?",
+   "answer": "9",
+   "explanation": "Subtract $2$ from all three parts: $-9 < 3x \\le 18$. Divide by $3$: $-3 < x \\le 6$. The integers in this range are $-2, -1, 0, 1, 2, 3, 4, 5, 6$; $-3$ is excluded because the left symbol is strict. That is $9$ integers.",
+   "source": "original",
+   "reject_reason": "[template] Counts the integers in a compound inequality around 3x plus a constant with one strict end, the same task and the same endpoint trap as the 3x - 2 question and the (n + 5)/2 question that stay."
+  },
+  {
+   "id": "b-linear-inequalities-0096",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "Which of the following ordered pairs $(x, y)$ is NOT a solution to the inequality $3x - 2y \\ge 6$?",
+   "choices": {
+    "A": "$(4, 3)$",
+    "B": "$(2, 0)$",
+    "C": "$(5, 5)$",
+    "D": "$(0, -4)$"
+   },
+   "answer": "C",
+   "explanation": "Substitute each pair into $3x - 2y$. For $(5, 5)$: $15 - 10 = 5$, and $5 \\ge 6$ is false, so it is not a solution. The other pairs give $6$, $6$, and $8$, which all satisfy $\\ge 6$.",
+   "rationales": {
+    "A": "Substituting gives $12 - 6 = 6$, and $6 \\ge 6$ is true because the symbol includes equality, so this pair is a solution.",
+    "B": "Substituting gives $6 - 0 = 6$, which satisfies $\\ge 6$; a point on the boundary line is a solution here.",
+    "D": "Substituting gives $0 - 2(-4) = 8$, and $8 \\ge 6$; subtracting a negative $y$-term increases the left side."
+   },
+   "source": "original",
+   "reject_reason": "[template] Third bare item that only asks students to substitute four ordered pairs into one inequality in standard or slope form; 0018 already asks which pair is NOT a solution to 3x + 2y <= 12."
+  },
+  {
+   "id": "b-linear-inequalities-0140",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "What is the greatest value of $x$ that satisfies $\\frac{1}{4} \\le 3 - \\frac{x}{2} \\le \\frac{5}{4}$?",
+   "answer": "11/2",
+   "explanation": "Subtract 3 from all three parts: $-\\frac{11}{4} \\le -\\frac{x}{2} \\le -\\frac{7}{4}$. Multiply all parts by $-2$, which reverses both symbols: $\\frac{11}{2} \\ge x \\ge \\frac{7}{2}$. So $\\frac{7}{2} \\le x \\le \\frac{11}{2}$. The greatest value is $\\frac{11}{2}$, which comes from the left part of the original inequality, not the right part, because multiplying by a negative number swaps the ends.",
+   "accept": [
+    "5.5"
+   ],
+   "source": "original",
+   "reject_reason": "[template] Same routine as two questions that stay: a three-part inequality with a negative x-term, where students subtract the constant, multiply by a negative and read off an endpoint. Only the fractions are new."
+  },
+  {
+   "id": "b-linear-inequalities-0014",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A school club has $\\$250$ to spend on custom T-shirts. The printing company charges a $\\$40$ setup fee plus $\\$8.50$ per shirt. What is the greatest number of shirts the club can order?",
+   "answer": "24",
+   "explanation": "The cost of $n$ shirts is $40 + 8.5n$, which must be at most 250. Subtract 40: $8.5n \\le 210$. Divide by 8.5: $n \\le 24.7$. A fraction of a shirt cannot be ordered, so round down to 24. Check: 24 shirts cost $40 + 204 = 244$ dollars, but 25 would cost 252.50 dollars.",
+   "source": "original",
+   "reject_reason": "[template] Fixed charge plus a per-item rate under a cap, subtract, divide, round down: 40 + 8.5n <= 250 repeats 12 + 7n <= 60 and 9 + 2.5n <= 50 with new numbers and a new story. The other two stay, one multiple choice and one student-produced."
+  },
+  {
+   "id": "b-linear-inequalities-0016",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "type": "free-response",
+   "prompt": "A swimmer has already swum 1,150 meters today. Each lap of the pool is 50 meters. What is the least number of additional laps the swimmer must complete to swim at least 3,000 meters today?",
+   "answer": "37",
+   "explanation": "Let $L$ be the number of additional laps. Then $1{,}150 + 50L \\ge 3{,}000$, so $50L \\ge 1{,}850$ and $L \\ge 37$. Since 37 laps bring the total to exactly 3,000 meters and \"at least\" includes 3,000, the least number of laps is 37.",
+   "source": "original",
+   "reject_reason": "[template] Amount so far plus a per-unit rate must reach a target: 1150 + 50L >= 3000 repeats 310 + 4t >= 900 and 80 + 45n >= 500 with a new story. It is the weakest of the three because the division is exact, so the round-up decision that makes the others worth asking never arises."
+  },
+  {
+   "id": "b-linear-inequalities-0212",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A store sells notebooks for $\\$3$ each, but if a customer buys 20 or more notebooks, the price of every notebook in that purchase is $\\$2.40$. A teacher has $\\$55$ and will buy at least 1 notebook. How many different numbers of notebooks could the teacher buy?",
+   "answer": "21",
+   "explanation": "For fewer than 20 notebooks, $3n \\le 55$ gives $n \\le 18$, so 1 through 18 are possible (19 notebooks would cost $\\$57$). For 20 or more, $2.40n \\le 55$ gives $n \\le 22.9$, so 20, 21, and 22 are possible (20 notebooks cost only $\\$48$). That is $18 + 3 = 21$ different numbers; 19 is the one gap below 22.",
+   "source": "original",
+   "reject_reason": "[not-sat-style] The work is chasing cases across a price break and counting: 1 to 18 at the full price, then 20 to 22 at the discount, with 19 as the trap gap. No single inequality or solution set models the question, and the difficulty is a contest-style counting trick, which the rubric excludes."
+  },
+  {
+   "id": "b-linear-inequalities-0239",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A jar contains only red marbles and blue marbles. The red marbles make up more than 40% but less than 45% of the marbles in the jar. What is the least possible total number of marbles in the jar?",
+   "choices": {
+    "A": "5",
+    "B": "7",
+    "C": "9",
+    "D": "21"
+   },
+   "answer": "B",
+   "explanation": "If the jar has $n$ marbles and $r$ are red, we need a whole number $r$ with $0.40n < r < 0.45n$. Checking small $n$: for $n \\le 6$ the interval contains no whole number (for example, $n = 5$ gives $2 < r < 2.25$ and $n = 6$ gives $2.4 < r < 2.7$). For $n = 7$, $2.8 < r < 3.15$, so $r = 3$ works: $\\frac{3}{7} \\approx 42.9\\%$. The least total is 7.",
+   "rationales": {
+    "A": "With 5 marbles, 2 red marbles are exactly 40%, which is not more than 40%; this treats the strict inequality as inclusive.",
+    "C": "Nine marbles with 4 red (about 44.4%) does work, but it is not the least total; 7 marbles with 3 red also works.",
+    "D": "This requires the interval from $0.40n$ to $0.45n$ to be longer than 1, which guarantees a whole number but is not necessary for one to exist."
+   },
+   "source": "original",
+   "reject_reason": "[not-sat-style] A contest-style number puzzle: the solver tests totals one by one until a whole number falls between 0.40n and 0.45n (the explanation itself runs through n = 1 to 7). No inequality is written or solved, and with choices listed it is just checking 2/5 and 3/7. A small edit cannot turn that search into a linear-inequality item."
+  },
+  {
+   "id": "b-linear-inequalities-0035",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "During a workout, Ana wants to burn a minimum of 450 calories. She burned 120 calories during her warm-up and then rows on a machine that burns 9 calories per minute. Which inequality represents the numbers of minutes, $m$, she must row to meet her goal?",
+   "choices": {
+    "A": "$120 + 9m \\le 450$",
+    "B": "$9(120 + m) \\ge 450$",
+    "C": "$120m + 9 \\ge 450$",
+    "D": "$120 + 9m \\ge 450$"
+   },
+   "answer": "D",
+   "explanation": "Rowing for $m$ minutes burns $9m$ calories, so her total is $120 + 9m$. \"A minimum of 450\" means the total must be greater than or equal to 450, giving $120 + 9m \\ge 450$.",
+   "rationales": {
+    "A": "\"A minimum of 450\" means 450 or more, so the total cannot be capped at 450.",
+    "B": "This multiplies the warm-up calories by 9 as well, but only the rowing minutes burn 9 calories each.",
+    "C": "This swaps the warm-up total and the rate, treating 120 as the calories burned per minute."
+   },
+   "source": "original",
+   "reject_reason": "[near-duplicate] Same start-plus-rate inequality with an 'at least' goal as the basketball item (46 + 2s >= 60), and the four choices are built the same way: reversed symbol, rate applied to the start, swapped numbers, key."
+  },
+  {
+   "id": "b-linear-inequalities-0046",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "In the $xy$-plane, the graph of an inequality is a dashed line with equation $y = 2x - 1$, and all points above the line are shaded. Which inequality is shown?",
+   "choices": {
+    "A": "$y \\ge 2x - 1$",
+    "B": "$y < 2x - 1$",
+    "C": "$y > 2x - 1$",
+    "D": "$x > 2y - 1$"
+   },
+   "answer": "C",
+   "explanation": "Shading above a line means the $y$-values are greater than the line's $y$-values, so the symbol is $>$ or $\\ge$. A dashed line means the boundary is not included, which calls for the strict symbol. The inequality is $y > 2x - 1$.",
+   "rationales": {
+    "A": "This would use a solid line; a dashed line means points on the line are not included.",
+    "B": "This shades the region below the line, but the description says the region above is shaded.",
+    "D": "This swaps $x$ and $y$, which describes a different boundary line with slope $\\frac{1}{2}$."
+   },
+   "source": "original",
+   "reject_reason": "[template] The boundary equation is handed over, so only 'dashed plus above' is left to read; two live items test the same solid/dashed and side choice and also make the student build the line."
+  },
+  {
+   "id": "c-linear-inequalities-002",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which value of $x$ is a solution to the inequality $-2x + 7 \\le 1$?",
+   "choices": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$-3$",
+    "D": "$0$"
+   },
+   "answer": "B",
+   "explanation": "Subtract 7: $-2x \\le -6$. Dividing by $-2$ reverses the sign: $x \\ge 3$. Of the choices, only 4 is at least 3. Check: $-2(4) + 7 = -1$, and $-1 \\le 1$ is true.",
+   "rationales": {
+    "A": "Substituting 2 gives $-4 + 7 = 3$, and $3 \\le 1$ is false; the solution set is $x \\ge 3$, which excludes 2.",
+    "C": "Substituting $-3$ gives $6 + 7 = 13$, far greater than 1; this is the result of forgetting to reverse the sign when dividing by $-2$.",
+    "D": "Substituting 0 gives 7, which is not less than or equal to 1."
+   },
+   "source": "original",
+   "reject_reason": "[template] Pick the listed number that satisfies -ax + b < c, where dividing by a negative flips the sign. 002 is 0007 with new numbers and the same stem. 0002 asks for the solution set and 0007 for a value (with the boundary value as a trap), which covers the flip twice."
+  },
+  {
+   "id": "c-linear-inequalities-011",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A farmer has at most 120 acres and at most $\\$9{,}000$ to plant corn and soybeans. Planting costs $\\$90$ per acre for corn and $\\$60$ per acre for soybeans. If she plants 40 acres of corn, what is the maximum number of acres of soybeans she can plant?",
+   "type": "free-response",
+   "answer": "80",
+   "explanation": "Let $s$ be the acres of soybeans. Land: $40 + s \\le 120$, so $s \\le 80$. Money: $90(40) + 60s \\le 9000$, so $60s \\le 5400$ and $s \\le 90$. Both conditions must hold, so $s \\le 80$. The land limit, not the budget, is the binding constraint, and the maximum is 80 acres.",
+   "source": "original",
+   "reject_reason": "[template] Two limits, one of the two quantities already fixed: substitute it and compare the two bounds on the other. Same routine five times. 011 is 0066 with simpler numbers and is labelled hard; in 0069 the 40-hour limit never matters. 0066 is the clean 'stricter limit wins' item, 0134 has the lower and upper bounds meet at one value, and 015 is a pull-request question."
+  },
+  {
+   "id": "c-linear-inequalities-014",
+   "tier": "core",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "The point $(x, y)$ satisfies both $y \\ge 2x - 1$ and $y \\le -x + 8$. What is the greatest possible value of $x$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$8$",
+    "C": "$3$",
+    "D": "$\\frac{9}{2}$"
+   },
+   "answer": "C",
+   "explanation": "Both inequalities can hold only if $2x - 1 \\le y \\le -x + 8$, which requires $2x - 1 \\le -x + 8$. Then $3x \\le 9$ and $x \\le 3$. At $x = 3$, $y = 5$ satisfies both, so the greatest possible $x$ is 3, where the boundary lines meet.",
+   "rationales": {
+    "A": "This is the $y$-coordinate of the point where the boundary lines intersect, not the $x$-coordinate.",
+    "B": "This is the $x$-intercept of the line $y = -x + 8$; at $x = 8$, $y$ would need to be both at least 15 and at most 0.",
+    "D": "This drops the $-x$ term, solving $2x - 1 \\le 8$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Find the extreme coordinate of a two-inequality region, which sits where the boundary lines meet. In 014, as in 0103, chaining the two bounds on y gives the extreme x at once. 0103 covers that at level 2, and 0131 asks for the greatest y at level 3, where the student has to see why the intersection is the top."
+  },
+  {
+   "id": "b-linear-inequalities-0001",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "Which of the following is the solution to the inequality $3x + 7 > 22$?",
+   "choices": {
+    "A": "$x > 5$",
+    "B": "$x > \\frac{29}{3}$",
+    "C": "$x < 5$",
+    "D": "$x > 15$"
+   },
+   "answer": "A",
+   "explanation": "Subtract 7 from both sides to get $3x > 15$. Then divide both sides by 3. Because 3 is positive, the direction of the inequality stays the same, so the solution is $x > 5$.",
+   "rationales": {
+    "B": "This results from adding 7 to both sides instead of subtracting it, giving $3x > 29$.",
+    "C": "The inequality symbol was reversed, but dividing by the positive number 3 never flips the inequality.",
+    "D": "This stops at $3x > 15$ and forgets to divide both sides by the coefficient 3."
+   },
+   "source": "original",
+   "reject_reason": "[template] Solve a bare one-variable inequality in two routine steps with no sign flip. All three are the same undo-two-operations drill. 0003 adds a distribution and 0006 a fraction, so 0001 is the one that tests nothing extra."
+  },
+  {
+   "id": "b-linear-inequalities-0013",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "A warehouse store charges a one-time $\\$12$ fee to enter for the day, and each case of sparkling water costs $\\$7$. Lucia has $\\$60$ to spend in total. What is the greatest number of cases of sparkling water she can buy?",
+   "choices": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$8$",
+    "D": "$10$"
+   },
+   "answer": "A",
+   "explanation": "The total cost of $n$ cases is $12 + 7n$, which must be at most 60: $12 + 7n \\le 60$. So $7n \\le 48$ and $n \\le 6.86$. She cannot buy part of a case, so round down: 6 cases cost $12 + 42 = 54$ dollars, while 7 cases would cost 61 dollars.",
+   "rationales": {
+    "B": "This rounds $48 \\div 7 \\approx 6.86$ up to 7, but 7 cases plus the fee would cost $\\$61$, over budget.",
+    "C": "This ignores the $\\$12$ entry fee and divides the full $\\$60$ by 7, then rounds down.",
+    "D": "This adds the $\\$12$ fee to the budget instead of subtracting it, computing $72 \\div 7$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Starting amount plus a rate per item against a limit or goal; solve and round to a whole number. 0013 repeats 0038 (fixed amount used up, round down) and 0015 repeats 0041 (amount already in hand, round up). Keeping one of each rounding direction, 0041 at level 1 and 0038 at level 2, is enough; 0040, 0094 and PR 0500 have their own twists and are left alone."
+  },
+  {
+   "id": "b-linear-inequalities-0015",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "A youth soccer league needs to raise at least $\\$900$ for new uniforms. It has already raised $\\$310$ and will raise the rest by selling raffle tickets for $\\$4$ each. What is the least number of raffle tickets the league must sell to meet its goal?",
+   "choices": {
+    "A": "$147$",
+    "B": "$225$",
+    "C": "$148$",
+    "D": "$303$"
+   },
+   "answer": "C",
+   "explanation": "The league needs $310 + 4t \\ge 900$, so $4t \\ge 590$ and $t \\ge 147.5$. Tickets come in whole numbers, and the total must reach the goal, so round up to 148. Check: 148 tickets give $310 + 592 = 902$ dollars, which is at least 900.",
+   "rationales": {
+    "A": "This rounds $590 \\div 4 = 147.5$ down, but 147 tickets bring the total to only $\\$898$, short of the goal.",
+    "B": "This ignores the $\\$310$ already raised and divides the entire $\\$900$ goal by 4.",
+    "D": "This adds the $\\$310$ to the goal instead of subtracting it, computing $1{,}210 \\div 4$ and rounding up."
+   },
+   "source": "original",
+   "reject_reason": "[template] Starting amount plus a rate per item against a limit or goal; solve and round to a whole number. 0013 repeats 0038 (fixed amount used up, round down) and 0015 repeats 0041 (amount already in hand, round up). Keeping one of each rounding direction, 0041 at level 1 and 0038 at level 2, is enough; 0040, 0094 and PR 0500 have their own twists and are left alone."
+  },
+  {
+   "id": "b-linear-inequalities-0023",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "A volleyball team earns points in a league for each match it wins or ties. The team qualifies for the playoffs if $3x + 2y \\ge 30$, where $x$ is the number of matches won and $y$ is the number of matches tied. What does the number 2 represent?",
+   "choices": {
+    "A": "The number of league points earned for each win",
+    "B": "The number of league points earned for each tie",
+    "C": "The number of matches the team tied",
+    "D": "The fewest league points needed to qualify"
+   },
+   "answer": "B",
+   "explanation": "In $3x + 2y$, each term is points: 3 points times the number of wins plus 2 points times the number of ties. Since 2 multiplies $y$, the number of ties, it is the number of league points the team earns for each tie.",
+   "rationales": {
+    "A": "Points per win is 3, the coefficient of $x$, the number of matches won.",
+    "C": "The number of ties is the variable $y$, not the coefficient that multiplies it.",
+    "D": "The qualifying total is 30, the number the left side must be at least."
+   },
+   "source": "original",
+   "reject_reason": "[template] Interpret the coefficient of a variable in a linear inequality as a per-item amount. 0023 and 0073 both ask what the coefficient of the second variable means in ax + by. 0073 is the clearer level 2 version and 0021 covers a decreasing rate at level 1."
+  },
+  {
+   "id": "b-linear-inequalities-0043",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 1,
+   "prompt": "A farmer plants $x$ acres of wheat and $y$ acres of barley. The planting plan must satisfy $x + y \\le 100$ and $x \\ge 2y$. Which plan meets both conditions?",
+   "choices": {
+    "A": "70 acres of wheat and 30 acres of barley",
+    "B": "60 acres of wheat and 40 acres of barley",
+    "C": "75 acres of wheat and 30 acres of barley",
+    "D": "30 acres of wheat and 60 acres of barley"
+   },
+   "answer": "A",
+   "explanation": "Check both conditions. For 70 acres of wheat and 30 of barley: $70 + 30 = 100 \\le 100$ is true, and $70 \\ge 2(30) = 60$ is true. Each other plan breaks one condition, so this is the plan that works.",
+   "rationales": {
+    "B": "The total is 100 acres, but 60 is less than $2(40) = 80$, so the second condition fails.",
+    "C": "Wheat is more than twice barley, but the total of 105 acres is over the 100-acre limit.",
+    "D": "This swaps the crops; the wheat acreage must be at least twice the barley acreage, not the reverse."
+   },
+   "source": "original",
+   "reject_reason": "[template] Test listed pairs in a real-life context against two or three conditions. All three are plug-in-each-pair checks. 0044 makes the student translate the conditions first and 0068 has three constraints at level 2; 0043 gives both inequalities and is plain substitution."
+  },
+  {
+   "id": "b-linear-inequalities-0069",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "A driver works no more than $40$ hours per week, splitting the time between ride-share driving, which pays $\\$22$ per hour, and food delivery, which pays $\\$18$ per hour. The driver wants to earn at least $\\$800$ per week. If the driver works exactly $12$ hours of food delivery in a week, what is the least whole number of hours of ride-share driving that meets both conditions?",
+   "answer": "27",
+   "explanation": "Delivery earns $12 \\times 18 = \\$216$, so ride-share hours $d$ must satisfy $22d + 216 \\ge 800$, giving $22d \\ge 584$ and $d \\ge 26.5\\overline{45}$. The least whole number is $27$. Check the hour limit: $27 + 12 = 39 \\le 40$, so both conditions are met, while $26$ hours earns only $\\$788$.",
+   "source": "original",
+   "reject_reason": "[template] Two limits, one of the two quantities already fixed: substitute it and compare the two bounds on the other. Same routine five times. 011 is 0066 with simpler numbers and is labelled hard; in 0069 the 40-hour limit never matters. 0066 is the clean 'stricter limit wins' item, 0134 has the lower and upper bounds meet at one value, and 015 is a pull-request question."
+  },
+  {
+   "id": "b-linear-inequalities-0092",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "How many integers $n$ satisfy $4 \\le \\frac{n + 5}{2} < 9$?",
+   "choices": {
+    "A": "$5$",
+    "B": "$10$",
+    "C": "$9$",
+    "D": "$11$"
+   },
+   "answer": "B",
+   "explanation": "Multiply all parts by $2$: $8 \\le n + 5 < 18$. Subtract $5$: $3 \\le n < 13$. The integers are $3, 4, \\ldots, 12$, and $12 - 3 + 1 = 10$, so there are $10$ integers.",
+   "rationales": {
+    "A": "This ignores the division by $2$, solving $4 \\le n + 5 < 9$ and counting the integers from $-1$ to $3$.",
+    "C": "This leaves out the endpoint $n = 3$, but the left symbol is $\\le$, so $\\frac{3 + 5}{2} = 4$ satisfies the inequality.",
+    "D": "This includes $n = 13$, but $\\frac{13 + 5}{2} = 9$, and the right symbol is strict, so $9 < 9$ is false."
+   },
+   "source": "original",
+   "reject_reason": "[template] Count the integers that satisfy a pair of numerical bounds. 0092 is 0032 with a fraction: solve a three-part inequality with one closed and one open end, then count. 0093 makes the student combine two separate inequalities, so it tests one more decision."
+  },
+  {
+   "id": "b-linear-inequalities-0095",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 2,
+   "prompt": "What is the least integer $x$ that satisfies $-5 < 7 - 4x \\le 19$?",
+   "choices": {
+    "A": "$-3$",
+    "B": "$-2$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "answer": "A",
+   "explanation": "Subtract $7$ from all parts: $-12 < -4x \\le 12$. Divide by $-4$, reversing both symbols: $3 > x \\ge -3$, or $-3 \\le x < 3$. The left endpoint is included, so the least integer solution is $-3$. Check: $7 - 4(-3) = 19$, and $-5 < 19 \\le 19$.",
+   "rationales": {
+    "B": "This treats $x = -3$ as excluded, but $7 - 4(-3) = 19$, and $19 \\le 19$ is true, so $-3$ is a solution.",
+    "C": "This is the greatest integer solution, since $x < 3$; the question asks for the least integer.",
+    "D": "At $x = 3$, $7 - 4x = -5$, and $-5 < -5$ is false, so $3$ is not a solution at all."
+   },
+   "source": "original",
+   "reject_reason": "[template] Divide a three-part inequality by a negative number, flipping both signs. Same isolate-and-flip routine three times. 0053 is the clean version and 0137 the one with a fraction; 0095 only adds reading off the least integer."
+  },
+  {
+   "id": "b-linear-inequalities-0123",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the inequality $kx + 3 \\le 2x + 3$, $k$ is a constant. The solution set of the inequality is $x \\ge 0$. Which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$k > 2$",
+    "B": "$k = 2$",
+    "C": "$k \\le 2$",
+    "D": "$k < 2$"
+   },
+   "answer": "D",
+   "explanation": "Subtract $2x + 3$ from both sides: $(k - 2)x \\le 0$. To get $x \\ge 0$, dividing by $k - 2$ must reverse the symbol, so $k - 2$ must be negative. If $k - 2 = 0$, every $x$ works, and if $k - 2 > 0$, the solutions are $x \\le 0$. So the solution set is $x \\ge 0$ exactly when $k < 2$.",
+   "rationales": {
+    "A": "For $k > 2$, the coefficient $k - 2$ is positive, so dividing keeps the symbol and gives $x \\le 0$, the opposite set.",
+    "B": "When $k = 2$, the inequality becomes $3 \\le 3$, which is true for every real number, not only for $x \\ge 0$.",
+    "C": "This includes $k = 2$, which makes every real number a solution, so the solution set would not be $x \\ge 0$."
+   },
+   "source": "original",
+   "reject_reason": "[template] Use the direction of the solution set to decide the sign of (coefficient - 2) after collecting x-terms. All three compare an unknown coefficient of x with 2 after a sign flip. 0077 finds the exact value from the boundary, and 0216 needs both the sign and the boundary; 0123 tests only the sign step that 0216 already contains."
+  },
+  {
+   "id": "b-linear-inequalities-0136",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A school club is selling mugs for $\\$12$ each and T-shirts for $\\$18$ each. The club has no more than 40 items to sell and needs to raise at least $\\$540$. If $x$ is the number of mugs sold and $y$ is the number of T-shirts sold, which of the following must be true for the club to reach its goal?",
+   "choices": {
+    "A": "The club sells at least 10 mugs.",
+    "B": "The club sells at least 30 T-shirts.",
+    "C": "The club sells at least 30 mugs.",
+    "D": "The club sells at least 10 T-shirts."
+   },
+   "answer": "D",
+   "explanation": "The conditions are $x + y \\le 40$ and $12x + 18y \\ge 540$. From the first, $x \\le 40 - y$, so $12x \\le 480 - 12y$. Then $540 \\le 12x + 18y \\le 480 - 12y + 18y = 480 + 6y$, which gives $6y \\ge 60$ and $y \\ge 10$. So every plan that reaches the goal includes at least 10 T-shirts, while the other statements fail for some valid plan.",
+   "rationales": {
+    "A": "Selling 30 T-shirts and no mugs raises exactly $\\$540$, so the club can reach the goal without any mugs.",
+    "B": "This divides $\\$540$ by $\\$18$, but mugs also raise money; for example, 30 mugs and 10 T-shirts raise exactly $\\$540$.",
+    "C": "This confuses the greatest possible number of mugs, 30, with a minimum; 30 T-shirts and no mugs also meet the goal."
+   },
+   "source": "original",
+   "reject_reason": "[template] A limit on the total number of items and a limit or goal on total value: push the item count to its limit to bound the other quantity. 0136 is 0070 with prices for protein: at most N items, reach at least a value, find the least number of the higher-value item. 0070 stays as the level 2 version and 0135 as the level 3 one with both directions reversed."
+  },
+  {
+   "id": "b-linear-inequalities-0205",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A truck carries crates of two types. Each type-$P$ crate weighs 35 kilograms and costs $\\$60$ to ship, and each type-$Q$ crate weighs 20 kilograms and costs $\\$25$ to ship. On a trip, the total weight can be at most 1,000 kilograms, the total shipping cost can be at most $\\$1{,}500$, and the number of type-$Q$ crates must be at least half the number of type-$P$ crates. What is the greatest number of type-$P$ crates the truck can carry on one trip?",
+   "choices": {
+    "A": "25",
+    "B": "22",
+    "C": "20",
+    "D": "21"
+   },
+   "answer": "C",
+   "explanation": "Let $p$ and $q$ be the numbers of crates. To fit as many type-$P$ crates as possible, use the fewest type-$Q$ crates allowed, $q \\ge \\frac{p}{2}$. The cost condition $60p + 25q \\le 1{,}500$ with $q \\ge \\frac{p}{2}$ requires $60p + 12.5p \\le 1{,}500$, so $p \\le 20.\\overline{6}$ and $p \\le 20$. The weight condition requires $35p + 10p \\le 1{,}000$, so $p \\le 22.\\overline{2}$, which is weaker. With $p = 20$ and $q = 10$: weight $700 + 200 = 900$ and cost $1{,}200 + 250 = 1{,}450$, both within limits. So the greatest number is 20.",
+   "rationales": {
+    "A": "This divides the budget by the type-$P$ cost alone ($1{,}500 \\div 60$), ignoring that type-$Q$ crates must also be paid for.",
+    "B": "This uses only the weight limit; 22 type-$P$ crates need at least 11 type-$Q$ crates, costing $\\$1{,}595$, over budget.",
+    "D": "This rounds $20.\\overline{6}$ up; 21 type-$P$ crates need at least 11 type-$Q$ crates, costing $\\$1{,}535$, over budget."
+   },
+   "source": "original",
+   "reject_reason": "[template] A resource limit combined with 'at least a multiple of the other': replace one variable by its ratio bound to find a maximum. Same substitution three times. 0205 adds a second resource limit and decimals, which makes it a long optimisation story rather than a harder idea. 0111 is the abstract level 2 form and 0129 the clean context at level 3."
+  },
+  {
+   "id": "b-linear-inequalities-0214",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the inequality $\\frac{x}{k} + 1 < \\frac{x}{3}$, $k$ is a nonzero constant. If every number greater than 9 is a solution to the inequality, which of the following describes all possible values of $k$?",
+   "choices": {
+    "A": "$k \\ge \\frac{9}{2}$",
+    "B": "$0 < k \\le \\frac{9}{2}$",
+    "C": "$k < 0$ or $k \\ge \\frac{9}{2}$",
+    "D": "$k < 0$ or $k > 3$"
+   },
+   "answer": "C",
+   "explanation": "Rewrite as $(\\frac{1}{3} - \\frac{1}{k})x > 1$. If the coefficient is negative or zero, no large $x$ works, so we need $\\frac{1}{3} - \\frac{1}{k} > 0$; then the solutions are $x > \\frac{1}{\\frac{1}{3} - \\frac{1}{k}}$. All $x > 9$ are included when this bound is at most 9, that is, $\\frac{1}{3} - \\frac{1}{k} \\ge \\frac{1}{9}$, or $\\frac{1}{k} \\le \\frac{2}{9}$. This holds for every negative $k$ and for $k \\ge \\frac{9}{2}$. For example, $k = -1$ gives $x > \\frac{3}{4}$.",
+   "rationales": {
+    "A": "This solves $\\frac{1}{k} \\le \\frac{2}{9}$ as if $k$ must be positive; every negative $k$ also works, since then $\\frac{1}{k} < 0$.",
+    "B": "This reverses the inequality when taking reciprocals; for $k = 3$ the inequality becomes $1 < 0$, which has no solution at all.",
+    "D": "This only makes the coefficient of $x$ positive; for $k = 4$ the solutions are $x > 12$, which leaves out numbers such as 10."
+   },
+   "source": "original",
+   "reject_reason": "[template] The inequality must hold for every x beyond a given number, so the sign of the coefficient and the endpoint both matter. All three need the right slope sign and a check at the end of the ray. 0201 and 0230 do it with a clean linear coefficient; 0214 hides it behind x/k, so it turns into a case chase on the sign of k that the exam would not set."
+  },
+  {
+   "id": "b-linear-inequalities-0222",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "A taxi charges $\\$6$ plus $\\$1.00$ per mile. A rideshare service charges $\\$2$ plus $\\$0.60$ per minute. For a trip of $d$ miles, the average speed will be between 20 and 30 miles per hour, inclusive. What is the least whole number $d$ for which the taxi is guaranteed to cost less than the rideshare?",
+   "choices": {
+    "A": "6",
+    "B": "10",
+    "C": "20",
+    "D": "21"
+   },
+   "answer": "D",
+   "explanation": "At 30 miles per hour a mile takes 2 minutes, and at 20 miles per hour it takes 3 minutes, so the rideshare costs between $2 + 1.2d$ and $2 + 1.8d$ dollars. The taxi is guaranteed to be cheaper only if it beats the cheapest rideshare cost: $6 + d < 2 + 1.2d$, so $0.2d > 4$ and $d > 20$. The least whole number is 21.",
+   "rationales": {
+    "A": "This compares with the slowest speed, the most expensive rideshare, so the taxi is cheaper only in the best case, not guaranteed.",
+    "B": "This uses the middle speed of 25 miles per hour (2.4 minutes per mile), which does not guarantee anything when the speed varies.",
+    "C": "At 20 miles the cheapest rideshare costs $\\$26$, the same as the taxi, so the taxi is not less expensive; the inequality is strict."
+   },
+   "source": "original",
+   "reject_reason": "[template] A quantity varies in a range and a requirement must be guaranteed, so use the worst end of the range. Same worst-case choice three times. 0225 (one tolerance) and 0229 (both ends needed) isolate the idea; 0222 buries it under a speed-to-minutes conversion and two price rules."
+  },
+  {
+   "id": "b-linear-inequalities-0233",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "prompt": "In the inequality $3(x - a) \\le 2x + a + 4$, $a$ is a constant. If $x = 5$ is a solution to the inequality but $x = 6$ is not, which of the following could be the value of $a$?",
+   "choices": {
+    "A": "0.2",
+    "B": "0.3",
+    "C": "0.5",
+    "D": "0.75"
+   },
+   "answer": "B",
+   "explanation": "Expand: $3x - 3a \\le 2x + a + 4$, so $x \\le 4a + 4$. For 5 to be a solution and 6 not, we need $5 \\le 4a + 4 < 6$, so $1 \\le 4a < 2$ and $0.25 \\le a < 0.5$. Of the choices, only 0.3 is in this interval: it gives $x \\le 5.2$, which includes 5 but not 6.",
+   "rationales": {
+    "A": "With $a = 0.2$, the solution set is $x \\le 4.8$, which does not include 5, so this value is too small.",
+    "C": "With $a = 0.5$, the solution set is $x \\le 6$, which includes 6; the upper bound must be strictly less than 6.",
+    "D": "This comes from not distributing the 3 to $a$: $3x - a \\le 2x + a + 4$ gives $x \\le 2a + 4$, which leads to $0.5 \\le a < 1$."
+   },
+   "source": "original",
+   "reject_reason": "[template] One given value is a solution and another is not; turn both facts into bounds on a constant. 0233 repeats 0202: substitute the solution, substitute the non-solution, combine the bounds on a. 0202 asks for the full range, and 0197 adds an interval and a two-sided inequality."
+  },
+  {
+   "id": "b-linear-inequalities-0237",
+   "tier": "bank",
+   "section": "math",
+   "domain": "algebra",
+   "topic": "linear-inequalities",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "In the inequality $|2x - c| < 7$, $c$ is a constant. If the inequality is true for every value of $x$ with $1 \\le x \\le 4$, how many integer values of $c$ are possible?",
+   "answer": "7",
+   "explanation": "The inequality means $c - 7 < 2x < c + 7$. For $1 \\le x \\le 4$, $2x$ takes every value from 2 to 8, so we need $c - 7 < 2$ and $8 < c + 7$, that is, $c < 9$ and $c > 1$. The integers with $1 < c < 9$ are 2 through 8, which is 7 values.",
+   "source": "original",
+   "reject_reason": "[template] The inequality must hold for every x in a closed interval, so test both endpoints to bound the constant. 0237 rewrites as a two-sided inequality in 2x - c that must hold on an interval, which is exactly 0197's endpoint work. 0197 adds a non-solution and 0221 puts the idea in function form."
+  }
+ ]
+}
