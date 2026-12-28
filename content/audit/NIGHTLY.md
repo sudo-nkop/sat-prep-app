@@ -108,22 +108,21 @@ Checked and clean, so nobody needs to repeat it: the rationales of easy and medi
 mistake carried out, none wrong), the accepted forms of all typed answers, and Synthesis choices without their goal (guessed
 at chance level). A scan for two choices that are the same expression in disguise found four questions, now repaired.
 
-How the night ended: 6,233 live questions (6,678 on `main`). Tonight 992 were fixed, 23 cut, 251 added and 244 relabelled
-(some of these labels were moved a second time). All 251 new ones and all rebuilt reading questions had their separate
-double-check. `check_questions.py`, `content_check.js` (9 of 9) and `practice.js` (103 of 103) pass on this bank, and a
-question-by-question comparison with `main` found no lost question, no unlogged change and no changed answer. A last round
-of 72 questions (`content/audit/plans/*-1228c.json`) was still being written when the allowance ran low.
+How the night ended: 6,301 live questions (6,678 on `main`). Tonight 995 were fixed, 23 cut, 319 added and 244 relabelled
+(some of these labels were moved a second time). Every new question passed its blind check, a separate search for look-alikes
+and a check of its facts against sources, and every rebuilt reading question had a separate search for a second right
+answer. `check_questions.py`, `content_check.js` (9 of 9) and `practice.js` (103 of 103) pass on this bank. A
+question-by-question comparison with `main` found no lost question, no unlogged change and no changed answer.
 
 Next, in this order:
 
-1. Finish anything left in `content/bank/incoming/` and the reviews listed under "How the night ended".
-2. Second look at the questions that have had only one: easy and medium maths and grammar, about 3,400
+1. Second look at the questions that have had only one: easy and medium maths and grammar, about 3,400
    (`nightly.py again --level 1,2 --topics ...`). Expect fewer finds than the 12% on hard ones.
-3. `nightly.py cover --night <MMDD>`, then repair what is still guessed with confidence. Three evidence questions state the
+2. `nightly.py cover --night <MMDD>`, then repair what is still guessed with confidence. Three evidence questions state the
    whole claim in the stem and need a new stem or text, not new choices: c-evidence-textual-007 and two others noted there.
-4. Grammar has a length tell too: the right answer is strictly the shortest choice in 46% of modifier questions and 42% of
+3. Grammar has a length tell too: the right answer is strictly the shortest choice in 46% of modifier questions and 42% of
    agreement questions (25% is chance). Agreement needs more plural subjects; modifiers need longer keys.
-5. More replacements while the bank with the open pull requests stays under about 7,200, scarcest skills first.
+4. More replacements while the bank with the open pull requests stays under about 7,200, scarcest skills first.
 
 
 First pass over all 6,307 live questions that pull request 121 doesn't touch: done. Every question was solved blind; every
