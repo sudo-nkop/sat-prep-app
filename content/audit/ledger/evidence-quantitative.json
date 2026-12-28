@@ -155,18 +155,24 @@
   "c-evidence-quantitative-016": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "wrong-explanation"
    ],
-   "why": "Two rationales misdescribe their choices: the wolf choice compares 2015 with 2000 rather than giving a single count, and the elk choice gives two counts and does show a decline, not \"neither trend\".",
+   "why": "Two rationales misdescribe their choices: the wolf choice compares 2015 with 2000 rather than giving a single count, and the elk choice gives two counts and does show a decline, not \"neither trend\". / The key was the only choice that covered both animals' trends; the wrong choices now cover wolves and elk too, and only the table's rows and the claim rule them out.",
    "patch": {
-    "rationales.A": "This shows that the wolf population grew but says nothing about the elk population, which is the other half of the claim.",
-    "rationales.B": "This shows elk declining over the first five years but says nothing about whether wolves were increasing at the same time."
+    "rationales.A": "These numbers match the table, but they describe a single year. The claim is about how the two populations changed, which takes figures from at least two years.",
+    "rationales.B": "The trends point the right way, but the last figure is from the wrong row: 11,200 is the number of elk in 2005, and the table gives 8,100 for 2010.",
+    "choices.A": "In 2010, the number of wolves stood at 77 while the number of elk stood at 8,100, or about 105 elk for every wolf.",
+    "choices.B": "Between 2000 and 2010, the number of wolves rose from 21 to 77 while the number of elk fell from 14,500 to 11,200.",
+    "choices.C": "Between 2005 and 2015, the number of wolves rose from 48 to 77 while the number of elk fell from 11,200 to 6,300.",
+    "rationales.C": "The elk figures are right, but the wolf figure is from the wrong row: 77 is the number of wolves in 2010, and the table gives 95 for 2015.",
+    "explanation": "The claim links two trends: wolves increasing and elk decreasing. The support must show both changes over the same period and match the table. From 2000 to 2015, wolves rose from 21 to 95 and elk fell from 14,500 to 6,300, which directly supports the claim. Two other choices describe similar trends but take one number from the wrong year, so check each figure against its row."
    },
+   "night": "1228",
    "relabel": [
     3,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-evidence-quantitative-0125": {
    "verdict": "fix",
@@ -1165,12 +1171,25 @@
    "night": "1228"
   },
   "b-evidence-quantitative-0020": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only accurate choice covering both animals; every choice now reports both squirrels and birds, so the table and the two-part claim decide.",
+   "patch": {
+    "choices.A": "Squirrel visits fell from 87 to 9 while bird visits rose from 405 to 412.",
+    "rationales.A": "The squirrel numbers are right, but the bird numbers are reversed: the table shows 412 bird visits without the baffle and 405 with it, so bird visits did not rise.",
+    "choices.C": "Squirrel visits totaled only 9 while bird visits totaled 405 in the same two weeks.",
+    "rationales.C": "These numbers are accurate, but both come from the period with the baffle. Without the earlier counts, they can't show that squirrel visits were reduced or that bird visits held steady.",
+    "choices.D": "Squirrel visits rose from 9 to 87 while bird visits rose from 405 to 412.",
+    "rationales.D": "This reads the two periods in the wrong order. The counts of 9 and 405 come from the weeks with the baffle, which followed the weeks without it, so neither number rose.",
+    "explanation": "Brandt's conclusion has two parts: fewer squirrels and no real drop in birds. Showing a change takes the counts from both periods. Squirrel visits fell from 87 to 9, while bird visits went only from 412 to 405, staying near 410. The choice that reports both of these results supports the whole conclusion."
+   },
+   "night": "1228",
    "relabel": [
     1,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-evidence-quantitative-0022": {
    "verdict": "cut",
@@ -1828,15 +1847,15 @@
    "flags": [
     "giveaway"
    ],
-   "why": "Only the key showed a harder mineral scratching a softer one; the others now sound equally apt but misread the table or skip scratching.",
+   "why": "Only the key showed a harder mineral scratching a softer one; the others now sound equally apt but misread the table or skip scratching. / The key was the only choice that was both true of the real minerals and about scratching; two wrong choices are now true examples that use minerals the table doesn't list.",
    "patch": {
-    "choices.A": "calcite, with a hardness of 7, can scratch talc, which has a hardness of 1.",
+    "choices.A": "calcite, with a hardness of 3, can scratch gypsum, which has a hardness of 2.",
     "choices.C": "quartz, with a hardness of 7, can scratch talc, which has a hardness of 3.",
-    "choices.D": "quartz, with a hardness of 7, is rated four points above calcite, which has a hardness of 3.",
-    "rationales.A": "The table rates calcite 3, not 7; the 7 belongs to quartz, so this example misuses the data.",
+    "choices.D": "topaz, with a hardness of 8, can scratch quartz, which has a hardness of 7.",
+    "rationales.A": "This follows the rule about harder and softer minerals, but gypsum and its hardness appear nowhere in the table, so the example isn't completed with the table's data.",
     "rationales.C": "The table rates talc 1, not 3; the 3 belongs to calcite, so this example misuses the data.",
-    "rationales.D": "The ratings are accurate, but the text's rule is about which mineral can scratch which, and this comparison never mentions scratching.",
-    "explanation": "The example must show a harder mineral scratching a softer one, using the ratings in the table. Quartz rates 7 and calcite rates 3, so 'quartz, with a hardness of 7, can scratch calcite' illustrates the rule. The two examples about talc also describe scratching, but each gives one mineral another mineral's rating."
+    "rationales.D": "The table does rate quartz 7, but it has no row for topaz and no rating of 8, so this example depends on information that isn't in the table.",
+    "explanation": "The example must show a harder mineral scratching a softer one, using the ratings in the table. Quartz rates 7 and calcite rates 3, so 'quartz, with a hardness of 7, can scratch calcite' illustrates the rule with two minerals from the table. The other examples also describe scratching, but each one either names a mineral the table doesn't list or gives a mineral the wrong rating."
    },
    "night": "1228"
   },
@@ -2291,7 +2310,8 @@
   "200",
   "201",
   "203",
-  "202"
+  "202",
+  "204"
  ],
  "ratings": {
   "c-evidence-quantitative-007": [
@@ -2567,7 +2587,10 @@
    "b-evidence-quantitative-0142",
    "b-evidence-quantitative-0152",
    "b-evidence-quantitative-0156",
-   "b-evidence-quantitative-0158"
+   "b-evidence-quantitative-0158",
+   "b-evidence-quantitative-0020",
+   "b-evidence-quantitative-0035",
+   "c-evidence-quantitative-016"
   ]
  }
 }

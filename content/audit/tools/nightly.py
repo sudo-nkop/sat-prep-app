@@ -989,6 +989,10 @@ def cmd_apply(a):
             if len(alive) < (1 if "near-duplicate" in r["flags"] else 2):
                 r.update(verdict="keep", note="its duplicate was cut instead")
                 continue
+        elif {"near-duplicate", "template"} & set(r["flags"]) and r.get("dup_of") and not any(o in qs and o not in gone for o in r["dup_of"]):
+            r.update(verdict="keep", note="its only copy is in an unmerged pull request")
+            print(f"kept {qid}: no copy of it is live. Its other flags ({', '.join(r['flags'])}) may still need a repair")
+            continue
         gone.add(qid)
     tally, books = Counter(), {}
     book = lambda topic: books.setdefault(topic, ledger(topic))  # a batch may mix skills, or look again at audited questions

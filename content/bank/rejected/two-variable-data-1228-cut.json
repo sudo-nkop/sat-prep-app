@@ -85,30 +85,6 @@
     "D": "This is the mean of the $x$-values, $\\frac{40}{8}$; the question asks for the mean of the $y$-values, which needs one more step."
    },
    "reject_reason": "[not-sat-style] A contest-type puzzle: it subtracts residual sums of two arbitrary lines to recover the sum of x, then the sum of y, with no context or data. The SAT asks what a residual is or finds one; it never sets up a system in summed residuals, so the hard label comes from an unfamiliar set-up."
-  },
-  {
-   "id": "b-two-variable-data-0254",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "two-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "Two models predict the same quantity $y$ for $x > 0$: $y = mx + 10$, where $m$ is a constant, and $y = -x^2 + 8x + 1$. For what value of $m$ do the two models give the same predicted value for exactly one positive value of $x$?",
-   "choices": {
-    "A": "$14$",
-    "B": "$5$",
-    "C": "$11$",
-    "D": "$2$"
-   },
-   "answer": "D",
-   "explanation": "Setting the models equal gives $-x^2 + 8x + 1 = mx + 10$, or $x^2 - (8 - m)x + 9 = 0$. The product of the roots is 9, which is positive, so the two roots always have the same sign: there is exactly one positive solution only when there is a double root that is positive. A double root needs discriminant $(8 - m)^2 - 36 = 0$, so $m = 2$ or $m = 14$. The double root is $x = \\frac{8 - m}{2}$: for $m = 2$ it is 3, and for $m = 14$ it is $-3$. So $m = 2$.",
-   "rationales": {
-    "A": "This value gives a double root at $x = -3$, which is not positive, so the models never agree for $x > 0$.",
-    "B": "This drops the 4 from the discriminant, solving $(8 - m)^2 = 9$; with $m = 5$ the discriminant is $9 - 36 < 0$, so the models never agree.",
-    "C": "This drops the 4 from the discriminant and takes the other root of $(8 - m)^2 = 9$, which fails for that reason and also gives no positive solution."
-   },
-   "reject_reason": "[near-duplicate, wrong-skill] This is a line tangent to a parabola with 'models' added. It reduces to x^2 - (8 - m)x + 9 = 0, with (8 - m)^2 = 36, x = 3 and m = 2; b-nonlinear-equations-0210 reduces to x^2 - (4 + m)x + 9 = 0, with (4 + m)^2 = 36, x = 3 and m = 2. Same method, same discriminant, same answer, and no data analysis."
   }
  ]
 }
