@@ -1,0 +1,209 @@
+{
+ "topic": "linear-equations-two-var",
+ "blueprints": [
+  {
+   "id": "b-linear-equations-two-var-1023",
+   "replaces": "c-linear-equations-two-var-002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write ax + by = c from a table that gives two measurements for each item, choosing the measurement the total refers to.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Show a pipe-format table in `passage`: header | Box | Weight (pounds) | Volume (cubic feet) |, rows | Small | 20 | 2 |, | Large | 45 | 5 |. Prompt: \"A moving company uses boxes of two sizes. The table shows the weight and the volume of each packed box. A truck's cargo space of $600$ cubic feet is completely filled by $x$ small boxes and $y$ large boxes. Which equation represents this situation?\" Choices: $2x + 5y = 600$ (key); $20x + 45y = 600$; $5x + 2y = 600$; $20x + 2y = 600$.",
+   "solution": "The total, 600, is in cubic feet, so the volume column is the one that matters. Small boxes fill 2x cubic feet and large boxes fill 5y cubic feet, so 2x + 5y = 600. Check with x = 100 and y = 80: 200 + 400 = 600. The other equations give 5,600, 660 and 2,160 for that pair.",
+   "traps": [
+    "reads the weight column, although the total is a volume → $20x + 45y = 600$",
+    "takes the volumes from the right column but gives each one to the wrong box → $5x + 2y = 600$",
+    "reads across the row for the small box and uses its two numbers as the two coefficients → $20x + 2y = 600$"
+   ],
+   "why_this_level": "Level 1: one routine model. The single decision, which column matches the unit of the total, is settled by the words 'cubic feet'.",
+   "unlike": "b-linear-equations-two-var-0062 loads a van by weight with a fixed item to subtract, b-linear-equations-two-var-0083 gives the equation and asks for a change, and b-linear-equations-two-var-1001 has a table of (x, y) values. Here the table holds two measurements for each item, and the student must choose the column."
+  },
+  {
+   "id": "b-linear-equations-two-var-1024",
+   "replaces": "b-linear-equations-two-var-0010",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Say what changed in a situation when one coefficient of its equation ax + by = c changes.",
+   "stem": "Based on the equations, which statement describes the change from March to April?",
+   "setup": "Prompt: \"A weaving studio makes only scarves and blankets. In March, the equation $2x + 7y = 140$ represented the numbers of scarves, $x$, and blankets, $y$, that the studio could make with all $140$ balls of yarn it had. In April, the equation was $2x + 6y = 140$. Based on the equations, which statement describes the change from March to April?\" Choices: \"Each blanket used $1$ fewer ball of yarn.\" (key); \"Each scarf used $1$ fewer ball of yarn.\"; \"The studio made $1$ fewer blanket.\"; \"The studio had $1$ fewer ball of yarn.\" Every scarf uses the same amount of yarn, and so does every blanket; the builder may add that sentence if the wording needs it.",
+   "solution": "In both equations 2x is the yarn for the scarves and 140 is all the yarn. Only the coefficient of y changed, from 7 to 6. That coefficient is the number of balls of yarn in each blanket, so each blanket used 1 fewer ball. The number of blankets is y, which the equations don't fix; for example, (35, 10) satisfies the March equation and (40, 10) the April one, with the same number of blankets.",
+   "traps": [
+    "connects the changed coefficient with the wrong item → \"Each scarf used $1$ fewer ball of yarn.\"",
+    "takes the coefficient 7 or 6 for the number of blankets, which is y → \"The studio made $1$ fewer blanket.\"",
+    "takes the change in one term for a change in the total, which is still 140 → \"The studio had $1$ fewer ball of yarn.\""
+   ],
+   "why_this_level": "Level 1: one idea, the meaning of a coefficient, with no computation. All four choices have the same form and size of change.",
+   "unlike": "b-linear-equations-two-var-0112 and b-linear-equations-two-var-0160 compare the graphs of two equations after a change of total or prices. b-linear-equations-two-var-0036 and b-linear-equations-two-var-0066 interpret one part of a single equation. Here two equations are compared and the change is read back into the situation."
+  },
+  {
+   "id": "b-linear-equations-two-var-1025",
+   "replaces": "b-linear-equations-two-var-0002",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find x + y from an equation whose two coefficients are equal, without finding x or y.",
+   "stem": "How many volunteers does the shelter have in all?",
+   "setup": "Prompt: \"An animal shelter has $x$ weekday volunteers and $y$ weekend volunteers and no other volunteers. Each volunteer works $4$ hours per week, and together the volunteers work $116$ hours per week. The equation $4x + 4y = 116$ represents this situation. How many volunteers does the shelter have in all?\" Answer 29, with no other accepted entry.",
+   "solution": "The question asks for x + y, not for x or y. Since 4x + 4y = 4(x + y), dividing 116 by 4 gives x + y = 29. The numbers of weekday and weekend volunteers can't be found from the equation, and they aren't needed.",
+   "traps": [
+    "adds the coefficients and divides 116 by 8 → 14.5",
+    "splits 116 hours evenly between the two groups → 58",
+    "multiplies 116 by 4 instead of dividing → 464"
+   ],
+   "why_this_level": "Level 1: one step once the student sees that the total number of volunteers is x + y. The numbers are small and the equation is given.",
+   "unlike": "b-linear-equations-two-var-1020 (level 2) makes the student build a perimeter equation with changed sides, and b-linear-equations-two-var-0130 (level 3) uses a scaled negative combination. Here the common factor is in plain sight and the sum has a direct meaning."
+  },
+  {
+   "id": "b-linear-equations-two-var-1026",
+   "replaces": "b-linear-equations-two-var-0016",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the constant in an equation of the form y - ax = c that describes a growing quantity.",
+   "stem": "What is the best interpretation of 9 in this context?",
+   "setup": "Prompt: \"During a snowstorm, snow fell at a constant rate onto snow that was already on the ground. The equation $y - 1.5x = 9$ gives the relationship between $x$, the number of hours since the storm began, and $y$, the total depth, in inches, of the snow on the ground. What is the best interpretation of $9$ in this context?\" Choices: \"The depth, in inches, of the snow when the storm began\" (key); \"The depth, in inches, of the snow $1$ hour after the storm began\"; \"The depth, in inches, of the new snow that fell each hour\"; \"The depth, in inches, of all the new snow that fell during the storm\".",
+   "solution": "When the storm began, x = 0, and the equation gives y = 9. So 9 is the depth of the snow, in inches, when the storm began. Solving for y shows the same thing: y = 9 + 1.5x starts at 9 and grows by 1.5 inches each hour. One hour after the start the depth is 10.5 inches.",
+   "traps": [
+    "puts the starting value at x = 1 instead of x = 0 (the depth then is 10.5) → the depth $1$ hour after the storm began",
+    "confuses the constant with the rate, which is the coefficient 1.5 → the new snow that fell each hour",
+    "sees y minus something and takes 9 for the snow that was added, which is 1.5x → all the new snow that fell during the storm"
+   ],
+   "why_this_level": "Level 1: one substitution, x = 0, or one rearrangement, and the meaning follows. All four choices are depths in the same form, so only the equation decides.",
+   "unlike": "b-linear-equations-two-var-1004 interprets the constant as a net change in ax - by = c with two rates. b-linear-equations-two-var-1005 computes a starting value from two points. b-linear-equations-two-var-1018 interprets a rate. Here the starting value is read from an equation that isn't in slope-intercept form."
+  },
+  {
+   "id": "b-linear-equations-two-var-1027",
+   "replaces": "c-linear-equations-two-var-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognize which standard-form equation has the same y-intercept as a given one.",
+   "stem": "The graph of which of the following equations crosses the y-axis at the same point as the graph of 2x + 3y = 12?",
+   "setup": "Prompt: \"In the $xy$-plane, the graph of which of the following equations crosses the $y$-axis at the same point as the graph of $2x + 3y = 12$?\" No context. Choices: $5x + 3y = 12$ (key); $2x + 5y = 12$; $2x + 3y = 15$; $3x + 2y = 12$.",
+   "solution": "On the y-axis x = 0, so the x-term disappears and only the y-coefficient and the constant matter. 2x + 3y = 12 gives 3y = 12, y = 4. The equation 5x + 3y = 12 also becomes 3y = 12, so it crosses at (0, 4) too. The others cross the y-axis at (0, 12/5), (0, 5) and (0, 6). The explanation should point out that the answer can be seen without solving: keep the y-coefficient and the constant, and the y-intercept stays.",
+   "traps": [
+    "keeps the x-term, which gives the same x-intercept, (6, 0), instead of the same y-intercept → $2x + 5y = 12$",
+    "keeps both coefficients, which gives a parallel line, not a shared intercept → $2x + 3y = 15$",
+    "swaps the coefficients; the 4 is now where the line crosses the x-axis, (4, 0) → $3x + 2y = 12$"
+   ],
+   "why_this_level": "Level 1: one idea, set x = 0, applied to short equations. The calculator settles it too, but the structure is quicker.",
+   "unlike": "b-linear-equations-two-var-1019 (level 2) takes a slope from one line and a y-intercept from another to write a third. c-linear-equations-two-var-004 finds one y-intercept. b-linear-equations-two-var-0171 joins perpendicular slopes with an x-intercept. Here only the shared y-intercept matters and no equation is written."
+  },
+  {
+   "id": "b-linear-equations-two-var-1028",
+   "replaces": "b-linear-equations-two-var-0044",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Translate a relationship between the coordinates of every point on a line into a standard-form equation.",
+   "stem": "Which equation defines line t?",
+   "setup": "Prompt: \"For every point on line $t$ in the $xy$-plane, the $y$-coordinate is $6$ less than $3$ times the $x$-coordinate. Which equation defines line $t$?\" Choices: $3x - y = 6$ (key); $y - 3x = 6$; $3y - x = 6$; $3x - y = 18$.",
+   "solution": "'6 less than 3 times the x-coordinate' is 3x - 6, so y = 3x - 6. Adding 6 and subtracting y gives 3x - y = 6. Check with a point that fits the words: x = 5 gives y = 15 - 6 = 9, and 3(5) - 9 = 6. For (5, 9) the left sides of the other equations are 9 - 15 = -6, 27 - 5 = 22 and 15 - 9 = 6, which isn't 18.",
+   "traps": [
+    "subtracts in the wrong order, which makes y 6 more than 3 times x → $y - 3x = 6$",
+    "switches the two coordinates, so x is 6 less than 3 times y → $3y - x = 6$",
+    "subtracts 6 before multiplying, y = 3(x - 6) → $3x - y = 18$"
+   ],
+   "why_this_level": "Level 1: one translation from a single sentence and one rearrangement. A test point settles any doubt.",
+   "unlike": "b-linear-equations-two-var-1013 describes a line by its y-intercept and a rise and run. b-linear-equations-two-var-0123 and b-linear-equations-two-var-0223 use points such as (k, 2k) on a line that is already given. Here a sentence about the coordinates is the only information, and the equation is the answer."
+  },
+  {
+   "id": "b-linear-equations-two-var-1029",
+   "replaces": "b-linear-equations-two-var-0049",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find a constant rate from the two intercepts of the graph of a decreasing real relationship.",
+   "stem": "According to the graph, how many photographs does the museum scan each workday?",
+   "setup": "Prompt: \"A museum is scanning its collection of photographs at a constant rate. The relationship between $x$, the number of workdays since the scanning began, and $y$, the number of photographs left to scan, is graphed in the $xy$-plane. The graph is a line that crosses the $y$-axis at $(0, 5{,}400)$ and the $x$-axis at $(45, 0)$. According to the graph, how many photographs does the museum scan each workday?\" Answer 120, with no other accepted entry.",
+   "solution": "The point (0, 5,400) means that 5,400 photographs are left at the start, and (45, 0) means that none are left after 45 workdays. So 5,400 photographs are scanned in 45 workdays: 5,400/45 = 120 each workday. The slope of the line is -120; the negative sign shows that the number left goes down, while the number scanned each day is 120.",
+   "traps": [
+    "reports the slope with its sign instead of the number scanned → -120",
+    "takes the starting amount for the daily rate → 5400",
+    "takes the number of days for the daily rate → 45, or finds the reciprocal rate, days per photograph → 45/5400 = 1/120"
+   ],
+   "why_this_level": "Level 1: read two labeled points and divide once. The question states which quantity is wanted.",
+   "unlike": "b-linear-equations-two-var-1005 gives two later points of a decreasing line and asks what the y-intercept means. b-linear-equations-two-var-1018 takes a rate from an equation with a scaled unit. b-linear-equations-two-var-0076 uses two intercepts without a context. Here the graph is described by its intercepts, and the answer is the rate in context."
+  },
+  {
+   "id": "b-linear-equations-two-var-1030",
+   "replaces": "b-linear-equations-two-var-0065",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write an equation with one gain and one loss when the net change is a decrease.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: \"While the heater in a greenhouse is on, the temperature inside rises by $3$ degrees Fahrenheit per hour. While the heater is off, the temperature falls by $2$ degrees Fahrenheit per hour. One night, the heater was on for a total of $x$ hours and off for a total of $y$ hours, and the temperature at the end of the night was $4$ degrees Fahrenheit lower than at the beginning. Which equation represents this situation?\" Choices: $3x - 2y = -4$ (key); $3x - 2y = 4$; $2x - 3y = -4$; $3x + 2y = 4$.",
+   "solution": "The temperature rises 3x degrees in total and falls 2y degrees in total, so the net change is 3x - 2y. The end is 4 degrees lower than the beginning, so the net change is -4: 3x - 2y = -4. Check with a 12-hour night, x = 4 and y = 8: 12 - 16 = -4, a drop of 4 degrees. For that pair the left sides of the other equations are -4, not 4; -16, not -4; and 28, not 4.",
+   "traps": [
+    "writes the size of the change and loses its direction → $3x - 2y = 4$",
+    "gives the rise of 3 to the hours off and the fall of 2 to the hours on, but keeps the signs → $2x - 3y = -4$",
+    "adds the two changes, as in the usual total model, and ignores the direction → $3x + 2y = 4$"
+   ],
+   "why_this_level": "Level 2: the student must turn a rise, a fall and 'lower than at the beginning' into three signs. The common slip, dropping the negative sign of the net change, is a listed choice.",
+   "unlike": "b-linear-equations-two-var-1004 gives an equation with a gain and a loss and asks what the constant means; its net change is positive. b-linear-equations-two-var-1011 compares two perimeters. Here the student writes the equation, and the net change is negative."
+  },
+  {
+   "id": "b-linear-equations-two-var-1031",
+   "replaces": "b-linear-equations-two-var-0101",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Set up a mean of three values, two of them unknown, and solve the equation for one unknown in terms of the other.",
+   "stem": "Which equation gives y in terms of x?",
+   "setup": "Prompt: \"The mean weight of three pumpkins is $21$ pounds. One pumpkin weighs $18$ pounds, and the other two weigh $x$ pounds and $y$ pounds. Which equation gives $y$ in terms of $x$?\" Choices: $y = 45 - x$ (key); $y = 42 - x$; $y = 63 - x$; $y = 81 - x$.",
+   "solution": "A mean of 21 for three pumpkins means a total of 3(21) = 63 pounds. So x + y + 18 = 63, x + y = 45, and y = 45 - x. Check: if x = 20, then y = 25, and (18 + 20 + 25)/3 = 21. The explanation should say why 42 fails: the 18-pound pumpkin is lighter than the mean, so the other two must average more than 21.",
+   "traps": [
+    "assumes the other two pumpkins also have a mean of 21, so their total is 2(21) = 42 → $y = 42 - x$",
+    "finds the total of 63 but doesn't take away the known 18 pounds → $y = 63 - x$",
+    "adds the 18 pounds to the total instead of subtracting it → $y = 81 - x$"
+   ],
+   "why_this_level": "Level 2: the student changes a mean to a total, removes the known weight and then isolates y. Each choice is where one of these steps goes wrong.",
+   "unlike": "b-linear-equations-two-var-0226 (level 3) uses the weighted mean of two sections with x and y as counts. b-linear-equations-two-var-0069 and b-linear-equations-two-var-1006 give a formula to rearrange. Here x and y are data values, and the student writes the equation from the mean."
+  },
+  {
+   "id": "b-linear-equations-two-var-1032",
+   "replaces": "b-linear-equations-two-var-0094",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Find how far an intercept moves when the constant term of ax + by = w increases by a given amount and w is unknown.",
+   "stem": "How many units higher does the second line cross the y-axis than the first line?",
+   "setup": "Prompt: \"A greenhouse waters its plants with collected rainwater. Each tray of herbs needs $2$ liters per week, and each tray of tomatoes needs $5$ liters per week. The equation $2x + 5y = w$, where $w$ is a constant, represents a week in which $x$ trays of herbs and $y$ trays of tomatoes use all $w$ liters collected. The following week, $60$ more liters are collected, and all of the water is used. Lines representing the two weeks are graphed in the $xy$-plane. How many units higher does the line for the second week cross the $y$-axis than the line for the first week?\" Answer 12, with no other accepted entry. The builder may shorten the wording but must keep w unknown and must name the y-axis.",
+   "solution": "On the y-axis x = 0, so the first line crosses at y = w/5 and the second, 2x + 5y = w + 60, at y = (w + 60)/5 = w/5 + 12. The second crossing is 12 units higher, whatever w is. In context, 60 more liters are enough for 60/5 = 12 more trays of tomatoes when no herbs are grown.",
+   "traps": [
+    "uses the coefficient of x, which gives the shift along the x-axis: 60/2 → 30",
+    "thinks the line moves up by the change in the constant → 60",
+    "divides by the sum of the coefficients: 60/7, about 8.571 → 8.571"
+   ],
+   "why_this_level": "Level 2: two steps, writing the new equation and comparing the values at x = 0, with a constant that stays unknown. Choosing the wrong coefficient is the common slip.",
+   "unlike": "b-linear-equations-two-var-0112 and b-linear-equations-two-var-0160 ask only how two graphs compare (parallel, closer to the origin). b-linear-equations-two-var-0185 (level 3) changes coefficients and works back. b-linear-equations-two-var-0510 (open pull request) finds a constant from a vertical distance. b-linear-equations-two-var-0052 trades one item for the other with a fixed total. Here the total changes and is unknown, and the answer is the size of the shift."
+  },
+  {
+   "id": "b-linear-equations-two-var-1033",
+   "replaces": "b-linear-equations-two-var-0153",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write an equation in two variables from a percent of a total that has changed.",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: \"A parking lot contained only $x$ electric cars and $y$ gasoline cars. After $10$ of the electric cars left the lot and no other cars entered or left, $20\\%$ of the cars in the lot were electric. Which equation represents this situation?\" Choices: $4x - y = 40$ (key); $4x - y = 50$; $5x - y = 50$; $4x - y = -10$. Don't show an unsimplified version of the equation in the choices or the prompt.",
+   "solution": "After the 10 cars leave, there are x - 10 electric cars and x - 10 + y cars in all. So x - 10 = 0.2(x - 10 + y). Multiply by 5: 5x - 50 = x - 10 + y, so 4x - y = 40. Another route: 20% electric means 80% gasoline, so there are 4 gasoline cars for each remaining electric car, y = 4(x - 10). Check with x = 30 and y = 80: 20 electric cars out of 100 cars is 20%. For that pair 4x - y = 40 and 5x - y = 70, so the other three equations fail.",
+   "traps": [
+    "takes 20% of the original number of cars, x - 10 = 0.2(x + y) → $4x - y = 50$",
+    "takes 20% of the gasoline cars instead of all the cars, x - 10 = 0.2y → $5x - y = 50$",
+    "subtracts the 10 cars from the total but not from the electric cars, x = 0.2(x - 10 + y) → $4x - y = -10$"
+   ],
+   "why_this_level": "Level 3: the base of the percent changes along the way, because the 10 cars leave both the part and the whole. The shortcut that fails is writing 'electric is 20%' as x - 10 = 0.2y or x - 10 = 0.2(x + y); each simplifies neatly to a listed choice.",
+   "unlike": "b-linear-equations-two-var-0226 uses a mean of two groups to compare their sizes. b-linear-equations-two-var-0127 and b-linear-equations-two-var-0046 have percent solutions with a fixed total. b-linear-equations-two-var-0506 (open pull request) gives profits as percents of revenue. No question in the skill takes a percent of a total that has changed."
+  },
+  {
+   "id": "b-linear-equations-two-var-1034",
+   "replaces": "c-linear-equations-two-var-013",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find an intercept of bx + ay = c in terms of a constant when only the slope and an intercept of ax + by = c are known.",
+   "stem": "At what point does the graph of bx + ay = c cross the x-axis?",
+   "setup": "Prompt: \"In the equation $ax + by = c$, $a$, $b$ and $c$ are nonzero constants. The graph of the equation in the $xy$-plane has a slope of $-\\frac{3}{2}$ and crosses the $x$-axis at $(k, 0)$, where $k$ is a constant. At what point does the graph of $bx + ay = c$ cross the $x$-axis?\" Choices: $\\left(\\frac{3}{2}k, 0\\right)$ (key); $\\left(\\frac{2}{3}k, 0\\right)$; $\\left(-\\frac{3}{2}k, 0\\right)$; $(k, 0)$. The prompt must not say that the coefficients were switched; seeing it is part of the question.",
+   "solution": "The slope of ax + by = c is -a/b, so -a/b = -3/2 and a/b = 3/2. The x-intercept (k, 0) gives ak = c. In bx + ay = c, setting y = 0 gives x = c/b = ak/b = (a/b)k = (3/2)k. Check with a = 3, b = 2, k = 4: c = 12, and 2x + 3y = 12 crosses the x-axis at (6, 0), which is (3/2)(4). The same value is the y-coordinate of the first line's y-intercept, because switching the coefficients switches the intercepts.",
+   "traps": [
+    "finds the new slope, -2/3, and scales the x-intercept by the same number, or inverts a/b → $\\left(\\frac{2}{3}k, 0\\right)$",
+    "takes a/b to be the slope, forgetting that the slope is -a/b → $\\left(-\\frac{3}{2}k, 0\\right)$",
+    "assumes the x-intercept stays the same because c is the same → $(k, 0)$"
+   ],
+   "why_this_level": "Level 3: a, b and c can't be found, so the student has to turn the slope into the ratio a/b and the intercept into c = ak, link the two, and answer in terms of k. The shortcut that fails is flipping the slope to 2/3 and applying it to k.",
+   "unlike": "b-linear-equations-two-var-0142 gets a slope from the ratio of one line's intercepts. b-linear-equations-two-var-0190 finds (a + b)/c from two points. b-linear-equations-two-var-0185 changes a and b by fixed amounts. b-linear-equations-two-var-0128 matches coefficients to two numerical intercepts. Here two lines share the same constants in different places, and the answer is in terms of k."
+  }
+ ]
+}

@@ -58,7 +58,6 @@
    "b-evidence-textual-0067",
    "b-evidence-textual-0068",
    "b-evidence-textual-0069",
-   "b-evidence-textual-0070",
    "b-evidence-textual-0071",
    "b-evidence-textual-0072",
    "b-evidence-textual-0074",
@@ -80,10 +79,7 @@
    "b-evidence-textual-0104",
    "b-evidence-textual-0109",
    "b-evidence-textual-0127",
-   "b-evidence-textual-0128",
    "b-evidence-textual-0136",
-   "b-evidence-textual-0141",
-   "b-evidence-textual-0203",
    "b-evidence-textual-0204",
    "b-evidence-textual-0221",
    "b-evidence-textual-0225",
@@ -110,9 +106,7 @@
    "b-evidence-textual-0033",
    "b-evidence-textual-0034",
    "b-evidence-textual-0036",
-   "b-evidence-textual-0037",
    "b-evidence-textual-0038",
-   "b-evidence-textual-0040",
    "b-evidence-textual-0048",
    "b-evidence-textual-0051"
   ],
@@ -209,11 +203,12 @@
   "c-evidence-textual-010": {
    "verdict": "fix",
    "flags": [
-    "wrong-explanation",
+    "giveaway",
+    "language",
     "weak-distractors",
-    "language"
+    "wrong-explanation"
    ],
-   "why": "The explanation quotes words that are not in the key: 'the feet of every person' where the key says 'every passing foot'. The designer and fountain-cost choices are flat facts with no link to the visitors, so nobody would pick them. The text is a summary but is introduced as being 'from' the essay, and it lists lunch and Sunday practice under 'each morning'.",
+   "why": "The explanation quotes words that are not in the key: 'the feet of every person' where the key says 'every passing foot'. The designer and fountain-cost choices are flat facts with no link to the visitors, so nobody would pick them. The text is a summary but is introduced as being 'from' the essay, and it lists lunch and Sunday practice under 'each morning'. / The key could still be picked without the text; wrong choices now match it in form and plausibility.",
    "patch": {
     "passage": [
      [
@@ -226,18 +221,16 @@
      ]
     ],
     "prompt": "Which quotation from “A Walk in Alder Park” most effectively illustrates the claim?",
-    "choices.C": "\"Each morning, an old man brings yesterday's bread to the pigeons by the gate.\"",
-    "choices.D": "\"On summer Sundays, the crowd around the musicians spills onto the grass.\"",
-    "rationales.C": "This shows one visitor's habit, a detail the text mentions, but it says nothing about whom the park belongs to.",
-    "rationales.D": "A large crowd shows that the park is popular, not that it belongs to its visitors as well as to the officials.",
-    "explanation": [
-     [
-      "shaped \"not by planners' pencils but by the feet of every person,\"",
-      "worn \"not by planners' pencils but by every passing foot,\""
-     ]
-    ]
+    "choices.C": "\"Its quiet is kept not by silent visitors but by the hedges that muffle the street.\"",
+    "choices.D": "\"Its history is told not by bronze plaques but by oaks older than the city.\"",
+    "rationales.C": "This line presents the park as a refuge from the noise of the street. It says nothing about whom the park belongs to.",
+    "rationales.D": "This line is about the park's age and the trees that show it. The essayist's claim is about the people who use the park.",
+    "explanation": "The essayist claims the park belongs to all its users, not just officials. The quotation says its paths were worn \"not by planners' pencils but by every passing foot,\" which credits ordinary users rather than officials.",
+    "choices.A": "\"Its paths were worn not by planners' pencils but by every passing foot.\"",
+    "choices.B": "\"Its order was made not by nature's hand but by the clerks who ruled every edge.\"",
+    "rationales.B": "This line gives the officials the credit for the park. The essayist argues that it does not belong only to them."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "c-evidence-textual-011": {
    "verdict": "fix",
@@ -393,12 +386,26 @@
    "night": "1227"
   },
   "c-evidence-textual-019": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key could still be picked without the text; wrong choices now match it in form and plausibility.",
+   "patch": {
+    "choices.A": "Compass-language speakers recalled objects' positions correctly far more often than others, even in windowless rooms.",
+    "choices.B": "Compass-language speakers pointed north correctly far more often than others, even in windowless rooms.",
+    "choices.C": "Speakers raised in the countryside pointed north correctly far more often than others, even in windowless rooms.",
+    "choices.D": "Compass-language speakers pointed north correctly far more often in outdoor spaces than in windowless rooms.",
+    "rationales.A": "This would show a better memory for where objects are. Oduya's hypothesis is about how accurately speakers \"keep track of compass directions.\"",
+    "rationales.C": "This credits a childhood in the countryside, which the text never mentions. Oduya's hypothesis compares speakers of two kinds of languages.",
+    "rationales.D": "This compares compass-language speakers with themselves in two settings. The hypothesis says that they do better than speakers of \"left\" and \"right\" languages.",
+    "explanation": "Oduya predicts that compass-direction speakers track directions more accurately. If they pointed north correctly far more often, even in windowless rooms without outside cues, that directly supports the hypothesis."
+   },
+   "night": "1228",
    "relabel": [
     3,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-evidence-textual-0126": {
    "verdict": "fix",
@@ -484,10 +491,11 @@
   "b-evidence-textual-0073": {
    "verdict": "fix",
    "flags": [
-    "unrealistic",
-    "language"
+    "giveaway",
+    "language",
+    "unrealistic"
    ],
-   "why": "The text says only patterned silk needed a drawboy, so plain-silk workshops had no use for the Jacquard mechanism and the claim about who adopted it 'sooner' is empty. The key's 'mostly in patterned-silk workshops' could also just reflect how many such workshops existed. Comparing elaborate with simple patterns, by share of workshops, repairs both. The last rationale also says 'Workshop size may be true', which is not sense.",
+   "why": "The text says only patterned silk needed a drawboy, so plain-silk workshops had no use for the Jacquard mechanism and the claim about who adopted it 'sooner' is empty. The key's 'mostly in patterned-silk workshops' could also just reflect how many such workshops existed. Comparing elaborate with simple patterns, by share of workshops, repairs both. The last rationale also says 'Workshop size may be true', which is not sense. / The key could still be picked without the text; wrong choices now match it in form and plausibility.",
    "patch": {
     "passage": [
      [
@@ -496,12 +504,15 @@
      ]
     ],
     "choices.B": "Lyon records from the 1810s show Jacquard mechanisms in most workshops weaving elaborate patterns but in few workshops weaving simple ones.",
-    "choices.D": "Lyon workshops that wove simple patterns generally employed fewer workers than workshops that wove elaborate patterns did.",
+    "choices.D": "Lyon records from the 1810s show Jacquard mechanisms in most workshops with many looms but in few workshops with only one or two.",
     "explanation": "Abelard claims that Lyon workshops weaving elaborate patterns adopted the mechanism sooner than workshops weaving simple patterns. Records from the 1810s, soon after the device appeared, showing it in most of the first group but in few of the second match that difference in adoption timing.",
-    "rationales.D": "A difference in the number of workers may well have existed, but it says nothing about when each kind of workshop began using the Jacquard mechanism."
+    "rationales.D": "This ties early adoption to the size of a workshop. Abelard ties it to how elaborate the patterns were, and the text never links the two.",
+    "choices.A": "Lyon records from the 1810s show Jacquard mechanisms in most workshops weaving simple patterns but in few workshops weaving elaborate ones.",
+    "choices.C": "French records from the 1810s show Jacquard mechanisms in most Lyon workshops weaving elaborate patterns but in few such workshops elsewhere.",
+    "rationales.A": "This reverses the claim. Abelard says that the workshops weaving elaborate patterns adopted the mechanism sooner, because they \"stood to save the most labor.\"",
+    "rationales.C": "This compares Lyon with other places. Abelard compares two kinds of workshops within Lyon, and this finding leaves out those that wove simple patterns."
    },
-   "night": "1227",
-   "checked": "Scientific American; Henry Ford museum; Wikipedia (Jacquard machine)"
+   "night": "1228"
   },
   "b-evidence-textual-0093": {
    "verdict": "fix",
@@ -863,16 +874,19 @@
   "b-evidence-textual-0042": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "weak-distractors"
    ],
-   "why": "Shovels, towing horses and toll profits all have nothing to do with design or land, so the aqueduct is the only on-topic choice.",
+   "why": "Shovels, towing horses and toll profits all have nothing to do with design or land, so the aqueduct is the only on-topic choice. / The aqueduct was the only engineering solution offered; every choice now shows builders solving a problem, and only the text says which problem counts.",
    "patch": {
-    "choices.B": "One canal was routed along the floor of a wide, flat valley so that its water would stay nearly level.",
-    "rationales.B": "Following a flat valley shows builders choosing a level route, which is what the claim says they did not limit themselves to.",
-    "choices.D": "One canal was made wider and deeper a few years after it opened so that larger boats could use it.",
-    "rationales.D": "This design change was a response to the size of the boats, not to the rise and fall of the land."
+    "choices.B": "Where one canal neared a range of hills, its builders chose a longer route over flat ground instead.",
+    "rationales.B": "Going around the hills on flat ground is choosing a flat route, which the claim says is not all that canal builders did.",
+    "choices.D": "Where one canal served a busy port, its builders made it wide enough for two boats to pass.",
+    "rationales.D": "The extra width is a response to boat traffic, not to land that rises and falls.",
+    "choices.A": "Where one canal ran short of water in summer, its builders dug a large reservoir to keep it filled.",
+    "rationales.A": "The reservoir answers a shortage of water. The student's claim is about designs that respond to the shape of the land."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-evidence-textual-0043": {
    "verdict": "fix",
@@ -901,24 +915,43 @@
    "night": "1227"
   },
   "b-evidence-textual-0045": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key could still be picked without the text; wrong choices now match it in form and plausibility.",
+   "patch": {
+    "choices.A": "The oldest known written version of the ballad from Scotland is decades older than any version from Appalachia.",
+    "choices.B": "The oldest known written version of the ballad from Appalachia is decades older than any version from Scotland.",
+    "choices.C": "The oldest known written version of the ballad from Scotland is decades older than any version from England.",
+    "choices.D": "The oldest known written version of the ballad from Appalachia is decades older than any version from Ireland.",
+    "rationales.A": "This order fits Dunleavy's argument. She says that the ballad was first sung in Scotland and reached Appalachia later, so an older Scottish version would help her.",
+    "rationales.C": "This would weaken a claim that the ballad began in England. Dunleavy says that it began in Scotland, so an older Scottish version fits her argument.",
+    "rationales.D": "This would weaken a claim that settlers brought the ballad from Ireland. Dunleavy traces it to Scotland, and this finding says nothing about how old the Scottish versions are.",
+    "explanation": "Dunleavy argues that the ballad began in Scotland and later reached Appalachia. If the oldest version from Appalachia is decades older than any version from Scotland, the evidence points the other way, which weakens her argument."
+   },
+   "night": "1228",
    "relabel": [
     1,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-evidence-textual-0046": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "weak-distractors"
    ],
-   "why": "Publishing a collection and a tune's popularity at dances both ignore change, so only the reversed choice competes with the key.",
+   "why": "Publishing a collection and a tune's popularity at dances both ignore change, so only the reversed choice competes with the key. / Only the key showed a song varying in neighboring places; now all four describe the same singers and each illustrates a different claim about folk music.",
    "patch": {
-    "choices.B": "Singers in one mountain county knew dozens of ballads, each of which told a different story.",
-    "rationales.B": "This describes many different songs, not one song that changed and came to exist in many versions."
+    "choices.B": "Singers in two neighboring valleys sang the same ballad with the same words, though they had learned it from different families.",
+    "rationales.B": "Identical words show a song staying the same as it is passed along, while the student claims that such songs tend to change.",
+    "choices.A": "Singers in two neighboring valleys sang ballads about real local events, such as a flood and a mine accident.",
+    "rationales.A": "These are different songs about different events. The claim is about one song that comes to exist in many versions.",
+    "choices.C": "Singers in two neighboring valleys learned the same ballads from a songbook that a traveling peddler sold.",
+    "rationales.C": "The student's claim concerns songs \"passed along by ear.\" These singers learned theirs from a printed book, and nothing shows the songs changing."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-evidence-textual-0047": {
    "verdict": "fix",
@@ -983,13 +1016,26 @@
    "night": "1227"
   },
   "c-evidence-textual-008": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key could still be picked without the text; wrong choices now match it in form and plausibility.",
+   "patch": {
+    "choices.A": "Coastlines with otters have fewer urchins and more kelp than those without.",
+    "choices.B": "Coastlines with sea stars have fewer urchins and more kelp than those without.",
+    "choices.C": "Coastlines with lobsters have fewer urchins and more kelp than those without.",
+    "choices.D": "Coastlines with otters have fewer crabs and more seagrass than those without.",
+    "rationales.B": "This would support the idea that sea stars protect kelp from urchins. Ruiz's hypothesis is about sea otters, and she plans to compare coastlines with and without them.",
+    "rationales.C": "This would support the idea that lobsters keep urchins in check. Ruiz gives that role to sea otters, which this finding never mentions.",
+    "rationales.D": "This has the right animal but the wrong effects. Ruiz says that otters eat urchins and so help kelp; she makes no claim about crabs or seagrass.",
+    "explanation": "The hypothesis predicts that otters reduce urchins, which in turn allows more kelp. Finding fewer urchins and more kelp where otters live confirms each link in the chain."
+   },
+   "night": "1228",
    "relabel": [
     2,
     1
-   ],
-   "why": "Answer restates the otter, urchin and kelp claim; other choices contradict it or are off topic.",
-   "night": "1227"
+   ]
   },
   "b-evidence-textual-0078": {
    "verdict": "relabel",
@@ -1099,6 +1145,106 @@
     ]
    },
    "night": "1228"
+  },
+  "b-evidence-textual-0037": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Only the key undercut any causal claim; the wrong choices now each undercut a different theory of how the pronunciation spread, in the same form.",
+   "patch": {
+    "choices.A": "Towns close to Haverton adopted the Haverton pronunciation no earlier than more distant towns did.",
+    "rationales.A": "Okeke says the pronunciation followed railway lines, not that it reached the nearest towns first. Distance making no difference leaves his argument untouched.",
+    "choices.B": "Towns with large schools adopted the Haverton pronunciation just as early as towns with small schools did.",
+    "rationales.B": "This would weaken a claim that schools spread the pronunciation, but Okeke credits railway travel and the text never mentions schools.",
+    "choices.C": "Younger residents of the towns adopted the Haverton pronunciation just as early as older residents did.",
+    "rationales.C": "Okeke compares towns with and without a station, not younger and older speakers, so a finding about age does not test his argument."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0040": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key could still be picked without the text; wrong choices now match it in form and plausibility.",
+   "patch": {
+    "choices.A": "Between 1825 and 1850, towns on the canal shipped goods at a much lower cost than other upstate towns did.",
+    "choices.B": "Between 1825 and 1850, towns on the canal shipped goods at a much lower cost than towns in Pennsylvania did.",
+    "choices.C": "Between 1825 and 1850, towns on the canal grew in population much faster than towns in Pennsylvania did.",
+    "choices.D": "Between 1825 and 1850, towns on the canal grew in population much faster than other upstate towns did.",
+    "rationales.A": "This has the right towns but measures shipping costs. Abrams-Lowe claims that the canal \"did more than lower shipping costs\": he says it made towns along the route grow faster.",
+    "rationales.B": "This is about shipping costs, not growth, and it brings in Pennsylvania. The claim is about how fast towns grew within upstate New York.",
+    "rationales.C": "Growth is the right measure, but the comparison is wrong. Abrams-Lowe compares the canal towns with \"towns elsewhere in upstate New York,\" not with towns in another state.",
+    "explanation": "Abrams-Lowe claims the canal made towns along its route grow faster than other upstate towns. Population records showing canal towns growing much faster than other upstate towns between 1825 and 1850 match that claim in both parts: what is measured (growth) and which towns are compared."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0070": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only price comparison with quality held constant; other choices now compare prices just as carefully but do not isolate the seal.",
+   "patch": {
+    "choices.A": "Records show that sealed cloth from Flanders sold for more than sealed cloth from other regions whose size, weight, and weave were the same.",
+    "rationales.A": "Both kinds of cloth here carry seals, so the higher price would come from the Flemish origin. Collaert's claim compares sealed with unsealed cloth.",
+    "choices.B": "Records show that sealed cloth sold for more in distant cities than sealed cloth of the same size, weight, and weave did in Flanders.",
+    "rationales.B": "This compares the price of sealed cloth in two places, and the cost of transport could explain it. It does not show buyers paying more for sealed cloth than for unsealed cloth.",
+    "choices.C": "Records show that sealed cloth sold for more than unsealed cloth, which was usually lighter and less finely woven.",
+    "rationales.C": "Collaert's claim concerns cloth \"of the same quality.\" Here the unsealed cloth was of lower quality, so the price difference need not reflect trust in the seal."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0128": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key could still be picked without the text; wrong choices now match it in form and plausibility.",
+   "patch": {
+    "choices.A": "Records of the booksellers' guild show that Hessel's map was printed and sold several years before Verhoek's map first appeared.",
+    "choices.B": "Records of the booksellers' guild show that Verhoek bought sailors' reports about Greenland several years after his map first appeared.",
+    "choices.C": "Records of the booksellers' guild show that Hessel drew the coastline on his map himself during a voyage he made to Greenland.",
+    "choices.D": "Records of the booksellers' guild show that Verhoek's map was printed and sold several years before Hessel's map first appeared.",
+    "rationales.A": "This order helps Lindqvist. She argues that Verhoek copied from Hessel's map, which he could do only if that map already existed.",
+    "rationales.B": "Reports bought years after the map appeared can't have been a source for it. This leaves Lindqvist's view that Verhoek copied Hessel instead of using sailors' reports untouched.",
+    "rationales.C": "This tells us how Hessel got his coastline. Lindqvist's argument is about how Verhoek got his, and he could still have copied it from Hessel.",
+    "explanation": "Lindqvist's argument depends on Hessel's map existing for Verhoek to copy. If Verhoek's map was printed years earlier, he could not have copied Hessel's, and the shared error would more likely have passed from Verhoek to Hessel, directly undercutting her claim."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0141": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key was the only exchange and the only evasion; all four are now two-line exchanges, each showing a different way the sale is raised or avoided.",
+   "patch": {
+    "choices.A": "ARTHUR: “Mother, about the house—” MRS. THALE: “It is sold, Arthur. I signed the papers on Tuesday, and I won't have it all gone over again.”",
+    "rationales.A": "Mrs. Thale answers Arthur about the sale directly and refuses to reopen it. Ellison describes her turning to small domestic matters instead.",
+    "choices.B": "MRS. THALE: “Arthur, about the house—” ARTHUR: “Is there any more of that seed cake, Mother? I've had nothing at all since the train.”",
+    "rationales.B": "The roles are reversed: here Arthur uses trivial talk to avoid the subject, while Ellison's observation is about Mrs. Thale doing so.",
+    "choices.D": "ARTHUR: “The roses have done poorly—” MRS. THALE: “The new owners may dig them up if they like. The house will be theirs by the spring.”",
+    "rationales.D": "Arthur brings up the small domestic matter and Mrs. Thale turns it toward the sale, the reverse of what Ellison observes."
+   },
+   "night": "1228"
+  },
+  "b-evidence-textual-0203": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The key alone pointed to local manufacture; the wrong choices now describe equally well dated fragments, and the date and the maker decide.",
+   "patch": {
+    "choices.B": "Paper fragments from the region securely dated to the late 700s show the same marks and finish as paper made in Chinese workshops.",
+    "rationales.B": "Chinese methods in use after 751 fit the traditional story of captive papermakers. The historian contends that local workshops were at work before the battle.",
+    "choices.C": "Paper fragments from the region securely dated to the early 700s carry letters written in a local language rather than in Chinese.",
+    "rationales.C": "The language shows who wrote on the paper, not who made it. Local people could have written on imported paper, as the critics point out.",
+    "choices.D": "Paper fragments from the region securely dated to the late 700s are made from fibers of plants that grow locally but not in China.",
+    "rationales.D": "This shows local papermaking, but only after the battle of 751, which the traditional story also expects. The contention is that it began before the battle."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1146,7 +1292,8 @@
   "05",
   "06",
   "07",
-  "90"
+  "90",
+  "200"
  ],
  "ratings": {
   "c-evidence-textual-010": [
@@ -1478,6 +1625,23 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-evidence-textual-0037",
+   "b-evidence-textual-0040",
+   "b-evidence-textual-0042",
+   "b-evidence-textual-0045",
+   "b-evidence-textual-0046",
+   "b-evidence-textual-0070",
+   "b-evidence-textual-0073",
+   "b-evidence-textual-0128",
+   "b-evidence-textual-0141",
+   "b-evidence-textual-0203",
+   "c-evidence-textual-008",
+   "c-evidence-textual-010",
+   "c-evidence-textual-019"
   ]
  }
 }

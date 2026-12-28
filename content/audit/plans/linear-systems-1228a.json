@@ -1,0 +1,209 @@
+{
+ "topic": "linear-systems",
+ "blueprints": [
+  {
+   "id": "b-linear-systems-1023",
+   "replaces": "b-linear-systems-0134",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the constant that makes a system have no solution when the constant multiplies $x$ inside parentheses, $x$ appears on both sides, and the other equation has fractional coefficients.",
+   "stem": "If the system has no solution, what is the value of $c$?",
+   "setup": "Bare system, displayed one equation per line: $2(cx - y) = 5x + 8$ and $\\frac{1}{3}y = \\frac{1}{2}x + 1$. Then: 'In the given system of equations, $c$ is a constant.' Then the stem. Choices: $4$ [key]; $\\frac{13}{4}$; $\\frac{3}{2}$; $-1$. Keep the equations exactly in this unsimplified form; the rearranging is the question.",
+   "solution": "First equation: $2cx - 2y = 5x + 8$, so $2y = (2c - 5)x - 8$ and $y = \\frac{2c - 5}{2}x - 4$. Second equation, multiplied by 3: $y = \\frac{3}{2}x + 3$. The $y$-intercepts are $-4$ and $3$, so the lines can never be the same line; the system has no solution exactly when the slopes are equal: $\\frac{2c - 5}{2} = \\frac{3}{2}$, so $2c - 5 = 3$ and $c = 4$. Check: $c = 4$ gives $8x - 2y = 5x + 8$, or $y = \\frac{3}{2}x - 4$, parallel to $y = \\frac{3}{2}x + 3$.",
+   "traps": [
+    "Doesn't divide the $x$-coefficient by 2 (or doesn't multiply $y$ by 2 when removing the parentheses), so sets $2c - 5 = \\frac{3}{2}$ -> $\\frac{13}{4}$; the first line then has slope $\\frac{3}{4}$",
+    "Takes $c$ itself as the slope of the first line and ignores the $5x$ on the right side -> $\\frac{3}{2}$; the first line then has slope $-1$",
+    "Moves $5x$ to the other side without changing its sign, so sets $\\frac{2c + 5}{2} = \\frac{3}{2}$ -> $-1$; the first line then has slope $-\\frac{7}{2}$"
+   ],
+   "why_this_level": "Unknown constant plus a condition to turn into an equation (rubric level 3), and neither equation shows its slope. Failing shortcut: 'the number with $x$ is the slope, so $c$ must equal $\\frac{3}{2}$', which ignores the $5x$ on the other side.",
+   "unlike": "0061, 0062, 0079, 0129 and 0161 have no solution but every $x$ and $y$ term is already collected, so a ratio of coefficients is enough. 0135 has the constant in two coefficients and asks for infinitely many solutions. Here $x$ is on both sides, so matching visible coefficients fails. The findings list this form as missing."
+  },
+  {
+   "id": "b-linear-systems-1024",
+   "replaces": "b-linear-systems-0136",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write and solve a system for two unknown concentrations when each percent is a percent of a different total mass.",
+   "stem": "What percent of the mass of alloy $P$ is zinc?",
+   "setup": "Context: metalwork. 'Alloy $P$ and alloy $Q$ each contain copper and zinc. When 1 kilogram of alloy $P$ and 2 kilograms of alloy $Q$ are melted together, the resulting mixture is 20% zinc by mass. When 3 kilograms of alloy $P$ and 1 kilogram of alloy $Q$ are melted together, the resulting mixture is 30% zinc by mass.' Then the stem. Choices: $36\\%$ [key]; $24\\%$; $12\\%$; $8\\%$. Write percent signs outside or inside math in one consistent, correctly escaped way.",
+   "solution": "Let alloy $P$ be $p$ percent zinc and alloy $Q$ be $q$ percent zinc. The first mixture has a mass of 3 kilograms, so $\\frac{p + 2q}{3} = 20$, or $p + 2q = 60$. The second has a mass of 4 kilograms, so $\\frac{3p + q}{4} = 30$, or $3p + q = 120$. Doubling the second gives $6p + 2q = 240$; subtracting the first gives $5p = 180$, so $p = 36$ and $q = 12$. Check: $1(0.36) + 2(0.12) = 0.60$ kilogram, which is 20% of 3 kilograms; $3(0.36) + 1(0.12) = 1.20$ kilograms, which is 30% of 4 kilograms.",
+   "traps": [
+    "Never multiplies the percents by the total masses: $p + 2q = 20$ and $3p + q = 30$ -> $8\\%$",
+    "Uses the 3-kilogram total for both mixtures: $p + 2q = 60$ and $3p + q = 90$ -> $24\\%$",
+    "Solves correctly but reports alloy $Q$, or swaps the masses of the two alloys -> $12\\%$"
+   ],
+   "why_this_level": "The base of the percent changes from 3 kilograms to 4 kilograms (rubric level 3), and the concentrations, not the amounts, are the unknowns. Failing shortcut: writing $p + 2q = 20$ and $3p + q = 30$ straight from the words, which gives $8\\%$.",
+   "unlike": "0065, 0071 and 0159 give the concentrations and ask for amounts. 0514 has unknown rates, but both percents are of the same field, so the base never changes. Here the amounts are given, the concentrations are unknown, and each percent has its own base."
+  },
+  {
+   "id": "b-linear-systems-1025",
+   "replaces": "b-linear-systems-0072",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Choose the system that represents two comparisons, one of them ('8 fewer than 3 times') in an order that differs from the order of the words, and one made after an amount is removed.",
+   "stem": "Which system of equations represents this situation?",
+   "setup": "Context: archaeology. 'At a dig site, a team cataloged $p$ pottery fragments and $b$ bone fragments. The number of pottery fragments was 8 fewer than 3 times the number of bone fragments. After 20 of the pottery fragments were sent to a laboratory, the number of pottery fragments remaining at the site was 2 times the number of bone fragments.' Then the stem. Each choice is two equations: $p = 3b - 8$ and $p - 20 = 2b$ [key]; $p = 3b - 8$ and $p = 2b - 20$; $p = 3b - 8$ and $2(p - 20) = b$; $b = 3p - 8$ and $p - 20 = 2b$. Don't say anything else about bone fragments being moved.",
+   "solution": "'8 fewer than 3 times the number of bone fragments' is $3b - 8$, so $p = 3b - 8$. After 20 are sent away, $p - 20$ pottery fragments remain, and this is 2 times $b$: $p - 20 = 2b$. The system can happen: $3b - 28 = 2b$ gives $b = 28$ and $p = 76$, and $76 - 20 = 56 = 2(28)$.",
+   "traps": [
+    "Takes the 20 away from the wrong side, as if twice the bone count were reduced by 20 -> $p = 3b - 8$ and $p = 2b - 20$ (its solution has negative counts)",
+    "Doubles the pottery count, because 'pottery' comes just before '2 times' -> $p = 3b - 8$ and $2(p - 20) = b$",
+    "Reverses the first comparison, making the bone count 8 fewer than 3 times the pottery count -> $b = 3p - 8$ and $p - 20 = 2b$"
+   ],
+   "why_this_level": "Two translations from words, each with a common reversal on a listed choice (rubric level 2). Every wrong system has one correct equation, so checking only one condition doesn't settle it. Nothing has to be solved.",
+   "unlike": "0082 has a similar phrase ('12 fewer than twice') but with a total, and asks for a number. 0500 (PR) compares planned and actual numbers and asks for a total. 1008, 1014, 1019 and 0070 choose a system that contains a total; this one has two comparisons and no total."
+  },
+  {
+   "id": "b-linear-systems-1026",
+   "replaces": "b-linear-systems-0076",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Write and solve a system in which one rate adds and the other subtracts, then use both rates to find a third quantity.",
+   "stem": "How many hours of darkness does it take for the battery to lose the amount of energy that it gains in 4 hours of sunlight?",
+   "setup": "Context: a remote weather station. 'The battery in a remote weather station gains energy at a constant rate in sunlight and loses energy at a different constant rate in darkness. During 6 hours of sunlight followed by 4 hours of darkness, the energy stored in the battery increased by a total of 52 watt-hours. During 5 hours of sunlight followed by 5 hours of darkness, the energy stored increased by a total of 30 watt-hours.' Then the stem. Free response, answer 7; no extra accepted forms.",
+   "solution": "Let $g$ be the watt-hours gained per hour of sunlight and $r$ the watt-hours lost per hour of darkness. Then $6g - 4r = 52$ and $5g - 5r = 30$. The second gives $g - r = 6$, so $g = r + 6$. Substituting: $6(r + 6) - 4r = 52$, so $2r = 16$, $r = 8$ and $g = 14$. In 4 hours of sunlight the battery gains $4 \\cdot 14 = 56$ watt-hours, and $56 \\div 8 = 7$ hours. Check: $84 - 32 = 52$ and $70 - 40 = 30$.",
+   "traps": [
+    "Stops at the rate of gain -> 14",
+    "Stops at the rate of loss -> 8",
+    "Finds the energy gained in 4 hours of sunlight and stops -> 56"
+   ],
+   "why_this_level": "One translation with a sign decision, a short system, then one more step because the question asks for a time and not for either rate (rubric level 2). The arithmetic is small.",
+   "unlike": "0514 (PR) and 1019 add two contributions; here one is subtracted, so the signs must come from the context. 0096 and c-011 (wind and current) add and subtract speeds over one distance. The tank questions (0098, 0186) compare two separate tanks."
+  },
+  {
+   "id": "b-linear-systems-1027",
+   "replaces": "b-linear-systems-0078",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Use the known $x$-value of a system's solution to find an unknown constant, and recognize the constant as a starting value in context.",
+   "stem": "What was the depth, in meters, of glider $B$ at time $t = 0$?",
+   "setup": "Context: oceanography. 'The depth $d$, in meters, of each of two underwater gliders $t$ minutes after a survey began is modeled by the system of equations below, where $c$ is a constant.' One equation per line, labeled: 'Glider $A$: $d = 40 + 9t$' and 'Glider $B$: $d = c - 6t$'. Then: 'The two gliders were at the same depth 8 minutes after the survey began.' Then the stem. Choices: $160$ [key]; $112$; $88$; $64$. Don't tell the student that $c$ is the starting depth.",
+   "solution": "At $t = 8$, glider $A$ is at $40 + 9(8) = 112$ meters. Glider $B$ is at the same depth then, so $c - 6(8) = 112$ and $c = 112 + 48 = 160$. At $t = 0$ glider $B$'s depth is $c - 6(0) = c$, or 160 meters. Sense check: glider $B$'s depth is decreasing, so it must have started deeper than 112 meters.",
+   "traps": [
+    "Gives the depth the gliders share at 8 minutes, not glider $B$'s depth at the start -> 112",
+    "Subtracts 48 from 112 when solving for $c$, in place of adding it -> 64",
+    "Adds glider $B$'s 48-meter change to glider $A$'s starting depth and leaves out glider $A$'s own change: $40 + 48$ -> 88"
+   ],
+   "why_this_level": "Three small steps: evaluate one model, use equality at $t = 8$ to form an equation in $c$, and see that the question asks for $c$ (rubric level 2). Each early stop or sign slip is a listed choice.",
+   "unlike": "0142 and 0158 give both models in full and ask what the solution means. 0109 is a bare line through an intersection point. 0048, 0098 and 0186 ask when two models are equal; here the time is given and a starting value is missing. 0515 (PR) uses two gaps in height."
+  },
+  {
+   "id": "b-linear-systems-1028",
+   "replaces": "b-linear-systems-0083",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Turn two geometric facts (opposite angles of a parallelogram are equal, consecutive angles add to $180^\\circ$) into a system of two linear equations and use its solution.",
+   "stem": "What is the measure, in degrees, of angle $B$?",
+   "setup": "No figure; everything is in words. 'In parallelogram $ABCD$, the measure of angle $A$ is $(4x + y)^\\circ$, the measure of angle $B$ is $(5x + y)^\\circ$, and the measure of angle $C$ is $(x + 7y)^\\circ$, where $x$ and $y$ are constants.' Then the stem. Free response, answer 99; no extra accepted forms.",
+   "solution": "Angles $A$ and $C$ are opposite, so they are equal: $4x + y = x + 7y$, which gives $3x = 6y$, or $x = 2y$. Angles $A$ and $B$ are consecutive, so they add to $180^\\circ$: $(4x + y) + (5x + y) = 180$, or $9x + 2y = 180$. Substituting $x = 2y$ gives $20y = 180$, so $y = 9$ and $x = 18$. Angle $B$ is $5(18) + 9 = 99$ degrees. Check: angle $A = 4(18) + 9 = 81$, angle $C = 18 + 63 = 81$, and $81 + 99 = 180$.",
+   "traps": [
+    "Gives the measure of angle $A$ (or $C$) -> 81",
+    "Stops at $x$ -> 18",
+    "Stops at $y$ -> 9"
+   ],
+   "why_this_level": "One translation from geometry into two equations, a short substitution, then an expression to evaluate (rubric level 2). The facts are standard, and Desmos can solve the system only after the student has written it.",
+   "unlike": "No system in the inventory comes from angle facts. 0038 and 0520 (PR) use a rectangle's perimeter; 0228 is about vertices in the coordinate plane. A search of the bank found no parallelogram question with sides or angles written in both $x$ and $y$. Two different facts are needed here because there are two variables."
+  },
+  {
+   "id": "b-linear-systems-1029",
+   "replaces": "c-linear-systems-001",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read the solution of a system from two equations in point-slope form that share the same point.",
+   "stem": "What is the solution $(x, y)$ to the given system of equations?",
+   "setup": "Bare system, displayed one equation per line: $y + 3 = 2(x - 5)$ and $y + 3 = -4(x - 5)$. Choices: $(5, -3)$ [key]; $(-5, 3)$; $(5, 3)$; $(-5, -3)$.",
+   "solution": "The left sides are the same, so $2(x - 5) = -4(x - 5)$. This is true only when $x - 5 = 0$, so $x = 5$. Then $y + 3 = 0$, so $y = -3$. The same fact can be seen at a glance: each equation is a line through $(5, -3)$, one with slope 2 and one with slope $-4$, and two lines with different slopes meet only once. The explanation should show both routes.",
+   "traps": [
+    "Copies the numbers in the equations with their signs, $-5$ and $+3$ -> $(-5, 3)$",
+    "Gets $x = 5$ but reads $y + 3$ as $y = 3$ -> $(5, 3)$",
+    "Gets $y = -3$ but reads $x - 5$ as $x = -5$ -> $(-5, -3)$"
+   ],
+   "why_this_level": "One idea, and one or two routine steps by either route (rubric level 1). The only care needed is with signs.",
+   "unlike": "0511 (PR) mixes a point-slope equation with a slope-intercept one and asks for $x$ in terms of a constant. 0007, 0016 and 0018 are solved by ordinary substitution or elimination. No question here has a form that shows the solution at a glance."
+  },
+  {
+   "id": "b-linear-systems-1030",
+   "replaces": "c-linear-systems-004",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the system that models two quantities with different starting values, one decreasing and one increasing at a constant rate.",
+   "stem": "Which system of equations models this situation, where $s$ is the number of subscribers $t$ years after the end of 2012?",
+   "setup": "Context: newspaper subscriptions. 'At the end of 2012, a newspaper had 48,000 print subscribers and 6,000 digital subscribers. Each year after that, the number of print subscribers decreased by 2,500, and the number of digital subscribers increased by 1,700.' Then the stem. Each choice is two equations, print first: $s = 48{,}000 - 2{,}500t$ and $s = 6{,}000 + 1{,}700t$ [key]; $s = 48{,}000 - 1{,}700t$ and $s = 6{,}000 + 2{,}500t$; $s = 48{,}000 + 2{,}500t$ and $s = 6{,}000 - 1{,}700t$; $s = 48{,}000t - 2{,}500$ and $s = 6{,}000t + 1{,}700$. Don't name the newspaper.",
+   "solution": "The print count starts at 48,000 and loses 2,500 for each of $t$ years: $s = 48{,}000 - 2{,}500t$. The digital count starts at 6,000 and gains 1,700 for each year: $s = 6{,}000 + 1{,}700t$. The model is realistic: the two counts are equal at $t = 10$, when each is 23,000.",
+   "traps": [
+    "Attaches each yearly change to the other type of subscription -> $s = 48{,}000 - 1{,}700t$ and $s = 6{,}000 + 2{,}500t$",
+    "Has the print count rising and the digital count falling -> $s = 48{,}000 + 2{,}500t$ and $s = 6{,}000 - 1{,}700t$",
+    "Multiplies the starting value, not the yearly change, by $t$ -> $s = 48{,}000t - 2{,}500$ and $s = 6{,}000t + 1{,}700$"
+   ],
+   "why_this_level": "One direct translation: a starting value and a rate for each line, in the order the text gives them (rubric level 1). Nothing has to be solved.",
+   "unlike": "0048, 0098, 0142 and 0186 also have two starting values and rates, but ask for the meeting time or its meaning. 0070, 1008, 1014 and 1019 choose a system built from counts and totals. No question asks for the system of two changing quantities."
+  },
+  {
+   "id": "b-linear-systems-1031",
+   "replaces": "b-linear-systems-0002",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognize the one-variable equation that results from substituting an expression for a variable, with the coefficient distributed to every term.",
+   "stem": "If $(x, y)$ is the solution to the given system of equations, which of the following equations must be true?",
+   "setup": "Bare system, displayed one equation per line: $x = 2y - 7$ and $3x + 4y = 9$. Then the stem. Choices: $10y - 21 = 9$ [key]; $10y - 7 = 9$; $6y - 7 = 9$; $11y - 28 = 9$.",
+   "solution": "Replace $x$ in the second equation with $2y - 7$: $3(2y - 7) + 4y = 9$. Distribute the 3 to both terms: $6y - 21 + 4y = 9$, so $10y - 21 = 9$. Check: this gives $y = 3$ and $x = 2(3) - 7 = -1$, and $3(-1) + 4(3) = 9$. With $y = 3$ the left sides of the other choices are 23, 11 and 5, so none of them is true.",
+   "traps": [
+    "Multiplies only the $2y$ by 3 and leaves the $-7$ alone: $6y - 7 + 4y$ -> $10y - 7 = 9$",
+    "Substitutes $2y - 7$ for $3x$, losing the coefficient 3: $2y - 7 + 4y$ -> $6y - 7 = 9$",
+    "Puts $2y - 7$ in place of $y$ and $y$ in place of $x$: $3y + 4(2y - 7)$ -> $11y - 28 = 9$"
+   ],
+   "why_this_level": "One substitution and one distribution, both routine, with the substituted expression already isolated (rubric level 1).",
+   "unlike": "0016, 0102 and 0106 use the same first step but ask for a value, so Desmos gives the answer. 1022 substitutes a whole expression and asks for $y$. No question here asks for the equation in the middle of the work, where the distribution slip happens."
+  },
+  {
+   "id": "b-linear-systems-1032",
+   "replaces": "b-linear-systems-0014",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Decide whether a point satisfies each equation of a system, and say what that means for the two graphs.",
+   "stem": "Which statement about the point $(2, 5)$ is true?",
+   "setup": "Bare system, displayed one equation per line: $y = 2x + 1$ and $x + 4y = 13$. Then: 'The graphs of the equations in the given system are lines in the $xy$-plane.' Then the stem. Choices, all in the same form: 'It lies on the graph of the first equation but not on the graph of the second equation.' [key]; 'It lies on the graph of the second equation but not on the graph of the first equation.'; 'It lies on the graphs of both equations.'; 'It lies on the graph of neither equation.'",
+   "solution": "A point is on a graph when its coordinates make the equation true. First equation: $2(2) + 1 = 5$, so $(2, 5)$ is on that line. Second equation: $2 + 4(5) = 22$, not 13, so the point is not on that line. It therefore isn't the solution of the system, because a solution must satisfy both equations. (The solution is $(1, 3)$: $2(1) + 1 = 3$ and $1 + 4(3) = 13$.)",
+   "traps": [
+    "Reverses the coordinates and uses $x = 5$, $y = 2$: $5 + 4(2) = 13$ is true and $2(5) + 1 = 2$ is false -> on the second graph but not on the first",
+    "Checks only the first equation, finds it true, and takes the point for the solution -> on the graphs of both equations",
+    "Finds the solution $(1, 3)$, sees that it isn't $(2, 5)$, and concludes that the point is on no line -> on the graph of neither equation"
+   ],
+   "why_this_level": "Two one-step substitutions and the meaning of a solution (rubric level 1). The second equation is chosen so that reversing the coordinates lands on a listed choice.",
+   "unlike": "1009 gives the solution and asks for a second equation. 0018 asks which pair satisfies both equations. 1010 finds the shared point in a table. No question asks about a point that satisfies only one equation."
+  },
+  {
+   "id": "b-linear-systems-1033",
+   "replaces": "b-linear-systems-0015",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Identify what a variable stands for by matching its coefficient to the amount per item in the context.",
+   "stem": "In this system, what does $y$ represent?",
+   "setup": "Context: wildlife monitoring. 'To monitor wildlife in a forest, a team set up 20 devices, each of which was an audio recorder or a camera. Each audio recorder uses 4 batteries, and each camera uses 6 batteries. The devices use a total of 94 batteries. The system of equations below represents this situation.' One equation per line: $x + y = 20$ and $4x + 6y = 94$. Then the stem. Choices: 'The number of cameras the team set up' [key]; 'The number of audio recorders the team set up'; 'The number of batteries used by each camera'; 'The total number of batteries used by the cameras'. Never define $x$ or $y$ in the text.",
+   "solution": "In $4x + 6y = 94$, the total number of batteries is a sum of two parts. Each camera uses 6 batteries, so $6y$ is the number of batteries the cameras use when $y$ is the number of cameras. The first equation agrees: $x + y = 20$ adds the two numbers of devices. The numbers fit the context: $x = 13$ audio recorders and $y = 7$ cameras use $52 + 42 = 94$ batteries.",
+   "traps": [
+    "Assumes the variables follow some other order and doesn't match the 6 to the cameras -> the number of audio recorders, which is $x$",
+    "Confuses the variable with its coefficient -> the number of batteries used by each camera, which is 6",
+    "Confuses the variable with the whole term $6y$ -> the total number of batteries used by the cameras"
+   ],
+   "why_this_level": "One idea with no calculation: match a coefficient to a number in the text (rubric level 1).",
+   "unlike": "1007 asks about a term, 1018 about a coefficient, 1004 and 0071 about an equation or a number in it. In all of them the variables are defined in the text; here the student works out what the variable is. 1020 goes from a system to a story."
+  },
+  {
+   "id": "b-linear-systems-1034",
+   "replaces": "b-linear-systems-0021",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Write and solve a system from a 'times as thick' comparison and a 'thicker than' comparison, and report the larger quantity.",
+   "stem": "What is the thickness, in centimeters, of the clay layer?",
+   "setup": "Context: geology. 'A sediment core taken from a lake bed contains one layer of clay and one layer of sand. The clay layer is 4 times as thick as the sand layer. The clay layer is also 27 centimeters thicker than the sand layer.' Then the stem. Free response, answer 36; no extra accepted forms.",
+   "solution": "Let $c$ and $s$ be the thicknesses, in centimeters, of the clay and sand layers. Then $c = 4s$ and $c = s + 27$. Setting these equal gives $4s = s + 27$, so $3s = 27$ and $s = 9$. The clay layer is $4(9) = 36$ centimeters thick. Check: $36 - 9 = 27$.",
+   "traps": [
+    "Stops at the thickness of the sand layer -> 9",
+    "Multiplies the difference by 4, as if the sand layer were 27 centimeters thick -> 108",
+    "Treats 27 as the total thickness of the two layers: $27 \\div 5 \\cdot 4$ -> 21.6"
+   ],
+   "why_this_level": "Two short statements that translate directly, one step to solve and one multiplication (rubric level 1).",
+   "unlike": "0020 gives a ratio and a total, and 0012 a difference and a total. This gives a ratio and a difference, with no total. 0008 and 0036 have a difference and a weighted total."
+  }
+ ]
+}

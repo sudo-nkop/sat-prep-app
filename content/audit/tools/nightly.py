@@ -406,7 +406,7 @@ def cmd_weak(a):
         q, tell = new.get(n, qs[qid]), b.get("tells", {}).get(str(n))
         if a.left:
             g = rounds[-1].get(str(n)) if rounds else None
-            if not g or not g["right"] or g["confidence"] < 3:
+            if not g or not g["right"] or g["confidence"] < 4:
                 continue
             tell = f"{g['tell']} (confidence {g['confidence']} of 5, after the first repair)"
         shown += 1
@@ -448,7 +448,7 @@ def cmd_guess(a):
     if missing:
         sys.exit(f"Not saved. Missing or unreadable: {missing}. Format: n pick(1-4) confidence(1-5) reason")
     save(stored(a.batch, "guess"), rounds + [got])
-    print(f"Saved {len(got)} guesses.")
+    print(f"Saved {len(got)} guesses. Left: {sum(g['right'] and g['confidence'] >= 4 for g in got.values())}")
 
 
 def show_similar(q, sim, qs):

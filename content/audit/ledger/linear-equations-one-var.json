@@ -60,7 +60,6 @@
    "b-linear-equations-one-var-0098",
    "b-linear-equations-one-var-0100",
    "b-linear-equations-one-var-0101",
-   "b-linear-equations-one-var-0103",
    "b-linear-equations-one-var-0104",
    "b-linear-equations-one-var-0106",
    "b-linear-equations-one-var-0107",
@@ -131,7 +130,8 @@
    "b-linear-equations-one-var-0034",
    "b-linear-equations-one-var-0035",
    "b-linear-equations-one-var-0036"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-linear-equations-one-var-001": {
@@ -658,13 +658,16 @@
   "b-linear-equations-one-var-0082": {
    "verdict": "fix",
    "flags": [
+    "weak-distractors",
     "wrong-explanation"
    ],
-   "why": "The rationale for 3s + 35(9) = s says the equation makes the starting amount '3 times something', but 3s + 315 is not 3 times anything meaningful; it puts the factor 3 on the wrong side.",
+   "why": "The rationale for 3s + 35(9) = s says the equation makes the starting amount '3 times something', but 3s + 315 is not 3 times anything meaningful; it puts the factor 3 on the wrong side. / Two wrong choices, s + 35 = 3s and 3(s + 35) = 9s, are the same equation multiplied by 3, so a student can rule out both. Swapping the 3 and the 9 is a real slip and gives a different equation.",
    "patch": {
-    "rationales.C": "This puts the 3 on the wrong side. It says that tripling the starting amount and adding the $\\$315$ he saved gives the starting amount, but it is the final amount, $s + 35(9)$, that equals $3s$."
+    "rationales.C": "This puts the 3 on the wrong side. It says that tripling the starting amount and adding the $\\$315$ he saved gives the starting amount, but it is the final amount, $s + 35(9)$, that equals $3s$.",
+    "choices.D": "$s + 35(3) = 9s$",
+    "rationales.D": "This swaps the two numbers. It says Kiran saved for 3 weeks and ended with 9 times his starting amount, but he saved for 9 weeks and ended with 3 times that amount."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "b-linear-equations-one-var-0135": {
    "verdict": "cut",
@@ -1067,6 +1070,18 @@
     "b-linear-equations-one-var-0130"
    ],
    "night": "1227"
+  },
+  "b-linear-equations-one-var-0103": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "Two wrong choices, (C - 150)/45 - 2 and (C - 240)/45, are the same expression, so a student can rule out both. Multiplying only the h by 45 is a common slip and gives a different result.",
+   "patch": {
+    "choices.D": "$h = \\frac{C - 148}{45}$",
+    "rationales.D": "This multiplies only the $h$ by 45 and leaves the $- 2$ as it is, which turns the equation into $C = 150 + 45h - 2 = 45h + 148$. The 45 must multiply both terms in the parentheses."
+   },
+   "night": "1228"
   }
  },
  "notes": [
