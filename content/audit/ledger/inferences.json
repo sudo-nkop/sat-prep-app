@@ -2,9 +2,6 @@
  "topic": "inferences",
  "keep": {
   "1227": [
-   "c-inferences-016",
-   "c-inferences-019",
-   "c-inferences-020",
    "b-inferences-0137",
    "b-inferences-0138",
    "b-inferences-0141",
@@ -16,15 +13,12 @@
    "b-inferences-0096",
    "b-inferences-0101",
    "b-inferences-0170",
-   "b-inferences-0181",
    "b-inferences-0182",
    "b-inferences-0184",
    "b-inferences-0189",
-   "b-inferences-0190",
    "b-inferences-0193",
    "b-inferences-0194",
    "b-inferences-0197",
-   "b-inferences-0199",
    "b-inferences-0201",
    "b-inferences-0067",
    "b-inferences-0103",
@@ -256,18 +250,26 @@
   "c-inferences-017": {
    "verdict": "fix",
    "flags": [
+    "giveaway",
     "language"
    ],
-   "why": "A sentence from another passage sits in the middle of the text: \"The painting had passed through several private collections before reaching a museum.\" It has nothing to do with gasoline or cars and must be deleted.",
+   "why": "A sentence from another passage sits in the middle of the text: \"The painting had passed through several private collections before reaching a museum.\" It has nothing to do with gasoline or cars and must be deleted. / Key was the only hedged choice; all four now say what the sales rise 'may have' done, each by a believable route.",
    "patch": {
     "passage": [
      [
       " The painting had passed through several private collections before reaching a museum.",
       ""
      ]
-    ]
+    ],
+    "choices.A": "may have had causes other than the sharp increase in the price of gasoline.",
+    "rationales.A": "Ruiz's findings concern how much people drove and which cars they used; the text never raises another cause for the sales, which rose when gasoline prices did.",
+    "choices.B": "may have increased the city's gasoline use by leading households to drive more miles.",
+    "rationales.B": "The text says that the total number of miles driven in the city \"barely changed,\" so there was no notable increase in driving.",
+    "choices.D": "may have cut the city's gasoline use mainly by taking older cars off the road.",
+    "rationales.D": "Many households that bought fuel-efficient cars \"kept their old cars and used them for some trips,\" so those older cars stayed on the road.",
+    "choices.C": "may have cut the city's gasoline use by less than the sales figures suggest."
    },
-   "night": "1227"
+   "night": "1228"
   },
   "c-inferences-018": {
    "verdict": "fix",
@@ -716,12 +718,25 @@
    "night": "1227"
   },
   "b-inferences-0185": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key was the only cautious claim about evidence; all four choices are now hedged claims about how varnish may form.",
+   "patch": {
+    "choices.A": "varnish may reach its full thickness within a few decades, much faster than critics assume.",
+    "rationales.A": "The figure of a few decades applies to microbes \"kept moist in the laboratory\"; on desert rocks the same microbes were dormant for most of the year.",
+    "choices.B": "varnish may attract microbes that feed on its manganese rather than deposit it.",
+    "rationales.B": "In the laboratory, the microbes taken from varnish did deposit manganese, and the text never says that they feed on it.",
+    "choices.D": "varnish may grow at a rate set by the supply of dust rather than by the activity of its microbes.",
+    "rationales.D": "Castellanos tracked when the microbes were active, not how much dust reached the rocks, and her results link slow growth to long dormancy.",
+    "choices.C": "varnish may be the work of microbes even though it builds up extremely slowly."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-inferences-0191": {
    "verdict": "relabel",
@@ -2341,6 +2356,108 @@
     "rationales.D": "The heavy fertilizer already offers an explanation for few nodules, since nitrogen-rich soil lowers the count even when rhizobia are plentiful."
    },
    "night": "1228"
+  },
+  "b-inferences-0181": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key was the only hedged choice; the choices now cross the two species with gel or no gel, so only the measurements decide.",
+   "patch": {
+    "choices.A": "the first species' survival depends on a protein gel that its trehalose helps to form.",
+    "rationales.A": "The first species did reach a gel-forming concentration, but it accumulated \"almost none\" of the sugar, so trehalose is not what helped a gel form.",
+    "choices.C": "the first species' survival depends on something other than a protein gel, perhaps its trehalose.",
+    "rationales.C": "This swaps the species: the first one passed the 10-milligram threshold and accumulated \"almost none\" of the sugar, so a gel remains the likelier explanation for it.",
+    "choices.D": "the second species' survival depends on a protein gel, perhaps one that its trehalose holds in place.",
+    "rationales.D": "The protein in the second species \"peaked at about 4 milligrams per milliliter,\" well below the threshold of about 10, so no gel should have formed in it."
+   },
+   "night": "1228"
+  },
+  "b-inferences-0190": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key was the balanced 'some but not all' beside absolutes; every choice now assigns a different share of the 3 points in the same form.",
+   "patch": {
+    "choices.B": "may account for the full 3-point difference for father and father's brother.",
+    "rationales.B": "This ignores the baseline: the first group rated even differently named pairs about 1 point higher, so part of the 3 points reflects a general tendency.",
+    "choices.C": "may account for about 1 point of the 3-point difference for father and father's brother.",
+    "rationales.C": "About 1 point is the size of the general tendency, seen in pairs without a shared word; the word could explain what is left after that point is removed.",
+    "choices.D": "may account for none of the 3-point difference for father and father's brother.",
+    "rationales.D": "The raised ratings for other pairs were only about 1 point, so a general tendency leaves most of the 3-point difference unexplained.",
+    "choices.A": "may account for about 2 points of the 3-point difference for father and father's brother."
+   },
+   "night": "1228"
+  },
+  "b-inferences-0199": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key was the only choice that split the two effects; the choices now cross two causes with one or both effects.",
+   "patch": {
+    "choices.A": "the use of memory likely explains both the first score's timing errors and the missing fluidity.",
+    "rationales.A": "The timing errors fit this explanation, but the reconstruction from the second score, \"written during rehearsals,\" lacked the dancer's fluidity too.",
+    "choices.B": "the limits of the notation likely explain the first score's timing errors but not the missing fluidity.",
+    "rationales.B": "The second reconstruction \"matched its film's timing\" using the same notation, and the system specifies how long movements last, so the notation is not the likely source of the timing errors.",
+    "choices.D": "the limits of the notation likely explain both the first score's timing errors and the missing fluidity.",
+    "rationales.D": "Limits of the notation could explain the missing fluidity, but not the timing errors: the second score used the same system and led to a reconstruction that matched its film's timing.",
+    "choices.C": "the use of memory likely explains the first score's timing errors but not the missing fluidity."
+   },
+   "night": "1228"
+  },
+  "c-inferences-016": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key alone used all the vocabulary evidence; every choice now places the speakers in relation to snow, salmon, olives and camels.",
+   "patch": {
+    "choices.A": "probably lived among olives and camels before moving to a land of snow and salmon.",
+    "rationales.A": "People who had lived among olives and camels would likely have had words for them to pass on, but the related languages \"have no shared word\" for either.",
+    "choices.B": "probably lived among snow and salmon but traded for olives and camels.",
+    "rationales.B": "Trade in olives and camels would likely have given the ancestral language words for them, yet no such shared words exist, and the text never mentions trade.",
+    "choices.D": "probably moved from a land of snow and salmon to one of olives and camels before their language split.",
+    "rationales.D": "If the speakers had met olives and camels before the split, the languages would likely share words for them; the text says that they do not.",
+    "choices.C": "probably lived among snow and salmon rather than among olives and camels."
+   },
+   "night": "1228"
+  },
+  "c-inferences-019": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "The learned-habit choice fits the difference between areas with and without cuckoos, so it is partly defensible; replaced with one the text contradicts.",
+   "patch": {
+    "choices.A": "may be worth the risk where cuckoos are common but not where they are rare.",
+    "choices.B": "may protect warblers at first but lead cuckoos to lay eggs that match theirs.",
+    "choices.C": "may carry little risk for warblers because they can recognize their own eggs.",
+    "choices.D": "may be set off by the sight of a cuckoo at the nest, not by an egg's looks.",
+    "explanation": "Rejecting odd-looking eggs is common where cuckoos are plentiful, but it also makes warblers throw out some of their own eggs. Where cuckoos are rare, that risk would bring little benefit, which fits the finding that warblers there reject eggs much less often. The behavior seems to pay off only where cuckoos are common.",
+    "rationales.B": "The text describes how warblers respond to eggs, not how cuckoos respond to warblers. It never says that cuckoo eggs changed or came to look more like warbler eggs.",
+    "rationales.C": "The last finding says the opposite: warblers near cuckoos \"sometimes rejected their own eggs by mistake,\" so they don't always recognize their own eggs, and the behavior does carry a risk.",
+    "rationales.D": "The warblers near cuckoos rejected \"eggs that looked unlike their own,\" so an egg's looks do matter, and the text never mentions a warbler seeing a cuckoo at its nest."
+   },
+   "night": "1228"
+  },
+  "c-inferences-020": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "Key was the only realistic social effect; the wrong choices are now believable ways that such reports could save electricity.",
+   "patch": {
+    "choices.A": "leading households to compete with their neighbors to use the least electricity.",
+    "rationales.A": "Households in such a contest would try to stay ahead, but those that had used less than their neighbors \"slightly increased their use.\"",
+    "choices.B": "prompting neighbors to share advice with one another about saving electricity.",
+    "rationales.B": "The text never says that neighbors spoke to one another, and shared advice would not explain why low users began to use slightly more.",
+    "choices.C": "making households more aware of how much electricity they use each month.",
+    "rationales.C": "Greater awareness alone would not explain why the effect depended on neighbors' use, with households below their neighbors' level slightly increasing theirs.",
+    "choices.D": "drawing households toward the amount of electricity their neighbors use."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -2400,13 +2517,14 @@
   "202",
   "204",
   "205",
-  "200"
+  "200",
+  "206"
  ],
  "ratings": {
   "c-inferences-016": [
    3,
    2,
-   2
+   1
   ],
   "c-inferences-017": [
    3,
@@ -2581,7 +2699,7 @@
   "b-inferences-0199": [
    3,
    2,
-   2
+   3
   ],
   "b-inferences-0201": [
    3,
@@ -2771,7 +2889,15 @@
    "b-inferences-0045",
    "b-inferences-0051",
    "b-inferences-0052",
-   "b-inferences-0062"
+   "b-inferences-0062",
+   "b-inferences-0181",
+   "b-inferences-0185",
+   "b-inferences-0190",
+   "b-inferences-0199",
+   "c-inferences-016",
+   "c-inferences-017",
+   "c-inferences-019",
+   "c-inferences-020"
   ]
  }
 }

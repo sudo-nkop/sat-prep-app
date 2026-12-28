@@ -33,7 +33,7 @@ Maintainer:
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
   cover --night <MMDD>           sheets for the cover-the-text test of the reading skills (--new: only questions never tested)
   covered [--weak file.json]     collect the guesses in content/audit/cover-test.json and print the hit rate per skill
-  weakbatches <file.json>        repair batches from {id: what gave the key away}
+  weakbatches <file.json>        repair batches from {id: what gave the key away} (--findings NAME: from {id: what a reviewer reported})
   again --level 3 --topics a,b   batches for a second look at audited questions (--rationales: only check the rationales)
   report --night <MMDD>[,<MMDD>]  the changes of one or more nights as Markdown, for the pull request description
 """
@@ -418,7 +418,8 @@ def cmd_weak(a):
         for k, v in q["choices"].items():
             print(f"  {'*' if k == q['answer'] else ' '}{k}) {v}")
         explain(q)
-        print(f"  GUESSED WITHOUT THE TEXT BECAUSE: {tell or 'no reason given'}\n" if b.get("kind") == "choices" else "")
+        said = {"choices": "GUESSED WITHOUT THE TEXT BECAUSE", "findings": "REVIEWER SAYS"}.get(b.get("kind"))
+        print(f"  {said}: {tell or 'no reason given'}\n" if said else "")
     print(f"{shown} questions")
 
 
@@ -890,6 +891,16 @@ def cmd_weakbatches(a):
     """Repair batches from {id: what gave the key away}; the key is known, so the first "answers" are filled in."""
     tells, qs, names = read_json(a.file), live(), []
     busy = {i for f in FLY.glob("*.batch.json") for i in load(f)["ids"]} | set(pr_data()["skip"])
+    if a.findings:  # what reviewers reported, skills mixed
+        left = [i for i in tells if i in qs and i not in busy]
+        for k in range(max(1, round(len(left) / a.size)) if left else 0):
+            n = max(1, round(len(left) / a.size))
+            ids, name = left[len(left) * k // n: len(left) * (k + 1) // n], f"{a.findings}-{k + 1:02d}"
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": "mixed", "kind": "findings", "ids": ids, "tells": {n: tells[i] for n, i in enumerate(ids, 1)}}, indent=None)
+            save(stored(name, "trim", ".answers"), {n: {"answer": qs[i]["answer"], "difficulty": qs[i]["difficulty"]} for n, i in enumerate(ids, 1)})
+            names.append(name)
+        print(f"{len(tells) - len(left)} left out (busy or gone)", json.dumps(names))
+        return
     for topic in SKILLS:
         left = sorted(i for i in tells if i in qs and qs[i]["topic"] == topic and i not in busy)
         used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-[0-9]*.batch.json")] + [
@@ -1324,7 +1335,7 @@ def main():
     x = s.add_parser("cover"); x.add_argument("--night", required=True); x.add_argument("--new", action="store_true"); x.add_argument("--size", type=int, default=40)
     x.add_argument("--topics", default="text-structure-purpose,cross-text,central-ideas,evidence-textual,evidence-quantitative,inferences"); x.set_defaults(fn=cmd_cover)
     x = s.add_parser("covered"); x.add_argument("--weak"); x.set_defaults(fn=cmd_covered)
-    x = s.add_parser("weakbatches"); x.add_argument("file"); x.add_argument("--size", type=int, default=15); x.set_defaults(fn=cmd_weakbatches)
+    x = s.add_parser("weakbatches"); x.add_argument("file"); x.add_argument("--size", type=int, default=15); x.add_argument("--findings"); x.set_defaults(fn=cmd_weakbatches)
     x = s.add_parser("again"); x.add_argument("--level", required=True); x.add_argument("--rationales", action="store_true"); x.add_argument("--topics", required=True)
     x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_again)
     x = s.add_parser("report"); x.add_argument("--night", required=True); x.add_argument("--full", action="store_true"); x.set_defaults(fn=cmd_report)
