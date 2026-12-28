@@ -30,7 +30,7 @@
 
   // File text -> { savedAt, keys, stamps }, or null if it isn't a Conti's Review backup. Some screens put
   // stored values straight into HTML, so markup characters are dropped from everything except
-  // imported questions, which are escaped wherever they are shown.
+  // imported questions, which cleanImported() in app.js checks and the screens escape.
   function readBackup(text) {
     let d;
     try { d = JSON.parse(text); } catch { return null; }

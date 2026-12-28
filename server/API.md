@@ -118,7 +118,9 @@ Body `{"email": "a@b.co", "password": "8+ chars"}`. Rate limit `signup` first.
 
 * **201** `{"token": "<token>", "user": User}`
 * **400** `bad_email` "Enter a valid email address." · `weak_password` "Use a password of at least 8
-  characters." (missing, not a string, or < 8) · `bad_password` "That password is too long." (> 256)
+  characters." (missing, not a string, or < 8), or
+  "That password is too easy to guess. Pick a less common one." (a common password, one repeated
+  character, or the email itself) · `bad_password` "That password is too long." (> 256)
 * **409** `email_taken` "An account with that email already exists. Log in instead."
 
 New users get `entitlements = {"plan":"free","earlyAccess":true,"pass":null}`.
