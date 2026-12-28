@@ -14,6 +14,9 @@ Agents:
   text <id> [<id> ...]           the full text of up to 12 live questions, without keys
   findings <topic>               what the audit cut and fixed in the skill, and the auditors' notes
   lint <incoming file>           strict check, doubled words, similarity, key-length tells
+  weak <batch> [--left]          repair batches: questions with key, explanation and rationales, and why the key was guessed
+  choices <batch>                repair batches: the repaired questions without their texts, for a blind guesser
+  guess <batch>                  store its guesses from stdin, one per line: "n pick confidence reason"
 
   roles: trim, confirm, recheck  (existing questions)
          check1, check2          (new questions; <batch> is the incoming file's stem)
@@ -28,12 +31,14 @@ Maintainer:
   facts <file>                   write the factual corrections nobody has checked against a source yet
   levels <topic>                 the close calls on difficulty, next to the questions both raters agree are hard
   jobs --night <MMDD> --part a   how many replacements each skill gets, as arguments for the replacement workflow
-  again --level 3 --topics a,b   batches for a second look at audited questions
+  weakbatches <file.json>        repair batches from {id: what gave the key away}
+  again --level 3 --topics a,b   batches for a second look at audited questions (--rationales: only check the rationales)
   report --night <MMDD>[,<MMDD>]  the changes of one or more nights as Markdown, for the pull request description
 """
 import argparse
 import json
 import math
+import random
 import re
 import signal
 import subprocess
@@ -386,6 +391,66 @@ def cmd_answer(a):
     print(f"Locked {len(got)} answers.")
 
 
+def repaired(batch):
+    """n -> question with the submitted patch, for every question the repairer changed."""
+    qs, ids = live(), batch_ids(batch)
+    return {i["n"]: patched(qs[ids[i["n"] - 1]], i["patch"]) for i in load(stored(batch, "trim"), {"items": []})["items"] if i.get("patch")}
+
+
+def cmd_weak(a):
+    """Questions whose key was guessed without the text, with the key marked and what gave it away. --left: only those still guessed."""
+    b, qs, new = load(FLY / f"{a.batch}.batch.json"), live(), repaired(a.batch)
+    rounds = load(stored(a.batch, "guess"), [])
+    shown = 0
+    for n, qid in enumerate(b["ids"], 1):
+        q, tell = new.get(n, qs[qid]), b.get("tells", {}).get(str(n))
+        if a.left:
+            g = rounds[-1].get(str(n)) if rounds else None
+            if not g or not g["right"] or g["confidence"] < 3:
+                continue
+            tell = f"{g['tell']} (confidence {g['confidence']} of 5, after the first repair)"
+        shown += 1
+        text = f"\nTEXT: {q['passage']}" if q.get("passage") else ""
+        print(f"[{n}] {qid} | {SKILLS[q['topic']]['name']} | level {q['difficulty']} | key {q['answer']}{text}\nASK: {q['prompt']}")
+        for k, v in q["choices"].items():
+            print(f"  {'*' if k == q['answer'] else ' '}{k}) {v}")
+        explain(q)
+        print(f"  GUESSED WITHOUT THE TEXT BECAUSE: {tell or 'no reason given'}\n" if b.get("kind") == "choices" else "")
+    print(f"{shown} questions")
+
+
+def guess_order(batch, n, rounds, q):
+    order = list(q["choices"])
+    random.Random(f"{batch}.{n}.{rounds}").shuffle(order)
+    return order
+
+
+def cmd_choices(a):
+    """The repaired questions without their texts, choices shuffled."""
+    rounds = len(load(stored(a.batch, "guess"), []))
+    for n, q in repaired(a.batch).items():
+        print(f"[{n}] ({SKILLS[q['topic']]['name']}) {q['prompt']}")
+        for k, letter in enumerate(guess_order(a.batch, n, rounds, q), 1):
+            print(f"  {k}) {q['choices'][letter]}")
+        print()
+
+
+def cmd_guess(a):
+    """Store guesses from stdin, one per line: "n pick confidence reason"."""
+    rounds, new, got = load(stored(a.batch, "guess"), []), repaired(a.batch), {}
+    for line in sys.stdin.read().splitlines():
+        m = re.match(r"\s*\[?(\d+)\]?\s+([1-4])\s+([1-5])\s*(.*)", line)
+        if m and int(m[1]) in new:
+            q = new[int(m[1])]
+            pick = guess_order(a.batch, int(m[1]), len(rounds), q)[int(m[2]) - 1]
+            got[m[1]] = {"right": pick == q["answer"], "confidence": int(m[3]), "tell": m[4][:200]}
+    missing = [n for n in new if str(n) not in got]
+    if missing:
+        sys.exit(f"Not saved. Missing or unreadable: {missing}. Format: n pick(1-4) confidence(1-5) reason")
+    save(stored(a.batch, "guess"), rounds + [got])
+    print(f"Saved {len(got)} guesses.")
+
+
 def show_similar(q, sim, qs):
     for score, other in sim.get(q["id"], [])[:5]:
         o = qs.get(other)
@@ -487,6 +552,12 @@ def cmd_submit(a):
     data = read_json(a.file)
     mine = {int(n): r for n, r in load(stored(a.batch, a.role, ".answers")).items()}
     problems = []
+    if a.role == "trim" and load(FLY / f"{a.batch}.batch.json", {}).get("kind") == "choices":
+        before = load(stored(a.batch, "trim"))
+        if before:  # the second repair sends only what it changed
+            redo = {i.get("n") for i in data.get("items", [])}
+            data = {**before, "items": sorted([i for i in before["items"] if i["n"] not in redo] + data.get("items", []), key=lambda i: i["n"]),
+                    "keep": [n for n in before["keep"] if n not in redo]}
 
     def test_patch(n, q, patch, flags):
         try:
@@ -585,6 +656,11 @@ def cmd_submit(a):
         sys.exit("Not saved:\n" + "\n".join(problems))
     save(stored(a.batch, a.role), data)
     if a.role == "trim":
+        locked = load(stored(a.batch, a.role, ".answers"))
+        for i in data.get("items", []):
+            if i.get("level") in (1, 2, 3):
+                locked[str(i["n"])]["difficulty"] = i["level"]
+        save(stored(a.batch, a.role, ".answers"), locked)
         left = Counter(c["verdict"] for c in claims(a.batch).values())
         left["keep"] = len(data.get("keep", []))  # "rate" counts the kept ones that need a second difficulty rating
     else:
@@ -741,16 +817,38 @@ def cmd_prep(a):
 def cmd_again(a):
     """Batches for a second look at audited questions, one skill and one level each. Skips what an open PR changes."""
     skip = set(pr_data()["skip"]) | looked_at_again() | {i for f in FLY.glob("*.batch.json") for i in load(f)["ids"]}
-    done, names = audited_ids(), []
+    done, names, levels = audited_ids(), [], {int(x) for x in a.level.split(",")}
     for topic in a.topics.split(","):
-        left = sorted(i for i, q in live().items() if q["topic"] == topic and q["difficulty"] == a.level and i in done - skip)
+        left = sorted(i for i, q in live().items() if q["topic"] == topic and q["difficulty"] in levels and i in done - skip
+                      and (not a.rationales or q.get("choices")))
         used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-[0-9]*.batch.json")] + [
             int(n) for n in ledger(topic).get("batches", [])] + [99]
         count = max(1, round(len(left) / a.size)) if left else 0
         for i in range(count):
             name = f"{topic}-{max(used) + i + 1}"
-            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "again": True,
-                                              "ids": left[len(left) * i // count: len(left) * (i + 1) // count]}, indent=None)
+            ids = left[len(left) * i // count: len(left) * (i + 1) // count]
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "again": True, "ids": ids, **({"kind": "rationales"} if a.rationales else {})}, indent=None)
+            if a.rationales:
+                qs = live()
+                save(stored(name, "trim", ".answers"), {n: {"answer": qs[i]["answer"], "difficulty": qs[i]["difficulty"]} for n, i in enumerate(ids, 1)})
+            names.append(name)
+    print(json.dumps(names))
+
+
+def cmd_weakbatches(a):
+    """Repair batches from {id: what gave the key away}; the key is known, so the first "answers" are filled in."""
+    tells, qs, names = read_json(a.file), live(), []
+    busy = {i for f in FLY.glob("*.batch.json") for i in load(f)["ids"]} | set(pr_data()["skip"])
+    for topic in SKILLS:
+        left = sorted(i for i in tells if i in qs and qs[i]["topic"] == topic and i not in busy)
+        used = [int(f.name.split(".")[0].rsplit("-", 1)[1]) for f in FLY.glob(f"{topic}-[0-9]*.batch.json")] + [
+            int(n) for n in ledger(topic).get("batches", [])] + [199]
+        count = max(1, round(len(left) / a.size)) if left else 0
+        for k in range(count):
+            ids, name = left[len(left) * k // count: len(left) * (k + 1) // count], f"{topic}-{max(used) + k + 1}"
+            save(FLY / f"{name}.batch.json", {"batch": name, "topic": topic, "again": True, "kind": "choices", "ids": ids,
+                                              "tells": {n: tells[i] for n, i in enumerate(ids, 1)}}, indent=None)
+            save(stored(name, "trim", ".answers"), {n: {"answer": qs[i]["answer"], "difficulty": qs[i]["difficulty"]} for n, i in enumerate(ids, 1)})
             names.append(name)
     print(json.dumps(names))
 
@@ -1168,7 +1266,11 @@ def main():
     x.add_argument("--most", type=int, default=12, help="most new questions per skill in one round")
     x.add_argument("--limit", type=int, default=7200, help="most questions in the whole bank, open PRs included")
     x.add_argument("--only", default="", help="comma-separated skills")
-    x = s.add_parser("again"); x.add_argument("--level", type=int, required=True); x.add_argument("--topics", required=True)
+    x = s.add_parser("weak"); x.add_argument("batch"); x.add_argument("--left", action="store_true"); x.set_defaults(fn=cmd_weak)
+    x = s.add_parser("choices"); x.add_argument("batch"); x.set_defaults(fn=cmd_choices)
+    x = s.add_parser("guess"); x.add_argument("batch"); x.set_defaults(fn=cmd_guess)
+    x = s.add_parser("weakbatches"); x.add_argument("file"); x.add_argument("--size", type=int, default=15); x.set_defaults(fn=cmd_weakbatches)
+    x = s.add_parser("again"); x.add_argument("--level", required=True); x.add_argument("--rationales", action="store_true"); x.add_argument("--topics", required=True)
     x.add_argument("--size", type=int, default=25); x.set_defaults(fn=cmd_again)
     x = s.add_parser("report"); x.add_argument("--night", required=True); x.add_argument("--full", action="store_true"); x.set_defaults(fn=cmd_report)
     a = p.parse_args()

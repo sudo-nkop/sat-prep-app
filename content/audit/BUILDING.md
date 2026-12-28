@@ -42,6 +42,33 @@ Reviewers and checkers reject anything they can trace to a known item.
   claim, right direction but too strong.
 - In maths, a wrong choice is a real intermediate value, a value for the other variable, or the result of one slip.
 
+## Cover the text: the choices must not give the answer away
+
+Read the question and its four choices without the text. If one choice already looks right, the question is broken, however
+good the text is. On 28 December agents did this to every main-idea, evidence, inference, structure and cross-text question
+in the bank. They picked the key 96% of the time (chance is 25%), and a small, quick model still managed about nine in ten.
+
+What gave the key away, most often first:
+
+- It was the only careful choice ("suggests", "may", "partly", "accepts the data but doubts the conclusion") beside flat or
+  sweeping ones ("proves", "entirely", "never", "only").
+- It was the only one that is true, or sensible, in the real world.
+- It was the only one with two parts, a limit, a name or an exact detail.
+- One wrong choice was its plain opposite, so the answer had to be one of those two.
+- The other choices were things nobody would write a text, run a study or build an argument about.
+
+So write four statements that could each be the right answer to a *different* text on the same subject:
+
+- The same tone, hedging, structure and amount of detail in all four. If the key says "may", so do others; if it has two
+  parts, so do they. No absolutes unless every choice has one.
+- Every wrong choice is something an informed person would find believable. Good sources: the result that would have come out
+  if the text's evidence had gone the other way; a true statement about the subject that the text doesn't make; the view of
+  the other person in the text; a real detail given the wrong job.
+- Only words in the text decide. For each wrong choice you can point to the sentence that rules it out, or say exactly what
+  the text never says. If you can't, the choice is a second right answer.
+
+Level 1 questions need this too: there, the text rules the wrong choices out openly instead of subtly.
+
 ## Easy and medium, but not drills
 
 Most of what the audit cut in maths was "compute this" with new numbers. An easy question on the exam still asks for a

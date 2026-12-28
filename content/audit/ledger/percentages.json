@@ -6,7 +6,6 @@
    "c-percentages-005",
    "b-percentages-0121",
    "b-percentages-0151",
-   "b-percentages-0155",
    "b-percentages-0169",
    "b-percentages-0174",
    "b-percentages-0183",
@@ -130,6 +129,11 @@
    "b-percentages-0020",
    "b-percentages-0021",
    "b-percentages-0022"
+  ],
+  "1228": [
+   "b-evaluating-claims-0183",
+   "b-evaluating-claims-0193",
+   "b-evaluating-claims-0200"
   ]
  },
  "changed": {
@@ -719,12 +723,19 @@
    "night": "1227"
   },
   "b-percentages-0157": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for 32% stops at a yearly factor of 0.32, but carried out that mistake gives a 68% decrease; it must also say the 0.32 is misread as the decrease.",
+   "patch": {
+    "rationales.C": "This halves $0.64$ to get $0.32$ and then reads that number as the yearly decrease. The two-year factor splits into two equal yearly factors by a square root, $\\sqrt{0.64} = 0.8$, and the decrease is $1 - 0.8$, not the factor itself."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-percentages-0160": {
    "verdict": "cut",
@@ -1186,6 +1197,18 @@
     "b-percentages-0266"
    ],
    "night": "1227"
+  },
+  "b-percentages-0155": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "Choice 7 comes from no identifiable mistake and its rationale only says it is too late; 6 is what a student gets by counting the starting number as year 1.",
+   "patch": {
+    "choices.D": "$6$",
+    "rationales.D": "This counts the current number as year $1$. In the list $1, 0.85, 0.7225, \\ldots$, the first value below $0.5$ is the $6$th, but it is $(0.85)^5 \\approx 0.444$, which is reached after only $5$ full years."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1233,6 +1256,16 @@
    "night": "1227",
    "batch": "percentages-08",
    "text": "The batch is almost all one-step or two-step percent work: percent of a quantity, tax or tip on a bill, and a single increase. Shopping and restaurant settings dominate. The best questions give every wrong choice a real slip: the tablet battery (fixed loss versus repeated loss), the phone storage (the base shrinks), 60% of a number from 40% of it, and the 1.35x interpretation. The bank has at least six bare percent-of-a-number items, so do not write more. Replacements should be easy or medium but link two ideas: interpreting a multiplier in context, reading a percent from a table where the base must be chosen, or comparing percents of two different groups. Use science, civic or school settings."
+  },
+  {
+   "night": "1228",
+   "batch": "percentages-100",
+   "text": "The batch leans on store prices and successive changes solved by multiplying factors; several items labelled hard (helmet, dictionary, bakery, app users, k% of k + 20) are two-step or Desmos work and play as medium. The best ones turn a condition into an equation or an expression: price per bar, discount in terms of markup, the lamp and rug with an unchanged total, and the museum item where 15 renters equal 3 points. Their wrong choices each come from one real base error. Replacements should use fewer shops and more science or population settings, percent of a percent with constants, and percentage points against percent change."
+  },
+  {
+   "night": "1228",
+   "batch": "percentages-103",
+   "text": "Question 37 (b-percentages-0070): the wrong choices 1.06m - 5 and m - 5 + 0.06m are the same expression, so both can be ruled out at once."
   }
  ],
  "batches": [
@@ -1247,7 +1280,9 @@
   "08",
   "90",
   "91",
-  "92"
+  "92",
+  "100",
+  "103"
  ],
  "ratings": {
   "b-percentages-0121": [
@@ -1489,6 +1524,73 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-evaluating-claims-0183",
+   "b-evaluating-claims-0193",
+   "b-percentages-0095",
+   "b-percentages-0121",
+   "b-percentages-0124",
+   "b-percentages-0133",
+   "b-percentages-0134",
+   "b-percentages-0137",
+   "b-percentages-0151",
+   "b-percentages-0155",
+   "b-percentages-0157",
+   "b-percentages-0169",
+   "b-percentages-0174",
+   "b-percentages-0181",
+   "b-percentages-0182",
+   "b-percentages-0183",
+   "b-percentages-0185",
+   "b-percentages-0187",
+   "b-percentages-0188",
+   "b-percentages-0189",
+   "b-percentages-0192",
+   "b-evaluating-claims-0200",
+   "b-percentages-0001",
+   "b-percentages-0003",
+   "b-percentages-0004",
+   "b-percentages-0006",
+   "b-percentages-0007",
+   "b-percentages-0008",
+   "b-percentages-0012",
+   "b-percentages-0013",
+   "b-percentages-0014",
+   "b-percentages-0017",
+   "b-percentages-0018",
+   "b-percentages-0019",
+   "b-percentages-0020",
+   "b-percentages-0021",
+   "b-percentages-0022",
+   "b-percentages-0033",
+   "b-percentages-0034",
+   "b-percentages-0036",
+   "b-percentages-0038",
+   "b-percentages-0039",
+   "b-percentages-0041",
+   "b-percentages-0042",
+   "b-percentages-0044",
+   "b-percentages-0045",
+   "b-percentages-0046",
+   "b-percentages-0049",
+   "b-percentages-0051",
+   "b-percentages-0052",
+   "b-percentages-0054",
+   "b-percentages-0063",
+   "b-percentages-0064",
+   "b-percentages-0066",
+   "b-percentages-0067",
+   "b-percentages-0068",
+   "b-percentages-0069",
+   "b-percentages-0070",
+   "b-percentages-0072",
+   "b-percentages-0073",
+   "b-percentages-0074",
+   "b-percentages-0076",
+   "b-percentages-0077"
   ]
  }
 }

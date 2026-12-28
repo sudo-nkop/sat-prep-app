@@ -24,7 +24,7 @@ For every question ask: would a College Board editor let this through? If not, n
 | `ambiguous` | The wording allows two readings that lead to different answers. |
 | `factual-error` | A real-world claim is false. State the true fact. Search when you aren't sure. |
 | `real-person` | An invented finding, quotation or work is credited to a real, named person or institution. |
-| `giveaway` | The key can be picked without the text or the maths: the only grammatical or on-topic choice, much longer or more hedged than the rest, or the only one echoing the text's words. |
+| `giveaway` | The key can be picked without the text or the maths. Cover the text and read the four choices: the key must not be the only careful, balanced or sensible one beside sweeping or odd ones, the only one that is true in the real world, or much longer or more detailed than the rest. |
 | `weak-distractors` | Two or more wrong choices that nobody who understood the question would pick. |
 | `out-of-scope` | Tests something the Digital SAT doesn't (list below). |
 | `not-sat-style` | A contest puzzle, a worksheet drill, trick wording, or a stem the SAT never uses. |

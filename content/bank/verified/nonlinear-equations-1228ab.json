@@ -1,0 +1,122 @@
+{
+ "questions": [
+  {
+   "id": "b-nonlinear-equations-1029",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "type": "free-response",
+   "prompt": "$x + y = 14$\n$x^2 + xy = 126$\n\nIf $(x, y)$ is the solution to the given system of equations, what is the value of $y$?",
+   "answer": "5",
+   "explanation": "Look for the first equation inside the second. Factoring out $x$ gives $x(x + y) = 126$, and the first equation says $x + y = 14$, so $14x = 126$ and $x = 9$. The question asks for $y$, so don't stop at $9$: $y = 14 - 9 = 5$. Check: $9^2 + 9(5) = 81 + 45 = 126$. Substitution also works. With $y = 14 - x$, the second equation becomes $x^2 + 14x - x^2 = 126$; the squared terms cancel, which leaves $14x = 126$ and is why the system has only one solution."
+  },
+  {
+   "id": "b-nonlinear-equations-1030",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 2,
+   "prompt": "A piece of leather is in the shape of a triangle. The base of the triangle is $3$ inches longer than twice its height, and the area of the triangle is $4$ square inches. What is the height, in inches, of the triangle?",
+   "choices": {
+    "A": "$\\frac{-3 + \\sqrt{41}}{4}$",
+    "B": "$\\frac{-3 + \\sqrt{73}}{4}$",
+    "C": "$\\frac{-3 + \\sqrt{73}}{2}$",
+    "D": "$\\frac{3 + \\sqrt{73}}{4}$"
+   },
+   "answer": "B",
+   "explanation": "Let $h$ be the height, in inches. The base is $2h + 3$, so the area is $\\frac{1}{2}h(2h + 3) = 4$. Multiply both sides by $2$ to clear the fraction: $h(2h + 3) = 8$, or $2h^2 + 3h - 8 = 0$. In the quadratic formula, $a = 2$, $b = 3$, and $c = -8$, so $h = \\frac{-3 \\pm \\sqrt{3^2 - 4(2)(-8)}}{2(2)} = \\frac{-3 \\pm \\sqrt{73}}{4}$. A height must be positive, so $h = \\frac{-3 + \\sqrt{73}}{4}$, which is about $1.39$. Check: the base is about $2(1.386) + 3 = 5.772$, and $\\frac{1}{2}(1.386)(5.772)$ is about $4$. The steps to watch are the $\\frac{1}{2}$ in the area formula and the $2a$, not $a$, in the denominator.",
+   "rationales": {
+    "A": "This leaves out the $\\frac{1}{2}$ in the area formula and solves $h(2h + 3) = 4$. A triangle with this height has an area of about $2$ square inches, not $4$.",
+    "C": "This divides by $a = 2$ in the quadratic formula instead of by $2a = 4$. The result is twice the correct height and gives an area of about $11.8$ square inches.",
+    "D": "This starts the quadratic formula with $b = 3$ instead of $-b = -3$. A height of about $2.89$ inches gives an area of about $12.7$ square inches."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1031",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "type": "free-response",
+   "prompt": "$\\frac{6x + a}{x - 5} = b$\n\nIn the given equation, $a$ and $b$ are constants. If the equation has infinitely many solutions, what is the value of $a$?",
+   "answer": "-30",
+   "explanation": "For $x \\ne 5$, multiply both sides by $x - 5$ to get $6x + a = b(x - 5)$, or $6x + a = bx - 5b$. This linear equation has infinitely many solutions only if the two sides are the same expression. The coefficients of $x$ must match, so $b = 6$, and the constants must match, so $a = -5b = -30$. In other words, the numerator must be a constant multiple of the denominator: $6x - 30 = 6(x - 5)$, so the fraction equals $6$ for every $x$ except $5$. Setting $a$ equal to the $-5$ in the denominator doesn't work, because $6x - 5$ is not a multiple of $x - 5$; the factor of $6$ multiplies the $-5$ too."
+  },
+  {
+   "id": "b-nonlinear-equations-1032",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "A sprinkler sits at the bottom of a straight slope and sprays water up the slope. In the $xy$-plane, the sprinkler is at the origin, the slope is modeled by $y = mx$, and the path of the water is modeled by $y = bx - ax^2$, where $a$, $b$, and $m$ are positive constants, $b > m$, $x$ is the horizontal distance, in feet, from the sprinkler, and $y$ is the height, in feet, above the sprinkler. Which expression gives the height, in feet, above the sprinkler at which the water lands on the slope?",
+   "choices": {
+    "A": "$\\frac{b - m}{a}$",
+    "B": "$\\frac{bm}{a}$",
+    "C": "$\\frac{m(b - m)}{a}$",
+    "D": "$\\frac{m(b + m)}{a}$"
+   },
+   "answer": "C",
+   "explanation": "The water lands where its path meets the slope, so set the two expressions for $y$ equal: $bx - ax^2 = mx$. Subtract $mx$ from both sides and factor: $x(b - m - ax) = 0$. One solution, $x = 0$, is the sprinkler itself. The other comes from $b - m - ax = 0$, so $x = \\frac{b - m}{a}$, which is positive because $b > m$. That is the horizontal distance; the height is the $y$-coordinate on the slope, $y = mx = \\frac{m(b - m)}{a}$. Setting the path's height equal to $0$ would give the landing point on level ground, not on this slope. To check with numbers, let $a = 0.1$, $b = 2$, and $m = 0.5$. Then $x = \\frac{1.5}{0.1} = 15$, the slope gives $y = 0.5(15) = 7.5$, and the path gives $y = 2(15) - 0.1(15)^2 = 7.5$.",
+   "rationales": {
+    "A": "This is the horizontal distance from the sprinkler to the landing point. The question asks for the height there, so this value of $x$ must still be put into $y = mx$.",
+    "B": "This uses $x = \\frac{b}{a}$, where the path returns to a height of $0$, and puts it into $y = mx$. The water reaches the slope before that point, because the slope rises above level ground.",
+    "D": "This adds $mx$ to $bx$ when collecting terms, which gives $x = \\frac{b + m}{a}$. Moving $mx$ to the other side of $bx - ax^2 = mx$ requires subtracting it."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1033",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$(x - a)(x - b) = c$\n\nIn the given equation, $a$, $b$, and $c$ are constants, where $a < b$ and $c > 0$. Which of the following statements about the solutions to the equation must be true?",
+   "choices": {
+    "A": "Both solutions are greater than $a$ and less than $b$.",
+    "B": "Both solutions are greater than $b$.",
+    "C": "One solution is $a + c$, and the other solution is $b + c$.",
+    "D": "One solution is less than $a$, and the other solution is greater than $b$."
+   },
+   "answer": "D",
+   "explanation": "The product of $x - a$ and $x - b$ is positive, so the two factors have the same sign. If both are positive, $x$ is greater than $a$ and $b$, so $x > b$. If both are negative, $x$ is less than $a$ and $b$, so $x < a$. No solution can lie between $a$ and $b$. The graph shows that each case really happens: $y = (x - a)(x - b)$ is a parabola that opens upward and crosses the $x$-axis at $a$ and $b$, so the horizontal line $y = c$, which is above the $x$-axis, meets it once to the left of $a$ and once to the right of $b$. Trying values is a good check: with $a = 1$, $b = 4$, and $c = 10$, the equation becomes $x^2 - 5x - 6 = 0$, and its solutions are $-1$ and $6$. Setting each factor equal to $c$ doesn't work, because that shortcut is valid only when the product is $0$.",
+   "rationales": {
+    "A": "Between $a$ and $b$, the factor $x - a$ is positive and $x - b$ is negative, so their product is negative. That could match a negative $c$, but here $c > 0$.",
+    "B": "This considers only the case in which both factors are positive. Two negative factors also have a positive product, and that case gives a solution less than $a$.",
+    "C": "This sets each factor equal to $c$, as if the zero product rule worked for any number. With $a = 1$, $b = 4$, and $c = 10$, it gives $11$ and $14$, but the solutions are $-1$ and $6$."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1034",
+   "tier": "bank",
+   "section": "math",
+   "domain": "advanced-math",
+   "topic": "nonlinear-equations",
+   "source": "original",
+   "difficulty": 3,
+   "prompt": "$|x - p| = |x + 3q|$\n\nIn the given equation, $p$ and $q$ are positive constants. Which of the following expressions gives the solution to the equation?",
+   "choices": {
+    "A": "$\\frac{p - 3q}{2}$",
+    "B": "$\\frac{p + 3q}{2}$",
+    "C": "$\\frac{-p - 3q}{2}$",
+    "D": "$p - 3q$"
+   },
+   "answer": "A",
+   "explanation": "Two expressions with the same absolute value are either equal or opposites, so check both cases. If they are equal, $x - p = x + 3q$, which gives $-p = 3q$. That is impossible, because $p$ and $q$ are both positive. If they are opposites, $x - p = -(x + 3q) = -x - 3q$. Adding $x$ and $p$ to both sides gives $2x = p - 3q$, so $x = \\frac{p - 3q}{2}$. Just dropping the bars covers only the first case and wrongly suggests that there is no solution. On a number line, the equation says that $x$ is the same distance from $p$ as from $-3q$, so $x$ is the midpoint of $p$ and $-3q$. Check with $p = 10$ and $q = 2$: $x = \\frac{10 - 6}{2} = 2$, and $|2 - 10| = 8 = |2 + 6|$.",
+   "rationales": {
+    "B": "This doesn't distribute the negative sign to $3q$ when writing the opposite of $x + 3q$. It is the midpoint of $p$ and $3q$, but $|x + 3q|$ is the distance from $x$ to $-3q$.",
+    "C": "This moves $-p$ to the other side of $x - p = -x - 3q$ without changing its sign. Adding $p$ to both sides gives $2x = p - 3q$, with a positive $p$.",
+    "D": "This collects the terms correctly to get $p - 3q$ but treats it as $x$. That expression equals $2x$, so it must still be divided by $2$."
+   }
+  }
+ ]
+}

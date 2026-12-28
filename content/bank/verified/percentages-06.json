@@ -84,14 +84,14 @@
     "A": "$3$",
     "B": "$4$",
     "C": "$5$",
-    "D": "$7$"
+    "D": "$6$"
    },
    "answer": "C",
    "explanation": "Each year the number of users is multiplied by $0.85$. After $4$ years the factor is $(0.85)^4 \\approx 0.522$, which is still more than half. After $5$ years it is $(0.85)^5 \\approx 0.444$, which is less than half. So the number of users is first below half after $5$ full years.",
    "rationales": {
     "A": "This computes $\\frac{50}{15} \\approx 3.3$ and rounds down, treating the decrease as a fixed number of users each year.",
     "B": "This rounds $\\frac{50}{15}$ up; with compounding, after $4$ years about $52.2\\%$ of the users remain, still more than half.",
-    "D": "This is beyond the first year the users drop below half; $(0.85)^5 \\approx 0.444$ is already less than $0.5$."
+    "D": "This counts the current number as year $1$. In the list $1, 0.85, 0.7225, \\ldots$, the first value below $0.5$ is the $6$th, but it is $(0.85)^5 \\approx 0.444$, which is reached after only $5$ full years."
    },
    "source": "original"
   },
@@ -136,7 +136,7 @@
    "explanation": "Rewrite the model with an exponent of $t$: $(0.64)^{t/2} = \\left((0.64)^{1/2}\\right)^t = (0.8)^t$. So $Q = 500(0.8)^t$, and each year the mass is multiplied by $0.8$. The mass decreases by $1 - 0.8 = 0.2$, or $20\\%$, each year.",
    "rationales": {
     "A": "This splits the $36\\%$ two-year decrease evenly into $18\\%$ per year, but percent decreases compound rather than divide evenly.",
-    "C": "This halves the factor $0.64$ to get $0.32$, but a factor over two years splits into a square root, not a half.",
+    "C": "This halves $0.64$ to get $0.32$ and then reads that number as the yearly decrease. The two-year factor splits into two equal yearly factors by a square root, $\\sqrt{0.64} = 0.8$, and the decrease is $1 - 0.8$, not the factor itself.",
     "D": "This is the decrease over each $2$-year period, $1 - 0.64$, not the decrease over a single year."
    },
    "source": "original"
