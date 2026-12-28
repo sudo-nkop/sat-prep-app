@@ -5,7 +5,6 @@
    "c-lines-angles-triangles-007",
    "b-lines-angles-triangles-0121",
    "b-lines-angles-triangles-0122",
-   "b-lines-angles-triangles-0124",
    "b-lines-angles-triangles-0129",
    "b-lines-angles-triangles-0133",
    "b-lines-angles-triangles-0134",
@@ -20,7 +19,6 @@
    "b-lines-angles-triangles-0169",
    "b-lines-angles-triangles-0170",
    "b-lines-angles-triangles-0184",
-   "b-lines-angles-triangles-0185",
    "b-lines-angles-triangles-0187",
    "b-lines-angles-triangles-0192",
    "b-lines-angles-triangles-0193",
@@ -95,7 +93,8 @@
    "b-lines-angles-triangles-0048",
    "b-lines-angles-triangles-0049",
    "b-lines-angles-triangles-0052"
-  ]
+  ],
+  "1228": []
  },
  "changed": {
   "c-lines-angles-triangles-001": {
@@ -435,12 +434,19 @@
    "night": "1227"
   },
   "b-lines-angles-triangles-0100": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The old rationale is thin, but the proposed text is false: doubling angle P for the point equidistant from the vertices needs only angle P acute, not an acute triangle (angles 40, 120, 20 still give 80).",
+   "patch": {
+    "rationales.B": "This doubles $\\angle P$. That would be right if $S$ were the center of the circle through $P$, $Q$, and $R$, because a central angle is twice the inscribed angle. Here $S$ is where the angle bisectors meet, so $\\angle QSR$ is $180^\\circ$ minus the two half-angles, which sum to $70^\\circ$."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-lines-angles-triangles-0104": {
    "verdict": "cut",
@@ -852,6 +858,45 @@
     "b-lines-angles-triangles-0160"
    ],
    "night": "1227"
+  },
+  "b-lines-angles-triangles-0124": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 120 stops at angle ACB = 20 degrees and never shows the angle-sum step that turns that mistake into 120, so a student who chose it can't trace the error.",
+   "patch": {
+    "rationales.B": [
+     [
+      "giving $\\angle ACB=20^\\circ$;",
+      "giving $\\angle ACB=20^\\circ$ and $\\angle ABC=180-40-20=120^\\circ$;"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-lines-angles-triangles-0185": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "The stem asks for an acute angle, but 96 and 105 are obtuse, so two choices go without any work and only 77 competes. Asking for angle 2 makes all three wrong choices live.",
+   "patch": {
+    "prompt": [
+     [
+      "What is the measure, in degrees, of each acute angle formed by lines $t$ and $m$?",
+      "What is the measure, in degrees, of angle 2?"
+     ]
+    ],
+    "explanation": [
+     [
+      "The acute angles formed by $t$ and $m$ each measure $84^\\circ$.",
+      "Check: $96+84=180$."
+     ]
+    ],
+    "rationales.A": "This is the measure of angle 1, $12^2-4(12)=96$; the question asks for angle 2, which is $7(12)=84$ degrees."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -884,6 +929,11 @@
    "night": "1227",
    "batch": "lines-angles-triangles-06",
    "text": "Everything here is correct, but it is almost all one-relation practice. The batch over-uses parallel-line angles given as two linear expressions, angle ratios summed to 180, and perimeters of isosceles triangles; the wider skill also has many triangle-inequality items (0104 and c-009 both count possible integer lengths). The best questions add a real decision: the midsegment equation with MN and KL, home plate with three right angles, and the three-statement similarity item. Their wrong choices come from nameable slips. Replacements should link two ideas at medium level: parallel lines that create similar triangles, angles written in terms of a constant, similarity decided from given angle or side information, or a condition that makes two lines parallel. Avoid further find-x angle pairs and plain ratios."
+  },
+  {
+   "night": "1228",
+   "batch": "lines-angles-triangles-100",
+   "text": "The batch leans on parallel-line similarity (5, 6, 7, 14, 16), isosceles angle chases and expressions that lead to a solve for x. Its best questions make the student find the relationship first: 28 (sides that look parallel but aren't), 25 and 11 (must-be-true with a real counterexample), 31 (a lower bound on the longest side) and 17 (an answer in terms of k). Many wrong choices are intermediate values, which works, but check that the stem doesn't rule them out by words such as acute. The skill could use more congruence and similarity sufficiency questions, more answers in terms of constants, and fewer triangles with two expressions in x."
   }
  ],
  "batches": [
@@ -893,7 +943,8 @@
   "04",
   "05",
   "06",
-  "90"
+  "90",
+  "100"
  ],
  "ratings": {
   "b-lines-angles-triangles-0121": [
@@ -909,7 +960,7 @@
   "b-lines-angles-triangles-0124": [
    3,
    2,
-   3
+   2
   ],
   "b-lines-angles-triangles-0126": [
    3,
@@ -1060,6 +1111,44 @@
    1,
    2,
    1
+  ]
+ },
+ "again": {
+  "1228": [
+   "b-lines-angles-triangles-0100",
+   "b-lines-angles-triangles-0121",
+   "b-lines-angles-triangles-0122",
+   "b-lines-angles-triangles-0124",
+   "b-lines-angles-triangles-0126",
+   "b-lines-angles-triangles-0127",
+   "b-lines-angles-triangles-0128",
+   "b-lines-angles-triangles-0129",
+   "b-lines-angles-triangles-0133",
+   "b-lines-angles-triangles-0134",
+   "b-lines-angles-triangles-0137",
+   "b-lines-angles-triangles-0138",
+   "b-lines-angles-triangles-0142",
+   "b-lines-angles-triangles-0143",
+   "b-lines-angles-triangles-0157",
+   "b-lines-angles-triangles-0161",
+   "b-lines-angles-triangles-0162",
+   "b-lines-angles-triangles-0165",
+   "b-lines-angles-triangles-0168",
+   "b-lines-angles-triangles-0169",
+   "b-lines-angles-triangles-0170",
+   "b-lines-angles-triangles-0181",
+   "b-lines-angles-triangles-0184",
+   "b-lines-angles-triangles-0185",
+   "b-lines-angles-triangles-0187",
+   "b-lines-angles-triangles-0190",
+   "b-lines-angles-triangles-0191",
+   "b-lines-angles-triangles-0192",
+   "b-lines-angles-triangles-0193",
+   "b-lines-angles-triangles-0194",
+   "b-lines-angles-triangles-0195",
+   "b-lines-angles-triangles-0197",
+   "b-lines-angles-triangles-0198",
+   "b-lines-angles-triangles-0204"
   ]
  }
 }

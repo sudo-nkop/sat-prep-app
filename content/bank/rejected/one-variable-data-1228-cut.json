@@ -13,6 +13,54 @@
    "explanation": "Let $n$ be the number of athletes in the afternoon group. The combined mean is $\\frac{24(52) + 46n}{24 + n} = \\frac{1{,}248 + 46n}{24 + n}$. The claim requires $\\frac{1{,}248 + 46n}{24 + n} \\ge 50$, so $1{,}248 + 46n \\ge 1{,}200 + 50n$, which gives $48 \\ge 4n$, or $n \\le 12$. With $12$ athletes the combined mean is exactly $\\frac{1{,}800}{36} = 50$. The combined mean is a weighted mean: the fewer afternoon athletes there are, the closer it stays to 52, so a simple average of 52 and 46 cannot decide the claim.",
    "source": "original",
    "reject_reason": "[template] Two group means and a target overall mean are given and one group's count is unknown: 24(52) + 46n = 50(24 + n). That is the same maths as the star-party question (15 members, mean 16, others 40, overall 22), and the rent/own question uses the same weighted-mean equation. The 'at least' wording adds nothing, because solving the equality already gives 12."
+  },
+  {
+   "id": "b-one-variable-data-0201",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set consists of the $n$ positive multiples of 3 from 3 to $3n$, inclusive, together with the number 28. The mean of the data set is 14. What is the value of $n$?",
+   "choices": {
+    "A": "7",
+    "B": "$\\frac{4}{3}$",
+    "C": "8",
+    "D": "21"
+   },
+   "answer": "A",
+   "explanation": "The multiples $3, 6, \\dots, 3n$ have sum $3(1 + 2 + \\dots + n) = \\frac{3n(n + 1)}{2}$, and the data set has $n + 1$ numbers. So $\\frac{\\frac{3n(n + 1)}{2} + 28}{n + 1} = 14$. Multiplying by $2(n + 1)$: $3n^2 + 3n + 56 = 28n + 28$, so $3n^2 - 25n + 28 = 0$, which factors as $(3n - 4)(n - 7) = 0$. So $n = \\frac{4}{3}$ or $n = 7$. Because $n$ counts the multiples of 3 in the data set, it must be a positive integer, so $n = 7$. Check: $3 + 6 + \\dots + 21 = 84$, and $\\frac{84 + 28}{8} = 14$.",
+   "rationales": {
+    "B": "This is the other solution of $3n^2 - 25n + 28 = 0$, but $n$ counts how many multiples of 3 are in the data set, so it must be a whole number.",
+    "C": "This is the total number of values in the data set, $n + 1$, including the number 28, rather than $n$.",
+    "D": "This is the largest multiple of 3 in the data set, $3n$, rather than the number of multiples $n$."
+   },
+   "reject_reason": "[not-sat-style, weak-distractors] The solution needs the sum of an arithmetic series and then a quadratic, which the SAT doesn't ask of a one-variable data item; the statistics is only the definition of a mean. 4/3 can't be a count of multiples and 21 confuses n with 3n, so testing the whole numbers 7 and 8 settles the hard label at once."
+  },
+  {
+   "id": "b-one-variable-data-0223",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "one-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two classes of 19 students each took the same test. For each class, the first quartile is the median of the 9 lowest scores and the third quartile is the median of the 9 highest scores. The five-number summaries of the scores are shown.\n\n| Class | Minimum | First quartile | Median | Third quartile | Maximum |\n| 1 | 50 | 60 | 70 | 80 | 95 |\n| 2 | 55 | 72 | 78 | 85 | 99 |\n\nThe 38 scores are combined into one data set. Which of the following could be the median of the combined data set?",
+   "choices": {
+    "A": "70",
+    "B": "71.5",
+    "C": "76.5",
+    "D": "79"
+   },
+   "answer": "C",
+   "explanation": "The combined median is the mean of the 19th and 20th of the 38 scores. In class 1, the 15th score is 80, so at most 14 scores are below 72; in class 2, the 5th score is 72, so at most 4 scores are below 72. At most 18 scores are below 72, so the 19th score is at least 72 and the median is at least 72. Similarly, at most 9 scores in each class (the 11th through 19th in class 1, which may exceed 78, and the 11th through 19th in class 2) are above 78, so at most 18 are above 78, the 20th score is at most 78, and the median is at most 78. The value 76.5 is possible: if class 1's 11th through 14th scores are 77 and class 2's 6th through 9th scores are 76, with the remaining free scores at their lower limits, the 19th and 20th combined scores are 76 and 77.",
+   "rationales": {
+    "A": "This is the median of class 1 alone; combining with class 2, whose scores are mostly higher, forces at least 20 of the 38 scores to be 72 or more.",
+    "B": "This lies between the two class medians, but at most 18 scores can be below 72, so the combined median cannot be less than 72.",
+    "D": "At most 18 of the 38 scores can be greater than 78, so the 20th score is at most 78 and the median cannot reach 79."
+   },
+   "reject_reason": "[not-sat-style] To bound the combined median a student must track the 19th and 20th of 38 ordered scores through two five-number summaries, with separate counts below 72 and above 78 and ties allowed. That is an extreme-case puzzle rather than an exam item: 71.5 fails by only half a point, and the explanation has to build a 38-score example to justify 76.5."
   }
  ]
 }

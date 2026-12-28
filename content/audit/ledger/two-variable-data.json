@@ -28,25 +28,18 @@
    "b-two-variable-data-0211",
    "b-two-variable-data-0213",
    "b-two-variable-data-0214",
-   "b-two-variable-data-0215",
-   "b-two-variable-data-0217",
    "b-two-variable-data-0221",
    "b-two-variable-data-0222",
    "b-two-variable-data-0227",
-   "b-two-variable-data-0229",
    "b-two-variable-data-0230",
    "b-two-variable-data-0234",
    "b-two-variable-data-0241",
    "b-two-variable-data-0244",
    "b-two-variable-data-0245",
    "b-two-variable-data-0246",
-   "b-two-variable-data-0247",
    "b-two-variable-data-0248",
-   "b-two-variable-data-0250",
    "b-two-variable-data-0251",
    "b-two-variable-data-0252",
-   "b-two-variable-data-0253",
-   "b-two-variable-data-0254",
    "b-two-variable-data-0258",
    "b-two-variable-data-0259",
    "b-two-variable-data-0260",
@@ -836,12 +829,19 @@
    "night": "1227"
   },
   "b-two-variable-data-0226": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale B blames only the inverted slope 5/4, then admits that slope reverses the direction, so the mistake it describes leads to s > 160 and not to s < 160.",
+   "patch": {
+    "rationales.B": "This makes two slips: it inverts the rate to a slope of $\\frac{5}{4}$, which moves the crossing point to 160, and then takes the wrong side of that point. With the correct slope of $\\frac{4}{5}$, the crossing point is 178; for example, at $s = 170$ the prediction, 171.6, is still greater than the arm span."
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-two-variable-data-0232": {
    "verdict": "fix",
@@ -880,12 +880,25 @@
    "checked": "University of Kentucky, Penn State and Michigan State extension"
   },
   "b-two-variable-data-0242": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "The basketball line y = 1.5x + 20 predicts 20 points for 0 minutes played and 35 points in 10 minutes, which no player scores. The maths is sound, so the same numbers move to quiz scores against hours studied.",
+   "patch": {
+    "prompt": "A teacher modeled the quiz score $y$, in points, of each of 8 students in terms of the number of hours $x$ the student studied with the line $y = 1.5x + 20$. For these 8 students, the sum of the residuals is 12. The teacher then replaced the line with $y = 1.5x + 20 + k$, where $k$ is the constant that makes the sum of the residuals for the 8 students equal to 0. One of the students studied for 10 hours and scored 30 points. What is the residual for this student using the new line?",
+    "explanation": [
+     [
+      "For the game with $x = 10$",
+      "For the student with $x = 10$"
+     ]
+    ]
+   },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-two-variable-data-0255": {
    "verdict": "fix",
@@ -1242,6 +1255,79 @@
     "b-nonlinear-functions-0135"
    ],
    "night": "1228"
+  },
+  "b-two-variable-data-0215": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale A says species 2 is below 75% for temperatures from 20 to 30 degrees, but at 30 it is exactly 75%, the endpoint the keyed interval includes.",
+   "patch": {
+    "rationales.A": "This is the condition for species 1 alone; for temperatures from 20 degrees up to, but not including, 30 degrees, the species 2 model predicts less than $75\\%$."
+   },
+   "night": "1228"
+  },
+  "b-two-variable-data-0217": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Claim is right: linear drops give exactly half at year 6, not less than half. The proposed text adds the 0.5625 check but still leaves the second slip unsaid.",
+   "patch": {
+    "rationales.B": "This makes two slips: it treats the $25\\%$ drop per 3 years as linear, so that two drops reach exactly $50\\%$ at year 6, and it then counts exactly half as less than half. In the model, the value at year 6 is $(0.75)^2 = 0.5625$ of the purchase value, still more than half."
+   },
+   "night": "1228"
+  },
+  "b-two-variable-data-0229": {
+   "verdict": "fix",
+   "flags": [
+    "unrealistic"
+   ],
+   "why": "A calf born at 42 kg gains several kilograms a week, not 1.4; the model has it at about 82 kg after 200 days, when real calves weigh over 150 kg. The same numbers suit a weightlifter.",
+   "patch": {
+    "prompt": "A weightlifter used the model $w = 1.4x + 42$ to predict the greatest weight $w$, in kilograms, that she could lift $x$ weeks after starting a training program. She rewrote the model as $p = ad + b$, where $p$ is the predicted greatest weight, in pounds, $d$ days after starting the program, and $a$ and $b$ are constants (1 kilogram is equivalent to 2.2 pounds). According to the rewritten model, what is the first whole number of days after starting the program at which the predicted greatest weight is at least 180 pounds?"
+   },
+   "night": "1228"
+  },
+  "b-two-variable-data-0247": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A context-free exercise in applying arbitrary maps (2x - 1, 0.5y + 3) to a least-squares line. It rests on the unstated fact that least-squares lines carry over under such changes, which the SAT never tests; what is left is formal substitution. b-two-variable-data-0221 and 0187 already cover changed data in real contexts.",
+   "night": "1228"
+  },
+  "b-two-variable-data-0250": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "A contest-type puzzle: it subtracts residual sums of two arbitrary lines to recover the sum of x, then the sum of y, with no context or data. The SAT asks what a residual is or finds one; it never sets up a system in summed residuals, so the hard label comes from an unfamiliar set-up.",
+   "night": "1228"
+  },
+  "b-two-variable-data-0253": {
+   "verdict": "fix",
+   "flags": [
+    "giveaway"
+   ],
+   "why": "True that 1.6(10) + 3 = 19 gives the key with no mean-point idea, but the shortcut exists only because the line stays the same. Giving only a five-point line removes it: the answer stays 19, while substituting x = 8 now gives 17. Checked by computing the regression.",
+   "patch": {
+    "prompt": "The least-squares line of best fit for the five data points $(1, 5)$, $(2, 5)$, $(4, 7)$, $(5, 9)$, and $(8, k)$, where $k$ is a constant, is $y = 2x + 1$. A least-squares line always passes through the point whose coordinates are the mean of the $x$-values and the mean of the $y$-values. What is the value of $k$?",
+    "explanation": "The mean of the $x$-values is $\\frac{1 + 2 + 4 + 5 + 8}{5} = 4$, and the mean of the $y$-values is $\\frac{5 + 5 + 7 + 9 + k}{5} = \\frac{26 + k}{5}$. The line passes through the mean point, so the mean of the $y$-values is $2(4) + 1 = 9$. Then $26 + k = 45$, so $k = 19$. Substituting $x = 8$ into the line gives $17$, but that is the predicted value, not the actual one: a data point does not have to lie on the line of best fit. Here the residual for $x = 8$ is $19 - 17 = 2$."
+   },
+   "night": "1228"
+  },
+  "b-two-variable-data-0254": {
+   "verdict": "cut",
+   "flags": [
+    "near-duplicate",
+    "wrong-skill"
+   ],
+   "why": "This is a line tangent to a parabola with 'models' added. It reduces to x^2 - (8 - m)x + 9 = 0, with (8 - m)^2 = 36, x = 3 and m = 2; b-nonlinear-equations-0210 reduces to x^2 - (4 + m)x + 9 = 0, with (4 + m)^2 = 36, x = 3 and m = 2. Same method, same discriminant, same answer, and no data analysis.",
+   "dup_of": [
+    "b-nonlinear-equations-0210"
+   ],
+   "night": "1228"
   }
  },
  "notes": [
@@ -1294,6 +1380,16 @@
    "night": "1228",
    "batch": "two-variable-data-100",
    "text": "The keys, explanations and rationales all check out numerically. The weakness is repetition: turning an exponential model into a percent change over another period appears here five times (items 1, 2, 3, 4, 7) and again in percentages, nonlinear functions and equivalent expressions; item 1 and b-two-variable-data-0270 are also close cousins, so add no more of these. Residual arithmetic is heavily used too. The best items make students reason: a midpoint bound from two positive residuals (17), rescaling units and association strength (21), percents relative to predictions (20). Missing: reading an actual scatterplot or graph, choosing between model types from residual patterns, and what an influential point does to a line. Replacements should not involve changing the period of an exponential model."
+  },
+  {
+   "night": "1228",
+   "batch": "two-variable-data-101",
+   "text": "Every item here is labelled hard, but about half are two- or three-step work that Desmos settles: intersections (8, 11), regression (13, 14), a vertex (10), or a table search for the first whole number (11, 16, 23, 24). Go easy on 'first whole-number x' endings and cooling or half-life stories. The best items need reasoning about structure with little arithmetic: bounding an intercept from two inequalities (1), opposite residuals (4), equal y-values with different residuals (6), and percent growth in a linear model (5). The skill needs more questions that read an actual scatterplot, more unknown-constant residual questions, and more conceptual choices between model types, with wrong choices that each come from a single slip."
+  },
+  {
+   "night": "1228",
+   "batch": "two-variable-data-102",
+   "text": "Every item is labelled hard, and most are algebra on constants with a thin model story; only one uses a two-way table and none shows a scatterplot or asks for judgement about data. Residuals and vertex-form parabolas are over-used. The best items turn one condition into an inequality or equation and give each slip its own choice: residual signs bounding a slope (4), the percent of the excess over 25 (9), b and k together (11), weekly against total downloads (18). Replacements should use real contexts, tables or described scatterplots, outliers and their effect on a line, linear against exponential choice from data, and conditional proportions. Avoid residual sums and least-squares transformations."
   }
  ],
  "batches": [
@@ -1307,7 +1403,9 @@
   "07",
   "09",
   "90",
-  "100"
+  "100",
+  "101",
+  "102"
  ],
  "ratings": {
   "c-two-variable-data-005": [
@@ -1398,7 +1496,7 @@
   "b-two-variable-data-0217": [
    3,
    2,
-   2
+   3
   ],
   "b-two-variable-data-0222": [
    3,
@@ -1539,6 +1637,11 @@
    1,
    2,
    1
+  ],
+  "b-two-variable-data-0226": [
+   3,
+   2,
+   3
   ]
  },
  "again": {
@@ -1565,7 +1668,55 @@
    "b-two-variable-data-0186",
    "b-two-variable-data-0187",
    "b-two-variable-data-0188",
-   "b-two-variable-data-0189"
+   "b-two-variable-data-0189",
+   "b-two-variable-data-0190",
+   "b-two-variable-data-0191",
+   "b-two-variable-data-0192",
+   "b-two-variable-data-0193",
+   "b-two-variable-data-0194",
+   "b-two-variable-data-0196",
+   "b-two-variable-data-0199",
+   "b-two-variable-data-0201",
+   "b-two-variable-data-0203",
+   "b-two-variable-data-0204",
+   "b-two-variable-data-0211",
+   "b-two-variable-data-0212",
+   "b-two-variable-data-0213",
+   "b-two-variable-data-0214",
+   "b-two-variable-data-0215",
+   "b-two-variable-data-0217",
+   "b-two-variable-data-0219",
+   "b-two-variable-data-0220",
+   "b-two-variable-data-0221",
+   "b-two-variable-data-0222",
+   "b-two-variable-data-0223",
+   "b-two-variable-data-0226",
+   "b-two-variable-data-0227",
+   "b-two-variable-data-0229",
+   "b-two-variable-data-0230",
+   "b-two-variable-data-0232",
+   "b-two-variable-data-0234",
+   "b-two-variable-data-0241",
+   "b-two-variable-data-0242",
+   "b-two-variable-data-0243",
+   "b-two-variable-data-0244",
+   "b-two-variable-data-0245",
+   "b-two-variable-data-0246",
+   "b-two-variable-data-0247",
+   "b-two-variable-data-0248",
+   "b-two-variable-data-0250",
+   "b-two-variable-data-0251",
+   "b-two-variable-data-0252",
+   "b-two-variable-data-0253",
+   "b-two-variable-data-0254",
+   "b-two-variable-data-0256",
+   "b-two-variable-data-0258",
+   "b-two-variable-data-0259",
+   "b-two-variable-data-0260",
+   "b-two-variable-data-0262",
+   "b-two-variable-data-0264",
+   "b-two-variable-data-0265",
+   "c-two-variable-data-005"
   ]
  }
 }

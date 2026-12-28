@@ -9,7 +9,6 @@
    "c-transitions-008",
    "c-transitions-009",
    "c-transitions-014",
-   "c-transitions-015",
    "c-transitions-018",
    "c-transitions-019",
    "c-transitions-023",
@@ -99,16 +98,13 @@
    "b-transitions-0189",
    "b-transitions-0192",
    "b-transitions-0194",
-   "b-transitions-0196",
    "b-transitions-0202",
    "b-transitions-0204",
    "b-transitions-0212",
    "b-transitions-0213",
    "b-transitions-0219",
-   "b-transitions-0225",
    "b-transitions-0227",
    "b-transitions-0229",
-   "b-transitions-0230",
    "b-transitions-0231",
    "b-transitions-0232",
    "b-transitions-0234",
@@ -345,12 +341,26 @@
    "night": "1227"
   },
   "c-transitions-026": {
-   "verdict": "relabel",
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"In contrast\" is also defensible: a dance performed in the hive versus chemical trails laid on the ground is a real difference, and no word in the second sentence tells the reader that likeness is the point. Adding \"also direct their nestmates to food\" makes only the similarity reading work.",
+   "patch": {
+    "passage": [
+     [
+      "many ant species lay down chemical trails that guide their nestmates from a food source back to the colony.",
+      "ants of many species also direct their nestmates to food, laying down chemical trails that connect a food source to the colony."
+     ]
+    ],
+    "explanation": "Both sentences describe how a social insect tells others where to find food. The methods differ, a dance and a chemical trail, but the words \"also direct their nestmates to food\" show that the point is the shared purpose. \"Similarly\" signals this likeness.",
+    "rationales.B": "\"In contrast\" is tempting because a dance and a chemical trail are different methods, but the word \"also\" shows that the sentence presents ants as doing the same thing as honeybees: directing others to food."
+   },
+   "night": "1228",
    "relabel": [
     3,
     2
-   ],
-   "night": "1227"
+   ]
   },
   "b-transitions-0151": {
    "verdict": "fix",
@@ -1233,6 +1243,96 @@
     ]
    },
    "night": "1228"
+  },
+  "b-transitions-0196": {
+   "verdict": "fix",
+   "flags": [
+    "two-answers"
+   ],
+   "why": "\"Specifically\" also reads naturally here: the sentence narrows \"places where banks are plentiful\" to one named country with details, and real usage lets \"specifically\" introduce such a case. The rationale's claim that it must name every place is too fine to rule it out.",
+   "patch": {
+    "choices.B": "In other words,",
+    "rationales.B": "The blank sentence does not reword the claim that many associations persist alongside banks; it adds new information about one country, South Korea, where that claim holds true."
+   },
+   "night": "1228"
+  },
+  "b-transitions-0225": {
+   "verdict": "fix",
+   "flags": [
+    "language"
+   ],
+   "why": "The logic around \"otherwise\" is loose: \"the slightest movement of the face would blur it\" is true whether or not the sitter follows the advice, so it is not a consequence of ignoring it. The clause should say what happens to a face that is not relaxed.",
+   "patch": {
+    "passage": [
+     [
+      "the slightest movement of the face would blur it into a ghostly smear",
+      "the face would shift during the exposure and blur into a ghostly smear"
+     ]
+    ],
+    "explanation": [
+     [
+      "would blur,",
+      "would shift,"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-transitions-0230": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "The Chicxulub crater is not \"off\" the Yucatán Peninsula: it straddles the coast, with its center near the town of Chicxulub and roughly half of it under the land of the peninsula.",
+   "patch": {
+    "passage": [
+     [
+      "off Mexico's Yucatán Peninsula",
+      "at the edge of Mexico's Yucatán Peninsula"
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "c-transitions-015": {
+   "verdict": "fix",
+   "flags": [
+    "factual-error"
+   ],
+   "why": "Medieval English tax rolls list who owed tax in a place; they do not show villagers spending part of each year working in towns dozens of miles away. Fourteenth-century court records, which prosecuted laborers for leaving their villages for better pay, are the real evidence of this mobility.",
+   "patch": {
+    "passage": [
+     [
+      "tax rolls from fourteenth-century England show that many villagers spent part of each year working in towns dozens of miles away.",
+      "court records from fourteenth-century England describe laborers who left their home villages to seek better wages in other towns and counties."
+     ]
+    ],
+    "explanation": [
+     [
+      "one specific type of record, tax rolls, that supports",
+      "one specific type of record, court records, that supports"
+     ]
+    ],
+    "rationales.A": [
+     [
+      "the tax rolls are",
+      "the court records are"
+     ]
+    ],
+    "rationales.B": [
+     [
+      "the tax rolls support",
+      "the court records support"
+     ]
+    ],
+    "rationales.C": [
+     [
+      "the tax rolls agree",
+      "the court records agree"
+     ]
+    ]
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1315,6 +1415,16 @@
    "night": "1228",
    "batch": "transitions-106",
    "text": "The batch leans on science and history texts whose relation is plain once the two sentences are compared, and \"Nevertheless\" and \"Similarly\" recur as easy wrong choices. Three items use \"Instead\" right after a rejected or absent thing, and two use \"that is\" after a technical term. The best ones (canal, Neptune and Vulcan, bookkeeping) put a pull toward a wrong choice in an earlier sentence or offer a near neighbour such as \"In fact\". Missing: harder items where the relation runs across three sentences, concession followed by a return to the claim, \"by contrast\" against \"however\" style scope decisions, and rarer relations such as \"granted\", \"to that end\" and \"in turn\"."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-107",
+   "text": "A sound batch, but almost every text is an expository science or history paragraph with the blank opening the last sentence. It leans on Indeed, For example, Similarly, Consequently and In other words as wrong choices, and on result, example and concession as keys. The best items (3, 8, 13, 21) plant a lure in an earlier sentence, so only a reader who tracks the sentence right before the blank succeeds. Missing: blanks early or mid-text with later sentences that decide the relation, sequence and time keys (previously, subsequently, meanwhile), conversely, granted or admittedly as keys, arts and social-science arguments, and genuinely hard items in which two relations survive a first reading."
+  },
+  {
+   "night": "1228",
+   "batch": "transitions-108",
+   "text": "The batch over-uses popular-belief-then-correction openings (bats, the Great Wall twice, adult neurons, peasants, vinyl) and nature facts, and many items pair one obvious key with three choices from unrelated categories, so they stay at level 1. The best ones (Edison, red camouflage, chilled seeds, bumblebees, buttresses) set a near-synonym or a surface contrast against the real logic, such as Until then beside By then, or Otherwise beside In that case. The skill needs more hard items: concession versus contrast, Indeed versus In fact, That is, To that end, Granted, and texts from history, literature and the social sciences where the relation depends on a qualifying phrase earlier in the text."
   }
  ],
  "batches": [
@@ -1335,7 +1445,9 @@
   "103",
   "104",
   "105",
-  "106"
+  "106",
+  "107",
+  "108"
  ],
  "ratings": {
   "c-transitions-016": [
@@ -1692,6 +1804,16 @@
    3,
    2,
    2
+  ],
+  "c-transitions-015": [
+   2,
+   1,
+   1
+  ],
+  "c-transitions-026": [
+   2,
+   1,
+   1
   ]
  },
  "again": {
@@ -1864,7 +1986,60 @@
    "b-transitions-0160",
    "b-transitions-0164",
    "b-transitions-0165",
-   "b-transitions-0166"
+   "b-transitions-0166",
+   "b-transitions-0168",
+   "b-transitions-0170",
+   "b-transitions-0181",
+   "b-transitions-0184",
+   "b-transitions-0187",
+   "b-transitions-0189",
+   "b-transitions-0191",
+   "b-transitions-0192",
+   "b-transitions-0194",
+   "b-transitions-0196",
+   "b-transitions-0202",
+   "b-transitions-0204",
+   "b-transitions-0212",
+   "b-transitions-0213",
+   "b-transitions-0215",
+   "b-transitions-0219",
+   "b-transitions-0222",
+   "b-transitions-0225",
+   "b-transitions-0227",
+   "b-transitions-0229",
+   "b-transitions-0230",
+   "b-transitions-0231",
+   "b-transitions-0232",
+   "b-transitions-0234",
+   "b-transitions-0241",
+   "b-transitions-0243",
+   "b-transitions-0248",
+   "b-transitions-0250",
+   "b-transitions-0253",
+   "b-transitions-0258",
+   "b-transitions-0261",
+   "b-transitions-0262",
+   "c-transitions-001",
+   "c-transitions-002",
+   "c-transitions-003",
+   "c-transitions-004",
+   "c-transitions-005",
+   "c-transitions-006",
+   "c-transitions-007",
+   "c-transitions-008",
+   "c-transitions-009",
+   "c-transitions-010",
+   "c-transitions-011",
+   "c-transitions-012",
+   "c-transitions-013",
+   "c-transitions-014",
+   "c-transitions-015",
+   "c-transitions-016",
+   "c-transitions-019",
+   "c-transitions-021",
+   "c-transitions-024",
+   "c-transitions-025",
+   "c-transitions-026"
   ]
  }
 }

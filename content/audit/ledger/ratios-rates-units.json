@@ -5,14 +5,12 @@
    "c-ratios-rates-units-001",
    "c-ratios-rates-units-006",
    "b-ratios-rates-units-0125",
-   "b-ratios-rates-units-0129",
    "b-ratios-rates-units-0130",
    "b-ratios-rates-units-0132",
    "b-ratios-rates-units-0134",
    "b-ratios-rates-units-0142",
    "b-ratios-rates-units-0152",
    "b-ratios-rates-units-0155",
-   "b-ratios-rates-units-0159",
    "b-ratios-rates-units-0161",
    "b-ratios-rates-units-0162",
    "b-ratios-rates-units-0168",
@@ -1019,6 +1017,44 @@
     "rationales.A": "This uses the perimeter in yards, $2(6+4)=20$, and pays $20\\times\\$2.50=\\$50$. The perimeter measures the border of the floor, but tile covers its area, $6\\times4=24$ square yards."
    },
    "night": "1228"
+  },
+  "b-evaluating-claims-0190": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The closing note warns about adding the percents to 15%, but the natural slip is subtracting them (a 5% rise, rate 7.35, answer 66,150). A student who made that slip finds no word on why it fails.",
+   "patch": {
+    "explanation": [
+     [
+      "(Using last year's rate of 7, or adding the percents to get a 15% increase, gives a different and incorrect target.)",
+      "Subtracting the percents to get a 5% increase gives a rate of $7.35$ and an answer of $66{,}150$, which is too large: the rate is multiplied by $\\frac{1.10}{1.05} \\approx 1.048$, not by $1.05$. Using last year's rate of $7$ gives $63{,}000$, which is too small."
+     ]
+    ]
+   },
+   "night": "1228"
+  },
+  "b-ratios-rates-units-0129": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "The rationale for C says the expression gives minutes-times-hours, but minutes per bottle times 60h minutes has units of minutes squared per bottle, so the unit check it teaches is false.",
+   "patch": {
+    "rationales.C": "This uses the reciprocal rate, $\\frac{y}{x}$ minutes per bottle. Multiplying that by $60h$ minutes does not cancel the minutes, so the result is not a number of bottles."
+   },
+   "night": "1228"
+  },
+  "b-ratios-rates-units-0159": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The premature-rounding warning is right (16.4 gives 39.49), but the proposed text says 647.7/16.387 is about 39.52 when that quotient is 39.525, which rounds to 39.53. The unrounded expression gives 39.523, so show that instead.",
+   "patch": {
+    "explanation": "The mass is $12{,}500$ grams, so the volume is $\\frac{12{,}500}{19.3} \\approx 647.7$ cubic centimeters. One cubic inch is $2.54^3 \\approx 16.387$ cubic centimeters. Without rounding along the way, the volume is $\\frac{12{,}500}{19.3 \\cdot 2.54^3} \\approx 39.52$ cubic inches, which rounds to $40$. Round only at the end: using $16.4$ for $2.54^3$ gives about $39.49$, which would wrongly round to $39$. (Dividing by $2.54$ only once would give about $255$.)"
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1066,6 +1102,11 @@
    "night": "1228",
    "batch": "ratios-rates-units-101",
    "text": "Sound batch with no wrong keys. It over-uses work-rate and pipe stories, mixtures, and long unit-conversion chains that are labelled hard for length alone (the irrigation, herbicide, floor tile and typing items play as medium). The best questions turn one condition into an equation or an inequality: the pen-pack comparison, the cats and dogs ratio bounds, the road crew speed-up, and solving for y from two ratios. The skill needs more short hard items like these, with general constants, must-be-true claims, or a changing base, and fewer stories. Distractors should always include the unsquared scale for map areas, and every wrong choice should be computed right through to the final quantity asked."
+  },
+  {
+   "night": "1228",
+   "batch": "ratios-rates-units-100",
+   "text": "The batch leans on rate expressions in letters (0129, 0130, 0161, 0162, 0184, 0196), two-stage work or drain stories (0125, 0200, 0202) and plain conversion chains (0134, 0142, 0155) labelled hard but closer to medium. Its best questions hide a structural idea behind small numbers: the annexed town's density, area scale to length scale, the 25% faster commute, the average cost per share. Their traps are natural mistakes. Two-ratio chains already appear in 0151, 0152 and 0244, so avoid more. The skill needs hard questions with little arithmetic: which ratio statement must be true, percent change in a quotient, comparing densities or rates from a table or graph, and interpreting a constant's units in context."
   }
  ],
  "batches": [
@@ -1079,7 +1120,8 @@
   "08",
   "90",
   "91",
-  "101"
+  "101",
+  "100"
  ],
  "ratings": {
   "c-ratios-rates-units-007": [
@@ -1327,7 +1369,35 @@
    "b-ratios-rates-units-0269",
    "b-ratios-rates-units-0270",
    "b-sample-statistics-0187",
-   "c-ratios-rates-units-007"
+   "c-ratios-rates-units-007",
+   "b-evaluating-claims-0190",
+   "b-ratios-rates-units-0067",
+   "b-ratios-rates-units-0125",
+   "b-ratios-rates-units-0129",
+   "b-ratios-rates-units-0130",
+   "b-ratios-rates-units-0132",
+   "b-ratios-rates-units-0134",
+   "b-ratios-rates-units-0138",
+   "b-ratios-rates-units-0142",
+   "b-ratios-rates-units-0152",
+   "b-ratios-rates-units-0155",
+   "b-ratios-rates-units-0159",
+   "b-ratios-rates-units-0161",
+   "b-ratios-rates-units-0162",
+   "b-ratios-rates-units-0168",
+   "b-ratios-rates-units-0173",
+   "b-ratios-rates-units-0184",
+   "b-ratios-rates-units-0185",
+   "b-ratios-rates-units-0186",
+   "b-ratios-rates-units-0188",
+   "b-ratios-rates-units-0196",
+   "b-ratios-rates-units-0197",
+   "b-ratios-rates-units-0200",
+   "b-ratios-rates-units-0201",
+   "b-ratios-rates-units-0202",
+   "b-ratios-rates-units-0211",
+   "b-ratios-rates-units-0214",
+   "b-ratios-rates-units-0216"
   ]
  }
 }

@@ -37,6 +37,78 @@
     "C": "This confuses the yearly factor $0.9$, which is the fraction that remains, with the fraction that is lost each year."
    },
    "reject_reason": "[near-duplicate] Same maths and set-up as b-percentages-0157: a quantity modeled by $a(\\text{perfect square})^{t/2}$, asked for the yearly percent decrease, solved by one exact square root ($\\sqrt{0.81}=0.9$ against $\\sqrt{0.64}=0.8$). Both use the same two traps, the full two-year percent and half of it, so a student who has done one has done the other."
+  },
+  {
+   "id": "b-two-variable-data-0247",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "The least-squares line of best fit for a data set is $y = 3x + 4$. A new data set is formed by replacing each data point $(x, y)$ with the point $(2x - 1, 0.5y + 3)$. Which equation is the least-squares line of best fit for the new data set, where $X$ and $Y$ are the new coordinates?",
+   "choices": {
+    "A": "$Y = 1.5X + 5$",
+    "B": "$Y = 3X + 3.5$",
+    "C": "$Y = 0.75X + 5$",
+    "D": "$Y = 0.75X + 5.75$"
+   },
+   "answer": "D",
+   "explanation": "Shifting and scaling the coordinates transforms the least-squares line in the same way. Since $Y = 0.5y + 3$ and $y = 3x + 4$, the new line satisfies $Y = 0.5(3x + 4) + 3 = 1.5x + 5$. Now write $x$ in terms of $X$: $X = 2x - 1$ gives $x = \\frac{X + 1}{2}$. So $Y = 1.5 \\cdot \\frac{X + 1}{2} + 5 = 0.75X + 0.75 + 5 = 0.75X + 5.75$.",
+   "rationales": {
+    "A": "This transforms only the $y$-values and leaves the line in terms of the old $x$, ignoring that each $x$ was replaced by $2x - 1$.",
+    "B": "This substitutes $X$ for $x$ in the wrong direction, writing $x = 2X - 1$, when actually $X = 2x - 1$, so $x = \\frac{X + 1}{2}$.",
+    "C": "This accounts for doubling the $x$-values but ignores the $-1$ shift, which adds $0.75$ to the intercept."
+   },
+   "reject_reason": "[not-sat-style] A context-free exercise in applying arbitrary maps (2x - 1, 0.5y + 3) to a least-squares line. It rests on the unstated fact that least-squares lines carry over under such changes, which the SAT never tests; what is left is formal substitution. b-two-variable-data-0221 and 0187 already cover changed data in real contexts."
+  },
+  {
+   "id": "b-two-variable-data-0250",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "A data set has 8 points. For the line $y = 2x + 3$, the sum of the residuals of the 8 points is 12. For the line $y = 2.5x + 3$, the sum of the residuals of the same 8 points is $-8$. What is the mean of the $y$-values of the 8 points?",
+   "choices": {
+    "A": "$14.5$",
+    "B": "$6.5$",
+    "C": "$11.5$",
+    "D": "$5$"
+   },
+   "answer": "A",
+   "explanation": "For a line $y = mx + b$, the sum of the residuals is $\\sum y - m\\sum x - 8b$. Subtracting the two given sums: $(\\sum y - 2\\sum x - 24) - (\\sum y - 2.5\\sum x - 24) = 12 - (-8)$, so $0.5\\sum x = 20$ and $\\sum x = 40$. Then $\\sum y - 2(40) - 24 = 12$ gives $\\sum y = 116$, and the mean $y$-value is $\\frac{116}{8} = 14.5$.",
+   "rationales": {
+    "B": "This adds the two residual sums, $12 + (-8) = 4$, instead of subtracting them, giving $\\sum x = 8$ and $\\sum y = 52$.",
+    "C": "This leaves out the intercept, which contributes $3$ to each of the 8 predictions, so $\\sum y$ comes out 24 too small (92 instead of 116).",
+    "D": "This is the mean of the $x$-values, $\\frac{40}{8}$; the question asks for the mean of the $y$-values, which needs one more step."
+   },
+   "reject_reason": "[not-sat-style] A contest-type puzzle: it subtracts residual sums of two arbitrary lines to recover the sum of x, then the sum of y, with no context or data. The SAT asks what a residual is or finds one; it never sets up a system in summed residuals, so the hard label comes from an unfamiliar set-up."
+  },
+  {
+   "id": "b-two-variable-data-0254",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 3,
+   "source": "original",
+   "prompt": "Two models predict the same quantity $y$ for $x > 0$: $y = mx + 10$, where $m$ is a constant, and $y = -x^2 + 8x + 1$. For what value of $m$ do the two models give the same predicted value for exactly one positive value of $x$?",
+   "choices": {
+    "A": "$14$",
+    "B": "$5$",
+    "C": "$11$",
+    "D": "$2$"
+   },
+   "answer": "D",
+   "explanation": "Setting the models equal gives $-x^2 + 8x + 1 = mx + 10$, or $x^2 - (8 - m)x + 9 = 0$. The product of the roots is 9, which is positive, so the two roots always have the same sign: there is exactly one positive solution only when there is a double root that is positive. A double root needs discriminant $(8 - m)^2 - 36 = 0$, so $m = 2$ or $m = 14$. The double root is $x = \\frac{8 - m}{2}$: for $m = 2$ it is 3, and for $m = 14$ it is $-3$. So $m = 2$.",
+   "rationales": {
+    "A": "This value gives a double root at $x = -3$, which is not positive, so the models never agree for $x > 0$.",
+    "B": "This drops the 4 from the discriminant, solving $(8 - m)^2 = 9$; with $m = 5$ the discriminant is $9 - 36 < 0$, so the models never agree.",
+    "C": "This drops the 4 from the discriminant and takes the other root of $(8 - m)^2 = 9$, which fails for that reason and also gives no positive solution."
+   },
+   "reject_reason": "[near-duplicate, wrong-skill] This is a line tangent to a parabola with 'models' added. It reduces to x^2 - (8 - m)x + 9 = 0, with (8 - m)^2 = 36, x = 3 and m = 2; b-nonlinear-equations-0210 reduces to x^2 - (4 + m)x + 9 = 0, with (4 + m)^2 = 36, x = 3 and m = 2. Same method, same discriminant, same answer, and no data analysis."
   }
  ]
 }

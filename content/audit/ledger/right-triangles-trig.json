@@ -16,12 +16,10 @@
    "b-right-triangles-trig-0162",
    "b-right-triangles-trig-0167",
    "b-right-triangles-trig-0182",
-   "b-right-triangles-trig-0185",
    "b-right-triangles-trig-0194",
    "b-right-triangles-trig-0196",
    "b-right-triangles-trig-0198",
    "b-right-triangles-trig-0202",
-   "b-right-triangles-trig-0204",
    "b-right-triangles-trig-0212",
    "b-right-triangles-trig-0215",
    "b-right-triangles-trig-0219",
@@ -1050,6 +1048,28 @@
     ]
    },
    "night": "1227"
+  },
+  "b-right-triangles-trig-0185": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale C's mistake does not lead to 1/8 when carried out: with AC=12 and BC=16 from the start, tan A becomes 4/3, so AD=7.5, CD=4.5 and the ratio is 9/32. 1/8 needs AD=10 found correctly and only then the legs swapped.",
+   "patch": {
+    "rationales.C": "This finds $AD=10$ correctly but then switches the legs of triangle $ABC$, taking $AC=12$ and $BC=16$, so $CD=2$ and the ratio becomes $\\frac{2}{16}=\\frac{1}{8}$. Since $\\tan A=\\frac{3}{4}$, the leg opposite angle $A$ is the shorter one, $BC=12$."
+   },
+   "night": "1228"
+  },
+  "b-right-triangles-trig-0204": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation"
+   ],
+   "why": "Rationale A says only that BC is treated as a diameter; carried out in the circle that puts A at height 6 and gives area 36, not 12 root 3. The choice needs base 12 with the 120-degree angle kept, giving height 2 root 3.",
+   "patch": {
+    "rationales.A": "This takes $BC$ to be a diameter, $12$, while keeping the $120^\\circ$ angle at $A$, so the height is $\\frac{6}{\\sqrt{3}}=2\\sqrt{3}$ and the area is $12\\sqrt{3}$. But an inscribed angle on a diameter is $90^\\circ$, so $BC$ must be shorter than $12$."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1092,6 +1112,11 @@
    "night": "1228",
    "batch": "right-triangles-trig-101",
    "text": "Sound batch: every key holds and each multiple-choice distractor comes from a mistake that really gives its value. It leans heavily on 3-4-5, 5-12-13 and 7-24-25 triangles, on area giving a sine (1, 12, 21), and on two Pythagorean equations subtracted (5, 14). The best items (3, 4, 19, 23, 25) hide one structural step and make the shortcut land on a choice. The ships (9) and two-perimeter (6) items are closer to medium than hard. Replacements should favour answers in terms of constants, complementary-angle reasoning with unknowns, similar triangles sharing trig ratios, and short radian or unit-circle items, not more story problems with a tower, ramp or cable."
+  },
+  {
+   "night": "1228",
+   "batch": "right-triangles-trig-100",
+   "text": "Keys are all sound and almost every wrong choice comes from a real mistake. The batch leans on special triangles (30-60-90 or 45-45-90 in about half the items) and on sine equals cosine of the complement (3, 4, 11, 19); add no more of either. Items 3 and 5 to 10 are nearer medium than hard. In 18 the answer equals the radius, so a student who stops early still scores; avoid that in new grid-ins. The best items (2, 14, 16, 26) link similarity or a dropped perpendicular to one ratio. Missing: short contextual hard questions with an unknown constant, similar triangles giving a trig ratio with non-special angles, and sufficiency reasoning."
   }
  ],
  "batches": [
@@ -1103,7 +1128,8 @@
   "06",
   "07",
   "90",
-  "101"
+  "101",
+  "100"
  ],
  "ratings": {
   "b-right-triangles-trig-0198": [
@@ -1249,7 +1275,33 @@
    "b-right-triangles-trig-0260",
    "b-right-triangles-trig-0261",
    "b-right-triangles-trig-0263",
-   "b-right-triangles-trig-1010"
+   "b-right-triangles-trig-1010",
+   "b-right-triangles-trig-0128",
+   "b-right-triangles-trig-0129",
+   "b-right-triangles-trig-0130",
+   "b-right-triangles-trig-0132",
+   "b-right-triangles-trig-0140",
+   "b-right-triangles-trig-0141",
+   "b-right-triangles-trig-0142",
+   "b-right-triangles-trig-0156",
+   "b-right-triangles-trig-0157",
+   "b-right-triangles-trig-0162",
+   "b-right-triangles-trig-0167",
+   "b-right-triangles-trig-0182",
+   "b-right-triangles-trig-0184",
+   "b-right-triangles-trig-0185",
+   "b-right-triangles-trig-0188",
+   "b-right-triangles-trig-0191",
+   "b-right-triangles-trig-0193",
+   "b-right-triangles-trig-0194",
+   "b-right-triangles-trig-0196",
+   "b-right-triangles-trig-0197",
+   "b-right-triangles-trig-0198",
+   "b-right-triangles-trig-0199",
+   "b-right-triangles-trig-0202",
+   "b-right-triangles-trig-0203",
+   "b-right-triangles-trig-0204",
+   "b-right-triangles-trig-0212"
   ]
  }
 }

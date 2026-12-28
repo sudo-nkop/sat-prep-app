@@ -24,14 +24,10 @@
    "b-one-variable-data-0188",
    "b-one-variable-data-0191",
    "b-one-variable-data-0193",
-   "b-one-variable-data-0194",
    "b-one-variable-data-0195",
-   "b-one-variable-data-0201",
    "b-one-variable-data-0205",
    "b-one-variable-data-0211",
-   "b-one-variable-data-0214",
    "b-one-variable-data-0217",
-   "b-one-variable-data-0223",
    "b-one-variable-data-0228",
    "b-one-variable-data-0109",
    "b-one-variable-data-0110",
@@ -61,7 +57,6 @@
    "b-one-variable-data-0230",
    "b-one-variable-data-0231",
    "b-one-variable-data-0233",
-   "b-one-variable-data-0235",
    "b-one-variable-data-0064",
    "b-one-variable-data-0065",
    "b-one-variable-data-0069",
@@ -1167,6 +1162,66 @@
     "rationales.D": "This turns the least possible number into the greatest. All 50 adults could have averaged exactly 438 minutes, and then all 50 would be above 430."
    },
    "night": "1228"
+  },
+  "b-one-variable-data-0194": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "A combined range can't be below Q's own range of 30, so 20 and 25 fall at once and the contest is only 30 against 32. The upper bound of 80 is a real trap: it takes P down to 0 and Q up to 80, which the means rule out.",
+   "patch": {
+    "choices.A": "80",
+    "rationales.A": "This takes the least value of $P$ as 0 and the greatest value of $Q$ as 80. But $P_{\\max} > 20$ makes $P_{\\min} > 0$, and $Q_{\\min} < 50$ makes $Q_{\\max} < 80$, so the combined range must be less than 80."
+   },
+   "night": "1228"
+  },
+  "b-one-variable-data-0201": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style",
+    "weak-distractors"
+   ],
+   "why": "The solution needs the sum of an arithmetic series and then a quadratic, which the SAT doesn't ask of a one-variable data item; the statistics is only the definition of a mean. 4/3 can't be a count of multiples and 21 confuses n with 3n, so testing the whole numbers 7 and 8 settles the hard label at once.",
+   "night": "1228"
+  },
+  "b-one-variable-data-0214": {
+   "verdict": "fix",
+   "flags": [
+    "out-of-scope"
+   ],
+   "why": "P (standard deviation 2) and R (about 1.90) are so close that a student has to calculate standard deviations from the formula, which the exam never asks. Moving P to ten 2s and ten 8s keeps the range trap and the key, and makes the comparison one of typical distance from the mean.",
+   "patch": {
+    "prompt": [
+     [
+      "ten 3s and ten 7s",
+      "ten 2s and ten 8s"
+     ]
+    ],
+    "explanation": "Standard deviation measures how far the numbers typically are from the mean, not how far apart the two extremes are. Each data set is symmetric about 5, so each has a mean of 5. In $P$, all 20 numbers are 3 away from the mean. In $R$, only 8 numbers are 3 away and the other 12 equal the mean, so $R$ is less spread out than $P$. In $S$, only 4 numbers are 4 away and 16 equal the mean, and in $Q$, only 2 numbers are 4 away and 18 equal the mean. A few numbers that are 4 away don't make up for so many that are 0 away, so $P$ has the greatest standard deviation, even though $Q$ and $S$ have a greater range. (The standard deviations are 3 for $P$, about 1.90 for $R$, about 1.79 for $S$ and about 1.26 for $Q$.)",
+    "rationales.B": "This picks a data set with the greatest range, 8, but eighteen of the 20 numbers in $Q$ equal the mean, so a typical number is very close to the mean.",
+    "rationales.C": "The numbers in $R$ that differ from the mean are 3 away, as in $P$, but twelve of the 20 numbers in $R$ equal the mean, while none do in $P$.",
+    "rationales.D": "Data set $S$ has a range of 8, greater than the range of 6 for $P$, but sixteen of its 20 numbers equal the mean, so its typical distance from the mean is small."
+   },
+   "night": "1228"
+  },
+  "b-one-variable-data-0223": {
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
+   ],
+   "why": "To bound the combined median a student must track the 19th and 20th of 38 ordered scores through two five-number summaries, with separate counts below 72 and above 78 and ties allowed. That is an extreme-case puzzle rather than an exam item: 71.5 fails by only half a point, and the explanation has to build a 38-score example to justify 76.5.",
+   "night": "1228"
+  },
+  "b-one-variable-data-0235": {
+   "verdict": "fix",
+   "flags": [
+    "thin-explanation"
+   ],
+   "why": "The rationale for 3 only says that one valid value is left out; it names no mistake that gives 3. Using the even-total median condition for every k does give k = 2, 3, 4, so the rationale should show that slip.",
+   "patch": {
+    "rationales.A": "This uses the condition for an even total, $\\frac{24 + k}{2} + 1 \\le 15$, for every $k$, which gives only $k = 2, 3, 4$. When $k = 5$ the total is 29, which is odd, so the median is the single 15th value, 1, and $k = 5$ also works."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1214,6 +1269,11 @@
    "night": "1228",
    "batch": "one-variable-data-100",
    "text": "The batch leans on two stock ideas: a weighted mean solved for a missing count or share, and locating a median by running totals in a frequency table (six of the 25). Its best items make a bound do the work: the grouped table with k employees, the 3-or-more row, the two class medians that trap the combined median, and the reversed quartiles under 50 - 3v. Watch 'must be true' sets where one wrong choice implies the key. Replacements should avoid group means and changed maximums. The skill could use more items on box plots and histograms read for what they cannot show, on how a shift in one part of the data affects quartiles, and on comparing spread from shape without a calculator."
+  },
+  {
+   "night": "1228",
+   "batch": "one-variable-data-101",
+   "text": "The batch leans heavily on order-statistic counting (positions in a frequency table with k, five-number summaries, combined sets) and on 'must be true' or 'could be' bounds; add no more tables with an unknown frequency or combined-median puzzles. Its best questions (removing 25 and 55, the reversed transformation with a = -3, the two transferred students, the north and south offices) turn on one clean idea and have wrong choices that each come from a real slip. Replacements should be short and conceptual: comparing spread in dot plots or histograms where the difference is visible, the effect of a changed value on mean and median together, or a weighted mean in terms of constants. Avoid comparisons that need a standard deviation calculated."
   }
  ],
  "batches": [
@@ -1227,7 +1287,8 @@
   "08",
   "90",
   "91",
-  "100"
+  "100",
+  "101"
  ],
  "ratings": {
   "c-one-variable-data-006": [
@@ -1457,7 +1518,33 @@
    "b-one-variable-data-0183",
    "b-one-variable-data-0184",
    "b-one-variable-data-0185",
-   "b-one-variable-data-0186"
+   "b-one-variable-data-0186",
+   "b-one-variable-data-0188",
+   "b-one-variable-data-0190",
+   "b-one-variable-data-0191",
+   "b-one-variable-data-0193",
+   "b-one-variable-data-0194",
+   "b-one-variable-data-0195",
+   "b-one-variable-data-0196",
+   "b-one-variable-data-0197",
+   "b-one-variable-data-0200",
+   "b-one-variable-data-0201",
+   "b-one-variable-data-0205",
+   "b-one-variable-data-0211",
+   "b-one-variable-data-0214",
+   "b-one-variable-data-0216",
+   "b-one-variable-data-0217",
+   "b-one-variable-data-0218",
+   "b-one-variable-data-0223",
+   "b-one-variable-data-0227",
+   "b-one-variable-data-0228",
+   "b-one-variable-data-0230",
+   "b-one-variable-data-0231",
+   "b-one-variable-data-0233",
+   "b-one-variable-data-0234",
+   "b-one-variable-data-0235",
+   "c-one-variable-data-006",
+   "c-one-variable-data-007"
   ]
  }
 }

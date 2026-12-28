@@ -223,7 +223,7 @@
    "source": "original",
    "prompt": "Data set $P$ has a mean of 20 and a range of 20. Data set $Q$ has a mean of 50 and a range of 30. The two data sets are combined into one data set. Which of the following could be the range of the combined data set?",
    "choices": {
-    "A": "20",
+    "A": "80",
     "B": "25",
     "C": "30",
     "D": "32"
@@ -231,7 +231,7 @@
    "answer": "D",
    "explanation": "The values in $P$ are not all equal, so its least value is below its mean: $P_{\\min} < 20$. Likewise $Q_{\\max} > 50$, so $Q_{\\min} = Q_{\\max} - 30 > 20$. The combined least value is at most $P_{\\min} < 20$, and the combined greatest value is at least $Q_{\\max} = Q_{\\min} + 30$, so the combined range is at least $Q_{\\min} + 30 - P_{\\min}$, which is greater than $20 + 30 - 20 = 30$. A range of 32 is possible: $P$ = nineteen 19s and one 39 (mean 20, range 20) and $Q$ = one 21 and twenty-nine 51s (mean 50, range 30) combine to a range of $51 - 19 = 32$.",
    "rationales": {
-    "A": "This uses the range of data set $P$ alone; combining with $Q$ adds values far above 39, so the range must grow.",
+    "A": "This takes the least value of $P$ as 0 and the greatest value of $Q$ as 80. But $P_{\\max} > 20$ makes $P_{\\min} > 0$, and $Q_{\\min} < 50$ makes $Q_{\\max} < 80$, so the combined range must be less than 80.",
     "B": "This averages the two ranges, but the range of a combined data set can never be less than the range of either part.",
     "C": "For the range to be exactly 30, all of $P$ would have to fit inside $Q$'s span, which needs $P_{\\min} \\ge Q_{\\min} > 20$, impossible when $P$'s mean is 20."
    }
@@ -310,29 +310,6 @@
    "prompt": "Each value $v$ in a data set is transformed into $av + b$, where $a$ and $b$ are constants. The original data set has a mean of 12, a standard deviation of 3, and a median of 10. The transformed data set has a mean of 2 and a standard deviation of 9, and the greatest value of the transformed data set came from the least value of the original data set. What is the median of the transformed data set?",
    "answer": "8",
    "explanation": "Multiplying every value by $a$ multiplies the standard deviation by $|a|$, so $3|a| = 9$ and $a = 3$ or $a = -3$. Because the greatest transformed value came from the least original value, the transformation reverses the order, so $a$ is negative: $a = -3$. The mean transforms the same way as each value: $-3(12) + b = 2$, so $b = 38$. The median also transforms directly: $-3(10) + 38 = 8$."
-  },
-  {
-   "id": "b-one-variable-data-0201",
-   "tier": "bank",
-   "section": "math",
-   "domain": "psda",
-   "topic": "one-variable-data",
-   "difficulty": 3,
-   "source": "original",
-   "prompt": "A data set consists of the $n$ positive multiples of 3 from 3 to $3n$, inclusive, together with the number 28. The mean of the data set is 14. What is the value of $n$?",
-   "choices": {
-    "A": "7",
-    "B": "$\\frac{4}{3}$",
-    "C": "8",
-    "D": "21"
-   },
-   "answer": "A",
-   "explanation": "The multiples $3, 6, \\dots, 3n$ have sum $3(1 + 2 + \\dots + n) = \\frac{3n(n + 1)}{2}$, and the data set has $n + 1$ numbers. So $\\frac{\\frac{3n(n + 1)}{2} + 28}{n + 1} = 14$. Multiplying by $2(n + 1)$: $3n^2 + 3n + 56 = 28n + 28$, so $3n^2 - 25n + 28 = 0$, which factors as $(3n - 4)(n - 7) = 0$. So $n = \\frac{4}{3}$ or $n = 7$. Because $n$ counts the multiples of 3 in the data set, it must be a positive integer, so $n = 7$. Check: $3 + 6 + \\dots + 21 = 84$, and $\\frac{84 + 28}{8} = 14$.",
-   "rationales": {
-    "B": "This is the other solution of $3n^2 - 25n + 28 = 0$, but $n$ counts how many multiples of 3 are in the data set, so it must be a whole number.",
-    "C": "This is the total number of values in the data set, $n + 1$, including the number 28, rather than $n$.",
-    "D": "This is the largest multiple of 3 in the data set, $3n$, rather than the number of multiples $n$."
-   }
   },
   {
    "id": "b-one-variable-data-0203",

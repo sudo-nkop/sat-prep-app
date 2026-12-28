@@ -86,7 +86,11 @@
    "b-probability-0046",
    "b-probability-0051"
   ],
-  "1228": []
+  "1228": [
+   "b-two-variable-data-0131",
+   "b-two-variable-data-0143",
+   "b-two-variable-data-0168"
+  ]
  },
  "changed": {
   "c-probability-001": {
@@ -689,12 +693,12 @@
    "night": "1227"
   },
   "b-probability-0216": {
-   "verdict": "relabel",
-   "relabel": [
-    2,
-    3
+   "verdict": "cut",
+   "flags": [
+    "not-sat-style"
    ],
-   "night": "1227"
+   "why": "The probability is a wrapper: all the work is solving the quadratic inequality x^2-14x+24<0 and counting integers, a task the SAT does not set, least of all in a probability question. Graphing both curves in Desmos shows the crossings at 2 and 12, so the hard label is not earned, and the only probability step is dividing 9 by 25. No small edit gives it a real probability idea.",
+   "night": "1228"
   },
   "b-probability-0218": {
    "verdict": "cut",
@@ -723,23 +727,25 @@
   "b-probability-0230": {
    "verdict": "fix",
    "flags": [
+    "format",
+    "language",
     "not-sat-style"
    ],
-   "why": "The count of people in both groups rests on formal independence stated in P(A and B) notation, which the exam doesn't use. A plain conditional percent gives the same 9 people and the same answer.",
+   "why": "The count of people in both groups rests on formal independence stated in P(A and B) notation, which the exam doesn't use. A plain conditional percent gives the same 9 people and the same answer. / The parallelism fault is real ('is both left-handed and has blue eyes'), and 'people who is' is awkward. The accept change is unnecessary: CONTENT_SPEC says the app already takes the decimal cut or rounded to fill the box, so 0.088 needs no listing. This smaller edit fixes the grammar and keeps 'one of the people', which makes the 102-person sample space clear.",
    "patch": {
     "prompt": [
      [
-      "In this group, being left-handed and having blue eyes are independent: for a person selected at random, $P(\\text{left-handed and blue eyes})=P(\\text{left-handed})\\cdot P(\\text{blue eyes})$.",
-      "Of the people who have blue eyes, $12\\%$ are left-handed."
+      "If one of the people who is left-handed or has blue eyes is selected at random, what is the probability that the person is both left-handed and has blue eyes?",
+      "If one of the people who are left-handed or have blue eyes is selected at random, what is the probability that this person is left-handed and has blue eyes?"
      ]
     ],
     "explanation": "Of the 75 people with blue eyes, $12\\%$ are left-handed, so $0.12(75)=9$ people are both left-handed and blue-eyed. Adding $36+75$ counts those 9 people twice, so the number who are left-handed or have blue eyes is $36+75-9=102$. The probability is $\\frac{9}{102}=\\frac{3}{34}$."
    },
+   "night": "1228",
    "relabel": [
     2,
     3
-   ],
-   "night": "1227"
+   ]
   },
   "b-probability-0232": {
    "verdict": "relabel",
@@ -1414,6 +1420,11 @@
    "night": "1228",
    "batch": "probability-100",
    "text": "This batch leans on two-group tables with one unknown k and on 'find the group share, then reverse the condition'. Items 19 and 23 share the same first step (rates in ratio 3 to 1, half of the buyers in one group, so a share of 1/4), so write no more with that set-up. Item 15 is the upper limit for stacked conditions. The best questions, 16, 18 and 25, need structure or bounds rather than arithmetic, and every wrong choice is a believable belief. Replacements should use more 'must be true' and 'could be' reasoning, probabilities given as expressions, sufficiency of information, and relative frequency tables, and state clearly which finite group the random selection comes from."
+  },
+  {
+   "night": "1228",
+   "batch": "probability-101",
+   "text": "The batch leans on one shape: recover an unknown count from a stated probability, then take a second conditional probability. Tables with x or k in the cells (0221, and by their inventory lines 0182, 0183, 0197, 0199) deserve a side-by-side template check. The best items hide one structural insight: equal numerators force equal totals (0259), the selection is of a person rather than a household (0260), a change to the group moves both parts of a fraction (0204), or a median condition bounds k (0247). Weakest are algebra questions wrapped in 'an integer is selected at random'. The skill needs more short realistic tables where choosing the right denominator is the difficulty, and answers in terms of constants."
   }
  ],
  "batches": [
@@ -1427,7 +1438,8 @@
   "08",
   "90",
   "91",
-  "100"
+  "100",
+  "101"
  ],
  "ratings": {
   "c-probability-003": [
@@ -1552,7 +1564,33 @@
    "b-probability-0199",
    "b-probability-0200",
    "b-probability-0201",
-   "b-probability-0202"
+   "b-probability-0202",
+   "b-probability-0203",
+   "b-probability-0204",
+   "b-probability-0213",
+   "b-probability-0216",
+   "b-probability-0219",
+   "b-probability-0221",
+   "b-probability-0224",
+   "b-probability-0228",
+   "b-probability-0230",
+   "b-probability-0232",
+   "b-probability-0233",
+   "b-probability-0235",
+   "b-probability-0241",
+   "b-probability-0242",
+   "b-probability-0246",
+   "b-probability-0247",
+   "b-probability-0248",
+   "b-probability-0251",
+   "b-probability-0253",
+   "b-probability-0254",
+   "b-probability-0257",
+   "b-probability-0259",
+   "b-probability-0260",
+   "b-two-variable-data-0131",
+   "b-two-variable-data-0143",
+   "b-two-variable-data-0168"
   ]
  }
 }

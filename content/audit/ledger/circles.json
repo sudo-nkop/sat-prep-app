@@ -28,7 +28,6 @@
    "b-circles-0215",
    "b-circles-0217",
    "b-circles-0221",
-   "b-circles-0222",
    "b-circles-0227",
    "b-circles-0229",
    "b-circles-0241",
@@ -37,7 +36,6 @@
    "b-circles-0255",
    "b-circles-0256",
    "b-circles-0259",
-   "b-circles-0261",
    "b-circles-0264",
    "b-circles-0062",
    "b-circles-0063",
@@ -991,6 +989,31 @@
     ]
    },
    "night": "1228"
+  },
+  "b-circles-0222": {
+   "verdict": "fix",
+   "flags": [
+    "weak-distractors"
+   ],
+   "why": "a<0 and b>0 both come from the same slip (reading the center as (a/2, b/2)), so a student who makes it sees two 'true' choices and is warned; everyone else rejects both at once, leaving only c>0 against c<0. Replacing a<0 with b^2>4c, the y-axis condition mistaken for the x-axis one, gives a separate trap.",
+   "patch": {
+    "choices.A": "$b^2>4c$",
+    "rationales.A": "This uses the wrong coefficient. Two $x$-intercepts require $a^2>4c$; the condition $b^2>4c$ is for two $y$-intercepts, which this circle need not have. With center $(-5, 2)$ and radius $3$, $b^2=16$ but $4c=80$."
+   },
+   "night": "1228"
+  },
+  "b-circles-0261": {
+   "verdict": "fix",
+   "flags": [
+    "wrong-explanation",
+    "thin-explanation"
+   ],
+   "why": "The rationale for 18 says the student assumes PQ passes through the center, but that mistake gives the diameter 26, not 18; 18 comes from doubling PE=9. The explanation also rests entirely on the intersecting chords theorem, which the exam doesn't expect, so a student who missed it gets no route from the tools they have.",
+   "patch": {
+    "explanation": "Let $M$ be the foot of the perpendicular from $O$ to $\\overline{PQ}$. A perpendicular from the center bisects a chord, so $M$ is the midpoint of $\\overline{PQ}$. Let $PM=h$; since $PE=9$, the distance $EM$ is $|h-9|$. Right triangles $OMP$ and $OME$ share leg $\\overline{OM}$, so $OM^2=13^2-h^2$ and $OM^2=5^2-(h-9)^2$. Setting these equal gives $169-h^2=25-h^2+18h-81$, so $18h=225$ and $h=12.5$. The chord has length $2(12.5)=25$. A shorter way, if you know the intersecting chords theorem: the diameter through $E$ is split into pieces $13-5=8$ and $13+5=18$, so $9\\cdot EQ=8\\cdot18=144$, which gives $EQ=16$ and $PQ=9+16=25$.",
+    "rationales.D": "This doubles $PE=9$, as if $E$ were the midpoint of $\\overline{PQ}$. If it were, $\\overline{OE}$ would be perpendicular to the chord and $PE$ would be $\\sqrt{13^2-5^2}=12$, not $9$."
+   },
+   "night": "1228"
   }
  },
  "notes": [
@@ -1038,6 +1061,11 @@
    "night": "1228",
    "batch": "circles-100",
    "text": "All 28 keys checked. The batch leans on completing the square (about a third of the items) and on 30-60-90 figures with a 120-degree arc (the segment, fire bowl and tangent-region items), so replacements should avoid both. Several items labelled hard are routine: the fractional, 3x and 4x general-form circles, the equilateral chord, and the equal inscribed angles. The best items link two ideas so that each wrong choice is a real stopping point: both tangency cases, the inscribed angle on the minor arc, the tangent chord and the sprocket chain. The skill could use more answers written in terms of constants, conditions that must hold for every value of a constant, and sector comparisons without special angles."
+  },
+  {
+   "night": "1228",
+   "batch": "circles-101",
+   "text": "Nearly every item is a multi-step hard question: complete the square, find a center-to-line distance, then a chord or a 90/120-degree arc. The best ones (0251, 0222, 0256, 0243) turn a condition into an equation and need no long computation; 0233 and 0264 have traps that match real slips. Overused: chord length from a line cutting a circle, arcs of 60, 90 or 120 degrees, and radius equal to chord. c-circles-005 and c-circles-008 are one-idea drills that don't deserve a hard label, and rounding to a tenth is unlike the exam. Missing: equations with constants on both sides, answers written in terms of other constants, sector or arc comparisons by ratio, short tangent-line questions, and real contexts beyond wheels."
   }
  ],
  "batches": [
@@ -1051,7 +1079,8 @@
   "08",
   "91",
   "90",
-  "100"
+  "100",
+  "101"
  ],
  "ratings": {
   "c-circles-005": [
@@ -1229,7 +1258,35 @@
    "b-circles-0199",
    "b-circles-0200",
    "b-circles-0201",
-   "b-circles-0202"
+   "b-circles-0202",
+   "b-circles-0203",
+   "b-circles-0204",
+   "b-circles-0205",
+   "b-circles-0214",
+   "b-circles-0215",
+   "b-circles-0217",
+   "b-circles-0219",
+   "b-circles-0221",
+   "b-circles-0222",
+   "b-circles-0224",
+   "b-circles-0227",
+   "b-circles-0229",
+   "b-circles-0233",
+   "b-circles-0234",
+   "b-circles-0241",
+   "b-circles-0243",
+   "b-circles-0246",
+   "b-circles-0251",
+   "b-circles-0254",
+   "b-circles-0255",
+   "b-circles-0256",
+   "b-circles-0258",
+   "b-circles-0259",
+   "b-circles-0260",
+   "b-circles-0261",
+   "b-circles-0264",
+   "c-circles-005",
+   "c-circles-008"
   ]
  }
 }
