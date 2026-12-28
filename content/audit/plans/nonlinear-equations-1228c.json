@@ -1,0 +1,257 @@
+{
+ "topic": "nonlinear-equations",
+ "blueprints": [
+  {
+   "id": "b-nonlinear-equations-1047",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the cubic equation that models a cube whose edges have all been shortened by the same length",
+   "stem": "Which equation represents this situation?",
+   "setup": "Prompt: A block of soap is in the shape of a cube with an edge length of $x$ centimeters. The block is trimmed to make a smaller cube. Each edge of the smaller cube is $2$ centimeters shorter than an edge of the original block, and the volume of the smaller cube is $125$ cubic centimeters. Which equation represents this situation? Choices: $3(x - 2) = 125$; $x^3 - 2 = 125$; $x^3 - 8 = 125$; $(x - 2)^3 = 125$ (KEY). Don't ask for $x$.",
+   "solution": "Each edge of the smaller cube is $x - 2$ centimeters long. The volume of a cube is the cube of its edge length, so $(x - 2)^3 = 125$. Check: $x - 2 = 5$, so $x = 7$; a $5$-centimeter cube has a volume of $125$. At $x = 7$ the left sides of the other three choices are $15$, $341$ and $335$, not $125$.",
+   "traps": [
+    "Subtracts the $2$ centimeters from the volume instead of from the edge -> $x^3 - 2 = 125$",
+    "Cubes $x$ and $2$ separately, as if the volume removed were a cube with edge $2$ -> $x^3 - 8 = 125$",
+    "Treats cubing as multiplying by $3$ (adds the three edges) -> $3(x - 2) = 125$"
+   ],
+   "why_this_level": "Level 1: one translation, with the new edge stated outright in the text. The decision is whether the change goes on the edge or on the volume. Nothing is solved.",
+   "unlike": "-0015, -0078 and -0500 add a border or cut strips from a flat shape and ask for a length; -0159 folds a box. b-area-volume-0133 compares the volumes of two cubes with an expression, not an equation. No item here models a cube or asks for a cubic equation. -1004, -1028 and -1042 also ask for an equation, but for a trip, a right triangle and a group price.",
+   "review": {
+    "ok": true,
+    "note": "Solved: x = 7. The other three left sides are 15, 341 and 335 at x = 7. Each trap gives its choice. Added the nearest area-volume item to 'unlike'."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1048",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read the solutions of a cubic equation from a table of values of its left side",
+   "stem": "Which of the following gives all the real solutions to the equation $x^3 - 7x = 6$?",
+   "setup": "Prompt, table first (pipe format, no separator row): | $x$ | $x^3 - 7x$ | then the rows | $-3$ | $-6$ |, | $-2$ | $6$ |, | $-1$ | $6$ |, | $0$ | $0$ |, | $1$ | $-6$ |, | $2$ | $-6$ |, | $3$ | $6$ |. Then: 'The table shows the value of the expression $x^3 - 7x$ for seven values of $x$. Which of the following gives all the real solutions to the equation $x^3 - 7x = 6$?' Choices: $3$ only; $-6$, $0$, and $6$; $-3$, $1$, and $2$; $-2$, $-1$, and $3$ (KEY).",
+   "solution": "A solution is a value of $x$ that makes the expression equal to $6$. The right column shows $6$ in three rows: $x = -2$, $x = -1$ and $x = 3$. A cubic equation in one variable has at most three real solutions, so the table shows all of them. Check: $-8 + 14 = 6$, $-1 + 7 = 6$, $27 - 21 = 6$. The explanation must say why no solution can be missing from the table.",
+   "traps": [
+    "Overlooks the sign and reads the rows where the expression is $-6$ -> $-3$, $1$, and $2$",
+    "Reports values of the expression (right column) instead of values of $x$ -> $-6$, $0$, and $6$",
+    "Stops at the positive value and discards the negative ones -> $3$ only"
+   ],
+   "why_this_level": "Level 1: one idea, that a solution is an $x$-value giving $6$, and one reading step. The table replaces the algebra; the three-solution fact is only a check on completeness.",
+   "unlike": "-1008 reads one shared point of two functions from a table. -0241 and -0510 use a table of a quadratic to find a missing value or constants (level 3). Here one column is compared with a number and three rows match.",
+   "review": {
+    "ok": true,
+    "note": "Recomputed all seven rows; the roots are -2, -1, 3 and a cubic has at most three, so the table is complete. The reversed-sign rows give -3, 1, 2."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1049",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the solution of an exponential equation in context",
+   "stem": "Which of the following is the best interpretation of this solution in this context?",
+   "setup": "Prompt: A water sample is passed through a filter several times. The expression $160\\left(\\frac{1}{2}\\right)^n$ gives the mass, in milligrams, of the sediment in the sample after $n$ passes through the filter. The solution to the equation $160\\left(\\frac{1}{2}\\right)^n = 20$ is $n = 3$. Which of the following is the best interpretation of this solution in this context? Choices: 'After $3$ passes, a total of $20$ milligrams of sediment has been removed from the sample.'; 'After $3$ passes, there are $20$ milligrams of sediment in the sample.' (KEY); 'After $20$ passes, there are $3$ milligrams of sediment in the sample.'; 'Each of the first $3$ passes removes $20$ milligrams of sediment from the sample.' Don't write a choice about the third pass alone: that pass does remove $20$ milligrams, so it would be true.",
+   "solution": "The expression gives the mass still in the sample after $n$ passes. Setting it equal to $20$ asks after how many passes $20$ milligrams are left, and $n = 3$ is that number. Checked masses: $160$, $80$, $40$, $20$ after $0$, $1$, $2$, $3$ passes. The total removed after $3$ passes is $140$, and the first three passes remove $80$, $40$ and $20$.",
+   "traps": [
+    "Takes the value of the expression as the amount removed, not the amount left (really $140$ removed) -> a total of $20$ milligrams has been removed",
+    "Swaps the number of passes and the mass -> after $20$ passes, $3$ milligrams",
+    "Treats the change as the same amount each time (really $80$, $40$, $20$) -> each of the first $3$ passes removes $20$ milligrams"
+   ],
+   "why_this_level": "Level 1: the solution is given and the expression is defined in one sentence, so the only step is matching $3$ with passes and $20$ with the mass that remains.",
+   "unlike": "-1007 interprets a growth rate, -1035 two clock times, -1013 a cost-revenue intersection, -1023 a term of an equation. This is the only item where the solution is an exponent. Don't use light through sheets of glass (b-nonlinear-functions-1044) or a halved image (-1015 of that skill).",
+   "review": {
+    "ok": true,
+    "note": "Masses 160, 80, 40, 20: one true statement. Removed in total: 140; per pass: 80, 40, 20. Keep the ban on a choice about the third pass alone."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1050",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Recognise the absolute value equation that has the same solutions as a squared-binomial equation",
+   "stem": "Which of the following equations has the same solutions as the given equation?",
+   "setup": "Prompt: $(x - 6)^2 = 49$ (displayed first on its own line). Which of the following equations has the same solutions as the given equation? Choices: $x - 6 = 7$; $|x - 6| = 7$ (KEY); $|x - 6| = 49$; $|x + 6| = 7$.",
+   "solution": "If the square of $x - 6$ is $49$, then $x - 6$ is $7$ or $-7$. That is what $|x - 6| = 7$ says: $x - 6$ is $7$ units from $0$. Both equations have the solutions $-1$ and $13$. The others: $x - 6 = 7$ gives only $13$; $|x - 6| = 49$ gives $-43$ and $55$; $|x + 6| = 7$ gives $-13$ and $1$.",
+   "traps": [
+    "Takes only the positive square root and loses the solution $-1$ -> $x - 6 = 7$",
+    "Replaces the square with bars but doesn't take the square root of $49$ -> $|x - 6| = 49$",
+    "Changes the sign inside the brackets, thinking of solutions $1$ and $-13$ -> $|x + 6| = 7$"
+   ],
+   "why_this_level": "Level 1: one idea (a square equal to $49$ means a distance of $7$) and small whole numbers. A student can also solve both equations in a line each.",
+   "unlike": "-0031 and -0228 only solve a squared binomial. -1012 builds an absolute value equation from a least and greatest value. -1025 matches a rational equation with a quadratic. Nothing here connects a square with an absolute value.",
+   "review": {
+    "ok": true,
+    "note": "Solution sets computed: key {-1, 13}; others {13}, {-43, 55}, {-13, 1}. One match only."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1051",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Read a quadratic equation in context back into words",
+   "stem": "Which statement about this player's score is true?",
+   "setup": "Prompt: In a card game, a player who holds $n$ cards of the same color earns a score of $n^2$ points. For one player, $n^2 = 5n + 24$. Which statement about this player's score is true? Choices: 'The score was $24$ more than $5$ times the number of cards.' (KEY); 'The score was $24$ less than $5$ times the number of cards.'; 'The score was $5$ more than $24$ times the number of cards.'; 'The score was $5$ times the sum of $24$ and the number of cards.' (To keep the wording exact, the builder may write 'the number of cards the player held' in all four.) Don't ask for $n$.",
+   "solution": "$n^2$ is the score and $5n$ is $5$ times the number of cards, so $n^2 = 5n + 24$ says that the score is $24$ more than $5$ times the number of cards. Check: the positive solution is $n = 8$, a score of $64$, and $5(8) + 24 = 64$. For $n = 8$ the other statements would need scores of $16$, $197$ and $160$.",
+   "traps": [
+    "Reads the $+\\,24$ as belonging to the score's side, so the comparison is reversed ($n^2 = 5n - 24$) -> $24$ less than $5$ times",
+    "Swaps the coefficient and the constant ($n^2 = 24n + 5$) -> $5$ more than $24$ times",
+    "Multiplies the whole sum by $5$ ($n^2 = 5(n + 24)$) -> $5$ times the sum"
+   ],
+   "why_this_level": "Level 1: one translation from symbols to words with both parts defined in the text. Nothing has to be solved, and each wrong statement matches a different equation.",
+   "unlike": "The equation-choosing items (-1004, -1028, -1042) go from words to symbols and are level 2; this one goes the other way. -1023 asks for the meaning of one term, not of the whole equation.",
+   "review": {
+    "ok": true,
+    "note": "n = 8, score 64. The other statements need 16, 197 and 160, so one is true. Use the same wording for 'number of cards' in all four."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1052",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Solve a system of two nonlinear equations by adding them so that one variable drops out",
+   "stem": "If $(x, y)$ is a solution to the given system of equations and $x > 0$, what is the value of $x$?",
+   "setup": "Prompt, two equations displayed first on separate lines: $x^2 + y = 57$ and $x^2 - y = 41$. Then: 'If $(x, y)$ is a solution to the given system of equations and $x > 0$, what is the value of $x$?' Free response. Answer $7$; no other accepted form.",
+   "solution": "Adding the equations removes $y$: $2x^2 = 98$, so $x^2 = 49$. Since $x > 0$, $x = 7$. Check: $y = 57 - 49 = 8$ and $49 - 8 = 41$. The explanation should name the idea: elimination works on a nonlinear system when a term has opposite coefficients.",
+   "traps": [
+    "Stops at $x^2$ -> $49$",
+    "Gives the value of the other variable -> $8$",
+    "Adds the right sides but forgets that the left side becomes $2x^2$, so takes $x^2 = 98$ (about $9.899$), or halves instead of taking the square root -> $24.5$"
+   ],
+   "why_this_level": "Level 1: one idea, elimination, already familiar from linear systems, then two routine steps with a perfect square.",
+   "unlike": "-0210 gives $y$ outright. -1005 and -1029 need substitution or factoring with a product $xy$. -0530 adds nothing together. No system in the bank for this skill is solved by elimination.",
+   "review": {
+    "ok": true,
+    "note": "x = 7, y = 8. Unique with x > 0. A short computation, but no other system in the skill is solved by elimination."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1053",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find a constant in a factored quadratic equation from its two solutions",
+   "stem": "What is the value of $c$?",
+   "setup": "Prompt: In the equation $(x + 2)(3x - c) = 0$, $c$ is a constant. The solutions to the equation are $-2$ and $5$. What is the value of $c$? Free response. Answer $15$; no other accepted form.",
+   "solution": "The factor $x + 2$ is $0$ when $x = -2$, so the solution $5$ comes from the other factor: $3(5) - c = 0$, so $c = 15$. Check: $(x + 2)(3x - 15) = 0$ has solutions $-2$ and $5$.",
+   "traps": [
+    "Reads the solution straight off as the constant, ignoring the coefficient $3$ -> $5$",
+    "Moves $c$ with the wrong sign, $c = -3(5)$ -> $-15$",
+    "Puts the other solution into the second factor, $3(-2) - c = 0$ -> $-6$"
+   ],
+   "why_this_level": "Level 1: the zero product property and one substitution. The only decision is which factor gives which solution.",
+   "unlike": "-1014 puts a solution into a quadratic in standard form. -0003 and -0206 read solutions from factors with no constant. -0205 has unknown coefficients but asks for a shifted sum (level 3).",
+   "review": {
+    "ok": true,
+    "note": "c = 15 is forced. Reworded the prompt so that c is introduced before the solutions are given."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1054",
+   "replaces": "",
+   "difficulty": 2,
+   "type": "free-response",
+   "subskill": "Use the fact that a number satisfies a quadratic equation to find the value of a related expression without solving",
+   "stem": "What is the value of $3k^2 - 27k + 8$?",
+   "setup": "Prompt: If $x = k$ is a solution to the equation $x^2 - 9x - 5 = 0$, where $k$ is a constant, what is the value of $3k^2 - 27k + 8$? Free response. Answer $23$; no other accepted form. Don't say that there are two solutions in the prompt; the explanation can point out that both give $23$.",
+   "solution": "Because $k$ is a solution, $k^2 - 9k - 5 = 0$, so $k^2 - 9k = 5$. The first two terms of the expression are $3$ times this: $3k^2 - 27k = 3(k^2 - 9k) = 15$. So the value is $15 + 8 = 23$. Computed check: $k = \\frac{9 \\pm \\sqrt{101}}{2}$, and both values give $23$.",
+   "traps": [
+    "Adds $8$ to $5$ without multiplying by $3$ -> $13$",
+    "Uses $k^2 - 9k = -5$, a sign slip, so $-15 + 8$ -> $-7$",
+    "Stops at $3k^2 - 27k$ -> $15$"
+   ],
+   "why_this_level": "Level 2: three short steps. The student has to turn 'is a solution' into $k^2 - 9k = 5$ and see the multiple of $3$. Solving first gives an irrational $k$, which is slow but works, so it isn't level 3.",
+   "unlike": "-1009 asks for an expression that is already visible inside a radical. -0196 uses $x^2 + \\frac{1}{x^2}$. -0512 and -0529 set two values of a quadratic equal. None replaces $k^2 - 9k$ by a number and scales it.",
+   "review": {
+    "ok": true,
+    "note": "Both roots give exactly 23. Solving first in Desmos works but takes longer, so level 2 is right. No item in the maths bank asks this."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1055",
+   "replaces": "",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Decide how many solutions an absolute value equation has by isolating the absolute value first",
+   "stem": "Which of the following equations has exactly two solutions?",
+   "setup": "Prompt: Which of the following equations has exactly two solutions? Choices: $|x - 2| + 7 = 4$; $|x - 2| - 4 = -4$; $|x - 2| - 7 = -4$ (KEY); $7 - |x - 2| = 10$. Keep the same expression $|x - 2|$ in all four, and two positive and two negative right-hand sides.",
+   "solution": "Isolate the absolute value in each equation. The first becomes $|x - 2| = -3$: no solution. The second becomes $|x - 2| = 0$: one solution, $2$. The third becomes $|x - 2| = 3$: two solutions, $-1$ and $5$. The fourth becomes $|x - 2| = -3$: no solution. An absolute value equal to a positive number gives two solutions, $0$ gives one, and a negative number gives none.",
+   "traps": [
+    "Judges by the positive right side $4$ before isolating, so expects two solutions -> $|x - 2| + 7 = 4$",
+    "Thinks every absolute value equation splits into two cases, and doesn't see that both give $2$ -> $|x - 2| - 4 = -4$",
+    "Moves $7$ but loses the minus sign in front of the bars, getting $|x - 2| = 3$ -> $7 - |x - 2| = 10$"
+   ],
+   "why_this_level": "Level 2: a rearrangement and a sign decision for each choice. The common rule 'a negative right side means no solution' rejects the key if it is used before isolating.",
+   "unlike": "-0012 has the bars already isolated in every choice and asks for no solution. -1027 asks for the constant that gives one solution. -1006 collects a repeated term and solves. -0100 solves one equation.",
+   "review": {
+    "ok": true,
+    "note": "Solved all four: 0, 1, 2 and 0 solutions. The sign of the right side doesn't pick the key."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1056",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Express a coefficient of a projectile model in terms of two times at which the height is the same",
+   "stem": "Which of the following expressions gives $v$ in terms of $p$ and $q$?",
+   "setup": "Prompt: A ball is thrown upward from a height of $6$ feet. Its height above the ground, in feet, $t$ seconds after it is thrown is modeled by $-16t^2 + vt + 6$, where $v$ is a positive constant. While it is in the air, the ball is at the same height $p$ seconds after it is thrown and $q$ seconds after it is thrown, where $0 < p < q$. Which of the following expressions gives $v$ in terms of $p$ and $q$? Choices: $8(p + q)$; $16(q - p)$; $16(p + q)$ (KEY); $16pq$.",
+   "solution": "The heights are equal: $-16p^2 + vp + 6 = -16q^2 + vq + 6$. So $16q^2 - 16p^2 = vq - vp$, that is $16(q - p)(q + p) = v(q - p)$. Since $q \\ne p$, divide by $q - p$: $v = 16(p + q)$. The height of $6$ feet cancels. Check with $p = 1$, $q = 1.5$: $v = 40$, and the height is $30$ feet at both times. Confirmed for 300 random pairs. Second route for the explanation: for any height $c$, $p$ and $q$ are the solutions to $16t^2 - vt + (c - 6) = 0$, and their sum is $\\frac{v}{16}$.",
+   "traps": [
+    "Puts the midpoint of the two times, $\\frac{p + q}{2}$, equal to $\\frac{v}{16}$ instead of $\\frac{v}{32}$ -> $8(p + q)$",
+    "Uses the time between the two moments, or cancels the wrong factor of $q^2 - p^2$ -> $16(q - p)$",
+    "Takes $\\frac{v}{16}$ as the product of the two solutions instead of their sum -> $16pq$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, the height itself is unknown, and the student has to turn 'same height' into an equation and factor it. Shortcut that fails: assuming that what matters is the time between the two moments, which gives $16(q - p)$. Graphing doesn't help without choosing numbers.",
+   "unlike": "b-nonlinear-functions-0095 gives numbers, and one of its two moments is the throw itself. -0079 and -0221 find a time or a constant from a given height. -1022 asks for the intercept of a line through two points of $y = 2x^2$ (a product); here the relation is a sum, in a real model.",
+   "review": {
+    "ok": true,
+    "note": "Solved symbolically: v = 16(p + q). All four choices differ for general p and q. Related algebra to -1022 but a sum in a model, not a product."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1057",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Find the constant, in terms of another constant, that makes an equation with an absolute value and a linear expression have exactly one solution",
+   "stem": "If the equation has exactly one solution, which of the following gives the value of $c$?",
+   "setup": "Prompt: $|x - a| = \\frac{1}{2}x + c$ (displayed first on its own line). In the given equation, $a$ and $c$ are constants, and $a > 0$. If the equation has exactly one solution, which of the following gives the value of $c$? Choices: $-a$; $-\\frac{a}{2}$ (KEY); $0$; $\\frac{a}{2}$.",
+   "solution": "The graph of $y = |x - a|$ is a V with its lowest point at $(a, 0)$ and sides of slope $1$ and $-1$. The line $y = \\frac{1}{2}x + c$ is less steep than both sides. If it passes above the lowest point it meets both sides (two solutions); if it passes below, it meets neither (none). It meets the V exactly once only when it passes through $(a, 0)$: $0 = \\frac{1}{2}a + c$, so $c = -\\frac{a}{2}$. Algebra check: then the right side is $\\frac{1}{2}(x - a)$, and $|x - a| = \\frac{1}{2}(x - a)$ only when $x = a$. Computed for 300 values of $a$: $c = -\\frac{a}{2}$ gives one solution, $c = -a$ none, $c = 0$ and $c = \\frac{a}{2}$ two each.",
+   "traps": [
+    "Carries over 'an absolute value equation has one solution when the constant on the other side is $0$' -> $0$",
+    "Finds the height of $y = \\frac{1}{2}x$ at $x = a$ but doesn't see that $c$ has to cancel it -> $\\frac{a}{2}$",
+    "Puts the lowest point $(a, 0)$ on the line but drops the coefficient $\\frac{1}{2}$, so $0 = a + c$ -> $-a$"
+   ],
+   "why_this_level": "Level 3: a condition on the number of solutions has to become an equation between two constants, and the student needs the link between the lowest point of the V and the slope of the line. Shortcut that fails: the memorised rule for $|x - a| = c$, which gives $c = 0$; with $a = 6$ and $c = 0$ the solutions are $4$ and $12$.",
+   "unlike": "-1027 has a constant alone on the right, so $c = 0$ is correct there and is the trap here. -1034 has two absolute values, and -1021 a condition on the product. c-nonlinear-equations-027 solves a numeric version. It is not a discriminant question.",
+   "review": {
+    "ok": true,
+    "note": "Checked a = 2, 6, 9: the key gives one solution, -a none, 0 and a/2 two each. Reworded the stem and replaced the vague -a trap with a mistake that gives exactly -a."
+   }
+  },
+  {
+   "id": "b-nonlinear-equations-1058",
+   "replaces": "",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Solve a rational equation with literal constants that models a round trip for the slower speed",
+   "stem": "Which of the following expressions gives $v$ in terms of $D$ and $T$?",
+   "setup": "Prompt: A hiker walked $D$ miles up a trail at a constant speed of $v$ miles per hour and then walked back down the same trail at a constant speed of $1.5v$ miles per hour. The hiker walked for a total of $T$ hours. Which of the following expressions gives $v$ in terms of $D$ and $T$? Choices: $\\frac{2D}{5T}$; $\\frac{8D}{5T}$; $\\frac{5D}{3T}$ (KEY); $\\frac{5D}{2T}$. State clearly that $D$ is the one-way distance ('$D$ miles up a trail').",
+   "solution": "Time is distance divided by speed, so $\\frac{D}{v} + \\frac{D}{1.5v} = T$. Since $\\frac{D}{1.5v} = \\frac{2D}{3v}$, the left side is $\\frac{3D + 2D}{3v} = \\frac{5D}{3v}$. So $5D = 3vT$ and $v = \\frac{5D}{3T}$. Check with $D = 6$ and $T = 5$: $v = 2$; $3$ hours up and $6 \\div 3 = 2$ hours down, a total of $5$ hours. Confirmed for 300 random pairs, and the other three choices never satisfy the equation.",
+   "traps": [
+    "Shortcut: takes the average speed as halfway between $v$ and $1.5v$, so $1.25v = \\frac{2D}{T}$ -> $\\frac{8D}{5T}$",
+    "Makes the trip down take $1.5$ times as long instead of dividing by $1.5$: $\\frac{D}{v} + \\frac{1.5D}{v} = T$ -> $\\frac{5D}{2T}$",
+    "Adds the two speeds in one denominator: $\\frac{D}{v + 1.5v} = T$ -> $\\frac{2D}{5T}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants, and the student has to build the rational equation and combine two literal fractions. The natural shortcut, averaging the two speeds, fails because the hiker spends more time at the slower speed; it gives $\\frac{8D}{5T}$, close to the key. Desmos can't solve it as stated.",
+   "unlike": "-1004 asks which numeric equation models a trip with speeds that differ by $15$. -0161 compares two versions of one ride. -0160 is a shared-work problem. Here the speeds are in a ratio, everything is literal, and the averaging trap is on the list.",
+   "review": {
+    "ok": true,
+    "note": "Solved symbolically: v = 5D/(3T). Averaging gives 8D/(5T), the other slips 5D/(2T) and 2D/(5T). b-ratios-rates-units-0172 asks for an average speed from two given speeds, so it is different."
+   }
+  }
+ ]
+}

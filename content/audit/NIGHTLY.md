@@ -36,8 +36,12 @@ What we learned about running it:
 - **Pull requests 121 and 122 use the same ID for 113 different questions** (for example `b-agreement-0232`). If both are
   merged, `build_bank.py` keeps one of each pair and silently drops the other. Whichever is merged second needs new IDs
   for its 113 first.
-- `www/landing.html` says "6,600+ original questions" in three places. This branch has 5,853. With 121 and 122 merged as
-  well it is 6,500, or 6,613 once the 113 clashing IDs are renumbered. Change the number unless all of that happens.
+- `www/landing.html` says "6,600+ original questions" in three places. This branch is below that on its own; the pull
+  request description gives the total for each way of merging. Change the number if 121 isn't merged too.
+- `b-nonlinear-functions-0182` here and `b-percentages-0291` in pull request 122 are the same question. If 122 is merged,
+  drop one.
+- The app rebuilds the review of a saved test from the current bank, so a removed question disappears from old reviews and a
+  repaired one shows its new wrong choices. Saved scores stay.
 - The server test `test_one_address_cannot_push_out_a_slow_upload` failed in 2 of this branch's 26 CI runs and passed in
   the rest, on the same server code as `main`. It depends on timing and needs a look by whoever owns the server.
 - The question format has no figures. Every maths sweep names reading a graph as the biggest gap against the real exam.
@@ -75,7 +79,21 @@ What changed because of it:
   choices sound sensible. It found about one real one per hundred, and small slips in about one in twenty. Those went
   through `weakbatches --findings` and another confirmation.
 
-@@RESULT@@
+How often the quick model finds the key without the text, before and after (chance is 25%):
+
+| Skill | Right before | Right after | Right with confidence, before | After |
+|---|---|---|---|---|
+| Central ideas | 92% | 72% | 67% | 14% |
+| Text structure and purpose | 91% | 72% | 55% | 11% |
+| Cross-text | 87% | 54% | 60% | 12% |
+| Inferences | 79% | 59% | 37% | 8% |
+| Evidence, textual | 77% | 54% | 45% | 20% |
+| Evidence, quantitative | 66% | 47% | 9% | 2% |
+| All six | 82% | 60% | 46% | 11% |
+
+A strong model still gets 89% of a 160-question sample (93% before) but is sure of only 63% (83% before). What it uses now
+is mostly knowledge of the real topic, which few students have. New passages on less famous subjects, or on invented studies,
+are the way to lower that. `content/audit/cover-test.json` holds the last result for every question.
 
 **Second look.** 1,890 questions were solved and judged again by fresh agents: every hard question outside those six
 skills, and all of vocabulary, transitions and synthesis. 195 were repaired and 23 cut (12%), against 8 of 67 in a pilot. The first
@@ -90,7 +108,11 @@ Checked and clean, so nobody needs to repeat it: the rationales of easy and medi
 mistake carried out, none wrong), the accepted forms of all typed answers, and Synthesis choices without their goal (guessed
 at chance level). A scan for two choices that are the same expression in disguise found four questions, now repaired.
 
-@@END@@
+How the night ended: 6,233 live questions (6,678 on `main`). Tonight 992 were fixed, 23 cut, 251 added and 244 relabelled
+(some of these labels were moved a second time). All 251 new ones and all rebuilt reading questions had their separate
+double-check. `check_questions.py`, `content_check.js` (9 of 9) and `practice.js` (103 of 103) pass on this bank, and a
+question-by-question comparison with `main` found no lost question, no unlogged change and no changed answer. A last round
+of 72 questions (`content/audit/plans/*-1228c.json`) was still being written when the allowance ran low.
 
 Next, in this order:
 
@@ -99,8 +121,8 @@ Next, in this order:
    (`nightly.py again --level 1,2 --topics ...`). Expect fewer finds than the 12% on hard ones.
 3. `nightly.py cover --night <MMDD>`, then repair what is still guessed with confidence. Three evidence questions state the
    whole claim in the stem and need a new stem or text, not new choices: c-evidence-textual-007 and two others noted there.
-4. Modifiers: the right answer is the shortest choice in 56% of questions (25% is chance). Lengthen keys or shorten wrong
-   choices.
+4. Grammar has a length tell too: the right answer is strictly the shortest choice in 46% of modifier questions and 42% of
+   agreement questions (25% is chance). Agreement needs more plural subjects; modifiers need longer keys.
 5. More replacements while the bank with the open pull requests stays under about 7,200, scarcest skills first.
 
 

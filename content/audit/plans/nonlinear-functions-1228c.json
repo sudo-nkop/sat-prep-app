@@ -7,16 +7,20 @@
    "difficulty": 3,
    "type": "mc",
    "subskill": "Use the greatest value of a rational model of the form a/((x-h)^2+k) to relate its two unknown constants, then use a second value and evaluate.",
-   "stem": "According to the model, what is the strength of the signal, in microwatts, at the point $5$ kilometers from the start of the road?",
-   "setup": "Prompt: \"A straight road passes near a radio tower. The function $S(x)=\\frac{a}{(x-3)^2+k}$, where $a$ and $k$ are positive constants, models the strength, in microwatts, of the tower's signal at the point on the road that is $x$ kilometers from the start of the road. The greatest strength of the signal at any point on the road is $10$ microwatts, and the strength at the point $7$ kilometers from the start of the road is $2$ microwatts.\" Then the stem. Choices in increasing order: $4$; $5$ (KEY); $6$; $8$. The model is physically right: strength falls with the square of the distance to a tower that stands to the side of the road. Don't tell the student where the greatest strength occurs.",
-   "solution": "The fraction is greatest when its denominator is least. (x-3)^2 is least, 0, at x = 3, so a/k = 10 and a = 10k. S(7) = a/(16+k) = 2 gives 10k = 32 + 2k, so k = 4 and a = 40. S(5) = 40/(4+4) = 5. Check: S(3) = 40/4 = 10, S(7) = 40/20 = 2.",
+   "stem": "According to the model, what is the strength of the signal, in microwatts, at the point $9$ kilometers from the start of the road?",
+   "setup": "Prompt: \"A straight road passes near a radio tower. The function $S(x)=\\frac{a}{(x-7)^2+k}$, where $a$ and $k$ are positive constants, models the strength, in microwatts, of the tower's signal at the point on the road that is $x$ kilometers from the start of the road. The greatest strength of the signal at any point on the road is $10$ microwatts, and the strength at the point $11$ kilometers from the start of the road is $2$ microwatts.\" Then the stem. Choices in increasing order: $4$; $5$ (KEY); $6$; $8$. The model is physically right: strength falls with the square of the distance to a tower that stands to the side of the road. Don't tell the student where the greatest strength occurs.",
+   "solution": "The fraction is greatest when its denominator is least. (x-7)^2 is least, 0, at x = 7, so a/k = 10 and a = 10k. S(11) = a/(16+k) = 2 gives 10k = 32 + 2k, so k = 4 and a = 40. S(9) = 40/(4+4) = 5. Check: S(7) = 40/4 = 10, S(11) = 40/20 = 2.",
    "traps": [
     "Finds k = 4 and stops → 4",
-    "Sees that 5 is halfway between 3 and 7 and averages the two strengths, (10+2)/2 → 6",
-    "Treats the graph as a parabola with vertex (3,10): 10 - 0.5(5-3)^2, since the drop is 8 when (x-3)^2 = 16 → 8 (leaving k out, a = 32 and 32/4, gives 8 too)"
+    "Sees that 9 is halfway between 7 and 11 and averages the two strengths, (10+2)/2 → 6",
+    "Treats the graph as a parabola with vertex (7,10): 10 - 0.5(9-7)^2, since the drop is 8 when (x-7)^2 = 16 → 8 (leaving k out, a = 32 and 32/4, gives 8 too)"
    ],
    "why_this_level": "A condition ('greatest strength') must be turned into an equation, two unknown constants are linked, and the result is used at a third point. Shortcuts that fail: halfway in x is not halfway in strength (6), and the vertex pattern of a parabola gives 8.",
-   "unlike": "1018 and b-nonlinear-equations-1003 are one-constant inverse-square models with a value given. 1022, 1034, 1045 and 0506 are rational functions with no greatest-value condition. 0127 and 0129 use an extreme value of a parabola. b-two-variable-data-0222 is an exponential signal model. None uses the least denominator to find the greatest value of a fraction."
+   "unlike": "1018 and b-nonlinear-equations-1003 are one-constant inverse-square models with a value given. 1022, 1034, 1045 and 0506 are rational functions with no greatest-value condition. 0127 and 0129 use an extreme value of a parabola. b-two-variable-data-0222 is an exponential signal model. None uses the least denominator to find the greatest value of a fraction.",
+   "review": {
+    "ok": true,
+    "note": "Solved: k = 4, a = 40, answer 5. Moved the whole graph 4 km right (peak at 7, given point 11, asked point 9) because the asked input, 5, was the same number as the key. Traps 4, 6 and 8 recomputed."
+   }
   },
   {
    "id": "b-nonlinear-functions-1048",
@@ -33,7 +37,11 @@
     "Uses b = 5 instead of -5; squaring sqrt(9+a) = -5 still gives a = 16, so f(0) = 4 + 5 → enters 9"
    ],
    "why_this_level": "Two unknown constants; the phrase 'least value' has to become the equation b = -5, which only works if the student knows that a square root can't be below 0. The shortcut that fails: assuming the graph starts on the y-axis, which gives -5.",
-   "unlike": "1010 uses the domain of a square root with ax + b; 0166 finds one constant from one value; 1012 matches given equations to intercepts; 0127 and c-020 use the minimum of a parabola. No radical item uses the least value of the function."
+   "unlike": "1010 uses the domain of a square root with ax + b; 0166 finds one constant from one value; 1012 matches given equations to intercepts; 0127 and c-020 use the minimum of a parabola. No radical item uses the least value of the function.",
+   "review": {
+    "ok": true,
+    "note": "Solved: b = -5, a = 16, f(0) = -1; one answer. Entries -5, 4 and 9 come from real slips. Desmos can't start until 'least value' becomes b = -5. No radical item uses this condition."
+   }
   },
   {
    "id": "b-nonlinear-functions-1049",
@@ -50,7 +58,11 @@
     "Multiplies the powers instead of dividing when 3^k is moved to the other side, 3 times 12 → 36^k"
    ],
    "why_this_level": "The answer is in terms of another constant and no value can be computed: 'intersect' must become an equation, and the powers must be combined by structure. The shortcut that fails: writing the ratio of bases in the same order as the ratio of starting values, which gives (1/4)^k.",
-   "unlike": "0186 finds f(0) from two outputs of one function; 0184 solves for the time when two numeric models are equal; 1043 finds a horizontal shift between two functions with the same base; 0168 and 0507 compare a line with an exponential. None asks for the ratio of two starting values in terms of the intersection."
+   "unlike": "0186 finds f(0) from two outputs of one function; 0184 solves for the time when two numeric models are equal; 1043 finds a horizontal shift between two functions with the same base; 0168 and 0507 compare a line with an exponential. None asks for the ratio of two starting values in terms of the intersection.",
+   "review": {
+    "ok": true,
+    "note": "Solved and checked numerically for k = 1, 2, 0.5 and -1: a/b = 4^k. The k-th power of 3/12 is the natural wrong shortcut. No values to put in Desmos. Distinct from 0186 and 1043."
+   }
   },
   {
    "id": "b-nonlinear-functions-1050",
@@ -67,24 +79,32 @@
     "Doesn't change the unit and multiplies by 90 → exponent 90t"
    ],
    "why_this_level": "One unit to change, then one decision (divide, not multiply). A student who converts correctly can still pick 3t/2, so testing t = 1.5 is what settles it.",
-   "unlike": "1007 starts from a given coefficient and asks for the doubling time; 0106 rewrites base 8; c-017 reads a given exponent t/3; 0064 and 0079 find a time; 1015 uses a count of presses with exponent n. None asks the student to write a model with a unit change in the exponent."
+   "unlike": "1007 starts from a given coefficient and asks for the doubling time; 0106 rewrites base 8; c-017 reads a given exponent t/3; 0064 and 0079 find a time; 1015 uses a count of presses with exponent n. None asks the student to write a model with a unit change in the exponent.",
+   "review": {
+    "ok": true,
+    "note": "H(1.5) = 6 only for the key; the others give 11.86, 2.52 and about 0. Unit change in the exponent isn't in the inventory. Level 2 is right."
+   }
   },
   {
    "id": "b-nonlinear-functions-1051",
    "replaces": "",
    "difficulty": 2,
    "type": "mc",
-   "subskill": "Write the perimeter of a rectangle with a fixed area as a function of its width.",
-   "stem": "Which function gives the length $L(w)$, in feet, of the ribbon when the width of the quilt is $w$ feet?",
-   "setup": "Prompt: \"A rectangular quilt has an area of $30$ square feet. A ribbon is sewn once around all four edges of the quilt, with no overlap.\" Then the stem. Choices: $L(w)=w+\\frac{30}{w}$; $L(w)=2w+\\frac{15}{w}$; $L(w)=2w+\\frac{30}{w}$; $L(w)=2w+\\frac{60}{w}$ (KEY).",
-   "solution": "Area = width times length, so the length of the quilt is 30/w feet. The ribbon covers two widths and two lengths: 2w + 2(30/w) = 2w + 60/w. Check with w = 5: the quilt is 5 by 6 and the ribbon is 22 feet; the key gives 10 + 12 = 22, and the others give 11, 13 and 16.",
+   "subskill": "Write the total length of three edges of a rectangle with a fixed area as a function of its width.",
+   "stem": "Which function gives the total length $L(w)$, in feet, of the fringe when the width of the banner is $w$ feet?",
+   "setup": "Prompt: \"A rectangular banner with an area of $30$ square feet hangs from a straight rod. The top edge of the banner, which is attached to the rod, is the width of the banner. Fringe is sewn along the bottom edge and the two side edges of the banner, but not along the top edge.\" Then the stem. Choices: $L(w)=w+\\frac{15}{w}$; $L(w)=w+\\frac{30}{w}$; $L(w)=w+\\frac{60}{w}$ (KEY); $L(w)=2w+\\frac{60}{w}$.",
+   "solution": "Area = width times height, so each side edge is 30/w feet long. The fringe covers one width and two side edges: w + 2(30/w) = w + 60/w. Check with w = 5: the banner is 5 by 6 and the fringe is 5 + 6 + 6 = 17 feet; the key gives 5 + 12 = 17, and the others give 8, 11 and 22.",
    "traps": [
-    "Adds one width and one length only → w + 30/w",
-    "Divides the area by both widths, 30/(2w), instead of by one width → 2w + 15/w",
-    "Doubles the width but counts the length once → 2w + 30/w"
+    "Divides the area by 2w, as if the two side edges shared it, instead of doubling 30/w → w + 15/w",
+    "Counts only one of the two side edges → w + 30/w",
+    "Uses the perimeter, all four edges, and so includes the top edge → 2w + 60/w"
    ],
-   "why_this_level": "Two steps: write the length from the area first, then count all four edges. Each half-finished count is a listed choice.",
-   "unlike": "1029 writes a square root function for the edging of a square bed; 0042 evaluates a given area function; 1008 and 1021 build polynomial volume and surface area; 1024 builds a rational function for a mixture. No item links a fixed area to a perimeter."
+   "why_this_level": "Two steps: write the side length from the area first, then count exactly the edges that have fringe. Each slip in the count is a listed choice.",
+   "unlike": "1029 writes a square root function for the edging of a square bed; 0042 evaluates a given area function; 1008 and 1021 build polynomial volume and surface area; 1024 builds a rational function for a mixture. No item links a fixed area to a length around its edges.",
+   "review": {
+    "ok": true,
+    "note": "The original, the perimeter of a rectangle of fixed area as a function of one side, is a standard textbook exercise. Changed to a hanging banner with fringe on three edges, so the student must decide which edges count. Key w + 60/w checked at w = 5 (17 ft; others 8, 11, 22)."
+   }
   },
   {
    "id": "b-nonlinear-functions-1052",
@@ -101,7 +121,11 @@
     "Interprets only the number 5 instead of r + 5 → the difference between the two numbers"
    ],
    "why_this_level": "One idea, rows times members per row, and no calculation; the structure of the product matches the sentence.",
-   "unlike": "0041 interprets a statement about revenue; 0042 evaluates an area product; 0039 interprets a constant term; 1014 interprets a term of a rational model. None interprets a factor of a product."
+   "unlike": "0041 interprets a statement about revenue; 0042 evaluates an area product; 0039 interprets a constant term; 1014 interprets a term of a rational model. None interprets a factor of a product.",
+   "review": {
+    "ok": true,
+    "note": "One answer: r is the number of rows, so r + 5 is the number in each row. The choice about the difference describes 5, not r + 5. Keep the four choices as plain noun phrases."
+   }
   },
   {
    "id": "b-nonlinear-functions-1053",
@@ -118,7 +142,11 @@
     "Makes both mistakes → (x-5)(x+2)"
    ],
    "why_this_level": "One routine idea used three times; the only decisions are the sign in each factor and the factor x for the origin.",
-   "unlike": "0008 and 0050 go from factors to zeros of a quadratic; 0048 and 0051 find one linear factor from a value; 0151 to 0153 (level 3) use repeated zeros. None builds an equation from three intercepts."
+   "unlike": "0008 and 0050 go from factors to zeros of a quadratic; 0048 and 0051 find one linear factor from a value; 0151 to 0153 (level 3) use repeated zeros. None builds an equation from three intercepts.",
+   "review": {
+    "ok": true,
+    "note": "Key checked at -5, 0 and 2; each other choice fails at an intercept or lacks one. The two quadratics must stay, since they test the factor x for the origin. New type for the skill; level 1 is right."
+   }
   },
   {
    "id": "b-nonlinear-functions-1054",
@@ -135,7 +163,11 @@
     "Confuses a falling profit with a negative profit, since the graph goes down there → $80"
    ],
    "why_this_level": "One idea: a downward parabola is below the axis only outside its intercepts. A quick sketch settles it, and the text says that a loss is a negative profit.",
-   "unlike": "0070, 0138, 0161 and 0162 find a price for the greatest profit or revenue; 1013 is about increasing and decreasing; 1039 uses the distance between two zeros; 0152 (level 3) solves p(x) > 0 for a degree-4 polynomial. No easy item asks for the sign of a quadratic from a described graph."
+   "unlike": "0070, 0138, 0161 and 0162 find a price for the greatest profit or revenue; 1013 is about increasing and decreasing; 1039 uses the distance between two zeros; 0152 (level 3) solves p(x) > 0 for a degree-4 polynomial. No easy item asks for the sign of a quadratic from a described graph.",
+   "review": {
+    "ok": true,
+    "note": "P(15) = 0, P(50) > 0, P(80) > 0, P(90) < 0 for any parabola with these intercepts opening downward, so one answer. The text defines a loss, so $15 isn't defensible. Level 1."
+   }
   },
   {
    "id": "b-nonlinear-functions-1055",
@@ -152,7 +184,11 @@
     "Leaves out the square root, 2.5 times 16 → enters 40"
    ],
    "why_this_level": "One decision (what d counts) and one evaluation with a perfect square.",
-   "unlike": "0014 and 0020 are bare square root evaluations; 1005 compares two pendulum lengths; 1036 changes the output unit of a square root model; 1031 (level 3) rewrites an exponential for a new starting year. None asks the student to find the input from two dates."
+   "unlike": "0014 and 0020 are bare square root evaluations; 1005 compares two pendulum lengths; 1036 changes the output unit of a square root model; 1031 (level 3) rewrites an exponential for a new starting year. None asks the student to find the input from two dates.",
+   "review": {
+    "ok": true,
+    "note": "January 5 to 21 is 16 days; T = 10. Growth with the square root of time is the standard simple ice model and 10 cm in 16 days is realistic. Wrong entries 11.46, 10.31 and 40 checked."
+   }
   },
   {
    "id": "b-nonlinear-functions-1056",
@@ -169,7 +205,11 @@
     "Matches equal outputs from different rows, g(2) = 5 and f(4) = 5 → enters 4 (or 2)"
    ],
    "why_this_level": "One idea, equal outputs at the same x, checked with four short evaluations.",
-   "unlike": "1003 and 1027 use a table of f with g built from f. b-linear-systems-0067 has a linear table and a linear g and needs the equation of f. 0038 finds when an exponential passes a line, both given by equations. Here f follows no simple rule, so the table itself must be used."
+   "unlike": "1003 and 1027 use a table of f with g built from f. b-linear-systems-0067 has a linear table and a linear g and needs the equation of f. 0038 finds when an exponential passes a line, both given by equations. Here f follows no simple rule, so the table itself must be used.",
+   "review": {
+    "ok": true,
+    "note": "g = 3, 5, 9, 17 at x = 1 to 4; only x = 3 matches the table (14, 8, 9, 5). Misreadings give 2, 4 or 9, none equal to the key. The stem limits a to table values, so the answer is unique."
+   }
   },
   {
    "id": "b-nonlinear-functions-1057",
@@ -186,7 +226,11 @@
     "Multiplies the input instead of the output, reading 2 times S(7) as S(14) → 'equal to the number 14 days after'"
    ],
    "why_this_level": "Function notation read into words; no calculation is needed.",
-   "unlike": "1001 interprets one output, P(3); 1037 picks an expression for a change in output; 0005 and c-017 interpret the base or its period. None interprets an equation between two outputs."
+   "unlike": "1001 interprets one output, P(3); 1037 picks an expression for a change in output; 0005 and c-017 interpret the base or its period. None interprets an equation between two outputs.",
+   "review": {
+    "ok": true,
+    "note": "The statement is true of the model (237.5 and 475.0), and the other three are false (difference 237.5; S(14) = 626.8). Keep the four sentences parallel."
+   }
   },
   {
    "id": "b-nonlinear-functions-1058",
@@ -203,7 +247,11 @@
     "Multiplies both coordinates → (24, -8)"
    ],
    "why_this_level": "One idea, one multiplication; the only decision is which coordinate changes.",
-   "unlike": "0043 and 0046 shift the output by a constant; 0047 reflects a graph; 0157 combines a reflection and shifts; 0158 scales the input and asks for zeros. No item in the skill multiplies the output by a constant."
+   "unlike": "0043 and 0046 shift the output by a constant; 0047 reflects a graph; 0157 combines a reflection and shifts; 0158 scales the input and asks for zeros. No item in the skill multiplies the output by a constant.",
+   "review": {
+    "ok": true,
+    "note": "g(6) = 4(-2) = -8. Each wrong point comes from one named slip. No other item in the skill multiplies the output by a constant. Level 1."
+   }
   }
  ]
 }

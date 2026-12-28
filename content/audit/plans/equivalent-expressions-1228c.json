@@ -1,0 +1,263 @@
+{
+ "topic": "equivalent-expressions",
+ "blueprints": [
+  {
+   "id": "b-equivalent-expressions-1035",
+   "replaces": "b-equivalent-expressions-0101",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Write the extra cost of making one more item, under a quadratic cost model whose coefficients are letters, by subtracting the model at $n$ from the model at $n + 1$.",
+   "stem": "Which expression represents how much more, in dollars, it costs the workshop to make $n + 1$ kayaks in a month than to make $n$ kayaks in a month?",
+   "setup": "Put this in the prompt, before the stem: 'The total cost, in dollars, for a workshop to make $n$ kayaks in a month is modeled by $an^2 + bn + c$, where $a$, $b$, and $c$ are positive constants.' Choices, in this form: key $2an + a + b$; $a + b$; $2an + b$; $a + b + c$. Keep all three constants as letters: with numbers, substituting one value of $n$ would settle it.",
+   "solution": "Cost of $n + 1$ kayaks: $a(n + 1)^2 + b(n + 1) + c = an^2 + 2an + a + bn + b + c$. Subtract $an^2 + bn + c$: the terms $an^2$, $bn$ and $c$ all cancel and $2an + a + b$ is left. Check with $a = 2$, $b = 300$, $c = 500$, $n = 10$: $4{,}042 - 3{,}700 = 342$, and $2(2)(10) + 2 + 300 = 342$. At the same point the wrong choices give $302$, $340$ and $802$.",
+   "traps": [
+    "Squares each term separately, $(n + 1)^2 = n^2 + 1$, so no term with $n$ survives -> $a + b$",
+    "Expands $(n + 1)^2$ as $n^2 + 2n$ and loses the last term, $1$, which should become $a$ -> $2an + b$",
+    "Takes 'one more kayak' to mean the cost of $1$ kayak and substitutes $1$ for $n$ -> $a + b + c$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of other constants and the student must turn 'how much more for one more kayak' into a difference of two values of the model. The shortcut that fails: putting $1$ into the model, as if the extra cost were the cost of a single kayak, which gives $a + b + c$.",
+   "unlike": [
+    "b-equivalent-expressions-0245 (open PR): four extra layers, numbers for coefficients, and a mean per layer; here one extra item, letters for coefficients, and no mean.",
+    "b-equivalent-expressions-0215 (open PR): a bare product of consecutive integers minus a cube, with no model.",
+    "b-equivalent-expressions-1004 and 1012: a quadratic model rewritten for a new variable or unit; here two values of one model are subtracted."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1036",
+   "replaces": "b-equivalent-expressions-0105",
+   "difficulty": 3,
+   "type": "free-response",
+   "subskill": "Use the form of a factorization with an unknown constant to find the fixed ratio of $b^2$ to $c$, without being able to find $b$ or $c$.",
+   "stem": "The expression $4x^2 + bx + c$, where $b$ and $c$ are constants, is equivalent to $(4x + n)(x + n)$, where $n$ is a nonzero constant. What is the value of $\\dfrac{b^2}{c}$?",
+   "setup": "No context; the stem is the whole question. Free response, answer 25, no other accepted form. Don't give a value for $n$ and don't hint that $n$ cancels.",
+   "solution": "Expand: $(4x + n)(x + n) = 4x^2 + 4nx + nx + n^2 = 4x^2 + 5nx + n^2$. So $b = 5n$ and $c = n^2$, and $\\dfrac{b^2}{c} = \\dfrac{25n^2}{n^2} = 25$ for every nonzero $n$. Check with $n = 2$: $4x^2 + 10x + 4$ gives $\\frac{100}{4} = 25$. The explanation should say that $b$ and $c$ cannot be found, and that the question doesn't need them.",
+   "traps": [
+    "Sees two factors that both contain $+\\,n$, treats the expression as a perfect square and sets $b^2 - 4(4)c = 0$ -> $16$",
+    "Adds the two constants for the middle term and ignores the $4$, so $b = 2n$ -> $4$",
+    "Forgets to square the coefficient, $\\frac{5n^2}{n^2}$ -> $5$"
+   ],
+   "why_this_level": "Level 3: unknown constants with no way to solve for them; the asked ratio must be read off from the structure. The shortcut that fails: assuming a perfect square (discriminant zero), which gives $16$.",
+   "unlike": [
+    "b-equivalent-expressions-0159: a true perfect square with numbers, solved for one constant.",
+    "b-equivalent-expressions-1026: a product of two factors that differ by a fixed number, completed to a square; the answer there is an added constant.",
+    "b-equivalent-expressions-0132: sum and difference of the two constants give their values; here the values can't be found.",
+    "b-equivalent-expressions-0068: factors a quadratic with known coefficients."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1037",
+   "replaces": "b-equivalent-expressions-0111",
+   "difficulty": 3,
+   "type": "mc",
+   "subskill": "Eliminate a variable between two power formulas, writing one quantity as a constant times a rational power of the other.",
+   "stem": "Which expression is equivalent to $V$ in terms of $S$?",
+   "setup": "Put this in the prompt, before the stem: 'A closed box has a square base with side length $x$ inches, and its height is twice the side length of the base. The surface area of the box is $S$ square inches, where $S = 10x^2$, and the volume of the box is $V$ cubic inches, where $V = 2x^3$.' Give both formulas, so the question stays on rewriting and not on geometry. Choices: key $2\\left(\\dfrac{S}{10}\\right)^{\\frac{3}{2}}$; $\\left(\\dfrac{S}{10}\\right)^{\\frac{3}{2}}$; $2\\left(\\dfrac{S}{10}\\right)^{3}$; $\\dfrac{S^{\\frac{3}{2}}}{5}$.",
+   "solution": "From $S = 10x^2$, $x^2 = \\dfrac{S}{10}$, so $x = \\left(\\dfrac{S}{10}\\right)^{\\frac{1}{2}}$ because $x > 0$. Then $V = 2x^3 = 2\\left(\\dfrac{S}{10}\\right)^{\\frac{3}{2}}$. The formulas agree with the box: base and top $2x^2$, four sides $4 \\cdot x \\cdot 2x = 8x^2$, volume $x^2 \\cdot 2x$. Check with $x = 2$: $S = 40$, $V = 16$, and $2(4)^{\\frac{3}{2}} = 16$. At $S = 40$ the wrong choices give $8$, $128$ and about $50.6$.",
+   "traps": [
+    "Finds $x^3 = (S/10)^{3/2}$ and stops, leaving out the factor $2$ in $V = 2x^3$ -> $\\left(\\frac{S}{10}\\right)^{\\frac{3}{2}}$",
+    "Puts $\\frac{S}{10}$, which is $x^2$, in place of $x$ without taking the square root -> $2\\left(\\frac{S}{10}\\right)^{3}$",
+    "Applies the exponent $\\frac{3}{2}$ to $S$ only and leaves $10$ as it is: $2 \\cdot \\frac{S^{3/2}}{10}$ -> $\\frac{S^{3/2}}{5}$"
+   ],
+   "why_this_level": "Level 3: the answer is in terms of another letter, and two ideas are linked (solve for $x$ as a rational power, then raise the whole quotient to the third power). The shortcut that fails: replacing $x$ by $\\frac{S}{10}$ directly and cubing.",
+   "unlike": [
+    "b-equivalent-expressions-0512 (open PR): a chain of three given power laws in which a coefficient and exponent are multiplied; there no formula has to be inverted.",
+    "b-equivalent-expressions-0200: one given cube-root formula raised to the power $-2$; here one formula is inverted and put into another.",
+    "b-equivalent-expressions-0156 and 0136: solve a single formula for a letter.",
+    "b-area-volume-1013: surface area from a volume polynomial, no rational exponents."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1038",
+   "replaces": "b-equivalent-expressions-0103",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Write a total travel time from two parts of a fixed distance covered at two speeds, and simplify it to one variable term plus a constant.",
+   "stem": "Which expression represents the total time, in hours, the hiker walks to finish the trail?",
+   "setup": "Put this in the prompt, before the stem: 'A trail is $20$ kilometers long. A hiker walks the first $x$ kilometers of the trail at a constant speed of $4$ kilometers per hour and the rest of the trail at a constant speed of $5$ kilometers per hour, where $0 < x < 20$.' Choices: key $\\dfrac{x}{20} + 4$; $\\dfrac{9x}{20} + 4$; $\\dfrac{x}{20} + 20$; $5 - \\dfrac{x}{20}$.",
+   "solution": "Time is distance divided by speed. The rest of the trail is $20 - x$ kilometers, so the total time is $\\dfrac{x}{4} + \\dfrac{20 - x}{5} = \\dfrac{x}{4} + 4 - \\dfrac{x}{5} = \\dfrac{5x - 4x}{20} + 4 = \\dfrac{x}{20} + 4$. Check at $x = 8$: $2 + 2.4 = 4.4$ hours, and $\\frac{8}{20} + 4 = 4.4$. The wrong choices give $7.6$, $20.4$ and $4.6$ there.",
+   "traps": [
+    "Loses the minus sign when dividing $20 - x$ by $5$: $\\frac{x}{4} + 4 + \\frac{x}{5}$ -> $\\frac{9x}{20} + 4$",
+    "Divides only the $x$ in $20 - x$ by $5$: $\\frac{x}{4} + 20 - \\frac{x}{5}$ -> $\\frac{x}{20} + 20$",
+    "Uses $5$ kilometers per hour for the first part and $4$ for the rest: $\\frac{x}{5} + \\frac{20 - x}{4}$ -> $5 - \\frac{x}{20}$"
+   ],
+   "why_this_level": "Level 2: one translation from words ('the rest' is $20 - x$, and time is distance over speed) and then two routine steps. Each slip lands on a listed choice.",
+   "unlike": [
+    "b-equivalent-expressions-0213 (open PR): a bare difference of two fractions, with no situation to translate.",
+    "b-equivalent-expressions-1020: two print jobs at the same unknown rate; here the rates are numbers and the unknown is a distance.",
+    "b-equivalent-expressions-1003: the fraction by which a bus trip gets shorter.",
+    "b-equivalent-expressions-1022: fractional pieces cut from one length."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1039",
+   "replaces": "b-equivalent-expressions-0154",
+   "difficulty": 2,
+   "type": "mc",
+   "subskill": "Rewrite a fourth root of a product with a coefficient and two variables, using rational exponents.",
+   "stem": "Which expression is equivalent to $\\sqrt[4]{81x^{12}y^{6}}$, where $x > 0$ and $y > 0$?",
+   "setup": "No context; the stem is the whole question. Choices: key $3x^{3}y^{\\frac{3}{2}}$; $81x^{3}y^{\\frac{3}{2}}$; $3x^{8}y^{2}$; $3x^{3}y^{\\frac{2}{3}}$.",
+   "solution": "$\\sqrt[4]{81x^{12}y^{6}} = 81^{\\frac14} \\cdot x^{\\frac{12}{4}} \\cdot y^{\\frac64} = 3x^3y^{\\frac32}$, since $3^4 = 81$. Check by raising to the fourth power: $3^4 = 81$, $(x^3)^4 = x^{12}$ and $\\left(y^{\\frac32}\\right)^4 = y^6$.",
+   "traps": [
+    "Divides both exponents by $4$ but leaves the coefficient under the root unchanged -> $81x^{3}y^{\\frac{3}{2}}$",
+    "Takes the root of $81$ correctly but subtracts $4$ from each exponent instead of dividing by $4$ -> $3x^{8}y^{2}$",
+    "Puts the root's index on top for $y$, $\\frac46$ instead of $\\frac64$ -> $3x^{3}y^{\\frac{2}{3}}$"
+   ],
+   "why_this_level": "Level 2: three separate parts must each be handled by the right rule, and one exponent doesn't come out whole. Common slips give three listed choices. Two variables keep a graph from settling it.",
+   "unlike": [
+    "b-equivalent-expressions-0093: a rational power of a one-variable monomial, already in exponent form; here a radical is turned into exponents and there are two variables.",
+    "b-equivalent-expressions-0031: a cube root of one power of $x$ with no coefficient.",
+    "c-equivalent-expressions-020: $(8x^6)^{2/3}$.",
+    "b-equivalent-expressions-0091: simplifies a square root but keeps a radical in the answer."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1040",
+   "replaces": "b-equivalent-expressions-0079",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Subtract one two-variable expression from another in the order the words give.",
+   "stem": "Which expression is the result of subtracting $4m - 2n$ from $3m - 5n$?",
+   "setup": "No context; the stem is the whole question. Keep the order of the words: the first expression named is the one taken away. Choices: key $-m - 3n$; $m + 3n$; $-m - 7n$; $7m - 7n$.",
+   "solution": "'Subtracting $4m - 2n$ from $3m - 5n$' means $(3m - 5n) - (4m - 2n) = 3m - 5n - 4m + 2n = -m - 3n$. Check with $m = 10$, $n = 1$: $25 - 38 = -13$, and $-10 - 3 = -13$. The explanation should say why the expression after 'from' is written first.",
+   "traps": [
+    "Subtracts in the order the expressions are read, $(4m - 2n) - (3m - 5n)$ -> $m + 3n$",
+    "Subtracts $4m$ but not $-2n$, so writes $-5n - 2n$ -> $-m - 7n$",
+    "Adds the two expressions -> $7m - 7n$"
+   ],
+   "why_this_level": "Level 1: one idea (which expression is taken away) and one routine step of combining like terms.",
+   "unlike": [
+    "b-equivalent-expressions-0001: the subtraction is already written out, in one variable; here the student must set the order from the words.",
+    "b-equivalent-expressions-1021: the order comes from a comparison of two barrels.",
+    "b-equivalent-expressions-1007: a sum with look-alike unlike terms."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1041",
+   "replaces": "b-equivalent-expressions-0076",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find the side of a square from an area given as a perfect-square monomial, then write its perimeter as one term.",
+   "stem": "The perimeter of the mirror, in inches, can be written as $kn$, where $k$ is a constant. What is the value of $k$?",
+   "setup": "Put this in the prompt, before the stem: 'The area of a square mirror is $49n^2$ square inches, where $n > 0$.' Free response, answer 28, no other accepted form.",
+   "solution": "The side length is $\\sqrt{49n^2} = 7n$ inches because $n > 0$. The perimeter is $4(7n) = 28n$ inches, so $k = 28$. Check with $n = 2$: area $196$, side $14$, perimeter $56 = 28 \\cdot 2$.",
+   "traps": [
+    "Stops at the side length, $7n$ -> $7$",
+    "Multiplies the area by $4$ without finding the side -> $196$",
+    "Adds only two sides, $7n + 7n$ -> $14$"
+   ],
+   "why_this_level": "Level 1: two routine steps (square root, times 4) in a familiar shape, with the asked quantity named clearly.",
+   "unlike": [
+    "b-equivalent-expressions-0021: squares a binomial side to get an area; here the area is given and the side must be found.",
+    "b-equivalent-expressions-0225 (open PR): factors a trinomial area to reach a rectangle's perimeter, medium.",
+    "b-equivalent-expressions-0210 (open PR): a square root of a difference of like terms, no figure."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1042",
+   "replaces": "b-equivalent-expressions-0050",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Choose the factored form of a quadratic model because it shows where the height is zero.",
+   "stem": "Which of the expressions displays the width, in feet, of the arch at ground level as a constant or coefficient?",
+   "setup": "Put this in the prompt, before the stem: 'An arch rises from level ground and returns to the ground. Each of the following equivalent expressions gives the height, in feet, of the arch above the ground at a point that is a horizontal distance of $x$ feet from the left end of the arch.' Choices: key $-\\dfrac{1}{20}x(x - 40)$; $-\\dfrac{1}{20}(x - 20)^2 + 20$; $-\\dfrac{1}{20}(x - 10)(x - 30) + 15$; $-\\dfrac{1}{20}x^2 + 2x$. All four really are equivalent; say so in the explanation. The arch is $40$ feet wide and $20$ feet high.",
+   "solution": "At ground level the height is $0$. The left end is at $x = 0$, and in $-\\frac{1}{20}x(x - 40)$ the height is also $0$ when $x = 40$, so the arch is $40$ feet wide and this form shows $40$. All four expressions give heights $0$, $15$, $20$, $15$ and $0$ at $x = 0$, $10$, $20$, $30$ and $40$. The number $40$ appears in no other choice.",
+   "traps": [
+    "Takes the vertex form as the form that shows the size of an arch; its $20$ is the greatest height and also half the width -> $-\\frac{1}{20}(x - 20)^2 + 20$",
+    "Sees two factors and reads $10$ and $30$ as the ends, although $15$ is still added, so the height there is $15$ feet -> $-\\frac{1}{20}(x - 10)(x - 30) + 15$",
+    "Picks standard form because its constant term is $0$, 'ground level'; it shows the height at the left end, not the width -> $-\\frac{1}{20}x^2 + 2x$"
+   ],
+   "why_this_level": "Level 1: one idea (ground level means height 0, and factors show zeros), no computation. The model is given in finished forms.",
+   "unlike": [
+    "b-equivalent-expressions-1030: a linear model, and the form that shows its value at 0.",
+    "b-equivalent-expressions-0131: the form of a revenue model that shows the maximum.",
+    "b-equivalent-expressions-1018 and 1027: a constant in one given form must be interpreted; here the student picks the form.",
+    "b-nonlinear-functions-0201: builds an arch's equation to find a width at another height."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1043",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Interpret the sum inside a factored expression in context.",
+   "stem": "What is the best interpretation of $x + y$ in this context?",
+   "setup": "Put this in the prompt, before the stem: 'Each of $5$ volunteers at a food bank packs $x$ boxes on Saturday and $y$ boxes on Sunday, and each box holds $12$ cans. The total number of cans the volunteers pack on the two days is $60x + 60y$, which can be rewritten as $60(x + y)$.' Choices, all noun phrases of similar length: key 'The number of boxes each volunteer packs on the two days'; 'The number of boxes all $5$ volunteers pack on the two days'; 'The number of cans each volunteer packs on the two days'; 'The number of cans all $5$ volunteers pack on Saturday'.",
+   "solution": "Each volunteer packs $x$ boxes on one day and $y$ boxes on the other, so $x + y$ is one volunteer's boxes over the two days. The factor $60 = 5 \\cdot 12$ then turns boxes per volunteer into cans for all $5$ volunteers. The other quantities are $5(x + y)$ (all volunteers' boxes), $12(x + y)$ (one volunteer's cans) and $60x$ (all cans on Saturday).",
+   "traps": [
+    "Forgets that $x$ and $y$ are per volunteer; that quantity is $5(x + y)$ -> 'The number of boxes all $5$ volunteers pack on the two days'",
+    "Mixes boxes and cans; that quantity is $12(x + y)$ -> 'The number of cans each volunteer packs on the two days'",
+    "Reads one part of the total, $60x$, instead of the sum -> 'The number of cans all $5$ volunteers pack on Saturday'"
+   ],
+   "why_this_level": "Level 1: one idea, reading what is being added; no computation. The words 'each' and 'boxes' in the prompt rule out the wrong choices.",
+   "unlike": [
+    "b-equivalent-expressions-1008: the meaning of a number inside a factored linear expression (pieces on a full spool).",
+    "b-equivalent-expressions-1029: the meaning of a coefficient after a cost is expanded.",
+    "b-equivalent-expressions-0227 (open PR): builds an expression for bulbs; nothing is interpreted."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1044",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Convert a mixed time to one unit and multiply both terms by the number of repeats.",
+   "stem": "Which expression represents the total time, in seconds, the song plays?",
+   "setup": "Put this in the prompt, before the stem: 'A song is $m$ minutes and $s$ seconds long. A dance class plays the whole song $3$ times.' Choices: key $180m + 3s$; $180m + s$; $60m + 3s$; $3m + 3s$. Don't add '($1$ minute $= 60$ seconds)'; the exam expects students to know it.",
+   "solution": "One play lasts $60m + s$ seconds. Three plays last $3(60m + s) = 180m + 3s$ seconds. Check with $m = 4$, $s = 10$: the song is $250$ seconds long, three plays take $750$ seconds, and $180(4) + 3(10) = 750$. The wrong choices give $730$, $270$ and $42$.",
+   "traps": [
+    "Multiplies only the first term by $3$: $3 \\cdot 60m + s$ -> $180m + s$",
+    "Converts the minutes but multiplies only the seconds by $3$ -> $60m + 3s$",
+    "Multiplies both parts by $3$ but never changes minutes to seconds -> $3m + 3s$"
+   ],
+   "why_this_level": "Level 1: a familiar unit change and one distribution. The unit asked for is stated in the question.",
+   "unlike": [
+    "b-equivalent-expressions-1010: three fourths of a two-term charge, no units to change.",
+    "b-equivalent-expressions-1012: a quadratic model rewritten from minutes to seconds, hard.",
+    "b-equivalent-expressions-0002 and c-equivalent-expressions-001: bare distribution with numbers."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1045",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "free-response",
+   "subskill": "Find a missing part by subtracting two binomial parts from a binomial total, and read the constant term.",
+   "stem": "The length of the third section, in miles, can be written as $ax + b$, where $a$ and $b$ are constants. What is the value of $b$?",
+   "setup": "Put this in the prompt, before the stem: 'A canal that is $(9x + 4)$ miles long is divided into three sections, where $x > 1$. The first section is $(2x + 5)$ miles long, and the second section is $(4x - 3)$ miles long.' Free response, answer 2, no other accepted form. ($a = 3$, so the answer can't be confused with $a$.)",
+   "solution": "First two sections together: $(2x + 5) + (4x - 3) = 6x + 2$. Third section: $(9x + 4) - (6x + 2) = 3x + 2$, so $b = 2$. Check with $x = 2$: the canal is $22$ miles long, the sections are $9$ and $5$, and $22 - 14 = 8 = 3(2) + 2$.",
+   "traps": [
+    "Removes the parentheses without changing the sign of $-3$: $4 - 5 - 3$ -> $-4$",
+    "Subtracts the first section only: $4 - 5$ -> $-1$",
+    "Gives the coefficient of $x$ in $3x + 2$ instead of the constant -> $3$"
+   ],
+   "why_this_level": "Level 1: one idea (the whole minus the known parts) and routine like terms; the constant asked for is named clearly.",
+   "unlike": [
+    "b-equivalent-expressions-0012: adds three given sides to get a perimeter; here the total is given and one part is missing.",
+    "b-equivalent-expressions-1022: fractional pieces cut from a rope of length $x$, one term in the answer.",
+    "b-equivalent-expressions-1040 (this plan): a subtraction with no situation, where only the order of the words matters."
+   ]
+  },
+  {
+   "id": "b-equivalent-expressions-1046",
+   "replaces": "",
+   "difficulty": 1,
+   "type": "mc",
+   "subskill": "Write a new total when the same amount is added to each of two related quantities.",
+   "stem": "Which expression represents the total number of passengers on the two buses after the stop?",
+   "setup": "Put this in the prompt, before the stem: 'Before a stop, a tour's first bus carries $x$ passengers, and its second bus carries $4$ more passengers than the first bus. At the stop, $6$ passengers get on each bus, and no passengers get off.' Choices: key $2x + 16$; $2x + 10$; $2x + 4$; $x + 10$.",
+   "solution": "After the stop the first bus carries $x + 6$ passengers and the second carries $(x + 4) + 6 = x + 10$. The total is $(x + 6) + (x + 10) = 2x + 16$. Check with $x = 20$: $26 + 30 = 56 = 2(20) + 16$. The wrong choices give $50$, $44$ and $30$.",
+   "traps": [
+    "Adds the $6$ new passengers once instead of once for each bus -> $2x + 10$",
+    "Gives the total before the stop -> $2x + 4$",
+    "Gives the number of passengers on the second bus only -> $x + 10$"
+   ],
+   "why_this_level": "Level 1: short, believable story, one decision (the $6$ counts twice) and one step of like terms.",
+   "unlike": [
+    "b-equivalent-expressions-1033: two related counts with different point values, combined into one term.",
+    "b-equivalent-expressions-0017: ticket prices times counts, one of them a sum.",
+    "b-equivalent-expressions-1021: a difference of two linear models, not a total.",
+    "b-equivalent-expressions-0229 (open PR): a charge with a fee per extra mile."
+   ]
+  }
+ ]
+}
