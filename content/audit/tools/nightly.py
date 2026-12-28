@@ -1180,14 +1180,14 @@ def cmd_report(a):
     """--full: every change with its reason. Otherwise the compact lists for the pull request description."""
     nights = a.night.split(",")
     night = lambda t: {i: c for i, c in ledger(t)["changed"].items() if c["night"] in nights}
-    short = lambda i, t: f"`{i.replace(t + '-', '')}`" if t in i else f"`{i}`"
+    short = lambda i, t: i.replace(f"b-{t}-", "").replace(f"{t}-", "") if t in i else i  # GitHub caps a description at 65,536 characters
     main = lambda c: next((k for k, _ in REASONS if k in c["flags"]), "format")
     books = {t: night(t) for t in SKILLS}
     audited = sum(sum(len(ledger(t)["keep"].get(n, [])) for n in nights) + len(books[t]) for t in SKILLS)
     again = sum(len(ledger(t).get("again", {}).get(n, [])) for t in SKILLS for n in nights)
     of = lambda verdict: {t: {i: c for i, c in b.items() if c["verdict"] == verdict} for t, b in books.items()}
     cut, fixed = of("cut"), of("fix")
-    relabel = {t: {i: c["relabel"] for i, c in b.items() if "relabel" in c} for t, b in books.items()}
+    relabel = {t: {i: c["relabel"] for i, c in b.items() if "relabel" in c and c["relabel"][0] != c["relabel"][1]} for t, b in books.items()}
     keys = [(i, c) for t in SKILLS for i, c in fixed[t].items() if c["patch"].get("answer", c.get("old_answer")) != c.get("old_answer")]
     plans = {b["id"]: b for n in nights for f in (AUDIT / "plans").glob(f"*-{n}*.json") for b in load(f)["blueprints"]}
     added = defaultdict(list)
@@ -1212,6 +1212,7 @@ def cmd_report(a):
                         print(f"- `{i}` ({', '.join(c['flags'])}): {c['why']}{extra}")
                     print()
         return
+    print("In the lists, IDs leave out the skill: under Transitions, 0012 is `b-transitions-0012` and c-012 is `c-transitions-012`.\n")
     print("**Wrong keys fixed**\n\n" + ("\n".join(f"- `{i}`: {c['old_answer']} → {c['patch']['answer']}. {c['why']}" for i, c in keys) or "None found.") + "\n")
     lines = []
     for t in SKILLS:
