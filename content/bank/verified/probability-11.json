@@ -1,0 +1,120 @@
+{
+ "questions": [
+  {
+   "id": "b-probability-0280",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Of the $200$ students at a school, $120$ play a sport. For a student selected at random, the probability that the student is in the chess club, given that the student plays a sport, is $\\frac{1}{4}$, and the probability that the student plays a sport, given that the student is in the chess club, is $\\frac{3}{5}$. If a student is selected at random, what is the probability that the student neither plays a sport nor is in the chess club?",
+   "type": "free-response",
+   "answer": "3/10",
+   "accept": [
+    ".3",
+    "0.3"
+   ],
+   "explanation": "Students who play a sport and are in the chess club number $\\frac{1}{4}(120) = 30$. These $30$ are $\\frac{3}{5}$ of the chess club, so the club has $\\frac{30}{3/5} = 50$ members, $20$ of whom do not play a sport. Students who play a sport or are in the club number $120 + 20 = 140$, so $200 - 140 = 60$ do neither. The probability is $\\frac{60}{200} = \\frac{3}{10}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0281",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A point $(x, y)$ is selected at random from the square region defined by $0 \\le x \\le 4$ and $0 \\le y \\le 4$. What is the probability that $x + y < 4$ or $y > 3$?",
+   "choices": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{11}{16}$",
+    "C": "$\\frac{23}{32}$",
+    "D": "$\\frac{3}{4}$"
+   },
+   "answer": "C",
+   "explanation": "The region $x + y < 4$ is a triangle with area $\\frac{1}{2}(4)(4) = 8$. The region $y > 3$ is a strip with area $4(1) = 4$. They overlap where $y > 3$ and $x < 4 - y$, a triangle with legs $1$ and $1$ and area $\\frac{1}{2}$. The union has area $8 + 4 - \\frac{1}{2} = 11.5$, and the square has area $16$, so the probability is $\\frac{11.5}{16} = \\frac{23}{32}$.",
+   "rationales": {
+    "A": "This counts only the triangle $x + y < 4$ and leaves out the part of the strip $y > 3$ outside it.",
+    "B": "This subtracts a whole unit for the overlap, but the overlap is a right triangle with legs $1$ and $1$, so its area is only $\\frac{1}{2}$.",
+    "D": "This adds the two areas, $8 + 4$, without removing the region they share, which is counted twice."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0282",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "On each of two days, the probability of rain is $0.3$, and whether it rains on one day is independent of whether it rains on the other. Given that it rains on at least one of the two days, what is the probability that it rains on exactly one of them?",
+   "choices": {
+    "A": "$0.42$",
+    "B": "$0.51$",
+    "C": "$\\frac{7}{10}$",
+    "D": "$\\frac{14}{17}$"
+   },
+   "answer": "D",
+   "explanation": "Rain on exactly one day has probability $2(0.3)(0.7) = 0.42$. Rain on at least one day has probability $1 - 0.7^2 = 0.51$. Every outcome with rain on exactly one day also has rain on at least one day, so the conditional probability is $\\frac{0.42}{0.51} = \\frac{14}{17}$.",
+   "rationales": {
+    "A": "This is the probability of rain on exactly one day with no condition; the given information that it rains at least once must be used.",
+    "B": "This is the probability of the condition itself, rain on at least one day, not the conditional probability asked for.",
+    "C": "This is the probability that it does not rain on a single given day, which does not answer the question about the pair of days."
+   },
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0283",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "Two fair six-sided number cubes, each with faces numbered $1$ through $6$, are rolled. Given that the sum of the two numbers is even, what is the probability that the product of the two numbers is a multiple of $6$?",
+   "type": "free-response",
+   "answer": "5/18",
+   "accept": [
+    ".2777",
+    ".2778",
+    "0.277",
+    "0.278"
+   ],
+   "explanation": "The sum is even when both numbers are even or both are odd: $9 + 9 = 18$ outcomes. If both are odd, the product is odd and cannot be a multiple of $6$. If both are even, the product is already a multiple of $2$ and is a multiple of $6$ when a factor of $3$ is present, which for even numbers from $1$ to $6$ means at least one $6$. Of the $9$ even-even outcomes, $3 \\cdot 3 - 2 \\cdot 2 = 5$ include a $6$. The probability is $\\frac{5}{18}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0284",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A box contains $10$ parts, $3$ of which are defective. Parts are tested one at a time, chosen at random without replacement, until a defective part is found. What is the probability that the first defective part found is the third part tested?",
+   "type": "free-response",
+   "answer": "7/40",
+   "accept": [
+    ".175",
+    "0.175"
+   ],
+   "explanation": "The first two parts must be good and the third defective. The probability is $\\frac{7}{10} \\cdot \\frac{6}{9} \\cdot \\frac{3}{8} = \\frac{126}{720} = \\frac{7}{40}$.",
+   "source": "original"
+  },
+  {
+   "id": "b-probability-0285",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "probability",
+   "difficulty": 3,
+   "prompt": "A bus arrives at a stop at a random time between 8:00 a.m. and 8:20 a.m., waits there exactly $4$ minutes, and then leaves. Independently, a passenger arrives at the stop at a random time between 8:05 a.m. and 8:15 a.m. What is the probability that the passenger arrives while the bus is at the stop?",
+   "type": "free-response",
+   "answer": "1/5",
+   "accept": [
+    ".2",
+    "0.2"
+   ],
+   "explanation": "Measure time in minutes after 8:00. The bus arrives at time $T$, with $0 \\le T \\le 20$, and is at the stop from $T$ to $T + 4$. The passenger, arriving at time $A$ between $5$ and $15$, catches the bus when $A - 4 \\le T \\le A$. For every possible $A$, this interval of length $4$ lies entirely within $0$ to $20$ (since $A - 4 \\ge 1$ and $A \\le 15$), so the probability is $\\frac{4}{20} = \\frac{1}{5}$ no matter when the passenger arrives.",
+   "source": "original"
+  }
+ ]
+}

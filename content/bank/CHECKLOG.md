@@ -274,3 +274,99 @@
 - possessives-plurals-09.json: 20 in, 17 passed, 3 fixed, 0 rejected; relabeled 4 (3->2 ×4)
 - rhetorical-synthesis-08.json: 25 in, 20 passed, 5 fixed, 0 rejected; relabeled 13 (3->2 ×13)
 - linear-functions-08.json: 20 in, 20 passed, 0 fixed, 0 rejected; relabeled 2 (3->2 ×2)
+- hard-only round (Dec 2026), eight build rounds: every accepted item was solved blind by an independent checker session (answers hidden), including a consistency pass over round-1 items first rated by the builder; round-1 items the builder itself judged too easy ("re-rated 2: ...") were rejected without that pass. The checker's 1-3 scale was calibrated on existing verified hard items, which it rated mostly 2, so an item it rated 1 was re-rated 2 and rejected, because this round adds hard questions only. The checker's answer matched the key on every item; items it flagged for a second defensible answer, a key that goes beyond the notes, or a near-duplicate were fixed or rejected.
+- agreement-09.json: 6 in, 3 passed, 0 fixed, 3 rejected; reasons: consistency pass: blind checker re-rated 1 ×1; re-rated 2: standard agreement cue, no real trap ×2
+- agreement-10.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- agreement-11.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- area-volume-09.json: 8 in, 5 passed, 0 fixed, 3 rejected; reasons: re-rated 2: one formula plus arithmetic ×3
+- area-volume-10.json: 3 in, 3 passed, 1 fixed, 0 rejected; fixes: area-volume-0246 states that the cube rests on the bottom
+- boundaries-08.json: 9 in, 5 passed, 0 fixed, 4 rejected; reasons: re-rated 2: punctuation rule tested without a competing plausible option ×3; consistency pass: blind checker re-rated 1 ×1
+- boundaries-09.json: 3 in, 2 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×1
+- boundaries-10.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×1
+- boundaries-11.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- boundaries-12.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×1
+- boundaries-13.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×1
+- central-ideas-08.json: 2 in, 0 passed, 0 fixed, 2 rejected; reasons: re-rated 2: three wrong choices clearly off-topic or too narrow ×2
+- central-ideas-09.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×1
+- central-ideas-10.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×1
+- central-ideas-11.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: single routine step or cue ×1
+- central-ideas-12.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×1
+- central-ideas-13.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×1
+- equivalent-expressions-08.json: 10 in, 2 passed, 0 fixed, 8 rejected; reasons: consistency pass: blind checker re-rated 1 ×4; re-rated 2: single algebra rule ×4
+- equivalent-expressions-09.json: 4 in, 2 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: single routine step ×2
+- equivalent-expressions-10.json: 2 in, 0 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×2
+- equivalent-expressions-11.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: single routine step or cue ×1
+- equivalent-expressions-12.json: 6 in, 4 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×2
+- equivalent-expressions-13.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- evaluating-claims-09.json: 3 in, 1 passed, 0 fixed, 2 rejected; reasons: consistency pass: blind checker re-rated 1 ×2
+- evaluating-claims-10.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- evidence-textual-09.json: 2 in, 0 passed, 0 fixed, 2 rejected; reasons: re-rated 2: only one choice relates to the claim ×2
+- evidence-textual-10.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- inferences-08.json: 9 in, 4 passed, 0 fixed, 5 rejected; reasons: re-rated 2: completion follows directly; distractors weak ×3; consistency pass: blind checker re-rated 1 ×2
+- inferences-09.json: 3 in, 2 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×1
+- inferences-10.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- inferences-11.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- linear-equations-one-var-10.json: 20 in, 11 passed, 2 fixed, 9 rejected; reasons: re-rated 2: one- or two-step setup ×9; fixes: linear-equations-one-var-0271 states that exam scores need not be whole numbers; linear-equations-one-var-0264 states that charging happened while the battery was below 80%
+- linear-equations-one-var-11.json: 9 in, 8 passed, 1 fixed, 1 rejected; reasons: blind checker re-rated 1: single routine step ×1; fixes: linear-equations-one-var-0290 prompt now says "if any"
+- linear-equations-one-var-12.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- linear-equations-two-var-09.json: 6 in, 1 passed, 0 fixed, 5 rejected; reasons: re-rated 2: routine slope/intercept work ×5
+- linear-equations-two-var-10.json: 5 in, 4 passed, 0 fixed, 1 rejected; reasons: near-duplicate of b-linear-equations-two-var-0121 (ax+by=c through two points, find a+b) ×1
+- linear-equations-two-var-11.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- linear-functions-09.json: 3 in, 0 passed, 0 fixed, 3 rejected; reasons: re-rated 2: routine linear-function work ×3
+- linear-functions-10.json: 3 in, 3 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-08.json: 12 in, 9 passed, 0 fixed, 3 rejected; reasons: re-rated 2: two-step angle arithmetic ×2; near-duplicate of b-lines-angles-triangles-0123 (same AD=BD=BC isosceles setup) ×1
+- lines-angles-triangles-09.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- lines-angles-triangles-10.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- modifiers-09.json: 3 in, 1 passed, 0 fixed, 2 rejected; reasons: re-rated 2: every wrong choice puts an obviously wrong noun after the modifier ×2
+- modifiers-10.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×1
+- modifiers-11.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×1
+- modifiers-12.json: 1 in, 1 passed, 1 fixed, 0 rejected; fixes: modifiers-0247 opening phrase now fits only a building (nave and bell tower)
+- nonlinear-equations-08.json: 3 in, 1 passed, 0 fixed, 2 rejected; reasons: re-rated 2: routine substitution ×1; near-duplicate of b-nonlinear-equations-0107 (same equation x-5sqrt(x)+6=0) ×1
+- nonlinear-equations-09.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- nonlinear-equations-10.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- one-variable-data-09.json: 14 in, 7 passed, 0 fixed, 7 rejected; reasons: re-rated 2: routine mean/median bookkeeping ×6; consistency pass: blind checker re-rated 1 ×1
+- one-variable-data-10.json: 6 in, 6 passed, 0 fixed, 0 rejected
+- one-variable-data-11.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- percentages-10.json: 20 in, 11 passed, 0 fixed, 9 rejected; reasons: re-rated 2: routine percent computation ×9
+- percentages-11.json: 9 in, 9 passed, 0 fixed, 0 rejected
+- possessives-plurals-10.json: 18 in, 3 passed, 0 fixed, 15 rejected; reasons: re-rated 2: single familiar possessive form (its/whose/their/children's/plain plural possessive) ×12; consistency pass: blind checker re-rated 1 ×3
+- possessives-plurals-11.json: 12 in, 7 passed, 0 fixed, 5 rejected; reasons: two defensible answers: some usage guides accept 'attorney generals'; obscure convention ×1; blind checker re-rated 1: cue too direct / distractors not tempting ×4
+- possessives-plurals-12.json: 5 in, 4 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×1
+- possessives-plurals-13.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- possessives-plurals-14.json: 4 in, 3 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: routine once the rule is spotted ×1
+- probability-10.json: 18 in, 11 passed, 0 fixed, 7 rejected; reasons: re-rated 2: standard counting ×6; near-duplicate of b-probability-0127 (random x on an interval satisfying a quadratic inequality) ×1
+- probability-11.json: 6 in, 6 passed, 0 fixed, 0 rejected
+- probability-12.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- ratios-rates-units-10.json: 17 in, 6 passed, 0 fixed, 11 rejected; reasons: re-rated 2: direct unit conversion or single ratio step ×11
+- ratios-rates-units-11.json: 11 in, 10 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: single routine step ×1
+- ratios-rates-units-12.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- rhetorical-synthesis-09.json: 10 in, 0 passed, 0 fixed, 10 rejected; reasons: re-rated 2: only one choice addresses the goal ×4; consistency pass: blind checker re-rated 1; only one choice meets the goal ×6
+- rhetorical-synthesis-10.json: 4 in, 0 passed, 0 fixed, 4 rejected; reasons: blind checker re-rated 1: only one choice fits the goal ×2; keyed choice adds a detail not in the notes ('rewarding flower' for a disk); also re-rated 1 ×1; keyed choice goes beyond the notes (Mauna Kea's dry air not stated); also re-rated 1 ×1
+- rhetorical-synthesis-11.json: 4 in, 0 passed, 0 fixed, 4 rejected; reasons: blind checker re-rated 1: only one choice meets the stated goal ×4
+- rhetorical-synthesis-12.json: 6 in, 0 passed, 0 fixed, 6 rejected; reasons: blind checker re-rated 1: only one choice meets the stated goal ×6
+- rhetorical-synthesis-13.json: 11 in, 1 passed, 0 fixed, 10 rejected; reasons: blind checker re-rated 1: only one choice meets the stated goal ×10
+- rhetorical-synthesis-14.json: 10 in, 0 passed, 0 fixed, 10 rejected; reasons: blind checker re-rated 1: only one choice meets the stated goal ×10
+- rhetorical-synthesis-15.json: 10 in, 8 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: only one choice meets the stated goal ×2
+- rhetorical-synthesis-16.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- sample-statistics-09.json: 13 in, 3 passed, 0 fixed, 10 rejected; reasons: re-rated 2: standard interpretation or one-step estimate ×8; consistency pass: blind checker re-rated 1 ×2
+- sample-statistics-10.json: 8 in, 4 passed, 0 fixed, 4 rejected; reasons: blind checker re-rated 1: single routine step ×4
+- sample-statistics-11.json: 4 in, 4 passed, 0 fixed, 0 rejected
+- sample-statistics-12.json: 2 in, 2 passed, 0 fixed, 0 rejected
+- text-structure-purpose-09.json: 16 in, 9 passed, 0 fixed, 7 rejected; reasons: blind checker re-rated 1-2: wrong choices too easy to eliminate ×7
+- text-structure-purpose-10.json: 7 in, 6 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×1
+- text-structure-purpose-11.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- transitions-10.json: 10 in, 4 passed, 0 fixed, 6 rejected; reasons: blind checker re-rated: relationship signalled too plainly; distractors not tempting ×6
+- transitions-11.json: 6 in, 1 passed, 0 fixed, 5 rejected; reasons: blind checker re-rated 1: cue too direct / distractors not tempting ×5
+- transitions-12.json: 5 in, 3 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: routine once the rule or relationship is spotted ×2
+- transitions-13.json: 2 in, 1 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: single routine step or cue ×1
+- transitions-14.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- two-variable-data-10.json: 7 in, 4 passed, 0 fixed, 3 rejected; reasons: re-rated 2: routine residual/slope reading ×3
+- two-variable-data-11.json: 3 in, 3 passed, 0 fixed, 0 rejected
+- two-variable-data-12.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- verb-forms-10.json: 32 in, 15 passed, 2 fixed, 17 rejected; reasons: blind checker re-rated: single obvious tense/finite-verb cue ×17; fixes: verb-forms-0293 opening reworded so the crew camped on the summit (logic); verb-forms-0271 removed repeated "mountains" wording
+- verb-forms-11.json: 17 in, 7 passed, 0 fixed, 10 rejected; reasons: blind checker re-rated 1: single obvious verb-form cue ×10
+- verb-forms-12.json: 11 in, 5 passed, 1 fixed, 6 rejected; reasons: blind checker re-rated 1: single verb-form cue ×6; fixes: verb-forms-0321 stem reworded as reported speech and the will-have choice replaced, removing a second defensible answer
+- verb-forms-13.json: 6 in, 4 passed, 0 fixed, 2 rejected; reasons: blind checker re-rated 1: single routine step or cue ×2
+- verb-forms-14.json: 1 in, 1 passed, 0 fixed, 0 rejected
+- words-in-context-09.json: 1 in, 0 passed, 0 fixed, 1 rejected; reasons: blind checker re-rated 1: context defines the word directly ×1
+- words-in-context-10.json: 1 in, 1 passed, 0 fixed, 0 rejected

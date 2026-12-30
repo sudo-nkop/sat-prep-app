@@ -1,0 +1,76 @@
+{
+ "questions": [
+  {
+   "id": "b-two-variable-data-0268",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "prompt": "Two models were fit to the data points $(1, 4)$, $(2, 7)$, $(3, 8)$, and $(4, 12)$. Model $A$ is $y = 2.5x + 1.5$, and model $B$ is $y = 2x + 3$. Which statement is true?",
+   "choices": {
+    "A": "The sum of the squared residuals is $1.5$ for model $A$ and $3$ for model $B$.",
+    "B": "The sum of the squared residuals is $3$ for model $A$ and $1.5$ for model $B$.",
+    "C": "The sums of the residuals are equal for the two models.",
+    "D": "The sum of the squared residuals is $1.5$ for both models."
+   },
+   "answer": "A",
+   "explanation": "Residuals are actual minus predicted. Model $A$ predicts $4$, $6.5$, $9$, and $11.5$, so its residuals are $0$, $0.5$, $-1$, and $0.5$; their squares sum to $0 + 0.25 + 1 + 0.25 = 1.5$. Model $B$ predicts $5$, $7$, $9$, and $11$, so its residuals are $-1$, $0$, $-1$, and $1$; their squares sum to $3$. The residuals sum to $0$ for model $A$ and to $-1$ for model $B$.",
+   "rationales": {
+    "B": "This swaps the two models' results; model $A$'s residuals are all at most $1$ in size and mostly $0.5$ or $0$, so its sum of squares is the smaller one.",
+    "C": "Model $A$'s residuals sum to $0$, but model $B$'s sum to $-1 + 0 - 1 + 1 = -1$, so the sums differ.",
+    "D": "Model $B$ has three residuals of size $1$, so its squared residuals sum to $3$, not $1.5$."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: routine residual/slope reading"
+  },
+  {
+   "id": "b-two-variable-data-0269",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "prompt": "For fish of one species between $20$ and $60$ centimeters long, a biologist modeled mass $y$, in grams, as a function of length $x$, in centimeters, with the line of best fit $y = 48x - 820$. Which statement about the model is most appropriate?",
+   "choices": {
+    "A": "For fish in the studied range, each additional centimeter of length is associated with an increase of about $48$ grams in predicted mass.",
+    "B": "A fish of this species with a length of $0$ centimeters has a mass of $-820$ grams.",
+    "C": "The model predicts that a fish $100$ centimeters long has a mass of $3{,}980$ grams, and this prediction is reliable because it comes from the line of best fit.",
+    "D": "For fish in the studied range, each additional $48$ grams of mass is associated with an increase of about $1$ centimeter in predicted length."
+   },
+   "answer": "A",
+   "explanation": "The slope, $48$, is the change in predicted mass for each $1$-centimeter increase in length, and it is meaningful for lengths like those in the data, $20$ to $60$ centimeters. The $y$-intercept describes a length of $0$, far outside the data, and a negative mass is impossible. A length of $100$ centimeters is also outside the data, so a prediction there is an unreliable extrapolation.",
+   "rationales": {
+    "B": "A length of $0$ centimeters is far outside the data's range of $20$ to $60$ centimeters, and a negative mass is impossible, so the intercept has no physical meaning here.",
+    "C": "The arithmetic is right, $48(100) - 820 = 3{,}980$, but $100$ centimeters is well beyond the lengths used to build the model, so the prediction is not reliable.",
+    "D": "This reverses the roles of the variables; the model predicts mass from length, and its slope is grams per centimeter, not centimeters per gram."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: routine residual/slope reading"
+  },
+  {
+   "id": "b-two-variable-data-0272",
+   "tier": "bank",
+   "section": "math",
+   "domain": "psda",
+   "topic": "two-variable-data",
+   "difficulty": 2,
+   "prompt": "A company uses a linear model to predict the cost $y$, in dollars, of producing $x$ units of a product. The model predicts a cost of $\\$460$ for $20$ units and a cost of $\\$1{,}000$ for $50$ units. The actual cost of producing $40$ units was $\\$790$. What is the residual for $40$ units, according to the model?",
+   "choices": {
+    "A": "$-30$",
+    "B": "$-10$",
+    "C": "$10$",
+    "D": "$30$"
+   },
+   "answer": "A",
+   "explanation": "The slope of the model is $\\frac{1{,}000 - 460}{50 - 20} = \\frac{540}{30} = 18$ dollars per unit, and $460 = 18(20) + b$ gives $b = 100$. For $40$ units, the model predicts $18(40) + 100 = 820$ dollars. The residual is actual minus predicted: $790 - 820 = -30$ dollars.",
+   "rationales": {
+    "B": "This uses a model through the origin with slope $\\frac{1{,}000}{50} = 20$, predicting $800$, but the two given predictions show the model has a slope of $18$ and an intercept of $100$.",
+    "C": "This uses a model with slope $20$ through the origin and also reverses the subtraction, computing predicted minus actual.",
+    "D": "This computes predicted minus actual; a residual is actual minus predicted, so it is negative when the model overestimates."
+   },
+   "source": "original",
+   "reject_reason": "re-rated 2: routine residual/slope reading"
+  }
+ ]
+}
